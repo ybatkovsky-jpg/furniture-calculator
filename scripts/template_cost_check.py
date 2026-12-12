@@ -59,6 +59,34 @@ def _configs() -> list[tuple[str, str, dict[str, Any]]]:
     return rows
 
 
+def validate_configuration(
+    module: dict[str, Any], result: Any
+) -> tuple[list[str], float, float, list[str]]:
+    """Проверить обязательные компоненты одной конфигурации.
+
+    Возвращает (проблемы, себестоимость, наличка, причины блокировки).
+    """
+    problems: list[str] = []
+    cost = float(result.cost_breakdown.cost_price)
+    cash = float(result.cost_breakdown.final_cash)
+    doors = int((module.get("facades") or {}).get("count") or 0)
+    drawers = int((module.get("drawers") or {}).get("count") or 0)
+    reasons = list(result.warnings) + list(result.missing_prices)
+    if cost <= 0 or cash <= 0:
+        problems.append("нулевая стоимость")
+    if result.cost_breakdown.material_cost <= 0:
+        problems.append("нулевой материал")
+    if result.cost_breakdown.edge_cost <= 0:
+        problems.append("нулевая кромка")
+    if doors and result.cost_breakdown.facade_cost <= 0:
+        problems.append("нулевые фасады при дверях")
+    if (doors or drawers) and result.cost_breakdown.hardware_cost <= 0:
+        problems.append("нулевая фурнитура")
+    if any("Ручки не выбраны" in reason for reason in reasons):
+        problems.append("не выбраны обязательные ручки")
+    return problems, cost, cash, reasons
+
+
 def check() -> dict[str, Any]:
     materials, hardware = default_materials()
     price_book = load_price_book_sync(DB_PATH)
@@ -74,23 +102,8 @@ def check() -> dict[str, Any]:
             [],
             price_book=price_book,
         )
-        cost = float(result.cost_breakdown.cost_price)
-        cash = float(result.cost_breakdown.final_cash)
-        doors = int((module.get("facades") or {}).get("count") or 0)
-        drawers = int((module.get("drawers") or {}).get("count") or 0)
-        reasons = list(result.warnings) + list(result.missing_prices)
-        if cost <= 0 or cash <= 0:
-            problems.append(f"{key}/{label}: нулевая стоимость")
-        if result.cost_breakdown.material_cost <= 0:
-            problems.append(f"{key}/{label}: нулевой материал")
-        if result.cost_breakdown.edge_cost <= 0:
-            problems.append(f"{key}/{label}: нулевая кромка")
-        if doors and result.cost_breakdown.facade_cost <= 0:
-            problems.append(f"{key}/{label}: нулевые фасады при дверях")
-        if (doors or drawers) and result.cost_breakdown.hardware_cost <= 0:
-            problems.append(f"{key}/{label}: нулевая фурнитура")
-        if any("Ручки не выбраны" in reason for reason in reasons):
-            problems.append(f"{key}/{label}: не выбраны обязательные ручки")
+        problems_here, cost, cash, reasons = validate_configuration(module, result)
+        problems.extend(f"{key}/{label}: {problem}" for problem in problems_here)
         if not result.can_issue_kp:
             blocked += 1
         rows.append(

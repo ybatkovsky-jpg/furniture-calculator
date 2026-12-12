@@ -42,6 +42,11 @@ def _passing_data() -> dict:
             "projects": [{"project": "demo"}],
         },
         "led": {"ok": True, "count": 7},
+        "auto_standard": {
+            "cost_price": 89457.02,
+            "error_to_C": 2.12,
+            "can_issue_kp": True,
+        },
         "dataset_mapping": {"projects": 51, "books": 76, "matched": 36},
         "variants": {
             "checks": {

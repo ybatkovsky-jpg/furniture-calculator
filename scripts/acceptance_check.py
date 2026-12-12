@@ -255,6 +255,27 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    standard = data.get("auto_standard") or {}
+    standard_ok = (
+        float(standard.get("error_to_C") or 100) <= 5.0
+        and bool(standard.get("can_issue_kp"))
+    )
+    checks.append(
+        {
+            "id": "auto_standard_design",
+            "title": "Автоматический состав в комплектации Стандарт",
+            "ok": standard_ok,
+            "details": {
+                "cost_price": standard.get("cost_price"),
+                "error_to_C": standard.get("error_to_C"),
+                "can_issue_kp": standard.get("can_issue_kp"),
+            },
+            "blocker": None
+            if standard_ok
+            else "Стандарт: ошибка к C >5 % или КП заблокировано",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -467,6 +488,7 @@ def collect() -> dict[str, Any]:
     semi_auto = _load(Path("temp") / "semi_auto_design.json") or {}
     nesting = _load(Path("temp") / "nesting_benchmark.json") or {}
     led = _load(Path("temp") / "led_compatibility.json") or {}
+    auto_standard = _load(Path("temp") / "auto_standard.json") or {}
     dataset_rows = _load(Path("temp") / "dataset_map.json") or []
     book_rows = _load(Path("temp") / "manager_workbooks.json") or []
     inventory = _load(Path("docs") / "dataset_inventory_summary.json") or {}
@@ -493,6 +515,7 @@ def collect() -> dict[str, Any]:
         "semi_auto": semi_auto,
         "nesting": nesting,
         "led": led,
+        "auto_standard": auto_standard,
         "dataset_mapping": dataset_mapping,
         "parser": parser,
         "pricing": pricing,

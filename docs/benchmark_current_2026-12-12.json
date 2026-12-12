@@ -1,0 +1,220 @@
+{
+  "generated_at": "2026-12-12 18:33",
+  "dataset": {
+    "pro100_projects": 51,
+    "workbooks": 58,
+    "workbooks_with_cost_block": 64,
+    "intervention_books": 42,
+    "intervention_share": 0.7241,
+    "sheets_with_cost_block": 308,
+    "source_files": 454,
+    "projects_with_source": 50,
+    "matched_with_manager_ldsp": 35,
+    "strong_pairs": 8
+  },
+  "quantity_methods": {
+    "area30_combined": {
+      "count": 8,
+      "mean": 0.1458,
+      "median": 0.0,
+      "max": 0.6,
+      "p95": 0.6,
+      "exact": 5
+    },
+    "area20_combined": {
+      "count": 8,
+      "mean": 0.1313,
+      "median": 0.0416,
+      "max": 0.4,
+      "p95": 0.4,
+      "exact": 4
+    },
+    "param10_combined": {
+      "count": 8,
+      "mean": 0.1595,
+      "median": 0.1667,
+      "max": 0.4,
+      "p95": 0.4,
+      "exact": 2
+    },
+    "nesting_rot": {
+      "count": 8,
+      "mean": 0.1595,
+      "median": 0.1667,
+      "max": 0.4,
+      "p95": 0.4,
+      "exact": 2
+    },
+    "nesting_grain": {
+      "count": 8,
+      "mean": 0.1845,
+      "median": 0.1667,
+      "max": 0.4,
+      "p95": 0.4,
+      "exact": 2
+    },
+    "brand_rounding": {
+      "count": 8,
+      "mean": 0.1958,
+      "median": 0.0833,
+      "max": 0.6,
+      "p95": 0.6,
+      "exact": 4
+    }
+  },
+  "edge_hinges": {
+    "edge_geometry": {
+      "count": 8,
+      "mean": 0.4256,
+      "median": 0.4761,
+      "max": 0.7769,
+      "p95": 0.7769
+    },
+    "edge_geometry_16_18": {
+      "count": 8,
+      "mean": 0.4209,
+      "median": 0.4698,
+      "max": 0.6109,
+      "p95": 0.6109
+    },
+    "edge_all_panels": {
+      "count": 8,
+      "mean": 0.4545,
+      "median": 0.3473,
+      "max": 1.1083,
+      "p95": 1.1083
+    },
+    "hinges_model": {
+      "count": 7,
+      "mean": 0.2334,
+      "median": 0.275,
+      "max": 0.5,
+      "p95": 0.5
+    }
+  },
+  "pricing": {
+    "cost_model": {
+      "count": 308,
+      "mean": 0.0027,
+      "median": 0.0,
+      "max": 0.1321,
+      "p95": 0.0
+    },
+    "cost_model_within_1pct": 294,
+    "standard_formula_sheets": 41,
+    "standard_formula_books": 16,
+    "standard_formula_share": 0.2759,
+    "current_policy_delta": {
+      "count": 41,
+      "mean": 0.0162,
+      "median": 0.0134,
+      "max": 0.0468,
+      "p95": 0.0294
+    },
+    "current_policy_within_5pct": 41,
+    "current_policy_within_10pct": 41,
+    "price_list": {
+      "ldsp": {
+        "count": 306,
+        "mean": 0.8585,
+        "median": 0.8824,
+        "max": 1.6625,
+        "p95": 1.1083
+      },
+      "edge": {
+        "count": 300,
+        "mean": 0.8876,
+        "median": 0.9849,
+        "max": 1.0286,
+        "p95": 1.0
+      },
+      "hinges": {
+        "count": 229,
+        "mean": 0.7102,
+        "median": 0.6,
+        "max": 2.5,
+        "p95": 1.3636
+      }
+    }
+  },
+  "holdout": {
+    "sheets": 10,
+    "books": 2,
+    "delta": {
+      "count": 10,
+      "mean": -0.0001,
+      "median": 0.0077,
+      "max": 0.0151,
+      "p95": 0.0151
+    },
+    "standard_sheets": 2,
+    "standard_delta": {
+      "count": 2,
+      "mean": 0.0144,
+      "median": 0.0144,
+      "max": 0.0151,
+      "p95": 0.0151
+    },
+    "within_5pct": 9
+  },
+  "recognition": [
+    {
+      "page": "0001",
+      "seconds": 85.852,
+      "recognition_seconds": 85.719,
+      "width_mm": 1650,
+      "truth_width_mm": 1650,
+      "width_ok": true,
+      "doors": 3,
+      "truth_doors": 2,
+      "doors_ok": false,
+      "modules": 3,
+      "zone": "Прихожая",
+      "confidence": "medium",
+      "from_cache": false,
+      "final_cash": 141214.1,
+      "can_issue_kp": false,
+      "variants": 3,
+      "kp_pdf": true
+    },
+    {
+      "page": "0002",
+      "seconds": 127.744,
+      "recognition_seconds": 127.391,
+      "width_mm": 4860,
+      "truth_width_mm": 4860,
+      "width_ok": true,
+      "doors": 18,
+      "truth_doors": 15,
+      "doors_ok": false,
+      "modules": 15,
+      "zone": "Кухня",
+      "confidence": "medium",
+      "from_cache": false,
+      "final_cash": 354665.71,
+      "can_issue_kp": false,
+      "variants": 3,
+      "kp_pdf": true
+    }
+  ],
+  "reconstruction": {
+    "accepted": 10,
+    "rejected": 22,
+    "accepted_share": 0.3125,
+    "error": {
+      "count": 9,
+      "mean": 1.0831,
+      "median": 0.8925,
+      "max": 2.5989,
+      "p95": 2.5989
+    }
+  },
+  "engine_latency": {
+    "iterations": 20,
+    "median": 0.002,
+    "p95": 0.003,
+    "max": 0.789,
+    "target_seconds": 120.0,
+    "within_target": true
+  }
+}

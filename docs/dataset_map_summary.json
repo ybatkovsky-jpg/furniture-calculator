@@ -1,0 +1,13 @@
+{
+  "projects": 51,
+  "with_source_path": 50,
+  "confidence": {
+    "low": 26,
+    "none": 15,
+    "medium": 9,
+    "high": 1
+  },
+  "matched_with_manager_ldsp": 35,
+  "with_alternatives": 16,
+  "note": "Пары с confidence=verified подтверждены человеком; high/medium/low — автосопоставление по каталогу .sto, комнате и бренду. Числа приёмки считаются только по verified."
+}

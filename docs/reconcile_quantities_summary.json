@@ -1,0 +1,77 @@
+{
+  "cases": 34,
+  "verified_or_high": 1,
+  "sheets_error": {
+    "area30_combined": {
+      "count": 34,
+      "mean": 0.5207,
+      "median": 0.1548,
+      "max": 3.0,
+      "p95": 2.25
+    },
+    "area20_combined": {
+      "count": 34,
+      "mean": 0.5,
+      "median": 0.1429,
+      "max": 3.0,
+      "p95": 2.0
+    },
+    "param10_combined": {
+      "count": 34,
+      "mean": 0.4999,
+      "median": 0.2,
+      "max": 3.0,
+      "p95": 1.75
+    },
+    "nesting_rot": {
+      "count": 34,
+      "mean": 0.5182,
+      "median": 0.2,
+      "max": 3.0,
+      "p95": 2.0
+    },
+    "nesting_grain": {
+      "count": 34,
+      "mean": 0.5054,
+      "median": 0.1834,
+      "max": 3.0,
+      "p95": 2.0
+    },
+    "brand_rounding": {
+      "count": 34,
+      "mean": 0.6694,
+      "median": 0.2,
+      "max": 4.0,
+      "p95": 2.5
+    }
+  },
+  "edge_error": {
+    "count": 29,
+    "mean": 0.4956,
+    "median": 0.5107,
+    "max": 0.9886,
+    "p95": 0.9382
+  },
+  "edge_error_16_18": {
+    "count": 29,
+    "mean": 0.4591,
+    "median": 0.4917,
+    "max": 0.9016,
+    "p95": 0.8468
+  },
+  "edge_error_all": {
+    "count": 29,
+    "mean": 0.6844,
+    "median": 0.3558,
+    "max": 5.6695,
+    "p95": 1.9791
+  },
+  "hinges_error": {
+    "count": 18,
+    "mean": 0.2681,
+    "median": 0.2845,
+    "max": 0.7647,
+    "p95": 0.5625
+  },
+  "note": "Ошибки считаются только по сопоставленным кейсам; доля сопоставления и уверенность указаны в dataset_map_summary.json."
+}

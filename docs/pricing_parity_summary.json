@@ -1,0 +1,70 @@
+{
+  "sheets": 308,
+  "cost_model": {
+    "count": 308,
+    "mean": 0.0027,
+    "median": 0.0,
+    "max": 0.1321,
+    "p95": 0.0
+  },
+  "historical_cash": {
+    "count": 308,
+    "mean": 0.0588,
+    "median": 0.0386,
+    "max": 0.4434,
+    "p95": 0.1441
+  },
+  "historical_noncash": {
+    "count": 308,
+    "mean": 0.059,
+    "median": 0.0396,
+    "max": 0.4434,
+    "p95": 0.1441
+  },
+  "current_vs_historical_cash_delta": {
+    "count": 308,
+    "mean": -0.0255,
+    "median": -0.0018,
+    "max": 0.5442,
+    "p95": 0.0224
+  },
+  "standard_formula_cohort": {
+    "sheets": 41,
+    "share": 0.1331,
+    "current_vs_historical": {
+      "count": 41,
+      "mean": 0.0162,
+      "median": 0.0134,
+      "max": 0.0468,
+      "p95": 0.0294
+    },
+    "within_5pct": 41,
+    "within_10pct": 41
+  },
+  "price_list_vs_manager": {
+    "ldsp": {
+      "count": 306,
+      "mean": 0.8585,
+      "median": 0.8824,
+      "max": 1.6625,
+      "p95": 1.1083
+    },
+    "edge": {
+      "count": 300,
+      "mean": 0.8876,
+      "median": 0.9849,
+      "max": 1.0286,
+      "p95": 1.0
+    },
+    "hinges": {
+      "count": 229,
+      "mean": 0.7102,
+      "median": 0.6,
+      "max": 2.5,
+      "p95": 1.3636
+    }
+  },
+  "cost_model_exact_within_1pct": 294,
+  "historical_cash_within_1pct": 41,
+  "note": "history_cash сравнивает воспроизведённую историческую формулу с книгой; current_vs_historical — дельта утверждённой политики 35 %/×1,10/15 %. price_list_vs_manager — отношение нашего прайса к цене строки менеджера, это разница прайс-листов, а не ошибка формулы."
+}

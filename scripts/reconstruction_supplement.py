@@ -29,6 +29,12 @@ def main() -> int:
     _, rejected, _ = rc.analyze(rows, projects, books, items)
 
     books_by_name = {book["name"]: book for book in books}
+    book_costs = {
+        (record["project"], record["sheet"]): float(
+            record.get("manager_total_cost") or 0
+        )
+        for record in rejected
+    }
     completed = []
     for record in rejected:
         book = books_by_name.get(record["book"])
@@ -59,6 +65,8 @@ def main() -> int:
         full = float(record["estimate"]["derived_cost"]) + supplement_base
         manager = base_total
         error = abs(full - manager) / manager
+        book_cost = book_costs.get((record["project"], record["sheet"])) or 0.0
+        coverage = round(manager / book_cost, 3) if book_cost else None
         completed.append(
             {
                 "project": record["project"],
@@ -68,11 +76,18 @@ def main() -> int:
                 "supplement": round(supplement_base, 2),
                 "full_cost": round(full, 2),
                 "manager_cost": round(manager, 2),
+                "coverage": coverage,
                 "error": round(error, 4),
                 "unmodeled": sorted(unmodeled),
             }
         )
 
+    valid = [
+        item
+        for item in completed
+        if item["coverage"] is not None and 0.7 <= item["coverage"] <= 1.3
+    ]
+    valid_errors = [item["error"] for item in valid]
     errors = [item["error"] for item in completed]
     payload = {
         "completed": completed,
@@ -80,6 +95,14 @@ def main() -> int:
         "mean_error": round(sum(errors) / len(errors), 4) if errors else None,
         "max_error": round(max(errors), 4) if errors else None,
         "within_10": sum(1 for value in errors if value <= 0.10),
+        "coverage_filtered": {
+            "count": len(valid),
+            "mean_error": round(sum(valid_errors) / len(valid_errors), 4)
+            if valid_errors
+            else None,
+            "max_error": round(max(valid_errors), 4) if valid_errors else None,
+            "within_10": sum(1 for value in valid_errors if value <= 0.10),
+        },
     }
     Path("temp/reconstruction_supplement.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -91,6 +114,12 @@ def main() -> int:
         f"**{(payload['mean_error'] or 0) * 100:.1f} %**; максимум "
         f"**{(payload['max_error'] or 0) * 100:.1f} %**; в ±10 %: "
         f"**{payload['within_10']}**.",
+        "",
+        f"С гейтом покрытия 0,7–1,3: **{payload['coverage_filtered']['count']}** "
+        f"проектов, средняя "
+        f"**{(payload['coverage_filtered']['mean_error'] or 0) * 100:.1f} %**, "
+        f"максимум **{(payload['coverage_filtered']['max_error'] or 0) * 100:.1f} %**, "
+        f"в ±10 % — **{payload['coverage_filtered']['within_10']}**.",
         "",
         "Сравнение при **одном базовом прайсе**: деталировка + недостающие",
         "компоненты против всей спецификации книги, пересчитанной по тому же",

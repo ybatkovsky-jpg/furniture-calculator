@@ -64,6 +64,7 @@ def check() -> dict[str, Any]:
     price_book = load_price_book_sync(DB_PATH)
     rows = []
     problems = []
+    blocked = 0
     for key, label, overrides in _configs():
         module = build_template(key, **overrides)
         result = calculate_full_cost(
@@ -75,8 +76,23 @@ def check() -> dict[str, Any]:
         )
         cost = float(result.cost_breakdown.cost_price)
         cash = float(result.cost_breakdown.final_cash)
+        doors = int((module.get("facades") or {}).get("count") or 0)
+        drawers = int((module.get("drawers") or {}).get("count") or 0)
+        reasons = list(result.warnings) + list(result.missing_prices)
         if cost <= 0 or cash <= 0:
             problems.append(f"{key}/{label}: нулевая стоимость")
+        if result.cost_breakdown.material_cost <= 0:
+            problems.append(f"{key}/{label}: нулевой материал")
+        if result.cost_breakdown.edge_cost <= 0:
+            problems.append(f"{key}/{label}: нулевая кромка")
+        if doors and result.cost_breakdown.facade_cost <= 0:
+            problems.append(f"{key}/{label}: нулевые фасады при дверях")
+        if (doors or drawers) and result.cost_breakdown.hardware_cost <= 0:
+            problems.append(f"{key}/{label}: нулевая фурнитура")
+        if any("Ручки не выбраны" in reason for reason in reasons):
+            problems.append(f"{key}/{label}: не выбраны обязательные ручки")
+        if not result.can_issue_kp:
+            blocked += 1
         rows.append(
             {
                 "key": key,
@@ -87,11 +103,12 @@ def check() -> dict[str, Any]:
                 "cost_price": round(cost, 2),
                 "final_cash": round(cash, 2),
                 "blocking": not result.can_issue_kp,
-                "reasons": list(result.warnings) + list(result.missing_prices),
+                "reasons": reasons,
             }
         )
     return {
         "configurations": len(rows),
+        "blocked": blocked,
         "rows": rows,
         "problems": problems,
     }
@@ -102,7 +119,8 @@ def render(report: dict[str, Any]) -> str:
         "# Себестоимость 45 шаблонных конфигураций — 2026-12-12",
         "",
         (f"Конфигураций: **{report['configurations']}**, проблем: "
-        f"**{len(report['problems'])}**."),
+        f"**{len(report['problems'])}**, заблокировано КП: "
+        f"**{report.get('blocked', 0)}**."),
         "",
         "| Шаблон | Конфигурация | Ш×В | Себестоимость | Наличка | Блокировки |",
         "|---|---|---|---|---|---|",
@@ -139,11 +157,12 @@ def main(argv: list[str] | None = None) -> int:
     json_path = Path(args.json)
     json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     logger.info(
-        "Конфигураций: %s; проблем: %s",
+        "Конфигураций: %s; проблем: %s; заблокировано: %s",
         report["configurations"],
         len(report["problems"]),
+        report.get("blocked", 0),
     )
-    return 0
+    return 1 if report["problems"] else 0
 
 
 if __name__ == "__main__":

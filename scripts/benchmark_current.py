@@ -258,6 +258,11 @@ def build_report() -> dict[str, Any]:
                 for case in pricing
                 if case["historical"]["errors"]["cost_price"] <= 0.01
             ),
+            "cost_model_within_10pct": sum(
+                1
+                for case in pricing
+                if case["historical"]["errors"]["cost_price"] <= 0.10
+            ),
             "standard_formula_sheets": len(standard),
             "standard_formula_books": len(accepted_books),
             "standard_formula_share": round(
@@ -394,8 +399,11 @@ def render(report: dict[str, Any]) -> str:
         "",
         (f"- Сумма строк книги сходится с её `СЕБЕСТОИМОСТЬ` в пределах 1 % на "
         f"**{pricing['cost_model_within_1pct']} из {pricing['cost_model']['count']}** "
-        f"листов (медиана {_pct(pricing['cost_model']['median'])}, "
-        f"максимум {_pct(pricing['cost_model']['max'])})."),
+        f"листов, в пределах 10 % — на "
+        f"**{pricing['cost_model_within_10pct']} из {pricing['cost_model']['count']}** "
+        f"(среднее {_pct(pricing['cost_model']['mean'])}, "
+        f"максимум {_pct(pricing['cost_model']['max'])}). Это допуск по "
+        "себестоимости: среднее ≤5 %, максимум ≤10 %."),
         (f"- Когорта с той же формулой, что воспроизведена: "
         f"**{pricing['standard_formula_sheets']} лист / "
         f"{pricing['standard_formula_books']} книг** "

@@ -72,6 +72,22 @@ def test_extract_sheet_reports_quantity_without_amount() -> None:
     assert line["amount_inferred"] is True
 
 
+def test_extract_sheet_keeps_unnamed_rows_with_amount() -> None:
+    """Строка без названия, но с суммой, — реальная позиция, а не мусор."""
+    rows = [
+        ("ЛДСП",),
+        (None, None, None, 2000, 6, 12000),
+        ("РАСЧЁТ СТОИМОСТИ",),
+        ("СЕБЕСТОИМОСТЬ", None, None, None, 12000),
+    ]
+    parsed = extract_sheet(rows)
+    line = parsed["lines"][0]
+    assert line["metric"] == "ldsp"
+    assert line["quantity"] == 6
+    assert line["amount"] == 12000
+    assert "без названия" in line["name"]
+
+
 def test_classify_line_prefers_name_over_section() -> None:
     # «Алюминиевый фасад» внутри соседнего раздела — фасад, не кромка.
     assert classify_line("АЛЮМИНИЕВЫЙ ФАСАД", "edge", "КРОМКА К ЛДСП") == "facade"

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12 18:54",
+  "generated_at": "2026-12-12 18:57",
   "dataset": {
     "pro100_projects": 51,
     "workbooks": 58,
@@ -65,28 +65,28 @@
   "edge_hinges": {
     "edge_geometry": {
       "count": 8,
-      "mean": 0.4256,
-      "median": 0.4761,
-      "max": 0.7769,
-      "p95": 0.7769
+      "mean": 0.4333,
+      "median": 0.4909,
+      "max": 0.7934,
+      "p95": 0.7934
     },
     "edge_geometry_16_18": {
       "count": 8,
-      "mean": 0.4209,
-      "median": 0.4698,
-      "max": 0.6109,
-      "p95": 0.6109
+      "mean": 0.4295,
+      "median": 0.4847,
+      "max": 0.6398,
+      "p95": 0.6398
     },
     "edge_all_panels": {
       "count": 8,
-      "mean": 0.4545,
-      "median": 0.3473,
-      "max": 1.1083,
-      "p95": 1.1083
+      "mean": 0.4561,
+      "median": 0.343,
+      "max": 1.0384,
+      "p95": 1.0384
     },
     "hinges_model": {
       "count": 7,
-      "mean": 0.2334,
+      "mean": 0.2412,
       "median": 0.275,
       "max": 0.5,
       "p95": 0.5
@@ -95,12 +95,13 @@
   "pricing": {
     "cost_model": {
       "count": 308,
-      "mean": 0.0027,
+      "mean": 0.0005,
       "median": 0.0,
-      "max": 0.1321,
+      "max": 0.0549,
       "p95": 0.0
     },
-    "cost_model_within_1pct": 294,
+    "cost_model_within_1pct": 305,
+    "cost_model_within_10pct": 308,
     "standard_formula_sheets": 41,
     "standard_formula_books": 16,
     "standard_formula_share": 0.2759,
@@ -204,22 +205,22 @@
     }
   ],
   "reconstruction": {
-    "accepted": 10,
-    "rejected": 22,
-    "accepted_share": 0.3125,
+    "accepted": 3,
+    "rejected": 29,
+    "accepted_share": 0.0938,
     "error": {
-      "count": 9,
-      "mean": 1.0831,
+      "count": 2,
+      "mean": 0.8925,
       "median": 0.8925,
-      "max": 2.5989,
-      "p95": 2.5989
+      "max": 0.8925,
+      "p95": 0.8925
     }
   },
   "engine_latency": {
     "iterations": 20,
     "median": 0.002,
-    "p95": 0.003,
-    "max": 0.51,
+    "p95": 0.005,
+    "max": 0.551,
     "target_seconds": 120.0,
     "within_target": true
   }

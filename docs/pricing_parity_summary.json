@@ -2,9 +2,9 @@
   "sheets": 308,
   "cost_model": {
     "count": 308,
-    "mean": 0.0027,
+    "mean": 0.0005,
     "median": 0.0,
-    "max": 0.1321,
+    "max": 0.0549,
     "p95": 0.0
   },
   "historical_cash": {
@@ -23,7 +23,7 @@
   },
   "current_vs_historical_cash_delta": {
     "count": 308,
-    "mean": -0.0255,
+    "mean": -0.0235,
     "median": -0.0018,
     "max": 0.5442,
     "p95": 0.0224
@@ -70,7 +70,7 @@
     "0.40": 37,
     "0.50": 7
   },
-  "cost_model_exact_within_1pct": 294,
+  "cost_model_exact_within_1pct": 305,
   "historical_cash_within_1pct": 41,
   "note": "history_cash сравнивает воспроизведённую историческую формулу с книгой; current_vs_historical — дельта утверждённой политики 35 %/×1,10/15 %. price_list_vs_manager — отношение нашего прайса к цене строки менеджера, это разница прайс-листов, а не ошибка формулы."
 }

@@ -186,11 +186,16 @@ def extract_sheet(rows: list[tuple]) -> dict[str, Any] | None:
     for row in rows[:block_at]:
         values = _row_values(row)
         name = normalize(values[0])
-        if not name:
-            continue
         price = _number(values[3])
         quantity = _number(values[4])
         amount = _number(values[5])
+        # Строка без названия, но с ценой/количеством/суммой — это реальная
+        # позиция (например, «панели» вписали числами без подписи). Раньше она
+        # молча выпадала, и себестоимость книги не сходилась.
+        if not name:
+            if price is None and quantity is None and amount is None:
+                continue
+            name = f"{section} (без названия)" if section else "без названия"
         # Заголовок раздела: есть название, нет цены/количества/суммы.
         if price is None and quantity is None and amount is None:
             section = name
@@ -202,10 +207,16 @@ def extract_sheet(rows: list[tuple]) -> dict[str, Any] | None:
             continue
         metric = classify_line(name, top, section)
         if quantity is None:
-            if amount is None or price in (None, 0):
+            if amount is None:
                 unparsed.append({"name": name[:120], "reason": "нет количества"})
                 continue
-            quantity = round(amount / price, 4)
+            if price in (None, 0):
+                # Сумма есть, а цена/количество не заполнены: считаем позицию
+                # как 1 шт по сумме, иначе себестоимость книги не сойдётся.
+                quantity = 1.0
+                price = amount
+            else:
+                quantity = round(amount / price, 4)
         inferred = False
         if amount is None:
             if price is None:

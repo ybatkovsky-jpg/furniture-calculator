@@ -65,6 +65,28 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    templates = data.get("templates") or {}
+    templates_ok = (
+        int(templates.get("templates") or 0) >= 15
+        and int(templates.get("configurations") or 0) >= 45
+        and not (templates.get("problems") or [])
+    )
+    checks.append(
+        {
+            "id": "templates_45",
+            "title": "45 технологических конфигураций (3 × 15)",
+            "ok": templates_ok,
+            "details": {
+                "templates": templates.get("templates"),
+                "configurations": templates.get("configurations"),
+                "problems": len(templates.get("problems") or []),
+            },
+            "blocker": None
+            if templates_ok
+            else "меньше 15 шаблонов/45 конфигураций или есть проблемы",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -251,12 +273,14 @@ def collect() -> dict[str, Any]:
     recognition = _load(Path("temp") / "vlm_repeatability.json") or []
     reconstruction = _load(Path("docs") / "reconstruction_cost_summary.json") or {}
     dataset = _load(Path("tests") / "fixtures" / "reference_dataset.json") or {}
+    templates = _load(Path("temp") / "template_core.json") or {}
     design = _load(Path("temp") / "e2e_price_design.json") or {}
     return {
         "reference_dataset": {
             **(dataset.get("counts") or {}),
             "total": (dataset.get("counts") or {}).get("total"),
         },
+        "templates": templates,
         "parser": parser,
         "pricing": pricing,
         "recognition": recognition,

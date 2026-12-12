@@ -13,6 +13,11 @@ def _passing_data() -> dict:
             "level_B": 10,
             "level_C": 12,
         },
+        "templates": {
+            "templates": 15,
+            "configurations": 45,
+            "problems": [],
+        },
         "parser": {
             "ok": True,
             "pieces": 6748,
@@ -99,5 +104,12 @@ def test_small_reference_dataset_blocks() -> None:
 def test_design_price_over_tolerance_blocks() -> None:
     data = _passing_data()
     data["design"]["cash_error"] = {"count": 6, "mean": 0.59, "max": 0.62}
+    report = evaluate(data)
+    assert report["ok"] is False
+
+
+def test_template_problem_blocks() -> None:
+    data = _passing_data()
+    data["templates"]["problems"] = ["x: без кромки"]
     report = evaluate(data)
     assert report["ok"] is False

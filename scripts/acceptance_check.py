@@ -380,6 +380,12 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
 
     blockers = [check["blocker"] for check in checks if not check["ok"]]
     auto_blockers = {"recognition_doors", "end_to_end_design", "reconstruction_cost"}
+    semi_ok = not any(
+        check["id"] not in auto_blockers and not check["ok"] for check in checks
+    ) and bool((data.get("semi_auto") or {}).get("targets", {}).get("exports_ok"))
+    auto_ok = not any(
+        check["id"] != "semi_auto_design" and not check["ok"] for check in checks
+    )
     return {
         "ok": not blockers,
         "checks": checks,
@@ -387,12 +393,12 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         "modes": {
             "semi_auto": {
                 "ok": semi_ok,
-                "criteria": ["semi_auto_design"],
+                "criteria": [
+                    check["id"] for check in checks if check["id"] not in auto_blockers
+                ],
             },
             "auto": {
-                "ok": not any(
-                    check["id"] in auto_blockers and not check["ok"] for check in checks
-                ),
+                "ok": auto_ok,
                 "criteria": sorted(auto_blockers),
             },
         },
@@ -465,6 +471,7 @@ def collect() -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Исполняемая приёмка")
     parser.add_argument("--out", default="temp/acceptance_check.json")
+    parser.add_argument("--mode", choices=("all", "auto", "semi"), default="all")
     args = parser.parse_args(argv)
 
     data = collect()
@@ -476,6 +483,10 @@ def main(argv: list[str] | None = None) -> int:
         encoding="utf-8",
     )
     print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.mode == "semi":
+        return 0 if report["modes"]["semi_auto"]["ok"] else 2
+    if args.mode == "auto":
+        return 0 if report["modes"]["auto"]["ok"] else 2
     return 0 if report["ok"] else 2
 
 

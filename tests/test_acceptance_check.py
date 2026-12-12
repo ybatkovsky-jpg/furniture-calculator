@@ -159,6 +159,13 @@ def test_template_zero_cost_blocks() -> None:
     assert report["ok"] is False
 
 
+def test_semi_mode_requires_exports() -> None:
+    data = _passing_data()
+    data["semi_auto"]["targets"]["exports_ok"] = False
+    report = evaluate(data)
+    assert report["modes"]["semi_auto"]["ok"] is False
+
+
 def test_technological_error_blocks() -> None:
     data = _passing_data()
     data["technological"]["products"][0]["error"] = 0.2

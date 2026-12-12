@@ -53,6 +53,16 @@ def _item(item_id: int, name: str, price: float, unit: str = "шт", **extra) ->
 
 
 def catalog() -> dict[str, list[dict]]:
+    """Реальный базовый каталог; синтетика — только если БД недоступна."""
+    try:
+        from app.services.kp_variants import _catalog
+
+        return _catalog()
+    except Exception:  # noqa: BLE001 — офлайн-режим для CI
+        return _synthetic_catalog()
+
+
+def _synthetic_catalog() -> dict[str, list[dict]]:
     return {
         "ldsp": [
             _item(1, "ТОМЛЕСДРЕВ белый", 3600, "лист"),

@@ -39,15 +39,7 @@ def deduplicate_modules(
                 continue
             if abs(kept.width - module.width) > 2 or abs(kept.height - module.height) > 2:
                 continue
-            # Один и тот же элемент на двух проекциях: совпадают X и ширина,
-            # но Y отличается (вид сбоку/спереди). Это дубль, а не два модуля.
-            same_column = (
-                kept.bbox
-                and module.bbox
-                and abs(float(kept.bbox.get("x") or 0) - float(module.bbox.get("x") or 0)) <= 2
-                and abs(float(kept.bbox.get("w") or 0) - float(module.bbox.get("w") or 0)) <= 2
-            )
-            if same_column or _iou(kept.bbox or {}, module.bbox or {}) >= threshold:
+            if _iou(kept.bbox or {}, module.bbox or {}) >= threshold:
                 duplicate = kept
                 break
         if duplicate is None:

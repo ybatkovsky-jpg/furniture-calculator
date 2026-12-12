@@ -283,6 +283,64 @@ async def catalog_problems() -> JSONResponse:
     )
 
 
+@app.get("/confirmation/{quote_id}", response_class=HTMLResponse)
+async def confirmation_page(quote_id: str) -> HTMLResponse:
+    """P2: подтверждение распознанной конструкции менеджером."""
+    data = await _get_quote(quote_id)
+    if not data:
+        raise HTTPException(404, "Расчёт не найден")
+    modules = data.get("modules") or []
+    payload = json.dumps(modules, ensure_ascii=False).replace("</", "<\\/")
+    rows = []
+    for index, module in enumerate(modules):
+        facades = module.get("facades") or {}
+        drawers = module.get("drawers") or {}
+        rows.append(
+            f"<tr><td>{index + 1}</td><td>{module.get('type')}</td>"
+            f"<td><input id='w{index}' type='number' value='{module.get('width', 0)}'></td>"
+            f"<td><input id='d{index}' type='number' value='{module.get('depth', 0)}'></td>"
+            f"<td><input id='h{index}' type='number' value='{module.get('height', 0)}'></td>"
+            f"<td><input id='doors{index}' type='number' value='{facades.get('count', 0)}'></td>"
+            f"<td><input id='drawers{index}' type='number' value='{drawers.get('count', 0)}'></td></tr>"
+        )
+    html = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<title>Подтверждение конструкции</title>
+<style>body{{font-family:Arial;margin:24px}}table{{border-collapse:collapse}}
+td,th{{border:1px solid #999;padding:6px}}input{{width:80px}}</style></head><body>
+<h1>Подтверждение конструкции</h1>
+<p>Проверьте габариты, двери и ящики. После сохранения пересчитываются
+деталировка, себестоимость и три КП.</p>
+<table><thead><tr><th>#</th><th>Тип</th><th>Ширина, мм</th><th>Глубина, мм</th>
+<th>Высота, мм</th><th>Двери</th><th>Ящики</th></tr></thead><tbody>
+{''.join(rows)}
+</tbody></table>
+<p><button onclick="recalc()">Пересчитать</button></p>
+<pre id="result"></pre>
+<script id="mods" type="application/json">{payload}</script>
+<script>
+const QUOTE = {json.dumps(quote_id)};
+const modules = JSON.parse(document.getElementById('mods').textContent);
+async function recalc() {{
+  modules.forEach((m, i) => {{
+    m.width = Number(document.getElementById('w'+i).value);
+    m.depth = Number(document.getElementById('d'+i).value);
+    m.height = Number(document.getElementById('h'+i).value);
+    m.facades = Object.assign({{}}, m.facades || {{}}, {{count: Number(document.getElementById('doors'+i).value)}});
+    m.drawers = Object.assign({{}}, m.drawers || {{}}, {{count: Number(document.getElementById('drawers'+i).value)}});
+  }});
+  const response = await fetch('/api/recalc/' + QUOTE, {{
+    method: 'POST', headers: {{'Content-Type': 'application/json'}},
+    body: JSON.stringify({{modules}})
+  }});
+  const data = await response.json();
+  document.getElementById('result').textContent = response.ok
+    ? 'Себестоимость: ' + data.totals.cost_price + ' ₽, наличка: ' + data.totals.final_cash + ' ₽'
+    : 'Ошибка: ' + (data.detail || response.status);
+}}
+</script></body></html>"""
+    return HTMLResponse(html)
+
+
 @app.get("/api/catalog/matches")
 async def catalog_matches() -> JSONResponse:
     """Сохранённые подтверждённые соответствия."""

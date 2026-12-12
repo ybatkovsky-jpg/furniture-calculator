@@ -84,7 +84,7 @@ def test_projection_duplicate_is_merged() -> None:
     assert result[0].quantity == 2
 
 
-def test_same_column_on_two_projections_is_merged() -> None:
+def test_same_column_on_two_projections_is_not_deleted_by_x_alone() -> None:
     front = RecognizedModule(
         type="penal",
         width=250,
@@ -102,8 +102,7 @@ def test_same_column_on_two_projections_is_merged() -> None:
         bbox={"x": 37, "y": 23, "w": 5, "h": 22, "complete": True},
     )
     result = deduplicate_modules([front, side])
-    assert len(result) == 1
-    assert result[0].quantity == 2
+    assert len(result) == 2
 
 
 def test_template_selection_matches_filling() -> None:

@@ -32,6 +32,12 @@ def _field(facade: Any, name: str, default: float = 0.0) -> float:
     return float(getattr(facade, name, default) or default)
 
 
+def _zone(facade: Any) -> str:
+    if isinstance(facade, dict):
+        return str(facade.get("zone") or "lower")
+    return str(getattr(facade, "zone", "lower") or "lower")
+
+
 def split_clusters(facades: list[Any], gap_pct: float = GAP_PCT) -> list[list[Any]]:
     """Разбить фасады на группы по горизонтальным разрывам."""
     if not facades:
@@ -64,6 +70,11 @@ def select_main_projection(
 
     widths = [sum(_field(f, "width_mm") for f in cluster) for cluster in clusters]
     info["widths_mm"] = [round(width) for width in widths]
+    from collections import Counter
+
+    info["cluster_zones"] = [
+        dict(Counter(str(_zone(f)) for f in cluster)) for cluster in clusters
+    ]
 
     total = float(total_width_mm or 0)
     if total > 0:
@@ -82,6 +93,14 @@ def select_main_projection(
         info["reason"] = "габарит неизвестен — взята самая широкая проекция"
 
     info["chosen"] = best
+    info["dropped_zones"] = {
+        zone: sum(
+            counts.get(zone, 0)
+            for index, counts in enumerate(info["cluster_zones"])
+            if index != best
+        )
+        for zone in {z for counts in info["cluster_zones"] for z in counts}
+    }
     return clusters[best], info
 
 

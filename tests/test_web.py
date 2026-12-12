@@ -624,6 +624,14 @@ def test_recalc_preserves_bbox_construction_and_template(monkeypatch) -> None:
     assert saved["assumptions"] == ["полки приняты"]
 
 
+def test_confirmation_page_renders_modules(monkeypatch) -> None:
+    quote = _prepare_quote(monkeypatch)
+    response = client.get(f"/confirmation/{quote}")
+    assert response.status_code == 200
+    assert "Подтверждение конструкции" in response.text
+    assert "Пересчитать" in response.text
+
+
 def test_recalc_unknown_quote_returns_404() -> None:
     response = client.post("/api/recalc/нет-такого", json={"modules": []})
     assert response.status_code == 404

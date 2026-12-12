@@ -83,6 +83,13 @@ class PdfImporter(BaseProjectImporter):
             page_count = document.page_count
             if page_count <= 0:
                 raise ImportValidationError(f"В PDF «{source.name}» нет страниц")
+            # SEC-09: жёсткий предел страниц. Раньше константа была объявлена,
+            # но не применялась: PDF на 50 МБ мог создать тысячи страниц.
+            if page_count > MAX_RENDERED_PAGES:
+                raise ImportValidationError(
+                    f"В PDF «{source.name}» {page_count} страниц — больше лимита "
+                    f"{MAX_RENDERED_PAGES}. Разделите альбом на части."
+                )
 
             metadata = {
                 "page_count": page_count,

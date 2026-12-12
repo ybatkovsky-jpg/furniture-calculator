@@ -95,6 +95,18 @@ def test_pdf_is_split_into_pages(tmp_path: Path) -> None:
     assert service.ensure_page_image(project.project_id, 0).image_path == page.image_path
 
 
+def test_pdf_over_page_limit_is_rejected(tmp_path: Path) -> None:
+    """SEC-09: предел страниц применяется, а не просто объявлен."""
+    from app.services.importing.pdf_importer import MAX_RENDERED_PAGES
+
+    source = _pdf(tmp_path / "огромный.pdf", pages=MAX_RENDERED_PAGES + 1)
+
+    with pytest.raises(ImportValidationError) as error:
+        run(ProjectImportService(tmp_path / "projects").import_project(source))
+
+    assert "лимита" in str(error.value)
+
+
 def test_corrupt_pdf_has_readable_error(tmp_path: Path) -> None:
     source = tmp_path / "битый.pdf"
     source.write_bytes(b"not a pdf at all")

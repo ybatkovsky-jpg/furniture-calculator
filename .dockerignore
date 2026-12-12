@@ -30,3 +30,19 @@ scripts/dev/
 # Документы и артефакты
 *.docx
 *.md
+
+# Production readiness: клиентские данные и разовые артефакты не в образ.
+Olga_project/
+KP/
+_audit_work/
+audit_tmp/
+docs/
+.session/
+.kilo/
+.zcode/
+*.xlsx
+*.docx
+*.jpg
+*.jpeg
+*.png
+!assets/*.png

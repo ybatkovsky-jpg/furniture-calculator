@@ -17,9 +17,23 @@ RUN apt-get update \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY --chown=appuser:appuser . .
+# Allowlist вместо `COPY . .`: клиентские проекты, КП, выгрузки и документы
+# не должны попадать в слои образа даже если .dockerignore забыли обновить.
+COPY --chown=appuser:appuser app ./app
+COPY --chown=appuser:appuser alembic ./alembic
+COPY --chown=appuser:appuser alembic.ini ./
+COPY --chown=appuser:appuser prompts ./prompts
+COPY --chown=appuser:appuser templates ./templates
+COPY --chown=appuser:appuser assets ./assets
+RUN mkdir -p /app/data /app/temp /app/output \
+    && chown -R appuser:appuser /app/data /app/temp /app/output
 
 USER appuser
+
+# Smoke-check образа: у бота нет HTTP-эндпоинта, поэтому проверяем, что пакет
+# импортируется с прод-конфигурацией (падает при некорректном ENV).
+HEALTHCHECK --interval=60s --timeout=15s --retries=3 \
+    CMD python -c "import app.main" || exit 1
 
 # Точка входа — Telegram-бот (polling). HTTP-сервера в приложении нет,
 # поэтому uvicorn здесь не используется (P1-12).

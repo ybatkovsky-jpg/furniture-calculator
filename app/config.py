@@ -234,6 +234,15 @@ class Settings(BaseSettings):
     # Настройки компании для КП
     # Если задан, API веб-менеджера требует заголовок X-Manager-Token.
     web_manager_token: str = Field(default="", description="Токен веб-менеджера")
+    # Защита от исчерпания бюджета VLM и памяти веб-процесса.
+    web_recognition_rate_limit: int = Field(
+        default=20,
+        description="Сколько распознаваний в минуту разрешено одному клиенту",
+    )
+    web_quotes_cache_limit: int = Field(
+        default=200,
+        description="Сколько снимков расчётов держать в памяти процесса",
+    )
     company_name: str = "Мебельная Компания"
     company_address: str = "г. Хабаровск, ул. Дикопольцева, 7а"
     company_phone: str = "+7 999 256 3879"
@@ -258,7 +267,9 @@ def mask_database_url(url: str) -> str:
 
         return make_url(str(url or "")).render_as_string(hide_password=True)
     except Exception:  # noqa: BLE001 — маскировка не должна ронять старт
-        return str(url or "")
+        # SEC-14: при ошибке разбора НЕ возвращаем исходный URL: в нём может
+        # быть пароль, а эта строка попадает в лог. Лучше потерять адрес.
+        return "<db url: не разобран, скрыт>"
 
 
 settings = Settings()

@@ -17,8 +17,10 @@ import logging
 import shutil
 import sqlite3
 import uuid
+from contextlib import asynccontextmanager
 from datetime import date, timedelta
 from pathlib import Path
+from time import monotonic
 from typing import Any
 
 from fastapi import Body, FastAPI, File, Form, HTTPException, Request, UploadFile
@@ -91,7 +93,32 @@ async def _get_quote(quote_id: str) -> dict[str, Any] | None:
 
 async def _put_quote(quote_id: str, data: dict[str, Any]) -> None:
     QUOTES[quote_id] = data
+    # SEC-06: ограниченный кэш. Без него долгоживущий процесс копил снимки
+    # всех расчётов; из БД они читаются заново при необходимости.
+    limit = max(1, int(settings.web_quotes_cache_limit))
+    while len(QUOTES) > limit:
+        QUOTES.pop(next(iter(QUOTES)))
     await save_web_quote(quote_id, data)
+
+
+_RECENT_RECOGNITIONS: dict[str, list[float]] = {}
+
+
+def _check_recognition_rate(request: Request | None) -> None:
+    """Простое окно в минуту на клиента: распознавание стоит денег."""
+    limit = max(1, int(settings.web_recognition_rate_limit))
+    client = "local"
+    if request is not None and request.client is not None:
+        client = request.client.host or "local"
+    now = monotonic()
+    bucket = [stamp for stamp in _RECENT_RECOGNITIONS.get(client, []) if now - stamp < 60]
+    if len(bucket) >= limit:
+        raise HTTPException(
+            429,
+            f"Слишком много распознаваний: не более {limit} в минуту",
+        )
+    bucket.append(now)
+    _RECENT_RECOGNITIONS[client] = bucket
 
 
 def _price_catalog_snapshot() -> PriceCatalog:
@@ -147,9 +174,6 @@ TYPE_LABELS = {
     "corner": "Угловой",
 }
 
-app = FastAPI(title="ПРО МЕБЕЛЬ — расчёт", docs_url=None, redoc_url=None)
-
-
 def validate_web_startup() -> None:
     """Fail-closed: в prod веб без токена не запускается.
 
@@ -164,9 +188,18 @@ def validate_web_startup() -> None:
         )
 
 
-@app.on_event("startup")
-async def _startup_checks() -> None:
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
     validate_web_startup()
+    yield
+
+
+app = FastAPI(
+    title="ПРО МЕБЕЛЬ — расчёт",
+    docs_url=None,
+    redoc_url=None,
+    lifespan=lifespan,
+)
 
 
 @app.middleware("http")
@@ -433,7 +466,11 @@ async def update_project_page(
 ) -> JSONResponse:
     """Назначить странице помещение и проекцию (модель B)."""
     service = ProjectImportService(PROJECTS_DIR)
-    project = service.store.load(project_id)
+    try:
+        project = service.store.load(project_id)
+    except ProjectImportError as exc:
+        # SEC-17: битый id — это 404, а не 500 со stacktrace.
+        raise HTTPException(404, "Проект не найден") from exc
     if project is None:
         raise HTTPException(404, "Проект не найден")
     if page_index < 0 or page_index >= len(project.pages):
@@ -608,9 +645,11 @@ async def _analyze_image_path(
 @app.post("/api/projects/{project_id}/analyze")
 async def analyze_project_page(
     project_id: str,
+    request: Request,
     payload: dict = Body(default={}),  # noqa: B008
 ) -> JSONResponse:
     """Распознать выбранную страницу импортированного проекта."""
+    _check_recognition_rate(request)
     service = ProjectImportService(PROJECTS_DIR)
     project = service.store.load(project_id)
     if project is None:
@@ -645,8 +684,9 @@ async def analyze_project_page(
 
 
 @app.post("/api/analyze")
-async def analyze(file: UploadFile = File(...)) -> JSONResponse:  # noqa: B008
+async def analyze(request: Request, file: UploadFile = File(...)) -> JSONResponse:  # noqa: B008
     """Принять изображение, распознать состав и посчитать смету (старый путь)."""
+    _check_recognition_rate(request)
     suffix = Path(file.filename or "upload.jpg").suffix.lower() or ".jpg"
     if suffix not in {".jpg", ".jpeg", ".png", ".webp", ".bmp"}:
         raise HTTPException(400, "Поддерживаются изображения: JPG, PNG, WEBP, BMP")
@@ -762,7 +802,7 @@ async def excel(quote_id: str) -> FileResponse:
         raise HTTPException(404, "Расчёт не найден — распознайте заново")
     quote = data["quote"]
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    output = OUT_DIR / f"расчёт-{quote_id[:8]}.xlsx"
+    output = OUT_DIR / f"расчёт-{quote_id}.xlsx"
     fill_template_from_quote(quote, str(TEMPLATE), str(output))
     return FileResponse(
         output,
@@ -835,7 +875,7 @@ async def kp_docx(
 
     gallery: list[str] = []
     if images:
-        images_dir = OUT_DIR / f"images-{quote_id[:8]}"
+        images_dir = OUT_DIR / f"images-{quote_id}"
         images_dir.mkdir(parents=True, exist_ok=True)
         for index, upload in enumerate(images[:6], start=1):
             suffix = Path(upload.filename or "photo.jpg").suffix.lower()
@@ -879,7 +919,7 @@ async def kp_docx(
     )
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    output = OUT_DIR / f"КП-{quote_id[:8]}.docx"
+    output = OUT_DIR / f"КП-{quote_id}.docx"
     output.write_bytes(document)
     return FileResponse(
         output,
@@ -1002,7 +1042,7 @@ async def kp_pdf(
 
     gallery: list[str] = []
     if images:
-        images_dir = OUT_DIR / f"pdf-images-{quote_id[:8]}"
+        images_dir = OUT_DIR / f"pdf-images-{quote_id}"
         images_dir.mkdir(parents=True, exist_ok=True)
         for index, upload in enumerate(images[:6], start=1):
             suffix = Path(upload.filename or "photo.jpg").suffix.lower()
@@ -1025,7 +1065,7 @@ async def kp_pdf(
         options_text.append("Наполнение: сушка, лоток, поддон")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    output = OUT_DIR / f"КП-{quote_id[:8]}.pdf"
+    output = OUT_DIR / f"КП-{quote_id}.pdf"
     build_kp_pdf(
         output,
         client=str(payload_data.get("client") or ""),

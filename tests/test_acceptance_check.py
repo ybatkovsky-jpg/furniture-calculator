@@ -47,6 +47,14 @@ def _passing_data() -> dict:
             "error_to_C": 2.12,
             "can_issue_kp": True,
         },
+        "performance": {
+            "median_seconds": 73.0,
+            "max_seconds": 177.3,
+            "target_seconds": 120,
+            "median_ok": True,
+            "count": 5,
+            "manager_intervention": {"share": 1.0},
+        },
         "dataset_mapping": {"projects": 51, "books": 76, "matched": 36},
         "variants": {
             "checks": {

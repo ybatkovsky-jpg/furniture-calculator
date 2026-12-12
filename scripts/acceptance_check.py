@@ -276,6 +276,27 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    performance = data.get("performance") or {}
+    performance_ok = (
+        bool(performance.get("median_ok")) and int(performance.get("count") or 0) >= 5
+    )
+    checks.append(
+        {
+            "id": "processing_time",
+            "title": "Время автоматической обработки и доля вмешательства",
+            "ok": performance_ok,
+            "details": {
+                "median_seconds": performance.get("median_seconds"),
+                "max_seconds": performance.get("max_seconds"),
+                "target_seconds": performance.get("target_seconds"),
+                "manager_share": (performance.get("manager_intervention") or {}).get("share"),
+            },
+            "blocker": None
+            if performance_ok
+            else "Медиана обработки >120 с или нет измерений",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -489,6 +510,7 @@ def collect() -> dict[str, Any]:
     nesting = _load(Path("temp") / "nesting_benchmark.json") or {}
     led = _load(Path("temp") / "led_compatibility.json") or {}
     auto_standard = _load(Path("temp") / "auto_standard.json") or {}
+    performance = _load(Path("temp") / "performance.json") or {}
     dataset_rows = _load(Path("temp") / "dataset_map.json") or []
     book_rows = _load(Path("temp") / "manager_workbooks.json") or []
     inventory = _load(Path("docs") / "dataset_inventory_summary.json") or {}
@@ -516,6 +538,7 @@ def collect() -> dict[str, Any]:
         "nesting": nesting,
         "led": led,
         "auto_standard": auto_standard,
+        "performance": performance,
         "dataset_mapping": dataset_mapping,
         "parser": parser,
         "pricing": pricing,

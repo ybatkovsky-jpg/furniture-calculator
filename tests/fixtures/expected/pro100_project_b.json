@@ -3,7 +3,7 @@
   "source": "реальная выгрузка ПРО100 «Список деталей»",
   "approval": "входные данные реальные; BOM, раскрой и цена требуют подтверждения технолога",
   "details_count": 205,
-  "panels_count": 172,
+  "panels_count": 176,
   "first_detail": {
     "width_mm": 300,
     "height_mm": 300,

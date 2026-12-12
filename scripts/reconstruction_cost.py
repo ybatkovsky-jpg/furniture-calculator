@@ -224,6 +224,9 @@ def analyze(
         project = projects.get(row["project"])
         if not matched or not project:
             continue
+        if not project.get("unique", True):
+            # Идентичная деталировка уже учтена в статистике один раз.
+            continue
         book = books_by_name.get(matched["book"])
         if not book:
             continue

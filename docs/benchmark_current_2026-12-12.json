@@ -1,7 +1,14 @@
 {
-  "generated_at": "2026-12-12 18:57",
+  "generated_at": "2026-12-12 19:08",
   "dataset": {
     "pro100_projects": 51,
+    "unique_projects": 47,
+    "duplicate_projects": 4,
+    "pieces": 6748,
+    "area_m2": 1932.965444,
+    "unique_pieces": 6402,
+    "unique_area_m2": 1776.062613,
+    "verify_ok": true,
     "workbooks": 58,
     "workbooks_with_cost_block": 64,
     "intervention_books": 42,
@@ -9,7 +16,7 @@
     "sheets_with_cost_block": 308,
     "source_files": 454,
     "projects_with_source": 50,
-    "matched_with_manager_ldsp": 35,
+    "matched_with_manager_ldsp": 34,
     "strong_pairs": 8
   },
   "quantity_methods": {
@@ -79,10 +86,10 @@
     },
     "edge_all_panels": {
       "count": 8,
-      "mean": 0.4561,
-      "median": 0.343,
-      "max": 1.0384,
-      "p95": 1.0384
+      "mean": 0.4605,
+      "median": 0.3449,
+      "max": 1.072,
+      "p95": 1.072
     },
     "hinges_model": {
       "count": 7,
@@ -154,6 +161,13 @@
       "max": 0.0151,
       "p95": 0.0151
     },
+    "cost_error": {
+      "count": 10,
+      "mean": 0.0,
+      "median": 0.0,
+      "max": 0.0,
+      "p95": 0.0
+    },
     "standard_sheets": 2,
     "standard_delta": {
       "count": 2,
@@ -206,8 +220,8 @@
   ],
   "reconstruction": {
     "accepted": 3,
-    "rejected": 29,
-    "accepted_share": 0.0938,
+    "rejected": 28,
+    "accepted_share": 0.0968,
     "error": {
       "count": 2,
       "mean": 0.8925,
@@ -219,8 +233,8 @@
   "engine_latency": {
     "iterations": 20,
     "median": 0.002,
-    "p95": 0.005,
-    "max": 0.551,
+    "p95": 0.006,
+    "max": 0.776,
     "target_seconds": 120.0,
     "within_target": true
   }

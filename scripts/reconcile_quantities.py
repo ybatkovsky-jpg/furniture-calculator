@@ -93,8 +93,8 @@ def board_parts(details_path: Path) -> list[Part]:
                 module_id="pro100",
                 name=str(row.get("name") or f"panel_{index}"),
                 material=material or "ЛДСП",
-                width_mm=int(round(float(row["width_mm"]))),
-                height_mm=int(round(float(row["height_mm"]))),
+                width_mm=round(float(row["width_mm"])),
+                height_mm=round(float(row["height_mm"])),
                 thickness_mm=16.0,
                 quantity=int(row["quantity"]),
                 grain_direction=(
@@ -195,6 +195,8 @@ def reconcile_project(row: dict[str, Any], project: dict[str, Any]) -> dict[str,
 
     return {
         "project": project["folder"],
+        "duplicate": not bool(project.get("unique", True)),
+        "duplicate_of": project.get("duplicate_of"),
         "confidence": row["confidence"],
         "book": matched.get("book"),
         "sheet": matched.get("sheet"),
@@ -248,6 +250,11 @@ def reconcile_project(row: dict[str, Any], project: dict[str, Any]) -> dict[str,
 
 
 def summarize(cases: list[dict[str, Any]]) -> dict[str, Any]:
+    # Одинаковые деталировки не должны попадать в статистику дважды.
+    unique_cases = [case for case in cases if not case.get("duplicate")]
+    duplicate_cases = len(cases) - len(unique_cases)
+    cases = unique_cases
+
     def errors(key: str) -> list[float]:
         return [
             case["errors"][key]
@@ -257,6 +264,7 @@ def summarize(cases: list[dict[str, Any]]) -> dict[str, Any]:
 
     return {
         "cases": len(cases),
+        "duplicate_cases_excluded": duplicate_cases,
         "verified_or_high": sum(
             1 for case in cases if case["confidence"] in ("verified", "high")
         ),

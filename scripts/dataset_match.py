@@ -273,6 +273,8 @@ def build_map(
                 "project": folder,
                 "source": str(source) if source else None,
                 "source_dir": str(source.parent) if source else None,
+                "duplicate": not bool(project.get("unique", True)),
+                "duplicate_of": project.get("duplicate_of"),
                 "confidence": confidence,
                 "matched": matched,
                 "alternatives": [
@@ -294,14 +296,22 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     )
     return {
         "projects": len(rows),
+        "unique_projects": sum(1 for row in rows if not row["duplicate"]),
+        "duplicate_projects": sum(1 for row in rows if row["duplicate"]),
         "with_source_path": sum(1 for row in rows if row["source"]),
         "confidence": dict(counts),
         "matched_with_manager_ldsp": with_manager,
+        "matched_unique_with_manager_ldsp": sum(
+            1
+            for row in rows
+            if not row["duplicate"]
+            and (row.get("matched") or {}).get("manager", {}).get("ldsp")
+        ),
         "with_alternatives": sum(1 for row in rows if row["alternatives"]),
         "note": (
             "Пары с confidence=verified подтверждены человеком; high/medium/low — "
             "автосопоставление по каталогу .sto, комнате и бренду. Числа приёмки "
-            "считаются только по verified."
+            "считаются только по verified и без дублей деталировки."
         ),
     }
 

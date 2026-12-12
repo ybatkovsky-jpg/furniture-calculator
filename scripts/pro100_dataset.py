@@ -82,7 +82,11 @@ def _add(bucket: dict[str, float], width: float, height: float, quantity: float)
 
 
 def _round_bucket(bucket: dict[str, float]) -> dict[str, float]:
-    return {key: round(value, 3) for key, value in bucket.items()}
+    return {
+        "area_m2": round(bucket["area_m2"], 6),
+        "pieces": round(bucket["pieces"], 3),
+        "perimeter_m": round(bucket["perimeter_m"], 3),
+    }
 
 
 def parse_materials(path: Path) -> list[dict[str, Any]]:
@@ -231,20 +235,40 @@ def scan(root: Path) -> list[dict[str, Any]]:
         summary = summarize_project(details.parent)
         if summary:
             projects.append(summary)
+
+    # Одинаковые деталировки — это копии/ревизии, а не независимые проекты.
+    # Для статистики берём по одной на sha256, но в манифесте оставляем все.
+    seen: dict[str, str] = {}
+    for project in projects:
+        digest = project["details_sha256"]
+        if digest in seen:
+            project["unique"] = False
+            project["duplicate_of"] = seen[digest]
+        else:
+            seen[digest] = project["folder"]
+            project["unique"] = True
     return projects
 
 
 def summarize(projects: list[dict[str, Any]]) -> dict[str, Any]:
     with_panels = [p for p in projects if p["panel_rows"]]
+    unique = [p for p in projects if p.get("unique")]
     return {
         "projects": len(projects),
+        "unique_projects": len(unique),
+        "duplicate_projects": len(projects) - len(unique),
         "with_panels": len(with_panels),
         "with_hinges_model": sum(1 for p in projects if p["hinges_model"]),
         "with_drawer_systems": sum(1 for p in projects if p["drawer_systems_model"]),
         "panels": sum(p["panel_rows"] for p in projects),
         "pieces": int(sum(p["total"]["pieces"] for p in projects)),
-        "area_m2": round(sum(p["total"]["area_m2"] for p in projects), 3),
+        "area_m2": round(sum(p["total"]["area_m2"] for p in projects), 6),
         "perimeter_m": round(sum(p["total"]["perimeter_m"] for p in projects), 3),
+        "unique_pieces": int(sum(p["total"]["pieces"] for p in unique)),
+        "unique_area_m2": round(sum(p["total"]["area_m2"] for p in unique), 6),
+        "unique_perimeter_m": round(
+            sum(p["total"]["perimeter_m"] for p in unique), 3
+        ),
         "thicknesses": dict(
             Counter(t for p in projects for t in p["by_thickness"]).most_common()
         ),

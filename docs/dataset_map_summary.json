@@ -1,5 +1,7 @@
 {
   "projects": 51,
+  "unique_projects": 47,
+  "duplicate_projects": 4,
   "with_source_path": 50,
   "confidence": {
     "low": 26,
@@ -8,6 +10,7 @@
     "high": 1
   },
   "matched_with_manager_ldsp": 35,
+  "matched_unique_with_manager_ldsp": 34,
   "with_alternatives": 16,
-  "note": "Пары с confidence=verified подтверждены человеком; high/medium/low — автосопоставление по каталогу .sto, комнате и бренду. Числа приёмки считаются только по verified."
+  "note": "Пары с confidence=verified подтверждены человеком; high/medium/low — автосопоставление по каталогу .sto, комнате и бренду. Числа приёмки считаются только по verified и без дублей деталировки."
 }

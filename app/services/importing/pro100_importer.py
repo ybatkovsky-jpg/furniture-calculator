@@ -30,51 +30,84 @@ MAX_PRO100_FILE_BYTES = 20 * 1024 * 1024
 EXPORT_TEXT_FILES = ("details.txt", "elements.txt", "estimate.txt", "materials.txt")
 
 
+def _optional_number(text: str) -> float | None:
+    """Число из колонки; пустая/нечисловая ячейка — None (не 0)."""
+    cleaned = (text or "").strip().replace(",", ".")
+    if not cleaned:
+        return None
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
 def parse_details_line(line: str) -> dict[str, Any] | None:
-    """Разобрать строку «Списка деталей» ПРО100.
+    """Разобрать строку «Списка деталей» ПРО100 по фиксированным TAB-колонкам.
 
-    Формат: `[название] W H [D] толщина количество [материал]`, разделители —
-    табы; в реальных выгрузках встречаются `=` и `—` как пустые колонки.
+    Реальный экспорт — ровно 8 колонок:
+
+        [название] W [разделитель] H [разделитель] толщина количество материал
+
+    Материал — **строка**, а не число: в выгрузках встречаются числовые коды
+    `00` и `217`. Раньше парсер отбрасывал пустые ячейки, код материала
+    попадал в числовой ряд и сдвигал окно: строка с кодом `217` давала
+    количество 217 деталей, код `00` — количество 0 с принудительной заменой
+    на 1. Теперь колонки читаются по позициям, а количество не подменяется.
+
+    Для совместимости поддержаны старые 7- и 6-колоночные строки (с глубиной
+    и без), но числовой код материала в них не допускается: последняя колонка
+    обязана быть непустой строкой материала.
     """
-    parts = [part.strip() for part in (line or "").split("\t")]
-    tokens = [part for part in parts if part]
-    if len(tokens) < 4:
+    raw = (line or "").lstrip("\ufeff")
+    if not raw.strip():
         return None
+    parts = raw.split("\t")
 
-    material = ""
-    last = tokens[-1]
-    if any(ch.isalpha() for ch in last) or "\\" in last:
-        material = last
-        tokens = tokens[:-1]
-
-    numbers: list[float] = []
-    for token in tokens:
-        try:
-            numbers.append(float(token.replace(",", ".")))
-        except ValueError:
-            continue
-    if len(numbers) < 4:
-        return None
-
-    if len(numbers) >= 5:
-        width, height, depth, thickness, quantity = numbers[-5:]
+    if len(parts) == 8:
+        # 8 колонок: имя, W, sep, H, sep, толщина, количество, материал.
+        name = parts[0].strip()
+        width = _optional_number(parts[1])
+        height = _optional_number(parts[3])
+        thickness = _optional_number(parts[5])
+        quantity = _optional_number(parts[6])
+        material = parts[7].strip()
+        depth = None
+        layout = "pro100_8"
+    elif len(parts) == 7:
+        # Старый формат: имя, W, H, глубина, толщина, количество, материал.
+        name = parts[0].strip()
+        width = _optional_number(parts[1])
+        height = _optional_number(parts[2])
+        depth = _optional_number(parts[3])
+        thickness = _optional_number(parts[4])
+        quantity = _optional_number(parts[5])
+        material = parts[6].strip()
+        layout = "legacy_7"
+    elif len(parts) == 6:
+        # Старый формат без глубины: имя, W, H, толщина, количество, материал.
+        name = parts[0].strip()
+        width = _optional_number(parts[1])
+        height = _optional_number(parts[2])
+        depth = None
+        thickness = _optional_number(parts[3])
+        quantity = _optional_number(parts[4])
+        material = parts[5].strip()
+        layout = "legacy_6"
     else:
-        width, height, depth, thickness, quantity = (
-            numbers[-4], numbers[-3], None, numbers[-2], numbers[-1],
-        )
+        return None
 
-    name = ""
-    for token in tokens:
-        if token in {"=", "—", "-"}:
-            continue
-        try:
-            float(token.replace(",", "."))
-        except ValueError:
-            name = token
-            break
+    if width is None or height is None or thickness is None:
+        return None
+
+    # Количество не подменяем единицей: 0/пусто — это отсутствие детали,
+    # а не одна деталь. Отрицательное/нечисловое — невалидное количество.
+    quantity_valid = quantity is not None and quantity >= 0
+    quantity_int = round(quantity) if quantity_valid else 0
 
     is_panel = (
-        2 <= thickness <= 60
+        quantity_valid
+        and quantity_int > 0
+        and 2 <= thickness <= 60
         and 0 < width <= 3200
         and 0 < height <= 3200
         and not material.startswith("Покрытия")
@@ -85,10 +118,13 @@ def parse_details_line(line: str) -> dict[str, Any] | None:
         "height_mm": _number(height),
         "depth_mm": _number(depth) if depth is not None else None,
         "thickness_mm": _number(thickness),
-        "quantity": max(1, round(quantity)),
+        "quantity": quantity_int,
+        "quantity_valid": quantity_valid,
         "material": material,
         "is_panel": is_panel,
+        "layout": layout,
     }
+
 
 
 def _number(value: float) -> int | float:

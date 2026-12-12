@@ -1,8 +1,8 @@
 {
-  "matched": 32,
+  "matched": 31,
   "accepted": 3,
-  "rejected_manager_intervention": 29,
-  "accepted_share": 0.0938,
+  "rejected_manager_intervention": 28,
+  "accepted_share": 0.0968,
   "error": {
     "count": 2,
     "mean": 0.8925,

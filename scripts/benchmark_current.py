@@ -163,6 +163,9 @@ def holdout_stats(pricing: list[dict[str, Any]]) -> dict[str, Any]:
         "sheets": len(rows),
         "books": len({case["book"] for case in rows}),
         "delta": aggregate(deltas),
+        "cost_error": aggregate(
+            [case["historical"]["errors"]["cost_price"] for case in rows]
+        ),
         "standard_sheets": len(standard),
         "standard_delta": aggregate(standard_delta),
         "within_5pct": sum(1 for value in deltas if abs(value) <= 0.05),
@@ -171,6 +174,8 @@ def holdout_stats(pricing: list[dict[str, Any]]) -> dict[str, Any]:
 
 def build_report() -> dict[str, Any]:
     map_rows = _load(Path("temp") / "dataset_map.json", []) or []
+    map_summary = _load(Path("docs") / "dataset_map_summary.json", {}) or {}
+    verify = _load(Path("temp") / "pro100_verify.json", {}) or {}
     reconcile = _load(Path("temp") / "reconcile_quantities.json", []) or []
     pricing = _load(Path("temp") / "pricing_parity.json", []) or []
     reconstruction = _load(Path("temp") / "reconstruction_cost.json", {}) or {}
@@ -179,7 +184,11 @@ def build_report() -> dict[str, Any]:
         Path("docs") / "dataset_inventory_summary.json", {}
     ) or {}
 
-    strong = [case for case in reconcile if case["confidence"] in ("high", "medium")]
+    strong = [
+        case
+        for case in reconcile
+        if case["confidence"] in ("high", "medium") and not case.get("duplicate")
+    ]
     strong_unique = unique_by_sheet(strong)
     unique_by_sheet(reconcile)
     methods = {}
@@ -227,6 +236,17 @@ def build_report() -> dict[str, Any]:
         "generated_at": time.strftime("%Y-%m-%d %H:%M"),
         "dataset": {
             "pro100_projects": 51,
+            "unique_projects": map_summary.get("unique_projects"),
+            "duplicate_projects": map_summary.get("duplicate_projects"),
+            "pieces": (verify.get("checks") or {}).get("pieces", {}).get("actual"),
+            "area_m2": (verify.get("checks") or {}).get("area_m2", {}).get("actual"),
+            "unique_pieces": (verify.get("checks") or {})
+            .get("unique_pieces", {})
+            .get("actual"),
+            "unique_area_m2": (verify.get("checks") or {})
+            .get("unique_area_m2", {})
+            .get("actual"),
+            "verify_ok": verify.get("ok"),
             "workbooks": len(
                 {(case.get("catalog_group"), case["book"]) for case in pricing}
             ),
@@ -240,10 +260,13 @@ def build_report() -> dict[str, Any]:
             "sheets_with_cost_block": len(pricing),
             "source_files": inventory_summary.get("files", {}).get("total"),
             "projects_with_source": sum(1 for row in map_rows if row.get("source")),
-            "matched_with_manager_ldsp": sum(
-                1
-                for row in map_rows
-                if (row.get("matched") or {}).get("manager", {}).get("ldsp")
+            "matched_with_manager_ldsp": map_summary.get(
+                "matched_unique_with_manager_ldsp",
+                sum(
+                    1
+                    for row in map_rows
+                    if (row.get("matched") or {}).get("manager", {}).get("ldsp")
+                ),
             ),
             "strong_pairs": len(strong_unique),
         },
@@ -322,14 +345,20 @@ def render(report: dict[str, Any]) -> str:
         "",
         "## Датасет и сопоставление версий",
         "",
-        (f"- Выгрузок ПРО100: **{dataset['pro100_projects']}**, книг менеджера: "
+        (f"- Выгрузок ПРО100: **{dataset['pro100_projects']}** "
+        f"(уникальных **{dataset['unique_projects']}**, дублей "
+        f"**{dataset['duplicate_projects']}**), книг менеджера: "
         f"**76** (из них **{dataset['workbooks_with_cost_block']}** с блоком "
         f"стоимости и **{dataset['workbooks']}** с наличкой), листов с блоком "
         f"стоимости: **{dataset['sheets_with_cost_block']}**."),
+        (f"- Деталей (сумма количеств): **{dataset['pieces']}**, площадь "
+        f"**{dataset['area_m2']} м²**; уникальных — **{dataset['unique_pieces']}** "
+        f"и **{dataset['unique_area_m2']} м²**. Контроль независимого парсера: "
+        f"{'сошёлся' if dataset['verify_ok'] else 'НЕ сошёлся'}."),
         (f"- Исходный путь `.sto` найден у **{dataset['projects_with_source']} из 51** "
         "проектов; по каталогу, комнате и бренду сопоставлено с ЛДСП "
-        f"**{dataset['matched_with_manager_ldsp']}** пар, из них сильных "
-        f"(high/medium, без дублей листа) — **{dataset['strong_pairs']}**."),
+        f"**{dataset['matched_with_manager_ldsp']}** уникальных пар, из них "
+        f"сильных (high/medium, без дублей листа) — **{dataset['strong_pairs']}**."),
         ("- Версии одного проекта сведены по каталогу и модели; листы с разными "
         "материалами считаются альтернативами, а не суммой."),
         "",
@@ -416,8 +445,10 @@ def render(report: dict[str, Any]) -> str:
         f"{pricing['current_policy_delta'].get('count', 0)}."),
         (f"- Независимый holdout (по группам проектов): "
         f"{holdout['sheets']} листов / {holdout['books']} книги, "
-        f"среднее {_pct(holdout['delta'].get('mean'))}, "
-        f"максимум {_pct(holdout['delta'].get('max'))}. Выборка мала — это "
+        f"себестоимость — {_pct(holdout['cost_error'].get('mean'))} "
+        f"(максимум {_pct(holdout['cost_error'].get('max'))}), "
+        f"цена-политика — {_pct(holdout['delta'].get('mean'))} "
+        f"(максимум {_pct(holdout['delta'].get('max'))}). Выборка мала — это "
         "ограничение, а не доказательство."),
         "",
         "Разница прайс-листов (наша цена / цена строки менеджера):",

@@ -225,6 +225,48 @@ def test_parse_details_line_handles_depth_and_empty_cells() -> None:
     assert no_depth["is_panel"] is True
 
 
+def test_parse_details_line_reads_fixed_columns_and_material_codes() -> None:
+    """8 TAB-колонок: код материала не должен становиться количеством."""
+    code_217 = parse_details_line("\t290\t   \t425\t   \t2\t1\t217")
+    assert code_217 is not None
+    assert code_217["width_mm"] == 290
+    assert code_217["height_mm"] == 425
+    assert code_217["thickness_mm"] == 2
+    assert code_217["quantity"] == 1
+    assert code_217["material"] == "217"
+    assert code_217["is_panel"] is True
+    assert code_217["layout"] == "pro100_8"
+
+    code_00 = parse_details_line("\t1\t   \t1\t   \t8\t8\t00")
+    assert code_00 is not None
+    assert code_00["quantity"] == 8
+    assert code_00["material"] == "00"
+
+    named = parse_details_line(
+        "Фасад\t448\t   \t899\t   \t19\t2\tЦвета\\Gamma_2\\N8.20.41"
+    )
+    assert named is not None
+    assert named["width_mm"] == 448
+    assert named["height_mm"] == 899
+    assert named["thickness_mm"] == 19
+    assert named["quantity"] == 2
+    assert named["material"] == "Цвета\\Gamma_2\\N8.20.41"
+
+
+def test_parse_details_line_does_not_force_quantity_to_one() -> None:
+    zero = parse_details_line("\t100\t   \t200\t   \t16\t0\tЦвета\\Белый")
+    assert zero is not None
+    assert zero["quantity"] == 0
+    assert zero["quantity_valid"] is True
+    assert zero["is_panel"] is False
+
+    missing = parse_details_line("\t100\t   \t200\t   \t16\t\tЦвета\\Белый")
+    assert missing is not None
+    assert missing["quantity"] == 0
+    assert missing["quantity_valid"] is False
+    assert missing["is_panel"] is False
+
+
 def test_safe_filename_strips_directories() -> None:
     assert safe_filename("../../секрет.png") == "секрет.png"
     assert safe_filename("") == "source"

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -13,6 +14,11 @@ from scripts.dataset_inventory import build_manifest, build_summary, collect, sc
 
 def _workbook(path) -> None:
     workbook = Workbook()
+    # Фиксируем служебные даты: иначе два «одинаковых» файла, сохранённые в
+    # разные секунды, получают разный sha256 и проверка дублей становится
+    # плавающей (падала в полном прогоне, проходила по отдельности).
+    workbook.properties.created = datetime(2026, 1, 1, 12, 0, 0)
+    workbook.properties.modified = datetime(2026, 1, 1, 12, 0, 0)
     sheet = workbook.active
     sheet.title = "кухня"
     sheet["A1"] = "РАСЧЁТ СТОИМОСТИ"

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12 18:38",
+  "generated_at": "2026-12-12 18:54",
   "dataset": {
     "pro100_projects": 51,
     "workbooks": 58,
@@ -135,6 +135,12 @@
         "max": 2.5,
         "p95": 1.3636
       }
+    },
+    "implied_profit_rates": {
+      "0.30": 178,
+      "0.35": 86,
+      "0.40": 37,
+      "0.50": 7
     }
   },
   "holdout": {
@@ -213,7 +219,7 @@
     "iterations": 20,
     "median": 0.002,
     "p95": 0.003,
-    "max": 0.52,
+    "max": 0.51,
     "target_seconds": 120.0,
     "within_target": true
   }

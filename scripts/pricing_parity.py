@@ -264,9 +264,17 @@ def analyze_sheet(
     def error(actual: float, reference: float) -> float:
         return round(abs(actual - reference) / reference, 4) if reference else 0.0
 
+    manager_subtotal = totals.get("subtotal")
+    manager_profit = totals.get("profit")
+    implied_profit = (
+        round(float(manager_profit) / float(manager_subtotal), 2)
+        if manager_subtotal and manager_profit
+        else None
+    )
     return {
         "book": None,
         "sheet": sheet["sheet"],
+        "implied_profit_rate": implied_profit,
         "components": components,
         "component_sum": component_sum,
         "manager": {
@@ -346,6 +354,13 @@ def summarize(cases: list[dict[str, Any]]) -> dict[str, Any]:
             )
         ]
         price[metric] = aggregate([value for value in values if value is not None])
+    profit_rates: dict[str, int] = {}
+    for case in cases:
+        rate = case.get("implied_profit_rate")
+        if rate is None:
+            continue
+        key = f"{rate:.2f}"
+        profit_rates[key] = profit_rates.get(key, 0) + 1
     return {
         "sheets": len(cases),
         "cost_model": aggregate(cost_err),
@@ -360,6 +375,9 @@ def summarize(cases: list[dict[str, Any]]) -> dict[str, Any]:
             "within_10pct": sum(1 for value in standard_delta if abs(value) <= 0.10),
         },
         "price_list_vs_manager": price,
+        "implied_profit_rates": dict(
+            sorted(profit_rates.items(), key=lambda kv: -kv[1])
+        ),
         "cost_model_exact_within_1pct": sum(1 for value in cost_err if value <= 0.01),
         "historical_cash_within_1pct": sum(1 for value in cash_err if value <= 0.01),
         "note": (

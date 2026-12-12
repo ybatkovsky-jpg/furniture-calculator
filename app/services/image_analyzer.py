@@ -60,8 +60,11 @@ class RecognizedModule:
     door_system: str | None = None
     # P1-07: способ открывания на уровне модуля (переопределяет проект).
     handle_mode: str | None = None
-    # Bounding box (если модель вернула)
-    bbox: dict[str, int] | None = None  # {"x": int, "y": int, "w": int, "h": int}
+    # Bounding box (если модель вернула). x/w — в % ширины изображения;
+    # y/h промпт не возвращает, поэтому complete=False.
+    bbox: dict[str, Any] | None = None  # {"x", "y", "w", "h", "source", "complete"}
+    source: str = "vlm"
+    needs_confirmation: bool = False
     notes: str | None = None  # предупреждения по модулю (например, коррекция ширины)
 
 
@@ -1359,6 +1362,19 @@ class GeminiImageAnalyzer:
 
         modules = []
 
+        def _module_bbox(items: list[tuple[int, Any]]) -> dict[str, Any]:
+            """Bbox модуля по фасадам: x/w известны, y/h промпт не даёт."""
+            left = min(item[1].bbox_x_pct for item in items)
+            right = max(item[1].bbox_x_pct + item[1].bbox_w_pct for item in items)
+            return {
+                "x": round(left, 2),
+                "y": None,
+                "w": round(right - left, 2),
+                "h": None,
+                "source": "facade_bbox",
+                "complete": False,
+            }
+
         # Группируем по зонам
         by_zone = {}
         for i, sf in enumerate(scaled_facades):
@@ -1394,6 +1410,9 @@ class GeminiImageAnalyzer:
                         has_glass=(idx + 1) in glass_indices,
                         facades={"count": 1, "type": "doors"},
                         drawers={"count": 1} if (idx + 1) in drawer_indices else None,
+                        bbox=_module_bbox([(idx, sf)]),
+                        source="facade_bbox",
+                        needs_confirmation=True,
                     ))
                     i += 1
                     continue
@@ -1408,6 +1427,9 @@ class GeminiImageAnalyzer:
                         quantity=1,
                         has_glass=(idx + 1) in glass_indices,
                         facades={"count": 1, "type": "doors"},
+                        bbox=_module_bbox([(idx, sf)]),
+                        source="facade_bbox",
+                        needs_confirmation=True,
                     ))
                     i += 1
                     continue
@@ -1478,6 +1500,9 @@ class GeminiImageAnalyzer:
                     has_glass=any_glass,
                     facades={"count": len(group), "type": "glass" if any_glass else "doors"},
                     drawers={"count": drawer_count} if drawer_count > 0 else None,
+                    bbox=_module_bbox(group),
+                    source="facade_bbox",
+                    needs_confirmation=True,
                     notes="; ".join(notes) if notes else None,
                 ))
 

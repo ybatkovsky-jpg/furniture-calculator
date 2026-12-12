@@ -77,6 +77,11 @@ def test_wide_run_is_split_at_1200() -> None:
     assert [m.facades["count"] for m in result] == [2, 1]
     assert all(m.width <= 1200 for m in result)
     assert "разделён" in (result[0].notes or "")
+    assert result[0].bbox is not None
+    assert result[0].bbox["x"] == 0
+    assert result[0].bbox["w"] == 20
+    assert result[0].bbox["complete"] is False
+    assert result[0].needs_confirmation is True
 
 
 def test_wide_carcass_allowed_when_confirmed() -> None:

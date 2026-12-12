@@ -96,6 +96,7 @@ def build_module_bom(module: dict, module_id: str | None = None) -> ModuleBOM:
     if (
         shelves == 0
         and module_type in ("lower_base", "upper_base")
+        and not module.get("appliance")
         and not (drawer_count_raw > 0 and facade_count_raw == 0)
     ):
         shelves = 1

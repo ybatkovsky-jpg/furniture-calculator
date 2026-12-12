@@ -62,9 +62,31 @@ def main() -> int:
                 supplement_base += amount
         if supplement_base <= 0 or base_total <= 0:
             continue
-        full = float(record["estimate"]["derived_cost"]) + supplement_base
+        components = record["estimate"]["components"]
+        quantities = (record.get("manager") or {}).get("quantities") or {}
+        edge_topup = 0.0
+        if "edge" not in unmodeled:
+            edge_gap = max(
+                0.0,
+                float(quantities.get("edge") or 0) - float(components.get("edge_m") or 0),
+            )
+            edge_price = (components.get("edge_cost") or 0) / max(
+                1, components.get("edge_m") or 1
+            )
+            edge_topup = edge_gap * edge_price
+        full = (
+            float(record["estimate"]["derived_cost"])
+            + supplement_base
+            + edge_topup
+        )
         manager = base_total
         error = abs(full - manager) / manager
+        modeled_cost = float((record.get("manager") or {}).get("cost") or 0)
+        derived_ratio = (
+            round(float(record["estimate"]["derived_cost"]) / modeled_cost, 3)
+            if modeled_cost
+            else None
+        )
         book_cost = book_costs.get((record["project"], record["sheet"])) or 0.0
         coverage = round(manager / book_cost, 3) if book_cost else None
         completed.append(
@@ -77,6 +99,8 @@ def main() -> int:
                 "full_cost": round(full, 2),
                 "manager_cost": round(manager, 2),
                 "coverage": coverage,
+                "derived_ratio": derived_ratio,
+                "edge_topup": round(edge_topup, 2),
                 "error": round(error, 4),
                 "unmodeled": sorted(unmodeled),
             }
@@ -85,7 +109,10 @@ def main() -> int:
     valid = [
         item
         for item in completed
-        if item["coverage"] is not None and 0.7 <= item["coverage"] <= 1.3
+        if item["coverage"] is not None
+        and 0.7 <= item["coverage"] <= 1.3
+        and item.get("derived_ratio") is not None
+        and item["derived_ratio"] <= 1.2
     ]
     valid_errors = [item["error"] for item in valid]
     errors = [item["error"] for item in completed]

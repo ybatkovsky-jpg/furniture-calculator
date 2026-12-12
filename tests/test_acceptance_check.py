@@ -55,6 +55,13 @@ def _passing_data() -> dict:
             "count": 5,
             "manager_intervention": {"share": 1.0},
         },
+        "reconstruction_supplement": {
+            "coverage_filtered": {
+                "count": 5,
+                "mean_error": 0.0378,
+                "max_error": 0.0692,
+            }
+        },
         "dataset_mapping": {"projects": 51, "books": 76, "matched": 36},
         "variants": {
             "checks": {

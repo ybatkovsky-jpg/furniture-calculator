@@ -297,6 +297,25 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    full_supplement = data.get("reconstruction_supplement") or {}
+    full_gate = full_supplement.get("coverage_filtered") or {}
+    full_ok = (
+        int(full_gate.get("count") or 0) >= 5
+        and float(full_gate.get("mean_error") or 1) <= 0.05
+        and float(full_gate.get("max_error") or 1) <= 0.10
+    )
+    checks.append(
+        {
+            "id": "reconstruction_full_supplement",
+            "title": "Полная стоимость после дополнения менеджером",
+            "ok": full_ok,
+            "details": full_gate,
+            "blocker": None
+            if full_ok
+            else "После дополнения средняя >5 %, максимум >10 % или меньше 5 проектов",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -511,6 +530,9 @@ def collect() -> dict[str, Any]:
     led = _load(Path("temp") / "led_compatibility.json") or {}
     auto_standard = _load(Path("temp") / "auto_standard.json") or {}
     performance = _load(Path("temp") / "performance.json") or {}
+    reconstruction_supplement = (
+        _load(Path("temp") / "reconstruction_supplement.json") or {}
+    )
     dataset_rows = _load(Path("temp") / "dataset_map.json") or []
     book_rows = _load(Path("temp") / "manager_workbooks.json") or []
     inventory = _load(Path("docs") / "dataset_inventory_summary.json") or {}
@@ -539,6 +561,7 @@ def collect() -> dict[str, Any]:
         "led": led,
         "auto_standard": auto_standard,
         "performance": performance,
+        "reconstruction_supplement": reconstruction_supplement,
         "dataset_mapping": dataset_mapping,
         "parser": parser,
         "pricing": pricing,

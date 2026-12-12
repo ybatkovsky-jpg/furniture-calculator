@@ -132,6 +132,20 @@ def test_same_column_on_two_projections_is_not_deleted_by_x_alone() -> None:
     assert len(result) == 2
 
 
+def test_incomplete_bbox_sets_quality_flag() -> None:
+    analyzer = GeminiImageAnalyzer()
+    module = RecognizedModule(
+        type="lower_base",
+        width=600,
+        depth=560,
+        height=716,
+        bbox={"x": 0, "w": 20, "complete": False},
+    )
+    meta = analyzer._build_meta([module], 600, {}, "Кухня")
+    assert meta["bbox_complete_share"] == 0.0
+    assert any("bbox" in flag for flag in meta["quality_flags"])
+
+
 def test_template_selection_matches_filling() -> None:
     single = RecognizedModule(type="lower_base", width=600, depth=560, height=716, facades={"count": 1})
     double = RecognizedModule(type="lower_base", width=1000, depth=560, height=716, facades={"count": 2})

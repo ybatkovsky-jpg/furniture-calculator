@@ -35,6 +35,40 @@ logger = logging.getLogger(__name__)
 # Каталог кэша: <repo>/data/recognition_cache/
 CACHE_DIR = Path(__file__).resolve().parents[2] / "data" / "recognition_cache"
 
+CACHE_ALGORITHM_VERSION = "cache-v2"
+OCR_VERSION = "tesseract-5.4"
+RECONSTRUCTION_VERSION = "module-match-2026-12-13"
+MODULE_LIBRARY_VERSION = "2026-12-13"
+SCHEMA_VERSION = "1.0"
+
+
+def cache_versions() -> dict[str, str]:
+    """Версии, влияющие на распознавание и реконструкцию."""
+    try:
+        from app.config import settings
+
+        vlm = (
+            f"{getattr(settings, 'vision_provider', '')}|"
+            f"{getattr(settings, 'vision_model', '')}|"
+            f"{getattr(settings, 'local_vision_model', '')}|"
+            f"{getattr(settings, 'deepseek_vision_model', '')}"
+        )
+    except Exception:  # noqa: BLE001 — кэш не должен падать без конфигурации
+        vlm = "unknown"
+    return {
+        "cache": CACHE_ALGORITHM_VERSION,
+        "ocr": OCR_VERSION,
+        "reconstruction": RECONSTRUCTION_VERSION,
+        "library": MODULE_LIBRARY_VERSION,
+        "schema": SCHEMA_VERSION,
+        "vlm": vlm,
+    }
+
+
+def versions_hash() -> str:
+    payload = json.dumps(cache_versions(), sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:8]
+
 
 def image_key(image_path) -> str:
     """Первые 16 hex-цифр sha256 СОДЕРЖИМОГО файла картинки."""
@@ -56,8 +90,16 @@ def prompt_version(prompt_text: str) -> str:
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:8]
 
 
+def cache_path(image_path, prompt_text) -> Path:
+    """Полный ключ: документ + промпт + версии VLM/OCR/схемы/библиотеки."""
+    return CACHE_DIR / (
+        f"{image_key(image_path)}_{prompt_version(prompt_text)}_"
+        f"{versions_hash()}.json"
+    )
+
+
 def _cache_path(image_path, prompt_text) -> Path:
-    return CACHE_DIR / f"{image_key(image_path)}_{prompt_version(prompt_text)}.json"
+    return cache_path(image_path, prompt_text)
 
 
 def load(image_path, prompt_text) -> dict | None:
@@ -86,13 +128,14 @@ def save(image_path, prompt_text, data: dict, approved: bool, attempts: int) -> 
     payload = {
         "image_key": ik,
         "prompt_version": pv,
+        "versions": cache_versions(),
         "data": data,
         "approved": bool(approved),
         "attempts": int(attempts),
         "saved_at": datetime.now(UTC).isoformat(),
     }
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    path = CACHE_DIR / f"{ik}_{pv}.json"
+    path = cache_path(image_path, prompt_text)
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"

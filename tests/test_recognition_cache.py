@@ -89,10 +89,7 @@ def test_different_prompt_is_a_miss(cache_dir):
 
 def test_corrupted_json_treated_as_miss_and_rewritten(cache_dir):
     img = _make_image(cache_dir)
-    path = cache_dir / (
-        f"{recognition_cache.image_key(img)}_"
-        f"{recognition_cache.prompt_version('P')}.json"
-    )
+    path = recognition_cache.cache_path(img, "P")
     path.write_text("{битый json", encoding="utf-8")
 
     assert recognition_cache.load(img, "P") is None
@@ -106,11 +103,16 @@ def test_corrupted_json_treated_as_miss_and_rewritten(cache_dir):
 
 def test_corrupted_json_not_a_dict_is_a_miss(cache_dir):
     img = _make_image(cache_dir)
-    path = cache_dir / (
-        f"{recognition_cache.image_key(img)}_"
-        f"{recognition_cache.prompt_version('P')}.json"
-    )
+    path = recognition_cache.cache_path(img, "P")
     path.write_text(json.dumps(["не объект"]), encoding="utf-8")
+    assert recognition_cache.load(img, "P") is None
+
+
+def test_version_change_invalidates_cache(cache_dir, monkeypatch) -> None:
+    img = _make_image(cache_dir)
+    recognition_cache.save(img, "P", {"modules": []}, approved=True, attempts=1)
+    assert recognition_cache.load(img, "P") is not None
+    monkeypatch.setattr(recognition_cache, "versions_hash", lambda: "deadbeef")
     assert recognition_cache.load(img, "P") is None
 
 

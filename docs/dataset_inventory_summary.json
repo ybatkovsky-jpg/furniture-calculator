@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-12T15:14:48",
+  "files": {
+    "total": 454,
+    "bytes": 2519504261,
+    "by_role": {
+      "archive": 2,
+      "document": 91,
+      "image": 91,
+      "manager_workbook": 76,
+      "manager_workbook_legacy": 1,
+      "other": 10,
+      "pdf_document": 53,
+      "pro100_model": 79,
+      "quote_pdf": 51
+    },
+    "bytes_by_role": {
+      "archive": 115450117,
+      "document": 144334462,
+      "image": 152797980,
+      "manager_workbook": 12180984,
+      "manager_workbook_legacy": 2088448,
+      "other": 934133074,
+      "pdf_document": 554570898,
+      "pro100_model": 580789922,
+      "quote_pdf": 23158376
+    }
+  },
+  "groups": {
+    "count": 30,
+    "duplicate_content_groups": 9,
+    "revision_groups": 91
+  },
+  "workbooks": {
+    "count": 76,
+    "read_errors": 0,
+    "formula_cells": 127508,
+    "cached_formula_cells": 127508,
+    "uncached_formula_cells": 0,
+    "cached_ratio": 1.0,
+    "cost_block_sheets": 399,
+    "files_with_totals": 64,
+    "files_with_payment_method": 59,
+    "files_with_delivery": 62,
+    "files_with_countertop": 4,
+    "files_with_date_cells": 1,
+    "option_rows_heuristic": 0,
+    "external_links": 0
+  },
+  "details": {
+    "files": 0,
+    "panels": 0,
+    "area_m2": 0
+  },
+  "gaps": [
+    "в датасете нет выгрузок details.txt — состав и площадь панелей сверять не с чем",
+    "способ оплаты найден только в 59 из 76 расчётов",
+    "столешница выделена только в 4 из 76 расчётов — в остальных цена может быть внутри строк материалов"
+  ],
+  "notes": [
+    "Сводка обезличена: путей, имён файлов и клиентов нет.",
+    "Приватный манифест с путями лежит в temp/ и в Git не коммитится.",
+    "Кромка по торцам и фурнитура в details.txt не выгружаются — точность по ним этим датасетом не измеряется."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-12T15:15:41",
+  "files": {
+    "total": 204,
+    "bytes": 321603,
+    "by_role": {
+      "pro100_details": 51,
+      "pro100_elements": 51,
+      "pro100_estimate": 51,
+      "pro100_materials": 51
+    },
+    "bytes_by_role": {
+      "pro100_details": 275769,
+      "pro100_elements": 15577,
+      "pro100_estimate": 18768,
+      "pro100_materials": 11489
+    }
+  },
+  "groups": {
+    "count": 51,
+    "duplicate_content_groups": 16,
+    "revision_groups": 0
+  },
+  "workbooks": {
+    "count": 0,
+    "read_errors": 0,
+    "formula_cells": 0,
+    "cached_formula_cells": 0,
+    "uncached_formula_cells": 0,
+    "cached_ratio": null,
+    "cost_block_sheets": 0,
+    "files_with_totals": 0,
+    "files_with_payment_method": 0,
+    "files_with_delivery": 0,
+    "files_with_countertop": 0,
+    "files_with_date_cells": 0,
+    "option_rows_heuristic": 0,
+    "external_links": 0
+  },
+  "details": {
+    "files": 51,
+    "panel_rows": 3109,
+    "pieces": 8564,
+    "area_m2": 1996.09
+  },
+  "gaps": [
+    "ревизий не найдено — сравнивать нечего"
+  ],
+  "notes": [
+    "Сводка обезличена: путей, имён файлов и клиентов нет.",
+    "Приватный манифест с путями лежит в temp/ и в Git не коммитится.",
+    "Кромка по торцам и фурнитура в details.txt не выгружаются — точность по ним этим датасетом не измеряется."
+  ]
+}

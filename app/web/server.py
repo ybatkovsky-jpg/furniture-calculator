@@ -31,6 +31,11 @@ from app.config import settings
 from app.db.session import AsyncSessionLocal
 from app.domain.estimate import PriceCatalog
 from app.domain.kp_reference import check_price_corridor
+from app.domain.module_schema import (
+    MODULE_TYPES,
+    ModuleSchemaError,
+    module_spec_from_dict,
+)
 from app.domain.recognition_validation import validate_modules
 from app.services.calc_engine import calculate_full_cost
 from app.services.calculation_persist import quote_from_result
@@ -928,10 +933,7 @@ async def kp_docx(
     )
 
 
-ALLOWED_TYPES = {
-    "lower_base", "upper_base", "penal", "wardrobe", "table", "counter",
-    "open_unit", "shelf_unit", "column", "tumbler", "corner",
-}
+ALLOWED_TYPES = MODULE_TYPES
 
 # Категории прайса, допустимые для каждого вида выбора. Цены НЕ принимаются
 # из тела запроса: редактор присылает id позиции, цена берётся из БД.
@@ -1082,85 +1084,23 @@ async def kp_pdf(
 
 
 def _validate_modules(modules: Any) -> list[dict]:
-    """Проверить состав, который менеджер правит в редакторе.
+    """Проверить и типизировать состав, который менеджер правит в редакторе.
 
-    Ошибки возвращаем списком, а не молча подставляем значения: смета
-    не должна считаться по нулевым или отрицательным размерам. Поля, которые
-    не участвуют в проверке, но влияют на расчёт (полки, перегородки, цоколь,
-    тип фасада, способ открывания), СОХРАНЯЮТСЯ: раньше редактор их терял, и
-    повторный расчёт молча менял смету.
+    Используется версионированная схема `app.domain.module_schema`: она
+    проверяет размеры и сохраняет ВСЕ поля модуля (полки, перегородки, цоколь,
+    тип фасада, способ открывания, кромку по торцам, провенанс). Раньше
+    редактор молча терял их, и повторный расчёт менял смету.
     """
     if not isinstance(modules, list) or not modules:
         raise HTTPException(400, "Состав пустой — добавьте хотя бы один модуль")
 
     cleaned: list[dict] = []
     for index, module in enumerate(modules, start=1):
-        if not isinstance(module, dict):
-            raise HTTPException(400, f"Модуль #{index}: неверный формат")
-        kind = str(module.get("type") or "")
-        if kind not in ALLOWED_TYPES:
-            raise HTTPException(400, f"Модуль #{index}: неизвестный тип «{kind}»")
         try:
-            width = int(module.get("width") or 0)
-            depth = int(module.get("depth") or 0)
-            height = int(module.get("height") or 0)
-            quantity = int(module.get("quantity") or 1)
-            doors = int((module.get("facades") or {}).get("count") or 0)
-            drawers = int((module.get("drawers") or {}).get("count") or 0)
-            shelves = int(module.get("shelves") or 0)
-            partitions = int(module.get("partitions") or 0)
-            plinth_height = int(module.get("plinth_height") or 100)
-        except (TypeError, ValueError) as exc:
-            raise HTTPException(400, f"Модуль #{index}: размеры должны быть числами") from exc
-
-        if width <= 0 or height <= 0:
-            raise HTTPException(400, f"Модуль #{index}: ширина и высота должны быть больше нуля")
-        if depth < 0 or quantity < 1 or doors < 0 or drawers < 0:
-            raise HTTPException(400, f"Модуль #{index}: проверьте глубину, количество, двери и ящики")
-        if shelves < 0 or partitions < 0 or shelves > 20 or partitions > 20:
-            raise HTTPException(400, f"Модуль #{index}: проверьте число полок/перегородок")
-        if width > 6000 or height > 3500:
-            raise HTTPException(400, f"Модуль #{index}: размеры выглядят нереально ({width}×{height})")
-
-        facades_raw = module.get("facades") if isinstance(module.get("facades"), dict) else {}
-        drawers_raw = module.get("drawers") if isinstance(module.get("drawers"), dict) else {}
-        facade_type = str(facades_raw.get("type") or "doors")[:40]
-        if facade_type not in {"doors", "glass", "sliding", "lift", "none"}:
-            raise HTTPException(400, f"Модуль #{index}: неизвестный тип фасада «{facade_type}»")
-        door_system = str(module.get("door_system") or "").lower() or None
-        if door_system not in {None, "hinged", "sliding"}:
-            raise HTTPException(400, f"Модуль #{index}: неизвестная система дверей")
-        handle_mode = str(module.get("handle_mode") or "").lower() or None
-        if handle_mode not in {None, "handles", "gola", "push", "lift"}:
-            raise HTTPException(400, f"Модуль #{index}: неизвестный способ открывания")
-
-        item = {
-            "type": kind,
-            "width": width,
-            "depth": depth,
-            "height": height,
-            "quantity": quantity,
-            "facades": {"count": doors, "type": facade_type},
-            "drawers": {"count": drawers},
-            "is_corner": bool(module.get("is_corner")),
-            "shelves": shelves,
-            "partitions": partitions,
-            "has_glass": bool(module.get("has_glass")),
-            "has_plinth": bool(module.get("has_plinth")),
-            "plinth_height": plinth_height,
-            "countertop": bool(module.get("countertop")),
-            "mirror": bool(module.get("mirror")),
-            "drawer_boxes": bool(module.get("drawer_boxes")),
-        }
-        if door_system:
-            item["door_system"] = door_system
-        if handle_mode:
-            item["handle_mode"] = handle_mode
-        if drawers_raw.get("type"):
-            item["drawers"]["type"] = str(drawers_raw["type"])[:40]
-        if facades_raw.get("material"):
-            item["facades"]["material"] = str(facades_raw["material"])[:60]
-        cleaned.append(item)
+            spec = module_spec_from_dict(module, index=index, source="manager")
+        except ModuleSchemaError as exc:
+            raise HTTPException(400, str(exc)) from exc
+        cleaned.append(spec.to_legacy_dict())
     return cleaned
 
 

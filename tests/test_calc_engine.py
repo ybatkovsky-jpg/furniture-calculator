@@ -202,7 +202,7 @@ def test_manual_drawers_get_handles_without_hinges():
     assert result.hardware_calc.drawers_total == 3
     assert result.hardware_calc.hinges_total == 0
     assert result.hardware_calc.handles_total == 3
-    assert result.facade_cost == 0          # дверей нет — фасадов нет
+    assert result.facade_cost == 3630       # фасады ящиков — это фасады
 
 
 def test_dict_to_recognized_manual_schema():

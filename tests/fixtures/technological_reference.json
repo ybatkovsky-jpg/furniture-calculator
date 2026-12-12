@@ -1,0 +1,562 @@
+{
+  "version": "1.0",
+  "prices": {
+    "ldsp_sheet": 6650.0,
+    "hdf_sheet": 1380.0,
+    "edge_m": 34.0,
+    "facade_m2": 4751.0,
+    "hinge": 165.0,
+    "handle": 550.0,
+    "drawer": 1656.0,
+    "leg": 50.0,
+    "plinth": 1500.0,
+    "shelf_support": 20.0,
+    "confirmat": 2.0,
+    "wall_mount": 120.0,
+    "rod": 407.0
+  },
+  "products": [
+    {
+      "id": "single_cabinet",
+      "title": "Распашной шкаф 600×720×560",
+      "module": {
+        "type": "lower_base",
+        "width": 600,
+        "height": 720,
+        "depth": 560,
+        "shelves": 2,
+        "facades": {
+          "count": 1
+        },
+        "drawers": null
+      },
+      "parts": [
+        {
+          "name": "Боковина",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 560.0,
+          "height_mm": 720.0,
+          "quantity": 2,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Дно",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 568.0,
+          "height_mm": 560.0,
+          "quantity": 1,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Крыша",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 568.0,
+          "height_mm": 560.0,
+          "quantity": 1,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Задняя стенка",
+          "material": "ХДФ",
+          "thickness_mm": 3.0,
+          "width_mm": 600.0,
+          "height_mm": 720.0,
+          "quantity": 1,
+          "edges": []
+        },
+        {
+          "name": "Полка",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 566.0,
+          "height_mm": 540.0,
+          "quantity": 2,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Фасад 1",
+          "material": "МДФ",
+          "thickness_mm": 18,
+          "width_mm": 596.0,
+          "height_mm": 716.0,
+          "quantity": 1,
+          "edges": [
+            "all"
+          ]
+        }
+      ],
+      "area_ldsp_m2": 2.0538,
+      "area_hdf_m2": 0.432,
+      "area_facade_m2": 0.4267,
+      "edge_m": 6.932,
+      "ldsp_sheets": 1,
+      "hdf_sheets": 1,
+      "hardware": {
+        "hinges": 2,
+        "handles": 1,
+        "drawer_systems": 0,
+        "legs": 4,
+        "plinth": 1,
+        "wall_mounts": 0,
+        "shelf_supports": 8,
+        "confirmats": 8,
+        "rod": 0
+      },
+      "cost_price": 13049.11,
+      "note": "Синтетический технологический эталон, не реальный заказ."
+    },
+    {
+      "id": "double_cabinet",
+      "title": "Двухдверный шкаф 1000×720×560",
+      "module": {
+        "type": "lower_base",
+        "width": 1000,
+        "height": 720,
+        "depth": 560,
+        "shelves": 2,
+        "facades": {
+          "count": 2
+        },
+        "drawers": null
+      },
+      "parts": [
+        {
+          "name": "Боковина",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 560.0,
+          "height_mm": 720.0,
+          "quantity": 2,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Дно",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 968.0,
+          "height_mm": 560.0,
+          "quantity": 1,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Крыша",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 968.0,
+          "height_mm": 560.0,
+          "quantity": 1,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Задняя стенка",
+          "material": "ХДФ",
+          "thickness_mm": 3.0,
+          "width_mm": 1000.0,
+          "height_mm": 720.0,
+          "quantity": 1,
+          "edges": []
+        },
+        {
+          "name": "Полка",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 966.0,
+          "height_mm": 540.0,
+          "quantity": 2,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Фасад 1",
+          "material": "МДФ",
+          "thickness_mm": 18,
+          "width_mm": 497.0,
+          "height_mm": 716.0,
+          "quantity": 1,
+          "edges": [
+            "all"
+          ]
+        },
+        {
+          "name": "Фасад 2",
+          "material": "МДФ",
+          "thickness_mm": 18,
+          "width_mm": 497.0,
+          "height_mm": 716.0,
+          "quantity": 1,
+          "edges": [
+            "all"
+          ]
+        }
+      ],
+      "area_ldsp_m2": 2.9338,
+      "area_hdf_m2": 0.72,
+      "area_facade_m2": 0.7117,
+      "edge_m": 11.16,
+      "ldsp_sheets": 1,
+      "hdf_sheets": 1,
+      "hardware": {
+        "hinges": 4,
+        "handles": 2,
+        "drawer_systems": 0,
+        "legs": 4,
+        "plinth": 1,
+        "wall_mounts": 0,
+        "shelf_supports": 8,
+        "confirmats": 8,
+        "rod": 0
+      },
+      "cost_price": 15426.75,
+      "note": "Синтетический технологический эталон, не реальный заказ."
+    },
+    {
+      "id": "drawer_unit",
+      "title": "Тумба с тремя ящиками 600×720×560",
+      "module": {
+        "type": "lower_base",
+        "width": 600,
+        "height": 720,
+        "depth": 560,
+        "shelves": 0,
+        "facades": null,
+        "drawers": {
+          "count": 3
+        }
+      },
+      "parts": [
+        {
+          "name": "Боковина",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 560.0,
+          "height_mm": 720.0,
+          "quantity": 2,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Дно",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 568.0,
+          "height_mm": 560.0,
+          "quantity": 1,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Крыша",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 568.0,
+          "height_mm": 560.0,
+          "quantity": 1,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Задняя стенка",
+          "material": "ХДФ",
+          "thickness_mm": 3.0,
+          "width_mm": 600.0,
+          "height_mm": 720.0,
+          "quantity": 1,
+          "edges": []
+        },
+        {
+          "name": "Фасад ящика 1",
+          "material": "МДФ",
+          "thickness_mm": 18,
+          "width_mm": 596.0,
+          "height_mm": 237.0,
+          "quantity": 1,
+          "edges": [
+            "all"
+          ]
+        },
+        {
+          "name": "Фасад ящика 2",
+          "material": "МДФ",
+          "thickness_mm": 18,
+          "width_mm": 596.0,
+          "height_mm": 237.0,
+          "quantity": 1,
+          "edges": [
+            "all"
+          ]
+        },
+        {
+          "name": "Фасад ящика 3",
+          "material": "МДФ",
+          "thickness_mm": 18,
+          "width_mm": 596.0,
+          "height_mm": 237.0,
+          "quantity": 1,
+          "edges": [
+            "all"
+          ]
+        }
+      ],
+      "area_ldsp_m2": 1.4426,
+      "area_hdf_m2": 0.432,
+      "area_facade_m2": 0.4238,
+      "edge_m": 8.174,
+      "ldsp_sheets": 1,
+      "hdf_sheets": 1,
+      "hardware": {
+        "hinges": 0,
+        "handles": 3,
+        "drawer_systems": 3,
+        "legs": 4,
+        "plinth": 1,
+        "wall_mounts": 0,
+        "shelf_supports": 0,
+        "confirmats": 8,
+        "rod": 0
+      },
+      "cost_price": 18655.18,
+      "note": "Синтетический технологический эталон, не реальный заказ."
+    },
+    {
+      "id": "upper_cabinet",
+      "title": "Верхний шкаф 600×720×320",
+      "module": {
+        "type": "upper_base",
+        "width": 600,
+        "height": 720,
+        "depth": 320,
+        "shelves": 1,
+        "facades": {
+          "count": 1
+        },
+        "drawers": null
+      },
+      "parts": [
+        {
+          "name": "Боковина",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 320.0,
+          "height_mm": 720.0,
+          "quantity": 2,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Дно",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 568.0,
+          "height_mm": 320.0,
+          "quantity": 1,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Крыша",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 568.0,
+          "height_mm": 320.0,
+          "quantity": 1,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Задняя стенка",
+          "material": "ХДФ",
+          "thickness_mm": 3.0,
+          "width_mm": 600.0,
+          "height_mm": 720.0,
+          "quantity": 1,
+          "edges": []
+        },
+        {
+          "name": "Полка",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 566.0,
+          "height_mm": 300.0,
+          "quantity": 1,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Фасад 1",
+          "material": "МДФ",
+          "thickness_mm": 18,
+          "width_mm": 596.0,
+          "height_mm": 716.0,
+          "quantity": 1,
+          "edges": [
+            "all"
+          ]
+        }
+      ],
+      "area_ldsp_m2": 0.9941,
+      "area_hdf_m2": 0.432,
+      "area_facade_m2": 0.4267,
+      "edge_m": 6.366,
+      "ldsp_sheets": 1,
+      "hdf_sheets": 1,
+      "hardware": {
+        "hinges": 2,
+        "handles": 1,
+        "drawer_systems": 0,
+        "legs": 0,
+        "plinth": 0,
+        "wall_mounts": 2,
+        "shelf_supports": 4,
+        "confirmats": 8,
+        "rod": 0
+      },
+      "cost_price": 11489.87,
+      "note": "Синтетический технологический эталон, не реальный заказ."
+    },
+    {
+      "id": "wardrobe",
+      "title": "Высокий шкаф 1000×2200×600",
+      "module": {
+        "type": "lower_base",
+        "width": 1000,
+        "height": 2200,
+        "depth": 600,
+        "shelves": 5,
+        "facades": {
+          "count": 2
+        },
+        "drawers": null
+      },
+      "parts": [
+        {
+          "name": "Боковина",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 600.0,
+          "height_mm": 2200.0,
+          "quantity": 2,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Дно",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 968.0,
+          "height_mm": 600.0,
+          "quantity": 1,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Крыша",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 968.0,
+          "height_mm": 600.0,
+          "quantity": 1,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Задняя стенка",
+          "material": "ХДФ",
+          "thickness_mm": 3.0,
+          "width_mm": 1000.0,
+          "height_mm": 2200.0,
+          "quantity": 1,
+          "edges": []
+        },
+        {
+          "name": "Полка",
+          "material": "ЛДСП",
+          "thickness_mm": 16.0,
+          "width_mm": 966.0,
+          "height_mm": 580.0,
+          "quantity": 5,
+          "edges": [
+            "front"
+          ]
+        },
+        {
+          "name": "Фасад 1",
+          "material": "МДФ",
+          "thickness_mm": 18,
+          "width_mm": 497.0,
+          "height_mm": 2196.0,
+          "quantity": 1,
+          "edges": [
+            "all"
+          ]
+        },
+        {
+          "name": "Фасад 2",
+          "material": "МДФ",
+          "thickness_mm": 18,
+          "width_mm": 497.0,
+          "height_mm": 2196.0,
+          "quantity": 1,
+          "edges": [
+            "all"
+          ]
+        },
+        {
+          "name": "Штанга",
+          "material": "Металл",
+          "thickness_mm": 25,
+          "width_mm": 968.0,
+          "height_mm": 25,
+          "quantity": 1,
+          "edges": []
+        }
+      ],
+      "area_ldsp_m2": 6.603,
+      "area_hdf_m2": 2.2,
+      "area_facade_m2": 2.1828,
+      "edge_m": 23.906,
+      "ldsp_sheets": 2,
+      "hdf_sheets": 1,
+      "hardware": {
+        "hinges": 8,
+        "handles": 2,
+        "drawer_systems": 0,
+        "legs": 4,
+        "plinth": 1,
+        "wall_mounts": 0,
+        "shelf_supports": 20,
+        "confirmats": 8,
+        "rod": 1
+      },
+      "cost_price": 30806.4,
+      "note": "Синтетический технологический эталон, не реальный заказ."
+    }
+  ]
+}

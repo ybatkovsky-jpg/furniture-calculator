@@ -22,6 +22,13 @@ def _passing_data() -> dict:
             "configurations": 45,
             "problems": [],
         },
+        "technological": {
+            "products": [
+                {"id": str(index), "error": 0.02}
+                for index in range(5)
+            ],
+            "problems": [],
+        },
         "parser": {
             "ok": True,
             "pieces": 6748,
@@ -122,5 +129,12 @@ def test_template_problem_blocks() -> None:
 def test_template_zero_cost_blocks() -> None:
     data = _passing_data()
     data["template_cost"]["problems"] = ["x: нулевая стоимость"]
+    report = evaluate(data)
+    assert report["ok"] is False
+
+
+def test_technological_error_blocks() -> None:
+    data = _passing_data()
+    data["technological"]["products"][0]["error"] = 0.2
     report = evaluate(data)
     assert report["ok"] is False

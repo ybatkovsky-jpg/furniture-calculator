@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import statistics
 import sys
 from pathlib import Path
 from typing import Any
@@ -103,7 +104,37 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
             },
             "blocker": None
             if template_cost_ok
-            else "не все 45 конфигураций дают положительную себестоимость",
+            else "есть конфигурации без обязательных компонентов или с нулевой стоимостью",
+        }
+    )
+
+    tech = data.get("technological") or {}
+    tech_errors = [
+        float(row["error"])
+        for row in tech.get("products") or []
+        if row.get("error") is not None
+    ]
+    tech_ok = (
+        len(tech.get("products") or []) >= 5
+        and not (tech.get("problems") or [])
+        and bool(tech_errors)
+        and statistics.fmean(tech_errors) <= TARGET_MEAN
+        and max(tech_errors) <= TARGET_MAX
+    )
+    checks.append(
+        {
+            "id": "technological_reference",
+            "title": "5 технологических эталонов, ошибка ≤5 %/10 %",
+            "ok": tech_ok,
+            "details": {
+                "products": len(tech.get("products") or []),
+                "mean": round(statistics.fmean(tech_errors), 4) if tech_errors else None,
+                "max": round(max(tech_errors), 4) if tech_errors else None,
+                "problems": len(tech.get("problems") or []),
+            },
+            "blocker": None
+            if tech_ok
+            else "технологические эталоны не укладываются в 5 %/10 %",
         }
     )
 
@@ -295,6 +326,7 @@ def collect() -> dict[str, Any]:
     dataset = _load(Path("tests") / "fixtures" / "reference_dataset.json") or {}
     templates = _load(Path("temp") / "template_core.json") or {}
     template_cost = _load(Path("temp") / "template_cost.json") or {}
+    technological = _load(Path("temp") / "technological_check.json") or {}
     design = _load(Path("temp") / "e2e_price_design.json") or {}
     return {
         "reference_dataset": {
@@ -303,6 +335,7 @@ def collect() -> dict[str, Any]:
         },
         "templates": templates,
         "template_cost": template_cost,
+        "technological": technological,
         "parser": parser,
         "pricing": pricing,
         "recognition": recognition,

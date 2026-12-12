@@ -628,6 +628,22 @@ def calculate_quantities(
             facade_w_m = (module.width / facade_count - 3) / 1000  # зазор 3мм
             q.facades_area_m2 += facade_w_m * facade_h_m * facade_count * qty
 
+        # ── Фасады ящиков (P1.7): это тоже фасады, а не только фурнитура ──
+        drawer_count_for_facade = (
+            int(module.drawers.get("count") or 0)
+            if isinstance(module.drawers, dict)
+            else 0
+        )
+        if drawer_count_for_facade > 0:
+            front_h_m = (
+                module.height - 3 * drawer_count_for_facade
+            ) / drawer_count_for_facade / 1000
+            front_w_m = (module.width - 3) / 1000
+            drawer_front_area = front_w_m * front_h_m * drawer_count_for_facade * qty
+            q.facades_area_m2 += drawer_front_area
+            if mat_props["facade_type"] == "pvh":
+                q.pvc_film_m2 += drawer_front_area
+
         # ── Плёнка ПВХ (если фасады IVEGO) ──
         if (
             mat_props["facade_type"] == "pvh"

@@ -166,7 +166,7 @@ def test_no_silent_zero_rows(tmp_path):
 def test_facade_area_is_three_decimals(tmp_path):
     quote, wb = _render(tmp_path)
     ws = wb["Гостиная"]
-    # Ищем строку ПВХ-фасада: 0,297 × 0,816 × 2 = 0,484704 → 0,485 (не 0,5).
+    # ПВХ-фасады: двери 0,485 + фасады ящиков 0,486 = 0,971.
     facade_row = None
     for row in range(3, _find_row_by_label(ws, "СЕБЕСТОИМОСТЬ")):
         text = str(ws.cell(row, 1).value or "").upper()
@@ -174,7 +174,7 @@ def test_facade_area_is_three_decimals(tmp_path):
             facade_row = row
             break
     assert facade_row is not None
-    assert float(ws.cell(facade_row, 5).value) == 0.485
+    assert float(ws.cell(facade_row, 5).value) == 0.971
 
 
 def test_positions_without_template_row_go_to_extra_block(tmp_path):

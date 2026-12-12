@@ -71,14 +71,14 @@ def test_golden_module_600x560x820_two_doors_two_drawers():
 
     assert totals["ldsp"] == 6000
     assert totals["edge"] == 737.5         # кромка по деталям: 0.8 + 0.4
-    assert totals["facade"] == 4850       # 0.485 м² × 10 000
+    assert totals["facade"] == 9710       # двери + фасады ящиков
     assert totals["hdf"] == 1530
     assert totals["hinge"] == 800         # 4 петли × 200
     assert totals["drawer"] == 6000       # 2 ящика × 3000
     assert totals["handle"] == 2000       # 2 двери + 2 ящика = 4 ручки × 500 (P1-04)
     assert totals["fastener"] == 1744
 
-    assert result.cost_breakdown.cost_price == 23661.5
+    assert result.cost_breakdown.cost_price == 28521.5
     assert abs(sum(line.amount for line in result.lines) - result.cost_breakdown.cost_price) <= 0.01
     assert result.can_issue_kp is True
     assert result.warnings == []

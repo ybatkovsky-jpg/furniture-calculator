@@ -1,0 +1,192 @@
+"""Комплектность и совместимость: обязательные элементы по типу мебели.
+
+Правила не дают молча потерять петли, ручки, ящики или заднюю стенку.
+Неизвестное помечается `assumption`/`needs_confirmation`, а не считается
+нормой. Техническая совместимость (LED/БП, петли, ящики) — в
+`app.services.compatibility`.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+
+from app.services.compatibility import (
+    LedSpec,
+    check_drawers,
+    check_hinges,
+    check_led,
+)
+
+KNOWN_TYPES = {
+    "lower_base",
+    "upper_base",
+    "penal",
+    "wardrobe",
+    "table",
+    "counter",
+    "shelf_unit",
+    "corner",
+    "column",
+}
+SLIDING = {"sliding", "sliding_doors"}
+NO_HANDLE_MODES = {"gola", "push", "lift", "push_to_open"}
+
+
+@dataclass(frozen=True)
+class CompletenessIssue:
+    code: str
+    severity: str  # blocking | warning | assumption | needs_confirmation
+    message: str
+    module_index: int | None = None
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "code": self.code,
+            "severity": self.severity,
+            "message": self.message,
+            "module_index": self.module_index,
+        }
+
+
+def check_modules(
+    modules: list[dict[str, Any]],
+    hardware: dict[str, Any] | None = None,
+    *,
+    led: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Проверить обязательные элементы и совместимость."""
+    hardware = hardware or {}
+    issues: list[CompletenessIssue] = []
+    hinges_selected = bool(hardware.get("hinges"))
+    handles_selected = bool(hardware.get("handles"))
+    drawers_selected = bool(hardware.get("drawers"))
+
+    for index, module in enumerate(modules):
+        module_type = str(module.get("type") or "")
+        width = float(module.get("width") or 0)
+        height = float(module.get("height") or 0)
+        depth = float(module.get("depth") or 0)
+        if module_type not in KNOWN_TYPES:
+            issues.append(
+                CompletenessIssue(
+                    "unknown_type",
+                    "blocking",
+                    f"неизвестный тип модуля «{module_type}»",
+                    index,
+                )
+            )
+        if width <= 0 or height <= 0 or depth < 0:
+            issues.append(
+                CompletenessIssue(
+                    "invalid_dimensions",
+                    "blocking",
+                    "габариты модуля не заданы или отрицательны",
+                    index,
+                )
+            )
+
+        facades = module.get("facades") or {}
+        doors = int(facades.get("count") or 0)
+        door_system = str(module.get("door_system") or "").lower()
+        handle_mode = str(module.get("handle_mode") or "").lower()
+        drawers = int((module.get("drawers") or {}).get("count") or 0)
+
+        if doors > 0:
+            if door_system not in SLIDING and not hinges_selected:
+                issues.append(
+                    CompletenessIssue(
+                        "hinges_missing",
+                        "blocking",
+                        "есть двери, но петли не выбраны",
+                        index,
+                    )
+                )
+            if handle_mode not in NO_HANDLE_MODES and not handles_selected:
+                issues.append(
+                    CompletenessIssue(
+                        "handles_missing",
+                        "blocking",
+                        "есть фасады, но ручки не выбраны",
+                        index,
+                    )
+                )
+        elif module_type in {"lower_base", "upper_base", "shelf_unit"}:
+            issues.append(
+                CompletenessIssue(
+                    "open_niche_assumed",
+                    "assumption",
+                    "модуль без фасадов — открытая ниша/полки, требуется подтверждение",
+                    index,
+                )
+            )
+
+        if drawers > 0 and not drawers_selected:
+            issues.append(
+                CompletenessIssue(
+                    "drawers_missing",
+                    "blocking",
+                    "есть ящики, но система ящиков не выбрана",
+                    index,
+                )
+            )
+
+        # Задняя стенка не является полем модуля: честно помечаем как
+        # предположение, а не молча считаем, что её нет.
+        if module_type in {"wardrobe", "penal", "lower_base"}:
+            issues.append(
+                CompletenessIssue(
+                    "back_wall_unconfirmed",
+                    "needs_confirmation",
+                    "задняя стенка не подтверждена исходными данными",
+                    index,
+                )
+            )
+
+        if doors > 0 and hinges_selected:
+            hinge_count = int(hardware.get("hinge_count") or 0)
+            if hinge_count:
+                issues.extend(
+                    CompletenessIssue(issue.code, issue.severity, issue.message, index)
+                    for issue in check_hinges(
+                        doors=doors,
+                        hinge_count=hinge_count,
+                        door_height_mm=height,
+                        door_weight_kg=float(module.get("door_weight_kg") or 0),
+                    )
+                )
+        if drawers > 0 and drawers_selected:
+            series = hardware.get("drawers") or {}
+            if series.get("max_width_mm") and series.get("max_load_kg"):
+                issues.extend(
+                    CompletenessIssue(issue.code, issue.severity, issue.message, index)
+                    for issue in check_drawers(
+                        drawers=drawers,
+                        drawer_width_mm=width,
+                        load_kg=float(series.get("load_kg") or 0),
+                        series_max_width_mm=float(series["max_width_mm"]),
+                        series_max_load_kg=float(series["max_load_kg"]),
+                    )
+                )
+
+    if led:
+        issues.extend(
+            CompletenessIssue(issue.code, issue.severity, issue.message)
+            for issue in check_led(
+                LedSpec(
+                    length_m=float(led.get("length_m") or 0),
+                    strip_voltage=led.get("strip_voltage"),
+                    psu_voltage=led.get("psu_voltage"),
+                    psu_watt=float(led.get("psu_watt") or 100),
+                    psu_count=int(led.get("psu_count") or 1),
+                )
+            )
+        )
+
+    blocking = [issue for issue in issues if issue.severity == "blocking"]
+    return {
+        "ok": not blocking,
+        "issues": [issue.as_dict() for issue in issues],
+        "blocking": len(blocking),
+        "assumptions": sum(1 for issue in issues if issue.severity == "assumption"),
+    }

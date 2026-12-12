@@ -1334,6 +1334,7 @@ class GeminiImageAnalyzer:
         glass_indices: set | None = None,
         drawer_indices: set | None = None,
         drawer_counts: dict | None = None,
+        allow_wide_carcass: bool = False,
     ) -> list[RecognizedModule]:
         """
         Python-группировка: отдельные дверцы → модули мебели.
@@ -1417,6 +1418,7 @@ class GeminiImageAnalyzer:
                 group = [(idx, sf)]
                 carcass_width = sf.width_mm
                 right_edge = sf.bbox_x_pct + sf.bbox_w_pct
+                capped = False
                 j = i + 1
                 while j < len(zone_items):
                     jdx, jsf = zone_items[j]
@@ -1426,7 +1428,11 @@ class GeminiImageAnalyzer:
                     # 3% ширины листа — допуск на стык/пропил между дверями.
                     if not (same_height and similar_width and gap_pct <= 3.0):
                         break
-                    if carcass_width + jsf.width_mm > MAX_SINGLE_CARCASS_WIDTH_MM:
+                    if (
+                        not allow_wide_carcass
+                        and carcass_width + jsf.width_mm > MAX_SINGLE_CARCASS_WIDTH_MM
+                    ):
+                        capped = True
                         break
                     group.append((jdx, jsf))
                     carcass_width += jsf.width_mm
@@ -1457,6 +1463,11 @@ class GeminiImageAnalyzer:
                     notes.append(
                         "Ширина фасада была вне допустимого диапазона — "
                         "скорректирована, проверьте размер"
+                    )
+                if capped:
+                    notes.append(
+                        "ряд шире 1200 мм разделён на корпуса — подтвердите, "
+                        "если это один широкий корпус"
                     )
                 modules.append(RecognizedModule(
                     type=mtype,

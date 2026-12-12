@@ -93,6 +93,10 @@ def run(image: Path, out_dir: Path, *, zone: str | None, fresh: bool) -> dict[st
 
     calc_started = time.perf_counter()
     default_materials, default_hardware = _default_materials()
+    from app.services.completeness import check_modules
+
+    completeness = check_modules(module_dicts, default_hardware)
+    result["completeness"] = completeness
     price_book = load_price_book_sync(DB_PATH)
     cost = calculate_full_cost(
         module_dicts,

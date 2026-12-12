@@ -76,6 +76,22 @@ def test_wide_run_is_split_at_1200() -> None:
     assert [m.width for m in result] == [1200, 600]
     assert [m.facades["count"] for m in result] == [2, 1]
     assert all(m.width <= 1200 for m in result)
+    assert "разделён" in (result[0].notes or "")
+
+
+def test_wide_carcass_allowed_when_confirmed() -> None:
+    """1200 — сигнал, а не предел: при подтверждении широкий корпус разрешён."""
+    analyzer = make_analyzer()
+    facades = [
+        make_facade("lower", 600, idx_x_pct=0, idx_w_pct=10),
+        make_facade("lower", 600, idx_x_pct=10, idx_w_pct=10),
+        make_facade("lower", 600, idx_x_pct=20, idx_w_pct=10),
+    ]
+    result = analyzer._facades_to_modules(facades, allow_wide_carcass=True)
+    assert len(result) == 1
+    assert result[0].width == 1800
+    assert result[0].facades["count"] == 3
+    assert not result[0].notes
 
 
 def test_corner_requires_explicit_flag_950():

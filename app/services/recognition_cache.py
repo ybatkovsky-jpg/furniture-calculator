@@ -121,14 +121,28 @@ def load(image_path, prompt_text) -> dict | None:
         return None
 
 
-def save(image_path, prompt_text, data: dict, approved: bool, attempts: int) -> Path:
-    """Записать результат признания (атомарно: .tmp → replace)."""
+def save(
+    image_path,
+    prompt_text,
+    data: dict,
+    approved: bool,
+    attempts: int,
+    raw: dict | None = None,
+) -> Path:
+    """Записать результат признания (атомарно: .tmp → replace).
+
+    `raw` — сырые наблюдения VLM; `data` — реконструированные модули.
+    Это разные стадии, их нельзя смешивать.
+    """
     ik = image_key(image_path)
     pv = prompt_version(prompt_text)
     payload = {
         "image_key": ik,
         "prompt_version": pv,
         "versions": cache_versions(),
+        "raw_observation": raw or {},
+        "reconstruction": data,
+        "stage": "manager_confirmed" if approved else "reconstructed",
         "data": data,
         "approved": bool(approved),
         "attempts": int(attempts),
@@ -152,6 +166,8 @@ def approve(image_path, prompt_text) -> dict | None:
         if not isinstance(data, dict):
             raise TypeError("корень кэша — не объект")
         data["approved"] = True
+        data["stage"] = "manager_confirmed"
+        data["confirmed_by_manager"] = True
         path.write_text(
             json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
         )

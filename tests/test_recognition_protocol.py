@@ -324,6 +324,11 @@ def test_door_count_quantity_times_facades():
     assert door_count_of([_mod(quantity=2, facades={"count": 2, "type": "doors"})]) == 4
 
 
+def test_open_module_without_facades_is_not_a_door():
+    assert door_count_of([_mod(facades=None)]) == 0
+    assert door_counts_by_zone([_mod(facades=None)]) == {}
+
+
 def test_door_count_empty():
     assert door_count_of([]) == 0
 

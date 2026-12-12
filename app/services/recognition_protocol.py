@@ -43,26 +43,34 @@ def _field(obj, name: str, default=None):
 
 
 def door_count_of(modules) -> int:
-    """Число дверей: Σ quantity × facades.count (без facades → quantity)."""
+    """Число дверей: Σ quantity × facades.count.
+
+    Модуль без явного `facades` — открытая секция/стол/панель, а не дверь.
+    Универсальное «одна дверь = один корпус» запрещено.
+    """
     total = 0
     for m in modules or []:
         q = int(_field(m, "quantity", 1) or 1)
         facades = _field(m, "facades", None)
-        cnt = 1
-        if isinstance(facades, dict):
-            cnt = int(facades.get("count", 1) or 1)
-        total += max(q, 1) * max(cnt, 1)
+        if not isinstance(facades, dict):
+            continue
+        cnt = int(facades.get("count", 0) or 0)
+        total += max(q, 1) * max(cnt, 0)
     return total
 
 
 def door_counts_by_zone(modules) -> dict[str, int]:
-    """Число дверей по зонам {'lower', 'upper', 'penal'} (по типам модулей)."""
+    """Число дверей по зонам; модуль без facades не добавляет дверей."""
     counts = {"lower": 0, "upper": 0, "penal": 0}
     for m in modules or []:
         q = int(_field(m, "quantity", 1) or 1)
         facades = _field(m, "facades", None)
-        cnt = int(facades.get("count", 1)) if isinstance(facades, dict) else 1
-        doors = max(q, 1) * max(cnt or 1, 1)
+        if not isinstance(facades, dict):
+            continue
+        cnt = int(facades.get("count", 0) or 0)
+        doors = max(q, 1) * max(cnt, 0)
+        if doors <= 0:
+            continue
         mtype = _field(m, "type", "") or ""
         if mtype in ("penal", "column", "tall_cabinet", "wardrobe"):
             counts["penal"] += doors

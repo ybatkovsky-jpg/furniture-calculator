@@ -24,7 +24,7 @@ from pro100_details_parse import parse_line
 ROOT = Path("docs/pro100_reports")
 OUT = Path("docs/pro100_modules_summary.json")
 
-DEPTH_MIN, DEPTH_MAX = 350, 750
+DEPTH_MIN, DEPTH_MAX = 200, 1200
 HEIGHT_MIN, HEIGHT_MAX = 300, 2800
 THICKNESS = (16.0, 18.0, 25.0, 32.0)
 
@@ -57,13 +57,28 @@ def build_modules(panels: list[dict]) -> dict:
     carcasses = []
     for (depth, height, thickness), count in sides.items():
         number = int(count // 2)
-        if number >= 1:
-            carcasses.append({
-                "depth": depth,
-                "height": height,
-                "thickness": thickness,
-                "count": number,
-            })
+        if number < 1:
+            continue
+        # Пара панелей ещё не корпус: нужна горизонтальная деталь той же
+        # толщины, подтверждающая дно/крышу. Иначе это две одинаковые
+        # панели разных изделий.
+        has_top = any(
+            abs(panel["height"] - depth) <= 15
+            and abs(panel["thickness"] - thickness) <= 0.1
+            and panel["width"] >= 200
+            for panel in panels
+        )
+        if not has_top:
+            continue
+        carcasses.append({
+            "depth": depth,
+            "height": height,
+            "thickness": thickness,
+            "count": number,
+            "confidence": "medium",
+            "confirmed": False,
+            "source": "pro100_details_geometry",
+        })
 
     depths = {round(c["depth"] / 10) * 10 for c in carcasses}
     shelves = 0
@@ -85,6 +100,8 @@ def build_modules(panels: list[dict]) -> dict:
     return {
         "carcasses": len(carcasses),
         "modules": sum(c["count"] for c in carcasses),
+        "confirmed": 0,
+        "reconstructed": len(carcasses),
         "depths": sorted({c["depth"] for c in carcasses}),
         "heights": sorted({c["height"] for c in carcasses}),
         "shelves": shelves,

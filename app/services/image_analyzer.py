@@ -1285,6 +1285,14 @@ class GeminiImageAnalyzer:
                     },
                     approved=False,
                     attempts=1,
+                    raw={
+                        "facades": data.get("facades") or [],
+                        "drawer_indices": data.get("drawer_indices") or [],
+                        "glass": data.get("glass") or [],
+                        "zone_type": data.get("zone_type"),
+                        "total_width_mm": data.get("total_width_mm"),
+                        "confidence": data.get("confidence"),
+                    },
                 )
             except Exception as exc:  # noqa: BLE001
                 logger.warning("Не удалось сохранить кэш распознавания: %s", exc)

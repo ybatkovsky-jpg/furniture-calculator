@@ -41,10 +41,11 @@ class CompositionQuality:
     doors_per_m: float | None
     flags: list[str] = field(default_factory=list)
     non_furniture: bool = False
+    critical: bool = False
 
     @property
     def is_reliable(self) -> bool:
-        return self.score >= 0.6
+        return self.score >= 0.6 and not self.critical
 
 
 def _field(module: Any, name: str, default: Any = None) -> Any:
@@ -68,6 +69,7 @@ def assess(
 ) -> CompositionQuality:
     """Оценить состав листа по арифметике, без доверия к `confidence`."""
     flags: list[str] = []
+    critical = False
 
     # Лист без корпусных модулей: это либо не мебель (кровать/диван), либо
     # лист не распознан. Обе причины менеджеру надо различать от «неполного
@@ -91,6 +93,7 @@ def assess(
             doors_per_m=None,
             flags=[reason],
             non_furniture=known_non_furniture,
+            critical=not known_non_furniture,
         )
     score = 1.0
 
@@ -117,15 +120,18 @@ def assess(
 
     if total <= 0:
         score -= 0.5
+        critical = True
         flags.append("габарит не прочитан — проверить размерную линию")
     elif coverage is not None and coverage > COVERAGE_MAX:
         score -= 0.35
+        critical = True
         flags.append(f"покрытие {coverage:.0%} > 110% — модули из разных проекций")
     elif (
         coverage is not None and coverage < COVERAGE_MIN
         and (coverage_sum is None or coverage_sum < COVERAGE_MIN)
     ):
         score -= 0.35
+        critical = True
         flags.append(f"покрытие {coverage:.0%} < 95% — состав неполный")
 
     doors_per_m = round(doors / (total / 1000), 2) if total > 0 else None
@@ -142,10 +148,12 @@ def assess(
     zone = (zone_type or "").strip().lower()
     if zone in KITCHEN_ZONES and doors == 0 and drawers == 0:
         score -= 0.4
+        critical = True
         flags.append("кухня без дверей и ящиков — вероятно потеряны фасады")
 
+    final_score = 0.5 if critical else max(0.0, min(1.0, score))
     return CompositionQuality(
-        score=round(max(0.0, min(1.0, score)), 2),
+        score=round(final_score, 2),
         coverage=coverage,
         coverage_sum=coverage_sum,
         lower_width_mm=int(lower),
@@ -154,4 +162,5 @@ def assess(
         drawers=drawers,
         doors_per_m=doors_per_m,
         flags=flags,
+        critical=critical,
     )

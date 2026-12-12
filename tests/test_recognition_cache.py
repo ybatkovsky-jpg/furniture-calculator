@@ -116,11 +116,29 @@ def test_version_change_invalidates_cache(cache_dir, monkeypatch) -> None:
     assert recognition_cache.load(img, "P") is None
 
 
+def test_raw_and_reconstruction_are_separate(cache_dir):
+    img = _make_image(cache_dir)
+    recognition_cache.save(
+        img,
+        "P",
+        {"modules": [{"type": "lower_base"}]},
+        approved=False,
+        attempts=1,
+        raw={"facades": [{"bbox_x_pct": 10}]},
+    )
+    loaded = recognition_cache.load(img, "P")
+    assert loaded["raw_observation"]["facades"][0]["bbox_x_pct"] == 10
+    assert loaded["reconstruction"]["modules"][0]["type"] == "lower_base"
+    assert loaded["stage"] == "reconstructed"
+
+
 def test_approve_flips_flag(cache_dir):
     img = _make_image(cache_dir)
     recognition_cache.save(img, "P", {"modules": []}, approved=False, attempts=1)
 
     updated = recognition_cache.approve(img, "P")
+    assert updated["confirmed_by_manager"] is True
+    assert updated["stage"] == "manager_confirmed"
     assert updated["approved"] is True
     assert recognition_cache.load(img, "P")["approved"] is True
 

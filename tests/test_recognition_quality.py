@@ -32,6 +32,8 @@ def test_incomplete_composition_is_flagged() -> None:
     assert quality.coverage == 0.25
     assert any("неполный" in flag for flag in quality.flags)
     assert quality.score < 0.7
+    assert quality.critical is True
+    assert quality.is_reliable is False
 
 
 def test_over_coverage_is_flagged() -> None:

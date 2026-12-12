@@ -62,6 +62,12 @@ def _passing_data() -> dict:
                 "max_error": 0.0692,
             }
         },
+        "artifacts": {
+            "commit": "test",
+            "generated_at": "2026-12-13T00:00:00",
+            "fresh": True,
+            "missing": [],
+        },
         "dataset_mapping": {"projects": 51, "books": 76, "matched": 36},
         "variants": {
             "checks": {

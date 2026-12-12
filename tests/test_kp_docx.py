@@ -55,7 +55,7 @@ def test_document_has_title_and_client() -> None:
 def test_document_has_three_variant_blocks() -> None:
     document = Document(BytesIO(_build()))
     text = "\n".join(paragraph.text for paragraph in document.paragraphs)
-    for name in ("Вариант 1. Базовая", "Вариант 2. Стандарт", "Вариант 3. Комфорт"):
+    for name in ("Вариант 1. Стандарт", "Вариант 2. Премиум", "Вариант 3. VIP"):
         assert name in text
 
 
@@ -65,7 +65,7 @@ def test_summary_table_has_all_variants() -> None:
     rows = [[cell.text.strip() for cell in row.cells] for row in summary.rows]
     assert rows[0][0] == "Вариант"
     names = [row[0] for row in rows[1:]]
-    assert names == ["Базовая", "Стандарт", "Комфорт"]
+    assert names == ["Стандарт", "Премиум", "VIP"]
     for row in rows[1:]:
         assert row[2].endswith("₽") and row[3].endswith("₽")
 

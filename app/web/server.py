@@ -296,12 +296,13 @@ async def confirmation_page(quote_id: str) -> HTMLResponse:
         facades = module.get("facades") or {}
         drawers = module.get("drawers") or {}
         rows.append(
-            f"<tr><td>{index + 1}</td><td>{module.get('type')}</td>"
+            f"<tr id='row{index}'><td>{index + 1}</td><td>{module.get('type')}</td>"
             f"<td><input id='w{index}' type='number' value='{module.get('width', 0)}'></td>"
             f"<td><input id='d{index}' type='number' value='{module.get('depth', 0)}'></td>"
             f"<td><input id='h{index}' type='number' value='{module.get('height', 0)}'></td>"
             f"<td><input id='doors{index}' type='number' value='{facades.get('count', 0)}'></td>"
-            f"<td><input id='drawers{index}' type='number' value='{drawers.get('count', 0)}'></td></tr>"
+            f"<td><input id='drawers{index}' type='number' value='{drawers.get('count', 0)}'></td>"
+            f"<td><button onclick='removeModule({index})'>×</button></td></tr>"
         )
     html = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <title>Подтверждение конструкции</title>
@@ -310,8 +311,9 @@ td,th{{border:1px solid #999;padding:6px}}input{{width:80px}}</style></head><bod
 <h1>Подтверждение конструкции</h1>
 <p>Проверьте габариты, двери и ящики. После сохранения пересчитываются
 деталировка, себестоимость и три КП.</p>
+<div id="materials"><em>Загрузка материалов…</em></div>
 <table><thead><tr><th>#</th><th>Тип</th><th>Ширина, мм</th><th>Глубина, мм</th>
-<th>Высота, мм</th><th>Двери</th><th>Ящики</th></tr></thead><tbody>
+<th>Высота, мм</th><th>Двери</th><th>Ящики</th><th></th></tr></thead><tbody>
 {''.join(rows)}
 </tbody></table>
 <p><button onclick="addModule()">Добавить модуль</button>
@@ -321,6 +323,43 @@ td,th{{border:1px solid #999;padding:6px}}input{{width:80px}}</style></head><bod
 <script>
 const QUOTE = {json.dumps(quote_id)};
 const modules = JSON.parse(document.getElementById('mods').textContent);
+let materialsChanged = false;
+const SELECT_TITLES = {{ldsp: 'ЛДСП', facades: 'Фасады', edge: 'Кромка',
+  hinges: 'Петли', drawers: 'Ящики', handles: 'Ручки'}};
+async function loadOptions() {{
+  const box = document.getElementById('materials');
+  try {{
+    const response = await fetch('/api/catalog/options');
+    const data = await response.json();
+    box.innerHTML = '';
+    Object.entries(SELECT_TITLES).forEach(([key, title]) => {{
+      const label = document.createElement('label');
+      label.textContent = title + ': ';
+      const select = document.createElement('select');
+      select.id = 'sel_' + key;
+      const empty = document.createElement('option');
+      empty.value = ''; empty.textContent = 'по умолчанию';
+      select.appendChild(empty);
+      (data[key] || []).forEach((item) => {{
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = item.name + ' — ' + item.unit_price + ' ₽';
+        select.appendChild(option);
+      }});
+      select.onchange = () => {{ materialsChanged = true; }};
+      label.appendChild(select);
+      box.appendChild(label);
+      box.appendChild(document.createElement('br'));
+    }});
+  }} catch (error) {{
+    box.textContent = 'Каталог недоступен: ' + error;
+  }}
+}}
+loadOptions();
+function removeModule(index) {{
+  modules[index]._deleted = true;
+  document.getElementById('row' + index).hidden = true;
+}}
 function addModule() {{
   const index = modules.length;
   modules.push({{type: 'lower_base', width: 600, depth: 560, height: 720,
@@ -333,20 +372,37 @@ function addModule() {{
     '<td><input id="d' + index + '" type="number" value="560"></td>' +
     '<td><input id="h' + index + '" type="number" value="720"></td>' +
     '<td><input id="doors' + index + '" type="number" value="1"></td>' +
-    '<td><input id="drawers' + index + '" type="number" value="0"></td>';
+    '<td><input id="drawers' + index + '" type="number" value="0"></td>' +
+    '<td><button onclick="removeModule(' + index + ')">×</button></td>';
+  row.id = 'row' + index;
   document.querySelector('tbody').appendChild(row);
 }}
 async function recalc() {{
-  modules.forEach((m, i) => {{
+  const active = modules.filter(m => !m._deleted);
+  active.forEach((m) => {{
+    const i = modules.indexOf(m);
     m.width = Number(document.getElementById('w'+i).value);
     m.depth = Number(document.getElementById('d'+i).value);
     m.height = Number(document.getElementById('h'+i).value);
     m.facades = Object.assign({{}}, m.facades || {{}}, {{count: Number(document.getElementById('doors'+i).value)}});
     m.drawers = Object.assign({{}}, m.drawers || {{}}, {{count: Number(document.getElementById('drawers'+i).value)}});
   }});
+  const payload = {{modules: active}};
+  if (materialsChanged) {{
+    payload.materials = {{}};
+    payload.hardware = {{}};
+    ['ldsp', 'facades', 'edge'].forEach((key) => {{
+      const value = document.getElementById('sel_' + key).value;
+      if (value) payload.materials[key] = {{id: Number(value)}};
+    }});
+    ['hinges', 'drawers', 'handles'].forEach((key) => {{
+      const value = document.getElementById('sel_' + key).value;
+      if (value) payload.hardware[key] = {{id: Number(value)}};
+    }});
+  }}
   const response = await fetch('/api/recalc/' + QUOTE, {{
     method: 'POST', headers: {{'Content-Type': 'application/json'}},
-    body: JSON.stringify({{modules}})
+    body: JSON.stringify(payload)
   }});
   const data = await response.json();
   document.getElementById('result').textContent = response.ok
@@ -355,6 +411,35 @@ async function recalc() {{
 }}
 </script></body></html>"""
     return HTMLResponse(html)
+
+
+@app.get("/api/catalog/options")
+async def catalog_options() -> JSONResponse:
+    """Активные материалы/фурнитура для выбора менеджером."""
+    mapping = {
+        "ldsp": ("ЛДСП",),
+        "facades": ("Фасады", "МДФ плиты"),
+        "edge": ("Кромка",),
+        "hinges": ("Петли",),
+        "drawers": ("Ящики",),
+        "handles": ("Ручки",),
+    }
+    connection = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
+    connection.row_factory = sqlite3.Row
+    result: dict[str, list[dict]] = {}
+    try:
+        for key, categories in mapping.items():
+            placeholders = ",".join("?" for _ in categories)
+            rows = connection.execute(
+                "select id, name, unit_price, price_unit, category from price_items "
+                f"where is_active=1 and category in ({placeholders}) "
+                "and unit_price is not null order by name limit 300",
+                categories,
+            ).fetchall()
+            result[key] = [dict(row) for row in rows]
+    finally:
+        connection.close()
+    return JSONResponse(result)
 
 
 @app.get("/api/catalog/matches")
@@ -1030,7 +1115,7 @@ async def kp_docx(
     except json.JSONDecodeError as exc:
         raise HTTPException(400, f"Некорректные параметры КП: {exc}") from exc
 
-    names = payload_data.get("variants") or ["Базовая", "Стандарт", "Комфорт"]
+    names = payload_data.get("variants") or ["Стандарт", "Премиум", "VIP"]
     discount = payload_data.get("discount") or 0
     try:
         # Не пересчитываем КП по живому прайсу: берём утверждённый снимок.
@@ -1199,7 +1284,7 @@ async def kp_pdf(
     except json.JSONDecodeError as exc:
         raise HTTPException(400, f"Некорректные параметры КП: {exc}") from exc
 
-    names = payload_data.get("variants") or ["Базовая", "Стандарт", "Комфорт"]
+    names = payload_data.get("variants") or ["Стандарт", "Премиум", "VIP"]
     try:
         variants = approved_variants(
             data,
@@ -1309,6 +1394,8 @@ async def recalc(quote_id: str, payload: dict = Body(default={})) -> JSONRespons
     # Правка состава аннулирует прежнее утверждение: цена и варианты КП
     # пересчитываются, подтверждать нужно заново (fail-closed).
     data["modules"] = modules
+    data["materials"] = materials
+    data["hardware"] = hardware
     data["quote"] = quote_from_result(
         result, reason="web-edit", price_catalog=_price_catalog_snapshot()
     )
@@ -1471,9 +1558,9 @@ INDEX_HTML = """<!doctype html>
           <label class="muted">Действует, дней<br><input id="kp-validity" type="number" min="1" max="90" value="14" style="width:100%;padding:7px;border:1px solid #d6dce6;border-radius:7px"></label>
         </div>
         <div style="margin-top:10px" class="muted">
-          <label><input type="checkbox" class="kp-variant" value="Базовая" checked> Базовая</label>
-          <label style="margin-left:14px"><input type="checkbox" class="kp-variant" value="Стандарт" checked> Стандарт</label>
-          <label style="margin-left:14px"><input type="checkbox" class="kp-variant" value="Комфорт" checked> Комфорт</label>
+          <label><input type="checkbox" class="kp-variant" value="Стандарт" checked> Стандарт</label>
+          <label style="margin-left:14px"><input type="checkbox" class="kp-variant" value="Премиум" checked> Премиум</label>
+          <label style="margin-left:14px"><input type="checkbox" class="kp-variant" value="VIP" checked> VIP</label>
         </div>
         <div style="margin-top:8px" class="muted">
           <label><input type="checkbox" id="kp-led"> LED-подсветка</label>

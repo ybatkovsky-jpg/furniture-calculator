@@ -78,7 +78,7 @@ def main() -> int:
         export["excel_bytes"] = len(excel.content)
     pdf = client.post(
         f"/api/kp-pdf/{quote_id}",
-        data={"payload": json.dumps({"variants": ["Базовая", "Стандарт", "Комфорт"]})},
+        data={"payload": json.dumps({"variants": ["Стандарт", "Премиум", "VIP"]})},
     )
     if pdf.status_code == 200:
         (out_dir / "semi_auto_design.pdf").write_bytes(pdf.content)

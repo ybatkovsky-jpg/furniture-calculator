@@ -316,6 +316,24 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    artifacts = data.get("artifacts") or {}
+    artifacts_ok = bool(artifacts.get("fresh")) and bool(artifacts.get("commit"))
+    checks.append(
+        {
+            "id": "artifacts_fresh",
+            "title": "Актуальность артефактов испытаний",
+            "ok": artifacts_ok,
+            "details": {
+                "commit": artifacts.get("commit"),
+                "generated_at": artifacts.get("generated_at"),
+                "missing": artifacts.get("missing"),
+            },
+            "blocker": None
+            if artifacts_ok
+            else "Манифест артефактов отсутствует, устарел или неполный",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -533,6 +551,7 @@ def collect() -> dict[str, Any]:
     reconstruction_supplement = (
         _load(Path("temp") / "reconstruction_supplement.json") or {}
     )
+    artifacts = _load(Path("temp") / "artifacts_manifest.json") or {}
     dataset_rows = _load(Path("temp") / "dataset_map.json") or []
     book_rows = _load(Path("temp") / "manager_workbooks.json") or []
     inventory = _load(Path("docs") / "dataset_inventory_summary.json") or {}
@@ -562,6 +581,7 @@ def collect() -> dict[str, Any]:
         "auto_standard": auto_standard,
         "performance": performance,
         "reconstruction_supplement": reconstruction_supplement,
+        "artifacts": artifacts,
         "dataset_mapping": dataset_mapping,
         "parser": parser,
         "pricing": pricing,

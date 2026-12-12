@@ -73,7 +73,7 @@ def catalog() -> dict[str, list[dict]]:
 
 def test_three_variants_in_order() -> None:
     variants = build_variants(MODULES, zone_type="Кухня", catalog=catalog())
-    assert [variant.name for variant in variants] == ["Базовая", "Стандарт", "Комфорт"]
+    assert [variant.name for variant in variants] == ["Стандарт", "Премиум", "VIP"]
     assert [variant.id for variant in variants] == ["base", "standard", "comfort"]
 
 
@@ -103,7 +103,7 @@ def test_variants_differ_by_materials() -> None:
     variants = build_variants(MODULES, zone_type="Кухня", catalog=catalog())
     assert len({variant.materials_text for variant in variants}) == len(variants)
     assert "ТОМЛЕСДРЕВ" in variants[0].materials_text
-    # Комфорт — самая дорогая ЛДСП из прайса (EGGER), Стандарт — LAMARTY.
+    # VIP — самая дорогая ЛДСП из прайса (EGGER), Премиум — LAMARTY.
     assert "EGGER" in variants[-1].materials_text
 
 

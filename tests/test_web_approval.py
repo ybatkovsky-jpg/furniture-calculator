@@ -172,7 +172,7 @@ def test_kp_refuses_changed_quote_after_approval(synthetic_variants) -> None:
 
     response = client.post(
         "/api/kp/changed",
-        data={"payload": '{"variants": ["Базовая"]}'},
+        data={"payload": '{"variants": ["Стандарт"]}'},
     )
 
     assert response.status_code in {409, 400}
@@ -186,7 +186,7 @@ def test_kp_refuses_options_different_from_approved(synthetic_variants) -> None:
     response = client.post(
         "/api/kp/options",
         data={
-            "payload": '{"variants": ["Базовая"], "options": {"led": true}}'
+            "payload": '{"variants": ["Стандарт"], "options": {"led": true}}'
         },
     )
 
@@ -236,7 +236,7 @@ def test_recalc_drops_previous_approval(synthetic_variants) -> None:
 
     assert response.status_code == 200
     assert "approval" not in server.QUOTES["recalc"]["quote"]
-    kp = client.post("/api/kp/recalc", json={"variants": ["Базовая"]})
+    kp = client.post("/api/kp/recalc", json={"variants": ["Стандарт"]})
     assert kp.status_code == 409
 
 

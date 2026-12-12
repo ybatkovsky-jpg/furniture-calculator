@@ -73,7 +73,7 @@ def test_excel_unknown_quote_returns_404() -> None:
 
 
 def test_kp_unknown_quote_returns_404() -> None:
-    response = client.post("/api/kp/нет-такого", json={"variants": ["Базовая"]})
+    response = client.post("/api/kp/нет-такого", json={"variants": ["Стандарт"]})
     assert response.status_code == 404
 
 
@@ -151,7 +151,7 @@ def test_kp_endpoint_returns_docx(monkeypatch) -> None:
     quote_id = _approve(monkeypatch, "test-quote")
     response = client.post(
         f"/api/kp/{quote_id}",
-        json={"variants": ["Базовая", "Стандарт"], "client": "Тест", "image": False},
+        json={"variants": ["Стандарт", "Премиум"], "client": "Тест", "image": False},
     )
     assert response.status_code == 200
     assert response.content[:2] == b"PK"
@@ -169,7 +169,7 @@ def test_kp_requires_approval(monkeypatch) -> None:
     }
     response = client.post(
         "/api/kp/unapproved-quote",
-        json={"variants": ["Базовая"]},
+        json={"variants": ["Стандарт"]},
     )
     assert response.status_code == 409
     assert "подтвердите" in response.json()["detail"].lower()
@@ -227,13 +227,13 @@ def test_kp_pdf_endpoint_returns_pdf(monkeypatch) -> None:
     quote_id = _approve(monkeypatch, "pdf-quote")
     response = client.post(
         f"/api/kp-pdf/{quote_id}",
-        json={"variants": ["Базовая", "Стандарт"], "client": "Тест"},
+        json={"variants": ["Стандарт", "Премиум"], "client": "Тест"},
     )
     assert response.status_code == 200
     assert response.content[:4] == b"%PDF"
     with fitz.open(stream=response.content, filetype="pdf") as document:
         text = "".join(page.get_text() for page in document).lower()
-    assert "базовая" in text
+    assert "стандарт" in text
     assert "себестоимость" not in text
     assert "маржа" not in text
     assert "стандарт" in text
@@ -248,7 +248,7 @@ def test_kp_pdf_requires_approval() -> None:
         "zone": "Кухня",
         "image": None,
     }
-    response = client.post("/api/kp-pdf/pdf-unapproved", json={"variants": ["Базовая"]})
+    response = client.post("/api/kp-pdf/pdf-unapproved", json={"variants": ["Стандарт"]})
     assert response.status_code == 409
 
 
@@ -631,6 +631,33 @@ def test_confirmation_page_renders_modules(monkeypatch) -> None:
     assert "Подтверждение конструкции" in response.text
     assert "Пересчитать" in response.text
     assert "Добавить модуль" in response.text
+    assert "removeModule" in response.text
+
+
+def test_catalog_options_returns_material_groups() -> None:
+    response = client.get("/api/catalog/options")
+    assert response.status_code == 200
+    data = response.json()
+    for key in ("ldsp", "facades", "edge", "hinges", "drawers", "handles"):
+        assert key in data
+
+
+def test_recalc_persists_selected_materials(monkeypatch) -> None:
+    from app.web import server
+
+    quote = _prepare_quote(monkeypatch)
+    options = client.get("/api/catalog/options").json()
+    ldsp_id = options["ldsp"][0]["id"]
+    modules = [
+        {"type": "lower_base", "width": 600, "depth": 560, "height": 720,
+         "quantity": 1, "facades": {"count": 1}, "drawers": {"count": 0}},
+    ]
+    response = client.post(
+        f"/api/recalc/{quote}",
+        json={"modules": modules, "materials": {"ldsp": {"id": ldsp_id}}},
+    )
+    assert response.status_code == 200
+    assert server.QUOTES[quote]["materials"]["ldsp"]["id"] == ldsp_id
 
 
 def test_recalc_unknown_quote_returns_404() -> None:

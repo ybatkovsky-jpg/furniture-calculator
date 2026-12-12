@@ -1,0 +1,109 @@
+"""P2: полная стоимость из деталировки + дополнение менеджера.
+
+Деталировка даёт смоделированные компоненты (ЛДСП, кромка, ХДФ, петли,
+ящики). Недостающие виды (стекло, LED, столешница, фасады) менеджер
+дополняет строками книги; здесь считается их сумма и полная стоимость.
+Автоматический блокер `reconstruction_cost` это не отменяет.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+from scripts import reconstruction_cost as rc  # noqa: E402
+
+
+def main() -> int:
+    rows = json.loads(Path("temp/dataset_map.json").read_text(encoding="utf-8-sig"))
+    projects_raw = json.loads(Path("temp/pro100_projects.json").read_text(encoding="utf-8-sig"))
+    projects = {project["folder"]: project for project in projects_raw}
+    books = json.loads(Path("temp/manager_workbooks.json").read_text(encoding="utf-8-sig"))
+    items = rc.load_price_catalog(Path("data/furniture.db"))
+    _, rejected, _ = rc.analyze(rows, projects, books, items)
+
+    books_by_name = {book["name"]: book for book in books}
+    completed = []
+    for record in rejected:
+        book = books_by_name.get(record["book"])
+        sheet = None
+        if book:
+            sheet = next(
+                (s for s in book["sheets"] if s["sheet"] == record["sheet"]), None
+            )
+        if not sheet:
+            continue
+        unmodeled = set(record.get("unmodeled") or [])
+        if not unmodeled:
+            continue
+        supplement = sum(
+            float(line["amount"])
+            for line in sheet["items"]
+            if line.get("metric") in unmodeled
+            and not line.get("amount_inferred")
+            and float(line.get("quantity") or 0) > 0
+        )
+        if supplement <= 0:
+            continue
+        full = float(record["estimate"]["derived_cost"]) + supplement
+        manager = float(record.get("manager_total_cost") or 0)
+        if manager <= 0:
+            continue
+        error = abs(full - manager) / manager
+        completed.append(
+            {
+                "project": record["project"],
+                "book": record["book"],
+                "sheet": record["sheet"],
+                "derived_cost": record["estimate"]["derived_cost"],
+                "supplement": round(supplement, 2),
+                "full_cost": round(full, 2),
+                "manager_cost": manager,
+                "error": round(error, 4),
+                "unmodeled": sorted(unmodeled),
+            }
+        )
+
+    errors = [item["error"] for item in completed]
+    payload = {
+        "completed": completed,
+        "count": len(completed),
+        "mean_error": round(sum(errors) / len(errors), 4) if errors else None,
+        "max_error": round(max(errors), 4) if errors else None,
+        "within_10": sum(1 for value in errors if value <= 0.10),
+    }
+    Path("temp/reconstruction_supplement.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    lines = [
+        "# Полная стоимость: деталировка + дополнение менеджера",
+        "",
+        f"Проектов: **{payload['count']}**; средняя ошибка "
+        f"**{(payload['mean_error'] or 0) * 100:.1f} %**; максимум "
+        f"**{(payload['max_error'] or 0) * 100:.1f} %**; в ±10 %: "
+        f"**{payload['within_10']}**.",
+        "",
+        "| Проект | Деталировка | Дополнение | Полная | Книга | Ошибка | Не хватает |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for item in completed:
+        lines.append(
+            f"| {item['project']} | {item['derived_cost']:.0f} | "
+            f"{item['supplement']:.0f} | {item['full_cost']:.0f} | "
+            f"{item['manager_cost']:.0f} | {item['error'] * 100:.1f} % | "
+            f"{', '.join(item['unmodeled'])} |"
+        )
+    Path("docs/reconstruction_supplement_2026-12-12.md").write_text(
+        "\n".join(lines), encoding="utf-8"
+    )
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

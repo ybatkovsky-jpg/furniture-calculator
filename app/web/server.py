@@ -312,6 +312,9 @@ td,th{{border:1px solid #999;padding:6px}}input{{width:80px}}</style></head><bod
 <p>Проверьте габариты, двери и ящики. После сохранения пересчитываются
 деталировка, себестоимость и три КП.</p>
 <div id="materials"><em>Загрузка материалов…</em></div>
+<div>Шаблон: <select id="tpl_select"></select>
+№ модуля <input id="tpl_index" type="number" value="1" style="width:50px">
+<button onclick="applyTemplate()">Применить шаблон</button></div>
 <table><thead><tr><th>#</th><th>Тип</th><th>Ширина, мм</th><th>Глубина, мм</th>
 <th>Высота, мм</th><th>Двери</th><th>Ящики</th><th></th></tr></thead><tbody>
 {''.join(rows)}
@@ -319,6 +322,7 @@ td,th{{border:1px solid #999;padding:6px}}input{{width:80px}}</style></head><bod
 <p><button onclick="addModule()">Добавить модуль</button>
 <button onclick="recalc()">Пересчитать</button></p>
 <pre id="result"></pre>
+<div id="details"></div>
 <script id="mods" type="application/json">{payload}</script>
 <script>
 const QUOTE = {json.dumps(quote_id)};
@@ -356,6 +360,43 @@ async function loadOptions() {{
   }}
 }}
 loadOptions();
+let libraryModules = [];
+async function loadLibrary() {{
+  const response = await fetch('/api/module-library');
+  const data = await response.json();
+  libraryModules = data.modules || [];
+  const select = document.getElementById('tpl_select');
+  libraryModules.forEach((item) => {{
+    const option = document.createElement('option');
+    option.value = item.id;
+    option.textContent = (item.confirmed ? '✓ ' : '· ') + item.title;
+    select.appendChild(option);
+  }});
+}}
+loadLibrary();
+function applyTemplate() {{
+  const id = document.getElementById('tpl_select').value;
+  const index = Number(document.getElementById('tpl_index').value) - 1;
+  const template = libraryModules.find((item) => item.id === id);
+  if (!template || !modules[index]) return;
+  const module = modules[index];
+  module.type = template.functional_type;
+  module.width = template.dimensions.width_mm;
+  module.depth = template.dimensions.depth_mm;
+  module.height = template.dimensions.height_mm;
+  module.facades = {{count: template.facades.count, type: template.facades.type}};
+  module.drawers = {{count: template.drawers.count}};
+  module.shelves = template.shelves;
+  module.partitions = template.partitions;
+  module.template_key = template.id;
+  module.construction = template.construction;
+  module.assumptions = template.assumptions;
+  document.getElementById('w' + index).value = module.width;
+  document.getElementById('d' + index).value = module.depth;
+  document.getElementById('h' + index).value = module.height;
+  document.getElementById('doors' + index).value = module.facades.count;
+  document.getElementById('drawers' + index).value = module.drawers.count;
+}}
 function removeModule(index) {{
   modules[index]._deleted = true;
   document.getElementById('row' + index).hidden = true;
@@ -408,9 +449,34 @@ async function recalc() {{
   document.getElementById('result').textContent = response.ok
     ? 'Себестоимость: ' + data.totals.cost_price + ' ₽, наличка: ' + data.totals.final_cash + ' ₽'
     : 'Ошибка: ' + (data.detail || response.status);
+  const details = document.getElementById('details');
+  details.innerHTML = '';
+  (data.module_details || []).forEach((item) => {{
+    const block = document.createElement('div');
+    block.innerHTML = '<h4>Модуль ' + item.index + ' (' + item.type + '), кромка ' +
+      item.edge_m + ' м</h4>';
+    const list = document.createElement('ul');
+    item.parts.forEach((part) => {{
+      const row = document.createElement('li');
+      row.textContent = part.name + ': ' + part.width_mm + '×' + part.height_mm +
+        '×' + part.thickness_mm + ', ' + part.quantity + ' шт';
+      list.appendChild(row);
+    }});
+    block.appendChild(list);
+    details.appendChild(block);
+  }});
 }}
 </script></body></html>"""
     return HTMLResponse(html)
+
+
+@app.get("/api/module-library")
+async def module_library() -> JSONResponse:
+    """Библиотека конструктивных модулей: 15 шаблонов + 10 эталонов."""
+    path = Path("docs") / "module_library_2026-12-13.json"
+    if not path.exists():
+        return JSONResponse({"version": None, "count": 0, "modules": []})
+    return JSONResponse(json.loads(path.read_text(encoding="utf-8")))
 
 
 @app.get("/api/catalog/options")
@@ -1433,9 +1499,37 @@ async def recalc(quote_id: str, payload: dict = Body(default={})) -> JSONRespons
             "doors": int(facades.get("count") or 0),
             "drawers": int(module_drawers.get("count") or 0),
         })
+    module_details = []
+    for index, (module, module_bom) in enumerate(zip(modules, result.bom), start=1):
+        parts = []
+        edge_mm = 0.0
+        for part in getattr(module_bom, "parts", []):
+            parts.append(
+                {
+                    "name": part.name,
+                    "width_mm": round(float(part.width_mm), 1),
+                    "height_mm": round(float(part.height_mm), 1),
+                    "thickness_mm": round(float(part.thickness_mm), 1),
+                    "quantity": int(part.quantity),
+                }
+            )
+            edge_mm += sum(
+                float(operation.length_mm)
+                for operation in getattr(part, "edge_operations", [])
+            )
+        module_details.append(
+            {
+                "index": index,
+                "type": module["type"],
+                "template_key": module.get("template_key"),
+                "parts": parts,
+                "edge_m": round(edge_mm / 1000, 3),
+            }
+        )
     return JSONResponse({
         "ok": True,
         "modules": rows,
+        "module_details": module_details,
         "doors": doors,
         "drawers": drawers,
         "total_width_mm": sum(module["width"] for module in modules if module["type"] != "upper_base"),

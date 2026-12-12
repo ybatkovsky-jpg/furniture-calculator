@@ -68,6 +68,24 @@ def _passing_data() -> dict:
             "fresh": True,
             "missing": [],
         },
+        "module_library": {
+            "count": 46,
+            "confirmed": 10,
+            "reconstructed": 15,
+            "modules": [
+                {
+                    "id": "tpl:lower_door",
+                    "functional_type": "lower_base",
+                    "dimensions": {},
+                    "construction": {},
+                    "facades": {},
+                    "drawers": {},
+                    "source": "test",
+                    "confirmed": False,
+                    "assumptions": [],
+                }
+            ],
+        },
         "dataset_mapping": {"projects": 51, "books": 76, "matched": 36},
         "variants": {
             "checks": {

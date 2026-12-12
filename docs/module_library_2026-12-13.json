@@ -1,0 +1,2892 @@
+{
+  "version": "2026-12-13",
+  "count": 46,
+  "confirmed": 10,
+  "reconstructed": 15,
+  "modules": [
+    {
+      "id": "tpl:chest_drawers",
+      "title": "Комод",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 800,
+        "depth_mm": 450,
+        "height_mm": 800
+      },
+      "ranges": {
+        "width_mm": [
+          680,
+          920
+        ],
+        "depth_mm": [
+          382,
+          518
+        ],
+        "height_mm": [
+          680,
+          920
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 0,
+      "partitions": 0,
+      "facades": {
+        "count": 0,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 4
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "четыре ящика приняты",
+        "высота ящиков не подтверждена",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:corner_lower",
+      "title": "Угловой нижний шкаф",
+      "functional_type": "corner",
+      "dimensions": {
+        "width_mm": 900,
+        "depth_mm": 900,
+        "height_mm": 716
+      },
+      "ranges": {
+        "width_mm": [
+          765,
+          1035
+        ],
+        "depth_mm": [
+          765,
+          1035
+        ],
+        "height_mm": [
+          609,
+          823
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 2,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "угол 90° принят",
+        "форма угла не подтверждена",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:corner_upper",
+      "title": "Угловой верхний шкаф",
+      "functional_type": "corner",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 600,
+        "height_mm": 596
+      },
+      "ranges": {
+        "width_mm": [
+          510,
+          690
+        ],
+        "depth_mm": [
+          510,
+          690
+        ],
+        "height_mm": [
+          507,
+          685
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "угол 90° принят",
+        "глубина угла не подтверждена",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:dishwasher_base",
+      "title": "Модуль под посудомоечную машину",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 560,
+        "height_mm": 716
+      },
+      "ranges": {
+        "width_mm": [
+          510,
+          690
+        ],
+        "depth_mm": [
+          476,
+          644
+        ],
+        "height_mm": [
+          609,
+          823
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 0,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "ниша под ПММ не подтверждена",
+        "полки убраны",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:drawer_unit",
+      "title": "Тумба с выдвижными ящиками",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 560,
+        "height_mm": 716
+      },
+      "ranges": {
+        "width_mm": [
+          510,
+          690
+        ],
+        "depth_mm": [
+          476,
+          644
+        ],
+        "height_mm": [
+          609,
+          823
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 0,
+      "partitions": 0,
+      "facades": {
+        "count": 0,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 3
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "три ящика приняты",
+        "высота ящиков не подтверждена",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:lower_door",
+      "title": "Нижний кухонный шкаф с дверью",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 560,
+        "height_mm": 716
+      },
+      "ranges": {
+        "width_mm": [
+          510,
+          690
+        ],
+        "depth_mm": [
+          476,
+          644
+        ],
+        "height_mm": [
+          609,
+          823
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "глубина 560 принята",
+        "одна полка принята",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:lower_double",
+      "title": "Нижний двухдверный шкаф",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 1200,
+        "depth_mm": 560,
+        "height_mm": 716
+      },
+      "ranges": {
+        "width_mm": [
+          1020,
+          1380
+        ],
+        "depth_mm": [
+          476,
+          644
+        ],
+        "height_mm": [
+          609,
+          823
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 2,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "глубина 560 принята",
+        "одна полка принята",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:open_shelf",
+      "title": "Открытый стеллаж",
+      "functional_type": "shelf_unit",
+      "dimensions": {
+        "width_mm": 800,
+        "depth_mm": 400,
+        "height_mm": 2000
+      },
+      "ranges": {
+        "width_mm": [
+          680,
+          920
+        ],
+        "depth_mm": [
+          340,
+          460
+        ],
+        "height_mm": [
+          1700,
+          2300
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 5,
+      "partitions": 0,
+      "facades": {
+        "count": 0,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "пять полок приняты",
+        "задняя стенка не подтверждена",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:oven_base",
+      "title": "Модуль под духовку",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 560,
+        "height_mm": 716
+      },
+      "ranges": {
+        "width_mm": [
+          510,
+          690
+        ],
+        "depth_mm": [
+          476,
+          644
+        ],
+        "height_mm": [
+          609,
+          823
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 0,
+      "partitions": 0,
+      "facades": {
+        "count": 0,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "ниша под духовку не подтверждена",
+        "полки убраны",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:penal",
+      "title": "Пенал",
+      "functional_type": "penal",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 560,
+        "height_mm": 2380
+      },
+      "ranges": {
+        "width_mm": [
+          510,
+          690
+        ],
+        "depth_mm": [
+          476,
+          644
+        ],
+        "height_mm": [
+          2023,
+          2737
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 4,
+      "partitions": 0,
+      "facades": {
+        "count": 2,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "четыре полки приняты",
+        "глубина 560 принята",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:sink_base",
+      "title": "Шкаф под мойку",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 800,
+        "depth_mm": 560,
+        "height_mm": 716
+      },
+      "ranges": {
+        "width_mm": [
+          680,
+          920
+        ],
+        "depth_mm": [
+          476,
+          644
+        ],
+        "height_mm": [
+          609,
+          823
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 0,
+      "partitions": 0,
+      "facades": {
+        "count": 2,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "вырез под мойку не подтверждён",
+        "полки убраны под мойку",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:upper_door",
+      "title": "Верхний кухонный шкаф",
+      "functional_type": "upper_base",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 320,
+        "height_mm": 596
+      },
+      "ranges": {
+        "width_mm": [
+          510,
+          690
+        ],
+        "depth_mm": [
+          272,
+          368
+        ],
+        "height_mm": [
+          507,
+          685
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "глубина 320 принята",
+        "одна полка принята",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:upper_lift",
+      "title": "Верхний шкаф с подъёмным фасадом",
+      "functional_type": "upper_base",
+      "dimensions": {
+        "width_mm": 800,
+        "depth_mm": 320,
+        "height_mm": 596
+      },
+      "ranges": {
+        "width_mm": [
+          680,
+          920
+        ],
+        "depth_mm": [
+          272,
+          368
+        ],
+        "height_mm": [
+          507,
+          685
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "подъёмник принят",
+        "глубина 320 принята",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:wall_cabinet",
+      "title": "Подвесная тумба",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 700,
+        "depth_mm": 450,
+        "height_mm": 850
+      },
+      "ranges": {
+        "width_mm": [
+          595,
+          805
+        ],
+        "depth_mm": [
+          382,
+          518
+        ],
+        "height_mm": [
+          722,
+          977
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 2,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "подвесная, ножек нет",
+        "глубина 450 принята",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "tpl:wardrobe_hinged",
+      "title": "Распашной гардеробный шкаф",
+      "functional_type": "wardrobe",
+      "dimensions": {
+        "width_mm": 1200,
+        "depth_mm": 600,
+        "height_mm": 2400
+      },
+      "ranges": {
+        "width_mm": [
+          1020,
+          1380
+        ],
+        "depth_mm": [
+          510,
+          690
+        ],
+        "height_mm": [
+          2040,
+          2760
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 5,
+      "partitions": 0,
+      "facades": {
+        "count": 2,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "parametric_templates",
+      "confirmed": false,
+      "assumptions": [
+        "пять полок приняты",
+        "штанга не подтверждена",
+        "внутреннее наполнение не подтверждено производством"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "prim:sliding_section",
+      "title": "Раздвижная секция",
+      "functional_type": "wardrobe",
+      "dimensions": {
+        "width_mm": 1800,
+        "depth_mm": 600,
+        "height_mm": 2400
+      },
+      "ranges": {
+        "width_mm": [
+          1530,
+          2070
+        ],
+        "depth_mm": [
+          510,
+          690
+        ],
+        "height_mm": [
+          2040,
+          2760
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 0,
+      "partitions": 0,
+      "facades": {
+        "count": 2,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "universal_primitives",
+      "confirmed": false,
+      "assumptions": [
+        "универсальный примитив требует подтверждения технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "prim:showcase",
+      "title": "Витрина",
+      "functional_type": "upper_base",
+      "dimensions": {
+        "width_mm": 800,
+        "depth_mm": 400,
+        "height_mm": 2000
+      },
+      "ranges": {
+        "width_mm": [
+          680,
+          920
+        ],
+        "depth_mm": [
+          340,
+          460
+        ],
+        "height_mm": [
+          1700,
+          2300
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 2,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "universal_primitives",
+      "confirmed": false,
+      "assumptions": [
+        "универсальный примитив требует подтверждения технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "prim:console",
+      "title": "Консоль",
+      "functional_type": "table",
+      "dimensions": {
+        "width_mm": 1000,
+        "depth_mm": 350,
+        "height_mm": 800
+      },
+      "ranges": {
+        "width_mm": [
+          850,
+          1150
+        ],
+        "depth_mm": [
+          298,
+          402
+        ],
+        "height_mm": [
+          680,
+          920
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 0,
+      "partitions": 0,
+      "facades": {
+        "count": 0,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "universal_primitives",
+      "confirmed": false,
+      "assumptions": [
+        "универсальный примитив требует подтверждения технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "prim:niche",
+      "title": "Ниша",
+      "functional_type": "open_unit",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 300,
+        "height_mm": 600
+      },
+      "ranges": {
+        "width_mm": [
+          510,
+          690
+        ],
+        "depth_mm": [
+          255,
+          345
+        ],
+        "height_mm": [
+          510,
+          690
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 0,
+      "partitions": 0,
+      "facades": {
+        "count": 0,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": null,
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "universal_primitives",
+      "confirmed": false,
+      "assumptions": [
+        "универсальный примитив требует подтверждения технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "prim:decorative_panel",
+      "title": "Декоративная панель",
+      "functional_type": "panel",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 18,
+        "height_mm": 2400
+      },
+      "ranges": {
+        "width_mm": [
+          510,
+          690
+        ],
+        "depth_mm": [
+          100,
+          21
+        ],
+        "height_mm": [
+          2040,
+          2760
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 0,
+      "partitions": 0,
+      "facades": {
+        "count": 0,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": null,
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "universal_primitives",
+      "confirmed": false,
+      "assumptions": [
+        "универсальный примитив требует подтверждения технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "prim:custom_section",
+      "title": "Нестандартная секция",
+      "functional_type": "open_unit",
+      "dimensions": {
+        "width_mm": 800,
+        "depth_mm": 560,
+        "height_mm": 720
+      },
+      "ranges": {
+        "width_mm": [
+          680,
+          920
+        ],
+        "depth_mm": [
+          476,
+          644
+        ],
+        "height_mm": [
+          612,
+          828
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": null,
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "universal_primitives",
+      "confirmed": false,
+      "assumptions": [
+        "универсальный примитив требует подтверждения технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "ref:single_cabinet",
+      "title": "Распашной шкаф 600×720×560",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 560,
+        "height_mm": 720
+      },
+      "ranges": {
+        "width_mm": [
+          510,
+          690
+        ],
+        "depth_mm": [
+          476,
+          644
+        ],
+        "height_mm": [
+          612,
+          828
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 2,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {
+        "hinges": 2,
+        "handles": 1,
+        "drawer_systems": 0,
+        "legs": 4,
+        "plinth": 1,
+        "wall_mounts": 0,
+        "shelf_supports": 8,
+        "confirmats": 8,
+        "rod": 0
+      },
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "technological_reference:single_cabinet",
+      "confirmed": true,
+      "assumptions": [],
+      "needs_confirmation": false
+    },
+    {
+      "id": "ref:double_cabinet",
+      "title": "Двухдверный шкаф 1000×720×560",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 1000,
+        "depth_mm": 560,
+        "height_mm": 720
+      },
+      "ranges": {
+        "width_mm": [
+          850,
+          1150
+        ],
+        "depth_mm": [
+          476,
+          644
+        ],
+        "height_mm": [
+          612,
+          828
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 2,
+      "partitions": 0,
+      "facades": {
+        "count": 2,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {
+        "hinges": 4,
+        "handles": 2,
+        "drawer_systems": 0,
+        "legs": 4,
+        "plinth": 1,
+        "wall_mounts": 0,
+        "shelf_supports": 8,
+        "confirmats": 8,
+        "rod": 0
+      },
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "technological_reference:double_cabinet",
+      "confirmed": true,
+      "assumptions": [],
+      "needs_confirmation": false
+    },
+    {
+      "id": "ref:drawer_unit",
+      "title": "Тумба с тремя ящиками 600×720×560",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 560,
+        "height_mm": 720
+      },
+      "ranges": {
+        "width_mm": [
+          510,
+          690
+        ],
+        "depth_mm": [
+          476,
+          644
+        ],
+        "height_mm": [
+          612,
+          828
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 0,
+      "partitions": 0,
+      "facades": {
+        "count": 0,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 3
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {
+        "hinges": 0,
+        "handles": 3,
+        "drawer_systems": 3,
+        "legs": 4,
+        "plinth": 1,
+        "wall_mounts": 0,
+        "shelf_supports": 0,
+        "confirmats": 8,
+        "rod": 0
+      },
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "technological_reference:drawer_unit",
+      "confirmed": true,
+      "assumptions": [],
+      "needs_confirmation": false
+    },
+    {
+      "id": "ref:upper_cabinet",
+      "title": "Верхний шкаф 600×720×320",
+      "functional_type": "upper_base",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 320,
+        "height_mm": 720
+      },
+      "ranges": {
+        "width_mm": [
+          510,
+          690
+        ],
+        "depth_mm": [
+          272,
+          368
+        ],
+        "height_mm": [
+          612,
+          828
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {
+        "hinges": 2,
+        "handles": 1,
+        "drawer_systems": 0,
+        "legs": 0,
+        "plinth": 0,
+        "wall_mounts": 2,
+        "shelf_supports": 4,
+        "confirmats": 8,
+        "rod": 0
+      },
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "technological_reference:upper_cabinet",
+      "confirmed": true,
+      "assumptions": [],
+      "needs_confirmation": false
+    },
+    {
+      "id": "ref:wardrobe",
+      "title": "Высокий шкаф 1000×2200×600",
+      "functional_type": "wardrobe",
+      "dimensions": {
+        "width_mm": 1000,
+        "depth_mm": 600,
+        "height_mm": 2200
+      },
+      "ranges": {
+        "width_mm": [
+          850,
+          1150
+        ],
+        "depth_mm": [
+          510,
+          690
+        ],
+        "height_mm": [
+          1870,
+          2530
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 5,
+      "partitions": 0,
+      "facades": {
+        "count": 2,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {
+        "hinges": 8,
+        "handles": 2,
+        "drawer_systems": 0,
+        "legs": 4,
+        "plinth": 1,
+        "wall_mounts": 0,
+        "shelf_supports": 20,
+        "confirmats": 8,
+        "rod": 1
+      },
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "technological_reference:wardrobe",
+      "confirmed": true,
+      "assumptions": [],
+      "needs_confirmation": false
+    },
+    {
+      "id": "ref:extra_narrow",
+      "title": "Узкий шкаф 400×720×560",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 400,
+        "depth_mm": 560,
+        "height_mm": 720
+      },
+      "ranges": {
+        "width_mm": [
+          340,
+          460
+        ],
+        "depth_mm": [
+          476,
+          644
+        ],
+        "height_mm": [
+          612,
+          828
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 3,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {
+        "hinges": 2,
+        "handles": 1,
+        "drawer_systems": 0,
+        "legs": 4,
+        "plinth": 1,
+        "wall_mounts": 0,
+        "shelf_supports": 12,
+        "confirmats": 8,
+        "rod": 0
+      },
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "technological_reference:extra_narrow",
+      "confirmed": true,
+      "assumptions": [],
+      "needs_confirmation": false
+    },
+    {
+      "id": "ref:extra_tall_double",
+      "title": "Высокий двухдверный 1200×2000×600",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 1200,
+        "depth_mm": 600,
+        "height_mm": 2000
+      },
+      "ranges": {
+        "width_mm": [
+          1020,
+          1380
+        ],
+        "depth_mm": [
+          510,
+          690
+        ],
+        "height_mm": [
+          1700,
+          2300
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 4,
+      "partitions": 0,
+      "facades": {
+        "count": 2,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {
+        "hinges": 8,
+        "handles": 2,
+        "drawer_systems": 0,
+        "legs": 4,
+        "plinth": 1,
+        "wall_mounts": 0,
+        "shelf_supports": 16,
+        "confirmats": 8,
+        "rod": 0
+      },
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "technological_reference:extra_tall_double",
+      "confirmed": true,
+      "assumptions": [],
+      "needs_confirmation": false
+    },
+    {
+      "id": "ref:extra_drawer_wide",
+      "title": "Широкая тумба 900×720×560, 4 ящика",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 900,
+        "depth_mm": 560,
+        "height_mm": 720
+      },
+      "ranges": {
+        "width_mm": [
+          765,
+          1035
+        ],
+        "depth_mm": [
+          476,
+          644
+        ],
+        "height_mm": [
+          612,
+          828
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 0,
+      "partitions": 0,
+      "facades": {
+        "count": 0,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 4
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {
+        "hinges": 0,
+        "handles": 4,
+        "drawer_systems": 4,
+        "legs": 4,
+        "plinth": 1,
+        "wall_mounts": 0,
+        "shelf_supports": 0,
+        "confirmats": 8,
+        "rod": 0
+      },
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "technological_reference:extra_drawer_wide",
+      "confirmed": true,
+      "assumptions": [],
+      "needs_confirmation": false
+    },
+    {
+      "id": "ref:extra_upper_wide",
+      "title": "Широкий верхний 800×720×320",
+      "functional_type": "upper_base",
+      "dimensions": {
+        "width_mm": 800,
+        "depth_mm": 320,
+        "height_mm": 720
+      },
+      "ranges": {
+        "width_mm": [
+          680,
+          920
+        ],
+        "depth_mm": [
+          272,
+          368
+        ],
+        "height_mm": [
+          612,
+          828
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 2,
+      "partitions": 0,
+      "facades": {
+        "count": 2,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {
+        "hinges": 4,
+        "handles": 2,
+        "drawer_systems": 0,
+        "legs": 0,
+        "plinth": 0,
+        "wall_mounts": 2,
+        "shelf_supports": 8,
+        "confirmats": 8,
+        "rod": 0
+      },
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "technological_reference:extra_upper_wide",
+      "confirmed": true,
+      "assumptions": [],
+      "needs_confirmation": false
+    },
+    {
+      "id": "ref:extra_wardrobe_rod",
+      "title": "Гардероб 1400×2400×600 со штангой",
+      "functional_type": "lower_base",
+      "dimensions": {
+        "width_mm": 1400,
+        "depth_mm": 600,
+        "height_mm": 2400
+      },
+      "ranges": {
+        "width_mm": [
+          1190,
+          1610
+        ],
+        "depth_mm": [
+          510,
+          690
+        ],
+        "height_mm": [
+          2040,
+          2760
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 6,
+      "partitions": 0,
+      "facades": {
+        "count": 2,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {
+        "hinges": 8,
+        "handles": 2,
+        "drawer_systems": 0,
+        "legs": 6,
+        "plinth": 1,
+        "wall_mounts": 0,
+        "shelf_supports": 24,
+        "confirmats": 8,
+        "rod": 1
+      },
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "technological_reference:extra_wardrobe_rod",
+      "confirmed": true,
+      "assumptions": [],
+      "needs_confirmation": false
+    },
+    {
+      "id": "rec:01:740",
+      "title": "Реконструированный корпус 740 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 285,
+        "height_mm": 740
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          690,
+          790
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:Вордкласс каб.медика",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:02:500",
+      "title": "Реконструированный корпус 500 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 500,
+        "height_mm": 500
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          450,
+          550
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:гардероб культура Виктория",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:03:500",
+      "title": "Реконструированный корпус 500 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 500,
+        "height_mm": 500
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          450,
+          550
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:гардероб развертка с размерами",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:04:570",
+      "title": "Реконструированный корпус 570 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 567,
+        "height_mm": 570
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          520,
+          620
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:Дмитрий и Галина",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:05:600",
+      "title": "Реконструированный корпус 600 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 450,
+        "height_mm": 600
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          550,
+          650
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:жк графит вариант с кварцем",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:06:600",
+      "title": "Реконструированный корпус 600 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 450,
+        "height_mm": 600
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          550,
+          650
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:жк графит вариант с кварцем (1)",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:07:600",
+      "title": "Реконструированный корпус 600 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 450,
+        "height_mm": 600
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          550,
+          650
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:жк графит второй вариант",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:08:560",
+      "title": "Реконструированный корпус 560 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 458,
+        "height_mm": 560
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          510,
+          610
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:жк графит недоделаный",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:09:560",
+      "title": "Реконструированный корпус 560 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 418,
+        "height_mm": 560
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          510,
+          610
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:Кухня",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:10:600",
+      "title": "Реконструированный корпус 600 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 450,
+        "height_mm": 600
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          550,
+          650
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:Кухня AGT 384",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:11:570",
+      "title": "Реконструированный корпус 570 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 567,
+        "height_mm": 570
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          520,
+          620
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:Кухня без верхних шкафов",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:12:570",
+      "title": "Реконструированный корпус 570 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 567,
+        "height_mm": 570
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          520,
+          620
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:Кухня без верхних шкафов с витриной",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:13:580",
+      "title": "Реконструированный корпус 580 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 534,
+        "height_mm": 580
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          530,
+          630
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:кухня Евгения Эко",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:14:560",
+      "title": "Реконструированный корпус 560 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 600,
+        "height_mm": 560
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          510,
+          610
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:Кухня Истомина 23",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    },
+    {
+      "id": "rec:15:560",
+      "title": "Реконструированный корпус 560 мм",
+      "functional_type": "reconstructed_cabinet",
+      "dimensions": {
+        "width_mm": 600,
+        "depth_mm": 525,
+        "height_mm": 560
+      },
+      "ranges": {
+        "width_mm": [
+          400,
+          1000
+        ],
+        "depth_mm": [
+          300,
+          700
+        ],
+        "height_mm": [
+          510,
+          610
+        ]
+      },
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "thickness_mm": 16,
+      "shelves": 1,
+      "partitions": 0,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": {
+        "count": 0
+      },
+      "back_wall": "ХДФ",
+      "grain_direction": null,
+      "edge_sides": [
+        "front"
+      ],
+      "hardware": {},
+      "gaps_mm": {
+        "facade": 2
+      },
+      "source": "pro100_details:Кухня Истомина 23 УГЛОВАЯ",
+      "category": "reconstructed",
+      "confidence": "low",
+      "confirmed": false,
+      "assumptions": [
+        "группировка деталей по высоте, принадлежность к модулю неоднозначна",
+        "ширина 600 принята",
+        "требуется подтверждение технолога"
+      ],
+      "needs_confirmation": true
+    }
+  ]
+}

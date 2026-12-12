@@ -82,9 +82,10 @@ def _quote_snapshot(modules=None) -> dict:
     from app.domain.estimate import PriceCatalog
     from app.services.calc_engine import calculate_full_cost
     from app.services.calculation_persist import quote_from_result
+    from tests.test_kp_variants import MODULES as DEFAULT_MODULES
 
     result = calculate_full_cost(
-        modules or MODULES,
+        modules or DEFAULT_MODULES,
         MATERIALS,
         {**HARDWARE, "drawers": {"name": "Ящик", "price": 1656}},
         [],
@@ -176,11 +177,11 @@ def test_kp_requires_approval(monkeypatch) -> None:
 
 
 def test_approve_quote_sets_author(monkeypatch) -> None:
+    from app.services import quote_approval
     from app.web import server
     from tests.test_kp_variants import MODULES as KP_MODULES
     from tests.test_kp_variants import build_variants as build_test_variants
     from tests.test_kp_variants import catalog
-    from app.services import quote_approval
 
     server.QUOTES["approve-quote"] = {
         "quote": _quote_snapshot(KP_MODULES),
@@ -500,6 +501,7 @@ def test_recalc_returns_totals(monkeypatch) -> None:
     assert data["drawers"] == 1
     assert data["totals"]["final_cash"] > 0
     assert len(data["modules"]) == 1
+    assert data["module_details"][0]["parts"]
     assert data["validation"]["values"][0]["source_type"] == "manual"
     # Редактор присылает словари: проверка обязана видеть их поля, иначе
     # каждая правка помечалась бы как «размер не найден».
@@ -658,6 +660,23 @@ def test_recalc_persists_selected_materials(monkeypatch) -> None:
     )
     assert response.status_code == 200
     assert server.QUOTES[quote]["materials"]["ldsp"]["id"] == ldsp_id
+
+
+def test_module_library_has_templates_and_confirmed() -> None:
+    response = client.get("/api/module-library")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["count"] == 46
+    assert data["confirmed"] == 10
+    assert any(item["id"].startswith("tpl:") for item in data["modules"])
+    assert any(item["id"].startswith("ref:") for item in data["modules"])
+
+
+def test_confirmation_page_has_template_apply(monkeypatch) -> None:
+    quote = _prepare_quote(monkeypatch)
+    response = client.get(f"/confirmation/{quote}")
+    assert "applyTemplate" in response.text
+    assert "tpl_select" in response.text
 
 
 def test_recalc_unknown_quote_returns_404() -> None:

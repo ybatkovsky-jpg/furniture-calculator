@@ -1257,6 +1257,9 @@ class GeminiImageAnalyzer:
                 module.construction = construction
                 module.assumptions = assumptions
                 module.needs_confirmation = True
+                from app.services.module_matcher import apply_best
+
+                apply_best(module)
             from app.services.projection_dedup import deduplicate_modules
 
             modules = deduplicate_modules(modules)

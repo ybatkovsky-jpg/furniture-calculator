@@ -20,6 +20,7 @@ FILES = [
     "temp/led_compatibility.json",
     "temp/e2e_price_design.json",
     "temp/auto_standard.json",
+    "docs/module_library_2026-12-13.json",
 ]
 
 

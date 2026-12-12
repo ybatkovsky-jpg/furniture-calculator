@@ -334,6 +334,41 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    library = data.get("module_library") or {}
+    library_modules = library.get("modules") or []
+    required_fields = {
+        "id",
+        "functional_type",
+        "dimensions",
+        "construction",
+        "facades",
+        "drawers",
+        "source",
+        "confirmed",
+        "assumptions",
+    }
+    library_ok = (
+        int(library.get("count") or 0) >= 46
+        and int(library.get("confirmed") or 0) >= 10
+        and int(library.get("reconstructed") or 0) >= 15
+        and all(required_fields.issubset(item) for item in library_modules)
+    )
+    checks.append(
+        {
+            "id": "module_library",
+            "title": "Библиотека модулей",
+            "ok": library_ok,
+            "details": {
+                "count": library.get("count"),
+                "confirmed": library.get("confirmed"),
+                "reconstructed": library.get("reconstructed"),
+            },
+            "blocker": None
+            if library_ok
+            else "Библиотека модулей неполная или не содержит подтверждённых",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -552,6 +587,7 @@ def collect() -> dict[str, Any]:
         _load(Path("temp") / "reconstruction_supplement.json") or {}
     )
     artifacts = _load(Path("temp") / "artifacts_manifest.json") or {}
+    module_library = _load(Path("docs") / "module_library_2026-12-13.json") or {}
     dataset_rows = _load(Path("temp") / "dataset_map.json") or []
     book_rows = _load(Path("temp") / "manager_workbooks.json") or []
     inventory = _load(Path("docs") / "dataset_inventory_summary.json") or {}
@@ -582,6 +618,7 @@ def collect() -> dict[str, Any]:
         "performance": performance,
         "reconstruction_supplement": reconstruction_supplement,
         "artifacts": artifacts,
+        "module_library": module_library,
         "dataset_mapping": dataset_mapping,
         "parser": parser,
         "pricing": pricing,

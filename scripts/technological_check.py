@@ -68,9 +68,12 @@ def _compare_parts(product: dict[str, Any], bom: list[Any]) -> list[str]:
     """Поэлементно: имя, размеры, количество, материал."""
     problems = []
     program = {}
+    parts_by_name = {}
     for module in bom:
         for line in module.lines:
             program.setdefault(line.part, []).append(line)
+        for part in getattr(module, "parts", []):
+            parts_by_name.setdefault(part.name, part)
     for ref in product["parts"]:
         name = ref["name"]
         lines = program.get(name)
@@ -88,6 +91,31 @@ def _compare_parts(product: dict[str, Any], bom: list[Any]) -> list[str]:
             problems.append(
                 f"{product['id']}/{name}: толщина {line.thickness_mm} != {ref['thickness_mm']}"
             )
+        expected_sides = set(ref.get("edges") or [])
+        if "all" in expected_sides:
+            expected_sides = {"front", "back", "left", "right"}
+        visible = {
+            operation.side: operation.length_mm
+            for operation in getattr(parts_by_name.get(name), "edge_operations", [])
+            if float(operation.thickness_mm) >= 0.75
+        }
+        missing_sides = expected_sides - set(visible)
+        if missing_sides:
+            problems.append(
+                f"{product['id']}/{name}: нет кромки 0,8 на {sorted(missing_sides)}"
+            )
+        part = parts_by_name.get(name)
+        for side in expected_sides & set(visible):
+            expected_length = (
+                float(part.width_mm)
+                if side in {"front", "back"}
+                else float(part.height_mm)
+            )
+            if abs(float(visible[side]) - expected_length) > 2:
+                problems.append(
+                    f"{product['id']}/{name}: кромка {side} "
+                    f"{visible[side]} != {expected_length}"
+                )
         program_material = str(line.material)
         expected_material = str(ref["material"])
         if program_material in {"pvh", "doors"}:

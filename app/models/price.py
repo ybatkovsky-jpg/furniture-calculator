@@ -76,12 +76,31 @@ class PriceItem(Base):
         return f"<PriceItem {self.name} ({self.unit_price}₽)>"
 
 
+class PriceMatch(Base):
+    """Подтверждённое соответствие строки книги и позиции каталога."""
+
+    __tablename__ = "price_matches"
+
+    id = Column(Integer, primary_key=True, index=True)
+    source_name = Column(String(255), nullable=False, index=True)
+    source_category = Column(String(100), nullable=True)
+    source_unit = Column(String(50), nullable=True)
+    price_item_id = Column(
+        Integer, ForeignKey("price_items.id"), nullable=False, index=True
+    )
+    grade = Column(String(20), nullable=False, default="confirmed")
+    confirmed_by = Column(String(100), nullable=True)
+    confirmed_at = Column(DateTime, default=utc_now)
+    note = Column(Text, nullable=True)
+
+
 class PriceHistory(Base):
     """
     История изменения цен позиций.
-    
+
     Позволяет отслеживать все изменения цен для аудита и аналитики.
     """
+
     __tablename__ = "price_history"
 
     id = Column(Integer, primary_key=True, index=True)

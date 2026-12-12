@@ -65,10 +65,13 @@ def test_init_db_applies_migrations_to_fresh_database(tmp_path):
         assert {"quote_id", "version_no", "modules", "reason", "validation"} <= _columns(
             connection, "web_quote_versions"
         )
+        assert {"source_name", "price_item_id", "grade"} <= _columns(
+            connection, "price_matches"
+        )
         revision = connection.execute(
             "select version_num from alembic_version"
         ).fetchone()[0]
-        assert revision == "b9d2f4a6c8e0"
+        assert revision == "c8f1e3a5b7d2"
     finally:
         connection.close()
 

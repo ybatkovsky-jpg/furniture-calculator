@@ -1,14 +1,10 @@
 {
-  "matched": 31,
-  "accepted": 3,
+  "matched": 28,
+  "accepted": 0,
   "rejected_manager_intervention": 28,
-  "accepted_share": 0.0968,
+  "accepted_share": 0.0,
   "error": {
-    "count": 2,
-    "mean": 0.8925,
-    "median": 0.8925,
-    "max": 0.8925,
-    "p95": 0.8925
+    "count": 0
   },
   "within_5pct": 0,
   "within_10pct": 0,

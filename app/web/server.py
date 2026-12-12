@@ -283,6 +283,35 @@ async def catalog_problems() -> JSONResponse:
     )
 
 
+@app.get("/api/catalog/matches")
+async def catalog_matches() -> JSONResponse:
+    """Сохранённые подтверждённые соответствия."""
+    from app.services.price_match_store import list_matches
+
+    return JSONResponse({"matches": list_matches(DB_PATH)})
+
+
+@app.post("/api/catalog/matches")
+async def catalog_match_save(payload: dict) -> JSONResponse:
+    """Подтвердить соответствие вручную (защищено middleware менеджера)."""
+    from app.services.price_match_store import save_match
+
+    try:
+        saved = save_match(
+            source_name=str(payload.get("source_name") or ""),
+            price_item_id=int(payload.get("price_item_id") or 0),
+            source_category=payload.get("source_category"),
+            source_unit=payload.get("source_unit"),
+            grade=str(payload.get("grade") or "confirmed"),
+            confirmed_by=str(payload.get("confirmed_by") or "manager"),
+            note=payload.get("note"),
+            db_path=DB_PATH,
+        )
+    except (ValueError, TypeError) as exc:
+        return JSONResponse({"detail": str(exc)}, status_code=400)
+    return JSONResponse({"match": saved}, status_code=201)
+
+
 def _price_item(connection: sqlite3.Connection, category: str) -> dict | None:
     """Самый дешёвый активный материал категории — значение по умолчанию."""
     row = connection.execute(

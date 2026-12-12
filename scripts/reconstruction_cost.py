@@ -23,6 +23,7 @@ import argparse
 import json
 import logging
 import math
+import re
 import sqlite3
 import statistics
 import sys
@@ -210,6 +211,26 @@ def unmodeled_metrics(sheet: dict[str, Any]) -> list[str]:
     return sorted(seen)
 
 
+def missing_components(manager: dict[str, Any], estimate: dict[str, Any]) -> list[str]:
+    """Компоненты, которые есть у менеджера, но не смоделированы у нас."""
+    components = estimate["components"]
+    quantities = manager.get("quantities") or {}
+    missing = []
+    if float(quantities.get("hdf") or 0) > 0 and float(components.get("hdf_sheets") or 0) == 0:
+        missing.append("hdf")
+    if float(quantities.get("drawers") or 0) > 0 and float(components.get("drawer_systems") or 0) == 0:
+        missing.append("drawers")
+    if float(quantities.get("hinges") or 0) > 0 and float(components.get("hinges") or 0) < float(
+        quantities["hinges"]
+    ) * 0.75:
+        missing.append("hinges")
+    if float(quantities.get("edge") or 0) > 0 and float(components.get("edge_m") or 0) < float(
+        quantities["edge"]
+    ) * 0.5:
+        missing.append("edge")
+    return missing
+
+
 def analyze(
     rows: list[dict[str, Any]],
     projects: dict[str, dict[str, Any]],
@@ -219,7 +240,13 @@ def analyze(
     books_by_name = {book["name"]: book for book in books}
     accepted: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
+    seen_projects: set[str] = set()
     for row in rows:
+        # Ревизии «(1)», «(2)» — тот же проект, в статистику один раз.
+        project_key = re.sub(r"\s*\(\d+\)\s*$", "", row["project"]).strip()
+        if project_key in seen_projects:
+            continue
+        seen_projects.add(project_key)
         matched = row.get("matched") or {}
         project = projects.get(row["project"])
         if not matched or not project:
@@ -236,9 +263,11 @@ def analyze(
         )
         if not sheet:
             continue
-        missing_scope = unmodeled_metrics(sheet)
         estimate = estimate_project(project, items)
         manager = manager_comparable(sheet)
+        missing_scope = sorted(
+            set(unmodeled_metrics(sheet)) | set(missing_components(manager, estimate))
+        )
         record = {
             "project": row["project"],
             "confidence": row["confidence"],
@@ -249,6 +278,9 @@ def analyze(
             "unmodeled": missing_scope,
             "manager_total_cost": sheet["totals"].get("cost_price"),
         }
+        if not manager["cost"]:
+            rejected.append(record)
+            continue
         if missing_scope:
             rejected.append(record)
             continue

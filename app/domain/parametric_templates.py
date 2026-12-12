@@ -16,6 +16,12 @@ from typing import Any
 
 from app.domain.bom import build_module_bom
 from app.domain.parts import parts_area_m2
+from app.services.compatibility import (
+    HINGE_RATED_WEIGHT_KG,
+    check_drawers,
+    check_hinges,
+    required_hinges,
+)
 
 
 @dataclass(frozen=True)
@@ -34,6 +40,11 @@ class TemplateSpec:
     appliance: str | None = None
     floor_standing: bool = True
     is_corner: bool = False
+    facade_material: str = "МДФ"
+    facade_thickness_mm: float = 18.0
+    facade_density_kg_m3: float = 750.0
+    drawer_max_width_mm: float = 900.0
+    drawer_max_load_kg: float = 30.0
     assumptions: tuple[str, ...] = field(default_factory=tuple)
 
 
@@ -148,6 +159,11 @@ def build_template(
         "lift": spec.lift,
         "appliance": spec.appliance,
         "is_corner": spec.is_corner,
+        "facade_spec": {
+            "material": "Стекло" if spec.glass else spec.facade_material,
+            "thickness_mm": spec.facade_thickness_mm,
+            "density_kg_m3": spec.facade_density_kg_m3,
+        },
         "handle_mode": "lift" if spec.lift else None,
         "template": key,
         "needs_confirmation": True,
@@ -157,22 +173,27 @@ def build_template(
     return module
 
 
-def _material(part_name: str, part_material: str, glass: bool) -> str:
+def _material(part_name: str, part_material: str, module: dict[str, Any]) -> str:
     if part_name.startswith("Фасад"):
-        return "Стекло" if glass else "МДФ"
+        return str((module.get("facade_spec") or {}).get("material") or "МДФ")
     if part_name == "Задняя стенка":
         return "ХДФ"
     return part_material
 
 
-def _grain(part_name: str) -> str | None:
+def _grain(part_name: str, material: str, width_mm: int, height_mm: int) -> str | None:
+    if material in {"Стекло", "ХДФ"}:
+        return None
     if part_name.startswith("Фасад"):
         return "vertical"
-    if part_name in {"Боковина", "Задняя стенка"}:
+    if part_name == "Задняя стенка":
+        return None
+    if part_name in {"Боковина"}:
         return "vertical"
     if part_name in {"Дно", "Крыша", "Полка", "Фасад ящика"}:
         return "horizontal"
-    return None
+    # ЛДСП: текстура вдоль длинной стороны конкретной детали.
+    return "vertical" if height_mm >= width_mm else "horizontal"
 
 
 def template_bom(key: str, **kwargs: Any) -> dict[str, Any]:
@@ -182,15 +203,17 @@ def template_bom(key: str, **kwargs: Any) -> dict[str, Any]:
     bom = build_module_bom(module, module_id=key)
     details = []
     for part in bom.parts:
+        material = _material(part.name, part.material, module)
         details.append(
             {
                 "name": part.name,
-                "material": _material(part.name, part.material, spec.glass),
+                "material": material,
                 "thickness_mm": part.thickness_mm,
                 "width_mm": part.width_mm,
                 "height_mm": part.height_mm,
                 "quantity": part.quantity,
-                "grain_direction": part.grain_direction or _grain(part.name),
+                "grain_direction": part.grain_direction
+                or _grain(part.name, material, part.width_mm, part.height_mm),
                 "edges": [
                     {
                         "side": edge.side,
@@ -204,13 +227,69 @@ def template_bom(key: str, **kwargs: Any) -> dict[str, Any]:
         )
     doors = spec.doors
     drawers = spec.drawers
+    facade_spec = module.get("facade_spec") or {}
+    door_width = max(1, (int(module["width"]) - 3 * doors) // max(1, doors)) if doors else 0
+    door_height = max(1, int(module["height"]) - 4) if doors else 0
+    door_area_m2 = door_width * door_height / 1_000_000 if doors else 0.0
+    door_weight_kg = (
+        door_area_m2
+        * float(facade_spec.get("thickness_mm") or 18.0)
+        / 1000
+        * float(facade_spec.get("density_kg_m3") or 750.0)
+        if doors
+        else 0.0
+    )
+    hinges_per_door = 0
+    if doors and not spec.lift:
+        hinges_per_door = required_hinges(door_height)
+        while (
+            hinges_per_door < 8
+            and door_weight_kg / max(1, hinges_per_door) > HINGE_RATED_WEIGHT_KG
+        ):
+            hinges_per_door += 1
+    hinges = hinges_per_door * doors
+    issues: list[dict[str, Any]] = []
+    if doors and not spec.lift:
+        issues.extend(
+            issue.as_dict()
+            if hasattr(issue, "as_dict")
+            else {"code": issue.code, "severity": issue.severity}
+            for issue in check_hinges(
+                doors=doors,
+                hinge_count=hinges,
+                door_height_mm=door_height,
+                door_weight_kg=door_weight_kg,
+            )
+        )
+    if drawers:
+        issues.extend(
+            issue.as_dict()
+            if hasattr(issue, "as_dict")
+            else {"code": issue.code, "severity": issue.severity}
+            for issue in check_drawers(
+                drawers=drawers,
+                drawer_width_mm=float(module["width"]),
+                load_kg=25.0,
+                series_max_width_mm=spec.drawer_max_width_mm,
+                series_max_load_kg=spec.drawer_max_load_kg,
+            )
+        )
+    if not spec.floor_standing or spec.appliance == "dishwasher":
+        legs = 0
+    elif int(module["width"]) > 1200:
+        legs = 6
+    else:
+        legs = 4
     hardware = {
-        "hinges": 0 if spec.lift else doors * 2,
+        "hinges": hinges,
+        "hinges_per_door": hinges_per_door,
+        "door_weight_kg": round(door_weight_kg, 2),
         "handles": 0 if spec.lift else doors + drawers,
         "drawer_systems": drawers,
         "lift_mechanisms": 1 if spec.lift else 0,
-        "legs": 4 if spec.floor_standing and spec.appliance != "dishwasher" else 0,
+        "legs": legs,
         "shelf_supports": spec.shelves * 4,
+        "compatibility_issues": issues,
     }
     assumptions = list(spec.assumptions)
     if spec.appliance:
@@ -218,6 +297,8 @@ def template_bom(key: str, **kwargs: Any) -> dict[str, Any]:
     return {
         "module": module,
         "parts": len(details),
+        "unique_parts": len(details),
+        "total_pieces": sum(detail["quantity"] for detail in details),
         "details": details,
         "area_m2": round(parts_area_m2(bom.parts), 4),
         "edge_m": round(

@@ -79,3 +79,61 @@ def test_appliance_templates_declare_unknown_cutout() -> None:
 def test_unknown_template_raises() -> None:
     with pytest.raises(KeyError):
         build_template("нет-такого")
+
+
+# 45 контрольных конфигураций: 3 на каждый шаблон.
+# Ожидаемые петли/опоры считаются независимой таблицей, а не кодом шаблонов.
+_REF_HINGES = ((900, 2), (1600, 3), (2000, 4))
+
+
+def _ref_hinges(height: int) -> int:
+    for limit, count in _REF_HINGES:
+        if height <= limit:
+            return count
+    return 5
+
+
+def _configs():
+    result = []
+    for key, spec in TEMPLATES.items():
+        typical = {}
+        changed = {
+            "width_mm": spec.width_mm + 200,
+            "height_mm": spec.height_mm + 100,
+            "depth_mm": spec.depth_mm + 50,
+        }
+        boundary = {
+            "width_mm": 1800 if spec.width_mm <= 1200 else 300,
+            "height_mm": 2400 if spec.height_mm < 2000 else 900,
+        }
+        result.extend(
+            [
+                (key, "typical", typical),
+                (key, "changed", changed),
+                (key, "boundary", boundary),
+            ]
+        )
+    return result
+
+
+def test_45_configurations_have_expected_hardware() -> None:
+    configs = _configs()
+    assert len(configs) == 45
+    for key, label, overrides in configs:
+        result = template_bom(key, **overrides)
+        spec = TEMPLATES[key]
+        module = result["module"]
+        expected_hinges = 0 if spec.lift else _ref_hinges(module["height"] - 4) * spec.doors
+        if not spec.lift:
+            # Вес фасада может потребовать больше петель; проверяем нижнюю границу.
+            assert result["hardware"]["hinges"] >= expected_hinges, (key, label)
+        else:
+            assert result["hardware"]["hinges"] == 0
+        if not spec.floor_standing or spec.appliance == "dishwasher":
+            expected_legs = 0
+        elif module["width"] > 1200:
+            expected_legs = 6
+        else:
+            expected_legs = 4
+        assert result["hardware"]["legs"] == expected_legs, (key, label)
+        assert result["total_pieces"] >= result["unique_parts"] > 0

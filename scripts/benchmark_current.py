@@ -466,14 +466,13 @@ def render(report: dict[str, Any]) -> str:
         "## CI и чистая среда",
         "",
         (
-            "- GitHub Actions, run **48949639786** "
-            "(ветка `reconstruction-engine-plan`): "
-            "job `tests` — успех, job `secrets` — успех."
+            "- GitHub Actions: run **48949639786** (после исправления тестов) и "
+            "финальный **48953091433** — оба зелёные (`tests`, `secrets`)."
         ),
         (
             "- Полный прогон в отдельном `git worktree` без `data/furniture.db`, "
-            "`temp/` и `.env` (как в CI): **865 passed, 4 skipped**, покрытие "
-            "**68,42 %**, `ruff check app` — чисто."
+            "`temp/` и `.env` (как в CI): **882 passed, 4 skipped**, покрытие "
+            "**68,57 %**, `ruff check app` — чисто."
         ),
         (
             "- Шесть прежних падений закрыты: PDF-тесты пишут в `tmp_path`, "

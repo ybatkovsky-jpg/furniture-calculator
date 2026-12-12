@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12 18:33",
+  "generated_at": "2026-12-12 18:38",
   "dataset": {
     "pro100_projects": 51,
     "workbooks": 58,
@@ -213,7 +213,7 @@
     "iterations": 20,
     "median": 0.002,
     "p95": 0.003,
-    "max": 0.789,
+    "max": 0.52,
     "target_seconds": 120.0,
     "within_target": true
   }

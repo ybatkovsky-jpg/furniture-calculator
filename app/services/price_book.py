@@ -16,6 +16,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.domain.estimate import PriceCatalog
 from app.models.price import PriceItem
 
 # key → (наборы синонимов, ожидаемая единица или None)
@@ -173,3 +174,38 @@ def build_price_book(items: Iterable[Any]) -> dict[str, float]:
         elif thickness_value in (0.4, 0.8, 2.0):
             book.setdefault(f"edge_{thickness_value:g}", float(item.unit_price))
     return book
+
+def load_price_catalog_sync(db_path: str | Path | None = None) -> PriceCatalog:
+    """Снимок прайса с SKU/ID для канонической сметы.
+
+    В отличие от `load_price_book_sync` (только цены по ключам), здесь
+    сохраняются артикулы и единицы: смета должна ссылаться на конкретную
+    позицию прайса, а не на «примерно похожее название».
+    """
+    import sqlite3
+    from types import SimpleNamespace
+
+    path = Path(db_path) if db_path else Path(__file__).resolve().parents[2] / "data" / "furniture.db"
+    connection = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    connection.row_factory = sqlite3.Row
+    try:
+        rows = connection.execute(
+            "select id, sku, name, category, unit_price, price_unit "
+            "from price_items where is_active=1 and unit_price is not null "
+            "and unit_price > 0 order by id"
+        ).fetchall()
+    finally:
+        connection.close()
+
+    items = [
+        SimpleNamespace(
+            id=row["id"],
+            sku=row["sku"],
+            name=row["name"],
+            category=row["category"],
+            unit_price=row["unit_price"],
+            price_unit=row["price_unit"],
+        )
+        for row in rows
+    ]
+    return PriceCatalog.from_items(items)

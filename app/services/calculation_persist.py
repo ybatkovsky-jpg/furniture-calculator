@@ -6,6 +6,7 @@ from dataclasses import asdict, fields
 from datetime import UTC, datetime
 
 from app.domain.cost_lines import cost_type_totals
+from app.domain.estimate import PriceCatalog
 from app.models.calculation import Calculation
 from app.services.calc_engine import CalculationResult
 
@@ -15,6 +16,7 @@ def apply_result(
     result: CalculationResult,
     *,
     reason: str = "manual",
+    price_catalog: PriceCatalog | None = None,
 ) -> None:
     """Записать в расчёт весь CostBreakdown, итоги и снимок quote.
 
@@ -66,6 +68,10 @@ def apply_result(
         "can_issue_kp": result.can_issue_kp,
         # P1-13/P2-23: почему КП заблокировано — явный список, а не «магия».
         "price_book": result.price_book,
+        # Production readiness: снимок прайса с артикулами и версией. Смета,
+        # сохранённая сегодня, остаётся проверяемой после обновления прайса.
+        "price_catalog": price_catalog.as_dict() if price_catalog else None,
+        "price_catalog_version": price_catalog.version if price_catalog else None,
         "policy": result.policy,
         "policy_version": str((result.policy or {}).get("version") or "1.0"),
         "policy_status": str((result.policy or {}).get("policy_status") or "unknown"),
@@ -125,6 +131,7 @@ def quote_from_result(
     calculation: Calculation | None = None,
     *,
     reason: str = "preview",
+    price_catalog: PriceCatalog | None = None,
 ) -> dict:
     """Собрать снимок `quote` из результата без сохранения в БД.
 
@@ -132,5 +139,5 @@ def quote_from_result(
     что пишется в `Calculation.quote`.
     """
     target = calculation or Calculation()
-    apply_result(target, result, reason=reason)
+    apply_result(target, result, reason=reason, price_catalog=price_catalog)
     return dict(target.quote or {})

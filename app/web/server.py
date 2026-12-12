@@ -17,7 +17,7 @@ import logging
 import shutil
 import sqlite3
 import uuid
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +27,7 @@ from sqlalchemy import text
 
 from app.config import settings
 from app.db.session import AsyncSessionLocal
+from app.domain.estimate import PriceCatalog
 from app.domain.kp_reference import check_price_corridor
 from app.domain.recognition_validation import validate_modules
 from app.services.calc_engine import calculate_full_cost
@@ -40,13 +41,17 @@ from app.services.importing import (
 )
 from app.services.kp_docx import build_kp_docx
 from app.services.kp_pdf import build_kp_pdf
-from app.services.kp_variants import build_variants
-from app.services.price_book import load_price_book_sync
+from app.services.price_book import load_price_book_sync, load_price_catalog_sync
 from app.services.project_status_store import (
     PROJECT_STATUSES,
     get_project_status,
     is_valid_status,
     set_project_status,
+)
+from app.services.quote_approval import (
+    ApprovalError,
+    approved_variants,
+    build_approval,
 )
 from app.services.recognition_cache import module_to_dict
 from app.services.template_filler import fill_template_from_quote
@@ -88,6 +93,46 @@ async def _put_quote(quote_id: str, data: dict[str, Any]) -> None:
     QUOTES[quote_id] = data
     await save_web_quote(quote_id, data)
 
+
+def _price_catalog_snapshot() -> PriceCatalog:
+    """Снимок прайса для сметы; без БД — пустой каталог (предупреждение)."""
+    try:
+        return load_price_catalog_sync(DB_PATH)
+    except (OSError, sqlite3.Error) as exc:
+        logger.warning("Снимок прайса недоступен: %s", exc)
+        return PriceCatalog()
+
+
+UPLOAD_CHUNK = 1024 * 1024
+
+
+async def _read_upload_limited(
+    file: UploadFile,
+    *,
+    max_mb: int,
+    label: str = "файл",
+) -> bytes:
+    """Прочитать загрузку с ограничением размера, не съедая память целиком.
+
+    FastAPI/Starlette держит тело в памяти/на диске, но приложение обязано
+    само проверить лимит и отказаться до записи на диск.
+    """
+    limit = max(1, int(max_mb)) * 1024 * 1024
+    chunks: list[bytes] = []
+    total = 0
+    while True:
+        chunk = await file.read(UPLOAD_CHUNK)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > limit:
+            raise HTTPException(
+                413,
+                f"{label.capitalize()} больше лимита {max_mb} МБ",
+            )
+        chunks.append(chunk)
+    return b"".join(chunks)
+
 TYPE_LABELS = {
     "lower_base": "Нижняя база",
     "upper_base": "Верхний модуль",
@@ -105,17 +150,49 @@ TYPE_LABELS = {
 app = FastAPI(title="ПРО МЕБЕЛЬ — расчёт", docs_url=None, redoc_url=None)
 
 
+def validate_web_startup() -> None:
+    """Fail-closed: в prod веб без токена не запускается.
+
+    Локальный режим (ENV != prod) остаётся без токена — сервер слушает только
+    127.0.0.1. В production пустой WEB_MANAGER_TOKEN означал бы, что любой, кто
+    дотянется до порта, может утверждать сметы и скачивать КП.
+    """
+    if settings.is_production and not (settings.web_manager_token or "").strip():
+        raise RuntimeError(
+            "ENV=prod, но WEB_MANAGER_TOKEN пуст. Веб-интерфейс не запускается "
+            "без токена менеджера: иначе утверждение смет и КП открыты всем."
+        )
+
+
+@app.on_event("startup")
+async def _startup_checks() -> None:
+    validate_web_startup()
+
+
 @app.middleware("http")
 async def manager_auth(request: Request, call_next):
-    """Опциональный токен менеджера; без токена веб работает только локально."""
+    """Опциональный токен менеджера; в prod без токена — отказ (fail closed)."""
     token = (settings.web_manager_token or "").strip()
-    if token and request.url.path.startswith("/api/"):
+    if request.url.path.startswith("/api/"):
+        if not token:
+            if settings.is_production:
+                return JSONResponse(
+                    {"detail": "Веб-интерфейс не настроен: нет WEB_MANAGER_TOKEN"},
+                    status_code=503,
+                )
+            return await call_next(request)
         supplied = request.headers.get("X-Manager-Token", "")
         if not supplied:
             authorization = request.headers.get("Authorization", "")
             if authorization.lower().startswith("bearer "):
                 supplied = authorization[7:].strip()
-        if not hmac.compare_digest(supplied, token):
+        try:
+            matches = hmac.compare_digest(
+                supplied.encode("utf-8"), token.encode("utf-8")
+            )
+        except (UnicodeDecodeError, AttributeError):
+            matches = False
+        if not matches:
             return JSONResponse({"detail": "Нужен токен менеджера"}, status_code=401)
     return await call_next(request)
 
@@ -293,8 +370,14 @@ async def _save_upload(file: UploadFile) -> Path:
     upload_dir = INCOMING_DIR / uuid.uuid4().hex
     upload_dir.mkdir()
     target = upload_dir / safe_filename(name)
+    max_mb = (
+        settings.import_max_pdf_mb
+        if suffix == ".pdf"
+        else settings.import_max_image_mb
+    )
+    payload = await _read_upload_limited(file, max_mb=max_mb, label=name)
     try:
-        target.write_bytes(await file.read())
+        target.write_bytes(payload)
     except OSError as exc:
         raise HTTPException(500, f"Не удалось сохранить файл: {exc}") from exc
     return target
@@ -460,7 +543,7 @@ async def _analyze_image_path(
         zone_type=zone_type,
         price_book=load_price_book_sync(),
     )
-    quote = quote_from_result(result, reason="web")
+    quote = quote_from_result(result, reason="web", price_catalog=_price_catalog_snapshot())
     quote_id = uuid.uuid4().hex
     await _put_quote(
         quote_id,
@@ -570,8 +653,11 @@ async def analyze(file: UploadFile = File(...)) -> JSONResponse:  # noqa: B008
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     temp_path = OUT_DIR / f"{uuid.uuid4().hex}{suffix}"
+    payload = await _read_upload_limited(
+        file, max_mb=settings.import_max_image_mb, label="изображение"
+    )
     try:
-        temp_path.write_bytes(await file.read())
+        temp_path.write_bytes(payload)
     except OSError as exc:
         raise HTTPException(500, f"Не удалось сохранить файл: {exc}") from exc
 
@@ -598,18 +684,37 @@ async def quote_approval(quote_id: str) -> JSONResponse:
 @app.post("/api/quotes/{quote_id}/approve")
 async def approve_quote(
     quote_id: str,
+    request: Request,
     payload: dict = Body(default={}),  # noqa: B008
 ) -> JSONResponse:
-    """Подтвердить состав перед выпуском КП."""
+    """Подтвердить смету и зафиксировать варианты КП (fail-closed).
+
+    Утверждение невозможно, если смета не прошла каноническую проверку:
+    строка без цены, дубль, расхождение суммы строк с итогом или
+    неутверждённая финансовая политика. Вместе с утверждением сохраняются
+    варианты КП, опции и скидка — КП будет собрано ровно из них.
+    """
     data = await _get_quote(quote_id)
     if not data:
         raise HTTPException(404, "Расчёт не найден")
     approved_by = str(payload.get("approved_by") or "manager").strip()[:120]
-    approval = {
-        "approved_by": approved_by,
-        "approved_at": datetime.now(UTC).isoformat(),
-    }
+    try:
+        approval = build_approval(
+            data,
+            quote_id,
+            approved_by=approved_by,
+            options=payload.get("options"),
+            discount=payload.get("discount") or 0,
+        )
+    except ApprovalError as exc:
+        return JSONResponse(exc.as_dict(), status_code=exc.status_code)
+
     data.setdefault("quote", {})["approval"] = approval
+    # Аудит: чем подтверждено (токен/локальный режим) и откуда пришёл запрос.
+    approval["auth_method"] = (
+        "token" if (settings.web_manager_token or "").strip() else "local"
+    )
+    approval["client_ip"] = request.client.host if request.client else ""
     await _put_quote(quote_id, data)
     await save_web_quote_version(
         quote_id,
@@ -621,7 +726,32 @@ async def approve_quote(
         reason="approved",
         created_by=approved_by,
     )
-    return JSONResponse({"ok": True, "approval": approval})
+    return JSONResponse(
+        {
+            "ok": True,
+            "approval": {
+                key: approval[key]
+                for key in (
+                    "approved_by",
+                    "approved_at",
+                    "quote_hash",
+                    "policy_version",
+                    "options",
+                    "discount_percent",
+                )
+            },
+            "variants": [
+                {
+                    "id": row.get("id"),
+                    "tier": row.get("tier"),
+                    "name": row.get("name"),
+                    "final_cash": row.get("final_cash"),
+                    "final_noncash": row.get("final_noncash"),
+                }
+                for row in approval["variants"]
+            ],
+        }
+    )
 
 
 @app.get("/api/excel/{quote_id}")
@@ -675,25 +805,32 @@ async def kp_docx(
     data = await _get_quote(quote_id)
     if not data:
         raise HTTPException(404, "Расчёт не найден — распознайте заново")
-    if not (data.get("quote") or {}).get("approval"):
-        raise HTTPException(409, "Сначала подтвердите состав кнопкой «Подтвердить состав»")
-
     try:
         payload_data = json.loads(payload or "{}")
     except json.JSONDecodeError as exc:
         raise HTTPException(400, f"Некорректные параметры КП: {exc}") from exc
 
     names = payload_data.get("variants") or ["Базовая", "Стандарт", "Комфорт"]
-    options = {
-        "gola": bool(payload_data.get("gola")),
-        "led": bool(payload_data.get("led")),
-        "accessories": bool(payload_data.get("accessories")),
-    }
-    discount = float(payload_data.get("discount") or 0)
+    discount = payload_data.get("discount") or 0
+    try:
+        # Не пересчитываем КП по живому прайсу: берём утверждённый снимок.
+        variants = approved_variants(
+            data,
+            quote_id,
+            names=list(names),
+            options=payload_data.get("options"),
+            discount=discount,
+        )
+    except ApprovalError as exc:
+        return JSONResponse(exc.as_dict(), status_code=exc.status_code)
+
+    options = (data.get("quote") or {}).get("approval", {}).get("options") or {}
     client = str(payload_data.get("client") or "")
     validity_days = int(
         payload_data.get("validity_days") or settings.company_kp_validity_days
     )
+    if not 1 <= validity_days <= 90:
+        raise HTTPException(400, "Срок действия КП должен быть от 1 до 90 дней")
     with_image = bool(payload_data.get("image", False))
 
     gallery: list[str] = []
@@ -705,25 +842,19 @@ async def kp_docx(
             if suffix not in IMAGE_SUFFIXES:
                 continue
             target = images_dir / f"{index:02}{suffix}"
-            target.write_bytes(await upload.read())
+            target.write_bytes(
+                await _read_upload_limited(
+                    upload, max_mb=settings.import_max_image_mb, label="фото"
+                )
+            )
             gallery.append(str(target))
 
-    variants = build_variants(
-        data["modules"],
-        zone_type=data.get("zone"),
-        options=options,
-        discount_percent=discount,
-    )
-    variants = [variant for variant in variants if variant.name in names]
-    if not variants:
-        raise HTTPException(400, "Не выбран ни один вариант КП")
-
     options_text = []
-    if options["led"]:
+    if options.get("led"):
         options_text.append("Светодиодная подсветка рабочих зон")
-    if options["gola"]:
+    if options.get("gola"):
         options_text.append("Профиль GOLA вместо ручек")
-    if options["accessories"]:
+    if options.get("accessories"):
         options_text.append("Внутреннее наполнение: сушка, лоток, поддон")
 
     conditions = [
@@ -762,6 +893,79 @@ ALLOWED_TYPES = {
     "open_unit", "shelf_unit", "column", "tumbler", "corner",
 }
 
+# Категории прайса, допустимые для каждого вида выбора. Цены НЕ принимаются
+# из тела запроса: редактор присылает id позиции, цена берётся из БД.
+SELECTION_CATEGORIES = {
+    "ldsp": ("ЛДСП",),
+    "edge": ("Кромка",),
+    "facades": ("Фасады", "МДФ плиты", "МДФ", "ЭФТРИ ПВХ", "Алюминиевый фасад"),
+    "hinges": ("Петли",),
+    "drawers": ("Ящики",),
+    "handles": ("Ручки",),
+}
+
+
+def _resolve_price_selection(kind: str, raw: Any) -> Any:
+    """Выбор материала по id из прайса; цена и единица — только из БД."""
+    if raw is None:
+        return None
+    if isinstance(raw, list):
+        return [_resolve_price_selection(kind, item) for item in raw]
+    if not isinstance(raw, dict):
+        raise HTTPException(400, f"Выбор «{kind}» должен быть объектом")
+    item_id = raw.get("id")
+    if not isinstance(item_id, int):
+        raise HTTPException(
+            400,
+            f"Материал «{kind}»: выберите позицию прайса (поле id), "
+            "цена из запроса не принимается",
+        )
+    connection = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
+    connection.row_factory = sqlite3.Row
+    try:
+        row = connection.execute(
+            "select id, sku, name, category, unit_price, price_unit, "
+            "thickness_mm, brand, sheet_width_mm, sheet_height_mm "
+            "from price_items where id=? and is_active=1",
+            (item_id,),
+        ).fetchone()
+    finally:
+        connection.close()
+    if row is None:
+        raise HTTPException(400, f"Материал «{kind}»: позиция {item_id} не найдена в прайсе")
+    allowed = SELECTION_CATEGORIES.get(kind, ())
+    if allowed and row["category"] not in allowed:
+        raise HTTPException(
+            400,
+            f"Материал «{kind}»: позиция {item_id} имеет категорию "
+            f"«{row['category']}», ожидалась {', '.join(allowed)}",
+        )
+    return {
+        "id": row["id"],
+        "sku": row["sku"] or "",
+        "name": row["name"],
+        "category": row["category"],
+        "price": row["unit_price"],
+        "price_unit": row["price_unit"],
+        "thickness_mm": row["thickness_mm"],
+        "brand": row["brand"],
+        "sheet_width_mm": row["sheet_width_mm"],
+        "sheet_height_mm": row["sheet_height_mm"],
+    }
+
+
+def _resolve_selections(payload: Any, label: str) -> dict[str, Any]:
+    if not isinstance(payload, dict):
+        raise HTTPException(400, f"{label} должны быть объектом")
+    resolved: dict[str, Any] = {}
+    for kind, raw in payload.items():
+        if kind not in SELECTION_CATEGORIES:
+            raise HTTPException(400, f"{label}: неизвестный вид позиции «{kind}»")
+        value = _resolve_price_selection(kind, raw)
+        if value is not None:
+            resolved[kind] = value
+    return resolved
+
 
 @app.post("/api/kp-pdf/{quote_id}")
 async def kp_pdf(
@@ -773,31 +977,28 @@ async def kp_pdf(
     data = await _get_quote(quote_id)
     if not data:
         raise HTTPException(404, "Расчёт не найден — распознайте заново")
-    if not (data.get("quote") or {}).get("approval"):
-        raise HTTPException(409, "Сначала подтвердите состав кнопкой «Подтвердить состав»")
     try:
         payload_data = json.loads(payload or "{}")
     except json.JSONDecodeError as exc:
         raise HTTPException(400, f"Некорректные параметры КП: {exc}") from exc
 
     names = payload_data.get("variants") or ["Базовая", "Стандарт", "Комфорт"]
-    options = {
-        "gola": bool(payload_data.get("gola")),
-        "led": bool(payload_data.get("led")),
-        "accessories": bool(payload_data.get("accessories")),
-    }
-    variants = [
-        variant
-        for variant in build_variants(
-            data["modules"],
-            zone_type=data.get("zone"),
-            options=options,
-            discount_percent=float(payload_data.get("discount") or 0),
+    try:
+        variants = approved_variants(
+            data,
+            quote_id,
+            names=list(names),
+            options=payload_data.get("options"),
+            discount=payload_data.get("discount") or 0,
         )
-        if variant.name in names
-    ]
-    if not variants:
-        raise HTTPException(400, "Не выбран ни один вариант КП")
+    except ApprovalError as exc:
+        return JSONResponse(exc.as_dict(), status_code=exc.status_code)
+    options = (data.get("quote") or {}).get("approval", {}).get("options") or {}
+    validity_days = int(
+        payload_data.get("validity_days") or settings.company_kp_validity_days
+    )
+    if not 1 <= validity_days <= 90:
+        raise HTTPException(400, "Срок действия КП должен быть от 1 до 90 дней")
 
     gallery: list[str] = []
     if images:
@@ -808,15 +1009,19 @@ async def kp_pdf(
             if suffix not in IMAGE_SUFFIXES:
                 continue
             target = images_dir / f"{index:02}{suffix}"
-            target.write_bytes(await upload.read())
+            target.write_bytes(
+                await _read_upload_limited(
+                    upload, max_mb=settings.import_max_image_mb, label="фото"
+                )
+            )
             gallery.append(str(target))
 
     options_text = []
-    if options["led"]:
+    if options.get("led"):
         options_text.append("Светодиодная подсветка рабочих зон")
-    if options["gola"]:
+    if options.get("gola"):
         options_text.append("Профиль GOLA")
-    if options["accessories"]:
+    if options.get("accessories"):
         options_text.append("Наполнение: сушка, лоток, поддон")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -840,7 +1045,10 @@ def _validate_modules(modules: Any) -> list[dict]:
     """Проверить состав, который менеджер правит в редакторе.
 
     Ошибки возвращаем списком, а не молча подставляем значения: смета
-    не должна считаться по нулевым или отрицательным размерам.
+    не должна считаться по нулевым или отрицательным размерам. Поля, которые
+    не участвуют в проверке, но влияют на расчёт (полки, перегородки, цоколь,
+    тип фасада, способ открывания), СОХРАНЯЮТСЯ: раньше редактор их терял, и
+    повторный расчёт молча менял смету.
     """
     if not isinstance(modules, list) or not modules:
         raise HTTPException(400, "Состав пустой — добавьте хотя бы один модуль")
@@ -859,6 +1067,9 @@ def _validate_modules(modules: Any) -> list[dict]:
             quantity = int(module.get("quantity") or 1)
             doors = int((module.get("facades") or {}).get("count") or 0)
             drawers = int((module.get("drawers") or {}).get("count") or 0)
+            shelves = int(module.get("shelves") or 0)
+            partitions = int(module.get("partitions") or 0)
+            plinth_height = int(module.get("plinth_height") or 100)
         except (TypeError, ValueError) as exc:
             raise HTTPException(400, f"Модуль #{index}: размеры должны быть числами") from exc
 
@@ -866,19 +1077,50 @@ def _validate_modules(modules: Any) -> list[dict]:
             raise HTTPException(400, f"Модуль #{index}: ширина и высота должны быть больше нуля")
         if depth < 0 or quantity < 1 or doors < 0 or drawers < 0:
             raise HTTPException(400, f"Модуль #{index}: проверьте глубину, количество, двери и ящики")
+        if shelves < 0 or partitions < 0 or shelves > 20 or partitions > 20:
+            raise HTTPException(400, f"Модуль #{index}: проверьте число полок/перегородок")
         if width > 6000 or height > 3500:
             raise HTTPException(400, f"Модуль #{index}: размеры выглядят нереально ({width}×{height})")
 
-        cleaned.append({
+        facades_raw = module.get("facades") if isinstance(module.get("facades"), dict) else {}
+        drawers_raw = module.get("drawers") if isinstance(module.get("drawers"), dict) else {}
+        facade_type = str(facades_raw.get("type") or "doors")[:40]
+        if facade_type not in {"doors", "glass", "sliding", "lift", "none"}:
+            raise HTTPException(400, f"Модуль #{index}: неизвестный тип фасада «{facade_type}»")
+        door_system = str(module.get("door_system") or "").lower() or None
+        if door_system not in {None, "hinged", "sliding"}:
+            raise HTTPException(400, f"Модуль #{index}: неизвестная система дверей")
+        handle_mode = str(module.get("handle_mode") or "").lower() or None
+        if handle_mode not in {None, "handles", "gola", "push", "lift"}:
+            raise HTTPException(400, f"Модуль #{index}: неизвестный способ открывания")
+
+        item = {
             "type": kind,
             "width": width,
             "depth": depth,
             "height": height,
             "quantity": quantity,
-            "facades": {"count": doors},
+            "facades": {"count": doors, "type": facade_type},
             "drawers": {"count": drawers},
             "is_corner": bool(module.get("is_corner")),
-        })
+            "shelves": shelves,
+            "partitions": partitions,
+            "has_glass": bool(module.get("has_glass")),
+            "has_plinth": bool(module.get("has_plinth")),
+            "plinth_height": plinth_height,
+            "countertop": bool(module.get("countertop")),
+            "mirror": bool(module.get("mirror")),
+            "drawer_boxes": bool(module.get("drawer_boxes")),
+        }
+        if door_system:
+            item["door_system"] = door_system
+        if handle_mode:
+            item["handle_mode"] = handle_mode
+        if drawers_raw.get("type"):
+            item["drawers"]["type"] = str(drawers_raw["type"])[:40]
+        if facades_raw.get("material"):
+            item["facades"]["material"] = str(facades_raw["material"])[:60]
+        cleaned.append(item)
     return cleaned
 
 
@@ -891,10 +1133,17 @@ async def recalc(quote_id: str, payload: dict = Body(default={})) -> JSONRespons
 
     modules = _validate_modules(payload.get("modules"))
     default_materials_, default_hardware = default_materials()
-    materials = payload.get("materials") or default_materials_
-    hardware = payload.get("hardware") or default_hardware
-    if not isinstance(materials, dict) or not isinstance(hardware, dict):
-        raise HTTPException(400, "Материалы и фурнитура должны быть объектами")
+    # Цены из тела запроса не принимаются: только id позиции прайса.
+    materials = (
+        _resolve_selections(payload.get("materials"), "Материалы")
+        if payload.get("materials") is not None
+        else default_materials_
+    )
+    hardware = (
+        _resolve_selections(payload.get("hardware"), "Фурнитура")
+        if payload.get("hardware") is not None
+        else default_hardware
+    )
     result = calculate_full_cost(
         modules, materials, hardware, [], zone_type=data.get("zone"),
         price_book=load_price_book_sync(),
@@ -902,8 +1151,13 @@ async def recalc(quote_id: str, payload: dict = Body(default={})) -> JSONRespons
     breakdown = result.cost_breakdown
 
     # Обновляем снимок: Excel и КП должны взять исправленный состав.
+    # Правка состава аннулирует прежнее утверждение: цена и варианты КП
+    # пересчитываются, подтверждать нужно заново (fail-closed).
     data["modules"] = modules
-    data["quote"] = quote_from_result(result, reason="web-edit")
+    data["quote"] = quote_from_result(
+        result, reason="web-edit", price_catalog=_price_catalog_snapshot()
+    )
+    data.pop("approval", None)
     data["validation"] = validate_modules(
         modules,
         confidence="high",
@@ -1323,7 +1577,7 @@ function render(data) {
     flags.push('КП блокируется — есть позиции без цены, нужен счёт поставщика');
   }
   document.getElementById('flags').innerHTML = flags.length
-    ? flags.map(f => `<div class="flag">⚠ ${f}</div>`).join('')
+    ? flags.map(f => `<div class="flag">⚠ ${escapeHtml(String(f))}</div>`).join('')
     : '';
 
   currentModules = (data.modules || []).map(m => ({ ...m }));
@@ -1405,7 +1659,7 @@ document.getElementById('recalc').addEventListener('click', async () => {
     ].map(([label, value]) => `<div class="kpi"><span>${label}</span><b>${value}</b></div>`).join('');
     const flags = [...(data.missing_prices || []).map(p => 'без цены в прайсе: ' + p)];
     document.getElementById('flags').innerHTML = flags.length
-      ? flags.map(f => `<div class="flag">⚠ ${f}</div>`).join('') : '';
+      ? flags.map(f => `<div class="flag">⚠ ${escapeHtml(String(f))}</div>`).join('') : '';
     loadVersions();
     document.getElementById('approval-status').textContent = 'не подтверждено';
   } finally {
@@ -1493,3 +1747,4 @@ document.getElementById('reset').addEventListener('click', () => {
 </body>
 </html>
 """
+

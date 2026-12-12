@@ -78,6 +78,8 @@ TIERS: tuple[tuple[str, str, dict[str, tuple[str, ...]]], ...] = (
 )
 
 VARIANT_IDS = ("base", "standard", "comfort")
+# Соответствие уровня предложения и внутреннего id варианта.
+VARIANT_TIERS = {"base": "standard", "standard": "premium", "comfort": "vip"}
 
 
 @dataclass
@@ -93,6 +95,38 @@ class Variant:
     modules: list[dict] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     id: str = ""
+    # Канонический уровень предложения: standard | premium | vip.
+    # Русские названия («Базовая», «Стандарт», «Комфорт») — подписи для КП,
+    # а tier — стабильный идентификатор для аудита и сравнения версий.
+    tier: str = ""
+
+    def as_dict(self) -> dict[str, Any]:
+        """Сериализация для снимка утверждённого КП."""
+        return {
+            "id": self.id,
+            "tier": self.tier,
+            "name": self.name,
+            "description": self.description,
+            "materials_text": self.materials_text,
+            "final_cash": self.final_cash,
+            "final_noncash": self.final_noncash,
+            "cost_price": self.cost_price,
+            "warnings": list(self.warnings),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> Variant:
+        return cls(
+            name=str(data.get("name") or ""),
+            description=str(data.get("description") or ""),
+            materials_text=str(data.get("materials_text") or ""),
+            final_cash=float(data.get("final_cash") or 0),
+            final_noncash=float(data.get("final_noncash") or 0),
+            cost_price=float(data.get("cost_price") or 0),
+            warnings=list(data.get("warnings") or []),
+            id=str(data.get("id") or ""),
+            tier=str(data.get("tier") or ""),
+        )
 
 
 def _catalog() -> dict[str, list[dict]]:
@@ -259,6 +293,7 @@ def build_variants(
                 modules=modules,
                 warnings=list(result.warnings or []),
                 id=VARIANT_IDS[index],
+                tier=VARIANT_TIERS[VARIANT_IDS[index]],
             )
         )
     return variants

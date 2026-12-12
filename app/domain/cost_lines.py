@@ -125,6 +125,13 @@ class CostLine:
     # P0-02: поле строки шаблона Excel (см. templates/row_mapping.json).
     # None — строки в шаблоне нет, документ покажет её в блоке «ПРОЧЕЕ».
     field: str | None = None
+    # Production readiness: провенанс цены. SKU/ID позиции прайса и закупочная
+    # единица нужны, чтобы смету можно было проверить построчно, а не «на глаз».
+    sku: str = ""
+    price_item_id: int | None = None
+    purchase_unit: str = ""
+    purchase_quantity: float | None = None
+    reason: str = ""
 
     @property
     def cost_type(self) -> str:
@@ -294,11 +301,29 @@ def build_cost_lines(
         block: bool = True,
         min_price: float = 0.0,
         field: str | None = None,
+        selection: Any = None,
     ) -> None:
         quantity = _to_float(quantity)
         if quantity <= 0:
             return
         price_value = _to_float(price) if price is not None else 0.0
+        # Провенанс: ID/SKU позиции прайса и закупочная единица. Если выбор
+        # оператора — dict с id/sku, они попадают в строку и в снимок сметы.
+        sku = ""
+        price_item_id = None
+        purchase_unit = ""
+        selected = selection
+        if isinstance(selected, list):
+            selected = next(
+                (item for item in selected if isinstance(item, dict)), None
+            )
+        if isinstance(selected, dict):
+            sku = str(selected.get("sku") or "")
+            raw_id = selected.get("id")
+            price_item_id = raw_id if isinstance(raw_id, int) else None
+            purchase_unit = str(
+                selected.get("price_unit") or selected.get("purchase_unit") or ""
+            )
         if price_value <= 0 or (min_price and price_value < min_price):
             reason = (
                 "подозрительно низкая цена"
@@ -308,7 +333,8 @@ def build_cost_lines(
             result.lines.append(
                 CostLine(
                     kind, name, quantity, unit, price_value, 0.0, "missing", reason,
-                    field=field,
+                    field=field, sku=sku, price_item_id=price_item_id,
+                    purchase_unit=purchase_unit or unit, reason=reason,
                 )
             )
             if block:
@@ -319,6 +345,10 @@ def build_cost_lines(
             CostLine(
                 kind, name, _round(quantity, 3), unit, price_value,
                 _round(quantity * price_value), source, field=field,
+                sku=sku, price_item_id=price_item_id,
+                purchase_unit=purchase_unit or unit,
+                purchase_quantity=_round(quantity, 3),
+                reason=f"источник: {source}",
             )
         )
 
@@ -354,6 +384,7 @@ def build_cost_lines(
             "selected",
             min_price=100.0,
             field=_ldsp_field(quantities),
+            selection=ldsp,
         )
 
     # ── ХДФ (задние стенки) ────────────────────────────────────────
@@ -476,6 +507,7 @@ def build_cost_lines(
             facade_price,
             "selected",
             field=_facade_field(facades),
+            selection=facades,
         )
 
     # ── Фурнитура ──────────────────────────────────────────────────
@@ -488,6 +520,7 @@ def build_cost_lines(
         _price_from(hinges),
         "selected",
         field=_hinge_field(hinges),
+        selection=hinges,
     )
 
     add(
@@ -498,6 +531,7 @@ def build_cost_lines(
         _drawer_unit_price(selected_hardware.get("drawers")),
         "selected",
         field=_drawer_field(quantities.drawer_system),
+        selection=selected_hardware.get("drawers"),
     )
 
     handles_sel = selected_hardware.get("handles")
@@ -529,6 +563,7 @@ def build_cost_lines(
             handles_price,
             "selected",
             field="handles_count",
+            selection=handles_sel,
         )
 
     # ── P1-07: механизмы вместо ручек ──────────────────────────────

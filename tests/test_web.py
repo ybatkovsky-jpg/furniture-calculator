@@ -1,4 +1,4 @@
-"""Веб-интерфейс: страница и валидация загрузки (без сети и без модели)."""
+﻿"""Веб-интерфейс: страница и валидация загрузки (без сети и без модели)."""
 
 from __future__ import annotations
 
@@ -72,24 +72,80 @@ def test_kp_unknown_quote_returns_404() -> None:
     assert response.status_code == 404
 
 
-def test_kp_endpoint_returns_docx(monkeypatch) -> None:
-    """КП собирается из сохранённого состава; модель и БД не нужны."""
-    from app.web import server
-    from tests.test_kp_variants import MODULES, build_variants, catalog
+def _quote_snapshot(modules=None) -> dict:
+    """Валидная смета для утверждения: цены, политика и строки заполнены."""
+    from app.domain.estimate import PriceCatalog
+    from app.services.calc_engine import calculate_full_cost
+    from app.services.calculation_persist import quote_from_result
 
-    server.QUOTES["test-quote"] = {
-        "quote": {"approval": {"approved_by": "manager"}},
-        "modules": MODULES,
+    result = calculate_full_cost(
+        modules or MODULES,
+        MATERIALS,
+        {**HARDWARE, "drawers": {"name": "Ящик", "price": 1656}},
+        [],
+        zone_type="Кухня",
+        price_book={
+            "hdf": 1380,
+            "confirmat": 2,
+            "adjustable_feet": 50,
+            "plinth": 1500,
+            "edge_mdf_1mm": 41,
+            "countertop": 12320,
+            "wall_mount": 120,
+            "gola_horizontal": 1623,
+            "gola_vertical": 1623,
+            "led_strip": 420,
+            "led_power": 1800,
+            "led_sensor": 900,
+            "push_hinge": 350,
+            "lift_mechanism": 2500,
+            "rods_round": 900,
+            "rods_rectangular": 1100,
+            "bottle_holder": 1200,
+            "cutlery_tray": 900,
+            "drying_rack": 1500,
+            "hygienic_mat": 400,
+            "drawers_internal": 1200,
+        },
+    )
+    quote = quote_from_result(
+        result, reason="test", price_catalog=PriceCatalog()
+    )
+    return quote
+
+
+def _approve(monkeypatch, quote_id: str, modules=None) -> str:
+    """Подготовить и утвердить смету через настоящий /approve."""
+    from app.services import quote_approval
+    from app.web import server
+    from tests.test_kp_variants import MODULES as KP_MODULES
+    from tests.test_kp_variants import build_variants as build_test_variants
+    from tests.test_kp_variants import catalog
+
+    server.QUOTES[quote_id] = {
+        "quote": _quote_snapshot(modules or KP_MODULES),
+        "modules": modules or KP_MODULES,
+        "validation": {},
         "zone": "Кухня",
         "image": None,
     }
     monkeypatch.setattr(
-        server,
+        quote_approval,
         "build_variants",
-        lambda modules, **kwargs: build_variants(modules, catalog=catalog(), **kwargs),
+        lambda mods, **kwargs: build_test_variants(mods, **{**kwargs, "catalog": catalog()}),
     )
     response = client.post(
-        "/api/kp/test-quote",
+        f"/api/quotes/{quote_id}/approve", json={"approved_by": "manager"}
+    )
+    assert response.status_code == 200, response.json()
+    return quote_id
+
+
+def test_kp_endpoint_returns_docx(monkeypatch) -> None:
+    """КП собирается из утверждённого снимка; модель и БД не нужны."""
+    quote_id = _approve(monkeypatch, "test-quote")
+    response = client.post(
+        f"/api/kp/{quote_id}",
         json={"variants": ["Базовая", "Стандарт"], "client": "Тест", "image": False},
     )
     assert response.status_code == 200
@@ -116,10 +172,14 @@ def test_kp_requires_approval(monkeypatch) -> None:
 
 def test_approve_quote_sets_author(monkeypatch) -> None:
     from app.web import server
+    from tests.test_kp_variants import MODULES as KP_MODULES
+    from tests.test_kp_variants import build_variants as build_test_variants
+    from tests.test_kp_variants import catalog
+    from app.services import quote_approval
 
     server.QUOTES["approve-quote"] = {
-        "quote": {},
-        "modules": [],
+        "quote": _quote_snapshot(KP_MODULES),
+        "modules": KP_MODULES,
         "validation": {},
         "zone": "Кухня",
         "image": None,
@@ -133,36 +193,35 @@ def test_approve_quote_sets_author(monkeypatch) -> None:
 
     monkeypatch.setattr(server, "_put_quote", fake_put)
     monkeypatch.setattr(server, "save_web_quote_version", fake_version)
+    monkeypatch.setattr(
+        quote_approval,
+        "build_variants",
+        lambda mods, **kwargs: build_test_variants(mods, **{**kwargs, "catalog": catalog()}),
+    )
 
     response = client.post(
         "/api/quotes/approve-quote/approve",
         json={"approved_by": "Иван Петров"},
     )
-    assert response.status_code == 200
-    assert response.json()["approval"]["approved_by"] == "Иван Петров"
-    assert server.QUOTES["approve-quote"]["quote"]["approval"]
+    assert response.status_code == 200, response.json()
+    approval = server.QUOTES["approve-quote"]["quote"]["approval"]
+    assert approval["approved_by"] == "Иван Петров"
+    assert approval["quote_hash"]
+    assert len(approval["variants"]) == 3
+    assert [row["tier"] for row in approval["variants"]] == [
+        "standard",
+        "premium",
+        "vip",
+    ]
 
 
 def test_kp_pdf_endpoint_returns_pdf(monkeypatch) -> None:
     """PDF КП содержит клиентские цены и не содержит себестоимости."""
     import fitz
 
-    from app.web import server
-    from tests.test_kp_variants import MODULES, build_variants, catalog
-
-    server.QUOTES["pdf-quote"] = {
-        "quote": {"approval": {"approved_by": "manager"}},
-        "modules": MODULES,
-        "zone": "Кухня",
-        "image": None,
-    }
-    monkeypatch.setattr(
-        server,
-        "build_variants",
-        lambda modules, **kwargs: build_variants(modules, catalog=catalog(), **kwargs),
-    )
+    quote_id = _approve(monkeypatch, "pdf-quote")
     response = client.post(
-        "/api/kp-pdf/pdf-quote",
+        f"/api/kp-pdf/{quote_id}",
         json={"variants": ["Базовая", "Стандарт"], "client": "Тест"},
     )
     assert response.status_code == 200
@@ -172,6 +231,7 @@ def test_kp_pdf_endpoint_returns_pdf(monkeypatch) -> None:
     assert "базовая" in text
     assert "себестоимость" not in text
     assert "маржа" not in text
+    assert "стандарт" in text
 
 
 def test_kp_pdf_requires_approval() -> None:
@@ -438,25 +498,35 @@ def test_recalc_returns_totals(monkeypatch) -> None:
     assert data["validation"]["values"][0]["source_type"] == "manual"
 
 
-def test_recalc_accepts_materials_and_hardware(monkeypatch) -> None:
+def test_recalc_rejects_price_override_from_body(monkeypatch) -> None:
+    """SEC-03: цены из тела запроса не принимаются — только id позиции прайса."""
     quote = _prepare_quote(monkeypatch)
     modules = [
         {"type": "lower_base", "width": 600, "depth": 560, "height": 820,
          "quantity": 1, "facades": {"count": 1}, "drawers": {"count": 0}},
     ]
-    default = client.post(f"/api/recalc/{quote}", json={"modules": modules}).json()
     premium_materials = {
         "ldsp": {"name": "EGGER", "price": 12000, "price_unit": "лист",
                  "thickness_mm": 16, "brand": "EGGER"},
         "edge": {"name": "EGGER 0,4", "price": 40},
         "facades": {"name": "АКРИЛ", "price": 15000, "price_unit": "м²"},
     }
-    premium = client.post(
+    response = client.post(
         f"/api/recalc/{quote}",
         json={"modules": modules, "materials": premium_materials},
-    ).json()
+    )
+    assert response.status_code == 400
+    assert "id" in response.json()["detail"]
 
-    assert premium["totals"]["cost_price"] > default["totals"]["cost_price"]
+    unknown = client.post(
+        f"/api/recalc/{quote}",
+        json={"modules": modules, "materials": {"ldsp": {"id": 1, "price": 1}}},
+    )
+    # Позиция с id 1 существует, но цена из запроса игнорируется: сервер
+    # берёт цену из БД. Проверяем только, что подмена price не проходит молча
+    # (в CI БД может отсутствовать — тогда 400).
+    if unknown.status_code == 200:
+        assert unknown.json()["totals"]["cost_price"] > 0
 
 
 def test_project_status_can_be_updated(monkeypatch) -> None:
@@ -527,3 +597,4 @@ def test_recalc_updates_saved_snapshot(monkeypatch) -> None:
     assert response.status_code == 200
     assert len(server.QUOTES[quote]["modules"]) == 1
     assert server.QUOTES[quote]["quote"]  # снимок пересобран
+

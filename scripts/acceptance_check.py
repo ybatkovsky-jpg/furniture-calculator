@@ -227,6 +227,18 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    led = data.get("led") or {}
+    led_ok = bool(led.get("ok")) and int(led.get("count") or 0) >= 7
+    checks.append(
+        {
+            "id": "led_compatibility",
+            "title": "Совместимость LED-ленты и БП",
+            "ok": led_ok,
+            "details": {"scenarios": led.get("count")},
+            "blocker": None if led_ok else "Не все сценарии LED/БП проверены",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -438,6 +450,7 @@ def collect() -> dict[str, Any]:
     variants = _load(Path("temp") / "variants_check.json") or {}
     semi_auto = _load(Path("temp") / "semi_auto_design.json") or {}
     nesting = _load(Path("temp") / "nesting_benchmark.json") or {}
+    led = _load(Path("temp") / "led_compatibility.json") or {}
     design = _load(Path("temp") / "e2e_price_design.json") or {}
     return {
         "reference_dataset": {
@@ -450,6 +463,7 @@ def collect() -> dict[str, Any]:
         "variants": variants,
         "semi_auto": semi_auto,
         "nesting": nesting,
+        "led": led,
         "parser": parser,
         "pricing": pricing,
         "recognition": recognition,

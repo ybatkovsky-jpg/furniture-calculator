@@ -41,6 +41,7 @@ def _passing_data() -> dict:
             "algorithms": ["guillotine", "maxrects", "shelf", "skyline"],
             "projects": [{"project": "demo"}],
         },
+        "led": {"ok": True, "count": 7},
         "variants": {
             "checks": {
                 "count": 3,

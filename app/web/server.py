@@ -389,11 +389,22 @@ def default_materials() -> tuple[dict, dict]:
     connection = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
     connection.row_factory = sqlite3.Row
     try:
-        ldsp = _price_item(connection, "ЛДСП")
+        ldsp = None
+        if "sheet_width_mm" in {
+            row[1] for row in connection.execute("pragma table_info(price_items)")
+        }:
+            row = connection.execute(
+                "select * from price_items where is_active=1 and category='ЛДСП' "
+                "and unit_price is not null and sheet_width_mm is not null "
+                "and sheet_height_mm is not null order by unit_price asc limit 1"
+            ).fetchone()
+            ldsp = dict(row) if row else None
+        ldsp = ldsp or _price_item(connection, "ЛДСП")
         edge = _price_item(connection, "Кромка")
         facade = _price_item(connection, "Фасады") or _price_item(connection, "МДФ плиты")
         hinges = _price_item(connection, "Петли")
         drawers = _price_item(connection, "Ящики")
+        handles = _price_item(connection, "Ручки")
     finally:
         connection.close()
 
@@ -406,6 +417,8 @@ def default_materials() -> tuple[dict, dict]:
             "price_unit": ldsp["price_unit"],
             "thickness_mm": ldsp["thickness_mm"],
             "brand": ldsp["brand"],
+            "sheet_width_mm": ldsp["sheet_width_mm"],
+            "sheet_height_mm": ldsp["sheet_height_mm"],
         }
     if edge:
         materials["edge"] = {
@@ -434,6 +447,12 @@ def default_materials() -> tuple[dict, dict]:
             "id": drawers["id"],
             "name": drawers["name"],
             "price": drawers["unit_price"],
+        }
+    if handles:
+        hardware["handles"] = {
+            "id": handles["id"],
+            "name": handles["name"],
+            "price": handles["unit_price"],
         }
     return materials, hardware
 

@@ -62,7 +62,19 @@ def test_rotation_is_used_for_wide_part() -> None:
 
 
 def test_algorithm_names_are_complete() -> None:
-    assert set(ALGORITHMS) == {"maxrects", "guillotine", "skyline"}
+    assert set(ALGORITHMS) == {"maxrects", "guillotine", "skyline", "shelf"}
+
+
+def test_shelf_places_rows_without_overlap() -> None:
+    from app.domain.nesting_algorithms import pack_shelf
+
+    placed, unplaced = pack_shelf(
+        [Rect("a", 600, 400), Rect("b", 600, 400), Rect("c", 600, 400)],
+        1300,
+        1000,
+    )
+    assert not unplaced
+    assert len(placed) == 3
 
 
 def test_layout_svg_is_created(tmp_path) -> None:

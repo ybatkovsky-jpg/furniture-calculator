@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -42,20 +43,33 @@ def _parts(path: Path) -> list[Rect]:
 
 
 def main() -> int:
+    report: dict[str, object] = {"algorithms": sorted(ALGORITHMS), "projects": []}
     for path in sorted(PROJECTS.glob("*/details.txt")):
         parts = _parts(path)
         if not parts:
             continue
         print(f"\n{path.parent.name}: деталей {len(parts)}")
+        project = {"project": path.parent.name, "parts": len(parts), "results": {}}
         for name, algorithm in ALGORITHMS.items():
             sheets, unplaced = pack_multi(algorithm, parts, *SHEET)
             placed = [part for sheet in sheets for part in sheet]
             used = sum(p.width_mm * p.height_mm for p in placed) / 1_000_000
+            project["results"][name] = {
+                "placed": len(placed),
+                "unplaced": len(unplaced),
+                "area_m2": round(used, 2),
+                "sheets": len(sheets),
+            }
             print(
                 f"  {name:10} размещено {len(placed):4}  "
                 f"не размещено {len(unplaced):3}  площадь {used:7.2f} м²  "
                 f"листов {len(sheets):2}"
             )
+        report["projects"].append(project)
+    Path("temp").mkdir(exist_ok=True)
+    Path("temp/nesting_benchmark.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     return 0
 
 

@@ -37,6 +37,10 @@ def _passing_data() -> dict:
             },
             "targets": {"exports_ok": True},
         },
+        "nesting": {
+            "algorithms": ["guillotine", "maxrects", "shelf", "skyline"],
+            "projects": [{"project": "demo"}],
+        },
         "variants": {
             "checks": {
                 "count": 3,

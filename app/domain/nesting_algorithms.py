@@ -189,10 +189,48 @@ def pack_skyline(
     return placed, unplaced
 
 
+def pack_shelf(
+    rects: list[Rect], sheet_w: int, sheet_h: int, kerf: int = SAW_KERF_MM
+) -> tuple[list[Placement], list[Rect]]:
+    """Полочная укладка: ряды по высоте, как в текущем производстве."""
+    placed: list[Placement] = []
+    unplaced: list[Rect] = []
+    shelves: list[dict[str, int]] = []
+    y = 0
+    for rect in sorted(rects, key=lambda r: (r.height_mm, r.width_mm), reverse=True):
+        options = [(rect.width_mm, rect.height_mm, False)]
+        if rect.rotatable and rect.width_mm != rect.height_mm:
+            options.append((rect.height_mm, rect.width_mm, True))
+        chosen = None
+        for shelf in shelves:
+            for w, h, rotated in options:
+                if h <= shelf["height"] and shelf["x"] + w <= sheet_w:
+                    chosen = (shelf, w, h, rotated)
+                    break
+            if chosen:
+                break
+        if chosen is None:
+            w, h, rotated = options[0]
+            if h + y > sheet_h or w > sheet_w:
+                unplaced.append(rect)
+                continue
+            shelf = {"y": y, "height": h, "x": 0}
+            shelves.append(shelf)
+            y += h + kerf
+            chosen = (shelf, w, h, rotated)
+        shelf, w, h, rotated = chosen
+        placed.append(
+            Placement(rect.name, shelf["x"], shelf["y"], w, h, rotated)
+        )
+        shelf["x"] += w + kerf
+    return placed, unplaced
+
+
 ALGORITHMS = {
     "maxrects": pack_maxrects,
     "guillotine": pack_guillotine,
     "skyline": pack_skyline,
+    "shelf": pack_shelf,
 }
 
 

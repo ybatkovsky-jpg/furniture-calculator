@@ -211,6 +211,22 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    nesting = data.get("nesting") or {}
+    nesting_ok = (
+        set(nesting.get("algorithms") or [])
+        == {"guillotine", "maxrects", "shelf", "skyline"}
+        and len(nesting.get("projects") or []) >= 1
+    )
+    checks.append(
+        {
+            "id": "nesting_algorithms",
+            "title": "Четыре алгоритма раскроя на одних данных",
+            "ok": nesting_ok,
+            "details": {"algorithms": nesting.get("algorithms"), "projects": len(nesting.get("projects") or [])},
+            "blocker": None if nesting_ok else "Не все четыре алгоритма раскроя проверены",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -415,6 +431,7 @@ def collect() -> dict[str, Any]:
     technological = _load(Path("temp") / "technological_check.json") or {}
     variants = _load(Path("temp") / "variants_check.json") or {}
     semi_auto = _load(Path("temp") / "semi_auto_design.json") or {}
+    nesting = _load(Path("temp") / "nesting_benchmark.json") or {}
     design = _load(Path("temp") / "e2e_price_design.json") or {}
     return {
         "reference_dataset": {
@@ -426,6 +443,7 @@ def collect() -> dict[str, Any]:
         "technological": technological,
         "variants": variants,
         "semi_auto": semi_auto,
+        "nesting": nesting,
         "parser": parser,
         "pricing": pricing,
         "recognition": recognition,

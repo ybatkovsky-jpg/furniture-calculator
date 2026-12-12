@@ -194,6 +194,13 @@ def _load_items(db_path: Path) -> list[dict[str, Any]]:
 
 
 def build(sheets: list[dict[str, Any]], items: list[dict[str, Any]]) -> dict[str, Any]:
+    from app.services.price_match_store import list_matches
+
+    saved_by_name = {
+        normalize(row["source_name"]): int(row["price_item_id"])
+        for row in list_matches()
+    }
+    items_by_id = {int(item["id"]): item for item in items}
     counts: Counter = Counter()
     by_metric: dict[str, Counter] = {}
     a_ratios: list[float] = []
@@ -203,7 +210,13 @@ def build(sheets: list[dict[str, Any]], items: list[dict[str, Any]]) -> dict[str
             if line.get("amount_inferred") or float(line["quantity"] or 0) <= 0:
                 continue
             total += 1
-            grade, item = match_line(line, items)
+            saved_id = saved_by_name.get(normalize(line.get("name") or ""))
+            saved_item = items_by_id.get(saved_id) if saved_id else None
+            if saved_item is not None:
+                grade, item = "A", saved_item
+                counts["confirmed"] += 1
+            else:
+                grade, item = match_line(line, items)
             counts[grade] += 1
             by_metric.setdefault(line.get("metric") or "other", Counter())[grade] += 1
             if grade == "A" and item and item.get("unit_price") and line.get("amount"):
@@ -213,6 +226,7 @@ def build(sheets: list[dict[str, Any]], items: list[dict[str, Any]]) -> dict[str
     return {
         "lines": total,
         "grades": dict(counts),
+        "confirmed": counts.get("confirmed", 0),
         "shares": {
             grade: round(counts[grade] / total, 4) if total else 0.0
             for grade in ("A", "B", "C", "D")
@@ -249,6 +263,7 @@ def render(report: dict[str, Any]) -> str:
     lines += [
         "",
         (f"Точных (A) для проверки цены: {report['grades'].get('A', 0)}; "
+        f"из них подтверждено вручную: {report.get('confirmed', 0)}; "
         f"отношение нашей цены к книге по A: медиана "
         f"{report['a_price_ratio']['median']}."),
         "",

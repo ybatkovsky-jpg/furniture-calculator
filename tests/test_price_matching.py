@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from scripts.price_matching import match_line
+from scripts.price_matching import build, match_line
 
 
 def _items():
@@ -86,3 +86,33 @@ def test_unknown_is_d() -> None:
     )
     assert grade == "D"
     assert item is None
+
+
+def test_saved_match_is_reused(monkeypatch) -> None:
+    import app.services.price_match_store as store
+
+    monkeypatch.setattr(
+        store,
+        "list_matches",
+        lambda: [
+            {
+                "source_name": "Петля EVO 90",
+                "price_item_id": 1,
+            }
+        ],
+    )
+    sheets = [
+        {
+            "items": [
+                {
+                    "metric": "hinges",
+                    "name": "Петля EVO 90",
+                    "quantity": 1,
+                    "amount": 200,
+                }
+            ]
+        }
+    ]
+    report = build(sheets, _items())
+    assert report["confirmed"] == 1
+    assert report["grades"]["A"] == 1

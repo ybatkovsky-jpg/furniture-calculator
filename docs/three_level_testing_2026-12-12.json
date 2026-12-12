@@ -99,7 +99,9 @@
       "max_seconds": 127.7,
       "within_120s": 3,
       "wide_merged_modules": 2,
-      "max_module_width": 2028
+      "max_module_width": 2028,
+      "auto_accepted": 0,
+      "auto_accepted_share": 0.0
     },
     "methods": null,
     "design_case": {

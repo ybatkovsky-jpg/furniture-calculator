@@ -73,6 +73,28 @@ def build() -> list[dict[str, Any]]:
         )
         width = meta.get("total_width_mm")
         doors = meta.get("door_count")
+        doors_per_m = (
+            round(int(doors) / (int(width) / 1000), 2)
+            if width and doors is not None
+            else None
+        )
+        quality_flags = list(meta.get("quality_flags") or [])
+        can_issue = (data.get("estimate") or {}).get("can_issue_kp")
+        review_reasons: list[str] = []
+        if data.get("status") == "no_modules":
+            review_reasons.append("модули не найдены")
+        if can_issue is False:
+            review_reasons.append("КП заблокировано ценами/опциями")
+        review_reasons.extend(quality_flags)
+        if doors_per_m is not None and not (1.5 <= doors_per_m <= 3.5):
+            review_reasons.append(f"дверей {doors_per_m} на метр")
+        auto_accepted = (
+            data.get("status") == "ok"
+            and can_issue is True
+            and not quality_flags
+            and doors_per_m is not None
+            and 1.5 <= doors_per_m <= 3.5
+        )
         truth_width = truth.get("width_mm")
         truth_doors = truth.get("doors")
         rows.append(
@@ -107,6 +129,9 @@ def build() -> list[dict[str, Any]]:
                 "seconds": data.get("total_seconds"),
                 "variants": (data.get("variants") or {}).get("count"),
                 "can_issue_kp": (data.get("estimate") or {}).get("can_issue_kp"),
+                "auto_accepted": auto_accepted,
+                "review_reasons": review_reasons,
+                "doors_per_m": doors_per_m,
                 "from_cache": meta.get("from_cache"),
             }
         )
@@ -135,6 +160,10 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "max_module_width": max(
             (row.get("max_module_width") or 0 for row in done), default=0
         ),
+        "auto_accepted": sum(1 for row in done if row.get("auto_accepted")),
+        "auto_accepted_share": round(
+            sum(1 for row in done if row.get("auto_accepted")) / max(1, len(done)), 4
+        ),
     }
 
 
@@ -148,19 +177,20 @@ def render(rows: list[dict[str, Any]], summary: dict[str, Any]) -> str:
             "ошибка. Прогоны живые (`from_cache=false`), кэш сброшен."
         ),
         "",
-        "| Лист | Габарит (эталон/факт) | Двери (эталон/факт) | Модулей | Фасадов | Ящиков | Корпусов >1200 | Время | Вариантов КП |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| Лист | Габарит (эталон/факт) | Двери (эталон/факт) | Модулей | Фасадов | Ящиков | Корпусов >1200 | Время | Вариантов КП | Авто |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for row in rows:
         if row.get("status") == "нет прогона":
-            lines.append(f"| {row['page']} | — | — | — | — | — | — | — | — |")
+            lines.append(f"| {row['page']} | — | — | — | — | — | — | — | — | — |")
             continue
         lines.append(
             f"| {row['page']} | {row['truth_width_mm']} / {row['width_mm']} | "
             f"{row['truth_doors']} / {row['doors']} ({row['door_delta']:+d}) | "
             f"{row['modules']} | {row['facades']} | {row['drawers']} | "
             f"{row['wide_merged']} (max {row['max_module_width']} мм) | "
-            f"{row['seconds']} с | {row['variants']} |"
+            f"{row['seconds']} с | {row['variants']} | "
+            f"{'да' if row['auto_accepted'] else 'нет'} |"
         )
     lines += [
         "",
@@ -185,6 +215,11 @@ def render(rows: list[dict[str, Any]], summary: dict[str, Any]) -> str:
             f"**{summary['wide_merged_modules']}**, максимальная ширина модуля "
             f"**{summary['max_module_width']} мм** — это риск ошибочного "
             "объединения, а не доказанная деталь."
+        ),
+        (
+            f"- автоматически принято: **{summary['auto_accepted']} из "
+            f"{summary['pages']}** ({summary['auto_accepted_share']:.0%}); "
+            "остальные требуют менеджера (двери, опции, блокировка КП)."
         ),
         "",
         "Причины по фактам:",

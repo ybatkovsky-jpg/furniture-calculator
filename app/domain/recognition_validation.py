@@ -56,6 +56,13 @@ class PageValidation:
         }
 
 
+def _field(module: Any, name: str, default: Any = None) -> Any:
+    """Поле модуля: атрибут RecognizedModule или ключ dict (веб-редактор)."""
+    if isinstance(module, dict):
+        return module.get(name, default)
+    return getattr(module, name, default)
+
+
 def validate_modules(
     modules: list[Any],
     *,
@@ -74,14 +81,14 @@ def validate_modules(
     seen_modules: dict[tuple, int] = {}
 
     for index, module in enumerate(modules or [], start=1):
-        kind = str(getattr(module, "type", "") or "модуль")
-        bbox = getattr(module, "bbox", None)
+        kind = str(_field(module, "type", "") or "модуль")
+        bbox = _field(module, "bbox")
         for field_name, label, question_label in (
             ("width", "ширина", "ширину"),
             ("depth", "глубина", "глубину"),
             ("height", "высота", "высоту"),
         ):
-            raw = _number(getattr(module, field_name, None))
+            raw = _number(_field(module, field_name))
             status = "recognized"
             note = ""
             if raw is None or raw <= 0:
@@ -110,9 +117,9 @@ def validate_modules(
             if field_name == "width" and raw and raw > 0:
                 module_widths.append(raw)
 
-        facades = getattr(module, "facades", None) or {}
+        facades = _field(module, "facades") or {}
         doors = _number(facades.get("count")) if isinstance(facades, dict) else 0
-        drawers_raw = getattr(module, "drawers", None) or {}
+        drawers_raw = _field(module, "drawers") or {}
         drawers = (
             _number(drawers_raw.get("count"))
             if isinstance(drawers_raw, dict)
@@ -145,9 +152,9 @@ def validate_modules(
 
         module_key = (
             kind,
-            _number(getattr(module, "width", 0)),
-            _number(getattr(module, "depth", 0)),
-            _number(getattr(module, "height", 0)),
+            _number(_field(module, "width", 0)),
+            _number(_field(module, "depth", 0)),
+            _number(_field(module, "height", 0)),
             doors,
             drawers,
         )
@@ -159,12 +166,12 @@ def validate_modules(
         else:
             seen_modules[module_key] = index
 
-        width_value = _number(getattr(module, "width", 0)) or 0
+        width_value = _number(_field(module, "width", 0)) or 0
         if doors and width_value and width_value / doors < 250:
             result.warnings.append(
                 f"Модуль #{index}: на дверь приходится меньше 250 мм ширины"
             )
-        height_value = _number(getattr(module, "height", 0)) or 0
+        height_value = _number(_field(module, "height", 0)) or 0
         if drawers and height_value and height_value / drawers < 100:
             result.warnings.append(
                 f"Модуль #{index}: на ящик приходится меньше 100 мм высоты"
@@ -205,7 +212,7 @@ def _check_bbox_overlaps(modules: list[Any], result: PageValidation) -> None:
     """Предупредить о сильном пересечении bbox: возможны дубли/проекции."""
     boxes: list[tuple[int, dict[str, float]]] = []
     for index, module in enumerate(modules or [], start=1):
-        bbox = getattr(module, "bbox", None)
+        bbox = _field(module, "bbox")
         if not isinstance(bbox, dict):
             continue
         try:

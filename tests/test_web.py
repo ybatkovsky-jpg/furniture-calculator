@@ -1,4 +1,4 @@
-﻿"""Веб-интерфейс: страница и валидация загрузки (без сети и без модели)."""
+"""Веб-интерфейс: страница и валидация загрузки (без сети и без модели)."""
 
 from __future__ import annotations
 
@@ -496,6 +496,10 @@ def test_recalc_returns_totals(monkeypatch) -> None:
     assert data["totals"]["final_cash"] > 0
     assert len(data["modules"]) == 1
     assert data["validation"]["values"][0]["source_type"] == "manual"
+    # Редактор присылает словари: проверка обязана видеть их поля, иначе
+    # каждая правка помечалась бы как «размер не найден».
+    assert data["validation"]["can_calculate"] is True
+    assert data["validation"]["values"][0]["value"] == 600
 
 
 def test_recalc_rejects_price_override_from_body(monkeypatch) -> None:

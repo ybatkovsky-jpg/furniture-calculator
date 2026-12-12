@@ -84,6 +84,10 @@ def _compare_parts(product: dict[str, Any], bom: list[Any]) -> list[str]:
             problems.append(f"{product['id']}/{name}: ширина {line.width_mm} != {ref['width_mm']}")
         if int(line.height_mm) != round(ref["height_mm"]):
             problems.append(f"{product['id']}/{name}: высота {line.height_mm} != {ref['height_mm']}")
+        if abs(float(line.thickness_mm) - float(ref["thickness_mm"])) > 0.01:
+            problems.append(
+                f"{product['id']}/{name}: толщина {line.thickness_mm} != {ref['thickness_mm']}"
+            )
         program_material = str(line.material)
         expected_material = str(ref["material"])
         if program_material in {"pvh", "doors"}:
@@ -92,6 +96,10 @@ def _compare_parts(product: dict[str, Any], bom: list[Any]) -> list[str]:
             problems.append(
                 f"{product['id']}/{name}: материал {program_material} != {expected_material}"
             )
+    expected_names = {part["name"] for part in product["parts"]}
+    extra = set(program) - expected_names
+    if extra:
+        problems.append(f"{product['id']}: лишние детали {sorted(extra)}")
     return problems
 
 
@@ -154,6 +162,27 @@ def check(reference: dict[str, Any]) -> dict[str, Any]:
                 f"{product['id']}: ящики {result.hardware_calc.drawers_total} != "
                 f"{product['hardware']['drawer_systems']}"
             )
+        nesting = result.nesting
+        ldsp_layouts = [
+            layout for layout in nesting.layouts if layout.material == "ЛДСП"
+        ]
+        hdf_layouts = [
+            layout for layout in nesting.layouts if layout.material == "ХДФ"
+        ]
+        if nesting.unplaced:
+            problems.append(
+                f"{product['id']}: раскрой не разместил {len(nesting.unplaced)} деталей"
+            )
+        if len(ldsp_layouts) > int(product["ldsp_sheets"]):
+            problems.append(
+                f"{product['id']}: раскрой ЛДСП {len(ldsp_layouts)} листов > "
+                f"по площади {product['ldsp_sheets']} — площадь занижена"
+            )
+        if len(hdf_layouts) > int(product["hdf_sheets"]):
+            problems.append(
+                f"{product['id']}: раскрой ХДФ {len(hdf_layouts)} листов > "
+                f"по площади {product['hdf_sheets']} — площадь занижена"
+            )
         rows.append(
             {
                 "id": product["id"],
@@ -169,6 +198,8 @@ def check(reference: dict[str, Any]) -> dict[str, Any]:
                 "program_facade_m2": bom["МДФ"],
                 "expected_hinges": product["hardware"]["hinges"],
                 "program_hinges": getattr(result.hardware_calc, "hinges_total", None),
+                "program_ldsp_sheets": len(ldsp_layouts),
+                "program_hdf_sheets": len(hdf_layouts),
             }
         )
     errors = [row["error"] for row in rows if row["error"] is not None]

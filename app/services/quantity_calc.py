@@ -59,7 +59,7 @@ SHEET_LDSP_BY_BRAND = {
 SHEET_LDSP_SLOTEX_LONG = {"width_mm": 4200, "height_mm": 600, "area_m2": 2.52}
 
 # МДФ: стандартный лист + большой формат
-SHEET_MDF_STANDARD = {"width_mm": 2800, "height_mm": 1220, "area_m2": 3.416}
+SHEET_MDF_STANDARD = {"width_mm": 2800, "height_mm": 2070, "area_m2": 5.796}
 SHEET_MDF_LARGE    = {"width_mm": 3050, "height_mm": 2070, "area_mm2": 3050*2070, "area_m2": 6.3135}
 
 # P1-04: все типы модулей, у которых бывают распашные двери. Раньше список

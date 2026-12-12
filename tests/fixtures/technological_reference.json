@@ -1219,7 +1219,7 @@
       "area_facade_m2": 3.34,
       "edge_m": 30.872,
       "ldsp_sheets": 3,
-      "hdf_sheets": 2,
+      "hdf_sheets": 1,
       "hardware": {
         "hinges": 8,
         "handles": 2,
@@ -1231,7 +1231,7 @@
         "confirmats": 8,
         "rod": 1
       },
-      "cost_price": 44751.1,
+      "cost_price": 43371.1,
       "note": "Синтетический технологический эталон, не реальный заказ."
     }
   ]

@@ -18,7 +18,7 @@ from typing import Any
 T = 16.0
 HDF_T = 3.0
 SHEET_M2 = 2750 * 1830 / 1_000_000
-HDF_SHEET_M2 = 2800 * 1220 / 1_000_000
+HDF_SHEET_M2 = 2800 * 2070 / 1_000_000
 PRICES = {
     "ldsp_sheet": 6650.0,
     "hdf_sheet": 1380.0,

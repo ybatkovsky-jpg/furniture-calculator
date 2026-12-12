@@ -138,6 +138,7 @@ def build_module_bom(module: dict, module_id: str | None = None) -> ModuleBOM:
         result.lines.append(
             BOMLine(
                 "Штанга", "Металл", max(1, width - 2 * int(body_t)), 25, 1,
+                thickness_mm=25.0,
                 source="rod",
             )
         )

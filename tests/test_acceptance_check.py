@@ -1,0 +1,79 @@
+"""Исполняемая приёмка: критерии и блокеры."""
+
+from __future__ import annotations
+
+from scripts.acceptance_check import evaluate
+
+
+def _passing_data() -> dict:
+    return {
+        "parser": {
+            "ok": True,
+            "pieces": 6748,
+            "area_m2": 1932.965444,
+            "unique_pieces": 6402,
+            "unique_area_m2": 1776.062613,
+        },
+        "pricing": {
+            "holdout": {"cost_error": {"count": 10, "mean": 0.0, "max": 0.0}},
+            "cohort": {"count": 41, "mean": 0.0162, "max": 0.0468},
+        },
+        "recognition": [
+            {
+                "page": "0001",
+                "consensus_doors": 2,
+                "truth_doors": 2,
+                "reliable": True,
+                "consensus_ok": True,
+            }
+        ],
+        "reconstruction": {
+            "accepted": 10,
+            "error": {"count": 10, "mean": 0.02, "max": 0.08},
+        },
+    }
+
+
+def test_all_criteria_pass() -> None:
+    report = evaluate(_passing_data())
+    assert report["ok"] is True
+    assert report["blockers"] == []
+
+
+def test_parser_control_failure_blocks() -> None:
+    data = _passing_data()
+    data["parser"]["ok"] = False
+    report = evaluate(data)
+    assert report["ok"] is False
+    assert any("парсер" in blocker for blocker in report["blockers"])
+
+
+def test_cost_holdout_out_of_tolerance_blocks() -> None:
+    data = _passing_data()
+    data["pricing"]["holdout"]["cost_error"] = {"count": 10, "mean": 0.06, "max": 0.12}
+    report = evaluate(data)
+    assert report["ok"] is False
+    assert any("holdout" in blocker for blocker in report["blockers"])
+
+
+def test_recognition_must_be_reliable_and_exact() -> None:
+    data = _passing_data()
+    data["recognition"][0]["reliable"] = False
+    report = evaluate(data)
+    assert report["ok"] is False
+    assert any("двери" in blocker for blocker in report["blockers"])
+
+
+def test_reconstruction_over_tolerance_blocks() -> None:
+    data = _passing_data()
+    data["reconstruction"]["error"] = {"count": 3, "mean": 0.89, "max": 0.89}
+    report = evaluate(data)
+    assert report["ok"] is False
+    assert any("стоимость" in blocker for blocker in report["blockers"])
+
+
+def test_empty_holdout_is_not_a_pass() -> None:
+    data = _passing_data()
+    data["pricing"]["holdout"]["cost_error"] = {"count": 0}
+    report = evaluate(data)
+    assert report["ok"] is False

@@ -314,12 +314,28 @@ td,th{{border:1px solid #999;padding:6px}}input{{width:80px}}</style></head><bod
 <th>Высота, мм</th><th>Двери</th><th>Ящики</th></tr></thead><tbody>
 {''.join(rows)}
 </tbody></table>
-<p><button onclick="recalc()">Пересчитать</button></p>
+<p><button onclick="addModule()">Добавить модуль</button>
+<button onclick="recalc()">Пересчитать</button></p>
 <pre id="result"></pre>
 <script id="mods" type="application/json">{payload}</script>
 <script>
 const QUOTE = {json.dumps(quote_id)};
 const modules = JSON.parse(document.getElementById('mods').textContent);
+function addModule() {{
+  const index = modules.length;
+  modules.push({{type: 'lower_base', width: 600, depth: 560, height: 720,
+    quantity: 1, facades: {{count: 1}}, drawers: {{count: 0}},
+    source: 'manager'}});
+  const row = document.createElement('tr');
+  row.innerHTML = '<td>' + (index + 1) + '</td><td><input id="type' + index +
+    '" value="lower_base"></td>' +
+    '<td><input id="w' + index + '" type="number" value="600"></td>' +
+    '<td><input id="d' + index + '" type="number" value="560"></td>' +
+    '<td><input id="h' + index + '" type="number" value="720"></td>' +
+    '<td><input id="doors' + index + '" type="number" value="1"></td>' +
+    '<td><input id="drawers' + index + '" type="number" value="0"></td>';
+  document.querySelector('tbody').appendChild(row);
+}}
 async function recalc() {{
   modules.forEach((m, i) => {{
     m.width = Number(document.getElementById('w'+i).value);

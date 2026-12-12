@@ -630,6 +630,7 @@ def test_confirmation_page_renders_modules(monkeypatch) -> None:
     assert response.status_code == 200
     assert "Подтверждение конструкции" in response.text
     assert "Пересчитать" in response.text
+    assert "Добавить модуль" in response.text
 
 
 def test_recalc_unknown_quote_returns_404() -> None:

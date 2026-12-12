@@ -29,6 +29,13 @@ def _passing_data() -> dict:
             ],
             "problems": [],
         },
+        "semi_auto": {
+            "confirmed": {
+                "error_to_C": 4.6,
+                "seconds": 0.1,
+                "can_issue_kp": True,
+            }
+        },
         "variants": {
             "checks": {
                 "count": 3,

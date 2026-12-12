@@ -1296,6 +1296,7 @@ class GeminiImageAnalyzer:
                 hint is None
                 and quality_now.coverage is not None
                 and quality_now.coverage > 1.10
+                and int(getattr(self, "_projection", {}).get("clusters", 1) or 1) <= 1
             ):
                 logger.info("Многоракурсный лист — переспрос только по виду спереди")
                 return await self.analyze_page(
@@ -1341,6 +1342,17 @@ class GeminiImageAnalyzer:
         quality = assess_composition(
             modules, total_width_mm, zone_type, notes=getattr(self, "_notes", None)
         )
+        complete = sum(
+            1
+            for module in modules
+            if (module.bbox or {}).get("complete")
+        )
+        share = round(complete / len(modules), 3) if modules else 0.0
+        flags = list(quality.flags)
+        if modules and share < 0.8:
+            flags.append(
+                f"полный bbox у {share:.0%} модулей — координаты y/h не подтверждены"
+            )
         return {
             "total_width_mm": int(total_width_mm or 0),
             "scale_ok": bool(scale_ok_meta(modules, total_width_mm or 0)),
@@ -1349,7 +1361,8 @@ class GeminiImageAnalyzer:
             "zone_type": zone_type or "",
             # Оценка по проверяемым фактам (покрытие, двери на метр) — не от модели.
             "quality_score": quality.score,
-            "quality_flags": list(quality.flags),
+            "quality_flags": flags,
+            "bbox_complete_share": share,
             "coverage": quality.coverage,
             "doors_per_m": quality.doors_per_m,
             "projection": dict(getattr(self, "_projection", {}) or {}),
@@ -1390,7 +1403,7 @@ class GeminiImageAnalyzer:
         modules = []
 
         def _module_bbox(items: list[tuple[int, Any]]) -> dict[str, Any]:
-            """Bbox модуля по фасадам: x/w известны, y/h промпт не даёт."""
+            """Bbox модуля по фасадам: x/y/w/h из полного bbox фасадов."""
             left = min(item[1].bbox_x_pct for item in items)
             right = max(item[1].bbox_x_pct + item[1].bbox_w_pct for item in items)
             tops = [item[1].bbox_y_pct for item in items]

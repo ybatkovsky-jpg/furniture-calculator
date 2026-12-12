@@ -187,6 +187,29 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    semi_auto = data.get("semi_auto") or {}
+    confirmed = semi_auto.get("confirmed") or {}
+    semi_ok = (
+        float(confirmed.get("error_to_C") or 100) <= 5.0
+        and float(confirmed.get("seconds") or 999) <= 120.0
+        and bool(confirmed.get("can_issue_kp"))
+    )
+    checks.append(
+        {
+            "id": "semi_auto_design",
+            "title": "Полуавтоматический режим: подтверждение менеджера",
+            "ok": semi_ok,
+            "details": {
+                "cost_error_to_C": confirmed.get("error_to_C"),
+                "seconds": confirmed.get("seconds"),
+                "can_issue_kp": confirmed.get("can_issue_kp"),
+            },
+            "blocker": None
+            if semi_ok
+            else "После подтверждения ошибка к C >5 %, время >120 с или КП заблокировано",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -339,10 +362,23 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
     )
 
     blockers = [check["blocker"] for check in checks if not check["ok"]]
+    auto_blockers = {"recognition_doors", "end_to_end_design", "reconstruction_cost"}
     return {
         "ok": not blockers,
         "checks": checks,
         "blockers": blockers,
+        "modes": {
+            "semi_auto": {
+                "ok": semi_ok,
+                "criteria": ["semi_auto_design"],
+            },
+            "auto": {
+                "ok": not any(
+                    check["id"] in auto_blockers and not check["ok"] for check in checks
+                ),
+                "criteria": sorted(auto_blockers),
+            },
+        },
         "targets": {"mean": TARGET_MEAN, "max": TARGET_MAX},
     }
 
@@ -377,6 +413,7 @@ def collect() -> dict[str, Any]:
     template_cost = _load(Path("temp") / "template_cost.json") or {}
     technological = _load(Path("temp") / "technological_check.json") or {}
     variants = _load(Path("temp") / "variants_check.json") or {}
+    semi_auto = _load(Path("temp") / "semi_auto_design.json") or {}
     design = _load(Path("temp") / "e2e_price_design.json") or {}
     return {
         "reference_dataset": {
@@ -387,6 +424,7 @@ def collect() -> dict[str, Any]:
         "template_cost": template_cost,
         "technological": technological,
         "variants": variants,
+        "semi_auto": semi_auto,
         "parser": parser,
         "pricing": pricing,
         "recognition": recognition,

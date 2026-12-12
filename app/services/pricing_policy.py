@@ -71,7 +71,7 @@ class PricingPolicy:
             max_discount_percent=getattr(settings, "max_discount_percent", 10.0),
             sheet_reserve_rate=getattr(settings, "sheet_reserve_rate", 0.30),
             risk_reserve_rate=getattr(settings, "risk_reserve_rate", 0.0),
-            version="1.0",
+            version=str(getattr(settings, "policy_version", "1.0") or "1.0"),
             designer_bonus_rate=settings.designer_bonus_rate,
             sheet_utilization=settings.sheet_utilization,
         )
@@ -83,7 +83,12 @@ class PricingPolicy:
         values = {}
         for field_name in base.__dataclass_fields__:
             value = getattr(row, field_name, None)
-            values[field_name] = base.__dict__[field_name] if value is None else float(value)
+            if value is None:
+                values[field_name] = base.__dict__[field_name]
+            elif field_name in {"version", "policy_status"}:
+                values[field_name] = str(value)
+            else:
+                values[field_name] = float(value)
         return cls(**values)
 
     def as_dict(self) -> dict[str, Any]:

@@ -353,6 +353,15 @@ def calculate_full_cost(
             f"Финансовая политика не утверждена: {policy.policy_status}"
         )
         result.can_issue_kp = False
+    # Production readiness: версия политики должна существовать в реестре и
+    # коэффициенты — совпадать с утверждённой записью. Иначе КП блокируется:
+    # «тихое» изменение PROFIT_RATE без новой версии недопустимо.
+    from app.services.financial_policy import policy_compliance_issues
+
+    compliance = policy_compliance_issues(policy)
+    if compliance:
+        result.warnings.extend(compliance)
+        result.can_issue_kp = False
 
     totals = lines_result.sum_by_kind()
     result.material_cost = round(totals.get("ldsp", 0.0) + totals.get("hdf", 0.0), 2)

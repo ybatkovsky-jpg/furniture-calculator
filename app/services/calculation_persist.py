@@ -9,6 +9,7 @@ from app.domain.cost_lines import cost_type_totals
 from app.domain.estimate import PriceCatalog
 from app.models.calculation import Calculation
 from app.services.calc_engine import CalculationResult
+from app.services.financial_policy import policy_fingerprint
 
 
 def apply_result(
@@ -75,6 +76,7 @@ def apply_result(
         "policy": result.policy,
         "policy_version": str((result.policy or {}).get("version") or "1.0"),
         "policy_status": str((result.policy or {}).get("policy_status") or "unknown"),
+        "policy_fingerprint": policy_fingerprint(result.policy),
         "recognition": {
             "confidence": calculation.recognition_confidence,
             "quality_score": calculation.quality_score,

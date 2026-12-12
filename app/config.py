@@ -218,6 +218,13 @@ class Settings(BaseSettings):
     sheet_reserve_rate: float = 0.30
     # Запас на возможные ошибки распознавания/состава (0 = выключен).
     risk_reserve_rate: float = 0.0
+    # Версия утверждённой финансовой политики (реестр app/services/financial_policy.py).
+    # Изменение коэффициентов без новой версии блокирует выпуск КП.
+    policy_version: str = Field(
+        default="1.0",
+        validation_alias=AliasChoices("POLICY_VERSION"),
+        description="Версия утверждённой финансовой политики",
+    )
 
     # Налоговый режим (подтверждён: УСН «доходы минус расходы», 15%,
     # Хабаровский край; НДС не применяется). Налог считается от прибыли и

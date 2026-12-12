@@ -122,6 +122,32 @@ class PdfImporter(BaseProjectImporter):
                         warnings.append(f"Страница {index + 1} не отрендерена: {exc}")
                 pages.append(page)
 
+            # Векторный текст и размеры: дешевле и точнее, чем угадывание VLM.
+            # Сбой чтения текста не должен ронять импорт — только предупреждение.
+            try:
+                from app.services.pdf_text import summarize_pdf_text
+
+                text_summary = summarize_pdf_text(
+                    saved, max_pages=MAX_RENDERED_PAGES
+                )
+                metadata.update(
+                    {
+                        "vector_text_pages": text_summary["pages_with_text"],
+                        "dimensions_found": text_summary["dimensions"],
+                        "duplicate_view_groups": text_summary[
+                            "duplicate_view_groups"
+                        ],
+                    }
+                )
+                if text_summary["pages_with_text"] == 0:
+                    warnings.append(
+                        "В PDF нет векторного текста: размеры придётся читать "
+                        "по изображению"
+                    )
+            except Exception as exc:  # noqa: BLE001 — текст не критичен для импорта
+                logger.warning("Векторный текст PDF не прочитан: %s", exc)
+                warnings.append(f"Векторный текст PDF не прочитан: {exc}")
+
             extracted = _extract_images(document, self.store, project_id, warnings)
             metadata["extracted_image_count"] = len(extracted)
 

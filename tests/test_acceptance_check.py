@@ -7,6 +7,12 @@ from scripts.acceptance_check import evaluate
 
 def _passing_data() -> dict:
     return {
+        "reference_dataset": {
+            "total": 32,
+            "level_A": 10,
+            "level_B": 10,
+            "level_C": 12,
+        },
         "parser": {
             "ok": True,
             "pieces": 6748,
@@ -30,6 +36,10 @@ def _passing_data() -> dict:
         "reconstruction": {
             "accepted": 10,
             "error": {"count": 10, "mean": 0.02, "max": 0.08},
+        },
+        "design": {
+            "manager_variants": 6,
+            "cash_error": {"count": 6, "mean": 0.02, "max": 0.05},
         },
     }
 
@@ -75,5 +85,19 @@ def test_reconstruction_over_tolerance_blocks() -> None:
 def test_empty_holdout_is_not_a_pass() -> None:
     data = _passing_data()
     data["pricing"]["holdout"]["cost_error"] = {"count": 0}
+    report = evaluate(data)
+    assert report["ok"] is False
+
+
+def test_small_reference_dataset_blocks() -> None:
+    data = _passing_data()
+    data["reference_dataset"]["total"] = 12
+    report = evaluate(data)
+    assert report["ok"] is False
+
+
+def test_design_price_over_tolerance_blocks() -> None:
+    data = _passing_data()
+    data["design"]["cash_error"] = {"count": 6, "mean": 0.59, "max": 0.62}
     report = evaluate(data)
     assert report["ok"] is False

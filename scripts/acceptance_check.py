@@ -49,6 +49,22 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
     """Проверить критерии по собранным артефактам."""
     checks: list[dict[str, Any]] = []
 
+    reference = data.get("reference_dataset") or {}
+    reference_ok = int(reference.get("total") or 0) >= 20 and all(
+        int(reference.get(level) or 0) > 0 for level in ("level_A", "level_B", "level_C")
+    )
+    checks.append(
+        {
+            "id": "reference_dataset",
+            "title": "Расширенный эталонный датасет (≥20, три уровня)",
+            "ok": reference_ok,
+            "details": reference,
+            "blocker": None
+            if reference_ok
+            else "в эталонном датасете меньше 20 единиц или нет одного из уровней",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -146,6 +162,32 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    design = data.get("design") or {}
+    design_cash = design.get("cash_error") or {}
+    design_mean = _stat(design_cash)
+    design_max = _stat(design_cash, "max")
+    design_ok = (
+        design_mean is not None
+        and design_max is not None
+        and design_mean <= TARGET_MEAN
+        and design_max <= TARGET_MAX
+    )
+    checks.append(
+        {
+            "id": "end_to_end_design",
+            "title": "Сквозная цена дизайн-проекта",
+            "ok": design_ok,
+            "details": {
+                "manager_variants": design.get("manager_variants"),
+                "mean": design_mean,
+                "max": design_max,
+            },
+            "blocker": None
+            if design_ok
+            else "сквозная цена дизайн-проекта вне допуска 5 %/10 %",
+        }
+    )
+
     reconstruction = data.get("reconstruction") or {}
     rec_error = reconstruction.get("error") or {}
     rec_mean = _stat(rec_error)
@@ -208,10 +250,20 @@ def collect() -> dict[str, Any]:
 
     recognition = _load(Path("temp") / "vlm_repeatability.json") or []
     reconstruction = _load(Path("docs") / "reconstruction_cost_summary.json") or {}
+    dataset = _load(Path("tests") / "fixtures" / "reference_dataset.json") or {}
+    design = _load(Path("temp") / "e2e_price_design.json") or {}
     return {
+        "reference_dataset": {
+            **(dataset.get("counts") or {}),
+            "total": (dataset.get("counts") or {}).get("total"),
+        },
         "parser": parser,
         "pricing": pricing,
         "recognition": recognition,
+        "design": {
+            "manager_variants": design.get("manager_variants"),
+            "cash_error": design.get("cash_error"),
+        },
         "reconstruction": {
             "accepted": reconstruction.get("accepted"),
             "error": reconstruction.get("error"),

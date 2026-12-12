@@ -14,8 +14,8 @@ from app.services.importing import ProjectImportService
 PROJECTS = Path(__file__).resolve().parent / "fixtures" / "projects"
 EXPECTED_AREA = {
     "pro100_project_a": 4.703,
-    "pro100_project_b": 99.112,
-    "pro100_project_c": 20.077,
+    "pro100_project_b": 107.102,
+    "pro100_project_c": 20.106,
     "pro100_project_d": 13.461,
 }
 
@@ -34,7 +34,7 @@ def test_parts_from_reference_details_nest(tmp_path: Path, project_dir: Path) ->
     assert parts
     area = parts_area_m2(parts)
     expected = EXPECTED_AREA[project_dir.name]
-    assert abs(area - expected) / expected <= 0.10
+    assert abs(area - expected) / expected <= 0.02
     nesting = nest_parts(parts)
     assert nesting.sheets_count > 0
     assert nesting.used_area_m2 > 0

@@ -1412,7 +1412,10 @@ class GeminiImageAnalyzer:
                     continue
 
                 # P1-03: соседние по X дверцы = один корпус с N фасадами.
+                # P1.2: не сливаем без подтверждения в корпус шире 1200 мм —
+                # ряд из 7 дверей по 600 мм иначе превращался в «шкаф 4200».
                 group = [(idx, sf)]
+                carcass_width = sf.width_mm
                 right_edge = sf.bbox_x_pct + sf.bbox_w_pct
                 j = i + 1
                 while j < len(zone_items):
@@ -1423,11 +1426,13 @@ class GeminiImageAnalyzer:
                     # 3% ширины листа — допуск на стык/пропил между дверями.
                     if not (same_height and similar_width and gap_pct <= 3.0):
                         break
+                    if carcass_width + jsf.width_mm > MAX_SINGLE_CARCASS_WIDTH_MM:
+                        break
                     group.append((jdx, jsf))
+                    carcass_width += jsf.width_mm
                     right_edge = jsf.bbox_x_pct + jsf.bbox_w_pct
                     j += 1
 
-                carcass_width = sum(g[1].width_mm for g in group)
                 avg_height = sum(g[1].height_mm for g in group) // len(group)
                 any_glass = any((g[0] + 1) in glass_indices for g in group)
                 drawer_count = sum(
@@ -1452,15 +1457,6 @@ class GeminiImageAnalyzer:
                     notes.append(
                         "Ширина фасада была вне допустимого диапазона — "
                         "скорректирована, проверьте размер"
-                    )
-                # Один корпус шире 1200 мм — редкость; чаще это несколько
-                # соседних корпусов, ошибочно слитых по X-смежности. Не
-                # разбиваем автоматически (можно сломать широкий шкаф), но
-                # явно показываем менеджеру.
-                if len(group) > 1 and carcass_width > MAX_SINGLE_CARCASS_WIDTH_MM:
-                    notes.append(
-                        f"объединено {len(group)} фасадов в корпус "
-                        f"{carcass_width} мм (>1200) — проверьте, не разные ли это корпуса"
                     )
                 modules.append(RecognizedModule(
                     type=mtype,

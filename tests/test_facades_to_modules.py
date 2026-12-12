@@ -64,8 +64,8 @@ def test_none_glass_and_drawer_become_empty_sets():
 # прямые тумбы/шкафы с дверями ~900мм превращались в «угловые»)
 # ════════════════════════════════════════════════════════════════════
 
-def test_wide_merged_carcass_is_flagged() -> None:
-    """Слияние >1200 мм не молчит: менеджер видит подозрение."""
+def test_wide_run_is_split_at_1200() -> None:
+    """Ряд 3×600 не сливается в «корпус 1800»: максимум 1200 + 600."""
     analyzer = make_analyzer()
     facades = [
         make_facade("lower", 600, idx_x_pct=0, idx_w_pct=10),
@@ -73,11 +73,9 @@ def test_wide_merged_carcass_is_flagged() -> None:
         make_facade("lower", 600, idx_x_pct=20, idx_w_pct=10),
     ]
     result = analyzer._facades_to_modules(facades)
-    assert len(result) == 1
-    assert result[0].width == 1800
-    assert result[0].facades["count"] == 3
-    assert result[0].notes is not None
-    assert ">1200" in result[0].notes
+    assert [m.width for m in result] == [1200, 600]
+    assert [m.facades["count"] for m in result] == [2, 1]
+    assert all(m.width <= 1200 for m in result)
 
 
 def test_corner_requires_explicit_flag_950():
@@ -201,7 +199,7 @@ def test_penal_depth_uses_lower_default():
 # ════════════════════════════════════════════════════════════════════
 
 def test_grouping_same_width():
-    """P1-03: 3 дверцы 600мм рядом → ОДИН корпус 1800 с 3 фасадами."""
+    """3 дверцы 600 рядом → максимум корпус 1200, остаток отдельно."""
     analyzer = make_analyzer()
     facades = [
         make_facade("lower", 600),
@@ -209,15 +207,16 @@ def test_grouping_same_width():
         make_facade("lower", 600),
     ]
     result = analyzer._facades_to_modules(facades)
-    assert len(result) == 1
+    assert len(result) == 2
     assert result[0].type == "lower_base"
-    assert result[0].quantity == 1
-    assert result[0].width == 1800
-    assert result[0].facades == {"count": 3, "type": "doors"}
+    assert result[0].width == 1200
+    assert result[0].facades == {"count": 2, "type": "doors"}
+    assert result[1].width == 600
+    assert result[1].facades == {"count": 1, "type": "doors"}
 
 
 def test_grouping_within_30mm_threshold():
-    """Ширины 599/600/601 рядом → один корпус 1800, 3 фасада."""
+    """599/600 рядом → 1199; третья 601 уже отдельный корпус."""
     analyzer = make_analyzer()
     facades = [
         make_facade("lower", 599),
@@ -225,10 +224,11 @@ def test_grouping_within_30mm_threshold():
         make_facade("lower", 601),
     ]
     result = analyzer._facades_to_modules(facades)
-    assert len(result) == 1
-    assert result[0].quantity == 1
-    assert result[0].width == 1800
-    assert result[0].facades["count"] == 3
+    assert len(result) == 2
+    assert result[0].width == 1199
+    assert result[0].facades["count"] == 2
+    assert result[1].width == 601
+    assert result[1].facades["count"] == 1
 
 
 def test_grouping_exact_30mm_difference():
@@ -278,7 +278,7 @@ def test_drawer_block_counts_per_facade():
 
 
 def test_carcass_width_is_sum_of_doors():
-    """P1-03: ширина корпуса = сумма ширин дверей (600+601+602)."""
+    """Ширина корпуса — сумма дверей, но не больше 1200 мм."""
     analyzer = make_analyzer()
     facades = [
         make_facade("lower", 600),
@@ -286,8 +286,9 @@ def test_carcass_width_is_sum_of_doors():
         make_facade("lower", 602),
     ]
     result = analyzer._facades_to_modules(facades)
-    assert result[0].width == 1803
-    assert result[0].facades["count"] == 3
+    assert len(result) == 3
+    assert [m.width for m in result] == [600, 601, 602]
+    assert all(m.width <= 1200 for m in result)
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -366,9 +367,11 @@ def test_glass_indices_1_based():
     ]
     result = analyzer._facades_to_modules(facades, glass_indices={3})
 
-    # Группируются в 1 модуль (все по 600), any_glass = any((g[0]+1) in {3})
-    # g[0]=2 → 2+1=3 in {3} → True → has_glass=True (стекло корректно!)
-    assert result[0].has_glass is True
+    # 3×600 делятся на 1200 (2 фасада) + 600 (третий, со стеклом).
+    assert len(result) == 2
+    assert result[0].has_glass is False
+    assert result[1].has_glass is True
+    assert result[1].facades == {"count": 1, "type": "glass"}
 
 
 def test_glass_with_corner_facade():

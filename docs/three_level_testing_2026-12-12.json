@@ -1,0 +1,178 @@
+{
+  "A": {
+    "items": 10,
+    "verify_ok": true,
+    "checks": {
+      "projects": {
+        "expected": 51,
+        "actual": 51,
+        "ok": true
+      },
+      "unique_projects": {
+        "expected": 47,
+        "actual": 47,
+        "ok": true
+      },
+      "pieces": {
+        "expected": 6748,
+        "actual": 6748,
+        "ok": true
+      },
+      "area_m2": {
+        "expected": 1932.965444,
+        "actual": 1932.965444,
+        "ok": true
+      },
+      "unique_pieces": {
+        "expected": 6402,
+        "actual": 6402,
+        "ok": true
+      },
+      "unique_area_m2": {
+        "expected": 1776.062613,
+        "actual": 1776.062613,
+        "ok": true
+      }
+    }
+  },
+  "B": {
+    "sheets": 308,
+    "cost_model": {
+      "count": 308,
+      "mean": 0.0005,
+      "median": 0.0,
+      "max": 0.0549,
+      "p95": 0.0
+    },
+    "cost_model_within_1pct": 305,
+    "standard_cohort": {
+      "sheets": 41,
+      "share": 0.1331,
+      "current_vs_historical": {
+        "count": 41,
+        "mean": 0.0162,
+        "median": 0.0134,
+        "max": 0.0468,
+        "p95": 0.0294
+      },
+      "within_5pct": 41,
+      "within_10pct": 41
+    },
+    "holdout": {
+      "sheets": 10,
+      "books": 2,
+      "delta": {
+        "count": 10,
+        "mean": -0.0001,
+        "median": 0.0077,
+        "max": 0.0151,
+        "p95": 0.0151
+      },
+      "cost_error": {
+        "count": 10,
+        "mean": 0.0,
+        "median": 0.0,
+        "max": 0.0,
+        "p95": 0.0
+      },
+      "standard_sheets": 2,
+      "standard_delta": {
+        "count": 2,
+        "mean": 0.0144,
+        "median": 0.0144,
+        "max": 0.0151,
+        "p95": 0.0151
+      },
+      "within_5pct": 9
+    }
+  },
+  "C": {
+    "recognition": {
+      "pages": 4,
+      "width_exact": 4,
+      "doors_exact": 1,
+      "mean_width_error": 0.0,
+      "max_width_error": 0.0,
+      "mean_door_error": 1.25,
+      "max_door_error": 3,
+      "median_seconds": 76.2,
+      "max_seconds": 127.7,
+      "within_120s": 3,
+      "wide_merged_modules": 2,
+      "max_module_width": 2028
+    },
+    "methods": null,
+    "design_case": {
+      "case": "design_01",
+      "our": {
+        "cost_price": 67627.39,
+        "cash": 239427.39,
+        "seconds": 120.892,
+        "variants": 3,
+        "can_issue_kp": false
+      },
+      "manager_variants": 6,
+      "cases": [
+        {
+          "sheet": "КУХНЯ КОНЕЧ ВАР альфа с подсве ",
+          "cost_price": 176272.0,
+          "cash": 593322.0,
+          "cost_error": 0.6163,
+          "cash_error": 0.5965,
+          "signed_cash_error": -0.5965
+        },
+        {
+          "sheet": "КУХНЯ КОНЕЧНЫЙ ВАР блюм",
+          "cost_price": 190072.0,
+          "cash": 638480.0,
+          "cost_error": 0.6442,
+          "cash_error": 0.625,
+          "signed_cash_error": -0.625
+        },
+        {
+          "sheet": "КУХНЯ КОНЕЧНЫЙ ВАР альфа",
+          "cost_price": 168272.0,
+          "cash": 567143.0,
+          "cost_error": 0.5981,
+          "cash_error": 0.5778,
+          "signed_cash_error": -0.5778
+        },
+        {
+          "sheet": "Кухня ЛМДФ+EVOGLOSS",
+          "cost_price": 140899.0,
+          "cash": 477569.0,
+          "cost_error": 0.52,
+          "cash_error": 0.4987,
+          "signed_cash_error": -0.4987
+        },
+        {
+          "sheet": "Кухня ЛМДФ+EVOSOFT",
+          "cost_price": 186645.0,
+          "cash": 627266.0,
+          "cost_error": 0.6377,
+          "cash_error": 0.6183,
+          "signed_cash_error": -0.6183
+        },
+        {
+          "sheet": "Кухня ETERNO+ EGGER",
+          "cost_price": 178127.0,
+          "cash": 599394.0,
+          "cost_error": 0.6203,
+          "cash_error": 0.6006,
+          "signed_cash_error": -0.6006
+        }
+      ],
+      "cost_error": {
+        "mean": 0.6061,
+        "median": 0.6183,
+        "max": 0.6442
+      },
+      "cash_error": {
+        "mean": 0.5862,
+        "median": 0.5986,
+        "max": 0.625
+      },
+      "note": "Книга содержит несколько вариантов материалов; сравнение идёт с каждым, поэтому показывается диапазон. Это не подгонка под один лист."
+    }
+  }
+}

@@ -1,0 +1,1486 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-12-12",
+  "note": "Обезличенный датасет: id вместо имён, источник у каждого поля, неизвестное — null + unknown_reason. Уровни: A — деталировка, B — цена книги, C — распознавание по альбому.",
+  "counts": {
+    "total": 32,
+    "level_A": 10,
+    "level_B": 10,
+    "level_C": 12
+  },
+  "items": [
+    {
+      "id": "album_0001",
+      "level": "C",
+      "source": "album_golden (разметка собственника 17.11.2026)",
+      "confirmed": true,
+      "width_mm": 1650,
+      "doors": 2,
+      "zone": "прихожая",
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": null,
+      "hardware": null,
+      "cost_price": null,
+      "cash": null,
+      "sources": {
+        "width_mm": "album_golden (разметка собственника 17.11.2026)",
+        "doors": "album_golden (разметка собственника 17.11.2026)",
+        "zone": "album_golden (разметка собственника 17.11.2026)"
+      },
+      "unknown_reason": {
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "materials": "материалы не подтверждены независимо",
+        "hardware": "фурнитура не подтверждена независимо",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "album_0002",
+      "level": "C",
+      "source": "album_golden (разметка собственника 17.11.2026)",
+      "confirmed": true,
+      "width_mm": 4860,
+      "doors": 15,
+      "zone": "угловая кухня",
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": null,
+      "hardware": null,
+      "cost_price": null,
+      "cash": null,
+      "sources": {
+        "width_mm": "album_golden (разметка собственника 17.11.2026)",
+        "doors": "album_golden (разметка собственника 17.11.2026)",
+        "zone": "album_golden (разметка собственника 17.11.2026)"
+      },
+      "unknown_reason": {
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "materials": "материалы не подтверждены независимо",
+        "hardware": "фурнитура не подтверждена независимо",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "album_0003",
+      "level": "C",
+      "source": "album_golden (разметка собственника 17.11.2026)",
+      "confirmed": false,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": null,
+      "hardware": null,
+      "cost_price": null,
+      "cash": null,
+      "sources": {
+        "width_mm": null,
+        "doors": null,
+        "zone": null
+      },
+      "unknown_reason": {
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "materials": "материалы не подтверждены независимо",
+        "hardware": "фурнитура не подтверждена независимо",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными",
+        "width_mm": "собственник не разметил",
+        "doors": "собственник не разметил"
+      }
+    },
+    {
+      "id": "album_0004",
+      "level": "C",
+      "source": "album_golden (разметка собственника 17.11.2026)",
+      "confirmed": true,
+      "width_mm": 1830,
+      "doors": 2,
+      "zone": "гостиная",
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": null,
+      "hardware": null,
+      "cost_price": null,
+      "cash": null,
+      "sources": {
+        "width_mm": "album_golden (разметка собственника 17.11.2026)",
+        "doors": "album_golden (разметка собственника 17.11.2026)",
+        "zone": "album_golden (разметка собственника 17.11.2026)"
+      },
+      "unknown_reason": {
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "materials": "материалы не подтверждены независимо",
+        "hardware": "фурнитура не подтверждена независимо",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "album_0005",
+      "level": "C",
+      "source": "album_golden (разметка собственника 17.11.2026)",
+      "confirmed": true,
+      "width_mm": 3030,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": null,
+      "hardware": null,
+      "cost_price": null,
+      "cash": null,
+      "sources": {
+        "width_mm": "album_golden (разметка собственника 17.11.2026)",
+        "doors": null,
+        "zone": null
+      },
+      "unknown_reason": {
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "materials": "материалы не подтверждены независимо",
+        "hardware": "фурнитура не подтверждена независимо",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными",
+        "doors": "собственник не разметил"
+      }
+    },
+    {
+      "id": "album_0006",
+      "level": "C",
+      "source": "album_golden (разметка собственника 17.11.2026)",
+      "confirmed": true,
+      "width_mm": 3200,
+      "doors": 4,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": null,
+      "hardware": null,
+      "cost_price": null,
+      "cash": null,
+      "sources": {
+        "width_mm": "album_golden (разметка собственника 17.11.2026)",
+        "doors": "album_golden (разметка собственника 17.11.2026)",
+        "zone": null
+      },
+      "unknown_reason": {
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "materials": "материалы не подтверждены независимо",
+        "hardware": "фурнитура не подтверждена независимо",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "album_0007",
+      "level": "C",
+      "source": "album_golden (разметка собственника 17.11.2026)",
+      "confirmed": true,
+      "width_mm": 1600,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": null,
+      "hardware": null,
+      "cost_price": null,
+      "cash": null,
+      "sources": {
+        "width_mm": "album_golden (разметка собственника 17.11.2026)",
+        "doors": null,
+        "zone": null
+      },
+      "unknown_reason": {
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "materials": "материалы не подтверждены независимо",
+        "hardware": "фурнитура не подтверждена независимо",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными",
+        "doors": "собственник не разметил"
+      }
+    },
+    {
+      "id": "album_0008",
+      "level": "C",
+      "source": "album_golden (разметка собственника 17.11.2026)",
+      "confirmed": true,
+      "width_mm": 2200,
+      "doors": 0,
+      "zone": "детская",
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": null,
+      "hardware": null,
+      "cost_price": null,
+      "cash": null,
+      "sources": {
+        "width_mm": "album_golden (разметка собственника 17.11.2026)",
+        "doors": "album_golden (разметка собственника 17.11.2026)",
+        "zone": "album_golden (разметка собственника 17.11.2026)"
+      },
+      "unknown_reason": {
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "materials": "материалы не подтверждены независимо",
+        "hardware": "фурнитура не подтверждена независимо",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "album_0009",
+      "level": "C",
+      "source": "album_golden (разметка собственника 17.11.2026)",
+      "confirmed": false,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": null,
+      "hardware": null,
+      "cost_price": null,
+      "cash": null,
+      "sources": {
+        "width_mm": null,
+        "doors": null,
+        "zone": null
+      },
+      "unknown_reason": {
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "materials": "материалы не подтверждены независимо",
+        "hardware": "фурнитура не подтверждена независимо",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными",
+        "width_mm": "собственник не разметил",
+        "doors": "собственник не разметил"
+      }
+    },
+    {
+      "id": "album_0010",
+      "level": "C",
+      "source": "album_golden (разметка собственника 17.11.2026)",
+      "confirmed": true,
+      "width_mm": 1260,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": null,
+      "hardware": null,
+      "cost_price": null,
+      "cash": null,
+      "sources": {
+        "width_mm": "album_golden (разметка собственника 17.11.2026)",
+        "doors": null,
+        "zone": null
+      },
+      "unknown_reason": {
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "materials": "материалы не подтверждены независимо",
+        "hardware": "фурнитура не подтверждена независимо",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными",
+        "doors": "собственник не разметил"
+      }
+    },
+    {
+      "id": "album_0011",
+      "level": "C",
+      "source": "album_golden (разметка собственника 17.11.2026)",
+      "confirmed": true,
+      "width_mm": 1581,
+      "doors": 3,
+      "zone": "ванная",
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": null,
+      "hardware": null,
+      "cost_price": null,
+      "cash": null,
+      "sources": {
+        "width_mm": "album_golden (разметка собственника 17.11.2026)",
+        "doors": "album_golden (разметка собственника 17.11.2026)",
+        "zone": "album_golden (разметка собственника 17.11.2026)"
+      },
+      "unknown_reason": {
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "materials": "материалы не подтверждены независимо",
+        "hardware": "фурнитура не подтверждена независимо",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "album_0012",
+      "level": "C",
+      "source": "album_golden (разметка собственника 17.11.2026)",
+      "confirmed": true,
+      "width_mm": 800,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": null,
+      "hardware": null,
+      "cost_price": null,
+      "cash": null,
+      "sources": {
+        "width_mm": "album_golden (разметка собственника 17.11.2026)",
+        "doors": null,
+        "zone": null
+      },
+      "unknown_reason": {
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "materials": "материалы не подтверждены независимо",
+        "hardware": "фурнитура не подтверждена независимо",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными",
+        "doors": "собственник не разметил"
+      }
+    },
+    {
+      "id": "pro100_01",
+      "level": "A",
+      "source": "pro100_details (список деталей ПРО100)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "thickness_mm": [
+          "16",
+          "18",
+          "3"
+        ],
+        "area_m2": 4.703177
+      },
+      "hardware": {
+        "hinges": 0,
+        "drawer_systems": 1.0
+      },
+      "cost_price": null,
+      "cash": null,
+      "panel_rows": 13,
+      "pieces": 19.0,
+      "area_m2": 4.703177,
+      "perimeter_m": 41.696,
+      "sources": {
+        "panel_rows": "pro100_details (список деталей ПРО100)",
+        "pieces": "pro100_details (список деталей ПРО100)",
+        "area_m2": "pro100_details (список деталей ПРО100)",
+        "perimeter_m": "pro100_details (список деталей ПРО100)",
+        "materials": "pro100_details (список деталей ПРО100)",
+        "hardware": "pro100_details (список деталей ПРО100)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "pro100_02",
+      "level": "A",
+      "source": "pro100_details (список деталей ПРО100)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "thickness_mm": [
+          "16",
+          "18",
+          "3",
+          "30",
+          "32",
+          "4",
+          "50"
+        ],
+        "area_m2": 5.533106
+      },
+      "hardware": {
+        "hinges": 0,
+        "drawer_systems": 0
+      },
+      "cost_price": null,
+      "cash": null,
+      "panel_rows": 25,
+      "pieces": 42.0,
+      "area_m2": 5.533106,
+      "perimeter_m": 55.254,
+      "sources": {
+        "panel_rows": "pro100_details (список деталей ПРО100)",
+        "pieces": "pro100_details (список деталей ПРО100)",
+        "area_m2": "pro100_details (список деталей ПРО100)",
+        "perimeter_m": "pro100_details (список деталей ПРО100)",
+        "materials": "pro100_details (список деталей ПРО100)",
+        "hardware": "pro100_details (список деталей ПРО100)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "pro100_03",
+      "level": "A",
+      "source": "pro100_details (список деталей ПРО100)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "thickness_mm": [
+          "16",
+          "18",
+          "19",
+          "2",
+          "3",
+          "40",
+          "5"
+        ],
+        "area_m2": 42.207665
+      },
+      "hardware": {
+        "hinges": 26.0,
+        "drawer_systems": 12.0
+      },
+      "cost_price": null,
+      "cash": null,
+      "panel_rows": 62,
+      "pieces": 132.0,
+      "area_m2": 42.207665,
+      "perimeter_m": 308.824,
+      "sources": {
+        "panel_rows": "pro100_details (список деталей ПРО100)",
+        "pieces": "pro100_details (список деталей ПРО100)",
+        "area_m2": "pro100_details (список деталей ПРО100)",
+        "perimeter_m": "pro100_details (список деталей ПРО100)",
+        "materials": "pro100_details (список деталей ПРО100)",
+        "hardware": "pro100_details (список деталей ПРО100)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "pro100_04",
+      "level": "A",
+      "source": "pro100_details (список деталей ПРО100)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "thickness_mm": [
+          "10",
+          "16",
+          "18",
+          "19",
+          "20",
+          "3",
+          "30",
+          "5"
+        ],
+        "area_m2": 42.052598
+      },
+      "hardware": {
+        "hinges": 22.0,
+        "drawer_systems": 0
+      },
+      "cost_price": null,
+      "cash": null,
+      "panel_rows": 101,
+      "pieces": 175.0,
+      "area_m2": 42.052598,
+      "perimeter_m": 344.79,
+      "sources": {
+        "panel_rows": "pro100_details (список деталей ПРО100)",
+        "pieces": "pro100_details (список деталей ПРО100)",
+        "area_m2": "pro100_details (список деталей ПРО100)",
+        "perimeter_m": "pro100_details (список деталей ПРО100)",
+        "materials": "pro100_details (список деталей ПРО100)",
+        "hardware": "pro100_details (список деталей ПРО100)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "pro100_05",
+      "level": "A",
+      "source": "pro100_details (список деталей ПРО100)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "thickness_mm": [
+          "12",
+          "15",
+          "16",
+          "18",
+          "19",
+          "2",
+          "20",
+          "3",
+          "4",
+          "5"
+        ],
+        "area_m2": 55.608266
+      },
+      "hardware": {
+        "hinges": 28.0,
+        "drawer_systems": 0
+      },
+      "cost_price": null,
+      "cash": null,
+      "panel_rows": 82,
+      "pieces": 193.0,
+      "area_m2": 55.608266,
+      "perimeter_m": 417.508,
+      "sources": {
+        "panel_rows": "pro100_details (список деталей ПРО100)",
+        "pieces": "pro100_details (список деталей ПРО100)",
+        "area_m2": "pro100_details (список деталей ПРО100)",
+        "perimeter_m": "pro100_details (список деталей ПРО100)",
+        "materials": "pro100_details (список деталей ПРО100)",
+        "hardware": "pro100_details (список деталей ПРО100)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "pro100_06",
+      "level": "A",
+      "source": "pro100_details (список деталей ПРО100)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "thickness_mm": [
+          "10",
+          "12",
+          "15",
+          "16",
+          "17",
+          "18",
+          "2",
+          "22",
+          "24",
+          "3",
+          "4",
+          "55",
+          "60",
+          "8"
+        ],
+        "area_m2": 35.440294
+      },
+      "hardware": {
+        "hinges": 0,
+        "drawer_systems": 0
+      },
+      "cost_price": null,
+      "cash": null,
+      "panel_rows": 59,
+      "pieces": 206.0,
+      "area_m2": 35.440294,
+      "perimeter_m": 348.634,
+      "sources": {
+        "panel_rows": "pro100_details (список деталей ПРО100)",
+        "pieces": "pro100_details (список деталей ПРО100)",
+        "area_m2": "pro100_details (список деталей ПРО100)",
+        "perimeter_m": "pro100_details (список деталей ПРО100)",
+        "materials": "pro100_details (список деталей ПРО100)",
+        "hardware": "pro100_details (список деталей ПРО100)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "pro100_07",
+      "level": "A",
+      "source": "pro100_details (список деталей ПРО100)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "thickness_mm": [
+          "10",
+          "16",
+          "18",
+          "4",
+          "50"
+        ],
+        "area_m2": 46.471621
+      },
+      "hardware": {
+        "hinges": 0,
+        "drawer_systems": 0
+      },
+      "cost_price": null,
+      "cash": null,
+      "panel_rows": 40,
+      "pieces": 78.0,
+      "area_m2": 46.471621,
+      "perimeter_m": 272.25,
+      "sources": {
+        "panel_rows": "pro100_details (список деталей ПРО100)",
+        "pieces": "pro100_details (список деталей ПРО100)",
+        "area_m2": "pro100_details (список деталей ПРО100)",
+        "perimeter_m": "pro100_details (список деталей ПРО100)",
+        "materials": "pro100_details (список деталей ПРО100)",
+        "hardware": "pro100_details (список деталей ПРО100)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "pro100_08",
+      "level": "A",
+      "source": "pro100_details (список деталей ПРО100)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "thickness_mm": [
+          "12",
+          "16",
+          "30",
+          "6"
+        ],
+        "area_m2": 30.080988
+      },
+      "hardware": {
+        "hinges": 0,
+        "drawer_systems": 0
+      },
+      "cost_price": null,
+      "cash": null,
+      "panel_rows": 30,
+      "pieces": 63.0,
+      "area_m2": 30.080988,
+      "perimeter_m": 190.414,
+      "sources": {
+        "panel_rows": "pro100_details (список деталей ПРО100)",
+        "pieces": "pro100_details (список деталей ПРО100)",
+        "area_m2": "pro100_details (список деталей ПРО100)",
+        "perimeter_m": "pro100_details (список деталей ПРО100)",
+        "materials": "pro100_details (список деталей ПРО100)",
+        "hardware": "pro100_details (список деталей ПРО100)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "pro100_09",
+      "level": "A",
+      "source": "pro100_details (список деталей ПРО100)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "thickness_mm": [
+          "10",
+          "16",
+          "18",
+          "3",
+          "30",
+          "4",
+          "5",
+          "9"
+        ],
+        "area_m2": 40.464622
+      },
+      "hardware": {
+        "hinges": 0,
+        "drawer_systems": 0
+      },
+      "cost_price": null,
+      "cash": null,
+      "panel_rows": 50,
+      "pieces": 81.0,
+      "area_m2": 40.464622,
+      "perimeter_m": 236.74,
+      "sources": {
+        "panel_rows": "pro100_details (список деталей ПРО100)",
+        "pieces": "pro100_details (список деталей ПРО100)",
+        "area_m2": "pro100_details (список деталей ПРО100)",
+        "perimeter_m": "pro100_details (список деталей ПРО100)",
+        "materials": "pro100_details (список деталей ПРО100)",
+        "hardware": "pro100_details (список деталей ПРО100)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "pro100_10",
+      "level": "A",
+      "source": "pro100_details (список деталей ПРО100)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "thickness_mm": [
+          "10",
+          "12",
+          "16",
+          "17",
+          "18",
+          "2",
+          "20",
+          "3",
+          "32",
+          "34",
+          "4",
+          "42",
+          "5",
+          "50",
+          "54",
+          "6",
+          "60"
+        ],
+        "area_m2": 78.128878
+      },
+      "hardware": {
+        "hinges": 0,
+        "drawer_systems": 0
+      },
+      "cost_price": null,
+      "cash": null,
+      "panel_rows": 206,
+      "pieces": 467.0,
+      "area_m2": 78.128878,
+      "perimeter_m": 545.516,
+      "sources": {
+        "panel_rows": "pro100_details (список деталей ПРО100)",
+        "pieces": "pro100_details (список деталей ПРО100)",
+        "area_m2": "pro100_details (список деталей ПРО100)",
+        "perimeter_m": "pro100_details (список деталей ПРО100)",
+        "materials": "pro100_details (список деталей ПРО100)",
+        "hardware": "pro100_details (список деталей ПРО100)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "drawers": "нет независимой разметки ящиков",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено",
+        "cost_price": "в источнике нет себестоимости",
+        "cash": "в источнике нет цены наличными"
+      }
+    },
+    {
+      "id": "book_01",
+      "level": "B",
+      "source": "manager_workbook (расчёт менеджера)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "ldsp_sheets": 1.0,
+        "hdf_sheets": null
+      },
+      "hardware": {
+        "hinges": 2.0,
+        "drawers": null,
+        "guides": 4.0
+      },
+      "cost_price": 9332.0,
+      "cash": 29386.0,
+      "noncash": 33206.18,
+      "edge_m": 40.0,
+      "sources": {
+        "cost_price": "manager_workbook (расчёт менеджера)",
+        "cash": "manager_workbook (расчёт менеджера)",
+        "noncash": "manager_workbook (расчёт менеджера)",
+        "materials": "manager_workbook (расчёт менеджера)",
+        "hardware": "manager_workbook (расчёт менеджера)",
+        "edge_m": "manager_workbook (расчёт менеджера)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено"
+      }
+    },
+    {
+      "id": "book_02",
+      "level": "B",
+      "source": "manager_workbook (расчёт менеджера)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "ldsp_sheets": 2.0,
+        "hdf_sheets": null
+      },
+      "hardware": {
+        "hinges": 14.0,
+        "drawers": null,
+        "guides": null
+      },
+      "cost_price": 29550.0,
+      "cash": 113194.0,
+      "noncash": 127909.22,
+      "edge_m": 200.0,
+      "sources": {
+        "cost_price": "manager_workbook (расчёт менеджера)",
+        "cash": "manager_workbook (расчёт менеджера)",
+        "noncash": "manager_workbook (расчёт менеджера)",
+        "materials": "manager_workbook (расчёт менеджера)",
+        "hardware": "manager_workbook (расчёт менеджера)",
+        "edge_m": "manager_workbook (расчёт менеджера)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено"
+      }
+    },
+    {
+      "id": "book_03",
+      "level": "B",
+      "source": "manager_workbook (расчёт менеджера)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": 3.0,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "ldsp_sheets": 1.0,
+        "hdf_sheets": 1.0
+      },
+      "hardware": {
+        "hinges": 9.0,
+        "drawers": 3.0,
+        "guides": 2.0
+      },
+      "cost_price": 44554.0,
+      "cash": 178066.0,
+      "noncash": 201214.58,
+      "edge_m": 130.0,
+      "sources": {
+        "cost_price": "manager_workbook (расчёт менеджера)",
+        "cash": "manager_workbook (расчёт менеджера)",
+        "noncash": "manager_workbook (расчёт менеджера)",
+        "materials": "manager_workbook (расчёт менеджера)",
+        "hardware": "manager_workbook (расчёт менеджера)",
+        "edge_m": "manager_workbook (расчёт менеджера)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено"
+      }
+    },
+    {
+      "id": "book_04",
+      "level": "B",
+      "source": "manager_workbook (расчёт менеджера)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": 4.0,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "ldsp_sheets": 7.0,
+        "hdf_sheets": 2.0
+      },
+      "hardware": {
+        "hinges": 25.0,
+        "drawers": 4.0,
+        "guides": 4.0
+      },
+      "cost_price": 59090.0,
+      "cash": 209861.0,
+      "noncash": 237142.93,
+      "edge_m": 312.0,
+      "sources": {
+        "cost_price": "manager_workbook (расчёт менеджера)",
+        "cash": "manager_workbook (расчёт менеджера)",
+        "noncash": "manager_workbook (расчёт менеджера)",
+        "materials": "manager_workbook (расчёт менеджера)",
+        "hardware": "manager_workbook (расчёт менеджера)",
+        "edge_m": "manager_workbook (расчёт менеджера)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено"
+      }
+    },
+    {
+      "id": "book_05",
+      "level": "B",
+      "source": "manager_workbook (расчёт менеджера)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": 1.0,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "ldsp_sheets": 3.0,
+        "hdf_sheets": null
+      },
+      "hardware": {
+        "hinges": 16.0,
+        "drawers": 1.0,
+        "guides": 7.0
+      },
+      "cost_price": 73817.0,
+      "cash": 281519.0,
+      "noncash": 318116.47,
+      "edge_m": 121.5,
+      "sources": {
+        "cost_price": "manager_workbook (расчёт менеджера)",
+        "cash": "manager_workbook (расчёт менеджера)",
+        "noncash": "manager_workbook (расчёт менеджера)",
+        "materials": "manager_workbook (расчёт менеджера)",
+        "hardware": "manager_workbook (расчёт менеджера)",
+        "edge_m": "manager_workbook (расчёт менеджера)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено"
+      }
+    },
+    {
+      "id": "book_06",
+      "level": "B",
+      "source": "manager_workbook (расчёт менеджера)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": 10.0,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "ldsp_sheets": 7.0,
+        "hdf_sheets": 2.0
+      },
+      "hardware": {
+        "hinges": 10.0,
+        "drawers": 10.0,
+        "guides": 2.0
+      },
+      "cost_price": 90948.0,
+      "cash": 314112.0,
+      "noncash": 354946.56,
+      "edge_m": 262.0,
+      "sources": {
+        "cost_price": "manager_workbook (расчёт менеджера)",
+        "cash": "manager_workbook (расчёт менеджера)",
+        "noncash": "manager_workbook (расчёт менеджера)",
+        "materials": "manager_workbook (расчёт менеджера)",
+        "hardware": "manager_workbook (расчёт менеджера)",
+        "edge_m": "manager_workbook (расчёт менеджера)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено"
+      }
+    },
+    {
+      "id": "book_07",
+      "level": "B",
+      "source": "manager_workbook (расчёт менеджера)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "ldsp_sheets": 9.0,
+        "hdf_sheets": null
+      },
+      "hardware": {
+        "hinges": 2.0,
+        "drawers": null,
+        "guides": 12.0
+      },
+      "cost_price": 107019.0,
+      "cash": 398895.0,
+      "noncash": 450751.35,
+      "edge_m": 330.0,
+      "sources": {
+        "cost_price": "manager_workbook (расчёт менеджера)",
+        "cash": "manager_workbook (расчёт менеджера)",
+        "noncash": "manager_workbook (расчёт менеджера)",
+        "materials": "manager_workbook (расчёт менеджера)",
+        "hardware": "manager_workbook (расчёт менеджера)",
+        "edge_m": "manager_workbook (расчёт менеджера)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено"
+      }
+    },
+    {
+      "id": "book_08",
+      "level": "B",
+      "source": "manager_workbook (расчёт менеджера)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": 5.0,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "ldsp_sheets": 6.0,
+        "hdf_sheets": 5.0
+      },
+      "hardware": {
+        "hinges": 45.0,
+        "drawers": 5.0,
+        "guides": 5.0
+      },
+      "cost_price": 149606.64,
+      "cash": 530607.0,
+      "noncash": 599585.91,
+      "edge_m": 502.0,
+      "sources": {
+        "cost_price": "manager_workbook (расчёт менеджера)",
+        "cash": "manager_workbook (расчёт менеджера)",
+        "noncash": "manager_workbook (расчёт менеджера)",
+        "materials": "manager_workbook (расчёт менеджера)",
+        "hardware": "manager_workbook (расчёт менеджера)",
+        "edge_m": "manager_workbook (расчёт менеджера)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено"
+      }
+    },
+    {
+      "id": "book_09",
+      "level": "B",
+      "source": "manager_workbook (расчёт менеджера)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": 12.0,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "ldsp_sheets": 10.0,
+        "hdf_sheets": 10.0
+      },
+      "hardware": {
+        "hinges": 36.0,
+        "drawers": 12.0,
+        "guides": 2.0
+      },
+      "cost_price": 194477.0,
+      "cash": 648278.0,
+      "noncash": 732554.14,
+      "edge_m": 412.0,
+      "sources": {
+        "cost_price": "manager_workbook (расчёт менеджера)",
+        "cash": "manager_workbook (расчёт менеджера)",
+        "noncash": "manager_workbook (расчёт менеджера)",
+        "materials": "manager_workbook (расчёт менеджера)",
+        "hardware": "manager_workbook (расчёт менеджера)",
+        "edge_m": "manager_workbook (расчёт менеджера)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено"
+      }
+    },
+    {
+      "id": "book_10",
+      "level": "B",
+      "source": "manager_workbook (расчёт менеджера)",
+      "confirmed": true,
+      "width_mm": null,
+      "doors": null,
+      "zone": null,
+      "carcasses": null,
+      "drawers": null,
+      "decor_panels": null,
+      "glass_facades": null,
+      "open_niches": null,
+      "internals": null,
+      "materials": {
+        "ldsp_sheets": 143.0,
+        "hdf_sheets": 120.0
+      },
+      "hardware": {
+        "hinges": 2.0,
+        "drawers": null,
+        "guides": null
+      },
+      "cost_price": 629400.0,
+      "cash": 2245638.0,
+      "noncash": 2537570.94,
+      "edge_m": 2400.0,
+      "sources": {
+        "cost_price": "manager_workbook (расчёт менеджера)",
+        "cash": "manager_workbook (расчёт менеджера)",
+        "noncash": "manager_workbook (расчёт менеджера)",
+        "materials": "manager_workbook (расчёт менеджера)",
+        "hardware": "manager_workbook (расчёт менеджера)",
+        "edge_m": "manager_workbook (расчёт менеджера)"
+      },
+      "unknown_reason": {
+        "width_mm": "габарит в источнике не указан",
+        "doors": "нет независимой разметки дверей",
+        "carcasses": "нет независимой разметки корпусов",
+        "decor_panels": "нет независимой разметки декоративных панелей",
+        "glass_facades": "нет независимой разметки стеклянных фасадов",
+        "open_niches": "нет независимой разметки открытых ниш",
+        "internals": "внутреннее наполнение не подтверждено"
+      }
+    }
+  ]
+}

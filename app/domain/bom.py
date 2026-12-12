@@ -68,10 +68,28 @@ def build_module_bom(module: dict, module_id: str | None = None) -> ModuleBOM:
         return result
     result.parts = build_module_parts(module, module_id=mid or None)
 
-    # Габариты с пропилом
-    w = width + SAW_KERF_MM
-    d = depth + SAW_KERF_MM
-    h = height + SAW_KERF_MM
+    # Технологические параметры конкретной конструкции. Если их нет —
+    # сохраняется прежнее поведение (накладные верх/дно, зазор 3 мм, пропил).
+    construction = module.get("construction") or {}
+    between_sides = construction.get("top_mode") == "between_sides"
+    body_t = float(construction.get("body_thickness", LDSP_THICKNESS_MM))
+    shelf_offset = int(construction.get("shelf_offset", 0))
+    facade_gap = int(construction.get("facade_gap", 3))
+    back_inset = construction.get("back_mode") == "inset"
+
+    if construction:
+        w = width - 2 * body_t if between_sides else width + SAW_KERF_MM
+        d = depth
+        h = height
+        shelf_w = max(1, int(w - 2)) if between_sides else w
+        shelf_d = max(1, d - shelf_offset)
+    else:
+        # Прежняя конструкция: габариты с пропилом.
+        w = width + SAW_KERF_MM
+        d = depth + SAW_KERF_MM
+        h = height + SAW_KERF_MM
+        shelf_w = w
+        shelf_d = d
 
     result.lines.extend([
         BOMLine("Боковина", "ЛДСП", d, h, 2, source="carcass"),
@@ -101,15 +119,28 @@ def build_module_bom(module: dict, module_id: str | None = None) -> ModuleBOM:
     ):
         shelves = 1
     if shelves:
-        result.lines.append(BOMLine("Полка", "ЛДСП", w, d, shelves, source="shelves"))
+        result.lines.append(
+            BOMLine("Полка", "ЛДСП", shelf_w, shelf_d, shelves, source="shelves")
+        )
 
     # Задняя стенка — ХДФ без припуска на пропил
+    back_width = width - 2 * body_t if back_inset else width
+    back_height = height - 2 * body_t if back_inset else height
     result.lines.append(
         BOMLine(
-            "Задняя стенка", "ХДФ", width, height, 1,
+            "Задняя стенка", "ХДФ", back_width, back_height, 1,
             thickness_mm=BACK_PANEL_THICKNESS_MM, source="back",
         )
     )
+
+    # Штанга — только если конструкция её содержит.
+    if module.get("rod"):
+        result.lines.append(
+            BOMLine(
+                "Штанга", "Металл", max(1, width - 2 * int(body_t)), 25, 1,
+                source="rod",
+            )
+        )
 
     facade_type = "МДФ"
     if isinstance(facades_raw, dict) and str(
@@ -118,7 +149,10 @@ def build_module_bom(module: dict, module_id: str | None = None) -> ModuleBOM:
         facade_type = "Стекло"
     facade_count = facade_count_raw
     if facade_count:
-        door_w = max(1, (width - 3 * facade_count) // facade_count)
+        if construction:
+            door_w = max(1, (width - facade_gap * (facade_count + 1)) // facade_count)
+        else:
+            door_w = max(1, (width - 3 * facade_count) // facade_count)
         door_h = max(1, height - 4)
         for index in range(facade_count):
             result.lines.append(
@@ -139,7 +173,8 @@ def build_module_bom(module: dict, module_id: str | None = None) -> ModuleBOM:
     for index in range(drawer_count):
         result.lines.append(
             BOMLine(
-                f"Фасад ящика {index + 1}", facade_type, width - 3, drawer_facade_h, 1,
+                f"Фасад ящика {index + 1}", facade_type,
+                width - 2 * facade_gap if construction else width - 3, drawer_facade_h, 1,
                 thickness_mm=MDF_THICKNESS_MM, source="drawer",
             )
         )

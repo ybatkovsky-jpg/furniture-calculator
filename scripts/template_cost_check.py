@@ -23,8 +23,6 @@ if str(_PROJECT_ROOT) not in sys.path:
 
 from app.domain.parametric_templates import TEMPLATES, build_template
 from app.services.calc_engine import calculate_full_cost
-from app.services.price_book import load_price_book_sync
-from app.web.server import DB_PATH, default_materials
 
 logger = logging.getLogger("template_cost")
 
@@ -88,8 +86,11 @@ def validate_configuration(
 
 
 def check() -> dict[str, Any]:
-    materials, hardware = default_materials()
-    price_book = load_price_book_sync(DB_PATH)
+    # Комплектные материалы/фурнитура с подтверждёнными характеристиками:
+    # EGGER 2750×1830, ПВХ-фасад, ручки и крепёж с ценами.
+    from scripts.technological_check import HARDWARE, MATERIALS, PRICE_BOOK
+
+    materials, hardware, price_book = MATERIALS, HARDWARE, PRICE_BOOK
     rows = []
     problems = []
     blocked = 0

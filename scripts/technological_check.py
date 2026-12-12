@@ -37,8 +37,8 @@ MATERIALS = {
         "price_unit": "лист",
         "thickness_mm": 16.0,
         "brand": "EGGER",
-        "sheet_width_mm": 2800,
-        "sheet_height_mm": 2070,
+        "sheet_width_mm": 2750,
+        "sheet_height_mm": 1830,
     },
     "facades": {
         "name": "ФАСАДЫ ПВХ ЭФТРИ",
@@ -59,8 +59,40 @@ PRICE_BOOK = {
     "adjustable_feet": 50.0,
     "confirmat": 2.0,
     "wall_mount": 120.0,
+    "lift_mechanism": 7200.0,
     "edge_0.4": 17.5,
 }
+
+
+def _compare_parts(product: dict[str, Any], bom: list[Any]) -> list[str]:
+    """Поэлементно: имя, размеры, количество, материал."""
+    problems = []
+    program = {}
+    for module in bom:
+        for line in module.lines:
+            program.setdefault(line.part, []).append(line)
+    for ref in product["parts"]:
+        name = ref["name"]
+        lines = program.get(name)
+        if not lines:
+            problems.append(f"{product['id']}: нет детали {name}")
+            continue
+        line = lines[0]
+        if int(line.quantity) != int(ref["quantity"]):
+            problems.append(f"{product['id']}/{name}: количество {line.quantity} != {ref['quantity']}")
+        if int(line.width_mm) != round(ref["width_mm"]):
+            problems.append(f"{product['id']}/{name}: ширина {line.width_mm} != {ref['width_mm']}")
+        if int(line.height_mm) != round(ref["height_mm"]):
+            problems.append(f"{product['id']}/{name}: высота {line.height_mm} != {ref['height_mm']}")
+        program_material = str(line.material)
+        expected_material = str(ref["material"])
+        if program_material in {"pvh", "doors"}:
+            program_material = "МДФ"
+        if program_material != expected_material:
+            problems.append(
+                f"{product['id']}/{name}: материал {program_material} != {expected_material}"
+            )
+    return problems
 
 
 def _bom_areas(bom: list[Any]) -> dict[str, float]:
@@ -97,6 +129,31 @@ def check(reference: dict[str, Any]) -> dict[str, Any]:
         if result.missing_prices:
             problems.append(f"{product['id']}: нет цен {result.missing_prices}")
         bom = _bom_areas(result.bom)
+        part_problems = _compare_parts(product, result.bom)
+        problems.extend(part_problems)
+        program_sheets = getattr(result.sheets_calc, "ldsp_sheets", None)
+        if program_sheets is not None and int(program_sheets) != int(product["ldsp_sheets"]):
+            problems.append(
+                f"{product['id']}: листы ЛДСП {program_sheets} != {product['ldsp_sheets']}"
+            )
+        if int(result.hdf_sheets) != int(product["hdf_sheets"]):
+            problems.append(
+                f"{product['id']}: листы ХДФ {result.hdf_sheets} != {product['hdf_sheets']}"
+            )
+        if int(getattr(result.hardware_calc, "hinges_total", 0)) != int(
+            product["hardware"]["hinges"]
+        ):
+            problems.append(
+                f"{product['id']}: петли {result.hardware_calc.hinges_total} != "
+                f"{product['hardware']['hinges']}"
+            )
+        if int(getattr(result.hardware_calc, "drawers_total", 0)) != int(
+            product["hardware"]["drawer_systems"]
+        ):
+            problems.append(
+                f"{product['id']}: ящики {result.hardware_calc.drawers_total} != "
+                f"{product['hardware']['drawer_systems']}"
+            )
         rows.append(
             {
                 "id": product["id"],

@@ -29,7 +29,17 @@
           "count": 1
         },
         "drawers": null,
-        "rod": false
+        "rod": false,
+        "construction": {
+          "top_mode": "between_sides",
+          "body_thickness": 16,
+          "shelf_offset": 20,
+          "facade_gap": 2,
+          "back_mode": "overlay",
+          "edge_sides": [
+            "front"
+          ]
+        }
       },
       "parts": [
         {
@@ -130,7 +140,17 @@
           "count": 2
         },
         "drawers": null,
-        "rod": false
+        "rod": false,
+        "construction": {
+          "top_mode": "between_sides",
+          "body_thickness": 16,
+          "shelf_offset": 20,
+          "facade_gap": 2,
+          "back_mode": "overlay",
+          "edge_sides": [
+            "front"
+          ]
+        }
       },
       "parts": [
         {
@@ -242,7 +262,17 @@
         "drawers": {
           "count": 3
         },
-        "rod": false
+        "rod": false,
+        "construction": {
+          "top_mode": "between_sides",
+          "body_thickness": 16,
+          "shelf_offset": 20,
+          "facade_gap": 2,
+          "back_mode": "overlay",
+          "edge_sides": [
+            "front"
+          ]
+        }
       },
       "parts": [
         {
@@ -354,7 +384,17 @@
           "count": 1
         },
         "drawers": null,
-        "rod": false
+        "rod": false,
+        "construction": {
+          "top_mode": "between_sides",
+          "body_thickness": 16,
+          "shelf_offset": 20,
+          "facade_gap": 2,
+          "back_mode": "overlay",
+          "edge_sides": [
+            "front"
+          ]
+        }
       },
       "parts": [
         {
@@ -455,7 +495,17 @@
           "count": 2
         },
         "drawers": null,
-        "rod": true
+        "rod": true,
+        "construction": {
+          "top_mode": "between_sides",
+          "body_thickness": 16,
+          "shelf_offset": 20,
+          "facade_gap": 2,
+          "back_mode": "overlay",
+          "edge_sides": [
+            "front"
+          ]
+        }
       },
       "parts": [
         {
@@ -578,7 +628,17 @@
           "count": 1
         },
         "drawers": null,
-        "rod": false
+        "rod": false,
+        "construction": {
+          "top_mode": "between_sides",
+          "body_thickness": 16,
+          "shelf_offset": 20,
+          "facade_gap": 2,
+          "back_mode": "overlay",
+          "edge_sides": [
+            "front"
+          ]
+        }
       },
       "parts": [
         {
@@ -679,7 +739,17 @@
           "count": 2
         },
         "drawers": null,
-        "rod": false
+        "rod": false,
+        "construction": {
+          "top_mode": "between_sides",
+          "body_thickness": 16,
+          "shelf_offset": 20,
+          "facade_gap": 2,
+          "back_mode": "overlay",
+          "edge_sides": [
+            "front"
+          ]
+        }
       },
       "parts": [
         {
@@ -791,7 +861,17 @@
         "drawers": {
           "count": 4
         },
-        "rod": false
+        "rod": false,
+        "construction": {
+          "top_mode": "between_sides",
+          "body_thickness": 16,
+          "shelf_offset": 20,
+          "facade_gap": 2,
+          "back_mode": "overlay",
+          "edge_sides": [
+            "front"
+          ]
+        }
       },
       "parts": [
         {
@@ -914,7 +994,17 @@
           "count": 2
         },
         "drawers": null,
-        "rod": false
+        "rod": false,
+        "construction": {
+          "top_mode": "between_sides",
+          "body_thickness": 16,
+          "shelf_offset": 20,
+          "facade_gap": 2,
+          "back_mode": "overlay",
+          "edge_sides": [
+            "front"
+          ]
+        }
       },
       "parts": [
         {
@@ -1026,7 +1116,17 @@
           "count": 2
         },
         "drawers": null,
-        "rod": true
+        "rod": true,
+        "construction": {
+          "top_mode": "between_sides",
+          "body_thickness": 16,
+          "shelf_offset": 20,
+          "facade_gap": 2,
+          "back_mode": "overlay",
+          "edge_sides": [
+            "front"
+          ]
+        }
       },
       "parts": [
         {
@@ -1119,7 +1219,7 @@
       "area_facade_m2": 3.34,
       "edge_m": 30.872,
       "ldsp_sheets": 3,
-      "hdf_sheets": 1,
+      "hdf_sheets": 2,
       "hardware": {
         "hinges": 8,
         "handles": 2,
@@ -1131,7 +1231,7 @@
         "confirmats": 8,
         "rod": 1
       },
-      "cost_price": 43371.1,
+      "cost_price": 44751.1,
       "note": "Синтетический технологический эталон, не реальный заказ."
     }
   ]

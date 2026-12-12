@@ -17,7 +17,7 @@ from typing import Any
 
 T = 16.0
 HDF_T = 3.0
-SHEET_M2 = 2800 * 2070 / 1_000_000
+SHEET_M2 = 2750 * 1830 / 1_000_000
 HDF_SHEET_M2 = 2800 * 1220 / 1_000_000
 PRICES = {
     "ldsp_sheet": 6650.0,
@@ -234,7 +234,7 @@ def build_product(spec: dict[str, Any]) -> dict[str, Any]:
         else:
             edge_m += p["height_mm"] * p["quantity"] / 1000 if p["name"] == "Боковина" else p["width_mm"] * p["quantity"] / 1000
     sheets = math.ceil(area_ldsp * 1.3 / SHEET_M2) if area_ldsp else 0
-    hdf_sheets = math.ceil(area_hdf / HDF_SHEET_M2) if area_hdf else 0
+    hdf_sheets = math.ceil(area_hdf * 1.3 / HDF_SHEET_M2) if area_hdf else 0
     hinges = _hinges(door_h) * doors
     handles = doors + drawers
     legs = 0 if not spec["floor"] else (6 if w > 1200 else 4)
@@ -269,6 +269,14 @@ def build_product(spec: dict[str, Any]) -> dict[str, Any]:
             "facades": {"count": doors} if doors else None,
             "drawers": {"count": drawers} if drawers else None,
             "rod": bool(spec["rod"]),
+            "construction": {
+                "top_mode": "between_sides",
+                "body_thickness": 16,
+                "shelf_offset": 20,
+                "facade_gap": 2,
+                "back_mode": "overlay",
+                "edge_sides": ["front"],
+            },
         },
         "parts": parts,
         "area_ldsp_m2": round(area_ldsp, 4),

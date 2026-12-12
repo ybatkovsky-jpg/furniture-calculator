@@ -37,6 +37,22 @@ def test_init_db_applies_migrations_to_fresh_database(tmp_path):
         assert {"sheet_width_mm", "sheet_height_mm"} <= _columns(
             connection, "price_items"
         )
+        assert {
+            "internal_id",
+            "manufacturer_sku",
+            "supplier_sku",
+            "manufacturer",
+            "series",
+            "purchase_unit",
+            "calculation_unit",
+            "unit_conversion",
+            "grain_direction",
+            "price_source",
+            "price_date",
+            "vat_rate",
+            "supplier_discount",
+            "confirmation_status",
+        } <= _columns(connection, "price_items")
         assert {"recognition_confidence", "quality_score"} <= _columns(
             connection, "calculations"
         )
@@ -52,7 +68,7 @@ def test_init_db_applies_migrations_to_fresh_database(tmp_path):
         revision = connection.execute(
             "select version_num from alembic_version"
         ).fetchone()[0]
-        assert revision == "a8c1e3f5b7d9"
+        assert revision == "b9d2f4a6c8e0"
     finally:
         connection.close()
 

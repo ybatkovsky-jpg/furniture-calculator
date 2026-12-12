@@ -16,6 +16,7 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 from openpyxl import load_workbook
 from sqlalchemy import select
@@ -604,13 +605,18 @@ async def import_price_from_xlsx(
                     continue
                 price_item = PriceItem(
                     name=name,
+                    internal_id=f"CAT-{uuid4().hex[:12].upper()}",
                     category=category,
                     subcategory=subcategory,
                     brand=brand,
+                    manufacturer=brand,
                     unit_price=unit_price,
                     price_unit=price_unit,
+                    purchase_unit=price_unit,
+                    calculation_unit=price_unit,
                     thickness_mm=thickness_mm,
                     requires_manual_price=requires_manual_price,
+                    confirmation_status="unconfirmed",
                     is_active=1,
                 )
                 session.add(price_item)

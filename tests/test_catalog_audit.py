@@ -8,6 +8,7 @@ from scripts.catalog_audit import audit_item
 def _item(**overrides):
     base = {
         "category": "ЛДСП",
+        "internal_id": "CAT-00001",
         "sku": "SKU-1",
         "brand": "EGGER",
         "price_unit": "лист",

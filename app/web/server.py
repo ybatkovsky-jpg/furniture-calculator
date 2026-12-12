@@ -248,6 +248,41 @@ async def healthz() -> JSONResponse:
     return JSONResponse(payload, status_code=200 if database_ok else 503)
 
 
+@app.get("/api/catalog/problems")
+async def catalog_problems() -> JSONResponse:
+    """Экран проблемных позиций каталога (JSON для веб-панели)."""
+    from app.services.catalog_health import problem_items
+
+    connection = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
+    connection.row_factory = sqlite3.Row
+    try:
+        rows = [
+            dict(row)
+            for row in connection.execute(
+                "select id, internal_id, name, category, brand, manufacturer, "
+                "unit_price, price_unit, thickness_mm, sheet_width_mm, "
+                "sheet_height_mm, pack_size, sku, manufacturer_sku, "
+                "confirmation_status from price_items where is_active=1 "
+                "order by category, name"
+            )
+        ]
+    finally:
+        connection.close()
+    problems = problem_items(rows)
+    by_issue: dict[str, int] = {}
+    for item in problems:
+        for issue in item["issues"]:
+            by_issue[issue] = by_issue.get(issue, 0) + 1
+    return JSONResponse(
+        {
+            "active": len(rows),
+            "problems": len(problems),
+            "by_issue": by_issue,
+            "items": problems[:200],
+        }
+    )
+
+
 def _price_item(connection: sqlite3.Connection, category: str) -> dict | None:
     """Самый дешёвый активный материал категории — значение по умолчанию."""
     row = connection.execute(

@@ -22,14 +22,26 @@ class PriceItem(Base):
     
     # Основные данные
     name = Column(String(255), nullable=False, index=True)  # Название позиции
-    sku = Column(String(100), nullable=True, index=True)  # Артикул поставщика
+    # P1.4: внутренний id (CAT-00001). Это НЕ заводской артикул.
+    internal_id = Column(String(64), nullable=True, unique=True, index=True)
+    sku = Column(String(100), nullable=True, index=True)  # Артикул поставщика (legacy)
+    manufacturer_sku = Column(String(120), nullable=True)  # Артикул производителя
+    supplier_sku = Column(String(120), nullable=True)  # Артикул поставщика
     category = Column(String(100), nullable=False, index=True)  # Категория (ЛДСП, фасады и т.д.)
     subcategory = Column(String(100), nullable=True)  # Подкатегория
     brand = Column(String(100), nullable=True)  # Производитель
+    manufacturer = Column(String(120), nullable=True)  # Производитель (P1.4)
+    series = Column(String(120), nullable=True)  # Серия/коллекция
     
     # Цена
     unit_price = Column(Float, nullable=True)  # Цена за единицу
     price_unit = Column(String(50), default="шт")  # Единица измерения (шт, м, м², лист, комплект)
+    # P1.4: единица закупки и расчёта могут различаться (рулон/метр, лист/м²).
+    purchase_unit = Column(String(50), nullable=True)
+    calculation_unit = Column(String(50), nullable=True)
+    unit_conversion = Column(Float, nullable=False, default=1.0)
+    length_mm = Column(Integer, nullable=True)  # длина изделия (кромка/столешница)
+    grain_direction = Column(String(20), nullable=True)  # вдоль/поперёк/нет
     # Толщина кромки/плиты, мм (P0-07). Отдельное поле: толщину нельзя
     # определять поиском подстроки «2» в названии («0.8*22» → 0.8, не 2).
     thickness_mm = Column(Float, nullable=True)
@@ -38,6 +50,12 @@ class PriceItem(Base):
     # (EMDIWAY/AGT/EVOGLOSS). Пусто — пересчёт невозможен, строка блокирует КП.
     sheet_width_mm = Column(Integer, nullable=True)
     sheet_height_mm = Column(Integer, nullable=True)
+    # P1.4: источник/дата цены и статус подтверждения.
+    price_source = Column(String(255), nullable=True)
+    price_date = Column(DateTime, nullable=True)
+    vat_rate = Column(Float, nullable=True)  # NULL = неизвестно, не 0
+    supplier_discount = Column(Float, nullable=True)  # NULL = неизвестно
+    confirmation_status = Column(String(20), nullable=False, default="legacy")
     
     # Флаг требования ручного ввода
     requires_manual_price = Column(Integer, default=0)  # 1 = оператор должен ввести цену

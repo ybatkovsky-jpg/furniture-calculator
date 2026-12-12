@@ -62,6 +62,7 @@ def build(result: dict[str, Any], book_contains: str) -> dict[str, Any]:
             "cost_price": our_cost,
             "cash": our_cash,
             "seconds": result.get("total_seconds"),
+            "cached": (result.get("recognition") or {}).get("meta", {}).get("from_cache"),
             "variants": (result.get("variants") or {}).get("count"),
             "can_issue_kp": ours.get("can_issue_kp"),
         },
@@ -91,7 +92,8 @@ def render(report: dict[str, Any]) -> str:
         "",
         (f"Кейс **{report['case']}**: изображение → VLM → смета → 3 КП. "
         f"Время {report['our']['seconds']} с, вариантов КП "
-        f"{report['our']['variants']}."),
+        f"{report['our']['variants']}."
+        + (" Распознавание из кэша — время не показательно." if report["our"].get("cached") else "")),
         "",
         (f"Наша себестоимость **{report['our']['cost_price']:.2f} ₽**, "
         f"наличка **{report['our']['cash']:.2f} ₽**. "

@@ -23,6 +23,8 @@ _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
+from app.services.catalog_health import audit_item as _audit_item
+
 logger = logging.getLogger("catalog_audit")
 
 DEFAULT_DB = _PROJECT_ROOT / "data" / "furniture.db"
@@ -52,46 +54,8 @@ ALLOWED_UNITS = {
 
 
 def audit_item(item: dict[str, Any]) -> list[str]:
-    """Коды проблем одной позиции. Пустой список — явных проблем нет."""
-    issues: list[str] = []
-    category = (item.get("category") or "").strip()
-    unit = (item.get("price_unit") or "").strip().lower()
-    if not (item.get("sku") or "").strip():
-        issues.append("missing_sku")
-    if not (item.get("brand") or "").strip():
-        issues.append("missing_brand")
-    allowed = ALLOWED_UNITS.get(category)
-    if allowed and unit not in allowed:
-        issues.append("unit_not_allowed")
-    if (
-        category in SHEET_CATEGORIES
-        and unit == "лист"
-        and (not item.get("sheet_width_mm") or not item.get("sheet_height_mm"))
-    ):
-        issues.append("missing_sheet_size")
-    if category in EDGE_CATEGORIES:
-        if item.get("thickness_mm") is None:
-            issues.append("missing_edge_thickness")
-        if unit == "рулон" and not item.get("pack_size"):
-            issues.append("missing_roll_pack")
-    if category in PIECE_CATEGORIES and unit in {"м", "м²"}:
-        issues.append("piece_sold_by_length")
-    if category in COUNTERTOP and unit == "м" and not item.get("pack_size"):
-        # Длину столешницы можно хранить в pack_size/description; без неё
-        # нельзя проверить «метр / штука».
-        issues.append("countertop_length_unknown")
-    if category in LIGHTING and unit == "м" and not item.get("pack_size"):
-        issues.append("led_pack_length_unknown")
-    price = item.get("unit_price")
-    if price is None:
-        issues.append("missing_price")
-    elif float(price) <= 0:
-        issues.append("nonpositive_price")
-    elif category in SHEET_CATEGORIES and float(price) < 500:
-        issues.append("sheet_price_suspicious")
-    elif category in EDGE_CATEGORIES and float(price) < 1:
-        issues.append("edge_price_suspicious")
-    return issues
+    """Коды проблем одной позиции (единый источник — catalog_health)."""
+    return _audit_item(item)
 
 
 def _load_items(db_path: Path) -> list[dict[str, Any]]:

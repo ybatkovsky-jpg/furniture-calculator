@@ -45,6 +45,19 @@ def test_without_dimension_takes_widest_view() -> None:
     assert "самая широкая" in info["reason"]
 
 
+def test_penal_from_other_view_is_kept() -> None:
+    lower = [facade(5, 10, 600), facade(16, 10, 600)]
+    penal = SimpleNamespace(
+        bbox_x_pct=80,
+        bbox_w_pct=8,
+        width_mm=561,
+        zone="penal",
+    )
+    chosen, info = select_main_projection(lower + [penal], 1200)
+    assert info["clusters"] == 2
+    assert any(getattr(item, "zone", "") == "penal" for item in chosen)
+
+
 def test_split_clusters_merges_close_facades() -> None:
     facades = [facade(10, 20, 600), facade(31, 20, 600), facade(75, 20, 600)]
     clusters = split_clusters(facades)

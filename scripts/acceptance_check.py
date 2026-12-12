@@ -169,8 +169,11 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
     variants_checks = variants.get("checks") or {}
     variants_ok = (
         int(variants_checks.get("count") or 0) == 3
+        and bool(variants_checks.get("tiers"))
         and bool(variants_checks.get("distinct_materials"))
         and bool(variants_checks.get("prices_ordered"))
+        and bool(variants_checks.get("can_issue_all"))
+        and bool(variants_checks.get("no_missing_prices"))
     )
     checks.append(
         {

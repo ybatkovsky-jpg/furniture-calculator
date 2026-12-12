@@ -99,6 +99,8 @@ class Variant:
     # Русские названия («Базовая», «Стандарт», «Комфорт») — подписи для КП,
     # а tier — стабильный идентификатор для аудита и сравнения версий.
     tier: str = ""
+    can_issue_kp: bool = True
+    missing_prices: list[str] = field(default_factory=list)
 
     def as_dict(self) -> dict[str, Any]:
         """Сериализация для снимка утверждённого КП."""
@@ -112,6 +114,8 @@ class Variant:
             "final_noncash": self.final_noncash,
             "cost_price": self.cost_price,
             "warnings": list(self.warnings),
+            "can_issue_kp": self.can_issue_kp,
+            "missing_prices": list(self.missing_prices),
         }
 
     @classmethod
@@ -126,6 +130,8 @@ class Variant:
             warnings=list(data.get("warnings") or []),
             id=str(data.get("id") or ""),
             tier=str(data.get("tier") or ""),
+            can_issue_kp=bool(data.get("can_issue_kp", True)),
+            missing_prices=list(data.get("missing_prices") or []),
         )
 
 
@@ -294,6 +300,8 @@ def build_variants(
                 warnings=list(result.warnings or []),
                 id=VARIANT_IDS[index],
                 tier=VARIANT_TIERS[VARIANT_IDS[index]],
+                can_issue_kp=bool(result.can_issue_kp),
+                missing_prices=list(result.missing_prices or []),
             )
         )
     return variants

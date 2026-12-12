@@ -101,7 +101,30 @@ def select_main_projection(
         )
         for zone in {z for counts in info["cluster_zones"] for z in counts}
     }
-    return clusters[best], info
+
+    # Пеналы часто вынесены на отдельный вид. Не терять их при выборе
+    # главной проекции: добавляем пеналы из других кластеров, если они
+    # геометрически не совпадают с уже выбранными.
+    chosen = list(clusters[best])
+    chosen_penals = [f for f in chosen if _zone(f) == "penal"]
+    for index, cluster in enumerate(clusters):
+        if index == best:
+            continue
+        for facade in cluster:
+            if _zone(facade) != "penal":
+                continue
+            duplicate = any(
+                abs(_field(facade, "width_mm") - _field(existing, "width_mm")) <= 2
+                and abs(
+                    _field(facade, "bbox_x_pct") - _field(existing, "bbox_x_pct")
+                )
+                <= 2
+                for existing in chosen_penals
+            )
+            if not duplicate:
+                chosen.append(facade)
+                chosen_penals.append(facade)
+    return chosen, info
 
 
 def _module_fingerprint(module: Any) -> tuple:

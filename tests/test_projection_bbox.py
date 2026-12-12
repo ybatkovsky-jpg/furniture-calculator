@@ -81,7 +81,34 @@ def test_projection_duplicate_is_merged() -> None:
     )
     result = deduplicate_modules([first, second])
     assert len(result) == 1
-    assert result[0].quantity == 2
+    assert result[0].quantity == 1
+    assert "количество не суммировано" in " ".join(result[0].assumptions)
+
+
+def test_incomplete_bbox_is_not_deduplicated() -> None:
+    first = RecognizedModule(
+        type="lower_base", width=600, depth=560, height=716,
+        bbox={"x": 0, "w": 20, "complete": False},
+    )
+    second = RecognizedModule(
+        type="lower_base", width=600, depth=560, height=716,
+        bbox={"x": 0, "w": 20, "complete": False},
+    )
+    assert len(deduplicate_modules([first, second])) == 2
+
+
+def test_different_pages_are_not_deduplicated() -> None:
+    first = RecognizedModule(
+        type="lower_base", width=600, depth=560, height=716,
+        page_id="page-1",
+        bbox={"x": 0, "y": 0, "w": 20, "h": 40, "complete": True},
+    )
+    second = RecognizedModule(
+        type="lower_base", width=600, depth=560, height=716,
+        page_id="page-2",
+        bbox={"x": 0, "y": 0, "w": 20, "h": 40, "complete": True},
+    )
+    assert len(deduplicate_modules([first, second])) == 2
 
 
 def test_same_column_on_two_projections_is_not_deleted_by_x_alone() -> None:

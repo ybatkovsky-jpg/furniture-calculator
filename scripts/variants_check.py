@@ -52,13 +52,18 @@ def _item(item_id: int, name: str, price: float, unit: str = "шт", **extra) ->
     }
 
 
-def catalog() -> dict[str, list[dict]]:
-    """Реальный базовый каталог; синтетика — только если БД недоступна."""
+def catalog(allow_synthetic: bool = False) -> dict[str, list[dict]]:
+    """Реальный базовый каталог. Синтетика — только явным флагом."""
     try:
         from app.services.kp_variants import _catalog
 
         return _catalog()
-    except Exception:  # noqa: BLE001 — офлайн-режим для CI
+    except Exception as exc:
+        if not allow_synthetic:
+            raise RuntimeError(
+                "Рабочий каталог недоступен; для коммерческой приёмки "
+                "синтетическая подмена запрещена"
+            ) from exc
         return _synthetic_catalog()
 
 
@@ -89,8 +94,15 @@ def _synthetic_catalog() -> dict[str, list[dict]]:
 
 
 def main() -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Три независимые комплектации")
+    parser.add_argument("--synthetic", action="store_true")
+    args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    variants = build_variants(MODULES, zone_type="Кухня", catalog=catalog())
+    variants = build_variants(
+        MODULES, zone_type="Кухня", catalog=catalog(args.synthetic)
+    )
     payload = {
         "variants": [
             {
@@ -100,6 +112,8 @@ def main() -> int:
                 "materials": variant.materials_text,
                 "cost_price": round(variant.cost_price, 2),
                 "final_cash": round(variant.final_cash, 2),
+                "can_issue_kp": variant.can_issue_kp,
+                "missing_prices": variant.missing_prices,
             }
             for variant in variants
         ]
@@ -108,8 +122,14 @@ def main() -> int:
     prices = [item["final_cash"] for item in payload["variants"]]
     payload["checks"] = {
         "count": len(variants),
+        "tiers": sorted(item["tier"] for item in payload["variants"])
+        == ["premium", "standard", "vip"],
         "distinct_materials": len(materials) == len(variants),
         "prices_ordered": prices == sorted(prices) and prices[0] < prices[-1],
+        "can_issue_all": all(item["can_issue_kp"] for item in payload["variants"]),
+        "no_missing_prices": all(
+            not item["missing_prices"] for item in payload["variants"]
+        ),
     }
     out = Path("docs/variants_check_2026-12-12.md")
     out.parent.mkdir(parents=True, exist_ok=True)

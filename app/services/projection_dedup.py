@@ -15,9 +15,9 @@ def _iou(a: dict[str, Any], b: dict[str, Any]) -> float:
     bx, by = float(b.get("x") or 0), float(b.get("y") or 0)
     bw, bh = float(b.get("w") or 0), float(b.get("h") or 0)
     if min(aw, ah, bw, bh) <= 0:
-        # y/h неизвестны: сравниваем только X-перекрытие.
-        overlap = max(0.0, min(ax + aw, bx + bw) - max(ax, bx))
-        return overlap / max(aw, bw, 1.0)
+        # Неполный bbox нельзя сравнивать «по X»: это удаляло бы разные
+        # изделия в одной колонке. Без полного bbox дубль не подтверждаем.
+        return 0.0
     left = max(ax, bx)
     top = max(ay, by)
     right = min(ax + aw, bx + bw)
@@ -37,6 +37,10 @@ def deduplicate_modules(
         for kept in result:
             if kept.type != module.type:
                 continue
+            if str(kept.element_kind) != str(module.element_kind):
+                continue
+            if kept.page_id and module.page_id and kept.page_id != module.page_id:
+                continue
             if abs(kept.width - module.width) > 2 or abs(kept.height - module.height) > 2:
                 continue
             if _iou(kept.bbox or {}, module.bbox or {}) >= threshold:
@@ -45,13 +49,14 @@ def deduplicate_modules(
         if duplicate is None:
             result.append(module)
         else:
-            duplicate.quantity += module.quantity
+            # Это повторное изображение того же изделия, а не второе изделие:
+            # quantity НЕ увеличиваем.
             duplicate.needs_confirmation = True
             duplicate.assumptions = list(
                 dict.fromkeys(
                     list(duplicate.assumptions)
                     + list(module.assumptions)
-                    + ["дубль проекции схлопнут"]
+                    + ["дубль проекции: количество не суммировано"]
                 )
             )
     return result

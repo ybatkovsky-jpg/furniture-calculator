@@ -32,8 +32,11 @@ def _passing_data() -> dict:
         "variants": {
             "checks": {
                 "count": 3,
+                "tiers": True,
                 "distinct_materials": True,
                 "prices_ordered": True,
+                "can_issue_all": True,
+                "no_missing_prices": True,
             }
         },
         "parser": {

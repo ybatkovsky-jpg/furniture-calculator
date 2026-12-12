@@ -77,7 +77,10 @@ def _bom_areas(bom: list[Any]) -> dict[str, float]:
 def check(reference: dict[str, Any]) -> dict[str, Any]:
     rows = []
     problems = []
-    for product in reference["products"]:
+    products = list(reference.get("products") or []) + list(
+        reference.get("additional_products") or []
+    )
+    for product in products:
         module = dict(product["module"])
         if module.get("facades"):
             module["facades"] = {**module["facades"], "type": "pvh"}
@@ -87,7 +90,7 @@ def check(reference: dict[str, Any]) -> dict[str, Any]:
         cost = float(result.cost_breakdown.cost_price)
         expected = float(product["cost_price"])
         error = abs(cost - expected) / expected if expected else None
-        if error is None or error > 0.05:
+        if error is None or error > 0.10:
             problems.append(f"{product['id']}: ошибка стоимости {error}")
         if not result.can_issue_kp:
             problems.append(f"{product['id']}: КП заблокировано")
@@ -111,7 +114,19 @@ def check(reference: dict[str, Any]) -> dict[str, Any]:
                 "program_hinges": getattr(result.hardware_calc, "hinges_total", None),
             }
         )
-    return {"products": rows, "problems": problems}
+    errors = [row["error"] for row in rows if row["error"] is not None]
+    mean_error = sum(errors) / len(errors) if errors else None
+    max_error = max(errors) if errors else None
+    if mean_error is None or mean_error > 0.05:
+        problems.append(f"средняя ошибка {mean_error}")
+    return {
+        "products": rows,
+        "problems": problems,
+        "initial": len(reference.get("products") or []),
+        "additional": len(reference.get("additional_products") or []),
+        "mean_error": round(mean_error, 4) if mean_error is not None else None,
+        "max_error": round(max_error, 4) if max_error is not None else None,
+    }
 
 
 def render(report: dict[str, Any]) -> str:

@@ -18,6 +18,7 @@ from typing import Any
 T = 16.0
 HDF_T = 3.0
 SHEET_M2 = 2800 * 2070 / 1_000_000
+HDF_SHEET_M2 = 2800 * 1220 / 1_000_000
 PRICES = {
     "ldsp_sheet": 6650.0,
     "hdf_sheet": 1380.0,
@@ -89,6 +90,70 @@ SPECS = [
         "height": 2200,
         "depth": 600,
         "shelves": 5,
+        "doors": 2,
+        "drawers": 0,
+        "rod": True,
+        "floor": True,
+    },
+]
+
+# P1.8: пять конфигураций, не использованных при разработке P1.7.
+ADDITIONAL_SPECS = [
+    {
+        "id": "extra_narrow",
+        "title": "Узкий шкаф 400×720×560",
+        "width": 400,
+        "height": 720,
+        "depth": 560,
+        "shelves": 3,
+        "doors": 1,
+        "drawers": 0,
+        "rod": False,
+        "floor": True,
+    },
+    {
+        "id": "extra_tall_double",
+        "title": "Высокий двухдверный 1200×2000×600",
+        "width": 1200,
+        "height": 2000,
+        "depth": 600,
+        "shelves": 4,
+        "doors": 2,
+        "drawers": 0,
+        "rod": False,
+        "floor": True,
+    },
+    {
+        "id": "extra_drawer_wide",
+        "title": "Широкая тумба 900×720×560, 4 ящика",
+        "width": 900,
+        "height": 720,
+        "depth": 560,
+        "shelves": 0,
+        "doors": 0,
+        "drawers": 4,
+        "rod": False,
+        "floor": True,
+    },
+    {
+        "id": "extra_upper_wide",
+        "title": "Широкий верхний 800×720×320",
+        "width": 800,
+        "height": 720,
+        "depth": 320,
+        "shelves": 2,
+        "doors": 2,
+        "drawers": 0,
+        "rod": False,
+        "floor": False,
+    },
+    {
+        "id": "extra_wardrobe_rod",
+        "title": "Гардероб 1400×2400×600 со штангой",
+        "width": 1400,
+        "height": 2400,
+        "depth": 600,
+        "shelves": 6,
         "doors": 2,
         "drawers": 0,
         "rod": True,
@@ -169,7 +234,7 @@ def build_product(spec: dict[str, Any]) -> dict[str, Any]:
         else:
             edge_m += p["height_mm"] * p["quantity"] / 1000 if p["name"] == "Боковина" else p["width_mm"] * p["quantity"] / 1000
     sheets = math.ceil(area_ldsp * 1.3 / SHEET_M2) if area_ldsp else 0
-    hdf_sheets = math.ceil(area_hdf / SHEET_M2) if area_hdf else 0
+    hdf_sheets = math.ceil(area_hdf / HDF_SHEET_M2) if area_hdf else 0
     hinges = _hinges(door_h) * doors
     handles = doors + drawers
     legs = 0 if not spec["floor"] else (6 if w > 1200 else 4)
@@ -194,13 +259,16 @@ def build_product(spec: dict[str, Any]) -> dict[str, Any]:
         "id": spec["id"],
         "title": spec["title"],
         "module": {
-            "type": "lower_base" if spec["floor"] else "upper_base",
+            "type": "wardrobe"
+            if spec["id"] == "wardrobe"
+            else ("upper_base" if not spec["floor"] else "lower_base"),
             "width": int(w),
             "height": int(h),
             "depth": int(d),
             "shelves": shelves,
             "facades": {"count": doors} if doors else None,
             "drawers": {"count": drawers} if drawers else None,
+            "rod": bool(spec["rod"]),
         },
         "parts": parts,
         "area_ldsp_m2": round(area_ldsp, 4),
@@ -230,6 +298,7 @@ def main() -> int:
         "version": "1.0",
         "prices": PRICES,
         "products": [build_product(spec) for spec in SPECS],
+        "additional_products": [build_product(spec) for spec in ADDITIONAL_SPECS],
     }
     path = Path("tests/fixtures/technological_reference.json")
     path.parent.mkdir(parents=True, exist_ok=True)

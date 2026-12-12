@@ -44,3 +44,13 @@ def test_wardrobe_has_rod_and_no_extra_hinges() -> None:
     product = next(p for p in _data()["products"] if p["id"] == "wardrobe")
     assert product["hardware"]["rod"] == 1
     assert product["hardware"]["hinges"] == 8
+
+
+def test_five_additional_configurations_present() -> None:
+    data = _data()
+    assert len(data["additional_products"]) == 5
+    for product in data["additional_products"]:
+        assert product["parts"]
+        assert product["cost_price"] > 0
+        assert product["area_ldsp_m2"] > 0
+        assert product["edge_m"] > 0

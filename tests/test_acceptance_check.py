@@ -188,6 +188,20 @@ def test_semi_mode_requires_exports() -> None:
     assert report["modes"]["semi_auto"]["ok"] is False
 
 
+def test_full_supplement_above_five_percent_blocks() -> None:
+    data = _passing_data()
+    data["reconstruction_supplement"]["coverage_filtered"]["mean_error"] = 0.08
+    report = evaluate(data)
+    assert report["ok"] is False
+
+
+def test_processing_time_over_target_blocks() -> None:
+    data = _passing_data()
+    data["performance"]["median_ok"] = False
+    report = evaluate(data)
+    assert report["ok"] is False
+
+
 def test_technological_error_blocks() -> None:
     data = _passing_data()
     data["technological"]["products"][0]["error"] = 0.2

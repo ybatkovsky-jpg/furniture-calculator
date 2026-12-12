@@ -53,6 +53,10 @@ def _passing_data() -> dict:
             "accepted": 10,
             "error": {"count": 10, "mean": 0.02, "max": 0.08},
         },
+        "reconstruction_comparable": {
+            "count": 1,
+            "error": {"count": 1, "mean": 0.019, "max": 0.019},
+        },
         "design": {
             "manager_variants": 6,
             "cash_error": {"count": 6, "mean": 0.02, "max": 0.05},

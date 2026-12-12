@@ -138,6 +138,33 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    comparable = data.get("reconstruction_comparable") or {}
+    comparable_error = comparable.get("error") or {}
+    comparable_mean = _stat(comparable_error)
+    comparable_max = _stat(comparable_error, "max")
+    comparable_ok = (
+        int(comparable.get("count") or 0) >= 1
+        and comparable_mean is not None
+        and comparable_max is not None
+        and comparable_mean <= TARGET_MEAN
+        and comparable_max <= TARGET_MAX
+    )
+    checks.append(
+        {
+            "id": "reconstruction_comparable",
+            "title": "Подтверждённые компоненты реального проекта",
+            "ok": comparable_ok,
+            "details": {
+                "count": comparable.get("count"),
+                "mean": comparable_mean,
+                "max": comparable_max,
+            },
+            "blocker": None
+            if comparable_ok
+            else "сопоставимые компоненты реального проекта вне 5 %/10 %",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -346,6 +373,10 @@ def collect() -> dict[str, Any]:
         "reconstruction": {
             "accepted": reconstruction.get("accepted"),
             "error": reconstruction.get("error"),
+        },
+        "reconstruction_comparable": {
+            "count": reconstruction.get("comparable"),
+            "error": reconstruction.get("comparable_error"),
         },
     }
 

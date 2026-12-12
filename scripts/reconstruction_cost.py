@@ -116,6 +116,21 @@ def _pick_price(
     return min(float(item["unit_price"]) for item in pool)
 
 
+def _edge_price(items: list[dict[str, Any]]) -> float | None:
+    """Цена кромки 0,8 мм: самая дешёвая 0,4 не подходит для корпуса 16 мм."""
+    candidates = [
+        item
+        for item in items
+        if item.get("category") == "Кромка"
+        and item.get("unit_price")
+        and item.get("thickness_mm") is not None
+        and 0.7 <= float(item["thickness_mm"]) <= 0.9
+    ]
+    if candidates:
+        return min(float(item["unit_price"]) for item in candidates)
+    return _pick_price(items, ("Кромка",))
+
+
 def estimate_project(
     project: dict[str, Any], items: list[dict[str, Any]]
 ) -> dict[str, Any]:
@@ -139,13 +154,19 @@ def estimate_project(
             continue
         sheet_cost += math.ceil(area * 1.3 / (width * height / 1_000_000)) * price
 
-    edge_price = _pick_price(items, ("Кромка",))
+    edge_price = _edge_price(items)
     edge_m = float(project.get("by_thickness", {}).get("16", {}).get("perimeter_m") or 0)
     edge_cost = edge_m * edge_price if edge_price else 0.0
     if edge_price is None and edge_m:
         missing.append("Кромка")
 
     hdf_area = float(project.get("by_kind", {}).get("hdf", {}).get("area_m2") or 0)
+    if hdf_area <= 0:
+        # В PRO100 задние стенки часто лежат в «other» толщиной 3–4 мм.
+        hdf_area = sum(
+            float(project.get("by_thickness", {}).get(key, {}).get("area_m2") or 0)
+            for key in ("3", "4")
+        )
     hdf_sheets = math.ceil(hdf_area / HDF_SHEET_M2) if hdf_area else 0
     hdf_price = _pick_price(items, ("ХДФ",))
     hdf_cost = hdf_sheets * hdf_price if hdf_price else 0.0
@@ -236,10 +257,11 @@ def analyze(
     projects: dict[str, dict[str, Any]],
     books: list[dict[str, Any]],
     items: list[dict[str, Any]],
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     books_by_name = {book["name"]: book for book in books}
     accepted: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
+    comparable: list[dict[str, Any]] = []
     seen_projects: set[str] = set()
     for row in rows:
         # Ревизии «(1)», «(2)» — тот же проект, в статистику один раз.
@@ -281,6 +303,22 @@ def analyze(
         if not manager["cost"]:
             rejected.append(record)
             continue
+        component_gaps = missing_components(manager, estimate)
+        if (
+            row.get("confidence") == "high"
+            and not component_gaps
+            and not estimate["missing_prices"]
+        ):
+            # Сопоставимые компоненты подтверждены, даже если в листе есть
+            # фасады/стекло/LED. Это отдельная точность, не полная стоимость.
+            comparable_error = abs(estimate["derived_cost"] - manager["cost"]) / manager["cost"]
+            comparable.append(
+                {
+                    **record,
+                    "comparable_error": round(comparable_error, 4),
+                    "manager_full_cost": record["manager_total_cost"],
+                }
+            )
         if missing_scope:
             rejected.append(record)
             continue
@@ -295,7 +333,7 @@ def analyze(
         )
         record["error"] = round(error, 4) if error is not None else None
         accepted.append(record)
-    return accepted, rejected
+    return accepted, rejected, comparable
 
 
 def aggregate(values: list[float]) -> dict[str, float]:
@@ -329,19 +367,26 @@ def main(argv: list[str] | None = None) -> int:
     }
     books = json.loads(Path(args.books).read_text(encoding="utf-8-sig"))
     items = load_price_catalog(Path(args.db))
-    accepted, rejected = analyze(rows, projects, books, items)
+    accepted, rejected, comparable = analyze(rows, projects, books, items)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
-        json.dumps({"accepted": accepted, "rejected": rejected}, ensure_ascii=False, indent=2),
+        json.dumps(
+            {"accepted": accepted, "rejected": rejected, "comparable": comparable},
+            ensure_ascii=False,
+            indent=2,
+        ),
         encoding="utf-8",
     )
     errors = [case["error"] for case in accepted if case["error"] is not None]
+    comparable_errors = [case["comparable_error"] for case in comparable]
     public = {
         "matched": len(accepted) + len(rejected),
         "accepted": len(accepted),
         "rejected_manager_intervention": len(rejected),
+        "comparable": len(comparable),
+        "comparable_error": aggregate(comparable_errors),
         "accepted_share": round(
             len(accepted) / max(1, len(accepted) + len(rejected)), 4
         ),

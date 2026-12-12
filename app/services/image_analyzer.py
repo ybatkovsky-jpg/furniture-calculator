@@ -63,6 +63,13 @@ class RecognizedModule:
     # Bounding box (если модель вернула). x/w — в % ширины изображения;
     # y/h промпт не возвращает, поэтому complete=False.
     bbox: dict[str, Any] | None = None  # {"x", "y", "w", "h", "source", "complete"}
+    page_id: str | None = None
+    element_kind: str = "carcass"  # carcass | door | drawer | panel | niche | appliance
+    parent_id: str | None = None   # предполагаемый корпус
+    confidence: float | None = None
+    template_key: str | None = None
+    construction: dict[str, Any] | None = None
+    assumptions: list[str] = field(default_factory=list)
     source: str = "vlm"
     needs_confirmation: bool = False
     notes: str | None = None  # предупреждения по модулю (например, коррекция ширины)
@@ -312,6 +319,9 @@ _UNIFIED_PROMPT_V2_EMBEDDED = """Ты — конструктор-техноло�
 - zone: "lower" | "upper" | "penal"
 - bbox_x_pct: позиция ЛЕВОГО края в % от ширины ИЗОБРАЖЕНИЯ (0-100)
 - bbox_w_pct: ШИРИНА в % от ширины ИЗОБРАЖЕНИЯ (0-100)
+- bbox_y_pct: верхний край в % от высоты ИЗОБРАЖЕНИЯ (0-100)
+- bbox_h_pct: высота в % от высоты ИЗОБРАЖЕНИЯ (0-100)
+- kind: door | panel | drawer | niche | appliance (декоративная панель/ниша/техника — НЕ дверь)
 - is_corner: true ТОЛЬКО для угловой дверцы
 
 ВАЖНО:
@@ -1233,6 +1243,23 @@ class GeminiImageAnalyzer:
                 drawer_indices,
                 drawer_counts,
             )
+            page_id = Path(image_path).stem
+            from app.services.template_selector import select_template
+
+            for module in modules:
+                module.page_id = page_id
+                module.confidence = {"high": 1.0, "medium": 0.7, "low": 0.4}.get(
+                    str(confidence).lower(), 0.5
+                )
+                module.element_kind = "carcass"
+                key, construction, assumptions = select_template(module)
+                module.template_key = key
+                module.construction = construction
+                module.assumptions = assumptions
+                module.needs_confirmation = True
+            from app.services.projection_dedup import deduplicate_modules
+
+            modules = deduplicate_modules(modules)
 
             # Кладём в кэш только непустой результат: иначе один неудачный
             # ответ модели («0 модулей») навсегда останется в кэше листа.
@@ -1366,18 +1393,38 @@ class GeminiImageAnalyzer:
             """Bbox модуля по фасадам: x/w известны, y/h промпт не даёт."""
             left = min(item[1].bbox_x_pct for item in items)
             right = max(item[1].bbox_x_pct + item[1].bbox_w_pct for item in items)
+            tops = [item[1].bbox_y_pct for item in items]
+            bottoms = [
+                None
+                if item[1].bbox_y_pct is None or item[1].bbox_h_pct is None
+                else item[1].bbox_y_pct + item[1].bbox_h_pct
+                for item in items
+            ]
+            complete = all(value is not None for value in tops + bottoms)
             return {
                 "x": round(left, 2),
-                "y": None,
+                "y": round(min(tops), 2) if complete else None,
                 "w": round(right - left, 2),
-                "h": None,
+                "h": round(max(bottoms) - min(tops), 2) if complete else None,
                 "source": "facade_bbox",
-                "complete": False,
+                "complete": complete,
             }
 
         # Группируем по зонам
+        from collections import Counter
+
+        kind_counts = Counter(
+            str(getattr(sf, "element_kind", "door") or "door").lower()
+            for sf in scaled_facades
+        )
+        logger.info("Типы элементов: %s", dict(kind_counts))
         by_zone = {}
         for i, sf in enumerate(scaled_facades):
+            kind = str(getattr(sf, "element_kind", "door") or "door").lower()
+            if kind not in {"door", "glass"}:
+                # Декоративные панели, ниши, техника и ящики не являются
+                # распашными дверями и не должны попадать в счёт дверей.
+                continue
             zone = sf.zone if sf.zone in ("lower", "upper", "penal") else "lower"
             by_zone.setdefault(zone, []).append((i, sf))
 

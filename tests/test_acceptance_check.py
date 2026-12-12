@@ -29,6 +29,13 @@ def _passing_data() -> dict:
             ],
             "problems": [],
         },
+        "variants": {
+            "checks": {
+                "count": 3,
+                "distinct_materials": True,
+                "prices_ordered": True,
+            }
+        },
         "parser": {
             "ok": True,
             "pieces": 6748,
@@ -140,5 +147,12 @@ def test_template_zero_cost_blocks() -> None:
 def test_technological_error_blocks() -> None:
     data = _passing_data()
     data["technological"]["products"][0]["error"] = 0.2
+    report = evaluate(data)
+    assert report["ok"] is False
+
+
+def test_variants_without_distinct_materials_block() -> None:
+    data = _passing_data()
+    data["variants"]["checks"]["distinct_materials"] = False
     report = evaluate(data)
     assert report["ok"] is False

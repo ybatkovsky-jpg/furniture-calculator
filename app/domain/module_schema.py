@@ -100,6 +100,14 @@ class ModuleSpec:
     mirror: bool = False
     drawer_boxes: bool = False
     options: Mapping[str, bool] = field(default_factory=dict)
+    bbox: Mapping[str, Any] | None = None
+    page_id: str | None = None
+    element_kind: str = "carcass"
+    parent_id: str | None = None
+    confidence: float | None = None
+    template_key: str | None = None
+    construction: Mapping[str, Any] = field(default_factory=dict)
+    assumptions: tuple[str, ...] = ()
     provenance: Mapping[str, Provenance] = field(default_factory=dict)
     schema_version: str = SCHEMA_VERSION
 
@@ -198,6 +206,14 @@ class ModuleSpec:
             "countertop": self.countertop,
             "mirror": self.mirror,
             "drawer_boxes": self.drawer_boxes,
+            "bbox": dict(self.bbox) if self.bbox else None,
+            "page_id": self.page_id,
+            "element_kind": self.element_kind,
+            "parent_id": self.parent_id,
+            "confidence": self.confidence,
+            "template_key": self.template_key,
+            "construction": dict(self.construction),
+            "assumptions": list(self.assumptions),
             "_schema": {
                 "version": self.schema_version,
                 "id": self.id or None,
@@ -371,6 +387,20 @@ def module_spec_from_dict(
         mirror=bool(raw.get("mirror")),
         drawer_boxes=bool(raw.get("drawer_boxes")),
         options=options,
+        bbox=(dict(raw["bbox"]) if isinstance(raw.get("bbox"), Mapping) else None),
+        page_id=(str(raw["page_id"]) if raw.get("page_id") else None),
+        element_kind=str(raw.get("element_kind") or "carcass"),
+        parent_id=(str(raw["parent_id"]) if raw.get("parent_id") else None),
+        confidence=(
+            float(raw["confidence"]) if raw.get("confidence") is not None else None
+        ),
+        template_key=(str(raw["template_key"]) if raw.get("template_key") else None),
+        construction=(
+            dict(raw["construction"])
+            if isinstance(raw.get("construction"), Mapping)
+            else {}
+        ),
+        assumptions=tuple(str(item) for item in (raw.get("assumptions") or ())),
         provenance=provenance,
     )
 

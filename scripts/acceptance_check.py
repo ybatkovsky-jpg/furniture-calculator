@@ -165,6 +165,25 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    variants = data.get("variants") or {}
+    variants_checks = variants.get("checks") or {}
+    variants_ok = (
+        int(variants_checks.get("count") or 0) == 3
+        and bool(variants_checks.get("distinct_materials"))
+        and bool(variants_checks.get("prices_ordered"))
+    )
+    checks.append(
+        {
+            "id": "commercial_variants",
+            "title": "Три независимые комплектации",
+            "ok": variants_ok,
+            "details": variants_checks,
+            "blocker": None
+            if variants_ok
+            else "Стандарт/Премиум/VIP не различаются материалами или ценами",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -354,6 +373,7 @@ def collect() -> dict[str, Any]:
     templates = _load(Path("temp") / "template_core.json") or {}
     template_cost = _load(Path("temp") / "template_cost.json") or {}
     technological = _load(Path("temp") / "technological_check.json") or {}
+    variants = _load(Path("temp") / "variants_check.json") or {}
     design = _load(Path("temp") / "e2e_price_design.json") or {}
     return {
         "reference_dataset": {
@@ -363,6 +383,7 @@ def collect() -> dict[str, Any]:
         "templates": templates,
         "template_cost": template_cost,
         "technological": technological,
+        "variants": variants,
         "parser": parser,
         "pricing": pricing,
         "recognition": recognition,

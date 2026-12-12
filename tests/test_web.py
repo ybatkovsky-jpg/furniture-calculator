@@ -588,6 +588,42 @@ def test_recalc_rejects_unknown_type(monkeypatch) -> None:
     assert "неизвестный тип" in response.json()["detail"]
 
 
+def test_recalc_preserves_bbox_construction_and_template(monkeypatch) -> None:
+    from app.web import server
+
+    quote = _prepare_quote(monkeypatch)
+    modules = [
+        {
+            "type": "lower_base",
+            "width": 600,
+            "depth": 560,
+            "height": 720,
+            "quantity": 1,
+            "facades": {"count": 1},
+            "drawers": {"count": 0},
+            "bbox": {"x": 1, "y": 2, "w": 3, "h": 4, "complete": True},
+            "page_id": "page-0001",
+            "element_kind": "carcass",
+            "confidence": 0.9,
+            "template_key": "lower_door",
+            "construction": {
+                "top_mode": "between_sides",
+                "facade_gap": 2,
+                "back_mode": "overlay",
+            },
+            "assumptions": ["полки приняты"],
+        }
+    ]
+    response = client.post(f"/api/recalc/{quote}", json={"modules": modules})
+    assert response.status_code == 200
+    saved = server.QUOTES[quote]["modules"][0]
+    assert saved["bbox"]["complete"] is True
+    assert saved["page_id"] == "page-0001"
+    assert saved["template_key"] == "lower_door"
+    assert saved["construction"]["top_mode"] == "between_sides"
+    assert saved["assumptions"] == ["полки приняты"]
+
+
 def test_recalc_unknown_quote_returns_404() -> None:
     response = client.post("/api/recalc/нет-такого", json={"modules": []})
     assert response.status_code == 404

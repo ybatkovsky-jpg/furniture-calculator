@@ -28,6 +28,9 @@ class ScaledFacade:
     height_mm: int
     bbox_x_pct: float
     bbox_w_pct: float
+    bbox_y_pct: float | None = None
+    bbox_h_pct: float | None = None
+    element_kind: str = "door"  # door | panel | drawer | niche | appliance
     is_corner: bool = False   # признак углового фасада (от модели, пробрасывается из JSON)
     corrected: bool = False   # ширина была принудительно исправлена (P2-06)
 
@@ -110,6 +113,9 @@ def calculate_scaled_facades(
             height_mm=height_mm,
             bbox_x_pct=x_pct,
             bbox_w_pct=w_pct,
+            bbox_y_pct=f.get("bbox_y_pct"),
+            bbox_h_pct=f.get("bbox_h_pct"),
+            element_kind=str(f.get("kind") or f.get("element_kind") or "door").lower(),
             is_corner=bool(f.get("is_corner", False)),
             corrected=corrected,
         ))

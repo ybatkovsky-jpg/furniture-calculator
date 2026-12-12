@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-import shutil
+from pathlib import Path
 
 from openpyxl import Workbook
 from PIL import Image
@@ -17,10 +17,17 @@ def _workbook(path) -> None:
     sheet.title = "кухня"
     sheet["A1"] = "РАСЧЁТ СТОИМОСТИ"
     sheet["A2"] = "ИТОГО"
+    sheet["B2"] = 1234
     sheet["A3"] = "ДОСТАВКА"
+    sheet["B3"] = 10000
     sheet["A4"] = "НАЛИЧНЫЙ"
+    sheet["B4"] = 200000
     sheet["A5"] = "БЕЗНАЛ"
+    sheet["B5"] = 220000
     sheet["A6"] = "Столешница"
+    sheet["B6"] = 123
+    sheet["A7"] = "СЕБЕСТОИМОСТЬ"
+    sheet["B7"] = 98765
     sheet["B10"] = "=1+2"
     sheet["B11"] = "=A1"
     workbook.save(path)
@@ -72,6 +79,9 @@ def test_workbook_formulas_and_cost_block(tmp_path) -> None:
     assert workbook.extra["uncached_formula_cells"] == 2
     assert workbook.extra["cost_block_sheets"] == 1
     assert "итого" in workbook.extra["total_labels_found"]
+    assert workbook.extra["totals"]["итого"] == 1234
+    assert workbook.extra["totals"]["себестоимость"] == 98765
+    assert workbook.extra["totals"]["налич"] == 200000
     assert workbook.extra["payment_method"] is True
     assert workbook.extra["delivery"] is True
     assert workbook.extra["countertop"] is True
@@ -117,4 +127,25 @@ def test_manifest_written_to_temp_by_cli_contract(tmp_path, monkeypatch) -> None
 
     assert all("client_alpha" not in path for path in summary["gaps"])
     assert any("client_alpha" in item["relative"] for item in manifest["files"])
+
+
+def test_split_is_deterministic_and_disjoint() -> None:
+    from scripts.dataset_inventory import split_groups
+
+    groups = [f"project_{index}" for index in range(10)]
+    first = split_groups(groups)
+    second = split_groups(groups)
+
+    assert first == second
+    assert set(first["train"]) & set(first["holdout"]) == set()
+    assert first["train"] and first["holdout"]
+    assert set(first["train"]) | set(first["holdout"]) == set(groups)
+
+
+def test_manifest_contains_split(tmp_path) -> None:
+    from scripts.dataset_inventory import build_manifest, scan
+
+    root = _dataset(tmp_path)
+    manifest = build_manifest(scan(root, skip_xlsx=True))
+    assert set(manifest["split"]) == {"train", "holdout"}
 

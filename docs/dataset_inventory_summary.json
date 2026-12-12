@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T15:14:48",
+  "generated_at": "2026-12-12T15:27:27",
   "files": {
     "total": 454,
     "bytes": 2519504261,
@@ -29,7 +29,9 @@
   "groups": {
     "count": 30,
     "duplicate_content_groups": 9,
-    "revision_groups": 91
+    "revision_groups": 91,
+    "train": 24,
+    "holdout": 6
   },
   "workbooks": {
     "count": 76,
@@ -40,6 +42,9 @@
     "cached_ratio": 1.0,
     "cost_block_sheets": 399,
     "files_with_totals": 64,
+    "files_with_cost_price": 64,
+    "files_with_cash": 58,
+    "files_with_noncash": 58,
     "files_with_payment_method": 59,
     "files_with_delivery": 62,
     "files_with_countertop": 4,
@@ -49,11 +54,13 @@
   },
   "details": {
     "files": 0,
-    "panels": 0,
+    "panel_rows": 0,
+    "pieces": 0,
     "area_m2": 0
   },
   "gaps": [
     "в датасете нет выгрузок details.txt — состав и площадь панелей сверять не с чем",
+    "себестоимость найдена только в 64 из 76 расчётов — сверка цены по остальным невозможна",
     "способ оплаты найден только в 59 из 76 расчётов",
     "столешница выделена только в 4 из 76 расчётов — в остальных цена может быть внутри строк материалов"
   ],

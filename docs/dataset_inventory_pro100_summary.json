@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T15:15:41",
+  "generated_at": "2026-12-12T15:27:29",
   "files": {
     "total": 204,
     "bytes": 321603,
@@ -19,7 +19,9 @@
   "groups": {
     "count": 51,
     "duplicate_content_groups": 16,
-    "revision_groups": 0
+    "revision_groups": 0,
+    "train": 41,
+    "holdout": 10
   },
   "workbooks": {
     "count": 0,
@@ -30,6 +32,9 @@
     "cached_ratio": null,
     "cost_block_sheets": 0,
     "files_with_totals": 0,
+    "files_with_cost_price": 0,
+    "files_with_cash": 0,
+    "files_with_noncash": 0,
     "files_with_payment_method": 0,
     "files_with_delivery": 0,
     "files_with_countertop": 0,

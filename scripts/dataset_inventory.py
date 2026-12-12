@@ -30,6 +30,7 @@ import logging
 import re
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -135,6 +136,17 @@ def _cell_texts(row: tuple) -> list[str]:
     return texts
 
 
+def _first_number(row: tuple) -> float | None:
+    """Первое положительное число в строке (кэшированное значение)."""
+    for cell in row:
+        value = getattr(cell, "value", None)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            continue
+        if value > 0:
+            return round(float(value), 2)
+    return None
+
+
 def analyze_workbook(path: Path, *, max_rows: int = 20000) -> dict[str, Any]:
     """Формулы, кэш, диапазоны и признаки блока стоимости в xlsx."""
     from openpyxl import load_workbook
@@ -153,6 +165,7 @@ def analyze_workbook(path: Path, *, max_rows: int = 20000) -> dict[str, Any]:
         "option_rows": 0,
         "external_links": 0,
         "dimensions": {},
+        "totals": {},
         "read_error": "",
     }
     try:
@@ -184,8 +197,12 @@ def analyze_workbook(path: Path, *, max_rows: int = 20000) -> dict[str, Any]:
                     cost_block = True
                     result["cost_block_sheets"] += 1
                 if cost_block:
+                    row_text = " ".join(texts)
                     for label in TOTAL_LABELS:
-                        if any(label in text for text in texts):
+                        if label in row_text and label not in result["totals"]:
+                            number = _first_number(value_row)
+                            if number is not None:
+                                result["totals"][label] = number
                             result["total_labels_found"][label] = 1
                     if any(
                         label in text for text in texts for label in PAYMENT_LABELS
@@ -285,6 +302,32 @@ def group_key(relative: str) -> str:
     return parts[0] if parts else "root"
 
 
+def split_groups(
+    groups: Iterable[str],
+    *,
+    holdout_ratio: float = 0.2,
+    seed: str = "furniture",
+) -> dict[str, list[str]]:
+    """Детерминированно разделить проекты на train/holdout.
+
+    Ревизии и варианты одной работы уже сведены в одну группу (`group_key`),
+    поэтому split не может «утечь» между train и holdout. Разделение по хэшу
+    устойчиво: добавили новый проект — старые остались в своих частях.
+    """
+    unique = sorted({str(group) for group in groups})
+    if not unique:
+        return {"train": [], "holdout": []}
+    ordered = sorted(
+        unique,
+        key=lambda group: hashlib.sha256(f"{seed}:{group}".encode()).hexdigest(),
+    )
+    holdout_count = max(1, round(len(ordered) * max(0.0, min(1.0, holdout_ratio))))
+    holdout_count = min(holdout_count, len(ordered) - 1) if len(ordered) > 1 else 0
+    holdout = ordered[:holdout_count]
+    train = ordered[holdout_count:]
+    return {"train": sorted(train), "holdout": sorted(holdout)}
+
+
 def scan(root: Path, *, skip_xlsx: bool = False) -> list[FileInfo]:
     files: list[FileInfo] = []
     for path in sorted(root.rglob("*")):
@@ -340,6 +383,7 @@ def build_manifest(files: list[FileInfo]) -> dict[str, Any]:
         "revision_groups": {
             key: paths for key, paths in revision_groups.items() if len(paths) > 1
         },
+        "split": split_groups(item.group for item in files),
     }
 
 
@@ -360,6 +404,15 @@ def build_summary(manifest: dict[str, Any]) -> dict[str, Any]:
     totals_present = sum(
         1 for item in xlsx if item["extra"].get("total_labels_found")
     )
+    cost_price = sum(
+        1 for item in xlsx if "себестоимость" in (item["extra"].get("totals") or {})
+    )
+    cash = sum(
+        1 for item in xlsx if "налич" in (item["extra"].get("totals") or {})
+    )
+    noncash = sum(
+        1 for item in xlsx if "безнал" in (item["extra"].get("totals") or {})
+    )
     payment = sum(1 for item in xlsx if item["extra"].get("payment_method"))
     delivery = sum(1 for item in xlsx if item["extra"].get("delivery"))
     countertop = sum(1 for item in xlsx if item["extra"].get("countertop"))
@@ -374,6 +427,7 @@ def build_summary(manifest: dict[str, Any]) -> dict[str, Any]:
     area = round(sum(item["extra"].get("area_m2", 0.0) for item in details), 3)
 
     groups = {item["group"] for item in files}
+    split = manifest.get("split") or {}
     duplicate_groups = manifest.get("duplicates") or {}
     revision_groups = manifest.get("revision_groups") or {}
 
@@ -392,6 +446,11 @@ def build_summary(manifest: dict[str, Any]) -> dict[str, Any]:
         )
     if xlsx and dates == 0:
         gaps.append("в расчётах нет дат — версию можно определить только по mtime")
+    if xlsx and cost_price < len(xlsx):
+        gaps.append(
+            f"себестоимость найдена только в {cost_price} из {len(xlsx)} расчётов — "
+            "сверка цены по остальным невозможна"
+        )
     if xlsx and payment < len(xlsx):
         gaps.append(
             f"способ оплаты найден только в {payment} из {len(xlsx)} расчётов"
@@ -416,6 +475,8 @@ def build_summary(manifest: dict[str, Any]) -> dict[str, Any]:
             "count": len(groups),
             "duplicate_content_groups": len(duplicate_groups),
             "revision_groups": len(revision_groups),
+            "train": len(split.get("train") or []),
+            "holdout": len(split.get("holdout") or []),
         },
         "workbooks": {
             "count": len(xlsx),
@@ -426,6 +487,9 @@ def build_summary(manifest: dict[str, Any]) -> dict[str, Any]:
             "cached_ratio": round(cached_cells / formula_cells, 4) if formula_cells else None,
             "cost_block_sheets": cost_blocks,
             "files_with_totals": totals_present,
+            "files_with_cost_price": cost_price,
+            "files_with_cash": cash,
+            "files_with_noncash": noncash,
             "files_with_payment_method": payment,
             "files_with_delivery": delivery,
             "files_with_countertop": countertop,

@@ -17,6 +17,7 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 from scripts import reconstruction_cost as rc  # noqa: E402
+from scripts.same_price_check import _our_price  # noqa: E402
 
 
 def main() -> int:
@@ -41,19 +42,22 @@ def main() -> int:
         unmodeled = set(record.get("unmodeled") or [])
         if not unmodeled:
             continue
-        supplement = sum(
-            float(line["amount"])
-            for line in sheet["items"]
-            if line.get("metric") in unmodeled
-            and not line.get("amount_inferred")
-            and float(line.get("quantity") or 0) > 0
-        )
-        if supplement <= 0:
+        base_total = 0.0
+        supplement_base = 0.0
+        for line in sheet["items"]:
+            if line.get("amount_inferred") or float(line.get("quantity") or 0) <= 0:
+                continue
+            price = _our_price(line, items)
+            if price is None:
+                continue
+            amount = float(line["quantity"]) * price
+            base_total += amount
+            if line.get("metric") in unmodeled:
+                supplement_base += amount
+        if supplement_base <= 0 or base_total <= 0:
             continue
-        full = float(record["estimate"]["derived_cost"]) + supplement
-        manager = float(record.get("manager_total_cost") or 0)
-        if manager <= 0:
-            continue
+        full = float(record["estimate"]["derived_cost"]) + supplement_base
+        manager = base_total
         error = abs(full - manager) / manager
         completed.append(
             {
@@ -61,9 +65,9 @@ def main() -> int:
                 "book": record["book"],
                 "sheet": record["sheet"],
                 "derived_cost": record["estimate"]["derived_cost"],
-                "supplement": round(supplement, 2),
+                "supplement": round(supplement_base, 2),
                 "full_cost": round(full, 2),
-                "manager_cost": manager,
+                "manager_cost": round(manager, 2),
                 "error": round(error, 4),
                 "unmodeled": sorted(unmodeled),
             }
@@ -88,7 +92,11 @@ def main() -> int:
         f"**{(payload['max_error'] or 0) * 100:.1f} %**; в ±10 %: "
         f"**{payload['within_10']}**.",
         "",
-        "| Проект | Деталировка | Дополнение | Полная | Книга | Ошибка | Не хватает |",
+        "Сравнение при **одном базовом прайсе**: деталировка + недостающие",
+        "компоненты против всей спецификации книги, пересчитанной по тому же",
+        "прайсу. Разница цен исключена, измеряется полнота состава.",
+        "",
+        "| Проект | Деталировка | Дополнение | Полная | Спецификация (база) | Ошибка | Не хватает |",
         "|---|---|---|---|---|---|---|",
     ]
     for item in completed:

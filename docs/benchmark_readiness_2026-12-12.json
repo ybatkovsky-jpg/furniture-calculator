@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-12-12",
+  "fixtures": {
+    "cases": [
+      {
+        "case": "pro100_project_a",
+        "status": "ok",
+        "expected_details": 14,
+        "parsed_details": 14,
+        "expected_panels": 13,
+        "parsed_panels": 13,
+        "ok": true
+      },
+      {
+        "case": "pro100_project_b",
+        "status": "ok",
+        "expected_details": 205,
+        "parsed_details": 205,
+        "expected_panels": 172,
+        "parsed_panels": 172,
+        "ok": true
+      },
+      {
+        "case": "pro100_project_c",
+        "status": "ok",
+        "expected_details": 145,
+        "parsed_details": 145,
+        "expected_panels": 60,
+        "parsed_panels": 60,
+        "ok": true
+      },
+      {
+        "case": "pro100_project_d",
+        "status": "ok",
+        "expected_details": 72,
+        "parsed_details": 72,
+        "expected_panels": 52,
+        "parsed_panels": 52,
+        "ok": true
+      }
+    ],
+    "passed": 4,
+    "total": 4
+  },
+  "engine_latency": {
+    "unit": "seconds",
+    "engine_only": true,
+    "note": "латентность расчётного движка без распознавания и сети",
+    "iterations": 20,
+    "median": 0.002,
+    "p95": 0.002,
+    "max": 0.453,
+    "target_seconds": 120.0,
+    "within_target": true
+  },
+  "recognition": {
+    "status": "не измерено",
+    "reason": "реальный VLM-прогон требует сети и платных вызовов; кэш эталонного альбома неполный"
+  },
+  "acceptance": {
+    "target_mean": 0.05,
+    "target_max": 0.1,
+    "eligible_cases": 0,
+    "price_mean_ok": false,
+    "price_max_ok": false,
+    "material_mean_ok": false,
+    "material_max_ok": false
+  },
+  "manager": {
+    "source": "manager_benchmark_out.json (локальный, не в Git)",
+    "note": "Кромка по торцам и фурнитура в details.txt неполные, поэтому ошибки по кромке/фурнитуре — индикативные, не приёмочные. Блок цены в этом прогоне отсутствует — цена не измерялась. Стенд собран 2026-11-26 (журнал AGENTS.md); текущий движок мог измениться — для приёмки нужен повторный прогон.",
+    "cases": 14,
+    "by_metric": {
+      "ldsp_sheets": {
+        "count": 13,
+        "mean": 1.2419,
+        "median": 1.4,
+        "max": 2.0,
+        "p95": 2.0,
+        "abstained": 1
+      },
+      "edge_m": {
+        "count": 13,
+        "mean": 2.1602,
+        "median": 0.3667,
+        "max": 24.25,
+        "p95": 0.932,
+        "abstained": 1
+      },
+      "hinges": {
+        "count": 12,
+        "mean": 0.4988,
+        "median": 0.3875,
+        "max": 1.0,
+        "p95": 1.0,
+        "abstained": 2
+      },
+      "drawers": {
+        "count": 0,
+        "abstained": 14
+      },
+      "cost_price": {
+        "count": 0,
+        "abstained": 14
+      },
+      "cash": {
+        "count": 0,
+        "abstained": 14
+      }
+    },
+    "material": {
+      "count": 26,
+      "mean": 1.7011,
+      "median": 0.6259,
+      "max": 24.25,
+      "p95": 2.0
+    },
+    "hardware": {
+      "count": 12,
+      "mean": 0.4988,
+      "median": 0.3875,
+      "max": 1.0,
+      "p95": 1.0
+    },
+    "price": {
+      "count": 0
+    }
+  }
+}

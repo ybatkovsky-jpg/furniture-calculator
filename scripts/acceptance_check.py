@@ -241,8 +241,8 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
 
     mapping = data.get("dataset_mapping") or {}
     mapping_ok = int(mapping.get("projects") or 0) >= 51 and int(
-        mapping.get("matched") or 0
-    ) >= 30
+        mapping.get("books") or 0
+    ) >= 76 and int(mapping.get("matched") or 0) >= 30
     checks.append(
         {
             "id": "dataset_mapping",
@@ -469,11 +469,16 @@ def collect() -> dict[str, Any]:
     led = _load(Path("temp") / "led_compatibility.json") or {}
     dataset_rows = _load(Path("temp") / "dataset_map.json") or []
     book_rows = _load(Path("temp") / "manager_workbooks.json") or []
+    inventory = _load(Path("docs") / "dataset_inventory_summary.json") or {}
+    inventory_books = (inventory.get("workbooks") or {}).get("count") or 0
     dataset_mapping = {
         "projects": len(_load(Path("temp") / "pro100_projects.json") or []),
-        "books": len(book_rows),
+        "books": int(inventory_books or len(book_rows)),
+        "books_with_cost": len(book_rows),
         "sheets": sum(len(book.get("sheets") or []) for book in book_rows),
         "matched": sum(1 for row in dataset_rows if row.get("matched")),
+        "train": (inventory.get("groups") or {}).get("train"),
+        "holdout": (inventory.get("groups") or {}).get("holdout"),
     }
     design = _load(Path("temp") / "e2e_price_design.json") or {}
     return {

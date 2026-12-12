@@ -42,7 +42,7 @@ def _passing_data() -> dict:
             "projects": [{"project": "demo"}],
         },
         "led": {"ok": True, "count": 7},
-        "dataset_mapping": {"projects": 51, "books": 64, "matched": 36},
+        "dataset_mapping": {"projects": 51, "books": 76, "matched": 36},
         "variants": {
             "checks": {
                 "count": 3,

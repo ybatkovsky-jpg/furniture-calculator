@@ -88,6 +88,7 @@ def run(image: Path, out_dir: Path, *, zone: str | None, fresh: bool) -> dict[st
     }
     if not modules:
         result["status"] = "no_modules"
+        result["total_seconds"] = round(time.perf_counter() - started, 3)
         return result
 
     calc_started = time.perf_counter()

@@ -64,6 +64,22 @@ def test_none_glass_and_drawer_become_empty_sets():
 # прямые тумбы/шкафы с дверями ~900мм превращались в «угловые»)
 # ════════════════════════════════════════════════════════════════════
 
+def test_wide_merged_carcass_is_flagged() -> None:
+    """Слияние >1200 мм не молчит: менеджер видит подозрение."""
+    analyzer = make_analyzer()
+    facades = [
+        make_facade("lower", 600, idx_x_pct=0, idx_w_pct=10),
+        make_facade("lower", 600, idx_x_pct=10, idx_w_pct=10),
+        make_facade("lower", 600, idx_x_pct=20, idx_w_pct=10),
+    ]
+    result = analyzer._facades_to_modules(facades)
+    assert len(result) == 1
+    assert result[0].width == 1800
+    assert result[0].facades["count"] == 3
+    assert result[0].notes is not None
+    assert ">1200" in result[0].notes
+
+
 def test_corner_requires_explicit_flag_950():
     """Ширина 950 в lower БЕЗ флага is_corner → НЕ угол, обычная lower_base."""
     analyzer = make_analyzer()

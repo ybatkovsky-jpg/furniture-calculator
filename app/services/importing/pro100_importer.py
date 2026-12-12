@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import logging
+import math
 from pathlib import Path
 from typing import Any
 
@@ -31,14 +32,19 @@ EXPORT_TEXT_FILES = ("details.txt", "elements.txt", "estimate.txt", "materials.t
 
 
 def _optional_number(text: str) -> float | None:
-    """Число из колонки; пустая/нечисловая ячейка — None (не 0)."""
+    """Число из колонки; пустая/нечисловая/NaN/Infinity ячейка — None."""
     cleaned = (text or "").strip().replace(",", ".")
     if not cleaned:
         return None
     try:
-        return float(cleaned)
+        value = float(cleaned)
     except ValueError:
         return None
+    # NaN/Infinity нельзя пускать в площадь и количество: они отравляют
+    # суммы и делают «бесконечную» деталь.
+    if not math.isfinite(value):
+        return None
+    return value
 
 
 def parse_details_line(line: str) -> dict[str, Any] | None:
@@ -100,8 +106,16 @@ def parse_details_line(line: str) -> dict[str, Any] | None:
         return None
 
     # Количество не подменяем единицей: 0/пусто — это отсутствие детали,
-    # а не одна деталь. Отрицательное/нечисловое — невалидное количество.
-    quantity_valid = quantity is not None and quantity >= 0
+    # а не одна деталь. Дробное количество для штучной детали недопустимо:
+    # не округляем его молча, а помечаем строку невалидной.
+    quantity_fractional = (
+        quantity is not None
+        and math.isfinite(quantity)
+        and not float(quantity).is_integer()
+    )
+    quantity_valid = (
+        quantity is not None and quantity >= 0 and not quantity_fractional
+    )
     quantity_int = round(quantity) if quantity_valid else 0
 
     is_panel = (
@@ -120,6 +134,8 @@ def parse_details_line(line: str) -> dict[str, Any] | None:
         "thickness_mm": _number(thickness),
         "quantity": quantity_int,
         "quantity_valid": quantity_valid,
+        "quantity_raw": quantity,
+        "quantity_fractional": quantity_fractional,
         "material": material,
         "is_panel": is_panel,
         "layout": layout,

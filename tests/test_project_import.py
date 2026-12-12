@@ -267,6 +267,29 @@ def test_parse_details_line_does_not_force_quantity_to_one() -> None:
     assert missing["is_panel"] is False
 
 
+def test_parse_details_line_rejects_nan_infinity_and_fractional_pieces() -> None:
+    nan = parse_details_line("\t100\t   \t200\t   \t16\tnan\tЦвета\\Белый")
+    assert nan is not None
+    assert nan["quantity_valid"] is False
+    assert nan["quantity"] == 0
+    assert nan["is_panel"] is False
+
+    infinity = parse_details_line("\t100\t   \t200\t   \t16\tinf\tЦвета\\Белый")
+    assert infinity is not None
+    assert infinity["quantity_valid"] is False
+    assert infinity["is_panel"] is False
+
+    fractional = parse_details_line("\t100\t   \t200\t   \t16\t2.5\tЦвета\\Белый")
+    assert fractional is not None
+    assert fractional["quantity_fractional"] is True
+    assert fractional["quantity_valid"] is False
+    assert fractional["quantity"] == 0
+    assert fractional["is_panel"] is False
+
+    bad_size = parse_details_line("\tinf\t   \t200\t   \t16\t2\tЦвета\\Белый")
+    assert bad_size is None
+
+
 def test_safe_filename_strips_directories() -> None:
     assert safe_filename("../../секрет.png") == "секрет.png"
     assert safe_filename("") == "source"

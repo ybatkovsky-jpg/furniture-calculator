@@ -566,6 +566,9 @@ def _validate_module(module: "RecognizedModule") -> tuple:
 # ОСНОВНОЙ КЛАСС
 # ================================================================
 
+MAX_SINGLE_CARCASS_WIDTH_MM = 1200
+
+
 def _merge_adjacent_modules(modules: list["RecognizedModule"]) -> list["RecognizedModule"]:
     """
     Постобработка списка модулей: убрать мусор и сгруппировать дубликаты.
@@ -1444,6 +1447,21 @@ class GeminiImageAnalyzer:
                     )
 
                 corrected = any(getattr(g[1], "corrected", False) for g in group)
+                notes: list[str] = []
+                if corrected:
+                    notes.append(
+                        "Ширина фасада была вне допустимого диапазона — "
+                        "скорректирована, проверьте размер"
+                    )
+                # Один корпус шире 1200 мм — редкость; чаще это несколько
+                # соседних корпусов, ошибочно слитых по X-смежности. Не
+                # разбиваем автоматически (можно сломать широкий шкаф), но
+                # явно показываем менеджеру.
+                if len(group) > 1 and carcass_width > MAX_SINGLE_CARCASS_WIDTH_MM:
+                    notes.append(
+                        f"объединено {len(group)} фасадов в корпус "
+                        f"{carcass_width} мм (>1200) — проверьте, не разные ли это корпуса"
+                    )
                 modules.append(RecognizedModule(
                     type=mtype,
                     width=carcass_width,
@@ -1453,10 +1471,7 @@ class GeminiImageAnalyzer:
                     has_glass=any_glass,
                     facades={"count": len(group), "type": "glass" if any_glass else "doors"},
                     drawers={"count": drawer_count} if drawer_count > 0 else None,
-                    notes=(
-                        "Ширина фасада была вне допустимого диапазона — "
-                        "скорректирована, проверьте размер"
-                    ) if corrected else None,
+                    notes="; ".join(notes) if notes else None,
                 ))
 
                 i = j

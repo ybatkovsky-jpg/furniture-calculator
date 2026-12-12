@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12 19:13",
+  "generated_at": "2026-12-12 19:23",
   "dataset": {
     "pro100_projects": 51,
     "unique_projects": 47,
@@ -233,8 +233,8 @@
   "engine_latency": {
     "iterations": 20,
     "median": 0.002,
-    "p95": 0.006,
-    "max": 0.613,
+    "p95": 0.004,
+    "max": 0.961,
     "target_seconds": 120.0,
     "within_target": true
   }

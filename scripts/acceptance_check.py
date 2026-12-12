@@ -193,6 +193,7 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         float(confirmed.get("error_to_C") or 100) <= 5.0
         and float(confirmed.get("seconds") or 999) <= 120.0
         and bool(confirmed.get("can_issue_kp"))
+        and bool((semi_auto.get("targets") or {}).get("exports_ok"))
     )
     checks.append(
         {

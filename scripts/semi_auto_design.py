@@ -65,6 +65,27 @@ def main() -> int:
     manual_cost = float(manual.json()["totals"]["cost_price"])
     auto_cash = float(auto.json()["totals"]["final_cash"])
     manual_cash = float(manual.json()["totals"]["final_cash"])
+    approval = client.post(
+        f"/api/quotes/{quote_id}/approve",
+        json={"approved_by": "manager"},
+    )
+    export = {"approval_status": approval.status_code}
+    out_dir = Path("output")
+    out_dir.mkdir(exist_ok=True)
+    excel = client.get(f"/api/excel/{quote_id}")
+    if excel.status_code == 200:
+        (out_dir / "semi_auto_design.xlsx").write_bytes(excel.content)
+        export["excel_bytes"] = len(excel.content)
+    pdf = client.post(
+        f"/api/kp-pdf/{quote_id}",
+        data={"payload": json.dumps({"variants": ["Базовая", "Стандарт", "Комфорт"]})},
+    )
+    if pdf.status_code == 200:
+        (out_dir / "semi_auto_design.pdf").write_bytes(pdf.content)
+        export["pdf_bytes"] = len(pdf.content)
+    else:
+        export["pdf_status"] = pdf.status_code
+        export["pdf_error"] = pdf.text[:300]
     payload = {
         "auto": {
             "cost_price": auto_cost,
@@ -83,9 +104,11 @@ def main() -> int:
             "can_issue_kp": bool(manual.json().get("can_issue_kp")),
         },
         "review_seconds": review_seconds,
+        "export": export,
         "targets": {
             "cost_error_le_5": abs(manual_cost - C_BASE) / C_BASE <= 0.05,
             "time_le_120": auto_seconds + manual_seconds <= 120,
+            "exports_ok": bool(export.get("excel_bytes") and export.get("pdf_bytes")),
         },
     }
     Path("temp").mkdir(exist_ok=True)

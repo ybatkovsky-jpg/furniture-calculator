@@ -34,7 +34,8 @@ def _passing_data() -> dict:
                 "error_to_C": 4.6,
                 "seconds": 0.1,
                 "can_issue_kp": True,
-            }
+            },
+            "targets": {"exports_ok": True},
         },
         "variants": {
             "checks": {

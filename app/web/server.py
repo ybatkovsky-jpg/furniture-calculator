@@ -583,7 +583,7 @@ async def _analyze_image_path(
         hardware,
         [],
         zone_type=zone_type,
-        price_book=load_price_book_sync(),
+        price_book=load_price_book_sync(DB_PATH),
     )
     quote = quote_from_result(result, reason="web", price_catalog=_price_catalog_snapshot())
     quote_id = uuid.uuid4().hex
@@ -1126,7 +1126,7 @@ async def recalc(quote_id: str, payload: dict = Body(default={})) -> JSONRespons
     )
     result = calculate_full_cost(
         modules, materials, hardware, [], zone_type=data.get("zone"),
-        price_book=load_price_book_sync(),
+        price_book=load_price_book_sync(DB_PATH),
     )
     breakdown = result.cost_breakdown
 

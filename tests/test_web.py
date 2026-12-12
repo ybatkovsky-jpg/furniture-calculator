@@ -13,8 +13,13 @@ client = TestClient(app)
 
 
 @pytest.fixture(autouse=True)
-def _no_db_status(monkeypatch):
-    """Веб-тесты не пишут статусы и версии в рабочую БД."""
+def _no_db_status(monkeypatch, price_database):
+    """Веб-тесты не пишут статусы и версии в рабочую БД.
+
+    `price_database` поднимает изолированный прайс: модули, которые читают
+    `price_items` (прайс по умолчанию, выбор материала по id), в CI не
+    зависят от наличия `data/furniture.db`.
+    """
     from app.web import server
 
     async def no_status(project_id, status):
@@ -400,7 +405,7 @@ def test_project_page_analyze_returns_quote(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(server, "PROJECTS_DIR", tmp_path / "projects")
     monkeypatch.setattr(server, "INCOMING_DIR", tmp_path / "incoming")
     monkeypatch.setattr(server, "default_materials", lambda: (MATERIALS, HARDWARE))
-    monkeypatch.setattr(server, "load_price_book_sync", dict)
+    monkeypatch.setattr(server, "load_price_book_sync", lambda *a, **k: {})
 
     async def no_save(quote_id, data):
         return False
@@ -471,7 +476,7 @@ def _prepare_quote(monkeypatch, modules=None) -> str:
         return False
 
     monkeypatch.setattr(server, "default_materials", lambda: (MATERIALS, HARDWARE))
-    monkeypatch.setattr(server, "load_price_book_sync", dict)
+    monkeypatch.setattr(server, "load_price_book_sync", lambda *a, **k: {})
     monkeypatch.setattr(server, "save_web_quote", no_save)
     server.QUOTES["edit-quote"] = {
         "quote": {},

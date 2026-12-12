@@ -256,7 +256,7 @@ def build_variants(
         try:
             # ХДФ, крепёж, цоколь, LED, подъёмники, ручки, столешница: без этого
             # набора эти строки уходили в ноль и занижали смету.
-            price_book = load_price_book_sync()
+            price_book = load_price_book_sync(DB_PATH)
         except Exception:  # noqa: BLE001 — без прайса считаем как раньше
             price_book = {}
     variants: list[Variant] = []

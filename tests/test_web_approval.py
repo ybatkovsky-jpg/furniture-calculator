@@ -14,7 +14,7 @@ client = TestClient(app)
 
 
 @pytest.fixture(autouse=True)
-def _isolated(monkeypatch):
+def _isolated(monkeypatch, price_database):
     from app.web import server
 
     async def no_status(project_id, status):

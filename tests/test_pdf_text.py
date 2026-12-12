@@ -44,10 +44,10 @@ def test_extract_dimensions_ignores_far_numbers() -> None:
     assert "2800×2070" in dimensions  # формат листа — тоже валидная цепочка
 
 
-def test_group_duplicate_views_by_shared_dimensions() -> None:
+def test_group_duplicate_views_by_shared_dimensions(tmp_path: Path) -> None:
     pages = read_page_texts(
         _pdf(
-            Path("temp/_pdf_text_groups.pdf"),
+            tmp_path / "_pdf_text_groups.pdf",
             [
                 "Кухня 3000×600 и 600×560×820",
                 "Вид сбоку: 3000×600, 600×560×820",
@@ -61,9 +61,9 @@ def test_group_duplicate_views_by_shared_dimensions() -> None:
     assert all(2 not in group for group in groups)
 
 
-def test_read_pdf_text_reports_all_pages() -> None:
+def test_read_pdf_text_reports_all_pages(tmp_path: Path) -> None:
     report = read_pdf_text(
-        _pdf(Path("temp/_pdf_text_report.pdf"), ["600×560×820", "", "3000×600"])
+        _pdf(tmp_path / "_pdf_text_report.pdf", ["600×560×820", "", "3000×600"])
     )
 
     assert len(report.pages) == 3

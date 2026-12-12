@@ -225,8 +225,10 @@ def template_bom(key: str, **kwargs: Any) -> dict[str, Any]:
                 ],
             }
         )
-    doors = spec.doors
-    drawers = spec.drawers
+    doors = int((module.get("facades") or {}).get("count") or 0)
+    drawers = int((module.get("drawers") or {}).get("count") or 0)
+    lift = bool(module.get("lift"))
+    shelves = int(module.get("shelves") or 0)
     facade_spec = module.get("facade_spec") or {}
     door_width = max(1, (int(module["width"]) - 3 * doors) // max(1, doors)) if doors else 0
     door_height = max(1, int(module["height"]) - 4) if doors else 0
@@ -240,7 +242,7 @@ def template_bom(key: str, **kwargs: Any) -> dict[str, Any]:
         else 0.0
     )
     hinges_per_door = 0
-    if doors and not spec.lift:
+    if doors and not lift:
         hinges_per_door = required_hinges(door_height)
         while (
             hinges_per_door < 8
@@ -249,7 +251,7 @@ def template_bom(key: str, **kwargs: Any) -> dict[str, Any]:
             hinges_per_door += 1
     hinges = hinges_per_door * doors
     issues: list[dict[str, Any]] = []
-    if doors and not spec.lift:
+    if doors and not lift:
         issues.extend(
             issue.as_dict()
             if hasattr(issue, "as_dict")
@@ -284,16 +286,18 @@ def template_bom(key: str, **kwargs: Any) -> dict[str, Any]:
         "hinges": hinges,
         "hinges_per_door": hinges_per_door,
         "door_weight_kg": round(door_weight_kg, 2),
-        "handles": 0 if spec.lift else doors + drawers,
+        "handles": 0 if lift else doors + drawers,
         "drawer_systems": drawers,
-        "lift_mechanisms": 1 if spec.lift else 0,
+        "lift_mechanisms": 1 if lift else 0,
         "legs": legs,
-        "shelf_supports": spec.shelves * 4,
+        "shelf_supports": shelves * 4,
         "compatibility_issues": issues,
     }
     assumptions = list(spec.assumptions)
-    if spec.appliance:
-        assumptions.append(f"встроенная техника: {spec.appliance}, вырез не подтверждён")
+    if module.get("appliance"):
+        assumptions.append(
+            f"встроенная техника: {module['appliance']}, вырез не подтверждён"
+        )
     return {
         "module": module,
         "parts": len(details),

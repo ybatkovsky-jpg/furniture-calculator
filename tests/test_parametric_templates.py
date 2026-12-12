@@ -76,6 +76,24 @@ def test_appliance_templates_declare_unknown_cutout() -> None:
         assert any("встроенная техника" in item for item in result["assumptions"])
 
 
+def test_hardware_uses_overridden_facades_and_drawers() -> None:
+    result = template_bom(
+        "lower_door",
+        facades={"count": 2},
+        drawers={"count": 1},
+    )
+    assert result["hardware"]["hinges"] == 4
+    assert result["hardware"]["handles"] == 3
+    assert result["hardware"]["drawer_systems"] == 1
+
+
+def test_lift_override_removes_hinges() -> None:
+    result = template_bom("upper_door", lift=True, handle_mode="lift")
+    assert result["hardware"]["hinges"] == 0
+    assert result["hardware"]["lift_mechanisms"] == 1
+    assert result["hardware"]["handles"] == 0
+
+
 def test_unknown_template_raises() -> None:
     with pytest.raises(KeyError):
         build_template("нет-такого")

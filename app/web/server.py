@@ -396,6 +396,19 @@ def _price_item(connection: sqlite3.Connection, category: str) -> dict | None:
     return dict(row) if row else None
 
 
+def _price_item_like(
+    connection: sqlite3.Connection, category: str, like: str
+) -> dict | None:
+    """Дешёвая позиция выбранного бренда/типа в категории."""
+    row = connection.execute(
+        "select * from price_items where is_active=1 and category=? "
+        "and name like ? and unit_price is not null "
+        "order by unit_price asc limit 1",
+        (category, f"%{like}%"),
+    ).fetchone()
+    return dict(row) if row else None
+
+
 def default_materials() -> tuple[dict, dict]:
     """Материалы и фурнитура по умолчанию из прайса.
 
@@ -420,6 +433,11 @@ def default_materials() -> tuple[dict, dict]:
         facade = _price_item(connection, "Фасады") or _price_item(connection, "МДФ плиты")
         hinges = _price_item(connection, "Петли")
         drawers = _price_item(connection, "Ящики")
+        ldsp = _price_item_like(connection, "ЛДСП", "LAMARTY") or ldsp
+        edge = _price_item_like(connection, "Кромка", "EGGER 0,8") or edge
+        facade = _price_item_like(connection, "Фасады", "МАТОВЫЙ") or facade
+        hinges = _price_item_like(connection, "Петли", "Боярд") or hinges
+        drawers = _price_item_like(connection, "Ящики", "Avantech") or drawers
         handles = _price_item(connection, "Ручки")
     finally:
         connection.close()

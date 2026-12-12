@@ -18,6 +18,10 @@ def _passing_data() -> dict:
             "configurations": 45,
             "problems": [],
         },
+        "template_cost": {
+            "configurations": 45,
+            "problems": [],
+        },
         "parser": {
             "ok": True,
             "pieces": 6748,
@@ -111,5 +115,12 @@ def test_design_price_over_tolerance_blocks() -> None:
 def test_template_problem_blocks() -> None:
     data = _passing_data()
     data["templates"]["problems"] = ["x: без кромки"]
+    report = evaluate(data)
+    assert report["ok"] is False
+
+
+def test_template_zero_cost_blocks() -> None:
+    data = _passing_data()
+    data["template_cost"]["problems"] = ["x: нулевая стоимость"]
     report = evaluate(data)
     assert report["ok"] is False

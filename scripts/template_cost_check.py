@@ -1,0 +1,150 @@
+"""Себестоимость 45 шаблонных конфигураций на действующем прайсе.
+
+Считает каждый модуль через `calculate_full_cost` с материалами по умолчанию.
+Это проверка, что шаблон вообще считает стоимость и не имеет молчаливых нулей.
+Цены и финансовая политика не меняются.
+
+Запуск:
+    .\\venv\\Scripts\\python.exe scripts\\template_cost_check.py
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import sys
+from pathlib import Path
+from typing import Any
+
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
+
+from app.domain.parametric_templates import TEMPLATES, build_template
+from app.services.calc_engine import calculate_full_cost
+from app.services.price_book import load_price_book_sync
+from app.web.server import DB_PATH, default_materials
+
+logger = logging.getLogger("template_cost")
+
+DEFAULT_OUT = Path("docs") / "template_cost_2026-12-12.md"
+DEFAULT_JSON = Path("temp") / "template_cost.json"
+
+
+def _configs() -> list[tuple[str, str, dict[str, Any]]]:
+    rows = []
+    for key, spec in TEMPLATES.items():
+        rows.extend(
+            [
+                (key, "типовая", {}),
+                (
+                    key,
+                    "изменённая",
+                    {
+                        "width_mm": spec.width_mm + 200,
+                        "height_mm": spec.height_mm + 100,
+                    },
+                ),
+                (
+                    key,
+                    "граничная",
+                    {
+                        "width_mm": 1800 if spec.width_mm <= 1200 else 300,
+                        "height_mm": 2400 if spec.height_mm < 2000 else 900,
+                    },
+                ),
+            ]
+        )
+    return rows
+
+
+def check() -> dict[str, Any]:
+    materials, hardware = default_materials()
+    price_book = load_price_book_sync(DB_PATH)
+    rows = []
+    problems = []
+    for key, label, overrides in _configs():
+        module = build_template(key, **overrides)
+        result = calculate_full_cost(
+            [module],
+            materials,
+            hardware,
+            [],
+            price_book=price_book,
+        )
+        cost = float(result.cost_breakdown.cost_price)
+        cash = float(result.cost_breakdown.final_cash)
+        if cost <= 0 or cash <= 0:
+            problems.append(f"{key}/{label}: нулевая стоимость")
+        rows.append(
+            {
+                "key": key,
+                "label": label,
+                "title": TEMPLATES[key].title,
+                "width_mm": module["width"],
+                "height_mm": module["height"],
+                "cost_price": round(cost, 2),
+                "final_cash": round(cash, 2),
+                "blocking": not result.can_issue_kp,
+                "reasons": list(result.warnings) + list(result.missing_prices),
+            }
+        )
+    return {
+        "configurations": len(rows),
+        "rows": rows,
+        "problems": problems,
+    }
+
+
+def render(report: dict[str, Any]) -> str:
+    lines = [
+        "# Себестоимость 45 шаблонных конфигураций — 2026-12-12",
+        "",
+        (f"Конфигураций: **{report['configurations']}**, проблем: "
+        f"**{len(report['problems'])}**."),
+        "",
+        "| Шаблон | Конфигурация | Ш×В | Себестоимость | Наличка | Блокировки |",
+        "|---|---|---|---|---|---|",
+    ]
+    for row in report["rows"]:
+        lines.append(
+            f"| {row['title']} | {row['label']} | {row['width_mm']}×"
+            f"{row['height_mm']} | {row['cost_price']:.2f} | "
+            f"{row['final_cash']:.2f} | {len(row['reasons'])} |"
+        )
+    lines += [
+        "",
+        "Проблемы:" if report["problems"] else "Проблем не найдено.",
+        *[f"- {problem}" for problem in report["problems"]],
+        "",
+        ("Блокировки КП — это отсутствующие цены/опции, а не ошибка шаблона. "
+        "Финансовая политика и прайс не менялись."),
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Себестоимость шаблонов")
+    parser.add_argument("--out", default=str(DEFAULT_OUT))
+    parser.add_argument("--json", default=str(DEFAULT_JSON))
+    args = parser.parse_args(argv)
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    report = check()
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render(report), encoding="utf-8")
+    json_path = Path(args.json)
+    json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    logger.info(
+        "Конфигураций: %s; проблем: %s",
+        report["configurations"],
+        len(report["problems"]),
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

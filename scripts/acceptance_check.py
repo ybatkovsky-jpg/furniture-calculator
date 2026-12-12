@@ -87,6 +87,26 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    template_cost = data.get("template_cost") or {}
+    template_cost_ok = (
+        int(template_cost.get("configurations") or 0) >= 45
+        and not (template_cost.get("problems") or [])
+    )
+    checks.append(
+        {
+            "id": "templates_cost",
+            "title": "Себестоимость 45 шаблонных конфигураций",
+            "ok": template_cost_ok,
+            "details": {
+                "configurations": template_cost.get("configurations"),
+                "problems": len(template_cost.get("problems") or []),
+            },
+            "blocker": None
+            if template_cost_ok
+            else "не все 45 конфигураций дают положительную себестоимость",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -274,6 +294,7 @@ def collect() -> dict[str, Any]:
     reconstruction = _load(Path("docs") / "reconstruction_cost_summary.json") or {}
     dataset = _load(Path("tests") / "fixtures" / "reference_dataset.json") or {}
     templates = _load(Path("temp") / "template_core.json") or {}
+    template_cost = _load(Path("temp") / "template_cost.json") or {}
     design = _load(Path("temp") / "e2e_price_design.json") or {}
     return {
         "reference_dataset": {
@@ -281,6 +302,7 @@ def collect() -> dict[str, Any]:
             "total": (dataset.get("counts") or {}).get("total"),
         },
         "templates": templates,
+        "template_cost": template_cost,
         "parser": parser,
         "pricing": pricing,
         "recognition": recognition,

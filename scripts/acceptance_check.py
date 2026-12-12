@@ -239,6 +239,22 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    mapping = data.get("dataset_mapping") or {}
+    mapping_ok = int(mapping.get("projects") or 0) >= 51 and int(
+        mapping.get("matched") or 0
+    ) >= 30
+    checks.append(
+        {
+            "id": "dataset_mapping",
+            "title": "Сопоставление ПРО100 и Excel-книг",
+            "ok": mapping_ok,
+            "details": mapping,
+            "blocker": None
+            if mapping_ok
+            else "Меньше 51 проекта или 30 подтверждённых пар ПРО100↔книга",
+        }
+    )
+
     parser = data.get("parser") or {}
     checks.append(
         {
@@ -451,6 +467,14 @@ def collect() -> dict[str, Any]:
     semi_auto = _load(Path("temp") / "semi_auto_design.json") or {}
     nesting = _load(Path("temp") / "nesting_benchmark.json") or {}
     led = _load(Path("temp") / "led_compatibility.json") or {}
+    dataset_rows = _load(Path("temp") / "dataset_map.json") or []
+    book_rows = _load(Path("temp") / "manager_workbooks.json") or []
+    dataset_mapping = {
+        "projects": len(_load(Path("temp") / "pro100_projects.json") or []),
+        "books": len(book_rows),
+        "sheets": sum(len(book.get("sheets") or []) for book in book_rows),
+        "matched": sum(1 for row in dataset_rows if row.get("matched")),
+    }
     design = _load(Path("temp") / "e2e_price_design.json") or {}
     return {
         "reference_dataset": {
@@ -464,6 +488,7 @@ def collect() -> dict[str, Any]:
         "semi_auto": semi_auto,
         "nesting": nesting,
         "led": led,
+        "dataset_mapping": dataset_mapping,
         "parser": parser,
         "pricing": pricing,
         "recognition": recognition,

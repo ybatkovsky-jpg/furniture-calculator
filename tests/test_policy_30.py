@@ -1,4 +1,4 @@
-"""Финансовая политика REAL-KITCHEN-02: 35%, доставка 10 000, безнал 1,10."""
+"""Финансовая политика REAL-KITCHEN-02: 30%, доставка 10 000, безнал 1,10."""
 
 import pytest
 
@@ -6,8 +6,8 @@ from app.config import settings
 from app.services.cost_calc import calculate_cost
 
 
-def test_financial_policy_is_35_percent() -> None:
-    assert settings.profit_rate == 0.35
+def test_financial_policy_is_30_percent() -> None:
+    assert settings.profit_rate == 0.30
     assert settings.delivery_fee_client == 10_000
     assert settings.noncash_markup == 1.10
 

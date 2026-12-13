@@ -35,7 +35,7 @@ def test_current_policy_is_approved_and_matches_owner_decision() -> None:
     assert record.version == PRODUCTION_VERSION
     assert record.status == "approved"
     assert policy.version == PRODUCTION_VERSION
-    assert record.coefficients["profit_rate"] == 0.35
+    assert record.coefficients["profit_rate"] == 0.30
     assert record.coefficients["noncash_markup"] == 1.10
     assert record.coefficients["installation_rate"] == 0.15
     assert policy_compliance_issues(policy) == []
@@ -75,7 +75,7 @@ def test_unknown_policy_version_blocks_kp() -> None:
 
 def test_changed_coefficient_without_new_version_blocks_kp() -> None:
     """Главный риск: поменяли PROFIT_RATE, версия осталась «1.0»."""
-    policy = PricingPolicy(version="1.0", profit_rate=0.30)
+    policy = PricingPolicy(version="1.0", profit_rate=0.25)
     issues = policy_compliance_issues(policy)
     assert any("profit_rate" in issue for issue in issues)
 
@@ -94,7 +94,7 @@ def test_risk_reserve_is_not_core_and_does_not_block() -> None:
 
 def test_fingerprint_changes_with_coefficients() -> None:
     base = policy_fingerprint(PricingPolicy())
-    changed = policy_fingerprint(PricingPolicy(profit_rate=0.30))
+    changed = policy_fingerprint(PricingPolicy(profit_rate=0.25))
     assert base != changed
     assert base == policy_fingerprint(PricingPolicy())
 

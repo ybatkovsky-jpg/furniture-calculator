@@ -123,7 +123,7 @@ def calculate_cost(
     installation_rate: float = 0.15,
     design_rate: float = 0.10,
     overhead_rate: float = 0.05,
-    profit_rate: float = 0.35,
+    profit_rate: float = 0.30,
     risk_reserve_rate: float = 0.0,
     tech_director_rate: float = 0.015,
     manager_rate: float = 0.0,

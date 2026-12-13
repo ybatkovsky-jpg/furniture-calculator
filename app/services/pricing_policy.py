@@ -28,7 +28,7 @@ class PricingPolicy:
     installation_rate: float = 0.15
     design_rate: float = 0.10
     overhead_rate: float = 0.05
-    profit_rate: float = 0.35
+    profit_rate: float = 0.30
     tech_director_rate: float = 0.015
     manager_rate: float = 0.0
     designer_rate: float = 0.0
@@ -46,7 +46,7 @@ class PricingPolicy:
     risk_reserve_rate: float = 0.0
     # P1-10: версия политики — попадает в снимок и версию расчёта.
     version: str = "1.0"
-    # Решение собственника 24.11.2026: 35/10/15 зафиксированы.
+    # Рабочая ставка 30 % (13.12.2026); 35 % — альтернативный сценарий.
     policy_status: str = "approved"
     designer_bonus_rate: float = 0.10
     sheet_utilization: float = 0.85

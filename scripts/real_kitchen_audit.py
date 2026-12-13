@@ -143,9 +143,17 @@ def main() -> int:
             price = 3550.0
         if qty > 0:
             hardware_lines.append({"name": name, "qty": qty, "price": price or None, "amount": qty * price, "missing": price <= 0})
+    avent = [x for x in hardware_lines if "aventos" in x["name"].casefold()]
+    if avent:
+        hardware_lines = [x for x in hardware_lines if x not in avent]
+        hardware_lines.append({"name": "AVENTOS HK-XS: комплект (3 компонента)", "qty": 1,
+                               "price": None, "amount": 0, "missing": True})
     hardware_cost = sum(item["amount"] for item in hardware_lines)
     cost = calculate_cost(material_cost=material_cost, edge_cost=edge_cost,
                           facade_cost=facade_cost, hardware_cost=hardware_cost)
+    cost35 = calculate_cost(material_cost=material_cost, edge_cost=edge_cost,
+                            facade_cost=facade_cost, hardware_cost=hardware_cost,
+                            profit_rate=0.35)
     payload = {
         "unique": len(items), "qty": sum(i["qty"] for i in items),
         "by_kind": dict(by_kind), "qty_by_kind": dict(qty_kind),
@@ -158,7 +166,8 @@ def main() -> int:
         "edge_cost": round(edge_cost, 2), "hardware_cost": round(hardware_cost, 2),
         "hardware_lines": hardware_lines,
         "hardware_missing": [x for x in hardware_lines if x["missing"]],
-        "cost35": asdict(cost),
+        "cost30": asdict(cost),
+        "cost35": asdict(cost35),
         "cost_price": cost.cost_price, "subtotal": cost.subtotal,
         "final_cash": cost.final_cash, "final_noncash": cost.final_noncash,
         "assumptions": [

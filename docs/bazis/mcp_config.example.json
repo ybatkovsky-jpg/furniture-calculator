@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "bazis": {
+      "command": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\.venv\\Scripts\\python.exe",
+      "args": [
+        "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\scripts\\bazis_mcp_server.py"
+      ],
+      "env": {
+        "BAZIS_GATEWAY_ROOT": "C:\\Users\\Public\\BazisGateway",
+        "BAZIS_JOB_TIMEOUT": "150"
+      }
+    }
+  }
+}

@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get("BAZIS_GATEWAY_ROOT", r"C:\Users\Public\BazisGateway"))
 MODULE_ROOTS = [Path(r"D:\BazisMebel"), ROOT]
-TIMEOUT = float(os.environ.get("BAZIS_JOB_TIMEOUT", "120"))
+TIMEOUT = float(os.environ.get("BAZIS_JOB_TIMEOUT", "180"))
 PROTOCOL = "2024-11-05"
 SERVER = {"name": "bazis-gateway", "version": "2.0"}
 
@@ -68,7 +68,69 @@ _TOOL_ARGS = {
     "bazis_cancel_job": ["job_id"],
     "bazis_export_3d": ["path"],
     "bazis_get_panels": ["path"],
+    "bazis_get_edgebanding": ["path"],
+    "bazis_get_hardware": ["path"],
 }
+
+HARDWARE_WORDS = (
+    "петл", "направляющ", "tandembox", "legrabox", "movento",
+    "ящик", "ручк", "саморез", "евровинт", "креп", "опора",
+)
+
+
+def tree(path: Path) -> dict:
+    if not _allowed(path):
+        return {"status": "error", "error": "path not allowed"}
+    return submit({"operation": "tree", "path": str(path)})
+
+
+def extract_edges(result: dict) -> dict:
+    edges = []
+    total = 0.0
+    for item in result.get("objects") or []:
+        w = float(item.get("w") or 0)
+        h = float(item.get("h") or 0)
+        t = float(item.get("thickness") or 0)
+        if not (t > 0 and w > 0 and h > 0):
+            continue
+        contour = item.get("contour") or []
+        for butt in item.get("butts") or []:
+            elem = butt.get("elem")
+            length = None
+            if isinstance(elem, int) and 0 <= elem < len(contour):
+                length = contour[elem].get("len")
+            if length:
+                total += float(length)
+            edges.append(
+                {
+                    "panel": item.get("name"),
+                    "material": butt.get("material"),
+                    "length_mm": length,
+                    "sign": butt.get("sign"),
+                }
+            )
+    return {
+        "status": "success",
+        "edge_count": len(edges),
+        "total_m": round(total / 1000, 2),
+        "edges": edges,
+        "note": "Длина из ObjLength контура; ширина/свес кромки не подтверждены.",
+    }
+
+
+def extract_hardware(result: dict) -> dict:
+    found: dict[str, int] = {}
+    for item in result.get("objects") or []:
+        name = str(item.get("name") or "")
+        low = name.casefold()
+        if any(word in low for word in HARDWARE_WORDS):
+            found[name] = found.get(name, 0) + 1
+    return {
+        "status": "success",
+        "types": len(found),
+        "hardware": found,
+        "note": "Количество — число объектов в дереве; комплектность требует подтверждения.",
+    }
 
 
 def _json(payload: object) -> str:
@@ -107,7 +169,14 @@ def submit(job: dict) -> dict:
     deadline = time.monotonic() + TIMEOUT
     while time.monotonic() < deadline:
         if (outbox / f"{job_id}.json").exists():
-            return _read_json(outbox / f"{job_id}.json") or {"status": "error"}
+            parsed = _read_json(outbox / f"{job_id}.json")
+            if parsed is None:
+                # Файл мог быть создан, но ещё не дописан.
+                time.sleep(0.3)
+                parsed = _read_json(outbox / f"{job_id}.json")
+            if parsed is None:
+                return {"status": "error", "error": "bad_json", "job_id": job_id}
+            return parsed
         time.sleep(0.25)
     return {"status": "error", "error": f"timeout {TIMEOUT}s", "job_id": job_id}
 
@@ -145,10 +214,9 @@ def tools_call(name: str, args: dict) -> dict:
                 "load_model", "inspect_module", "insert_module",
                 "assemble", "save_model", "get_panels",
             ],
-            "partial": ["resize_module"],
+            "partial": ["resize_module", "get_edgebanding", "get_hardware"],
             "unsupported": [
-                "create_project", "get_edgebanding", "get_hardware",
-                "export_bom", "export_3d",
+                "create_project", "export_bom", "export_3d",
             ],
             "notes": {
                 "resize_module": "ElasticResize масштабирует, не пересчитывает зависимости",
@@ -171,7 +239,13 @@ def tools_call(name: str, args: dict) -> dict:
     if name in {"bazis_create_project", "bazis_export_bom", "bazis_export_3d"}:
         return {"status": "NOT_IMPLEMENTED", "tool": name}
     if name in {"bazis_get_edgebanding", "bazis_get_hardware"}:
-        return {"status": "UNSUPPORTED", "tool": name}
+        path_value = args.get("path")
+        if not path_value:
+            return {"status": "error", "error": "path required"}
+        result = tree(Path(str(path_value)))
+        if result.get("status") != "success":
+            return result
+        return extract_edges(result) if name == "bazis_get_edgebanding" else extract_hardware(result)
     if name == "bazis_resize_module":
         return {
             "status": "UNSUPPORTED",

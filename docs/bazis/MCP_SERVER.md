@@ -29,8 +29,8 @@
 | `bazis_resize_module` | UNSUPPORTED | `ElasticResize` — масштабирование, не параметрика |
 | `bazis_assemble` | VERIFIED | композиция + `SaveModel` |
 | `bazis_get_panels` | VERIFIED с `path` | load + панели; без path — NOT_IMPLEMENTED |
-| `bazis_get_edgebanding` | UNSUPPORTED | длина кромки не извлекается |
-| `bazis_get_hardware` | UNSUPPORTED | отдельных позиций фурнитуры нет |
+| `bazis_get_edgebanding` | PARTIAL с `path` | 94 участка, 53,57 м из дерева |
+| `bazis_get_hardware` | PARTIAL с `path` | 42 типа по именам; комплектность не подтверждена |
 | `bazis_export_bom` | NOT_IMPLEMENTED | нужен штатный XML Сметы |
 | `bazis_save_model` | VERIFIED | build + `SaveModel` |
 | `bazis_export_3d` | NOT_IMPLEMENTED | 3D-экспорт не подтверждён |
@@ -42,6 +42,7 @@
 - `initialize` → protocol `2024-11-05`, 17 инструментов;
 - `bazis_health` → `status:ok`;
 - `bazis_get_capabilities` → корректный JSON;
+- `get_edgebanding` → 94 участка/53,57 м; `get_hardware` → 42 типа;
 - stdio-цикл отвечает на `tools/list` и `tools/call`.
 
 ## Ограничение

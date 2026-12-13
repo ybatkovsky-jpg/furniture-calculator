@@ -103,6 +103,11 @@ function Build-Script([string]$id, $job) {
         $lines += 'result.batchCount = result.batches.length;'
     }
     elseif ($operation -eq 'tree') {
+        if ($job.path) {
+            $treePath = [string]$job.path
+            if (-not (Test-AllowedPath $treePath)) { throw "path not allowed: $treePath" }
+            $lines += 'LoadModel("' + $treePath.Replace('\','/') + '"); result.loaded = true;'
+        }
         $lines += 'result.objects = [];'
         $lines += 'function walkNode(o, path, depth) {'
         $lines += '  var node = {path:path, depth:depth, name:"?", type:"?", count:null, thickness:null, material:null};'

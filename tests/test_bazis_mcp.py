@@ -31,7 +31,8 @@ def test_required_tools_are_declared() -> None:
 def test_unavailable_operations_are_explicit() -> None:
     assert tools_call("bazis_create_project", {})["status"] == "NOT_IMPLEMENTED"
     assert tools_call("bazis_export_bom", {})["status"] == "NOT_IMPLEMENTED"
-    assert tools_call("bazis_get_edgebanding", {})["status"] == "UNSUPPORTED"
+    assert tools_call("bazis_get_edgebanding", {})["status"] == "error"
+    assert tools_call("bazis_get_hardware", {})["status"] == "error"
     assert tools_call("bazis_resize_module", {})["status"] == "UNSUPPORTED"
 
 

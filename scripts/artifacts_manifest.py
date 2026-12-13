@@ -21,6 +21,8 @@ FILES = [
     "temp/e2e_price_design.json",
     "temp/auto_standard.json",
     "docs/module_library_2026-12-13.json",
+    "docs/project_passports_2026-12-13.json",
+    "docs/core_acceptance_2026-12-13.md",
 ]
 
 

@@ -1,0 +1,1409 @@
+{
+  "version": "2026-12-13",
+  "count": 28,
+  "quarantine": 8,
+  "calibration": 20,
+  "independent": 0,
+  "note": "Неисключённые проекты остаются в выборке; карантин показан отдельно.",
+  "projects": [
+    {
+      "id": "Букреева::Маргарита кухня",
+      "category": "кухня",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет тумбы и инсталяции.xlsx",
+        "sheet": "Маргарита кухня",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": null,
+      "details": {
+        "ldsp_sheets": 1.0,
+        "hdf_sheets": 1,
+        "edge_m": 20.93
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 1.0,
+        "edge": 117.0,
+        "hdf": 2.0,
+        "hinges": 8.0,
+        "guides": 1.0
+      },
+      "manager_cost": 21415.0,
+      "derived_cost": 7305.89,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Вордкласс каб.медика::Фанера для лавочек",
+      "category": "не указана",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет кабинет медика 2 варианта.xlsx",
+        "sheet": "Фанера для лавочек",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": null,
+      "details": {
+        "ldsp_sheets": 4.0,
+        "hdf_sheets": 2,
+        "edge_m": 95.02
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 2.0,
+        "hinges": 2.0
+      },
+      "manager_cost": 14000.0,
+      "derived_cost": 32580.51,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [
+        "LDSP менеджера 2 листов против 4 расчётных"
+      ],
+      "quarantine_reason": "LDSP менеджера 2 листов против 4 расчётных",
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "quarantine",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Дмитрий и Галина::Кухня ЛДСП белый + EVO c верхом",
+      "category": "кухня",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет кухонь.xlsx",
+        "sheet": "Кухня ЛДСП белый + EVO c верхом",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 13.0,
+      "details": {
+        "ldsp_sheets": 7.0,
+        "hdf_sheets": 3,
+        "edge_m": 231.53
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 7.0,
+        "edge": 512.0,
+        "hdf": 7.0,
+        "hinges": 17.0,
+        "drawers": 13.0,
+        "guides": 7.0
+      },
+      "manager_cost": 103607.0,
+      "derived_cost": 38098.9,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "жк графит вариант с кварцем::Двери BLUM",
+      "category": "не указана",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет витрин 01.06.2026.xlsx",
+        "sheet": "Двери BLUM",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 4.0,
+      "details": {
+        "ldsp_sheets": 5.0,
+        "hdf_sheets": 2,
+        "edge_m": 149.81
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 1.0,
+        "edge": 117.2,
+        "hinges": 20.0,
+        "drawers": 4.0,
+        "guides": 3.0,
+        "handles": 7.0
+      },
+      "manager_cost": 80955.0,
+      "derived_cost": 40264.98,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [
+        "LDSP менеджера 1 листов против 5 расчётных"
+      ],
+      "quarantine_reason": "LDSP менеджера 1 листов против 5 расчётных",
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "quarantine",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "жк графит недоделаный::Кухня ЛДСП + МДФ бюджетная",
+      "category": "кухня",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет кухни.xlsx",
+        "sheet": "Кухня ЛДСП + МДФ бюджетная",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 13.0,
+      "details": {
+        "ldsp_sheets": 5.0,
+        "hdf_sheets": 2,
+        "edge_m": 180.77
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 5.0,
+        "edge": 452.0,
+        "hdf": 6.0,
+        "hinges": 29.0,
+        "drawers": 13.0,
+        "guides": 4.0
+      },
+      "manager_cost": 128058.0,
+      "derived_cost": 31026.7,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "кабинет медика вар 1::Фанера для лавочек",
+      "category": "кабинет",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет кабинет медика 2 варианта.xlsx",
+        "sheet": "Фанера для лавочек",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": null,
+      "details": {
+        "ldsp_sheets": 5.0,
+        "hdf_sheets": 2,
+        "edge_m": 105.15
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 2.0,
+        "hinges": 2.0
+      },
+      "manager_cost": 14000.0,
+      "derived_cost": 36549.86,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [
+        "LDSP менеджера 2 листов против 5 расчётных"
+      ],
+      "quarantine_reason": "LDSP менеджера 2 листов против 5 расчётных",
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "quarantine",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Кухня::Кухня столешка и стеновая ЛДСП",
+      "category": "кухня",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет кухнии 2.xlsx",
+        "sheet": "Кухня столешка и стеновая ЛДСП",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 5.0,
+      "details": {
+        "ldsp_sheets": 4.0,
+        "hdf_sheets": 2,
+        "edge_m": 134.3
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 5.0,
+        "edge": 200.0,
+        "hdf": 2.0,
+        "hinges": 34.0,
+        "drawers": 5.0,
+        "guides": 6.0
+      },
+      "manager_cost": 50380.0,
+      "derived_cost": 22087.54,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Кухня AGT 384::Кухня ЛДСП + МДФ бюджетная",
+      "category": "кухня",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет кухни.xlsx",
+        "sheet": "Кухня ЛДСП + МДФ бюджетная",
+        "confidence": "medium"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 13.0,
+      "details": {
+        "ldsp_sheets": 6.0,
+        "hdf_sheets": 3,
+        "edge_m": 172.5
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 5.0,
+        "edge": 452.0,
+        "hdf": 6.0,
+        "hinges": 29.0,
+        "drawers": 13.0,
+        "guides": 4.0
+      },
+      "manager_cost": 128058.0,
+      "derived_cost": 49066.13,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Кухня без верхних шкафов::Кухня ЛДСП EGGER+ПВХ с вер (3)",
+      "category": "кухня",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет кухонь.xlsx",
+        "sheet": "Кухня ЛДСП EGGER+ПВХ с вер (3)",
+        "confidence": "medium"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 13.0,
+      "details": {
+        "ldsp_sheets": 6.0,
+        "hdf_sheets": 2,
+        "edge_m": 200.61
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 6.0,
+        "edge": 422.0,
+        "hdf": 2.0,
+        "hinges": 17.0,
+        "drawers": 13.0,
+        "guides": 7.0
+      },
+      "manager_cost": 133007.0,
+      "derived_cost": 31769.39,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Кухня без верхних шкафов с витриной::Кухня ЛДСП EGGER+ПВХ с вер (3)",
+      "category": "кухня",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет кухонь.xlsx",
+        "sheet": "Кухня ЛДСП EGGER+ПВХ с вер (3)",
+        "confidence": "medium"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 13.0,
+      "details": {
+        "ldsp_sheets": 6.0,
+        "hdf_sheets": 2,
+        "edge_m": 218.23
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 6.0,
+        "edge": 422.0,
+        "hdf": 2.0,
+        "hinges": 17.0,
+        "drawers": 13.0,
+        "guides": 7.0
+      },
+      "manager_cost": 133007.0,
+      "derived_cost": 32333.3,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Кухня Истомина 23::Кухня ЛКР",
+      "category": "кухня",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "кухня бюджетный.xlsx",
+        "sheet": "Кухня ЛКР",
+        "confidence": "medium"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 13.0,
+      "details": {
+        "ldsp_sheets": 7.0,
+        "hdf_sheets": 3,
+        "edge_m": 236.41
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 7.0,
+        "edge": 325.0,
+        "hdf": 3.0,
+        "hinges": 24.0,
+        "drawers": 13.0,
+        "guides": 6.0
+      },
+      "manager_cost": 265062.0,
+      "derived_cost": 38120.25,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Кухня Истомина 23 УГЛОВАЯ::Кухня ЛКР",
+      "category": "кухня",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "кухня бюджетный.xlsx",
+        "sheet": "Кухня ЛКР",
+        "confidence": "medium"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 13.0,
+      "details": {
+        "ldsp_sheets": 7.0,
+        "hdf_sheets": 3,
+        "edge_m": 267.23
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 7.0,
+        "edge": 325.0,
+        "hdf": 3.0,
+        "hinges": 24.0,
+        "drawers": 13.0,
+        "guides": 6.0
+      },
+      "manager_cost": 265062.0,
+      "derived_cost": 39061.49,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Кухня Полина::кухня лдсп еггер 16.05",
+      "category": "кухня",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет с кухней 16.05.xlsx",
+        "sheet": "кухня лдсп еггер 16.05",
+        "confidence": "high"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 5.0,
+      "details": {
+        "ldsp_sheets": 12.0,
+        "hdf_sheets": 4,
+        "edge_m": 394.43
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 12.0,
+        "edge": 362.0,
+        "hdf": 3.0,
+        "hinges": 12.0,
+        "drawers": 5.0,
+        "guides": 2.0,
+        "handles": 2.0
+      },
+      "manager_cost": 97161.0,
+      "derived_cost": 87052.76,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Кухня со скрытыми ящиками::Кухня ETERNO+BLUM",
+      "category": "кухня",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет на всю кваритру.xlsx",
+        "sheet": "Кухня ETERNO+BLUM",
+        "confidence": "medium"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 15.0,
+      "details": {
+        "ldsp_sheets": 8.0,
+        "hdf_sheets": 3,
+        "edge_m": 250.45
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 5.0,
+        "edge": 482.0,
+        "hdf": 8.0,
+        "hinges": 30.0,
+        "drawers": 15.0,
+        "guides": 5.0,
+        "handles": 2.0
+      },
+      "manager_cost": 335474.0,
+      "derived_cost": 60514.34,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [
+        "LDSP менеджера 5 листов против 8 расчётных"
+      ],
+      "quarantine_reason": "LDSP менеджера 5 листов против 8 расчётных",
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "quarantine",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "мед кабинет 1::Фанера для лавочек",
+      "category": "кабинет",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет кабинет медика 2 варианта.xlsx",
+        "sheet": "Фанера для лавочек",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": null,
+      "details": {
+        "ldsp_sheets": 4.0,
+        "hdf_sheets": 2,
+        "edge_m": 98.29
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 2.0,
+        "hinges": 2.0
+      },
+      "manager_cost": 14000.0,
+      "derived_cost": 29680.22,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [
+        "LDSP менеджера 2 листов против 4 расчётных"
+      ],
+      "quarantine_reason": "LDSP менеджера 2 листов против 4 расчётных",
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "quarantine",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "мед кабинет 2::Фанера для лавочек",
+      "category": "кабинет",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет кабинет медика 2 варианта.xlsx",
+        "sheet": "Фанера для лавочек",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": null,
+      "details": {
+        "ldsp_sheets": 5.0,
+        "hdf_sheets": 2,
+        "edge_m": 103.67
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 2.0,
+        "hinges": 2.0
+      },
+      "manager_cost": 14000.0,
+      "derived_cost": 33452.44,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [
+        "LDSP менеджера 2 листов против 5 расчётных"
+      ],
+      "quarantine_reason": "LDSP менеджера 2 листов против 5 расчётных",
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "quarantine",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "мед кабинет 3::Фанера для лавочек",
+      "category": "кабинет",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет кабинет медика 2 варианта.xlsx",
+        "sheet": "Фанера для лавочек",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": null,
+      "details": {
+        "ldsp_sheets": 7.0,
+        "hdf_sheets": 2,
+        "edge_m": 200.56
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 2.0,
+        "hinges": 2.0
+      },
+      "manager_cost": 14000.0,
+      "derived_cost": 55953.05,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [
+        "LDSP менеджера 2 листов против 7 расчётных"
+      ],
+      "quarantine_reason": "LDSP менеджера 2 листов против 7 расчётных",
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "quarantine",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Общага::Тумбы ТВ",
+      "category": "не указана",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет общий и раздельный.xlsx",
+        "sheet": "Тумбы ТВ",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 4.0,
+      "details": {
+        "ldsp_sheets": 5.0,
+        "hdf_sheets": 2,
+        "edge_m": 140.78
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 8.0,
+        "edge": 212.0,
+        "hdf": 2.0,
+        "hinges": 60.0,
+        "drawers": 4.0,
+        "handles": 30.0
+      },
+      "manager_cost": 46310.0,
+      "derived_cost": 25264.9,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Общежитие::Тумбы ТВ",
+      "category": "не указана",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет общий и раздельный.xlsx",
+        "sheet": "Тумбы ТВ",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 4.0,
+      "details": {
+        "ldsp_sheets": 5.0,
+        "hdf_sheets": 2,
+        "edge_m": 154.67
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 8.0,
+        "edge": 212.0,
+        "hdf": 2.0,
+        "hinges": 60.0,
+        "drawers": 4.0,
+        "handles": 30.0
+      },
+      "manager_cost": 46310.0,
+      "derived_cost": 25709.38,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Оля Ткач::детская в эмали с упрощением",
+      "category": "не указана",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Ехтраверт и евоглосс.xlsx",
+        "sheet": "детская в эмали с упрощением",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 5.0,
+      "details": {
+        "ldsp_sheets": 5.0,
+        "hdf_sheets": 2,
+        "edge_m": 149.53
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 4.0,
+        "edge": 392.0,
+        "hdf": 3.0,
+        "hinges": 19.0,
+        "drawers": 5.0,
+        "guides": 4.0
+      },
+      "manager_cost": 64774.76,
+      "derived_cost": 26264.96,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Оля Ткач вариант 2::детская в эмали с упрощением",
+      "category": "не указана",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Ехтраверт и евоглосс.xlsx",
+        "sheet": "детская в эмали с упрощением",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 5.0,
+      "details": {
+        "ldsp_sheets": 4.0,
+        "hdf_sheets": 2,
+        "edge_m": 140.09
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 4.0,
+        "edge": 392.0,
+        "hdf": 3.0,
+        "hinges": 19.0,
+        "drawers": 5.0,
+        "guides": 4.0
+      },
+      "manager_cost": 64774.76,
+      "derived_cost": 22227.75,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Полина прихожая::Прихожая ЛДСП",
+      "category": "прихожая",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет 16.05.xlsx",
+        "sheet": "Прихожая ЛДСП",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 4.0,
+      "details": {
+        "ldsp_sheets": 7.0,
+        "hdf_sheets": 3,
+        "edge_m": 167.6
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 7.0,
+        "edge": 312.0,
+        "hdf": 2.0,
+        "hinges": 50.0,
+        "drawers": 4.0,
+        "guides": 2.0,
+        "handles": 8.0
+      },
+      "manager_cost": 61790.0,
+      "derived_cost": 45203.26,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Санузел Полина::Санузел AGT",
+      "category": "не указана",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет 16.05.xlsx",
+        "sheet": "Санузел AGT",
+        "confidence": "medium"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 4.0,
+      "details": {
+        "ldsp_sheets": 1.0,
+        "hdf_sheets": 1,
+        "edge_m": 33.46
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 1.0,
+        "edge": 162.0,
+        "hdf": 2.0,
+        "hinges": 8.0,
+        "drawers": 4.0
+      },
+      "manager_cost": 40780.0,
+      "derived_cost": 6230.78,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Сигнальная 11 стр 2::Кухня столешка и стеновая ЛДСП",
+      "category": "кухня",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет кухнии 2.xlsx",
+        "sheet": "Кухня столешка и стеновая ЛДСП",
+        "confidence": "medium"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 5.0,
+      "details": {
+        "ldsp_sheets": 8.0,
+        "hdf_sheets": 3,
+        "edge_m": 237.17
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 5.0,
+        "edge": 200.0,
+        "hdf": 2.0,
+        "hinges": 34.0,
+        "drawers": 5.0,
+        "guides": 6.0
+      },
+      "manager_cost": 50380.0,
+      "derived_cost": 45191.31,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [
+        "LDSP менеджера 5 листов против 8 расчётных"
+      ],
+      "quarantine_reason": "LDSP менеджера 5 листов против 8 расчётных",
+      "review_reasons": [],
+      "split": "quarantine",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Стеллажи В ГРУППОВОЙ ЗАЛ::стеллаж общий зал",
+      "category": "не указана",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "расчет 4 зоны.xlsx",
+        "sheet": "стеллаж общий зал",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": null,
+      "details": {
+        "ldsp_sheets": 1.0,
+        "hdf_sheets": 0,
+        "edge_m": 6.27
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 9.0,
+        "edge": 550.0,
+        "hinges": 2.0
+      },
+      "manager_cost": 60475.0,
+      "derived_cost": 3800.7,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Стеллажи ворлд класс::стеллаж общий зал",
+      "category": "не указана",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "расчет 4 зоны.xlsx",
+        "sheet": "стеллаж общий зал",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": null,
+      "details": {
+        "ldsp_sheets": 0.0,
+        "hdf_sheets": 0,
+        "edge_m": 0.0
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 9.0,
+        "edge": 550.0,
+        "hinges": 2.0
+      },
+      "manager_cost": 60475.0,
+      "derived_cost": 0.0,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [
+        "покрытие стоимости вне 0.7–1.3 — разобрать причину"
+      ],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Шкаф::Шкаф  ",
+      "category": "шкаф",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет шкафа Титов.xlsx",
+        "sheet": "Шкаф  ",
+        "confidence": "medium"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": 8.0,
+      "details": {
+        "ldsp_sheets": 7.0,
+        "hdf_sheets": 3,
+        "edge_m": 190.52
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {
+        "ldsp": 6.0,
+        "edge": 382.0,
+        "hdf": 4.0,
+        "hinges": 24.0,
+        "drawers": 8.0,
+        "guides": 4.0,
+        "handles": 4.0
+      },
+      "manager_cost": 60730.0,
+      "derived_cost": 35436.58,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": true,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    },
+    {
+      "id": "Шкаф с консолью и зеркалами::РАСЧЕТ ЗЕРКАЛ",
+      "category": "шкаф",
+      "source_format": "manager_xlsx + pro100_details",
+      "source": {
+        "book": "Расчет.xlsx",
+        "sheet": "РАСЧЕТ ЗЕРКАЛ",
+        "confidence": "low"
+      },
+      "dimensions": null,
+      "modules": null,
+      "facades": null,
+      "drawers": null,
+      "details": {
+        "ldsp_sheets": 2.0,
+        "hdf_sheets": 0,
+        "edge_m": 48.41
+      },
+      "materials": null,
+      "grain": null,
+      "manager_quantities": {},
+      "manager_cost": 0,
+      "derived_cost": 8748.99,
+      "error": null,
+      "provenance": {
+        "manager": "xlsx расчёт менеджера",
+        "derived": "реконструкция из деталировки ПРО100",
+        "cost": "базовый прайс"
+      },
+      "completeness": {
+        "has_manager_cost": true,
+        "has_manager_quantities": false,
+        "has_derived_spec": true,
+        "dimensions_confirmed": false,
+        "modules_confirmed": false
+      },
+      "quarantine": [],
+      "quarantine_reason": null,
+      "review_reasons": [],
+      "split": "calibration",
+      "split_note": "независимый контрольный набор пока отсутствует; все валидные проекты уже использовались для калибровки"
+    }
+  ]
+}

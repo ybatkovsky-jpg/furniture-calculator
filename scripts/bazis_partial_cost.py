@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.web import server  # noqa: E402
+from app.web import server
 
 
 def _items() -> dict[str, dict]:

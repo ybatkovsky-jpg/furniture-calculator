@@ -1,4 +1,4 @@
-"""Предварительный конвейер: собранная модель -> спецификация/раскрой/цена."""
+"""Предварительный конвейер: все объекты модели -> спецификация/раскрой/цена."""
 
 from __future__ import annotations
 
@@ -20,40 +20,77 @@ MODEL = ROOT / "temp" / "preliminary_kitchen.json"
 OUT = Path(r"C:\Users\Public\FurnitureCalculator\REAL-KITCHEN-02")
 
 
+def classify(material: str) -> str:
+    low = material.casefold()
+    if "лдсп" in low or "ldsp" in low:
+        return "LDSP"
+    if "лдвп" in low or "хдф" in low or "hdf" in low:
+        return "HDF"
+    if "фасад" in low:
+        return "FACADE"
+    if "короб" in low or "мдф" in low or "mdf" in low:
+        return "MDF"
+    if "столешниц" in low:
+        return "COUNTERTOP"
+    if "хром" in low or "чёрн" in low or "черн" in low:
+        return "PROFILE"
+    return "OTHER"
+
+
 def main() -> int:
     data = json.loads(MODEL.read_text(encoding="utf-8-sig"))
-    items = []
+    all_items = []
     for index, panel in enumerate(data.get("panels") or [], start=1):
-        mat = str(panel.get("material") or "")
-        low = mat.casefold()
-        if "лдсп" in low or "ldsp" in low:
-            kind = "LDSP"
-        elif "хдф" in low or "hdf" in low:
-            kind = "HDF"
-        elif "мдф" in low or "mdf" in low:
-            kind = "MDF"
-        else:
-            continue
         w = round(float(panel.get("w") or 0))
         h = round(float(panel.get("h") or 0))
         t = float(panel.get("t") or 0)
-        if w <= 0 or h <= 0:
-            continue
-        items.append({"name": panel.get("name") or f"p{index}", "w": w, "h": h, "t": t, "kind": kind})
-    parts = [Part(id=str(i), module_id="prelim", name=x["name"], material={"LDSP": "ЛДСП", "HDF": "ХДФ", "MDF": "МДФ"}[x["kind"]], width_mm=x["w"], height_mm=x["h"], thickness_mm=x["t"]) for i, x in enumerate(items, 1)]
+        kind = classify(str(panel.get("material") or ""))
+        all_items.append({
+            "id": index,
+            "name": panel.get("name") or f"p{index}",
+            "w": w,
+            "h": h,
+            "t": t,
+            "material": panel.get("material") or "",
+            "kind": kind,
+            "sheet_kind": kind if kind in {"LDSP", "HDF", "MDF"} else "",
+        })
+
+    parts = [
+        Part(
+            id=str(item["id"]),
+            module_id="prelim",
+            name=item["name"],
+            material={"LDSP": "ЛДСП", "HDF": "ХДФ", "MDF": "МДФ"}[item["kind"]],
+            width_mm=item["w"],
+            height_mm=item["h"],
+            thickness_mm=item["t"],
+        )
+        for item in all_items
+        if item["kind"] in {"LDSP", "HDF", "MDF"}
+    ]
     nest = nest_parts_guillotine(parts, grain_locked=False)
-    counts = Counter(x["kind"] for x in items)
+    counts = Counter(item["kind"] for item in all_items)
     sheets = Counter(layout.material for layout in nest.layouts)
     material_cost = sheets.get("ЛДСП", 0) * 6650 + sheets.get("ХДФ", 0) * 1500
-    edge_m = sum((x["w"] + 2 * x["h"]) / 1000 for x in items if x["kind"] == "LDSP")
-    cost = calculate_cost(material_cost=material_cost, edge_cost=edge_m * 34, facade_cost=0)
+    edge_m = sum((x["w"] + 2 * x["h"]) / 1000 for x in all_items if x["kind"] == "LDSP")
+    facade_area = sum(x["w"] * x["h"] for x in all_items if x["kind"] == "FACADE") / 1_000_000
+    counter_area = sum(x["w"] * x["h"] for x in all_items if x["kind"] == "COUNTERTOP") / 1_000_000
+    cost = calculate_cost(
+        material_cost=material_cost,
+        edge_cost=edge_m * 34,
+        facade_cost=facade_area * 9700,
+        countertop_cost=counter_area * 2834,
+        hardware_cost=0,
+    )
     with (OUT / "MODEL_SPEC.csv").open("w", encoding="utf-8-sig", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=["name", "w", "h", "t", "kind"])
+        writer = csv.DictWriter(fh, fieldnames=list(all_items[0]))
         writer.writeheader()
-        writer.writerows(items)
+        writer.writerows(all_items)
     payload = {
         "model": str(MODEL),
-        "panels": len(items),
+        "objects": len(all_items),
+        "included_in_sheet_nesting": len(parts),
         "by_kind": dict(counts),
         "sheets": nest.sheets_count,
         "by_sheet_material": dict(sheets),
@@ -61,8 +98,10 @@ def main() -> int:
         "waste_percent": nest.waste_percent,
         "unplaced": nest.unplaced,
         "edge_m": round(edge_m, 2),
+        "facade_m2": round(facade_area, 3),
+        "countertop_m2": round(counter_area, 3),
         "cost_default_30": cost.final_cash,
-        "note": "Предварительная модель 5 модулей; фурнитура/фасады не включены, стоимость неполная",
+        "note": "Все 72 объекта распределены; хром/чёрный профиль не имеет цены, фурнитура модели не задана; стоимость неполная",
     }
     (OUT / "MODEL_COST.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(payload, ensure_ascii=False, indent=2))

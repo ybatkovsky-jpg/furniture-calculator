@@ -71,7 +71,16 @@ function Build-Script([string]$id, $job) {
         '}',
         'try {'
     )
-    if ($operation -eq 'cabinet') {
+    if ($operation -eq 'clone') {
+        $source = [string]$job.path
+        $saveTo = [string]$job.save_to
+        if (-not (Test-AllowedPath $source)) { throw "path not allowed: $source" }
+        if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
+        $lines += 'LoadModel("' + $source.Replace('\','/') + '"); result.copied=[];'
+        $lines += 'function clonePanels(o){ var t=null; try{t=o.Thickness;}catch(e){} if(t!==null&&t!==undefined){ try{ var c=AddCopy(o); result.copied.push({name:String(c.Name), material:String(c.MaterialName), bt:c.Butts.Count}); }catch(e){} return; } var n=0; try{n=o.Count||0;}catch(e){} for(var i=0;i<n;i++){ try{clonePanels(o.Objects[i]);}catch(e){} } }'
+        $lines += 'clonePanels(Model); SaveModel("' + $saveTo.Replace('\','/') + '"); result.saved=true; result.copyCount=result.copied.length;'
+    }
+    elseif ($operation -eq 'cabinet') {
         $w = [int]$job.width
         $h = [int]$job.height
         $d = [int]$job.depth

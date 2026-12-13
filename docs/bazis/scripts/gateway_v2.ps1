@@ -71,7 +71,29 @@ function Build-Script([string]$id, $job) {
         '}',
         'try {'
     )
-    if ($operation -eq 'module_adapt') {
+    if ($operation -eq 'module_copy_fit') {
+        $source = [string]$job.path
+        $saveTo = [string]$job.save_to
+        $delta = [double]$job.width_delta
+        if (-not (Test-AllowedPath $source)) { throw "path not allowed: $source" }
+        if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
+        $lines += 'LoadModel("' + $source.Replace('\','/') + '"); var ps=[]; Model.forEachPanel(function(p){ps.push(p);}); var pairs=[];'
+        $lines += 'for(var i=0;i<ps.length;i++){ var p=ps[i]; var c=AddCopy(p); var gm=NewVector(c.GabMin.x,c.GabMin.y,c.GabMin.z); var w=p.ContourWidth, h=p.ContourHeight; if(i!==0&&i!==1){ var lm=p.GMin; c.Contour.Fit(lm.x,lm.y,lm.x+w+' + $delta + ',lm.y+h); } c.Build(); var nm=c.GabMin; c.TranslateGCS(NewVector(gm.x-nm.x,gm.y-nm.y,gm.z-nm.z)); try{Model.Add(c);}catch(e){} pairs.push({src:p,copy:c,i:i}); }'
+        $lines += 'for(var j=0;j<pairs.length;j++){ try{DeleteObject(pairs[j].src);}catch(e){} }'
+        $lines += 'result.copies=pairs.map(function(x){return {i:x.i,w:x.copy.ContourWidth,h:x.copy.ContourHeight,material:String(x.copy.MaterialName),bt:x.copy.Butts.Count};}); result.copyCount=result.copies.length;'
+        $lines += 'SaveModel("' + $saveTo.Replace('\','/') + '"); result.saved=true;'
+    }
+    elseif ($operation -eq 'module_fit') {
+        $source = [string]$job.path
+        $saveTo = [string]$job.save_to
+        $delta = [double]$job.width_delta
+        if (-not (Test-AllowedPath $source)) { throw "path not allowed: $source" }
+        if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
+        $lines += 'LoadModel("' + $source.Replace('\','/') + '"); var ps=[]; Model.forEachPanel(function(p){ps.push(p);});'
+        $lines += 'var changed=[]; for(var i=0;i<ps.length;i++){ var p=ps[i]; if(i===0||i===1) continue; var w=p.ContourWidth, h=p.ContourHeight; var c=p.Contour; c.Fit(0,0,w+' + $delta + ',h); p.Build(); changed.push({i:i,name:String(p.Name),w:p.ContourWidth,h:p.ContourHeight,material:String(p.MaterialName),bt:p.Butts.Count}); }'
+        $lines += 'result.changed=changed; result.changedCount=changed.length; SaveModel("' + $saveTo.Replace('\','/') + '"); result.saved=true;'
+    }
+    elseif ($operation -eq 'module_adapt') {
         $source = [string]$job.path
         $saveTo = [string]$job.save_to
         $tw = [double]$job.width

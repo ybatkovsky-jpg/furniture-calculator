@@ -71,7 +71,20 @@ function Build-Script([string]$id, $job) {
         '}',
         'try {'
     )
-    if ($operation -eq 'adapt') {
+    if ($operation -eq 'module_adapt') {
+        $source = [string]$job.path
+        $saveTo = [string]$job.save_to
+        $tw = [double]$job.width
+        $th = [double]$job.height
+        $td = [double]$job.depth
+        if (-not (Test-AllowedPath $source)) { throw "path not allowed: $source" }
+        if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
+        $block = 'Adapt_' + [guid]::NewGuid().ToString('N').Substring(0,8)
+        $lines += 'var b=AddBlock("' + $block + '"); b.Load("' + $source.Replace('\','/') + '"); b.Build(); b.ElasticResize(NewVector(' + $tw + ',' + $th + ',' + $td + ')); b.Build(); Model.Add(b);'
+        $lines += 'var mp=[]; collect(b,mp); result.adapted={id:"' + $block + '",count:mp.length,panels:mp,target:{w:' + $tw + ',h:' + $th + ',d:' + $td + '}};'
+        $lines += 'SaveModel("' + $saveTo.Replace('\','/') + '"); result.saved=true;'
+    }
+    elseif ($operation -eq 'adapt') {
         $source = [string]$job.path
         $saveTo = [string]$job.save_to
         $tw = [double]$job.width

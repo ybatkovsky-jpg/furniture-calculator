@@ -1,0 +1,7 @@
+category,manager_rub,our_rub,difference_rub,our_lower_pct,status
+ЛДСП,710550,661450,49100,6.9,partially_comparable
+Кромка,656350,138508,517842,78.9,different_brand_or_price
+ХДФ,337016,80040,256976,76.3,different_brand_or_price
+Петли,117534,15750,101784,86.6,different_brand_or_class
+Ящики,318724,13248,305476,95.8,different_system_or_brand
+Итого,2140174,908996,1231178,57.5,not_comparable_without_articles

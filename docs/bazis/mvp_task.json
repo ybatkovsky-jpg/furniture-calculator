@@ -1,0 +1,31 @@
+{
+  "version": "2026-12-13",
+  "project_id": "bazis-mvp-001",
+  "units": "mm",
+  "modules": [
+    {
+      "module_id": "tested:kitchen_sink_door_600",
+      "source": "local_library",
+      "position": {"x": 0, "y": 0, "z": 0},
+      "rotation_deg": 0
+    },
+    {
+      "module_id": "tested:kitchen_drawer_600",
+      "source": "local_library",
+      "position": {"x": 620, "y": 0, "z": 0},
+      "rotation_deg": 0
+    },
+    {
+      "module_id": "tested:kitchen_tall_600",
+      "source": "local_library",
+      "position": {"x": 1240, "y": 0, "z": 0},
+      "rotation_deg": 0
+    }
+  ],
+  "requirements": {
+    "save_model": true,
+    "extract_panels": true,
+    "forbid_silent_failure": true,
+    "no_client_data": true
+  }
+}

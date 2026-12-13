@@ -1,0 +1,4176 @@
+{
+  "version": "2026-12-13",
+  "root": "D:\\BazisMebel",
+  "files_total": 37838,
+  "bytes_total": 10591576128,
+  "extensions": {
+    ".fr3d": 22979,
+    ".b3d": 6958,
+    ".jpg": 4789,
+    ".jpeg": 883,
+    ".blf": 486,
+    ".xml": 401,
+    ".dbf": 398,
+    ".xlsx": 398,
+    ".txt": 190,
+    ".csv": 171,
+    ".frw": 74,
+    ".ldw": 74,
+    ".bln": 21,
+    ".fdb": 5,
+    ".psd": 3,
+    ".pgrv": 3,
+    ".config": 3,
+    ".$$$bln": 1,
+    ".$$$": 1
+  },
+  "bytes_by_extension": {
+    ".fr3d": 3092457569,
+    ".bln": 1783074150,
+    ".b3d": 1709034746,
+    ".blf": 1672199783,
+    ".jpg": 1224337980,
+    ".dbf": 453652929,
+    ".fdb": 281395200,
+    ".jpeg": 153375322,
+    ".xml": 142066737,
+    ".psd": 38388060,
+    ".xlsx": 27773531,
+    ".$$$": 3708731,
+    ".txt": 3085797,
+    ".csv": 3079467,
+    ".config": 2083842,
+    ".$$$bln": 1284096,
+    ".ldw": 360026,
+    ".pgrv": 177960,
+    ".frw": 40202
+  },
+  "categories": {
+    "<root>": {
+      "files": 3,
+      "bytes": 13593,
+      "extensions": {
+        ".xml": 3
+      }
+    },
+    "Autosave_BM": {
+      "files": 2,
+      "bytes": 796951,
+      "extensions": {
+        ".b3d": 2
+      }
+    },
+    "Базы материалов 2023All": {
+      "files": 4,
+      "bytes": 204588431,
+      "extensions": {
+        ".dbf": 1,
+        ".fdb": 1,
+        ".xlsx": 1,
+        ".xml": 1
+      }
+    },
+    "Для дома": {
+      "files": 145,
+      "bytes": 479344428,
+      "extensions": {
+        ".blf": 145
+      }
+    },
+    "Кухни": {
+      "files": 93,
+      "bytes": 465498345,
+      "extensions": {
+        ".blf": 90,
+        ".$$$bln": 1,
+        ".$$$": 1,
+        ".bln": 1
+      }
+    },
+    "Офисная": {
+      "files": 148,
+      "bytes": 463598381,
+      "extensions": {
+        ".blf": 148
+      }
+    },
+    "Торговое": {
+      "files": 55,
+      "bytes": 138833751,
+      "extensions": {
+        ".blf": 55
+      }
+    },
+    "Шкафы": {
+      "files": 48,
+      "bytes": 131201801,
+      "extensions": {
+        ".blf": 48
+      }
+    },
+    "2022 Материалы": {
+      "files": 6331,
+      "bytes": 1690455480,
+      "extensions": {
+        ".jpg": 3955,
+        ".jpeg": 838,
+        ".dbf": 394,
+        ".xlsx": 394,
+        ".xml": 394,
+        ".txt": 184,
+        ".csv": 171,
+        ".fdb": 1
+      }
+    },
+    "2023 Модули КУХНИ для БАЗИС-Мебельщик": {
+      "files": 11869,
+      "bytes": 2705725856,
+      "extensions": {
+        ".fr3d": 6852,
+        ".b3d": 4601,
+        ".jpg": 305,
+        ".frw": 37,
+        ".ldw": 37,
+        ".jpeg": 18,
+        ".bln": 10,
+        ".txt": 2,
+        ".psd": 1,
+        ".dbf": 1,
+        ".fdb": 1,
+        ".xlsx": 1,
+        ".xml": 1,
+        ".pgrv": 1,
+        ".config": 1
+      }
+    },
+    "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик": {
+      "files": 8125,
+      "bytes": 1696794208,
+      "extensions": {
+        ".fr3d": 5354,
+        ".b3d": 2355,
+        ".jpg": 305,
+        ".frw": 37,
+        ".ldw": 37,
+        ".jpeg": 18,
+        ".bln": 10,
+        ".txt": 2,
+        ".psd": 1,
+        ".dbf": 1,
+        ".fdb": 1,
+        ".xlsx": 1,
+        ".xml": 1,
+        ".pgrv": 1,
+        ".config": 1
+      }
+    },
+    "2023 Фурнитура для БАЗИС-Мебельщик": {
+      "files": 11015,
+      "bytes": 2614724903,
+      "extensions": {
+        ".fr3d": 10773,
+        ".jpg": 224,
+        ".jpeg": 9,
+        ".txt": 2,
+        ".psd": 1,
+        ".dbf": 1,
+        ".fdb": 1,
+        ".xlsx": 1,
+        ".xml": 1,
+        ".pgrv": 1,
+        ".config": 1
+      }
+    }
+  },
+  "b3d_index": "B3D_INDEX.csv",
+  "b3d_count": 6958,
+  "libraries": [
+    {
+      "path": "Для дома\\042 Встроенная мебель.BLF",
+      "format": ".blf",
+      "bytes": 954099,
+      "sha256": "eded07327e5d96969ecec42b516ef75e6e68c6d1788de07f1482bb1c200964a8"
+    },
+    {
+      "path": "Для дома\\050 Мебель.BLF",
+      "format": ".blf",
+      "bytes": 2797844,
+      "sha256": "0cc9321fd8341b2266ac82b41b5eeb8618a15d2a79dfc4ed91b3fe42c4fbcbbb"
+    },
+    {
+      "path": "Для дома\\050 Мебель2.BLF",
+      "format": ".blf",
+      "bytes": 5250354,
+      "sha256": "8df78e9405d7a727260e7f350116c408447df4ef6536533c6d4bf4cd6af3288e"
+    },
+    {
+      "path": "Для дома\\051 Зашивка и двери.BLF",
+      "format": ".blf",
+      "bytes": 397398,
+      "sha256": "496b80713490ee2f76887dffa1f67983bb34f2006e74832542046411118a54b9"
+    },
+    {
+      "path": "Для дома\\065 Мебель.BLF",
+      "format": ".blf",
+      "bytes": 4681223,
+      "sha256": "606740f4d76682eab36e902aad8db6c94aed5f7b293d0234cdb69c7bf5921365"
+    },
+    {
+      "path": "Для дома\\078 Зеркало.BLF",
+      "format": ".blf",
+      "bytes": 284658,
+      "sha256": "cb05e5b79546dfe0efa412cedab0a76d00273d170d32c075b7e4865f8ec392f0"
+    },
+    {
+      "path": "Для дома\\083 Встроенный шкаф 3,8х2,5х0,4.BLF",
+      "format": ".blf",
+      "bytes": 2870738,
+      "sha256": "38a30efecbc6674e524e832b08902c45c3745a5d79c5628718e53c60a5c6f04f"
+    },
+    {
+      "path": "Для дома\\086 Дверь.BLF",
+      "format": ".blf",
+      "bytes": 99809,
+      "sha256": "ddb9e00b529e8a87cb3e1ee149541ef6b621d71ce1e35cf0ee1e6e54706fb73c"
+    },
+    {
+      "path": "Для дома\\111 Жилая комната.BLF",
+      "format": ".blf",
+      "bytes": 2494158,
+      "sha256": "0d75a5506c539575531d2df814e35191316c09f05277d6f325bb359dee5ff400"
+    },
+    {
+      "path": "Для дома\\146 Книжный модуль.BLF",
+      "format": ".blf",
+      "bytes": 2045270,
+      "sha256": "cf404f7512957b9d50feecf0728ee45f26e6034c111b73cde4df855d899257e3"
+    },
+    {
+      "path": "Для дома\\154 Комната.BLF",
+      "format": ".blf",
+      "bytes": 1289212,
+      "sha256": "39b1d59c556b05324113d75eed795c733357a76a1f6b9ce0b253b32553abf821"
+    },
+    {
+      "path": "Для дома\\188 Колонка угловая.BLF",
+      "format": ".blf",
+      "bytes": 687598,
+      "sha256": "224628b26df6bb3ac90ae20dbae6f134db586cdb5018fa10a8824cf79f3cb9fa"
+    },
+    {
+      "path": "Для дома\\241 Конторка.BLF",
+      "format": ".blf",
+      "bytes": 551471,
+      "sha256": "d0ca2447de7b27857308f746c82a804b066511d936b2f60540f9af3a28370b20"
+    },
+    {
+      "path": "Для дома\\254 Подставка.BLF",
+      "format": ".blf",
+      "bytes": 806989,
+      "sha256": "0c01201b4612d68abc7ad47f476d5d6d1eb31e398b55360fff19bc4eed201b4e"
+    },
+    {
+      "path": "Для дома\\323 Тележка.BLF",
+      "format": ".blf",
+      "bytes": 429457,
+      "sha256": "39b4ea20c58f9a68063e023668f50704e70b00be26095e2cf5ddb683e49454ee"
+    },
+    {
+      "path": "Для дома\\336 Гостиная(Зашивки).blf",
+      "format": ".blf",
+      "bytes": 1594730,
+      "sha256": "2c0835f7a8fb9802ab514284b527c81bd96b311be200a56fe0aeab9b438667bf"
+    },
+    {
+      "path": "Для дома\\393 Дверь межкомнатная.blf",
+      "format": ".blf",
+      "bytes": 405043,
+      "sha256": "394fcd29ee2d274ad84da3f6ab113d4ff5c7f1e6be00d3bc36759ccb68662d27"
+    },
+    {
+      "path": "Для дома\\428 Ящик.blf",
+      "format": ".blf",
+      "bytes": 330007,
+      "sha256": "04490181a5e4832fc5241ac26a5e9970975a7d36df6d580c7a557090792763a9"
+    },
+    {
+      "path": "Кухни\\041 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 1325216,
+      "sha256": "416a9a0ec9043a587cad8e5b71644d639231afb461b79fbc4086881052cdd156"
+    },
+    {
+      "path": "Кухни\\082 Стойка кухонная.BLF",
+      "format": ".blf",
+      "bytes": 424240,
+      "sha256": "4925bb25766c2f54932c17a97ad25f842ba0d69a169cea4e49b8ffc2ad36a907"
+    },
+    {
+      "path": "Кухни\\088 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 9203606,
+      "sha256": "17f63098c6535f3751fab5f9fb26789f8a95a9cb799a12a7a18b207a960b6b65"
+    },
+    {
+      "path": "Кухни\\088 Кухня2.BLF",
+      "format": ".blf",
+      "bytes": 15952028,
+      "sha256": "2a39380b56608c7f7f717e2496c15eedd67b5738e476ac1fc7f2cac522d2de09"
+    },
+    {
+      "path": "Кухни\\090 Уголок кухонный.BLF",
+      "format": ".blf",
+      "bytes": 1524978,
+      "sha256": "1f4e9d447b65aa77eb1cbca992eb26539f979d7810c1facf9321555c7d6c479e"
+    },
+    {
+      "path": "Кухни\\096 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 3658637,
+      "sha256": "650b7a12149b73c51713f7925bde962bfbe4be09ee387dafb49c02aa2e2e493e"
+    },
+    {
+      "path": "Кухни\\100 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 6768263,
+      "sha256": "54294b8a6c35d7c61ca179afd2727a653431c8049d57eed648fe74e00eff64a0"
+    },
+    {
+      "path": "Кухни\\107 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 1236698,
+      "sha256": "b94f8caced7c8d5daa9b683fe0556e1ce4a32ccdc9b76b59fc1fffaf6597907d"
+    },
+    {
+      "path": "Кухни\\129 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 4004942,
+      "sha256": "0bae9f8823e40fb0f111dc342219421f8b0aa4d12b2686fb3c53470b4bb28457"
+    },
+    {
+      "path": "Кухни\\142 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 7876520,
+      "sha256": "f41c27402471ab268afe642220087da30e32baef5ac1631899a4d21dc8237f02"
+    },
+    {
+      "path": "Кухни\\153 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 11772709,
+      "sha256": "1ce09996ab73ba43aa3ebd93ab73ff0c483a58d8b27a2f74eb0d6c79b57b3269"
+    },
+    {
+      "path": "Кухни\\168 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 4561024,
+      "sha256": "eb79e7cbfeddada6041963e08180b7b0d27bec60ce7da2a8a27eb09d4e224f19"
+    },
+    {
+      "path": "Кухни\\171 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 6142142,
+      "sha256": "0aa1a7acc1912a1d96ae0f51830cf672afb83df7e199e92d8f5418a554c39dba"
+    },
+    {
+      "path": "Кухни\\173 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 1569561,
+      "sha256": "ae9ac5ec4fad73ce4c8d856c901bdd078883cc4f7da2b1051f2eb663ebf5907b"
+    },
+    {
+      "path": "Кухни\\185 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 7246426,
+      "sha256": "6de1dbc9d68b94dc508e8c02f8d784014f308dc581cb142753fc56f3c1a2e383"
+    },
+    {
+      "path": "Кухни\\202 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 10277282,
+      "sha256": "49afb9642be0e236ef7aa555bf9b13987ed3c5778c33ab7d70aacf460fc15c2a"
+    },
+    {
+      "path": "Кухни\\211 Кухня+Прихожая.BLF",
+      "format": ".blf",
+      "bytes": 7677115,
+      "sha256": "44e900dfbaefe6b03726002a7f9920e3abaa747871cfad3c5259134f29abab8b"
+    },
+    {
+      "path": "Кухни\\220 Кухня 1.blf",
+      "format": ".blf",
+      "bytes": 7716953,
+      "sha256": "21998d55c17b50df62517f5b219f435307f46666fc4fb6d69dd866fb8c448cf2"
+    },
+    {
+      "path": "Кухни\\226 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 4450759,
+      "sha256": "b71fec1122c6d1a36b4937ee59c7817ab31acced20f0cbbd39f18b096540a9ec"
+    },
+    {
+      "path": "Кухни\\243 Корпуса кухонные.BLF",
+      "format": ".blf",
+      "bytes": 1169944,
+      "sha256": "e6de11e1b9f9c37770f657d3c3a07c1013f42417a49c2bfdc8807726aff453d5"
+    },
+    {
+      "path": "Кухни\\246 Кухня дополнение.BLF",
+      "format": ".blf",
+      "bytes": 1346434,
+      "sha256": "2ab768a30eea59aab736d01549247a358286dc5f35cda211450a01bfef319368"
+    },
+    {
+      "path": "Кухни\\252 Корпуса кухонные.BLF",
+      "format": ".blf",
+      "bytes": 1586547,
+      "sha256": "2de226ab7aa9a3b9313fb5b8f9f9bf667f659b9715cd931ab452be5b8a0bf38d"
+    },
+    {
+      "path": "Кухни\\262 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 2651650,
+      "sha256": "3119aa45891f6528c28039bd0e1045602afa6915064167eaeb6712d4519105a9"
+    },
+    {
+      "path": "Кухни\\271 Мойка.BLF",
+      "format": ".blf",
+      "bytes": 594998,
+      "sha256": "214765ec031bd67ebec0ef0369c83f809e4d88156955f4c4163a34ab33592f09"
+    },
+    {
+      "path": "Кухни\\285 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 4942158,
+      "sha256": "93947f1a51a60ac925c40781c88f983583764b6238d8799c71ca3706cf61ac3f"
+    },
+    {
+      "path": "Кухни\\298 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 4391197,
+      "sha256": "12f8139214cdf8c2be9511da686a08532980fca775f680081aa5f31d14ffd304"
+    },
+    {
+      "path": "Кухни\\307 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 7079328,
+      "sha256": "a08aabedd9080a7d36e69a65e474f2c1c21165e5ab0594007f07316b2226e928"
+    },
+    {
+      "path": "Кухни\\347 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 4544473,
+      "sha256": "5f8ee7a7fff4ef6522e213710c5c146c939dc59717d5f242eaa25961572e6e4e"
+    },
+    {
+      "path": "Кухни\\370 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 4486732,
+      "sha256": "a93967c4a2183f053d16d5a6c12ce6ae6ed3c0072d65e9b4313259e7d56ad354"
+    },
+    {
+      "path": "Кухни\\372 Мойка.BLF",
+      "format": ".blf",
+      "bytes": 1881952,
+      "sha256": "80e129ff640ec937f170f8a74f5538fbfff6f4fdb7f254e01ec56999fb7666f4"
+    },
+    {
+      "path": "Кухни\\377 Корпуса кухонные.BLF",
+      "format": ".blf",
+      "bytes": 3003638,
+      "sha256": "91b671c512277032c1654d594a54afaa11c9e4e507cd0c13fb216b38a49ab03d"
+    },
+    {
+      "path": "Кухни\\382 Кухня.BLF",
+      "format": ".blf",
+      "bytes": 4396405,
+      "sha256": "f22e0283da4c8db61e8571ef67f088e98b90f4f4f9ee43d078345847ef51133e"
+    },
+    {
+      "path": "Кухни\\395 Мебель кухонная.blf",
+      "format": ".blf",
+      "bytes": 2856699,
+      "sha256": "dfa58e9fd6cf5a663b18e051337686e1889bfedccc1ff42c1d6b7d4fa9c4c0b6"
+    },
+    {
+      "path": "Кухни\\403 Кухня.blf",
+      "format": ".blf",
+      "bytes": 3294256,
+      "sha256": "95afde2b3c1884bea3c413ec172502b1cf9d285acb586eda44bf54089a8d11ff"
+    },
+    {
+      "path": "Кухни\\403Кухня.blf",
+      "format": ".blf",
+      "bytes": 3294256,
+      "sha256": "95afde2b3c1884bea3c413ec172502b1cf9d285acb586eda44bf54089a8d11ff"
+    },
+    {
+      "path": "Кухни\\417 Стол кухонный.blf",
+      "format": ".blf",
+      "bytes": 1138074,
+      "sha256": "9787230ed677f0ca90642aa71f22f5e6b208b2b61149fe070880132f20847b4f"
+    },
+    {
+      "path": "Кухни\\418 Кор кух Верх.blf",
+      "format": ".blf",
+      "bytes": 2106417,
+      "sha256": "6e7906ff237e3ef7c0933940f553e5c637fb4e6157390b7c421343e6fbd6355c"
+    },
+    {
+      "path": "Кухни\\418 Корпуса кух Низ.blf",
+      "format": ".blf",
+      "bytes": 3086865,
+      "sha256": "f9485dbb9a8439f41995ea135298a59b4f266390ff612ec05ab96441330d2a1f"
+    },
+    {
+      "path": "Кухни\\419 Кухня.blf",
+      "format": ".blf",
+      "bytes": 5102275,
+      "sha256": "8524fd0f39397746478e6fd436c0993d2309f2f5a038e993599160f20f134792"
+    },
+    {
+      "path": "Кухни\\420 Кухня.blf",
+      "format": ".blf",
+      "bytes": 3326721,
+      "sha256": "ea82e7bd55a37f9f2ae9cfd21f319993e29314ac001b0b94b61cfdafebe1b19d"
+    },
+    {
+      "path": "Кухни\\424 Кухня Верх.blf",
+      "format": ".blf",
+      "bytes": 3364645,
+      "sha256": "133bd527058b5db644b990a75db41314ac533d9755c93c37af2bb917a0307cf6"
+    },
+    {
+      "path": "Кухни\\424 Кухня Низ.blf",
+      "format": ".blf",
+      "bytes": 6012609,
+      "sha256": "d24babb73faa79634eb0871d2517117525c11b252cc804ee95c8a0be5c16692c"
+    },
+    {
+      "path": "Кухни\\434 Кухня.blf",
+      "format": ".blf",
+      "bytes": 6141623,
+      "sha256": "4b99f4c164303b780762ff32960537495f64f9567bc0368702b78f42145613f7"
+    },
+    {
+      "path": "Кухни\\438 Кухня.blf",
+      "format": ".blf",
+      "bytes": 2855168,
+      "sha256": "e6d6db39353bcb1e6e6652f881999602108ae16f9be3b57f354511ba8d375274"
+    },
+    {
+      "path": "Кухни\\442 Мебель кухонная.blf",
+      "format": ".blf",
+      "bytes": 2050858,
+      "sha256": "d2f303dd41256d485e421e04bb6de41f277a96f1615ae1f278919a61ef7c7918"
+    },
+    {
+      "path": "Кухни\\458 Кухня.blf",
+      "format": ".blf",
+      "bytes": 3708731,
+      "sha256": "3b71ad6bcda528b936a089fa432aac57b0679150c317708ac751111c2d1eb2a2"
+    },
+    {
+      "path": "Кухни\\465Кухня.blf",
+      "format": ".blf",
+      "bytes": 10180315,
+      "sha256": "b9a903afaf3f06edaed79ea4ab0c38bb2ad82c5eab8eb959bb771e7ec516fb3c"
+    },
+    {
+      "path": "Кухни\\471Кухня.blf",
+      "format": ".blf",
+      "bytes": 7266956,
+      "sha256": "2fca4f21869ef75bc27d3660046fb027e8f0b557174a57fe4f4c13609a7e01f0"
+    },
+    {
+      "path": "Кухни\\474 Кухня П.blf",
+      "format": ".blf",
+      "bytes": 5206850,
+      "sha256": "d6e23fe65aa58532c6b8e109c4ac31c70ea958de6de35296e4bc572eb3fc21ad"
+    },
+    {
+      "path": "Кухни\\5 Освещение.BLF",
+      "format": ".blf",
+      "bytes": 85998,
+      "sha256": "d3e6ec0f2cbf7edcbf27ac383b3af4a4c0d5080e1343fb7865502d146b8397fc"
+    },
+    {
+      "path": "Кухни\\51 Столы кухонные.BLF",
+      "format": ".blf",
+      "bytes": 18370133,
+      "sha256": "3805ebca5037576bf68bcf7eb3716b569f2df0850741c2bc33c976fbd0e78fcc"
+    },
+    {
+      "path": "Кухни\\52 Мойки.BLF",
+      "format": ".blf",
+      "bytes": 5090996,
+      "sha256": "693e42f3466d5fec0fc317280c4f1a5cc9aefe8535dcb91ee64947450c6105ba"
+    },
+    {
+      "path": "Кухни\\53 Угловые элементы низ.BLF",
+      "format": ".blf",
+      "bytes": 1270709,
+      "sha256": "f30cf2cea80841d17d887748c15d426ee0ed6cdef065657bfc733c4b4bdccec4"
+    },
+    {
+      "path": "Кухни\\53 Угловые элементы низ.bln",
+      "format": ".bln",
+      "bytes": 1284096,
+      "sha256": "fe763eb70e0be1a95297cefb9fbc70add63b734dc995c3d4d91e345449ee6209"
+    },
+    {
+      "path": "Кухни\\54 Шкафы кухонные.BLF",
+      "format": ".blf",
+      "bytes": 10471174,
+      "sha256": "d3cb92a5011f2a0b10b11a749088302dbba6003962c34e2fbaa6bc4daa51872f"
+    },
+    {
+      "path": "Кухни\\55 Сушилки.BLF",
+      "format": ".blf",
+      "bytes": 1108624,
+      "sha256": "090a1cd4cff636110f816c0626aafb076442b6ea3820da73b469b994b74da9d8"
+    },
+    {
+      "path": "Кухни\\56 Угловые элементы верх.BLF",
+      "format": ".blf",
+      "bytes": 2160199,
+      "sha256": "bef026c86357216e5eff70558da63a6ebcf4acab06d70937ae09d13366dd33c7"
+    },
+    {
+      "path": "Кухни\\560 Кухня.blf",
+      "format": ".blf",
+      "bytes": 5893133,
+      "sha256": "cb7528115304c25ba1a8548e28ce424421c73c566b5324c3f951c6ae93396630"
+    },
+    {
+      "path": "Кухни\\57 Колонки.BLF",
+      "format": ".blf",
+      "bytes": 3836748,
+      "sha256": "d2d1d445ec2e7e68f53ce9039532abc08d2ff50e53e82d22940ddd42bbfe5594"
+    },
+    {
+      "path": "Кухни\\58 Кзр.BLF",
+      "format": ".blf",
+      "bytes": 441243,
+      "sha256": "42826e9dd7e1036ed5731d5cceb753fe5943711c0b21143feb3e388a2e83885f"
+    },
+    {
+      "path": "Кухни\\589 Кухня.blf",
+      "format": ".blf",
+      "bytes": 7613652,
+      "sha256": "497b13adb788323f69c1f29674c4c4753dd187ba93df9935c25e57d46f2a987f"
+    },
+    {
+      "path": "Кухни\\598 Кухня.blf",
+      "format": ".blf",
+      "bytes": 10167802,
+      "sha256": "6a753a92c6f558d5d5a4576658e286220fd6b534fa838f7e1fbaf4210bd913ab"
+    },
+    {
+      "path": "Кухни\\601 Кухня.blf",
+      "format": ".blf",
+      "bytes": 7795827,
+      "sha256": "ba796bc487d4e13d661dbe8efbde99a7635f764b5879abf94db83bcf5eb92b57"
+    },
+    {
+      "path": "Кухни\\607 Кухня.blf",
+      "format": ".blf",
+      "bytes": 8017510,
+      "sha256": "4d2332a066217641cd1d5f7fd97373fc5bebebde01b991a82a378491d0f2c134"
+    },
+    {
+      "path": "Кухни\\609 Кухня.blf",
+      "format": ".blf",
+      "bytes": 5826842,
+      "sha256": "c0f629bc308c1038a563abb48ec085ef907a968946aebcbb6180dd60becb2da0"
+    },
+    {
+      "path": "Кухни\\673 Кухня.blf",
+      "format": ".blf",
+      "bytes": 11597793,
+      "sha256": "184947e3f3cf860627639b8b5968e94969c9f8b75a5d271e4ea5bff3d13a9646"
+    },
+    {
+      "path": "Кухни\\685 Кухня.blf",
+      "format": ".blf",
+      "bytes": 9263944,
+      "sha256": "96cf8cf5fab9d056f0bd704b18638aec6968589f3b4529cec87da9c3cd1cdbce"
+    },
+    {
+      "path": "Кухни\\717 Кухня.blf",
+      "format": ".blf",
+      "bytes": 5803695,
+      "sha256": "62c096e966e812f4488b9a80df95d9e29e33c1fa8cea89c41b04922fe0e9b67b"
+    },
+    {
+      "path": "Кухни\\746 Кухня.blf",
+      "format": ".blf",
+      "bytes": 13344120,
+      "sha256": "54b42f68d420fd0e06791d13b596d57b6ec547ebc98b61a74383290df6a6dfe6"
+    },
+    {
+      "path": "Кухни\\748 Кухня.blf",
+      "format": ".blf",
+      "bytes": 8482746,
+      "sha256": "e18e8ab98f2db683fa47b94a2c34b7b5764e3bedba803eac34d227ff32cf600f"
+    },
+    {
+      "path": "Кухни\\760 Кухня.blf",
+      "format": ".blf",
+      "bytes": 6181298,
+      "sha256": "b1aa28a1eabea93a888c59b9f0433bff5536b2b7bd2fb82dc7231c32da2758ea"
+    },
+    {
+      "path": "Кухни\\801 Кухня.blf",
+      "format": ".blf",
+      "bytes": 5651874,
+      "sha256": "b7c3d42250dcb1b80127d975117dd10123f57d89d3a9ed04a58a4568333b1b48"
+    },
+    {
+      "path": "Кухни\\802 Кухня.blf",
+      "format": ".blf",
+      "bytes": 10215721,
+      "sha256": "db23943a76d681a770b7fcd026daaa47c6a2ac2cc077cb0f8d8e4915e79e4dad"
+    },
+    {
+      "path": "Кухни\\90 Уголок кухонный.BLF",
+      "format": ".blf",
+      "bytes": 1524978,
+      "sha256": "1f4e9d447b65aa77eb1cbca992eb26539f979d7810c1facf9321555c7d6c479e"
+    },
+    {
+      "path": "Кухни\\Кухня 05.BLF",
+      "format": ".blf",
+      "bytes": 4513376,
+      "sha256": "23e3995bd912188669f50e73db1ec998a578f0c6476d9fa1adbbb0f39da0f2d1"
+    },
+    {
+      "path": "Кухни\\Кухня 06.BLF",
+      "format": ".blf",
+      "bytes": 2127933,
+      "sha256": "8ada4b57e1fdfa5d7f074457853850954c879d7fc1c17c73cd5c10bb83c40430"
+    },
+    {
+      "path": "Кухни\\Кухня 07.BLF",
+      "format": ".blf",
+      "bytes": 2676749,
+      "sha256": "3c9229ea3a257f495e258b2373248e18ee9028269b15b20fbea82dd0dcbbd4ca"
+    },
+    {
+      "path": "Кухни\\Кухня 08.BLF",
+      "format": ".blf",
+      "bytes": 2573751,
+      "sha256": "5235182281e064c7363262810e46adb8d3aeccc212125dea4a7ff4831f7ca8b0"
+    },
+    {
+      "path": "Кухни\\Кухня 09.BLF",
+      "format": ".blf",
+      "bytes": 2609457,
+      "sha256": "4a94e07157af9b4d2b80cfa80ec93ef82d758fce0d11fecb1d5833877af99589"
+    },
+    {
+      "path": "Кухни\\Кухня 10.BLF",
+      "format": ".blf",
+      "bytes": 135587,
+      "sha256": "4089e191342f9e168f323fdfefdd7daaee86be6faecb9802c9fee97df78b604c"
+    },
+    {
+      "path": "Кухни\\Кухня 11.BLF",
+      "format": ".blf",
+      "bytes": 565977,
+      "sha256": "c3513f9b2422384918b654aadab3239f8b8bed96c40cd48cae361e84fa415c76"
+    },
+    {
+      "path": "Кухни\\Кухня 12.BLF",
+      "format": ".blf",
+      "bytes": 12390189,
+      "sha256": "be580859ac5ece2e0f25a0f08cf6128dbdbcbb71fb1996ed17530163452b74b5"
+    },
+    {
+      "path": "Кухни\\Кухня 13.BLF",
+      "format": ".blf",
+      "bytes": 1570235,
+      "sha256": "9397b8d3aaccd2e36a1960cc51e81f86fa1b09c20d832acb40716b5161a8e66a"
+    },
+    {
+      "path": "Кухни\\Кухня 14.BLF",
+      "format": ".blf",
+      "bytes": 3369414,
+      "sha256": "c437188edf7bed01897d939ed221cde3ee14d18c8b8b68e4a61f25daf6711753"
+    },
+    {
+      "path": "Кухни\\Кухня 15.BLF",
+      "format": ".blf",
+      "bytes": 2628562,
+      "sha256": "243715c56b3cd13631f2833005168e2b2428f4965dcc0b0aa41a88d7a6876c42"
+    },
+    {
+      "path": "Кухни\\Кухня 16.BLF",
+      "format": ".blf",
+      "bytes": 2825827,
+      "sha256": "abddb2a95cfe8d3a22e4c20d91b045478397e0b6e804c4e113b4a6e4f91eb9d7"
+    },
+    {
+      "path": "Кухни\\Кухня 17.BLF",
+      "format": ".blf",
+      "bytes": 2732286,
+      "sha256": "730e61f8236fee94782b14f968f953ba8edcdc86eb95dc5bc038a112b13d516b"
+    },
+    {
+      "path": "Кухни\\Кухня 18.BLF",
+      "format": ".blf",
+      "bytes": 9204210,
+      "sha256": "4fa1f3bbe3fac35ba5b4b8a532cda8c86a5816133d08ca39ee5e60a86336f90d"
+    },
+    {
+      "path": "Кухни\\Кухня 19.BLF",
+      "format": ".blf",
+      "bytes": 13180203,
+      "sha256": "2685f8a86eb446b7d80f66fab5c074ed82424049913b08d25bc9a419aaae3b4d"
+    },
+    {
+      "path": "Кухни\\Кухня 20.BLF",
+      "format": ".blf",
+      "bytes": 3874368,
+      "sha256": "5d29c0a36cd9591dfebd6b7a3ea2153d53b5bcf260f81c071bd8b757c4d66641"
+    },
+    {
+      "path": "Кухни\\Кухня 21.BLF",
+      "format": ".blf",
+      "bytes": 5568666,
+      "sha256": "ce7840f19ac176afb6a806803ef57aaf8f545403f045690a0db436cd771185ae"
+    },
+    {
+      "path": "Офисная\\040 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 2929474,
+      "sha256": "463fe58cb3de0655df0352dd929767dc6ddd5fda37c3282c6ce289e808205317"
+    },
+    {
+      "path": "Офисная\\046 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 4241247,
+      "sha256": "4fee2d5db514170704bac4bd6cc462438cf2d468bc823875ec4521db39efc790"
+    },
+    {
+      "path": "Офисная\\061 Офисная мебель 2.BLF",
+      "format": ".blf",
+      "bytes": 5444732,
+      "sha256": "04600dd90424aee3300b17ac6468f5ef6daec7ad84471f3993d6d61d10f99e33"
+    },
+    {
+      "path": "Офисная\\069 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 5653652,
+      "sha256": "78e4bb7e788c3c7bdd73d1fb84a21d26aa169aaac6b163537e375e937497cef0"
+    },
+    {
+      "path": "Офисная\\091 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 4120472,
+      "sha256": "a5e0f0f9504c29999059d40bff146586f85dd2e8b00c8fea9e44603cc67ac888"
+    },
+    {
+      "path": "Офисная\\094 Ящик для ключей.BLF",
+      "format": ".blf",
+      "bytes": 236688,
+      "sha256": "30365ed086aedcfe9e1f25bab31c8108d747130dc7f034f0543039a041405bd8"
+    },
+    {
+      "path": "Офисная\\097 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 2857259,
+      "sha256": "beac94f2f5dbc0be13d88ad60907e3ffbf40183e960e75005ce510a582385e5f"
+    },
+    {
+      "path": "Офисная\\103 Оф меб.BLF",
+      "format": ".blf",
+      "bytes": 3286603,
+      "sha256": "3115b49ea21f2cfc3d0b684d3f9488a5b823e4dd15143e177d0691bdb7436bec"
+    },
+    {
+      "path": "Офисная\\114 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 4081305,
+      "sha256": "1a1cf34246976c29b11a50c0d7f85bf7c2a176cdd6c7e0e27340d30a10054f2f"
+    },
+    {
+      "path": "Офисная\\117 Офисная мебель 1.BLF",
+      "format": ".blf",
+      "bytes": 4225079,
+      "sha256": "2c5cb35973bf6a6976e8d6782062ced8f0633d42810f5cf43ba75f0e54f66cd4"
+    },
+    {
+      "path": "Офисная\\117 Офисная мебель 2.BLF",
+      "format": ".blf",
+      "bytes": 1122948,
+      "sha256": "a17d48e98a5e303c1c85adac4daf317f9c3d4612d1789f295df1a0303be0555d"
+    },
+    {
+      "path": "Офисная\\117 Офисная мебель 3.BLF",
+      "format": ".blf",
+      "bytes": 701358,
+      "sha256": "d2409e26168a8c29d0f96eb05d4b7be35fde9c4a1109c1cec891f300e32bebf7"
+    },
+    {
+      "path": "Офисная\\121 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 2305198,
+      "sha256": "c92402effb96f04911c8d7f938c4a5325fa5d7c11eb259df682594b5fdea3d88"
+    },
+    {
+      "path": "Офисная\\126 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 3326823,
+      "sha256": "13457fa925e5257014cadb5fcf191f67461a8318f1115ff8492e26defc3040ff"
+    },
+    {
+      "path": "Офисная\\133 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 2947005,
+      "sha256": "2dcd9cb401bd28ae3cce3b464bec575248e27e8a0a57918ef87f0e7e618cf236"
+    },
+    {
+      "path": "Офисная\\138 Стойка вахтеров.BLF",
+      "format": ".blf",
+      "bytes": 3198378,
+      "sha256": "0fec4e8d4953f5ae6dce75234b7ff6b90f64a488b7e5b7a35384f4c8d1d495d0"
+    },
+    {
+      "path": "Офисная\\149 Тумба офисная.BLF",
+      "format": ".blf",
+      "bytes": 839897,
+      "sha256": "0064a4313badc693f6d89ff231a36a79c6af3aafec9b7b9733aa8db71020899d"
+    },
+    {
+      "path": "Офисная\\156 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 1937944,
+      "sha256": "e263f1688d4af615e5e31516b2b38cc18c04d077538d7f2f56616b2b5906cc75"
+    },
+    {
+      "path": "Офисная\\170 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 2281521,
+      "sha256": "8b7bfcb1958dd23245a9a5e4acfc902a040e62f2f4faa39302fc4ea47faa6dcc"
+    },
+    {
+      "path": "Офисная\\215 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 1651040,
+      "sha256": "6d022090ed620fb8d8f14d7f11c2f6669a1b4cdca81e957b39e11c7b54521e20"
+    },
+    {
+      "path": "Офисная\\216 Офисная меб.BLF",
+      "format": ".blf",
+      "bytes": 3980143,
+      "sha256": "c53917d0563a63e33e074a1fe8dbc1fc32d8a7a6616044fe17c1a36cf073aaa0"
+    },
+    {
+      "path": "Офисная\\216 Офисная мебель К2 К3.BLF",
+      "format": ".blf",
+      "bytes": 2100494,
+      "sha256": "7d70fae4e304772892032bda3245157f1b42988e39e2c424e6c0ba7312ce2c20"
+    },
+    {
+      "path": "Офисная\\218 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 7365189,
+      "sha256": "207a7e2f23f53288dd47181242441201565d36134abe589021cad527581ed5f2"
+    },
+    {
+      "path": "Офисная\\222 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 4838640,
+      "sha256": "b0306ad6cab152151421123e28dcdddd3abb9ed37f576fffc4fa711875bfa72d"
+    },
+    {
+      "path": "Офисная\\223 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 2756688,
+      "sha256": "47873878027179a532be0ef34a5da9b994de86167a0fcb25d90f555aaee3ed3a"
+    },
+    {
+      "path": "Офисная\\234 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 2098385,
+      "sha256": "49bc726c0c8bbbbbb0ccfd1b7da0f816505ebb81cb877f8a48b0d0e2a35c0352"
+    },
+    {
+      "path": "Офисная\\239 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 4626726,
+      "sha256": "a54bea66f802b27c9ae9563fba9bd658138ce1c87357b5e2d30225ef7c77727e"
+    },
+    {
+      "path": "Офисная\\244 Офисная мебель .BLF",
+      "format": ".blf",
+      "bytes": 1943245,
+      "sha256": "8653b32f9f98677987813b2596835bc61d05136b6d7411fda59475ee1866dc62"
+    },
+    {
+      "path": "Офисная\\244 Офисная мебель руковод.BLF",
+      "format": ".blf",
+      "bytes": 2281169,
+      "sha256": "b015e61fc780020aa6ecf89fa9cfbe307b6fb6711c420bd70062ac98ddfa1c29"
+    },
+    {
+      "path": "Офисная\\248 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 4909482,
+      "sha256": "2d96cf43ba6765d68e961ec208c93ac1894a1188cd2f44b1ad28bc07510b0174"
+    },
+    {
+      "path": "Офисная\\249 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 4689528,
+      "sha256": "2a7077abb03f79e8dc78f518d4560428706a4ff729c15e6229a5f738ad0299a6"
+    },
+    {
+      "path": "Офисная\\273 Шкаф для бумаг.BLF",
+      "format": ".blf",
+      "bytes": 1292048,
+      "sha256": "a1f90d112ac7d7d0a909b4737417606de7806d445d7f5833a321bc625a882565"
+    },
+    {
+      "path": "Офисная\\275 Офисная мебель Каб.BLF",
+      "format": ".blf",
+      "bytes": 5777485,
+      "sha256": "6ff0926e226cb70ecc60b7531cef020588ab7eed38510ba06d28cf3ba61e2011"
+    },
+    {
+      "path": "Офисная\\275 Офисная мебель Пр.BLF",
+      "format": ".blf",
+      "bytes": 2948943,
+      "sha256": "d6696a1561033990d3276b8b6105207315b67d077047ac4fae9de541008ee3f2"
+    },
+    {
+      "path": "Офисная\\277 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 5124123,
+      "sha256": "b6485e64e0edb4b3dcf8bead5fe5783be5ed8436dc43865fe9b164c0e6c6aaa3"
+    },
+    {
+      "path": "Офисная\\289 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 5042468,
+      "sha256": "4d7701a0088744706df1ad65718177c45ace572fc0eeb7f796ee100169011eec"
+    },
+    {
+      "path": "Офисная\\303 Рабочее место и стенка.BLF",
+      "format": ".blf",
+      "bytes": 6765792,
+      "sha256": "a877eec81072567b263798b0ebdc86a2d9ca81c9ccdbbb1378309b99f8388cf8"
+    },
+    {
+      "path": "Офисная\\305 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 2367879,
+      "sha256": "bba0debec807a9c66ee45948f30a8940f798e9391cbbdc6284604fe41b6a7c07"
+    },
+    {
+      "path": "Офисная\\306 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 1987814,
+      "sha256": "ad71730937a0f3f1a2df3c7099fef197b74cee0df0c6811ee19bfd74190522c5"
+    },
+    {
+      "path": "Офисная\\310 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 2370079,
+      "sha256": "973e0cec28dd427155bf9b3275aca82b78a554d0f75b59410d0ab4c828134f70"
+    },
+    {
+      "path": "Офисная\\315 Стенка.BLF",
+      "format": ".blf",
+      "bytes": 4459089,
+      "sha256": "f77fbac84d47c326ce317f3f93603f2b00c9a516268c29c7f946d4c5b4da9493"
+    },
+    {
+      "path": "Офисная\\316 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 953257,
+      "sha256": "5a2908d05f98186203b0e298b186f56439c4eaf11953159058cc1ece3158bffe"
+    },
+    {
+      "path": "Офисная\\324 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 3002763,
+      "sha256": "353a30cdd6ee7b1d3e14272587e757836c09eec4930f71be599fb25b48f9682b"
+    },
+    {
+      "path": "Офисная\\335 шкаф для бумаг.BLF",
+      "format": ".blf",
+      "bytes": 876777,
+      "sha256": "938da009f416e63e0f99f17657abbbc6f41a8558fcccbfc0cdf883fad51616a6"
+    },
+    {
+      "path": "Офисная\\351 Шкафы.BLF",
+      "format": ".blf",
+      "bytes": 1479795,
+      "sha256": "f2cbf8a49a8c231a5e0a59199ddc0ec92b4d2f81353887c07f2b3a6daafbf0d5"
+    },
+    {
+      "path": "Офисная\\355 Стеллаж.BLF",
+      "format": ".blf",
+      "bytes": 1117143,
+      "sha256": "f5a7e77f8d1c515cf5105ee928c724066c9bf0b86476233d6f708a00cd9daa9e"
+    },
+    {
+      "path": "Офисная\\356 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 5377873,
+      "sha256": "c0f5c02772b6dcc1651653e814dd238395fcfb691d5cc314a90b63a2cd4369f5"
+    },
+    {
+      "path": "Офисная\\358 Комн переговоров.blf",
+      "format": ".blf",
+      "bytes": 3974645,
+      "sha256": "a20005ec6e651b70992e6bf9378e9db34dc114f77a4277b12a7fc1ee26da01e4"
+    },
+    {
+      "path": "Офисная\\358 Офисная мебель Отделы.blf",
+      "format": ".blf",
+      "bytes": 5595697,
+      "sha256": "69534a42489c37699cb73bdf03a2fdbd56cbc44cac141c7c61e9eb9b6b91aa1e"
+    },
+    {
+      "path": "Офисная\\358 Раздевалка.blf",
+      "format": ".blf",
+      "bytes": 3150808,
+      "sha256": "5582aea8a991409d0832a441b7481c650a7a896cf45dc2ae863294ad2ba43395"
+    },
+    {
+      "path": "Офисная\\371 ОМ Бухгалтерия.blf",
+      "format": ".blf",
+      "bytes": 4503099,
+      "sha256": "b554801267955423cb969b604758b735495fd77c5b25acd390e22c2e77a6c86c"
+    },
+    {
+      "path": "Офисная\\371 ОМ Отдел сбыта.blf",
+      "format": ".blf",
+      "bytes": 3249580,
+      "sha256": "37b798bd0bd3ac77176e55ef7ab61ecd8313bf4f6b039ac21bedbe1c7fd10628"
+    },
+    {
+      "path": "Офисная\\371 ОМ Отдел снабжения.blf",
+      "format": ".blf",
+      "bytes": 3597732,
+      "sha256": "e44175abbd04d6c11cf37f1f2f9abf8d90c946961f39565cbf79e3a55ee35370"
+    },
+    {
+      "path": "Офисная\\371 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 8851354,
+      "sha256": "9ac12ad5c260350dd5c8ad0c1a399ceacb0d35f6774dd1e5791522a8330b9256"
+    },
+    {
+      "path": "Офисная\\379 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 3323688,
+      "sha256": "08d020b58b785cc3fd379bb455ead620d9d5aefe1553290de416570b2f73991d"
+    },
+    {
+      "path": "Офисная\\386 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 1421513,
+      "sha256": "d21db17cf2113719b0046f89e521bfb4ce38e3944c56a492fa462f39d2afadf8"
+    },
+    {
+      "path": "Офисная\\389 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 5218971,
+      "sha256": "0efde3161752e89294088ac73c30560385c9a936e9aa683b3baa0d4b2f30a739"
+    },
+    {
+      "path": "Офисная\\390 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 5132639,
+      "sha256": "e1936d0792787dfa915fc7cfa2a26057ceef0575933a3e7d6670772fe9339849"
+    },
+    {
+      "path": "Офисная\\390 Офисная мебель2.blf",
+      "format": ".blf",
+      "bytes": 3371376,
+      "sha256": "b2bd5962e18436b61b715daf800930ec0f2ffccf848f2e4ff13716b0f5d04b0d"
+    },
+    {
+      "path": "Офисная\\398 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 5308034,
+      "sha256": "c6ad5360ea2f9b178769848de605c9001c8b7c365ca90694d43f5b4ae1ecacf3"
+    },
+    {
+      "path": "Офисная\\398 Офисная мебель2.blf",
+      "format": ".blf",
+      "bytes": 2413467,
+      "sha256": "99b3faed934314557314e4d7ac5d657fddbc383a519a19f76db2cea029be050a"
+    },
+    {
+      "path": "Офисная\\415 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 3239997,
+      "sha256": "339e664b4daf980c03d96095d27c421affdc4d4d2248b24a3ce208cda2554e20"
+    },
+    {
+      "path": "Офисная\\430 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 4142969,
+      "sha256": "71a8735fc9b6d65e0ccbd22e2ef1c5369e1540e39c27df2250f7905fbef06176"
+    },
+    {
+      "path": "Офисная\\437 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 1597952,
+      "sha256": "5977b323b1eb256a8e875060e504677ed9b26c5e004aa3096e7c4a7d05d9802e"
+    },
+    {
+      "path": "Офисная\\453 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 3838662,
+      "sha256": "9e836cee850a7b88884a4ffb0ad7ae8586b6ce0101d55564ea4998a04741616d"
+    },
+    {
+      "path": "Офисная\\455 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 3306341,
+      "sha256": "251b048f7c1b36a8d3824ce0ced5fd4665ef674dac897a0ae434e0ce0d3d0058"
+    },
+    {
+      "path": "Офисная\\469 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 2523806,
+      "sha256": "b85dd502c275ea81204a9dc01068cb9fcf2c485e7026ac823e83c93c38c8379f"
+    },
+    {
+      "path": "Офисная\\476 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 3270532,
+      "sha256": "9c197d4082fdcf2178996956a3edcc45505fe65da2952eae8ba35df6bce2dc01"
+    },
+    {
+      "path": "Офисная\\498 Пюпитр.blf",
+      "format": ".blf",
+      "bytes": 306709,
+      "sha256": "8cb5a447869e7d35d059fa99fa4aaf2e1bfc864e992f13610043c9f8cc3f2b55"
+    },
+    {
+      "path": "Офисная\\512 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 7382221,
+      "sha256": "b71306c4f43a570f370f87eee5de2f4df8aa864d0b388e30f4e6c9eac095d408"
+    },
+    {
+      "path": "Офисная\\535 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 7958591,
+      "sha256": "6fae80cc6987a1563ade8e58f647660b875f83b957393e3028b296d51b37eb38"
+    },
+    {
+      "path": "Офисная\\536 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 9608077,
+      "sha256": "b5c91817f80a3d91390ce3f0e860e0899aff3f61f1deba528c95ecb7efe8149d"
+    },
+    {
+      "path": "Офисная\\58 Витрины.BLF",
+      "format": ".blf",
+      "bytes": 1405495,
+      "sha256": "e65e550ae6679a3bb89bca092351bc2897138c1d4b1f9ca2a7f58c0d0bc5d6cc"
+    },
+    {
+      "path": "Офисная\\58 дополнения 1.BLF",
+      "format": ".blf",
+      "bytes": 2509993,
+      "sha256": "a0f0851d8962fd53fc6bed1aa6fcb480bae6ffb66fbbc9cd0e761d204de70fb7"
+    },
+    {
+      "path": "Офисная\\58 дополнения 2.BLF",
+      "format": ".blf",
+      "bytes": 833342,
+      "sha256": "39b0e806c4070bcf48bf8068f48442749b319a211e7769c3a6286b23f671bc39"
+    },
+    {
+      "path": "Офисная\\58 дополнения 3.BLF",
+      "format": ".blf",
+      "bytes": 268913,
+      "sha256": "5606c0f47358bb765448db07c1645f9be577538540ee2af4acf1184be39154ec"
+    },
+    {
+      "path": "Офисная\\58 дополнения 4.BLF",
+      "format": ".blf",
+      "bytes": 175956,
+      "sha256": "599ed4a6a2c79217c206e700f3e4df3571420b2cf0324bb38bb1f0405110237e"
+    },
+    {
+      "path": "Офисная\\58 Монтаж.BLF",
+      "format": ".blf",
+      "bytes": 1586637,
+      "sha256": "7502ed1255d2d37526d1f09c2bec9241533d6ddeb07d5c8d6f6844cdc5a4c1e7"
+    },
+    {
+      "path": "Офисная\\58 Офисная Мебель 8 9.BLF",
+      "format": ".blf",
+      "bytes": 7674598,
+      "sha256": "7bbc38160924b19266a015b4951541b603365ff0ccce2349183fcd030967570f"
+    },
+    {
+      "path": "Офисная\\58 Офисная Мебель1.BLF",
+      "format": ".blf",
+      "bytes": 6580840,
+      "sha256": "068716728db28fd6d378e779984b0296783dcf1c4bd922ee3ce7302e703cca2d"
+    },
+    {
+      "path": "Офисная\\58 Офисная Мебель10 11 12.BLF",
+      "format": ".blf",
+      "bytes": 5793424,
+      "sha256": "a7eada833aeabaa859cff2a6f475c1d85f690b015191a96fc2fdae76ff1df2cb"
+    },
+    {
+      "path": "Офисная\\58 Офисная Мебель13 14 Тр.BLF",
+      "format": ".blf",
+      "bytes": 5841329,
+      "sha256": "e75d18c0188564751e589d913c1fdfdc8adb591370b32910f03e4b3f512814dd"
+    },
+    {
+      "path": "Офисная\\58 Офисная Мебель15 16 17.BLF",
+      "format": ".blf",
+      "bytes": 6454968,
+      "sha256": "18396f7f44771e5aea13a2a038fc1168f19b10091420357f727e2ea2b350c869"
+    },
+    {
+      "path": "Офисная\\58 Офисная Мебель4 5 КЗ.BLF",
+      "format": ".blf",
+      "bytes": 4607997,
+      "sha256": "00974b06e38b1afb23e1291c43db73585b3e40f11f7b98d050deea6a3bd4bdba"
+    },
+    {
+      "path": "Офисная\\58 Офисная Мебель7 6.BLF",
+      "format": ".blf",
+      "bytes": 6424166,
+      "sha256": "9d5b677afc6c9d54d5551806fe7ca516c8a00f26939c08e63de4f0ad8b991a4d"
+    },
+    {
+      "path": "Офисная\\590 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 6781949,
+      "sha256": "656c5d7a9e73f4f063a51acd229174328090d7bfcd5ac02938e61c6c231fbb92"
+    },
+    {
+      "path": "Офисная\\605 Стойка офисная.blf",
+      "format": ".blf",
+      "bytes": 2006764,
+      "sha256": "784dc5f2f33b7106458974d28275751bd6c0d9948bf751102a4049e36dd1ae03"
+    },
+    {
+      "path": "Офисная\\608 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 2385490,
+      "sha256": "50441cbc21adbcb5af14c54f6ae6090dc7d787258f1569b9811838ba3bc6d7c7"
+    },
+    {
+      "path": "Офисная\\61 Офисная мебель.BLF",
+      "format": ".blf",
+      "bytes": 5444732,
+      "sha256": "73c67b497e29725e59de3b27a0e6dd676649b73d5e141a47b61b7633ff3a1625"
+    },
+    {
+      "path": "Офисная\\631 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 2438522,
+      "sha256": "ff7b64016ddaf726579112282643fb4c394e9c5c0499660a24be088c38f39780"
+    },
+    {
+      "path": "Офисная\\642 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 7779760,
+      "sha256": "666557c2b35bedadda682d007d872135968e472fb346e8dd92597f85c5a07cd9"
+    },
+    {
+      "path": "Офисная\\688 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 2084833,
+      "sha256": "b76fd1dc96ca11283ac14c1fe6bf1c0a5a37c4d0ec9ab3040eada818c0a02669"
+    },
+    {
+      "path": "Офисная\\733 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 1221947,
+      "sha256": "9442376bd436f75eca4a5b7f1ad3f178e7f8231e12a1a5c08e2c569884916725"
+    },
+    {
+      "path": "Офисная\\768 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 3543206,
+      "sha256": "a7d25139d31514c166a76348c29af801288c9268c93957cc34bacf3b9c18a63f"
+    },
+    {
+      "path": "Офисная\\790 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 2009982,
+      "sha256": "a4217c22b5489cc0329c9cf017545939bc726c4c1bce98229a556d41b0a7e161"
+    },
+    {
+      "path": "Офисная\\794 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 4718388,
+      "sha256": "0e3dc12f71f1f4372a9099fec20c8150ce969d2b88c11ed8b1762c4f9aa439bc"
+    },
+    {
+      "path": "Офисная\\811 Офисная мебель.blf",
+      "format": ".blf",
+      "bytes": 2607039,
+      "sha256": "8438bdbee9884878b1cff32aecc49d73c97cbd0e107112de2c0e4368878fc482"
+    },
+    {
+      "path": "Офисная\\Офисная_содержание.blf",
+      "format": ".blf",
+      "bytes": 588157,
+      "sha256": "7f67572bfe82c9c228aa0cf63199b2bb73da8510513399e5b09abfc7b0c7e0b7"
+    },
+    {
+      "path": "Офисная\\Стеллаж продюссер.BLF",
+      "format": ".blf",
+      "bytes": 295296,
+      "sha256": "8fc4a142c8c3ae4f8026401c1a3f86113e854c5c1f081826ed95407ab7a8969a"
+    },
+    {
+      "path": "Офисная\\Эксклюзив.BLF",
+      "format": ".blf",
+      "bytes": 4199652,
+      "sha256": "c43d3742a48079823569dafcf94a2eff4cadc90f5201325d325c6af091261fd9"
+    },
+    {
+      "path": "Торговое\\057 Шкаф заказа.BLF",
+      "format": ".blf",
+      "bytes": 535283,
+      "sha256": "a873c8667e883baf1eae07d3485ea01ce8378c951094d5bac07d251f886382d1"
+    },
+    {
+      "path": "Торговое\\063 Торговое оборудование.BLF",
+      "format": ".blf",
+      "bytes": 9717998,
+      "sha256": "e44e5ed05b81fbb144df385ab6332b7d4aebb176d3f4f6db03a40de334e76883"
+    },
+    {
+      "path": "Торговое\\081 Стеллаж для длинномеров.BLF",
+      "format": ".blf",
+      "bytes": 1449589,
+      "sha256": "9d6428292fa2e6faa0d38bb6d7c3be2f7897acc5371f9e824b5489d7a5c25071"
+    },
+    {
+      "path": "Торговое\\089 Торговое оборудование.BLF",
+      "format": ".blf",
+      "bytes": 6729567,
+      "sha256": "ee44962f520c91972d1e2e7fb02be621c355ef81c8893c346ea0c813409f4f5e"
+    },
+    {
+      "path": "Торговое\\101 Бар.BLF",
+      "format": ".blf",
+      "bytes": 5162008,
+      "sha256": "8b098875af19559c712ae8c90bcdacf309c6610f6f0cbe7f0ae064b6f6986a92"
+    },
+    {
+      "path": "Торговое\\102 Торговое оборудование.BLF",
+      "format": ".blf",
+      "bytes": 4090295,
+      "sha256": "447e7b163623f087d3f67878221e46f1ed0a3f9fde4c90ef1c7584ea945c05a2"
+    },
+    {
+      "path": "Торговое\\108 Подиум.BLF",
+      "format": ".blf",
+      "bytes": 1226557,
+      "sha256": "f82308e52e59ebb36282d52a05063c04e6a0149c606a349b4ba99cad18e27616"
+    },
+    {
+      "path": "Торговое\\122 Витрины.BLF",
+      "format": ".blf",
+      "bytes": 933985,
+      "sha256": "b80f1b430d967ff44f1da3ae3e36ea2a61881cae14d2512b082b4e7930422e9d"
+    },
+    {
+      "path": "Торговое\\125 Прилавки.BLF",
+      "format": ".blf",
+      "bytes": 598692,
+      "sha256": "8a352afd631f7f2f2492c2a3c164d20e835647f07ab4a1a97beebb5f323473d3"
+    },
+    {
+      "path": "Торговое\\127 Прилавки.BLF",
+      "format": ".blf",
+      "bytes": 2659161,
+      "sha256": "72cb51f234b20105f7c80016976f10d7e13481ea0db8866bdbab31a5800c26fc"
+    },
+    {
+      "path": "Торговое\\128 Торг Оборуд.BLF",
+      "format": ".blf",
+      "bytes": 5971740,
+      "sha256": "214336f45cbb4ea8f5e1fcde52427b63a5462344344cf80192f77e66459a067f"
+    },
+    {
+      "path": "Торговое\\128 Торговое оборудование.BLF",
+      "format": ".blf",
+      "bytes": 1198042,
+      "sha256": "0d389549cdd488dc9c1dafedddc6ca5c80855c01a333749b0b2756748e568252"
+    },
+    {
+      "path": "Торговое\\150 Пирамида.BLF",
+      "format": ".blf",
+      "bytes": 2628818,
+      "sha256": "e46e890571cef9c353f98603e0d0c90c0b99a37da977ecbc9075ceea38c05952"
+    },
+    {
+      "path": "Торговое\\177 Торговое оборудование.BLF",
+      "format": ".blf",
+      "bytes": 3210853,
+      "sha256": "5fba0504f3f30e94db96769fc59df8cc33c6065c4563c46b344c67f48cf9dc11"
+    },
+    {
+      "path": "Торговое\\178 Стенды для ручек.BLF",
+      "format": ".blf",
+      "bytes": 635872,
+      "sha256": "7b09afb7662496fb43ea6969127447a930ef591e948444e6e0a459c85aff71cd"
+    },
+    {
+      "path": "Торговое\\181 Магазин Оптика.BLF",
+      "format": ".blf",
+      "bytes": 8985726,
+      "sha256": "0be08b3d911a2f1526fde1f84c324f7875878cf24dd85decb4d6fd07df3e0555"
+    },
+    {
+      "path": "Торговое\\199 Шкаф-бар.BLF",
+      "format": ".blf",
+      "bytes": 691132,
+      "sha256": "67680e20188fb59b5d54bc11efd6bd23e75f8fec29a7778e424727b8435a4b55"
+    },
+    {
+      "path": "Торговое\\200 Торг Оборуд.BLF",
+      "format": ".blf",
+      "bytes": 1655029,
+      "sha256": "39025bf4c79b454999534aa2d0c4028561adfa7972e45809d4e1f1818f1aa2d2"
+    },
+    {
+      "path": "Торговое\\203 Торговое оборудование.BLF",
+      "format": ".blf",
+      "bytes": 6511921,
+      "sha256": "226b5a9235f5b57c4ee8a06685e07db99f08cef41821a8d2afcece167f3f3068"
+    },
+    {
+      "path": "Торговое\\206 Торговое оборудование.BLF",
+      "format": ".blf",
+      "bytes": 3827884,
+      "sha256": "abc0940601e9295bd9a2d4a63f313fe3221aa92f166bfc3acda58dfd6182af3a"
+    },
+    {
+      "path": "Торговое\\208 Торговый стелаж.BLF",
+      "format": ".blf",
+      "bytes": 1336130,
+      "sha256": "1a3b71f7befa2204770889c6c3fd0a9ca2af90e511613a536074a3ae5181c6e7"
+    },
+    {
+      "path": "Торговое\\210 Витрины.BLF",
+      "format": ".blf",
+      "bytes": 2587526,
+      "sha256": "f7141b52b3e96827b60b2a6336083b327fb46c714c65d0e3970e10aeaa16a3e1"
+    },
+    {
+      "path": "Торговое\\214 Торгов оборуд.BLF",
+      "format": ".blf",
+      "bytes": 390529,
+      "sha256": "a0d7e753b0dd6c432cfa9de5db6b76a3c0c7c3ce7c4d967efdb5c93558fee206"
+    },
+    {
+      "path": "Торговое\\214 Шкаф стеклянный.BLF",
+      "format": ".blf",
+      "bytes": 8643278,
+      "sha256": "f475022c59e2187396e9f7272ced4d22b1cfcea06cf5ed583b2d29910d7caaee"
+    },
+    {
+      "path": "Торговое\\232 Сигаретница.BLF",
+      "format": ".blf",
+      "bytes": 315135,
+      "sha256": "889b7c7a4a4626fda5a17a8db0961b6938c4bb49ce40089838b3b265a505e26c"
+    },
+    {
+      "path": "Торговое\\233 Стелаж книжный.BLF",
+      "format": ".blf",
+      "bytes": 901884,
+      "sha256": "61035e05d1412aab48d2cb02d60b081090ba59297864da612ec4e1c203b98460"
+    },
+    {
+      "path": "Торговое\\274 Торговое оборудование.BLF",
+      "format": ".blf",
+      "bytes": 1573350,
+      "sha256": "52f3bd8c6001e7c0e6918feb5db22e3cd7b3ce7cbbee9e59cfe908ed36d504b6"
+    },
+    {
+      "path": "Торговое\\284 Торговое оборудование.BLF",
+      "format": ".blf",
+      "bytes": 1116191,
+      "sha256": "1fbfaf4de5eb59aa495d692d33d4a3164066c269ac7dcbd98b43df91e629024a"
+    },
+    {
+      "path": "Торговое\\304 Киоск CD.BLF",
+      "format": ".blf",
+      "bytes": 1195303,
+      "sha256": "4087fdd7a4fb83fe735798165dc5ea200699953df31982a859f31f217b3a0774"
+    },
+    {
+      "path": "Торговое\\328 Сигаретницы.BLF",
+      "format": ".blf",
+      "bytes": 973450,
+      "sha256": "ccd7dab7308124df5e5e7736f50f63a22c848b5a678e2f9a7da921a8b7c93ba4"
+    },
+    {
+      "path": "Торговое\\330 Торговое оборудование.BLF",
+      "format": ".blf",
+      "bytes": 2478885,
+      "sha256": "3d75cb3a317c2f43c9f4d31116cee10c5904521496ba160f46c8a4e7ef95cc02"
+    },
+    {
+      "path": "Торговое\\337 Торгов оборуд.BLF",
+      "format": ".blf",
+      "bytes": 1327985,
+      "sha256": "9b3b3b2a4ce7962d412f1e53882dd4eaa23ad2277c1ab32d24ceb664748234f3"
+    },
+    {
+      "path": "Торговое\\346 Сигаретница 500х720.BLF",
+      "format": ".blf",
+      "bytes": 580909,
+      "sha256": "04b0ad91485f825f15f13350b741201783825f697aaef67b5812a76afcd21a14"
+    },
+    {
+      "path": "Торговое\\349 Торговое оборудование.BLF",
+      "format": ".blf",
+      "bytes": 2846426,
+      "sha256": "7b2d92e66e3762ea728a4b7f4c7c87225ed1a8c2df2858ad5b88c029701c5627"
+    },
+    {
+      "path": "Торговое\\361 Торговое оборудование.BLF",
+      "format": ".blf",
+      "bytes": 4534708,
+      "sha256": "dd31e0e318557079c416b9d8ca76022f741ae3a6829b3eda301605b30043e5cf"
+    },
+    {
+      "path": "Торговое\\368 Торговое оборудование.BLF",
+      "format": ".blf",
+      "bytes": 1882256,
+      "sha256": "641345b5a6154240d7142f27dae78d903c6dbeb0c8143a593c5366f9e46af329"
+    },
+    {
+      "path": "Торговое\\375 Торговое оборудование.blf",
+      "format": ".blf",
+      "bytes": 2178119,
+      "sha256": "cf8a406ff460a733d11a76bd88bdfaefc52008eba840964cc68d7d570d1a43f3"
+    },
+    {
+      "path": "Торговое\\380 Барная стойка.BLF",
+      "format": ".blf",
+      "bytes": 2169615,
+      "sha256": "97b815fc82e59ddb50f2fd94b991fc2bd6f6c94451d8d3fb2dfdbeb1db29ff28"
+    },
+    {
+      "path": "Торговое\\381 Стеллаж.blf",
+      "format": ".blf",
+      "bytes": 162788,
+      "sha256": "464ed0341a32fc59bd40b570a0c8ad57c5852a6a976f8787b88651a881dd220a"
+    },
+    {
+      "path": "Торговое\\385 Торговое оборудование прилавки.blf",
+      "format": ".blf",
+      "bytes": 3135699,
+      "sha256": "f91dd04e788eb1e640e16ad16a6d89db470bac6571d502dd70e091b0d64ff321"
+    },
+    {
+      "path": "Торговое\\385 Торговое оборудование.blf",
+      "format": ".blf",
+      "bytes": 5405474,
+      "sha256": "fc8f53709815a14106c2909dd9b8e4f235d7649f8c1001241da85263550c8bf0"
+    },
+    {
+      "path": "Торговое\\387 Витрина сигар.blf",
+      "format": ".blf",
+      "bytes": 805109,
+      "sha256": "28801965ea915088024bfde88793b14f929555271cbd117d185acd278bf2cb91"
+    },
+    {
+      "path": "Торговое\\397 Торговое оборудование2.blf",
+      "format": ".blf",
+      "bytes": 1641025,
+      "sha256": "a05d26b1eecf60a62b9943657826a8c99348a0329c9d7c35ca8f2c29b8d05341"
+    },
+    {
+      "path": "Торговое\\406 Витрина.blf",
+      "format": ".blf",
+      "bytes": 958802,
+      "sha256": "a6a02e713111f76402f16df1c8f9ddc14fea6098035872fedc646b8b3063c88c"
+    },
+    {
+      "path": "Торговое\\407 Короба.blf",
+      "format": ".blf",
+      "bytes": 1494653,
+      "sha256": "a397fd16744e1c485e019345aa69aa543957118b4ecc4abe9efcfe9ab3d0101e"
+    },
+    {
+      "path": "Торговое\\425 Торговое оборудование.blf",
+      "format": ".blf",
+      "bytes": 1358268,
+      "sha256": "170d2103260149357a766a85061aa4727ab6e684c57c4dfb045a3a0d30c8d3fa"
+    },
+    {
+      "path": "Торговое\\452 Стол кассовый Подиум.blf",
+      "format": ".blf",
+      "bytes": 1282721,
+      "sha256": "b7b550b857986cde78de324dd3ad6df127ec3a16344713f1014e9db1d5b46f2f"
+    },
+    {
+      "path": "Торговое\\485 Торговое оборудование.blf",
+      "format": ".blf",
+      "bytes": 939444,
+      "sha256": "1fbf8c1732d98b69593551e33f42611b81fee86db71b1ba406cd68ade7f73492"
+    },
+    {
+      "path": "Торговое\\486 Торговое оборудование.blf",
+      "format": ".blf",
+      "bytes": 2060710,
+      "sha256": "ccf260164d5247f2006d92182fb50e3e1a9dc125373ef2bf0b761fcc2e132613"
+    },
+    {
+      "path": "Торговое\\Витрина табачная.BLF",
+      "format": ".blf",
+      "bytes": 363363,
+      "sha256": "967909c6592089c421bf4f90019c15c6fad8a833ada44db83082940e2c457ba6"
+    },
+    {
+      "path": "Торговое\\П32 Пл.BLF",
+      "format": ".blf",
+      "bytes": 5025864,
+      "sha256": "c2f4b6902c7aae65a1fd2017c263aa1d95e69cf474eea40da0e34f1ba13dde29"
+    },
+    {
+      "path": "Торговое\\П33 Сж.BLF",
+      "format": ".blf",
+      "bytes": 6253878,
+      "sha256": "dcd2a8fb3e9fce69b277d48448fa31d2e5998c7fd57f4277942ac879a2cd67ab"
+    },
+    {
+      "path": "Торговое\\П34 Вт.BLF",
+      "format": ".blf",
+      "bytes": 530,
+      "sha256": "a56be6c50ef285418423a15388c59fa102cffd1a3d5f51459bbdfface4dd3809"
+    },
+    {
+      "path": "Торговое\\ПРИЛАВКИ.BLF",
+      "format": ".blf",
+      "bytes": 1955164,
+      "sha256": "1fa9c418a3beb3a4006dd62a23396a82c53dbd4514b547071a2089da2d83648c"
+    },
+    {
+      "path": "Торговое\\Торговое оборудование.blf",
+      "format": ".blf",
+      "bytes": 538428,
+      "sha256": "d9675e4e7a226a21242d381bafdd717a0cc6a1c65f282e54340758650eca1668"
+    },
+    {
+      "path": "Шкафы\\131 Шкаф.BLF",
+      "format": ".blf",
+      "bytes": 929456,
+      "sha256": "9f2479cd72c31365b2574d6cc08eb106ebc2971034e07844f50369dccb7bc314"
+    },
+    {
+      "path": "Шкафы\\191 Книжный шкаф 2шт.BLF",
+      "format": ".blf",
+      "bytes": 3591515,
+      "sha256": "f87437b8b46987b52cc906eec70d307cb966f1b3170ac8e1a23aa8bf5d3e4df3"
+    },
+    {
+      "path": "Шкафы\\194 Шкаф.BLF",
+      "format": ".blf",
+      "bytes": 1560252,
+      "sha256": "c025c2bf3746e5eeae39dbd34becc872eb965d5fe82c16aecd95de70256440f6"
+    },
+    {
+      "path": "Шкафы\\219 Шкаф.BLF",
+      "format": ".blf",
+      "bytes": 1441546,
+      "sha256": "b5af31f498d259dd8460a317bbdd1566676ebf8cdceec8bae10a96ce9517f381"
+    },
+    {
+      "path": "Шкафы\\259 Шкаф.BLF",
+      "format": ".blf",
+      "bytes": 4360686,
+      "sha256": "c05af29422ed14476ca279293a4536bc9350896a7b8cd27082c5453af5fd9687"
+    },
+    {
+      "path": "Шкафы\\266 Шкафы.BLF",
+      "format": ".blf",
+      "bytes": 772349,
+      "sha256": "6681d9a059cbba6fafa8222460b44197e921bdd67374ce65b32ddfe490210bac"
+    },
+    {
+      "path": "Шкафы\\309 Шкаф и антресоль.BLF",
+      "format": ".blf",
+      "bytes": 1342257,
+      "sha256": "d020b43c2ff12354afa338412a6ecdad56230123a25dd69b35b2efab5205c477"
+    },
+    {
+      "path": "Шкафы\\312 Шкафы.BLF",
+      "format": ".blf",
+      "bytes": 4844115,
+      "sha256": "7813712d2666e00523fb590dea6fac01e387c4eff6212c822170ffcbfd66fd60"
+    },
+    {
+      "path": "Шкафы\\329 Шкафчик.BLF",
+      "format": ".blf",
+      "bytes": 626724,
+      "sha256": "ff488b55bc9875c0561c685db450daf4696c0516a5307fd283f2ce6a35fd124d"
+    },
+    {
+      "path": "Шкафы\\332 Шкафчик.BLF",
+      "format": ".blf",
+      "bytes": 588382,
+      "sha256": "c48e30dc741f7622a3e2712d268510d136dd10a05a31dfe2ae154f71fae7ad4a"
+    },
+    {
+      "path": "Шкафы\\357 Шкафчик.BLF",
+      "format": ".blf",
+      "bytes": 719435,
+      "sha256": "4dd08220d5107ba99e18f2f2ecb4b2216e8142d9fdefcd00ed6eea5d5b554910"
+    },
+    {
+      "path": "Шкафы\\359 Шкаф.BLF",
+      "format": ".blf",
+      "bytes": 2769549,
+      "sha256": "3b378a93bf9a632e2adbe321713827a911812d7da16b966099b95f9d8bc4dd65"
+    },
+    {
+      "path": "Шкафы\\369 Шкаф.BLF",
+      "format": ".blf",
+      "bytes": 1030111,
+      "sha256": "d3b92a5358be110b3ea3c097cb0ff5cf566ccffdee59bdcc13c001fe37d72bb6"
+    },
+    {
+      "path": "Шкафы\\399 Шкаф.blf",
+      "format": ".blf",
+      "bytes": 2492610,
+      "sha256": "3ed21e7f85ae35ee2061eb86ee0209da58b8de3a3b2369a4db64da7f6e7accbe"
+    },
+    {
+      "path": "Шкафы\\400 Шкафы.blf",
+      "format": ".blf",
+      "bytes": 796497,
+      "sha256": "43c3982b7fa82c62be741b123974f26deffef6554ddc824edc0501d08db5921f"
+    },
+    {
+      "path": "Шкафы\\411 Шкаф.blf",
+      "format": ".blf",
+      "bytes": 1866797,
+      "sha256": "2e863098dbf4d058ea859307a27c028a357eefa2f3f5e6fb8079d6f2e803f7ba"
+    },
+    {
+      "path": "Шкафы\\464 Шкаф.blf",
+      "format": ".blf",
+      "bytes": 1039242,
+      "sha256": "29113a0419200b468107851a7df06430c878b00078795d87a61ec2f197545f63"
+    },
+    {
+      "path": "Шкафы\\466 Шкаф.blf",
+      "format": ".blf",
+      "bytes": 1625469,
+      "sha256": "3a84c79391600e5953c7cceb97c1d2a7d340c2ab4c2b24af025c51fc864f8573"
+    },
+    {
+      "path": "Шкафы\\472 Шкаф.blf",
+      "format": ".blf",
+      "bytes": 661713,
+      "sha256": "225188efc0887a9ee015387cd58f46730a645960b9012badec5c3dbb5904860d"
+    },
+    {
+      "path": "Шкафы\\П41 Шкафы тумбы.BLF",
+      "format": ".blf",
+      "bytes": 5340219,
+      "sha256": "da43fa344aa87d2903f126093289d29e259ccba22e16234b45cf8e521b45e135"
+    },
+    {
+      "path": "Шкафы\\П42 Шкафы.BLF",
+      "format": ".blf",
+      "bytes": 17180304,
+      "sha256": "c42cd09a834d663246352c2c3bd0d676579be19b7bacfc4487a63877aecb8538"
+    },
+    {
+      "path": "Шкафы\\П43 Шкафы книжные.BLF",
+      "format": ".blf",
+      "bytes": 8901204,
+      "sha256": "8240c4036dc9dca65a70d02066666955da4ee9e076fdb9c8e450ceb78d4c9a31"
+    },
+    {
+      "path": "Шкафы\\Шкаф базовый.BLF",
+      "format": ".blf",
+      "bytes": 358236,
+      "sha256": "e0fb1bfcabf6dd1634e861a437ecae1daf36f1c09470bc2c8f586bd5efc14c46"
+    },
+    {
+      "path": "Шкафы\\шкаф для бумаг.BLF",
+      "format": ".blf",
+      "bytes": 1192100,
+      "sha256": "d6a9ed04e5b845c537a79d2ffadd749426da8563ad5cc17f2e253cf08724b09d"
+    },
+    {
+      "path": "Шкафы\\Шкаф книжный.BLF",
+      "format": ".blf",
+      "bytes": 1053407,
+      "sha256": "8f7e7062c4261da4e7ad8a6fe57f25369b7aac50f6a44d0d386a9f0340510555"
+    },
+    {
+      "path": "Шкафы\\Шкаф на балкон.BLF",
+      "format": ".blf",
+      "bytes": 902973,
+      "sha256": "c4138d00d8b8eeb519c8de0a8c126bc54b0e78ebeb533726a3b2c65563f0d7f5"
+    },
+    {
+      "path": "Шкафы\\Шкаф угловой.BLF",
+      "format": ".blf",
+      "bytes": 1156112,
+      "sha256": "c538ccc49da28c6508946b8c43f9db173ccf40534a611cac8ee82dbbd2d5a3e8"
+    },
+    {
+      "path": "Шкафы\\ШКАФЫ.BLF",
+      "format": ".blf",
+      "bytes": 22248403,
+      "sha256": "080543c47571cdd39d6662aea70b02ad8851453600e0a51e36b25fc5d1ade100"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К01.frw",
+      "format": ".frw",
+      "bytes": 417,
+      "sha256": "909623610913d12faa2e6f56e09b4708560e1664fd14ed89c4c4c04be23e0923"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К01.ldw",
+      "format": ".ldw",
+      "bytes": 4722,
+      "sha256": "12e6525cd1d0b545b980490f3709c641da0479a32d3279fdccbbd1c5b3a5a6e5"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К02.frw",
+      "format": ".frw",
+      "bytes": 531,
+      "sha256": "2606df40d56d0a322c94173ee5f0e36061e2e3b6eeeb27c8477cb11c1f351b55"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К02.ldw",
+      "format": ".ldw",
+      "bytes": 5121,
+      "sha256": "e4911f1a30be1c15afbb5a14d4707cfd7fd6616a60ba5bb17d11fc0497ec9134"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К02С.frw",
+      "format": ".frw",
+      "bytes": 548,
+      "sha256": "15d30dacde17439b5fcad83b3650f7c4fb952384afcbdf39d77976bdf5cd4b29"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К02С.ldw",
+      "format": ".ldw",
+      "bytes": 5138,
+      "sha256": "2f416ca31fc01864d96028195be07659fd2d2990b439b7acb60c0e5951e8b4c1"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К03.frw",
+      "format": ".frw",
+      "bytes": 531,
+      "sha256": "12d334e51bc4fa714f794afa25366d87943842598b1bb50fbeb60362e81ce7d9"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К03.ldw",
+      "format": ".ldw",
+      "bytes": 5121,
+      "sha256": "571f8e2092c61f798446215623c9d8952e234fa4fe03640f603b7e3514eea184"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К04.frw",
+      "format": ".frw",
+      "bytes": 588,
+      "sha256": "9374c1cfd3c39549e1e7c8b0b7b25dc3e7e41a84be2c156c04a2850cee9e7464"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К04.ldw",
+      "format": ".ldw",
+      "bytes": 5292,
+      "sha256": "89c293e5faf6ad130d2cf562e1450524a990babe1fb921c14c618df5f9becd2c"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К05.frw",
+      "format": ".frw",
+      "bytes": 491,
+      "sha256": "7f9a6e792063eba371d74e607a56ed888279b74098d31b3dfb8e3be9abb5749f"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К05.ldw",
+      "format": ".ldw",
+      "bytes": 5252,
+      "sha256": "94fd84fc6e97f900215c1c776f201bc120cf58ddf65a464a71c761a7e63d1846"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К06.frw",
+      "format": ".frw",
+      "bytes": 491,
+      "sha256": "f93cdbaaf4e6ba2cedddc6ce32ca75ecf149c2338ee763626a2b62d2a9ce3633"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К06.ldw",
+      "format": ".ldw",
+      "bytes": 5252,
+      "sha256": "96d1bc56db70b3f92427df95f2c849d53d7576531a465973861630c0427152bb"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К07.frw",
+      "format": ".frw",
+      "bytes": 548,
+      "sha256": "4e6cbf3af29398d7ed88d0c6d64c7a5758b6658f6c587d7ff46eba9cf4b92fcd"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К07.ldw",
+      "format": ".ldw",
+      "bytes": 5480,
+      "sha256": "d53326cb74d5fb0f6507b175daec284bdba88ab224dc2fdbdadca4a76509680a"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К08.frw",
+      "format": ".frw",
+      "bytes": 548,
+      "sha256": "470ea9ab55858abf5035b4d03ef139dd89ec8cc65c2e6dead46359efcf903f26"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К08.ldw",
+      "format": ".ldw",
+      "bytes": 5480,
+      "sha256": "6ff5a2e8d3dca0bb5ba7773bfa434a3dd0e8961702a78063132fe44bc6f51406"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К09.frw",
+      "format": ".frw",
+      "bytes": 548,
+      "sha256": "17657859e1880da1e0b3b36e14c4b0f79f1f51e31093eba5afebdd638464c10d"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К09.ldw",
+      "format": ".ldw",
+      "bytes": 5765,
+      "sha256": "75f34be60a87809bdc55d39406bd9b083b427e997b1a331e590d3ac6e160df9b"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф01.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "cfa997e2d02dccb489196d0c40b8677d4ef752fc246c492e4ec9ce86eee664f5"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф01.ldw",
+      "format": ".ldw",
+      "bytes": 4893,
+      "sha256": "1302f3dc0eb988ae5d75c377b83d73e29f0824927d9735b4ccb7b6527ab2a065"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф02.frw",
+      "format": ".frw",
+      "bytes": 702,
+      "sha256": "77f7f897309097288814212c7ea4486dbd3e2392a296e229d78179abef30546a"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф02.ldw",
+      "format": ".ldw",
+      "bytes": 5178,
+      "sha256": "44c17e65f4ae74cbfac4a1b3dd8af2fab167988918ff938783a60ca78b471ab5"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф03.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "08a5bfacf1d12387a4102697b7265f14015f5540c83102b51d09f59f66e870a7"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф03.ldw",
+      "format": ".ldw",
+      "bytes": 4893,
+      "sha256": "6716b519aa9ab0a19b4dc8c09468a48fe0d7f002caaf2a185606a1af52de7353"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф04.frw",
+      "format": ".frw",
+      "bytes": 702,
+      "sha256": "eb98bb7a83ac722beb5327ec8ca88b6d1e5a7265199ffacd74ba4d8970c791d8"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф04.ldw",
+      "format": ".ldw",
+      "bytes": 5178,
+      "sha256": "db6d5176961334943bb55a376c12929cc1e5f0381ac899ffcb540a94cc6417e0"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф04С.frw",
+      "format": ".frw",
+      "bytes": 736,
+      "sha256": "9f279cc1b4a0df25bfefc734c1eec2265b0a7fa17f521aae1c7f62c8c65e0d23"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф04С.ldw",
+      "format": ".ldw",
+      "bytes": 5212,
+      "sha256": "c9e24701bccf47782e6c3007a9a7300beee8d4db96aeea4b17eeffe0a15efebf"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф05.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "13a5a77b971b3fb61e4fec139d6d4c53dfdf7574c5aeb635da8895c7317d3336"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф05.ldw",
+      "format": ".ldw",
+      "bytes": 5805,
+      "sha256": "040a7edce747b1c66915e827ba0339096a234d2155c6487d69cde9fbb8cb0619"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф06.frw",
+      "format": ".frw",
+      "bytes": 850,
+      "sha256": "54716fc28e9e8bb54660a62e6932d8964da680b418436581060c1e148d0dd876"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф06.ldw",
+      "format": ".ldw",
+      "bytes": 6010,
+      "sha256": "9a68853cb9c2ce988ad770f813c9c5b2dac63111e063ac42d7422669ecb768a4"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф07.frw",
+      "format": ".frw",
+      "bytes": 793,
+      "sha256": "ff13d4c16d6d8e9583a457a412ee03a337e8cbbc56a10c5f0a793d5ef64a02bd"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф07.ldw",
+      "format": ".ldw",
+      "bytes": 6580,
+      "sha256": "32d257c1c5a47f5a324b8a4ac169289da0626ce6922ac1a46c791243cbf85640"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф07С.frw",
+      "format": ".frw",
+      "bytes": 713,
+      "sha256": "82c3c4611311764ec10ab149021968dec56dcd395739335418bf8aa11f3b7902"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф07С.ldw",
+      "format": ".ldw",
+      "bytes": 6500,
+      "sha256": "d4e2a017bb3891888d994b98a3a1c4c5e9c5289f784f3c939acfbcc076b58b3c"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф08.frw",
+      "format": ".frw",
+      "bytes": 907,
+      "sha256": "3cfa851a3507fee63ac5b552acadbfcfcf3675eea782c74d1a5d449d2c82371a"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф08.ldw",
+      "format": ".ldw",
+      "bytes": 5896,
+      "sha256": "f0c0ac1470074e1ce6e8d6dca2a49b0820a8583ab3d424e64c9b5fae0cc1edd5"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф09.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "55c4f3e972cc251cab3c91870e3390a5fad4c5f524b0238d68f4238d298afefc"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф09.ldw",
+      "format": ".ldw",
+      "bytes": 5805,
+      "sha256": "8e64d621dd4dc23962ef8d4d517148324cf4fe853afc8d8a7974a06bb5cf5f7e"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф10.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "446baa4ce84729c8c84e7b33ac78659b81b6d797187baf91005caa9826a58d61"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф10.ldw",
+      "format": ".ldw",
+      "bytes": 5805,
+      "sha256": "411af04cf0332954a6e703414b648c7cc9eb937f3f99a562559128af8b4a0593"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф11.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "ea365e0752dbf97dd8e8ed4dc2a8a8ebb5e4b0eb651419f96d2972d444d99e69"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф11.ldw",
+      "format": ".ldw",
+      "bytes": 3867,
+      "sha256": "27bc4bcbaca5897930488394938341fe424c74159c1457b18d6b8982950fdf9a"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Фацет-10.frw",
+      "format": ".frw",
+      "bytes": 417,
+      "sha256": "6dafc298683a061910da72424719a11ac71affa4e70a9b36064f7cd829f8bc8b"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Фацет-10.ldw",
+      "format": ".ldw",
+      "bytes": 3753,
+      "sha256": "584b16783f7920acb1412eddda791ab2c2fbf7b28937c881d5c94ac0e1c0a29e"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Фацет-15.frw",
+      "format": ".frw",
+      "bytes": 417,
+      "sha256": "bbf30ae74f66fdceb9f0bb7e7c07ae4f0a6cd47aaacb1f135d3b2ff5b2a40546"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Фацет-15.ldw",
+      "format": ".ldw",
+      "bytes": 3753,
+      "sha256": "15b7db8de616397e4e08fb10ed4ba3b0b8de0e36de32f790860d0d575714c348"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Фацет-20.frw",
+      "format": ".frw",
+      "bytes": 417,
+      "sha256": "e455517df2c2eb6942bc66dfec654728da2684fc754fa98983be422e3988cf26"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Фацет-20.ldw",
+      "format": ".ldw",
+      "bytes": 3753,
+      "sha256": "d9de89fc47aec68beba811f8200a8305566f2b0b25177a5928617db2ca6a60bb"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 13х11.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "859fb443212b7798c888a2bf80523838327aebaeaef22abe2085383e06da3aa6"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 13х11.ldw",
+      "format": ".ldw",
+      "bytes": 3012,
+      "sha256": "0b6df1946999d1a4dcf71215054224122ccc8179abcfa9e8a4a79b47ef147654"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 13х8.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "417a139f4baf5716c30be8b2d5404ed81a4a1c5638a1a676a579fdd9e0a88dc7"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 13х8.ldw",
+      "format": ".ldw",
+      "bytes": 3981,
+      "sha256": "8b248baa181da064f10621940705266dea5e504e40409695384bdccac5a3d34b"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 15х6.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "1edbdec9869457c6a1db86bdd476650939024e9e8ff999d3c12ab1cb4c3087b3"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 15х6.ldw",
+      "format": ".ldw",
+      "bytes": 3810,
+      "sha256": "91af12e617adeea17d32f56c6c9ad248df2204fcb89fd3292aa4ad97a465899a"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 16х11.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "63a3bdae489587b9a6bac34da5df476a0adb7b456b1a3a3f721b53fc160ab01e"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 16х11.ldw",
+      "format": ".ldw",
+      "bytes": 2898,
+      "sha256": "1c292d71e3ca5543416dfba9a793c2f584b69ed5407fb44d508fa26e1619905d"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 18х11.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "1008bf18ad930600dfbed561ce1139d7e7fb02880234413f0993e2b30a3667ab"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 18х11.ldw",
+      "format": ".ldw",
+      "bytes": 2898,
+      "sha256": "a755a5da3b8df9a564be8f4e5b2bfe2af2bf4e263248668de2d5d18d04a240dc"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 3х3.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "163cadfc358d54da87a9d5d1efba95dc276d84f7b306e83f39bd8dc6d5346a35"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 3х3.ldw",
+      "format": ".ldw",
+      "bytes": 3468,
+      "sha256": "4dd6fea78d2c3f384869cee79fa278d053643b0d6a332ea254a91cad707eb4d2"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 4х4.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "9bbefe1d2e2cc9f1f5439c35faeeb352c608a0eefce0c0f36f6b12a7f65acd68"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 4х4.ldw",
+      "format": ".ldw",
+      "bytes": 3468,
+      "sha256": "4be6260bcae62052b1680e2e69f0dfb708342d943f910400a9366c37d7dc4f8f"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 5х5.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "3a0b86ccff989ba65fdb47b1e21632545396e86c479bc9ad4625fae65c06684f"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 5х5.ldw",
+      "format": ".ldw",
+      "bytes": 6033,
+      "sha256": "e4a91c477e3a67597c814d67426d780b8ae3ec31fd5f18e21fa1fc15162e051f"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 9,4х8.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "85465d8dedcea9fa7d05f654a8dd5356e185a74763dddc7a21e377d1234b2df1"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 9,4х8.ldw",
+      "format": ".ldw",
+      "bytes": 3069,
+      "sha256": "d96fbbb7c75bd10b3859d7f00ad2cd2654d4798a71f3fb5be132ccbc5e444ff9"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ручка интегрированная\\РИ-20х10.frw",
+      "format": ".frw",
+      "bytes": 548,
+      "sha256": "c71e371fd5871b3a8b497efa00a803d44682c93e3a5be91cab49c9d6d6622375"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ручка интегрированная\\РИ-20х10.ldw",
+      "format": ".ldw",
+      "bytes": 5936,
+      "sha256": "2ecd4045ebdbb76a4f699efaf42712620a8807ceb14f145d314cc65f07784a58"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ручка интегрированная\\РИ-25х10.frw",
+      "format": ".frw",
+      "bytes": 548,
+      "sha256": "2041f48551cf528565e1f25f5b7deac5cb97e76bdc5cbc36d129a2ef4ea81122"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ручка интегрированная\\РИ-25х10.ldw",
+      "format": ".ldw",
+      "bytes": 5936,
+      "sha256": "ed41eb001a4ea630315c43c26ea6d879328f07ac0b38ae0846f31fa5f4633685"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Модули КУХНИ\\КУХНИ Библиотеки\\МК-ШВ1080х300-СП8.bln",
+      "format": ".bln",
+      "bytes": 178988358,
+      "sha256": "b78e006a8914b890925e82f19d53251749f31b458d470cbb76a6416d73ffde3f"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Модули КУХНИ\\КУХНИ Библиотеки\\МК-ШВ360х300-СП8.bln",
+      "format": ".bln",
+      "bytes": 52977664,
+      "sha256": "d4b11e74f24f65190c4e5522a5bfa9b78a6ba05935d1ad24c6a2614e7658fe91"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Модули КУХНИ\\КУХНИ Библиотеки\\МК-ШВ360х550-СП8.bln",
+      "format": ".bln",
+      "bytes": 41073664,
+      "sha256": "97a9c76ddfde5667bf80bc2b7c4b82b91210b8b47a9cdd29043e356dcb759173"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Модули КУХНИ\\КУХНИ Библиотеки\\МК-ШВ720х300-СП8.bln",
+      "format": ".bln",
+      "bytes": 79398795,
+      "sha256": "f1ffbaa1b9437514107c3847f825cde084efdb26ca3449d9c0d242b2c58cade7"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Модули КУХНИ\\КУХНИ Библиотеки\\МК-ШВ900х300-СП8.bln",
+      "format": ".bln",
+      "bytes": 88947471,
+      "sha256": "847b4317748157332dae4c1c8f3d130da4d9b1e1223789ae07d322c9117803dc"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Модули КУХНИ\\КУХНИ Библиотеки\\МК-ШН720х520-СН.bln",
+      "format": ".bln",
+      "bytes": 137288704,
+      "sha256": "a67b712cf50102a6bf850ac16c89d69b10fe4b5df02a164e10ef02a908658de1"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Модули КУХНИ\\КУХНИ Библиотеки\\МК-ШН720х550-СП8.bln",
+      "format": ".bln",
+      "bytes": 137834496,
+      "sha256": "89e9bc41246df1ca05530f511a0ce3caca5c60b26954977c4af10af70d0b320b"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Модули КУХНИ\\КУХНИ Библиотеки\\МК-ШП2180х550-СП8.bln",
+      "format": ".bln",
+      "bytes": 99783430,
+      "sha256": "89c5fb761e7d3f3a82b8121dc9c97a452d80df74175df1b086cf69b9432de2c9"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Модули КУХНИ\\КУХНИ Библиотеки\\МК-ШП2360х550-СП8.bln",
+      "format": ".bln",
+      "bytes": 99772717,
+      "sha256": "ea3f4547ac2d2f20522f12dc8f303c38bedea51741a59d7e5683c70d50186e1f"
+    },
+    {
+      "path": "2023 Модули КУХНИ для БАЗИС-Мебельщик\\Модули КУХНИ\\КУХНИ Библиотеки\\МК-ШП2540х550-СП8.bln",
+      "format": ".bln",
+      "bytes": 212873140,
+      "sha256": "4ab6dd20d2e3239e26000b35d331aad61e8bfd894d7fb15550f1c3568a1fb077"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К01.frw",
+      "format": ".frw",
+      "bytes": 417,
+      "sha256": "909623610913d12faa2e6f56e09b4708560e1664fd14ed89c4c4c04be23e0923"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К01.ldw",
+      "format": ".ldw",
+      "bytes": 4722,
+      "sha256": "12e6525cd1d0b545b980490f3709c641da0479a32d3279fdccbbd1c5b3a5a6e5"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К02.frw",
+      "format": ".frw",
+      "bytes": 531,
+      "sha256": "2606df40d56d0a322c94173ee5f0e36061e2e3b6eeeb27c8477cb11c1f351b55"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К02.ldw",
+      "format": ".ldw",
+      "bytes": 5121,
+      "sha256": "e4911f1a30be1c15afbb5a14d4707cfd7fd6616a60ba5bb17d11fc0497ec9134"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К02С.frw",
+      "format": ".frw",
+      "bytes": 548,
+      "sha256": "15d30dacde17439b5fcad83b3650f7c4fb952384afcbdf39d77976bdf5cd4b29"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К02С.ldw",
+      "format": ".ldw",
+      "bytes": 5138,
+      "sha256": "2f416ca31fc01864d96028195be07659fd2d2990b439b7acb60c0e5951e8b4c1"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К03.frw",
+      "format": ".frw",
+      "bytes": 531,
+      "sha256": "12d334e51bc4fa714f794afa25366d87943842598b1bb50fbeb60362e81ce7d9"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К03.ldw",
+      "format": ".ldw",
+      "bytes": 5121,
+      "sha256": "571f8e2092c61f798446215623c9d8952e234fa4fe03640f603b7e3514eea184"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К04.frw",
+      "format": ".frw",
+      "bytes": 588,
+      "sha256": "9374c1cfd3c39549e1e7c8b0b7b25dc3e7e41a84be2c156c04a2850cee9e7464"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К04.ldw",
+      "format": ".ldw",
+      "bytes": 5292,
+      "sha256": "89c293e5faf6ad130d2cf562e1450524a990babe1fb921c14c618df5f9becd2c"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К05.frw",
+      "format": ".frw",
+      "bytes": 491,
+      "sha256": "7f9a6e792063eba371d74e607a56ed888279b74098d31b3dfb8e3be9abb5749f"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К05.ldw",
+      "format": ".ldw",
+      "bytes": 5252,
+      "sha256": "94fd84fc6e97f900215c1c776f201bc120cf58ddf65a464a71c761a7e63d1846"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К06.frw",
+      "format": ".frw",
+      "bytes": 491,
+      "sha256": "f93cdbaaf4e6ba2cedddc6ce32ca75ecf149c2338ee763626a2b62d2a9ce3633"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К06.ldw",
+      "format": ".ldw",
+      "bytes": 5252,
+      "sha256": "96d1bc56db70b3f92427df95f2c849d53d7576531a465973861630c0427152bb"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К07.frw",
+      "format": ".frw",
+      "bytes": 548,
+      "sha256": "4e6cbf3af29398d7ed88d0c6d64c7a5758b6658f6c587d7ff46eba9cf4b92fcd"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К07.ldw",
+      "format": ".ldw",
+      "bytes": 5480,
+      "sha256": "d53326cb74d5fb0f6507b175daec284bdba88ab224dc2fdbdadca4a76509680a"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К08.frw",
+      "format": ".frw",
+      "bytes": 548,
+      "sha256": "470ea9ab55858abf5035b4d03ef139dd89ec8cc65c2e6dead46359efcf903f26"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К08.ldw",
+      "format": ".ldw",
+      "bytes": 5480,
+      "sha256": "6ff5a2e8d3dca0bb5ba7773bfa434a3dd0e8961702a78063132fe44bc6f51406"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К09.frw",
+      "format": ".frw",
+      "bytes": 548,
+      "sha256": "17657859e1880da1e0b3b36e14c4b0f79f1f51e31093eba5afebdd638464c10d"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\К09.ldw",
+      "format": ".ldw",
+      "bytes": 5765,
+      "sha256": "75f34be60a87809bdc55d39406bd9b083b427e997b1a331e590d3ac6e160df9b"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф01.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "cfa997e2d02dccb489196d0c40b8677d4ef752fc246c492e4ec9ce86eee664f5"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф01.ldw",
+      "format": ".ldw",
+      "bytes": 4893,
+      "sha256": "1302f3dc0eb988ae5d75c377b83d73e29f0824927d9735b4ccb7b6527ab2a065"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф02.frw",
+      "format": ".frw",
+      "bytes": 702,
+      "sha256": "77f7f897309097288814212c7ea4486dbd3e2392a296e229d78179abef30546a"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф02.ldw",
+      "format": ".ldw",
+      "bytes": 5178,
+      "sha256": "44c17e65f4ae74cbfac4a1b3dd8af2fab167988918ff938783a60ca78b471ab5"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф03.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "08a5bfacf1d12387a4102697b7265f14015f5540c83102b51d09f59f66e870a7"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф03.ldw",
+      "format": ".ldw",
+      "bytes": 4893,
+      "sha256": "6716b519aa9ab0a19b4dc8c09468a48fe0d7f002caaf2a185606a1af52de7353"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф04.frw",
+      "format": ".frw",
+      "bytes": 702,
+      "sha256": "eb98bb7a83ac722beb5327ec8ca88b6d1e5a7265199ffacd74ba4d8970c791d8"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф04.ldw",
+      "format": ".ldw",
+      "bytes": 5178,
+      "sha256": "db6d5176961334943bb55a376c12929cc1e5f0381ac899ffcb540a94cc6417e0"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф04С.frw",
+      "format": ".frw",
+      "bytes": 736,
+      "sha256": "9f279cc1b4a0df25bfefc734c1eec2265b0a7fa17f521aae1c7f62c8c65e0d23"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф04С.ldw",
+      "format": ".ldw",
+      "bytes": 5212,
+      "sha256": "c9e24701bccf47782e6c3007a9a7300beee8d4db96aeea4b17eeffe0a15efebf"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф05.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "13a5a77b971b3fb61e4fec139d6d4c53dfdf7574c5aeb635da8895c7317d3336"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф05.ldw",
+      "format": ".ldw",
+      "bytes": 5805,
+      "sha256": "040a7edce747b1c66915e827ba0339096a234d2155c6487d69cde9fbb8cb0619"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф06.frw",
+      "format": ".frw",
+      "bytes": 850,
+      "sha256": "54716fc28e9e8bb54660a62e6932d8964da680b418436581060c1e148d0dd876"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф06.ldw",
+      "format": ".ldw",
+      "bytes": 6010,
+      "sha256": "9a68853cb9c2ce988ad770f813c9c5b2dac63111e063ac42d7422669ecb768a4"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф07.frw",
+      "format": ".frw",
+      "bytes": 793,
+      "sha256": "ff13d4c16d6d8e9583a457a412ee03a337e8cbbc56a10c5f0a793d5ef64a02bd"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф07.ldw",
+      "format": ".ldw",
+      "bytes": 6580,
+      "sha256": "32d257c1c5a47f5a324b8a4ac169289da0626ce6922ac1a46c791243cbf85640"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф07С.frw",
+      "format": ".frw",
+      "bytes": 713,
+      "sha256": "82c3c4611311764ec10ab149021968dec56dcd395739335418bf8aa11f3b7902"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф07С.ldw",
+      "format": ".ldw",
+      "bytes": 6500,
+      "sha256": "d4e2a017bb3891888d994b98a3a1c4c5e9c5289f784f3c939acfbcc076b58b3c"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф08.frw",
+      "format": ".frw",
+      "bytes": 907,
+      "sha256": "3cfa851a3507fee63ac5b552acadbfcfcf3675eea782c74d1a5d449d2c82371a"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф08.ldw",
+      "format": ".ldw",
+      "bytes": 5896,
+      "sha256": "f0c0ac1470074e1ce6e8d6dca2a49b0820a8583ab3d424e64c9b5fae0cc1edd5"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф09.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "55c4f3e972cc251cab3c91870e3390a5fad4c5f524b0238d68f4238d298afefc"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф09.ldw",
+      "format": ".ldw",
+      "bytes": 5805,
+      "sha256": "8e64d621dd4dc23962ef8d4d517148324cf4fe853afc8d8a7974a06bb5cf5f7e"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф10.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "446baa4ce84729c8c84e7b33ac78659b81b6d797187baf91005caa9826a58d61"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф10.ldw",
+      "format": ".ldw",
+      "bytes": 5805,
+      "sha256": "411af04cf0332954a6e703414b648c7cc9eb937f3f99a562559128af8b4a0593"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф11.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "ea365e0752dbf97dd8e8ed4dc2a8a8ebb5e4b0eb651419f96d2972d444d99e69"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ф11.ldw",
+      "format": ".ldw",
+      "bytes": 3867,
+      "sha256": "27bc4bcbaca5897930488394938341fe424c74159c1457b18d6b8982950fdf9a"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Фацет-10.frw",
+      "format": ".frw",
+      "bytes": 417,
+      "sha256": "6dafc298683a061910da72424719a11ac71affa4e70a9b36064f7cd829f8bc8b"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Фацет-10.ldw",
+      "format": ".ldw",
+      "bytes": 3753,
+      "sha256": "584b16783f7920acb1412eddda791ab2c2fbf7b28937c881d5c94ac0e1c0a29e"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Фацет-15.frw",
+      "format": ".frw",
+      "bytes": 417,
+      "sha256": "bbf30ae74f66fdceb9f0bb7e7c07ae4f0a6cd47aaacb1f135d3b2ff5b2a40546"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Фацет-15.ldw",
+      "format": ".ldw",
+      "bytes": 3753,
+      "sha256": "15b7db8de616397e4e08fb10ed4ba3b0b8de0e36de32f790860d0d575714c348"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Фацет-20.frw",
+      "format": ".frw",
+      "bytes": 417,
+      "sha256": "e455517df2c2eb6942bc66dfec654728da2684fc754fa98983be422e3988cf26"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Фацет-20.ldw",
+      "format": ".ldw",
+      "bytes": 3753,
+      "sha256": "d9de89fc47aec68beba811f8200a8305566f2b0b25177a5928617db2ca6a60bb"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 13х11.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "859fb443212b7798c888a2bf80523838327aebaeaef22abe2085383e06da3aa6"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 13х11.ldw",
+      "format": ".ldw",
+      "bytes": 3012,
+      "sha256": "0b6df1946999d1a4dcf71215054224122ccc8179abcfa9e8a4a79b47ef147654"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 13х8.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "417a139f4baf5716c30be8b2d5404ed81a4a1c5638a1a676a579fdd9e0a88dc7"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 13х8.ldw",
+      "format": ".ldw",
+      "bytes": 3981,
+      "sha256": "8b248baa181da064f10621940705266dea5e504e40409695384bdccac5a3d34b"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 15х6.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "1edbdec9869457c6a1db86bdd476650939024e9e8ff999d3c12ab1cb4c3087b3"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 15х6.ldw",
+      "format": ".ldw",
+      "bytes": 3810,
+      "sha256": "91af12e617adeea17d32f56c6c9ad248df2204fcb89fd3292aa4ad97a465899a"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 16х11.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "63a3bdae489587b9a6bac34da5df476a0adb7b456b1a3a3f721b53fc160ab01e"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 16х11.ldw",
+      "format": ".ldw",
+      "bytes": 2898,
+      "sha256": "1c292d71e3ca5543416dfba9a793c2f584b69ed5407fb44d508fa26e1619905d"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 18х11.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "1008bf18ad930600dfbed561ce1139d7e7fb02880234413f0993e2b30a3667ab"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 18х11.ldw",
+      "format": ".ldw",
+      "bytes": 2898,
+      "sha256": "a755a5da3b8df9a564be8f4e5b2bfe2af2bf4e263248668de2d5d18d04a240dc"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 3х3.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "163cadfc358d54da87a9d5d1efba95dc276d84f7b306e83f39bd8dc6d5346a35"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 3х3.ldw",
+      "format": ".ldw",
+      "bytes": 3468,
+      "sha256": "4dd6fea78d2c3f384869cee79fa278d053643b0d6a332ea254a91cad707eb4d2"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 4х4.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "9bbefe1d2e2cc9f1f5439c35faeeb352c608a0eefce0c0f36f6b12a7f65acd68"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 4х4.ldw",
+      "format": ".ldw",
+      "bytes": 3468,
+      "sha256": "4be6260bcae62052b1680e2e69f0dfb708342d943f910400a9366c37d7dc4f8f"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 5х5.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "3a0b86ccff989ba65fdb47b1e21632545396e86c479bc9ad4625fae65c06684f"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 5х5.ldw",
+      "format": ".ldw",
+      "bytes": 6033,
+      "sha256": "e4a91c477e3a67597c814d67426d780b8ae3ec31fd5f18e21fa1fc15162e051f"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 9,4х8.frw",
+      "format": ".frw",
+      "bytes": 474,
+      "sha256": "85465d8dedcea9fa7d05f654a8dd5356e185a74763dddc7a21e377d1234b2df1"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Пазы\\Паз 9,4х8.ldw",
+      "format": ".ldw",
+      "bytes": 3069,
+      "sha256": "d96fbbb7c75bd10b3859d7f00ad2cd2654d4798a71f3fb5be132ccbc5e444ff9"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ручка интегрированная\\РИ-20х10.frw",
+      "format": ".frw",
+      "bytes": 548,
+      "sha256": "c71e371fd5871b3a8b497efa00a803d44682c93e3a5be91cab49c9d6d6622375"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ручка интегрированная\\РИ-20х10.ldw",
+      "format": ".ldw",
+      "bytes": 5936,
+      "sha256": "2ecd4045ebdbb76a4f699efaf42712620a8807ceb14f145d314cc65f07784a58"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ручка интегрированная\\РИ-25х10.frw",
+      "format": ".frw",
+      "bytes": 548,
+      "sha256": "2041f48551cf528565e1f25f5b7deac5cb97e76bdc5cbc36d129a2ef4ea81122"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Bazis\\Фрагменты 2D\\ФАСАДЫ Фрезы\\Ручка интегрированная\\РИ-25х10.ldw",
+      "format": ".ldw",
+      "bytes": 5936,
+      "sha256": "ed41eb001a4ea630315c43c26ea6d879328f07ac0b38ae0846f31fa5f4633685"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Модули КУХНИ-Gola\\КУХНИ-Gola Библиотеки\\МКG-ШВ1080х300-СП8.bln",
+      "format": ".bln",
+      "bytes": 111383967,
+      "sha256": "d4a4e8566f2bd902a69f1b864071b88a7b32233c4ca7848660d7fb41e295e3e3"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Модули КУХНИ-Gola\\КУХНИ-Gola Библиотеки\\МКG-ШВ360х300-СП8.bln",
+      "format": ".bln",
+      "bytes": 37071872,
+      "sha256": "fcd64ab930f2882fbf915bad8450bf9d5c95f464acaa880668524a1a009d926f"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Модули КУХНИ-Gola\\КУХНИ-Gola Библиотеки\\МКG-ШВ360х560-СП8.bln",
+      "format": ".bln",
+      "bytes": 35884544,
+      "sha256": "71d33fe53f8359394f8937551e9039267b705ce92578ec250c022804c83bbd53"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Модули КУХНИ-Gola\\КУХНИ-Gola Библиотеки\\МКG-ШВ720х300-СП8.bln",
+      "format": ".bln",
+      "bytes": 44220928,
+      "sha256": "3e10b141125a71abf9722ff60025a23a3e1075e95c67860633f73b2a42a9f653"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Модули КУХНИ-Gola\\КУХНИ-Gola Библиотеки\\МКG-ШВ900х300-СП8.bln",
+      "format": ".bln",
+      "bytes": 51694592,
+      "sha256": "fd20eed6a37f27289a190abd004252c879efaef9c851d1bcf2942ea0a72b327b"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Модули КУХНИ-Gola\\КУХНИ-Gola Библиотеки\\МКG-ШН780х520(580)-СН.bln",
+      "format": ".bln",
+      "bytes": 88776704,
+      "sha256": "371e44fca4ce39f8181e2a7de15a2dfbf2b42ccd419ae1e6e3fd06389c329fe5"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Модули КУХНИ-Gola\\КУХНИ-Gola Библиотеки\\МКG-ШН780х560-СП8.bln",
+      "format": ".bln",
+      "bytes": 89628160,
+      "sha256": "7e17ff06bbc65e60fc14ecbca785cd305697d4d9add624ccac10b09863bcf03c"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Модули КУХНИ-Gola\\КУХНИ-Gola Библиотеки\\МКG-ШП2240х580-СП8.bln",
+      "format": ".bln",
+      "bytes": 50112000,
+      "sha256": "fb76f5bbe9ae7e31f807999f3755531cb2dff7ebd7667d0587064c425248ddcf"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Модули КУХНИ-Gola\\КУХНИ-Gola Библиотеки\\МКG-ШП2420х580-СП8.bln",
+      "format": ".bln",
+      "bytes": 53475328,
+      "sha256": "eb437c1a418cc156d2f07efd5de5f49a1adb3e9508e2d0e438e56502c692a02a"
+    },
+    {
+      "path": "2023 Модули КУХНИ-Gola для БАЗИС-Мебельщик\\Модули КУХНИ-Gola\\КУХНИ-Gola Библиотеки\\МКG-ШП2600х580-СП8.bln",
+      "format": ".bln",
+      "bytes": 90603520,
+      "sha256": "18684a9f353892f0be20ee8474ae3cae2c029268b5ef2322da174b1596e6cf18"
+    },
+    {
+      "path": "Для дома\\Детские\\072 Детская комната.BLF",
+      "format": ".blf",
+      "bytes": 10253207,
+      "sha256": "455767c4f87dae0aaff6c624be9a2918f769bf782fbf7e3ef86d0524dbbc4c7d"
+    },
+    {
+      "path": "Для дома\\Детские\\120 Детская.BLF",
+      "format": ".blf",
+      "bytes": 2718274,
+      "sha256": "4e7ba049c34c83b26218476902022ac28f7e6511e73d3ec1ef7c567700dd7fec"
+    },
+    {
+      "path": "Для дома\\Детские\\136 Детская мебель.BLF",
+      "format": ".blf",
+      "bytes": 471605,
+      "sha256": "988eaa59a071e653ebb59d1c504a8cc4289f4c1aaf9c09b37296b83e5993ee36"
+    },
+    {
+      "path": "Для дома\\Детские\\336 Детская.blf",
+      "format": ".blf",
+      "bytes": 6652710,
+      "sha256": "6bb9d03fe7f58e24ee0519bd43fdc78766514e5e55d41f928042dfbc075dc9fa"
+    },
+    {
+      "path": "Для дома\\Детские\\468 Детская лв.blf",
+      "format": ".blf",
+      "bytes": 4935556,
+      "sha256": "e01ed00f85cb7ce846d9420c647e46e33715f125060212657e39dc60eacef91d"
+    },
+    {
+      "path": "Для дома\\Детские\\468 Детская пр.blf",
+      "format": ".blf",
+      "bytes": 4227292,
+      "sha256": "85b45fb51f08a6854501438d068ebaac855a73b4c4a4df6ce1d8de926cfd7b59"
+    },
+    {
+      "path": "Для дома\\Детские\\481 Детская.blf",
+      "format": ".blf",
+      "bytes": 8836681,
+      "sha256": "7fa72224a7099fe8d20f3d4f79d24dfc6e9c274a26ac5284fa4856f78a374a24"
+    },
+    {
+      "path": "Для дома\\Детские\\482 Детская.blf",
+      "format": ".blf",
+      "bytes": 11959384,
+      "sha256": "4a405b40067e2fd8e4c5cc1c226688f8896fd88430fdd92e97e27dc297c65b77"
+    },
+    {
+      "path": "Для дома\\Детские\\508 Детская.blf",
+      "format": ".blf",
+      "bytes": 5369518,
+      "sha256": "4926a80c83d3963c175810326a05c48db5c36588a6f93c5c4568e501bfdd61d8"
+    },
+    {
+      "path": "Для дома\\Детские\\661 Детская.blf",
+      "format": ".blf",
+      "bytes": 2483968,
+      "sha256": "b352db117bf8086787c77ad6ef3442af58b02f69217136224825f4eecfbbed6d"
+    },
+    {
+      "path": "Для дома\\Детские\\742 Детская.blf",
+      "format": ".blf",
+      "bytes": 8729897,
+      "sha256": "23c6175654209109545fe529769d0b3b5e4095913f079b53610cc6ba5dba969c"
+    },
+    {
+      "path": "Для дома\\Полки\\154 Полка книжная.BLF",
+      "format": ".blf",
+      "bytes": 291123,
+      "sha256": "ad5be4bf5a6fa015f8db11b42fb1e52570593cabe96b4c3e49f687311888490c"
+    },
+    {
+      "path": "Для дома\\Полки\\157 Полка книжная.BLF",
+      "format": ".blf",
+      "bytes": 246826,
+      "sha256": "c664eae0145ab039aa69ffeebde67ea590d8d09f1392190f62daea596de1129f"
+    },
+    {
+      "path": "Для дома\\Полки\\333 Полки книжные.BLF",
+      "format": ".blf",
+      "bytes": 2464372,
+      "sha256": "d0052cf3dd4565fc91af7059047541dbf74093dd3378536b35cb18246b9f830f"
+    },
+    {
+      "path": "Для дома\\Полки\\422 Полка под цветы.blf",
+      "format": ".blf",
+      "bytes": 297914,
+      "sha256": "e512a9e6a0c9ed52142ff44cf66aa21bfb55c787a845d352ca06d6e0bb2a9cbf"
+    },
+    {
+      "path": "Для дома\\Полки\\495 Полка.blf",
+      "format": ".blf",
+      "bytes": 176699,
+      "sha256": "edcb361efd89829765b4a6991cafc03fbe29c5e494163ab5b8ccf09fee4e6bc8"
+    },
+    {
+      "path": "Для дома\\Прихожие\\049 Дверца для счетчика.BLF",
+      "format": ".blf",
+      "bytes": 145025,
+      "sha256": "bd9c691589865ebd21f80c40361172707fcf78d2e060a9a8535f34657e4f3d8d"
+    },
+    {
+      "path": "Для дома\\Прихожие\\055 Шкаф купе + тумба обувная.BLF",
+      "format": ".blf",
+      "bytes": 1971230,
+      "sha256": "45b87a7e8762041db386330f69c95e184ed55f67d48164b90944bb876d15ab29"
+    },
+    {
+      "path": "Для дома\\Прихожие\\104 Прихожая П.BLF",
+      "format": ".blf",
+      "bytes": 2111896,
+      "sha256": "5d0b34f9b17dcd636bbcbd55bd714eeb9fa14b5fcaff0bc4a00f59c376c4eae9"
+    },
+    {
+      "path": "Для дома\\Прихожие\\104 Прихожая.BLF",
+      "format": ".blf",
+      "bytes": 2111896,
+      "sha256": "481c4b4dff9f958b204a8945b5fa9eeb12783bfa2df4ea2a974b53d285aafe26"
+    },
+    {
+      "path": "Для дома\\Прихожие\\135 Прижожая.BLF",
+      "format": ".blf",
+      "bytes": 4548703,
+      "sha256": "4a54762f72afe4ff0fba9949f2fc4a6c4122152039fb813287b9808cd7019d97"
+    },
+    {
+      "path": "Для дома\\Прихожие\\154 Прихожая.BLF",
+      "format": ".blf",
+      "bytes": 1361183,
+      "sha256": "42746189b5041a3f2615a027a009138900d045784f9a6766ec043bdf04ebc730"
+    },
+    {
+      "path": "Для дома\\Прихожие\\166 Прихожая.BLF",
+      "format": ".blf",
+      "bytes": 3290469,
+      "sha256": "a81ad282b05cd41ac3f87f245e7daa43f297f9ebcfac39b7e1435a835a5f7c0b"
+    },
+    {
+      "path": "Для дома\\Прихожие\\169 Прихожая.BLF",
+      "format": ".blf",
+      "bytes": 4029832,
+      "sha256": "e43397bcd09f6023060a6b07ff2a20503a20ffd7cf5350722b250933aa0d8ad3"
+    },
+    {
+      "path": "Для дома\\Прихожие\\187 Прихожая и книжный шкаф.BLF",
+      "format": ".blf",
+      "bytes": 4129427,
+      "sha256": "188d09631854326a10d45cc9a9a1d75fe6f0484154185bb274691fae28ac5abb"
+    },
+    {
+      "path": "Для дома\\Прихожие\\202 Прихожая М.BLF",
+      "format": ".blf",
+      "bytes": 4311131,
+      "sha256": "25dcc649b9709c44c8005f8467b67bd3ba8fb1f46db923fd76712ed4bbee644d"
+    },
+    {
+      "path": "Для дома\\Прихожие\\202 Прихожая.BLF",
+      "format": ".blf",
+      "bytes": 4311131,
+      "sha256": "df1436189734eaee59e53ea62840d52519f244e1ba8a8aadb09ee4be23bb6cda"
+    },
+    {
+      "path": "Для дома\\Прихожие\\211 Кухня+Прихожая.BLF",
+      "format": ".blf",
+      "bytes": 7677115,
+      "sha256": "44e900dfbaefe6b03726002a7f9920e3abaa747871cfad3c5259134f29abab8b"
+    },
+    {
+      "path": "Для дома\\Прихожие\\212 Прихожая.BLF",
+      "format": ".blf",
+      "bytes": 3024089,
+      "sha256": "5e107b16f3f82e4258750656926ec279afeb827a6ccc51422e80c5106296bde8"
+    },
+    {
+      "path": "Для дома\\Прихожие\\221 Прихожая и шкаф купе.BLF",
+      "format": ".blf",
+      "bytes": 2393421,
+      "sha256": "88e9deff3c88015c5f83839fb6447fb322991a8619e4102f6b877927bda2718e"
+    },
+    {
+      "path": "Для дома\\Прихожие\\224 Прихожая.BLF",
+      "format": ".blf",
+      "bytes": 1739274,
+      "sha256": "c8fd4ff8b7a1ad2951203aeb85e6c922285f0c451f9cc3c27811fbdaecf6ab34"
+    },
+    {
+      "path": "Для дома\\Прихожие\\268 Прихожая.BLF",
+      "format": ".blf",
+      "bytes": 8370090,
+      "sha256": "64d9f6a53fa2ecbe2de70044750cfeb32a24539a3e019a6878c18c015f8f57f4"
+    },
+    {
+      "path": "Для дома\\Прихожие\\283 Прихожая и горка.BLF",
+      "format": ".blf",
+      "bytes": 1876104,
+      "sha256": "624fafe5a2bd62d2abde59477a3ecd9eb11260cdb9bee8b2c008540c93c856d6"
+    },
+    {
+      "path": "Для дома\\Прихожие\\314 Прихожая.BLF",
+      "format": ".blf",
+      "bytes": 4863067,
+      "sha256": "1ab548db424cc014cf85fe81e1975fb37981a83b598eea0033d79d06e387c7a7"
+    },
+    {
+      "path": "Для дома\\Прихожие\\334 Прихожая.BLF",
+      "format": ".blf",
+      "bytes": 3088629,
+      "sha256": "648db854b10e6f2a723051b68a907c3a537b3b038032463ac4e639ba8658091c"
+    },
+    {
+      "path": "Для дома\\Прихожие\\336 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 3030338,
+      "sha256": "5723e126eeb8e72006f7a14751247127b055228823ed22b3cc0a10cc32eb6c73"
+    },
+    {
+      "path": "Для дома\\Прихожие\\350 Прихожая.BLF",
+      "format": ".blf",
+      "bytes": 1370323,
+      "sha256": "bc5d23100a9958193422172ddcb3b3be2f042d17119bf73fc1e3fdb2700d7cd9"
+    },
+    {
+      "path": "Для дома\\Прихожие\\350 Прихожая2.BLF",
+      "format": ".blf",
+      "bytes": 6677977,
+      "sha256": "09465b38e0aed4b05501b5b7319ace8d78549bf12b190478c59622b4744cadc0"
+    },
+    {
+      "path": "Для дома\\Прихожие\\401 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 1527769,
+      "sha256": "8cf7270b36b33c0be415c782087262990f92295dba2754f8dbbe6790c4a63043"
+    },
+    {
+      "path": "Для дома\\Прихожие\\411 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 3556263,
+      "sha256": "4cfb21daed7be559d0ba0568632a8f4e4689875b11803b8a767921dbd19020fd"
+    },
+    {
+      "path": "Для дома\\Прихожие\\411 Шкаф в Прих.blf",
+      "format": ".blf",
+      "bytes": 3556263,
+      "sha256": "60496c05f8e81d3e3151c232626d5092c87a19c6a28439be033d11029d8b028e"
+    },
+    {
+      "path": "Для дома\\Прихожие\\423 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 4014893,
+      "sha256": "a048ddf373e1dbd386a22def3c7a34ec5c82e037a44ce44a21464f31d58e3e7b"
+    },
+    {
+      "path": "Для дома\\Прихожие\\435 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 3162616,
+      "sha256": "16c2b191ffaa02485d1c3f2d7b8498bd696a85e4ca6edcaea47ca8d7e2ae9ffa"
+    },
+    {
+      "path": "Для дома\\Прихожие\\446 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 1786931,
+      "sha256": "18d95e2d7b9b722eb6732fc3a9125d3ae8e502108d4d50fd7d1fa1c076340447"
+    },
+    {
+      "path": "Для дома\\Прихожие\\473 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 3180525,
+      "sha256": "9705ca6759478fb69403bfb001462b6175eb53d35246a5b59e0415fbabb987e2"
+    },
+    {
+      "path": "Для дома\\Прихожие\\539 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 10081148,
+      "sha256": "e1f8c9d3051858cf22f86fd249456b09d08bdbd25b3f07705224d953f51842cd"
+    },
+    {
+      "path": "Для дома\\Прихожие\\541 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 4372307,
+      "sha256": "7619154d799d54cb0cdd139d187559525b19dab2ec4857ff0ec5d94698f1e24d"
+    },
+    {
+      "path": "Для дома\\Прихожие\\543 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 7085484,
+      "sha256": "8004cc0d26537b7996e09b4903a2ca92520d00334b955453e96594b624c0af27"
+    },
+    {
+      "path": "Для дома\\Прихожие\\544 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 5587923,
+      "sha256": "d39f0b38b0c9997aafff7e316c07956f05206dc555417da936c50ac8cd24be1b"
+    },
+    {
+      "path": "Для дома\\Прихожие\\559 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 2227935,
+      "sha256": "50fe7127f5ce9440b8ef6b43bf9235be12e77133d637430564047ec1f3cc857b"
+    },
+    {
+      "path": "Для дома\\Прихожие\\563 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 7433350,
+      "sha256": "d69f4d7c045336166f74110fa35119f240d13bda870208ab3cff0f504ba4d3b9"
+    },
+    {
+      "path": "Для дома\\Прихожие\\599 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 4652220,
+      "sha256": "effc88436292d47e44439656774bfd4729b416facdc39765dae5c928d97570de"
+    },
+    {
+      "path": "Для дома\\Прихожие\\690 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 7949239,
+      "sha256": "504eece937d39cfe15e1b20ba5ad89eba197a4237f64890439d709dff6e68553"
+    },
+    {
+      "path": "Для дома\\Прихожие\\715 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 6954459,
+      "sha256": "13c76ee0e1783a14970f8d6511b8c5bff7a25eb02600931a6d398cab87fdfccb"
+    },
+    {
+      "path": "Для дома\\Прихожие\\716 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 3517326,
+      "sha256": "76c326e403b2feff427795e7623f0dbc8ebf2f552d9b858bdb6e200452bc45eb"
+    },
+    {
+      "path": "Для дома\\Прихожие\\737 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 6920649,
+      "sha256": "7d8aa92cfd9f5aaded3d2f8da6ae4f5fef6b60967eb57870f40cacad7263cda2"
+    },
+    {
+      "path": "Для дома\\Прихожие\\747 Прихожая+комод.blf",
+      "format": ".blf",
+      "bytes": 16226680,
+      "sha256": "2b67182e0bf1be94668b6d67f333f5cd593c7c74d56369792461e2a9bf2e5ff8"
+    },
+    {
+      "path": "Для дома\\Прихожие\\779 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 8446613,
+      "sha256": "96960251b81a56a3b1f3bed3048753ef24b48865bbbf132eba5f583b3c43e242"
+    },
+    {
+      "path": "Для дома\\Прихожие\\785 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 8183380,
+      "sha256": "650aa05c27c077bfd7be61d55a35674e5649f2ac9f0ffe71833f56d7d36eb542"
+    },
+    {
+      "path": "Для дома\\Прихожие\\819 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 1991428,
+      "sha256": "2caa208e08b8ab7adf9839f5b33a34ed8c52e8b0f76c6cfb624e09c56e2b21f6"
+    },
+    {
+      "path": "Для дома\\Прихожие\\826 Прихожая.blf",
+      "format": ".blf",
+      "bytes": 3216293,
+      "sha256": "0f09ad7ded9925404e44570464ea552aa2b8a57937cf70e2954a7fa2c85256d4"
+    },
+    {
+      "path": "Для дома\\Прихожие\\П47 Прихожие.BLF",
+      "format": ".blf",
+      "bytes": 20511434,
+      "sha256": "92ffe8b74134a6e0d91532885a63aae3b844497da91834aa6e8efa24da0720da"
+    },
+    {
+      "path": "Для дома\\Спальни\\064 Гарнитур спальный .BLF",
+      "format": ".blf",
+      "bytes": 2406948,
+      "sha256": "16ab486ba5302d87d677f8e88e55cae1f69594f412a464c822c80bfb65cda4d2"
+    },
+    {
+      "path": "Для дома\\Спальни\\109 Спальня.BLF",
+      "format": ".blf",
+      "bytes": 3275010,
+      "sha256": "e039bb3ab710d4c8e0f156deb5db7719e4688421425b18c3a2e1b8b114c97a13"
+    },
+    {
+      "path": "Для дома\\Спальни\\123 Спальня.BLF",
+      "format": ".blf",
+      "bytes": 9182233,
+      "sha256": "4a5a4066782dc3fe2aa8b870090f26c8d925ba7ad1f060620579ae0e360930cf"
+    },
+    {
+      "path": "Для дома\\Спальни\\247 Спальня.BLF",
+      "format": ".blf",
+      "bytes": 1318405,
+      "sha256": "fc47acd5649e1fceabb9d2378e381e4ba981f220af308b4986ab122adcfb36ee"
+    },
+    {
+      "path": "Для дома\\Спальни\\267 Спальня.BLF",
+      "format": ".blf",
+      "bytes": 6056773,
+      "sha256": "bf9b53db8dac9f088f744d05176a613c606d3c50af4464af6e27970672cb5659"
+    },
+    {
+      "path": "Для дома\\Спальни\\274 Кровати.BLF",
+      "format": ".blf",
+      "bytes": 696865,
+      "sha256": "91a0c359a2b66bcd9b7a713c4d49baf90f0bd259b5636bb1ee54c75813c32904"
+    },
+    {
+      "path": "Для дома\\Спальни\\671 Спальня.blf",
+      "format": ".blf",
+      "bytes": 12413866,
+      "sha256": "ee664589aa8ffb884fc1fdd32c1c6ee7c27c735fce4a60e9f501add75eaede0a"
+    },
+    {
+      "path": "Для дома\\Спальни\\689 Спальня.blf",
+      "format": ".blf",
+      "bytes": 9642650,
+      "sha256": "fa9849c78c3558a1e2e4caac89bdf5929c332707518c7cef568f4af1d04bb8e0"
+    },
+    {
+      "path": "Для дома\\Спальни\\706 Кровать.blf",
+      "format": ".blf",
+      "bytes": 1933855,
+      "sha256": "02254cd211ccedd30873b3996dcd7ec1355066fe1bf333c477bb09964808e92f"
+    },
+    {
+      "path": "Для дома\\Спальни\\780 Спальня.blf",
+      "format": ".blf",
+      "bytes": 11669668,
+      "sha256": "7b44fec0c82f408c64144ee6e711ed7bbf07e9fe29534bd6ab06bfcffcec5b49"
+    },
+    {
+      "path": "Для дома\\Спальни\\Кровать.BLF",
+      "format": ".blf",
+      "bytes": 855000,
+      "sha256": "3963863dbdb072af7e30add100c5dbd160fc1bf258b4532239eac0bd1b00147c"
+    },
+    {
+      "path": "Для дома\\Спальни\\П46 Спальни.BLF",
+      "format": ".blf",
+      "bytes": 10643480,
+      "sha256": "c4c48fc9f1f4459af41fbb385a9cebad1a9b1741feedb97a878e19702d96df02"
+    },
+    {
+      "path": "Для дома\\Стеллажи\\233 Стелаж книжный.BLF",
+      "format": ".blf",
+      "bytes": 1704172,
+      "sha256": "3471f3144eaaf0180e14b7a51a4781796dcd5b920fd87acc7f0bbb67fd2a68da"
+    },
+    {
+      "path": "Для дома\\Стеллажи\\250 Стеллаж и шкаф купе.BLF",
+      "format": ".blf",
+      "bytes": 1834026,
+      "sha256": "be0683a9f526d9c3b2524cdece074c0bccf89c574827454a6aa177e24046a525"
+    },
+    {
+      "path": "Для дома\\Стеллажи\\265 Стеллажи.BLF",
+      "format": ".blf",
+      "bytes": 3070969,
+      "sha256": "0a6d8901b678c4bf7c58041d023c2ca4756c19382d9b8996c566a5008cb099e3"
+    },
+    {
+      "path": "Для дома\\Стеллажи\\270 Стеллаж.BLF",
+      "format": ".blf",
+      "bytes": 1050933,
+      "sha256": "e13968e0957dd1d9815622e4903ec61a39ee360e060873b473c458469f644fe7"
+    },
+    {
+      "path": "Для дома\\Стеллажи\\280 Стеллаж.BLF",
+      "format": ".blf",
+      "bytes": 753684,
+      "sha256": "a8e0305d912f297b9c330f6a5969afaef8c2be3e19aa385ff7b5aadccba030fa"
+    },
+    {
+      "path": "Для дома\\Стеллажи\\416 Стеллаж+комод.blf",
+      "format": ".blf",
+      "bytes": 1623989,
+      "sha256": "315ba36b9a247f1f7a5036084bb73cf9d01007b5c8deca78613d5a370e36a7ff"
+    },
+    {
+      "path": "Для дома\\Стенка\\054 Горка.BLF",
+      "format": ".blf",
+      "bytes": 1255280,
+      "sha256": "f6353d4676cba69bc905b508ec97205e9020046bcc2cd00d47efb01f659f1300"
+    },
+    {
+      "path": "Для дома\\Стенка\\120 Стенка.BLF",
+      "format": ".blf",
+      "bytes": 2718274,
+      "sha256": "5a9af698bed295511cd1d3b0643320a2df72b9a09747724dfe6901b476cce256"
+    },
+    {
+      "path": "Для дома\\Стенка\\152 Стенка.BLF",
+      "format": ".blf",
+      "bytes": 1234593,
+      "sha256": "73b303b8cff5e67cc3637092fe8b48bfa83d7054321e7a18fc910ceb92ea2389"
+    },
+    {
+      "path": "Для дома\\Стенка\\255 Стенка.BLF",
+      "format": ".blf",
+      "bytes": 1504810,
+      "sha256": "0f440457c8aa285a53d18534b2841eebc54e410cf3dcca7d493e256c39d02bdc"
+    },
+    {
+      "path": "Для дома\\Стенка\\336 Гостиная(Стенка).blf",
+      "format": ".blf",
+      "bytes": 1948330,
+      "sha256": "db4027df47a9d9ad1df9fd17ce8669142518174f031a7a3d10cc4343952604c9"
+    },
+    {
+      "path": "Для дома\\Стенка\\354 Стенка.BLF",
+      "format": ".blf",
+      "bytes": 3595368,
+      "sha256": "f14b047d78d04d760c047318344c1d30f4d33228238d785a93b90b0965b57e36"
+    },
+    {
+      "path": "Для дома\\Стенка\\366 Стенка+ Столы.BLF",
+      "format": ".blf",
+      "bytes": 1917115,
+      "sha256": "21e541903ffdec917f7df47dc3634bd91300129d5eae4d8e7b0c5a488cf08ae6"
+    },
+    {
+      "path": "Для дома\\Стенка\\383 Стенка.BLF",
+      "format": ".blf",
+      "bytes": 1092999,
+      "sha256": "db1943748b5334830ba1bbc6b1b232c6f403e09e0ddfb137a397efbc3895503a"
+    },
+    {
+      "path": "Для дома\\Стенка\\445 Стенка.blf",
+      "format": ".blf",
+      "bytes": 1250665,
+      "sha256": "cc6b8e505be22a1a5f756c803a84b176b6ca066f674dac368eb035dac5c26f64"
+    },
+    {
+      "path": "Для дома\\Стенка\\490 Стенка.blf",
+      "format": ".blf",
+      "bytes": 607348,
+      "sha256": "870d26a0e2570aa121169aa1b5a7b228138dac83305d82085faf5ce1a1e079c5"
+    },
+    {
+      "path": "Для дома\\Столы\\079 Стол обеденный.BLF",
+      "format": ".blf",
+      "bytes": 380549,
+      "sha256": "1800ef502b929d6e3c3dfd9cd5089905a5898d9aabcf3aa9910fffa0d80c20d7"
+    },
+    {
+      "path": "Для дома\\Столы\\186 Рабочее место.BLF",
+      "format": ".blf",
+      "bytes": 861350,
+      "sha256": "b9ab63d3ace2084bfe86ce9e7ac57d78c2e804c15f2290286c2c43d5cac3ebc4"
+    },
+    {
+      "path": "Для дома\\Столы\\207 Рабочее место.BLF",
+      "format": ".blf",
+      "bytes": 2533499,
+      "sha256": "02a837ddd1dbb444ede5ed9273d8151be988fdf77c645a5dbc3fc04b4e369084"
+    },
+    {
+      "path": "Для дома\\Столы\\225 Стол раздвижной.BLF",
+      "format": ".blf",
+      "bytes": 554251,
+      "sha256": "3dc6272d3d5a1935ab6c381a18437418e968bc67e15c0d47f69253f852ddb0b1"
+    },
+    {
+      "path": "Для дома\\Столы\\242 Стол составной.BLF",
+      "format": ".blf",
+      "bytes": 668995,
+      "sha256": "ec4e86a9a7d5739ac5098509164556f3b4631919012dc5d70fba45c5c9a7181c"
+    },
+    {
+      "path": "Для дома\\Столы\\255 Стол.BLF",
+      "format": ".blf",
+      "bytes": 398888,
+      "sha256": "395f438780540985d0568d2abcdc844da46c6992d6ab3e6d77c125518a4b6c54"
+    },
+    {
+      "path": "Для дома\\Столы\\284 Столы.BLF",
+      "format": ".blf",
+      "bytes": 156652,
+      "sha256": "058c277586f68c6965267275175e7bc06a9fdebefc2661b3141604ac36ca6aed"
+    },
+    {
+      "path": "Для дома\\Столы\\321 Стол.BLF",
+      "format": ".blf",
+      "bytes": 1697337,
+      "sha256": "500f066cb0d23ac42afa8b0e05c8804cb1538a79b68818474e335545c10d03b1"
+    },
+    {
+      "path": "Для дома\\Столы\\363 Рабочее место.BLF",
+      "format": ".blf",
+      "bytes": 2094288,
+      "sha256": "7a90f001136709fc90bee0ff8e903b2eb30e4fc8236b8349a2b192238b32a9fb"
+    },
+    {
+      "path": "Для дома\\Столы\\365 Стойка оператора.blf",
+      "format": ".blf",
+      "bytes": 3634891,
+      "sha256": "02440c999c67f47393ae6092a09bd703c5405d595d757d721b0a3ef3dc4cb5d8"
+    },
+    {
+      "path": "Для дома\\Столы\\371 ОМ Рабочее место.blf",
+      "format": ".blf",
+      "bytes": 3861397,
+      "sha256": "d6b428b5567976a0b2d7dd303d271e09d185be1638249819866887a15c65d48d"
+    },
+    {
+      "path": "Для дома\\Столы\\457 Стол обеденный.blf",
+      "format": ".blf",
+      "bytes": 357506,
+      "sha256": "aaffe945b1090979083423fa89c71b5181dac1a85a76c8bb47cd98cf5f61f083"
+    },
+    {
+      "path": "Для дома\\Столы\\П44 ЖК.BLF",
+      "format": ".blf",
+      "bytes": 24670217,
+      "sha256": "ba5193c2eaa92664d4675c5c5a423636a321b293d7a8a1881203ac75ab8fcde8"
+    },
+    {
+      "path": "Для дома\\Столы\\П45 Столы журнальные.BLF",
+      "format": ".blf",
+      "bytes": 1589387,
+      "sha256": "5a8f4ef4cec83b3850cc38c25de69efa6dc9fc53321fa082e5dc62ba0dc03d6e"
+    },
+    {
+      "path": "Для дома\\Столы\\Стол однотумбовый.BLF",
+      "format": ".blf",
+      "bytes": 480245,
+      "sha256": "d5fee412fa7629abf14b94d7b8b156a05b8bc92724c0af27a87ec724cacb9f5c"
+    },
+    {
+      "path": "Для дома\\Столы\\Стол.BLF",
+      "format": ".blf",
+      "bytes": 1026623,
+      "sha256": "bfd0e0fcc2c10d993857bfd0709eb3be046b37ce79415ac42fab2f49e6a39c33"
+    },
+    {
+      "path": "Для дома\\Столы\\Столик журнальный радиусный.BLF",
+      "format": ".blf",
+      "bytes": 842000,
+      "sha256": "ceab0d2b90d6f5d818e512096ffbd3e59cb9679d39d61356e37db1e02eea0e34"
+    },
+    {
+      "path": "Для дома\\Тумбы\\151 Тумба под аквариум.BLF",
+      "format": ".blf",
+      "bytes": 638755,
+      "sha256": "ccad37359fe903ecaf2310654d5fe59e1d35d2490805aee4cdf84d54a9141e22"
+    },
+    {
+      "path": "Для дома\\Тумбы\\154 Тумба под ТВ.BLF",
+      "format": ".blf",
+      "bytes": 750067,
+      "sha256": "8163912a39cef341802c99f96396ed29c180082ad72a3b1ce9fd14bf612c9e08"
+    },
+    {
+      "path": "Для дома\\Тумбы\\155 Тумба для белья.BLF",
+      "format": ".blf",
+      "bytes": 201927,
+      "sha256": "87debfbd1c038dd0aad4d23501e94ecc83ca83c59fb7c9f846dfd821853b7c92"
+    },
+    {
+      "path": "Для дома\\Тумбы\\174 Тумба 4 шт (3+1).BLF",
+      "format": ".blf",
+      "bytes": 1102390,
+      "sha256": "8735ac97867389deb5af9ae5a5317d64e4b01a966be8bd3a176934ea322e351b"
+    },
+    {
+      "path": "Для дома\\Тумбы\\175 Тумба под TV.BLF",
+      "format": ".blf",
+      "bytes": 443701,
+      "sha256": "0e18e88d9c6eb3f13157100f498548f5b41956e99a1d1c08bc94c7b573b5b131"
+    },
+    {
+      "path": "Для дома\\Тумбы\\189 Тумба для TV и AUDIO.BLF",
+      "format": ".blf",
+      "bytes": 738342,
+      "sha256": "97b61795a315838f6bdf1ed541fe37f7561d330a9a9188e00d703f7b8c5bd65f"
+    },
+    {
+      "path": "Для дома\\Тумбы\\197 Тумба под ТВ.BLF",
+      "format": ".blf",
+      "bytes": 348749,
+      "sha256": "fd410e544f561af6a530a28e88ff5de314ce9dbb89d8052515a73b00ac24e565"
+    },
+    {
+      "path": "Для дома\\Тумбы\\198 Тумба прикроватная.BLF",
+      "format": ".blf",
+      "bytes": 822702,
+      "sha256": "d090c53cfe6c4e403c58b956bc8dc1642c2f7e48b97770f6dbb21dddd5541245"
+    },
+    {
+      "path": "Для дома\\Тумбы\\245 Тумба под TV.BLF",
+      "format": ".blf",
+      "bytes": 469892,
+      "sha256": "f975c49964c6150084be59452186de4e65365fdb145ea587fa4613f70249f0b1"
+    },
+    {
+      "path": "Для дома\\Тумбы\\282 Тумба для ТВ.BLF",
+      "format": ".blf",
+      "bytes": 774119,
+      "sha256": "7b8a3ced3abc34f823a786cb58a1a881f9b3bf319ce39a2753724ec9d5640032"
+    },
+    {
+      "path": "Для дома\\Тумбы\\292 Тумба-полка.BLF",
+      "format": ".blf",
+      "bytes": 1056886,
+      "sha256": "ce321c6b0a430a175e53c6f970dd7e21e3321a0e65a5a07840fe57c61fd19fed"
+    },
+    {
+      "path": "Для дома\\Тумбы\\299 Тумбы.BLF",
+      "format": ".blf",
+      "bytes": 732819,
+      "sha256": "72ad9029db4a7a36c38a3c47ad14d57bc5f074298556c99223ec159cfae792fc"
+    },
+    {
+      "path": "Для дома\\Тумбы\\320 Тумба под ТВ и ящики.BLF",
+      "format": ".blf",
+      "bytes": 1212800,
+      "sha256": "19d9de2b99cdc03a8932717d0ec7b09d5b3c4cfea39d4619ba653ce68cf8acb2"
+    },
+    {
+      "path": "Для дома\\Тумбы\\331Тумба под тв.BLF",
+      "format": ".blf",
+      "bytes": 349528,
+      "sha256": "e482cf92625091b847890c14894a0c3dff02bf72befe37f27163205b0fb39665"
+    },
+    {
+      "path": "Для дома\\Тумбы\\338 Тумба угловая и зеркало.BLF",
+      "format": ".blf",
+      "bytes": 787371,
+      "sha256": "201d15232cbd795b7c0ed383f30cb9a49c1be0eaf14d0e9ce5ae9d0db7c16514"
+    },
+    {
+      "path": "Для дома\\Тумбы\\412 Тумба ТВ.blf",
+      "format": ".blf",
+      "bytes": 1441564,
+      "sha256": "3cccfb15b78c08d3f5500ba220ed67f68521d7e41533a9d372b737fd42453745"
+    },
+    {
+      "path": "Для дома\\Тумбы\\460 Тумбочки.blf",
+      "format": ".blf",
+      "bytes": 760156,
+      "sha256": "c30bdfaa070f8f943802637d9840fca515792fcbfa7043af23ab03eecea0fe82"
+    },
+    {
+      "path": "Для дома\\Тумбы\\463 Тумба под TV.blf",
+      "format": ".blf",
+      "bytes": 1332691,
+      "sha256": "3da008ceb9fe6461b17fc2ef6753964da5ddbb908345196e3f8eeac5a5fc43c2"
+    },
+    {
+      "path": "Для дома\\Тумбы\\489 Тумба.blf",
+      "format": ".blf",
+      "bytes": 1098024,
+      "sha256": "60f19ff9fdec1131fc19f056976c17e98ab453d7696f45304637fceaf3d7b695"
+    },
+    {
+      "path": "Для дома\\Тумбы\\Тумбочка и вставка.BLF",
+      "format": ".blf",
+      "bytes": 556000,
+      "sha256": "0f31fb9e1b9a83cc725414d437029dbd9f7ef95ddee8744e764238170ed0424d"
+    },
+    {
+      "path": "Офисная\\Кабинет\\043 Кабинет.BLF",
+      "format": ".blf",
+      "bytes": 5425310,
+      "sha256": "bdb72c91b6874316db6fb9bfd2044d443109b29fa0cb19692e6543dd5a5fe2fa"
+    },
+    {
+      "path": "Офисная\\Кабинет\\115 Кабинет.BLF",
+      "format": ".blf",
+      "bytes": 6616579,
+      "sha256": "be74ec469a2ae1ad8748017ff5ad7cf7fc23aecdbd940562f13130d92d681116"
+    },
+    {
+      "path": "Офисная\\Кабинет\\190 Кабинет.BLF",
+      "format": ".blf",
+      "bytes": 2360578,
+      "sha256": "3e6387451a4d9d84a1954494a8eda91a21f056a67c297a3992800a72553c0a36"
+    },
+    {
+      "path": "Офисная\\Кабинет\\367 Кабинет.BLF",
+      "format": ".blf",
+      "bytes": 5278360,
+      "sha256": "b76e9d6c443ddb7c9348aa311dea1b32307ddc5b921b98449181dda94241839e"
+    },
+    {
+      "path": "Офисная\\Кабинет\\431 Кабинет.blf",
+      "format": ".blf",
+      "bytes": 7549537,
+      "sha256": "0d446c0445d7c0fd63c0dff21d9c036dcae51fae387f91b6eaeb8e3c79e37673"
+    },
+    {
+      "path": "Офисная\\Кабинет\\447 Кабинет.blf",
+      "format": ".blf",
+      "bytes": 6954846,
+      "sha256": "13fec47f5d082bf57dec5a33601a172e9ba1f4e610a7a81856bcf48a06d424e5"
+    },
+    {
+      "path": "Офисная\\Приемная\\114 Приемная.BLF",
+      "format": ".blf",
+      "bytes": 3095056,
+      "sha256": "d72aeac300fb3768f4b485a9267e7524113f72fef970dc58f23f014bad3c4749"
+    },
+    {
+      "path": "Офисная\\Приемная\\447 Приемная.blf",
+      "format": ".blf",
+      "bytes": 2325837,
+      "sha256": "5ef5ab5ce0a63ecd002500930b1adb6cb30f09fac1fa69abc0417612e39300cf"
+    },
+    {
+      "path": "Офисная\\Столы\\062 Стол.BLF",
+      "format": ".blf",
+      "bytes": 576330,
+      "sha256": "54622f94753b0e325b36220255aaf833d6ecf004d9ea8a1fc0b5014c68227e6e"
+    },
+    {
+      "path": "Офисная\\Столы\\073 Столы.BLF",
+      "format": ".blf",
+      "bytes": 753272,
+      "sha256": "c63cbe6a63cfd70634ab5d787e06d3750f840f979d619b529b804ac0b237166c"
+    },
+    {
+      "path": "Офисная\\Столы\\110 Компстолы.BLF",
+      "format": ".blf",
+      "bytes": 799071,
+      "sha256": "d8b6917c52a005989baf4244cf52c8f0bd218451f896d880ae1b5ea10db48f07"
+    },
+    {
+      "path": "Офисная\\Столы\\112 Компстол высокий.BLF",
+      "format": ".blf",
+      "bytes": 468468,
+      "sha256": "deed368a9dd44aca04032d1817c33a5b933eddfe214a4613a3d66f24f7d54bec"
+    },
+    {
+      "path": "Офисная\\Столы\\113 Компстол.BLF",
+      "format": ".blf",
+      "bytes": 1723781,
+      "sha256": "9d77e49cc4016b7adcc60d3d33d84764b87b4d8b899e3e9d11fa2b8415738b21"
+    },
+    {
+      "path": "Офисная\\Столы\\116 Компстол.BLF",
+      "format": ".blf",
+      "bytes": 468761,
+      "sha256": "83b7560a0206cd7985d2372e5699204ac81fcf04ec841ff01f5789c8401add88"
+    },
+    {
+      "path": "Офисная\\Столы\\130 Компстол.BLF",
+      "format": ".blf",
+      "bytes": 1323134,
+      "sha256": "2610e9ce58954c45724a835bf694466128f1ee2ec9472b102b0f603009615350"
+    },
+    {
+      "path": "Офисная\\Столы\\167 Столы.BLF",
+      "format": ".blf",
+      "bytes": 765858,
+      "sha256": "16f20c2837d490d8a07275c74b455618a91c52f53b36628fe244021bd7eff439"
+    },
+    {
+      "path": "Офисная\\Столы\\185 Компстол вешалка.BLF",
+      "format": ".blf",
+      "bytes": 919223,
+      "sha256": "2a7697cf646dbf3dba05d1b886eea3d917b28d65372cc6a17de855d8efe588d0"
+    },
+    {
+      "path": "Офисная\\Столы\\195 Стол круглый.BLF",
+      "format": ".blf",
+      "bytes": 378518,
+      "sha256": "50718f208bba04e10c2fec1d07aaf64158a44761539e69c83e9f1e86cf43ba08"
+    },
+    {
+      "path": "Офисная\\Столы\\204 Компстол.BLF",
+      "format": ".blf",
+      "bytes": 352654,
+      "sha256": "84f5bb43d0e7ed71f2710fc6f64b255ba8710097f584fa65b83c8d19c584dc81"
+    },
+    {
+      "path": "Офисная\\Столы\\213 Стол компьютерный.BLF",
+      "format": ".blf",
+      "bytes": 639186,
+      "sha256": "fda47f2d56f8a262fe49162640be3ff9133cbb07a7c03a18432dc9fcad682a9b"
+    },
+    {
+      "path": "Офисная\\Столы\\236 Столы.BLF",
+      "format": ".blf",
+      "bytes": 1620308,
+      "sha256": "3c699cb98b88f3656ed638f6c89024def1b0dba41e32e9709a6d4056d5e09bcb"
+    },
+    {
+      "path": "Офисная\\Столы\\238 Стол компьютерный.BLF",
+      "format": ".blf",
+      "bytes": 1459545,
+      "sha256": "5442f93d0c8144882a34a5340121dc7d11916f04d9f1ce6abbd503eb81e5f7ce"
+    },
+    {
+      "path": "Офисная\\Столы\\244 Столы.BLF",
+      "format": ".blf",
+      "bytes": 2591038,
+      "sha256": "30bd5f28c4393cf67f57e09fdb25991f452ce95442c25db36893c9a3129c69e2"
+    },
+    {
+      "path": "Офисная\\Столы\\251 Столы.BLF",
+      "format": ".blf",
+      "bytes": 6283460,
+      "sha256": "19670834ea179b66fd183b738a7e025f70fde94b1b9bd7c1c58de43cec8b8a28"
+    },
+    {
+      "path": "Офисная\\Столы\\264 Стол компьютерный.BLF",
+      "format": ".blf",
+      "bytes": 782017,
+      "sha256": "2b208a80adebc0a4b1c8614e409e9b2fa39db40a90ddcc46c389e440f437926f"
+    },
+    {
+      "path": "Офисная\\Столы\\272 Стол компьютерный.BLF",
+      "format": ".blf",
+      "bytes": 270193,
+      "sha256": "236f5506feab3c935ee6c978b901f5396c13d18cd3becbb3a51c541400a8bfc3"
+    },
+    {
+      "path": "Офисная\\Столы\\281 Стол.BLF",
+      "format": ".blf",
+      "bytes": 151052,
+      "sha256": "8c66d90cb69a8938fd9ece74b332711dfbe3ad19e5048cdfbb29e78aa4b67580"
+    },
+    {
+      "path": "Офисная\\Столы\\302 Стол компьютерный.BLF",
+      "format": ".blf",
+      "bytes": 381079,
+      "sha256": "3d9e9471f682e8cd68016cfced6d15be88c0de62e50582cec84b2419c10b0628"
+    },
+    {
+      "path": "Офисная\\Столы\\311 Стол.BLF",
+      "format": ".blf",
+      "bytes": 423828,
+      "sha256": "b243a990ec9d8bd2b2860006e0f8b81e1f1343d78baad5d273600d986260877b"
+    },
+    {
+      "path": "Офисная\\Столы\\362 Компстол.BLF",
+      "format": ".blf",
+      "bytes": 1481462,
+      "sha256": "65c165f611adfbb409fef58006e208a5475ede3b2f5db0534c7ad9618cc1351b"
+    },
+    {
+      "path": "Офисная\\Столы\\364 Столы.blf",
+      "format": ".blf",
+      "bytes": 1553480,
+      "sha256": "5fe5a9c1f3a905cb02598a8a24a68907d2d0ea58b31f38f406dfbda63f52dba0"
+    },
+    {
+      "path": "Офисная\\Столы\\388 Столы.blf",
+      "format": ".blf",
+      "bytes": 3162638,
+      "sha256": "a0af4d2051868d04b50872f84677d770e1a344be20087c50f4390998a157b2f3"
+    },
+    {
+      "path": "Офисная\\Столы\\409 Столы.blf",
+      "format": ".blf",
+      "bytes": 2572251,
+      "sha256": "e997e18d2623d91b85d2a621e165fb53974e54807b01f5d89dfd58bcc08bf77c"
+    },
+    {
+      "path": "Офисная\\Столы\\415 Столы.blf",
+      "format": ".blf",
+      "bytes": 3250432,
+      "sha256": "b729fc6eb1f1186e287f863c0ba4d2fe95d3e53b48c8632bb37ecb5395302373"
+    },
+    {
+      "path": "Офисная\\Столы\\431 Столы.blf",
+      "format": ".blf",
+      "bytes": 3296767,
+      "sha256": "4bdee27db38e48405350e711c166b9aa18298d962280fd195e83da774ef50e80"
+    },
+    {
+      "path": "Офисная\\Столы\\437 Стол.blf",
+      "format": ".blf",
+      "bytes": 1597952,
+      "sha256": "24a75c89827adffbb3247896ff746bbf828656c4edf597e7769fec44da4649e8"
+    },
+    {
+      "path": "Офисная\\Столы\\455 Стол.blf",
+      "format": ".blf",
+      "bytes": 3306341,
+      "sha256": "efc0c162532094f96f3bcd988323d6a83193a98f709792637a3d8aa140e70524"
+    },
+    {
+      "path": "Офисная\\Столы\\459 Столы.blf",
+      "format": ".blf",
+      "bytes": 1116618,
+      "sha256": "86e9ab4addbdce0c6499b0e82c426f01fe094b737fb5d45e3babfe0b953be068"
+    },
+    {
+      "path": "Офисная\\Столы\\470 Стол.blf",
+      "format": ".blf",
+      "bytes": 825074,
+      "sha256": "bfaa4cb321cc7e2b5906b1f24a083b00bec737942b25fe0730774841a47c6eb7"
+    },
+    {
+      "path": "Офисная\\Столы\\483 Компстол.blf",
+      "format": ".blf",
+      "bytes": 656575,
+      "sha256": "51e6a768c06f992974d2599a3baea22e4c2422d89f8a3127341fb6105c4b2a3b"
+    },
+    {
+      "path": "Офисная\\Столы\\535 Столы.blf",
+      "format": ".blf",
+      "bytes": 6112052,
+      "sha256": "c2182eff8ab8b56b6a9a5cc084b1c6ed87b5e72652d946af22aee5e7385b5f5c"
+    },
+    {
+      "path": "Офисная\\Столы\\58 Стол.BLF",
+      "format": ".blf",
+      "bytes": 1327405,
+      "sha256": "cf5a24590e69fd19f51f9756c8b3f594c74b48d7f6ed2ba390ff69c2824f72d6"
+    },
+    {
+      "path": "Офисная\\Столы\\62 Стол ГГТ1.BLF",
+      "format": ".blf",
+      "bytes": 576330,
+      "sha256": "f86c8c7d3ee0e1915c178eb2a7c83c8bf8520b61cc8d3cbcb537de22786c7ce5"
+    },
+    {
+      "path": "Офисная\\Столы\\73 Столы ГГТ2.BLF",
+      "format": ".blf",
+      "bytes": 753272,
+      "sha256": "f4a657b1d4d70e1413f83390f250a199ff0b7d94df6090e059e923f00a07249d"
+    },
+    {
+      "path": "Офисная\\Столы\\763 Шоу-стол.blf",
+      "format": ".blf",
+      "bytes": 4148102,
+      "sha256": "7bd6a139b16e4b5324ccb15d381c7636add4dd597c84c096dbb4f051be26e291"
+    },
+    {
+      "path": "Офисная\\Столы\\Компкласс.BLF",
+      "format": ".blf",
+      "bytes": 743316,
+      "sha256": "d9ad5c4a908363e7250309f31d003837a90a3d4377e754a7049693701fd4f6a6"
+    },
+    {
+      "path": "Офисная\\Столы\\Компстолы.BLF",
+      "format": ".blf",
+      "bytes": 3631045,
+      "sha256": "cd9d411d8066e917df9b770a1b32fb78094c736c35f70ca18e48ca074a7fe9b5"
+    },
+    {
+      "path": "Офисная\\Столы\\СТОЛЫ.BLF",
+      "format": ".blf",
+      "bytes": 6276915,
+      "sha256": "9340d63e448d5318dcc47d840c8fb815c51629b273a9ac9758fd73d06cbd0a91"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\055 Шкаф купе + тумба обувная.BLF",
+      "format": ".blf",
+      "bytes": 1971230,
+      "sha256": "147b3606ecc68f3abe68157a8ddf03b9148166555c0e8d59fac24f7775345048"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\084 Шкафы купе.BLF",
+      "format": ".blf",
+      "bytes": 1287637,
+      "sha256": "f7eed1cea03f6ad305f90349955eb26308d5938d0512f95807deaca8502b095c"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\139 ШК зеркальные.BLF",
+      "format": ".blf",
+      "bytes": 2114704,
+      "sha256": "674336a60e41cdd9c2bbf5cfec92f13be1b617d7014a983ae5515f7a526f16e3"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\140 Шкаф-купе радиусный.BLF",
+      "format": ".blf",
+      "bytes": 1877205,
+      "sha256": "620a19230084b827a9fbe38c9e687e721ab9272c99acc96715d1aaca4eeb6fd9"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\144 ШКчб.BLF",
+      "format": ".blf",
+      "bytes": 2035536,
+      "sha256": "b0c189a1e42399b07f9c1600f0516a65c5cdae00dc6e10b6475fc9091d612565"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\147 ШКб.BLF",
+      "format": ".blf",
+      "bytes": 355143,
+      "sha256": "7e5651c02a8516c386e6380ef9d340316509427de9787fbfc36870dc9d1c5401"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\163 Шкаф-купе.BLF",
+      "format": ".blf",
+      "bytes": 665290,
+      "sha256": "4fc06e2ce057680c1488087eef7da3a2ed1147308c40b88983d733458c064d80"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\179 Шкаф-купе.BLF",
+      "format": ".blf",
+      "bytes": 1238712,
+      "sha256": "f95eac3d3cea834447bf4319c1c41134675820809da0876d8a66fb5da30b1e4f"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\180 Шкаф-купе с угл элемент 2шт.BLF",
+      "format": ".blf",
+      "bytes": 1988036,
+      "sha256": "fa9be4e70048132132736d30594b24f1b082b51fd8f98ae4609f4b142744fc09"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\229 Шкаф купе БМ.BLF",
+      "format": ".blf",
+      "bytes": 2128539,
+      "sha256": "1c7f41d745ce0296d5770369587fa6d3b242533604c83bde3fc842d050683fb6"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\257 Шк К+Шк3.BLF",
+      "format": ".blf",
+      "bytes": 1816552,
+      "sha256": "d833426fd5c0e1820417d8291826127ab093988e19393448c07b9cf2d5d6cb10"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\269 Шкаф-купе.BLF",
+      "format": ".blf",
+      "bytes": 2112429,
+      "sha256": "cbf8842f9614086153405feedf0886b6585725cda0ad2dc3ff87898957b37a21"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\288 Шкаф-купе.BLF",
+      "format": ".blf",
+      "bytes": 771481,
+      "sha256": "687fca425aa931812c7733cd107e7c27dc9b4e8cc2120969f3ad2dab76438a13"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\290 Шкаф купе.BLF",
+      "format": ".blf",
+      "bytes": 3424281,
+      "sha256": "088723537c849854f87b74f7d26101e49407021cbbd8d35de463ae0785e4cc62"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\318 Шкаф-купе.BLF",
+      "format": ".blf",
+      "bytes": 3585797,
+      "sha256": "6b3fa5e9f1e2e0703b471e3e079d1210c07a25787c84452d46b2d86b0294a591"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\319 Шкаф-купе и стол компьютерный.BLF",
+      "format": ".blf",
+      "bytes": 5328706,
+      "sha256": "3b079465ec640b850acdc7b550f580fabf902734cd945c4c8eaea2dc10a0923b"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\340 Шкаф купе.blf",
+      "format": ".blf",
+      "bytes": 1482977,
+      "sha256": "4ed3b9eb01387b62975c81ddaff5b6a3be0f8921f8bf0ad056691fda812578f2"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\344 Шкаф-купе.BLF",
+      "format": ".blf",
+      "bytes": 926612,
+      "sha256": "13cbc2edfa59ec766168be73e8ca755da8140d6d4edae8896b1ce9285ce84f9d"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\402 Шкаф купе.blf",
+      "format": ".blf",
+      "bytes": 3392746,
+      "sha256": "5c3675bb11e0431f1b375167eaf46b6b8e7f6c1476929b9f10b1ad5c82ca3953"
+    },
+    {
+      "path": "Шкафы\\Шкафы_купе\\462 Шкафы-купе.blf",
+      "format": ".blf",
+      "bytes": 1306525,
+      "sha256": "e6abed4dd5e30895f27eaf7450828ce58606cc74fbc31ff013fe05e9584e6e17"
+    }
+  ],
+  "tested_modules": [
+    {
+      "id": "tested:kitchen_sink_door_600",
+      "file": "module_door.b3d",
+      "type": "kitchen_lower_door",
+      "size_mm": [
+        600,
+        858,
+        600
+      ],
+      "panels": 9,
+      "elastic": false,
+      "status": "B",
+      "sha256": "86befc849e578976b4f6a6c4cd209ce2550217dac1937c81503241b05059d288",
+      "bytes": 235502,
+      "source": "локальная библиотека, копия для испытаний"
+    },
+    {
+      "id": "tested:kitchen_drawer_600",
+      "file": "module_drawer.b3d",
+      "type": "kitchen_lower_drawer",
+      "size_mm": [
+        600,
+        858,
+        600
+      ],
+      "panels": 13,
+      "elastic": false,
+      "status": "B",
+      "sha256": "165ade7578dc8d444dfdfb1543c42dae4d2868bfdb1d318f1835c759e65096e3",
+      "bytes": 364672,
+      "source": "локальная библиотека, копия для испытаний"
+    },
+    {
+      "id": "tested:kitchen_tall_600",
+      "file": "module_tall.b3d",
+      "type": "kitchen_tall",
+      "size_mm": [
+        600,
+        2180,
+        600
+      ],
+      "panels": 30,
+      "elastic": false,
+      "status": "B",
+      "sha256": "8e421f9bf2d9f96392235481e0f5d9aeefcdab233a7b47d32c9006a61c9d3451",
+      "bytes": 392778,
+      "source": "локальная библиотека, копия для испытаний"
+    }
+  ],
+  "levels": {
+    "A": 0,
+    "B": 510,
+    "C": 23127,
+    "D": 7754
+  },
+  "note": "Содержимое библиотек не копируется; индексируются пути, размеры и хэши контейнеров."
+}

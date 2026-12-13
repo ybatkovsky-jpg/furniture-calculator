@@ -54,9 +54,11 @@ class ProjectModule:
     quantity: int = 1
     facades: int = 0
     drawers: int = 0
+    shelves: int = 0
     glass: bool = False
     materials: list[str] = field(default_factory=list)
     position: str = ""
+    bbox: dict[str, float] = field(default_factory=dict)
     confidence: float = 0.0
     confirmed: list[str] = field(default_factory=list)
     assumptions: list[str] = field(default_factory=list)
@@ -131,6 +133,7 @@ class PhotoRecognizer:
                 facades=int(raw.get("facades") or 0), drawers=int(raw.get("drawers") or 0),
                 glass=bool(raw.get("glass")), materials=list(raw.get("materials") or []),
                 position=str(raw.get("position") or ""),
+                bbox=dict(raw.get("bbox") or {}),
                 confidence=float(raw.get("confidence") or 0),
                 confirmed=list(raw.get("confirmed") or []), assumptions=list(raw.get("assumptions") or []),
             ))
@@ -143,15 +146,13 @@ class PhotoRecognizer:
         )
 
     async def recognize_staged(self, image_path: str | Path) -> ProjectRecognition:
-        """Экспериментальный последовательный режим: целое -> зоны -> модули.
-
-        Стадии не заменяют результат молча: каждый этап сохраняется в meta.
-        """
+        """Последовательный режим: композиция -> зоны -> конструкции -> проверка."""
         import tempfile
 
         whole = await self.recognize(image_path)
         modules = list(whole.modules)
-        stage_log = [{"stage": "whole", "modules": len(modules)}]
+        stages = [{"stage": "composition", "modules": len(modules)}]
+        duplicates = 0
         with Image.open(image_path) as source:
             width, height = source.size
             for name, box in (
@@ -168,26 +169,96 @@ class PhotoRecognizer:
                     part = await self.recognize(path)
                 finally:
                     path.unlink(missing_ok=True)
+                for module in part.modules:
+                    bb = module.bbox or {}
+                    if bb and max(float(bb.get("w", 0)), float(bb.get("h", 0))) > 0:
+                        # bbox нормализован к crop; переводим в координаты полного фото.
+                        nx = (box[0] + float(bb.get("x", 0)) * (box[2] - box[0])) / width
+                        ny = (box[1] + float(bb.get("y", 0)) * (box[3] - box[1])) / height
+                        nw = float(bb.get("w", 0)) * (box[2] - box[0]) / width
+                        nh = float(bb.get("h", 0)) * (box[3] - box[1]) / height
+                        module.bbox = {"x": nx, "y": ny, "w": nw, "h": nh}
                 modules.extend(part.modules)
-                stage_log.append({"stage": name, "modules": len(part.modules)})
-        # Дедупликация только по типу/ширине/высоте: не выдаём совпадение за факт.
-        merged = []
-        seen = set()
+                stages.append({"stage": f"zone_{name}", "modules": len(part.modules)})
+
+        # Фасады/ящики: агрегируем без выдумывания.
+        facades = sum(max(0, m.facades) for m in modules)
+        drawers = sum(max(0, m.drawers) for m in modules)
+        stages.append({"stage": "facades_drawers", "facades": facades, "drawers": drawers})
+
+        # Типовое внутреннее наполнение — только как assumptions.
         for module in modules:
-            key = (module.type, round(module.width_mm, -1), round(module.height_mm, -1))
-            if key in seen:
+            if module.type in {"lower_base", "upper_base", "tall", "penal", "column"}:
+                module.assumptions.append("внутреннее наполнение: типовые полки/ящики, не подтверждено фото")
+                if module.facades > 0 and module.type == "upper_base":
+                    module.shelves = 2
+                elif module.type == "lower_base":
+                    module.shelves = 1
+        stages.append({"stage": "interior_typology", "modules": len(modules)})
+
+        # Дедупликация: IoU bbox > 0.55 или совпадение типа/размера.
+        merged: list[ProjectModule] = []
+        for module in modules:
+            duplicate = False
+            for other in merged:
+                if module.type != other.type:
+                    continue
+                a, b = module.bbox or {}, other.bbox or {}
+                if a and b:
+                    ax, ay, aw, ah = (float(a.get(k, 0)) for k in ("x", "y", "w", "h"))
+                    bx, by, bw, bh = (float(b.get(k, 0)) for k in ("x", "y", "w", "h"))
+                    ix = max(0.0, min(ax + aw, bx + bw) - max(ax, bx))
+                    iy = max(0.0, min(ay + ah, by + bh) - max(ay, by))
+                    inter = ix * iy
+                    union = aw * ah + bw * bh - inter
+                    if union > 0 and inter / union > 0.55:
+                        duplicate = True
+                        break
+                if (round(module.width_mm, -1), round(module.height_mm, -1)) == (
+                    round(other.width_mm, -1), round(other.height_mm, -1)
+                ):
+                    duplicate = True
+                    break
+            if duplicate:
+                duplicates += 1
                 continue
-            seen.add(key)
-            module.assumptions.append("стадия: целое/зоны; дубликаты удалены эвристически")
             merged.append(module)
+        stages.append({"stage": "consistency", "modules": len(merged), "duplicates_removed": duplicates})
         return ProjectRecognition(
             input_type="photo_render_staged", configuration=whole.configuration,
             modules=merged, materials=whole.materials,
-            assumptions=whole.assumptions + ["последовательный режим: whole -> left/right/lower"],
+            assumptions=whole.assumptions + ["последовательный режим: композиция/зоны/типология/проверка"],
             overall_confidence=whole.overall_confidence,
-            source=str(image_path), meta={"stages": stage_log, "whole_raw": whole.meta.get("raw", "")},
+            source=str(image_path), meta={"stages": stages, "whole_raw": whole.meta.get("raw", "")},
         )
 
+
+def render_overlay(project: ProjectRecognition, image_path: str | Path, target: str | Path) -> Path:
+    """Нарисовать bbox/ID распознанных модулей поверх исходного фото."""
+    from PIL import ImageDraw, ImageFont
+
+    image = Image.open(image_path).convert("RGB")
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 28)
+    colors = ["#e74c3c", "#3498db", "#2ecc71", "#f39c12", "#9b59b6", "#16a085", "#c0392b", "#8e44ad"]
+    for index, module in enumerate(project.modules):
+        box = module.bbox or {}
+        try:
+            x = float(box.get("x", 0)); y = float(box.get("y", 0))
+            w = float(box.get("w", 0)); h = float(box.get("h", 0))
+        except (TypeError, ValueError):
+            continue
+        if max(x, y, w, h) <= 1.0:
+            x, w = x * image.width, w * image.width
+            y, h = y * image.height, h * image.height
+        if w < 8 or h < 8:
+            continue
+        color = colors[index % len(colors)]
+        draw.rectangle((x, y, x + w, y + h), outline=color, width=4)
+        draw.text((x + 4, max(0, y + 2)), module.id, font=font, fill=color)
+    path = Path(target); path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(path)
+    return path
 
 def apply_corrections(project: ProjectRecognition, corrections: list[dict]) -> ProjectRecognition:
     """Правки менеджера до подбора/построения модели."""
@@ -201,6 +272,8 @@ def apply_corrections(project: ProjectRecognition, corrections: list[dict]) -> P
                 setattr(module, key, int(fix[key]))
         if "type" in fix:
             module.type = str(fix["type"])
+        if "bbox" in fix and isinstance(fix["bbox"], dict):
+            module.bbox = {key: float(value) for key, value in fix["bbox"].items()}
         module.source = "manager_correction"
     return project
 

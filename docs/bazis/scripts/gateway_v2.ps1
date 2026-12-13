@@ -5,7 +5,7 @@ $root = 'C:\Users\Public\BazisGateway'
 $exe = 'C:\Program Files (x86)\BazisSoft\Bazis\Bazis.exe'
 $allowedRoots = @('C:\Users\Public\BazisGateway', 'D:\BazisMebel')
 $outputRoot = Join-Path $root 'output'
-$timeoutSec = 180
+$timeoutSec = 300
 $logPath = Join-Path $root 'gateway.log'
 $statusPath = Join-Path $root 'status.json'
 

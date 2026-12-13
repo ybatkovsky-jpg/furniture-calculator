@@ -1,8 +1,8 @@
 # Полная стоимость: деталировка + дополнение менеджера
 
-Проектов: **27**; средняя ошибка **26.7 %**; максимум **94.3 %**; в ±10 %: **10**.
+Проектов: **27**; средняя ошибка **26.1 %**; максимум **94.3 %**; в ±10 %: **11**.
 
-С гейтом покрытия 0,7–1,3: **5** проектов, средняя **3.8 %**, максимум **6.9 %**, в ±10 % — **5**.
+С гейтом покрытия 0,7–1,3: **6** проектов, средняя **5.1 %**, максимум **7.5 %**, в ±10 % — **6**.
 
 Сравнение при **одном базовом прайсе**: деталировка + недостающие
 компоненты против всей спецификации книги, пересчитанной по тому же
@@ -13,16 +13,16 @@
 | Букреева | 7306 | 6046 | 13352 | 12884 | 3.6 % | edge, glass, hinges, led |
 | Вордкласс каб.медика | 32581 | 44322 | 76903 | 51612 | 49.0 % | facade, led, led_profile |
 | Дмитрий и Галина | 38099 | 41319 | 79418 | 82075 | 3.2 % | drawers, edge, glass, hinge_sets, led, led_profile, led_psu, led_sensor, led_strip |
-| жк графит вариант с кварцем | 48545 | 9000 | 57545 | 29684 | 93.9 % | facade, glass |
-| жк графит недоделаный | 47587 | 33630 | 81217 | 92785 | 12.5 % | edge, facade, glass, led, led_profile, led_psu, led_sensor, led_strip |
+| жк графит вариант с кварцем | 40265 | 9000 | 49265 | 29684 | 66.0 % | facade, glass |
+| жк графит недоделаный | 31027 | 33630 | 64657 | 92785 | 30.3 % | edge, facade, glass, led, led_profile, led_psu, led_sensor, led_strip |
 | кабинет медика вар 1 | 36550 | 44322 | 80872 | 51612 | 56.7 % | facade, led, led_profile |
 | Кухня | 22088 | 61627 | 85817 | 90205 | 4.9 % | countertop, drawers, facade, hinges, led, led_profile, led_psu, led_sensor, led_strip |
-| Кухня AGT 384 | 57346 | 35565 | 92911 | 92785 | 0.1 % | edge, facade, glass, hinges, led, led_profile, led_psu, led_sensor, led_strip |
+| Кухня AGT 384 | 49066 | 35565 | 84631 | 92785 | 8.8 % | edge, facade, glass, hinges, led, led_profile, led_psu, led_sensor, led_strip |
 | Кухня без верхних шкафов | 31769 | 39744 | 71513 | 88300 | 19.0 % | drawers, edge, glass, hinge_sets, led, led_profile, led_psu, led_sensor, led_strip |
 | Кухня без верхних шкафов с витриной | 32333 | 29459 | 68313 | 88300 | 22.6 % | drawers, glass, hinge_sets, led, led_profile, led_psu, led_sensor, led_strip |
 | Кухня Истомина 23 | 38120 | 29545 | 70500 | 95094 | 25.9 % | drawers, led, led_profile, led_psu, led_sensor, led_strip |
 | Кухня Истомина 23 УГЛОВАЯ | 39061 | 29545 | 70455 | 95094 | 25.9 % | drawers, led, led_profile, led_psu, led_sensor, led_strip |
-| Кухня Полина | 95333 | 20636 | 115969 | 114202 | 1.6 % | facade, glass, hinge_sets, led, led_profile, led_psu, led_sensor, led_strip |
+| Кухня Полина | 87053 | 20636 | 107689 | 114202 | 5.7 % | facade, glass, hinge_sets, led, led_profile, led_psu, led_sensor, led_strip |
 | Кухня со скрытыми ящиками | 60514 | 31231 | 99155 | 90971 | 9.0 % | drawers, hinge_sets, led, led_profile, led_psu, led_strip |
 | мед кабинет 1 | 29680 | 44322 | 74002 | 51612 | 43.4 % | facade, led, led_profile |
 | мед кабинет 2 | 33452 | 44322 | 77774 | 51612 | 50.7 % | facade, led, led_profile |
@@ -33,7 +33,7 @@
 | Оля Ткач вариант 2 | 22228 | 27998 | 50226 | 48450 | 3.7 % | drawers, edge, glass, hinges, led, led_profile, led_psu, led_sensor, led_strip |
 | Полина прихожая | 45203 | 18128 | 67952 | 69579 | 2.3 % | drawers, hinges, led |
 | Санузел Полина | 6231 | 12109 | 18340 | 21519 | 14.8 % | drawers, edge, hinges |
-| Сигнальная 11 стр 2 | 61751 | 51817 | 113568 | 90205 | 25.9 % | countertop, facade, led, led_profile, led_psu, led_sensor, led_strip |
+| Сигнальная 11 стр 2 | 45191 | 51817 | 97008 | 90205 | 7.5 % | countertop, facade, led, led_profile, led_psu, led_sensor, led_strip |
 | Стеллажи В ГРУППОВОЙ ЗАЛ | 3801 | 77100 | 80901 | 123000 | 34.2 % | edge, facade, hinges, led, led_profile, led_psu, led_sensor, led_strip |
 | Стеллажи ворлд класс | 0 | 77100 | 77100 | 123000 | 37.3 % | edge, facade, hinges, led, led_profile, led_psu, led_sensor, led_strip |
 | Шкаф | 35437 | 29528 | 64965 | 60760 | 6.9 % | drawers, edge, glass, hinges, led |

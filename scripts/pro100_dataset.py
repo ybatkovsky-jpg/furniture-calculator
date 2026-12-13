@@ -40,6 +40,28 @@ HINGE_WORDS = ("петл", "петел")
 DRAWER_WORDS = ("tandembox", "legrabox", "movento", "направляющ", "blumotion")
 
 
+def count_drawer_systems(elements: list[dict]) -> int:
+    """Число ящичных систем, а не сумма их компонентов.
+
+    Один ящик в PRO100 — это несколько строк (направляющая, царга, держатели,
+    фасад, ручка). Считать все строки нельзя: получалось 12 «ящиков» вместо 2.
+    """
+    systems: float = 0.0
+    rail_lines = 0
+    fallback: float = 0.0
+    for item in elements:
+        name = normalize(item["name"]).casefold()
+        quantity = float(item.get("quantity") or 0)
+        if "направляющ" in name or "полоз" in name:
+            rail_lines += 1
+            systems += quantity
+        elif "царга" in name:
+            fallback += quantity
+    if rail_lines:
+        return int(round(systems))
+    return int(round(fallback))
+
+
 def normalize(text: object) -> str:
     value = str(text or "").replace("ё", "е").replace("Ё", "Е")
     return re.sub(r"\s+", " ", value).strip()
@@ -176,11 +198,7 @@ def summarize_project(folder: Path) -> dict[str, Any] | None:
         for item in elements
         if any(word in normalize(item["name"]).casefold() for word in HINGE_WORDS)
     )
-    drawer_model = sum(
-        item["quantity"]
-        for item in elements
-        if any(word in normalize(item["name"]).casefold() for word in DRAWER_WORDS)
-    )
+    drawer_model = count_drawer_systems(elements)
     material_edge_m = sum(
         item["value"]
         for item in materials

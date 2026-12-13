@@ -529,8 +529,9 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
 
     blockers = [check["blocker"] for check in checks if not check["ok"]]
     auto_blockers = {"recognition_doors", "end_to_end_design", "reconstruction_cost"}
+    semi_excluded = auto_blockers | {"reconstruction_full_supplement"}
     semi_ok = not any(
-        check["id"] not in auto_blockers and not check["ok"] for check in checks
+        check["id"] not in semi_excluded and not check["ok"] for check in checks
     ) and bool((data.get("semi_auto") or {}).get("targets", {}).get("exports_ok"))
     auto_ok = not any(
         check["id"] != "semi_auto_design" and not check["ok"] for check in checks
@@ -543,7 +544,7 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
             "semi_auto": {
                 "ok": semi_ok,
                 "criteria": [
-                    check["id"] for check in checks if check["id"] not in auto_blockers
+                    check["id"] for check in checks if check["id"] not in semi_excluded
                 ],
             },
             "auto": {

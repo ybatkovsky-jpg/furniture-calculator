@@ -5,10 +5,10 @@
   "comparable": 1,
   "comparable_error": {
     "count": 1,
-    "mean": 0.0188,
-    "median": 0.0188,
-    "max": 0.0188,
-    "p95": 0.0188
+    "mean": 0.0359,
+    "median": 0.0359,
+    "max": 0.0359,
+    "p95": 0.0359
   },
   "accepted_share": 0.0,
   "error": {

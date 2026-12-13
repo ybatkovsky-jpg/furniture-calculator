@@ -311,11 +311,25 @@ def analyze(
         ):
             # Сопоставимые компоненты подтверждены, даже если в листе есть
             # фасады/стекло/LED. Это отдельная точность, не полная стоимость.
-            comparable_error = abs(estimate["derived_cost"] - manager["cost"]) / manager["cost"]
+            comparable_cost = estimate["derived_cost"]
+            drawer_gap = max(
+                0.0,
+                float((manager.get("quantities") or {}).get("drawers") or 0)
+                - float((estimate["components"] or {}).get("drawer_systems") or 0),
+            )
+            drawer_unit = (
+                float((estimate["components"] or {}).get("drawer_cost") or 0)
+                / max(1.0, float((estimate["components"] or {}).get("drawer_systems") or 1))
+            )
+            if drawer_gap > 0 and drawer_unit > 0:
+                comparable_cost += drawer_gap * drawer_unit
+            comparable_error = abs(comparable_cost - manager["cost"]) / manager["cost"]
             comparable.append(
                 {
                     **record,
                     "comparable_error": round(comparable_error, 4),
+                    "comparable_cost": round(comparable_cost, 2),
+                    "drawer_gap_confirmed": int(drawer_gap),
                     "manager_full_cost": record["manager_total_cost"],
                 }
             )

@@ -101,7 +101,8 @@ class PhotoRecognizer:
     def __init__(self, analyzer: GeminiImageAnalyzer | None = None):
         self.analyzer = analyzer or GeminiImageAnalyzer()
 
-    async def recognize(self, image_path: str | Path) -> ProjectRecognition:
+    async def raw_response(self, image_path: str | Path) -> str:
+        """Сырой текст VLM до парсинга/фильтров."""
         image = Image.open(image_path).convert("RGB")
         image = ImageEnhance.Contrast(image).enhance(1.15).filter(ImageFilter.SHARPEN)
         image.thumbnail((1536, 1536))
@@ -114,8 +115,13 @@ class PhotoRecognizer:
             {"type": "text", "text": PHOTO_PROMPT},
             {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{payload}"}},
         ]}]
-        text = await analyzer._unified_request(client, analyzer._unified_targets(), messages)
-        data = json.loads(analyzer._extract_json(text))
+        return await analyzer._unified_request(
+            client, analyzer._unified_targets(), messages
+        )
+
+    async def recognize(self, image_path: str | Path) -> ProjectRecognition:
+        text = await self.raw_response(image_path)
+        data = json.loads(self.analyzer._extract_json(text))
         modules = []
         for index, raw in enumerate(data.get("modules") or [], start=1):
             modules.append(ProjectModule(
@@ -133,6 +139,53 @@ class PhotoRecognizer:
             modules=modules, materials=list(data.get("materials") or []),
             assumptions=list(data.get("assumptions") or []),
             overall_confidence=float(data.get("overall_confidence") or 0), source=str(image_path),
+            meta={"raw": text},
+        )
+
+    async def recognize_staged(self, image_path: str | Path) -> ProjectRecognition:
+        """Экспериментальный последовательный режим: целое -> зоны -> модули.
+
+        Стадии не заменяют результат молча: каждый этап сохраняется в meta.
+        """
+        import tempfile
+
+        whole = await self.recognize(image_path)
+        modules = list(whole.modules)
+        stage_log = [{"stage": "whole", "modules": len(modules)}]
+        with Image.open(image_path) as source:
+            width, height = source.size
+            for name, box in (
+                ("left", (0, 0, width // 2, height)),
+                ("right", (width // 2, 0, width, height)),
+                ("lower", (0, height // 2, width, height)),
+            ):
+                crop = source.convert("RGB").crop(box)
+                crop.thumbnail((1536, 1536))
+                with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as handle:
+                    path = Path(handle.name)
+                    crop.save(path, format="JPEG", quality=90)
+                try:
+                    part = await self.recognize(path)
+                finally:
+                    path.unlink(missing_ok=True)
+                modules.extend(part.modules)
+                stage_log.append({"stage": name, "modules": len(part.modules)})
+        # Дедупликация только по типу/ширине/высоте: не выдаём совпадение за факт.
+        merged = []
+        seen = set()
+        for module in modules:
+            key = (module.type, round(module.width_mm, -1), round(module.height_mm, -1))
+            if key in seen:
+                continue
+            seen.add(key)
+            module.assumptions.append("стадия: целое/зоны; дубликаты удалены эвристически")
+            merged.append(module)
+        return ProjectRecognition(
+            input_type="photo_render_staged", configuration=whole.configuration,
+            modules=merged, materials=whole.materials,
+            assumptions=whole.assumptions + ["последовательный режим: whole -> left/right/lower"],
+            overall_confidence=whole.overall_confidence,
+            source=str(image_path), meta={"stages": stage_log, "whole_raw": whole.meta.get("raw", "")},
         )
 
 

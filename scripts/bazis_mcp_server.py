@@ -326,7 +326,8 @@ def tools_call(name: str, args: dict) -> dict:
         save_to = Path(args.get("save_to", ROOT / "output" / f"{uuid.uuid4().hex}.b3d"))
         if not _allowed(save_to):
             return {"status": "error", "error": "save_to not allowed"}
-        return submit({"operation": "build", "modules": clean, "save_to": str(save_to)})
+        operation = "build_tree" if name in {"bazis_assemble", "bazis_save_model"} else "build"
+        return submit({"operation": operation, "modules": clean, "save_to": str(save_to)})
     if name == "bazis_get_panels":
         path_value = args.get("path")
         if not path_value:

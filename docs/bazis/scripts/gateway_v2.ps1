@@ -71,7 +71,7 @@ function Build-Script([string]$id, $job) {
         '}',
         'try {'
     )
-    if ($operation -eq 'build') {
+    if ($operation -eq 'build' -or $operation -eq 'build_tree') {
         foreach ($m in @($job.modules)) {
             $path = [string]$m.path
             if (-not (Test-AllowedPath $path)) { throw "path not allowed: $path" }
@@ -85,6 +85,23 @@ function Build-Script([string]$id, $job) {
         $saveTo = [string]$job.save_to
         if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
         $lines += 'SaveModel("' + $saveTo.Replace('\','/') + '"); result.saved = true;'
+        if ($operation -eq 'build_tree') {
+            $lines += 'result.objects = [];'
+            $lines += 'function walkNode(o, path, depth) {'
+            $lines += '  var node = {path:path, depth:depth, name:"?", type:"?", count:null, thickness:null, material:null};'
+            $lines += '  try { node.name = String(o.Name); } catch(e) {}'
+            $lines += '  try { node.type = String(o.ElType); } catch(e) {}'
+            $lines += '  try { node.thickness = o.Thickness; } catch(e) {}'
+            $lines += '  try { node.material = String(o.MaterialName); } catch(e) {}'
+            $lines += '  try { node.w = o.ContourWidth; node.h = o.ContourHeight; } catch(e) {}'
+            $lines += '  try { var c = o.Contour; if (c && c.Count) { node.contour = []; for (var k=0;k<c.Count;k++) { try { node.contour.push({len:c.Objects[k].ObjLength()}); } catch(e) { node.contour.push({len:null}); } } } } catch(e) {}'
+            $lines += '  try { var butts = o.Butts; if (butts && butts.Count) { node.butts = []; for (var b=0;b<butts.Count;b++) { try { var bt=butts[b]; node.butts.push({sign:String(bt.Sign), material:String(bt.Material), thickness:bt.Thickness, width:bt.Width, elem:bt.ElemIndex}); } catch(e) {} } } } catch(e) {}'
+            $lines += '  result.objects.push(node);'
+            $lines += '  var n = 0; try { n = o.Count || 0; } catch(e) {}'
+            $lines += '  if (depth < 12) { for (var i=0;i<n;i++) { try { walkNode(o.Objects[i], path+"."+i, depth+1); } catch(e) {} } }'
+            $lines += '}'
+            $lines += 'walkNode(Model, "model", 0);'
+        }
     }
     elseif ($operation -eq 'load') {
         $path = [string]$job.path

@@ -27,7 +27,7 @@
 | `bazis_create_project` | NOT_IMPLEMENTED | `NewModel` требует модального окна |
 | `bazis_insert_module` | VERIFIED | build/`Model.Add` |
 | `bazis_resize_module` | UNSUPPORTED | `ElasticResize` — масштабирование, не параметрика |
-| `bazis_assemble` | VERIFIED | композиция + `SaveModel` |
+| `bazis_assemble` | VERIFIED | композиция + `SaveModel` + дерево |
 | `bazis_get_panels` | PARTIAL с `path` | 37 листовых панелей + 15 профилей; без path — NOT_IMPLEMENTED |
 | `bazis_get_edgebanding` | PARTIAL с `path` | 94 участка, 53,57 м из дерева |
 | `bazis_get_hardware` | PARTIAL с `path` | 21 тип; компоненты петель/ящиков отдельно; комплектность не подтверждена |

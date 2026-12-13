@@ -80,6 +80,8 @@ function Build-Script([string]$id, $job) {
         $lines += 'LoadModel("' + $source.Replace('\','/') + '"); var ps=[]; Model.forEachPanel(function(p){ps.push(p);}); var pairs=[];'
         $lines += 'for(var i=0;i<ps.length;i++){ var p=ps[i]; var base=NewVector(p.GabMin.x,p.GabMin.y,p.GabMin.z); var c=AddCopy(p); try{Model.Add(c);}catch(e){} var w=p.ContourWidth, h=p.ContourHeight; if(i!==0&&i!==1){ var lm=p.GMin; c.Contour.Fit(lm.x,lm.y,lm.x+w+' + $delta + ',lm.y+h); } c.Build(); var nm=c.GabMin; c.TranslateGCS(NewVector(base.x-nm.x,base.y-nm.y,base.z-nm.z)); try{Model.Add(c);}catch(e){} pairs.push({src:p,copy:c,i:i}); }'
         $lines += 'for(var j=0;j<pairs.length;j++){ try{DeleteObject(pairs[j].src);}catch(e){} }'
+        $lines += 'try{ pairs[1].copy.TranslateGCS(NewVector(' + $delta + ',0,0)); }catch(e){}'
+        $lines += 'function shiftHw(o){ var t=null; try{t=o.Thickness;}catch(e){} if(t===null||t===undefined){ try{ if(o.GabMin.x>=500 && o.GabMin.x<600){ o.TranslateGCS(NewVector(' + $delta + ',0,0)); } }catch(e){} } var n=0; try{n=o.Count||0;}catch(e){} for(var q=0;q<n;q++){ try{shiftHw(o.Objects[q]);}catch(e){} } } shiftHw(Model);'
         $lines += 'result.copies=pairs.map(function(x){return {i:x.i,w:x.copy.ContourWidth,h:x.copy.ContourHeight,material:String(x.copy.MaterialName),bt:x.copy.Butts.Count};}); result.copyCount=result.copies.length;'
         $lines += 'SaveModel("' + $saveTo.Replace('\','/') + '"); result.saved=true;'
     }

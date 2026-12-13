@@ -25,10 +25,10 @@
 | Job | Операция | Результат | Время |
 |---|---|---|---|
 | `1f740247…` | build 3 модуля | success, панели, `v2_build.b3d` | 88 с |
-| `7a5db97a…` | load `mvp_final.b3d` | success, 51 панель | 39 с |
+| `7a5db97a…` | load `mvp_final.b3d` | success, 51 запись (37 панелей + 14 профилей) | 39 с |
 | `8c45249e…` | extract | success, процесс закрыт | 90 с |
 | 20 подряд | load | **18 success + 2 timeout**, 51 панель; 2 retry success | ~35 мин |
-| batch 20 | batch_load | 20×51 панель, один процесс | 100 с |
+| batch 20 | batch_load | 20×51 запись, один процесс | 100 с |
 
 MCP-сервер использует этот шлюз.
 

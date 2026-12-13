@@ -20,6 +20,7 @@ HARDWARE_WORDS = (
     "опора",
     "профиль",
 )
+NON_SHEET_MATERIALS = ("хром", "чёрный", "черный", "металл")
 
 
 def main() -> int:
@@ -34,17 +35,19 @@ def main() -> int:
     profiles = []
     for item in objects:
         name = str(item.get("name") or "")
+        material = str(item.get("material") or "")
         w = float(item.get("w") or 0)
         h = float(item.get("h") or 0)
         t = float(item.get("thickness") or 0)
-        if t > 0 and w > 0 and h > 0:
+        non_sheet = any(word in material.casefold() for word in NON_SHEET_MATERIALS)
+        if t > 0 and w > 0 and h > 0 and not non_sheet:
             panel = {
                 "path": item.get("path"),
                 "name": name,
                 "w": w,
                 "h": h,
                 "t": t,
-                "material": item.get("material"),
+                "material": material,
                 "butts": item.get("butts") or [],
                 "contour": item.get("contour") or [],
             }
@@ -65,10 +68,10 @@ def main() -> int:
                         "length_mm": length,
                     }
                 )
-        elif t < 0 or "профиль" in name.casefold():
+        elif non_sheet or t < 0 or "профиль" in name.casefold():
             profiles.append(
                 {"path": item.get("path"), "name": name, "thickness": t,
-                 "material": item.get("material")}
+                 "material": material}
             )
         low = name.casefold()
         if any(word in low for word in HARDWARE_WORDS):

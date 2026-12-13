@@ -35,6 +35,14 @@ def deduplicate_modules(
     for module in modules:
         duplicate = None
         for kept in result:
+            kept_object = kept.physical_object_id
+            module_object = module.physical_object_id
+            if kept_object and module_object:
+                if kept_object == module_object:
+                    # Явная идентичность объекта: страница/проекция не важны.
+                    duplicate = kept
+                    break
+                continue
             if kept.type != module.type:
                 continue
             if str(kept.element_kind) != str(module.element_kind):

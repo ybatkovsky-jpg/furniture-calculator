@@ -54,6 +54,7 @@ class RecognizedModule:
     facades: dict[str, Any] | None = None
     drawers: dict[str, Any] | None = None
     shelves: int = 0
+    partitions: int = 0
     is_corner: bool = False
     # P1-04: распашные ("hinged") или раздвижные ("sliding") двери. Зона даёт
     # значение по умолчанию; явное значение модуля его переопределяет.

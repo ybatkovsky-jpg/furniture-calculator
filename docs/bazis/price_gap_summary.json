@@ -1,0 +1,32 @@
+{
+  "version": "2026-12-13",
+  "records": 28,
+  "categories": {
+    "ldsp": {
+      "manager_rub": 710550.0,
+      "our_rub": 661450.0,
+      "difference_rub": -49100.0
+    },
+    "edge": {
+      "manager_rub": 656350.0,
+      "our_rub": 138508.36,
+      "difference_rub": -517841.64
+    },
+    "hdf": {
+      "manager_rub": 337016.0,
+      "our_rub": 80040.0,
+      "difference_rub": -256976.0
+    },
+    "hinges": {
+      "manager_rub": 117534.0,
+      "our_rub": 15750.0,
+      "difference_rub": -101784.0
+    },
+    "drawers": {
+      "manager_rub": 318723.52,
+      "our_rub": 13248.0,
+      "difference_rub": -305475.52
+    }
+  },
+  "note": "Идентификаторы проектов обезличены; цены не менялись."
+}

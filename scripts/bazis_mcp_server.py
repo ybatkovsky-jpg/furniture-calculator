@@ -84,6 +84,42 @@ def tree(path: Path) -> dict:
     return submit({"operation": "tree", "path": str(path)})
 
 
+def extract_panels(result: dict) -> dict:
+    panels = []
+    profiles = []
+    for item in result.get("objects") or []:
+        w = float(item.get("w") or 0)
+        h = float(item.get("h") or 0)
+        t = float(item.get("thickness") or 0)
+        material = str(item.get("material") or "")
+        non_sheet = any(
+            word in material.casefold()
+            for word in ("хром", "чёрный", "черный", "металл")
+        )
+        if t > 0 and w > 0 and h > 0 and not non_sheet:
+            panels.append(
+                {
+                    "name": item.get("name"),
+                    "w": w,
+                    "h": h,
+                    "t": t,
+                    "material": material,
+                }
+            )
+        elif non_sheet or t < 0 or "профиль" in str(item.get("name")).casefold():
+            profiles.append(
+                {"name": item.get("name"), "t": t, "material": material}
+            )
+    return {
+        "status": "success",
+        "panel_count": len(panels),
+        "profile_count": len(profiles),
+        "panels": panels,
+        "profiles": profiles,
+        "note": "Только листовые материалы; профили отдельно.",
+    }
+
+
 def extract_edges(result: dict) -> dict:
     edges = []
     total = 0.0
@@ -273,10 +309,10 @@ def tools_call(name: str, args: dict) -> dict:
                 "status": "NOT_IMPLEMENTED",
                 "error": "нужен path: состояние модели не сохраняется между заданиями",
             }
-        path = Path(str(path_value))
-        if not _allowed(path):
-            return {"status": "error", "error": "path not allowed"}
-        return submit({"operation": "load", "path": str(path)})
+        result = tree(Path(str(path_value)))
+        if result.get("status") != "success":
+            return result
+        return extract_panels(result)
     if name == "bazis_job_status":
         job_id = str(args.get("job_id", ""))
         for folder in ("outbox", "processing", "inbox", "errors"):

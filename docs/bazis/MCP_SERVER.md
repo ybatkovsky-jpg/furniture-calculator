@@ -28,7 +28,7 @@
 | `bazis_insert_module` | VERIFIED | build/`Model.Add` |
 | `bazis_resize_module` | UNSUPPORTED | `ElasticResize` — масштабирование, не параметрика |
 | `bazis_assemble` | VERIFIED | композиция + `SaveModel` |
-| `bazis_get_panels` | VERIFIED с `path` | load + панели; без path — NOT_IMPLEMENTED |
+| `bazis_get_panels` | PARTIAL с `path` | 37 листовых панелей + 15 профилей; без path — NOT_IMPLEMENTED |
 | `bazis_get_edgebanding` | PARTIAL с `path` | 94 участка, 53,57 м из дерева |
 | `bazis_get_hardware` | PARTIAL с `path` | 42 типа по именам; комплектность не подтверждена |
 | `bazis_export_bom` | NOT_IMPLEMENTED | нужен штатный XML Сметы |
@@ -42,6 +42,7 @@
 - `initialize` → protocol `2024-11-05`, 17 инструментов;
 - `bazis_health` → `status:ok`;
 - `bazis_get_capabilities` → корректный JSON;
+- `get_panels` → 37 панелей + 15 профилей;
 - `get_edgebanding` → 94 участка/53,57 м; `get_hardware` → 42 типа;
 - stdio-цикл отвечает на `tools/list` и `tools/call`.
 

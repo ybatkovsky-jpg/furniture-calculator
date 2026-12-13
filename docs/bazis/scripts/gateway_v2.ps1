@@ -83,6 +83,17 @@ function Build-Script([string]$id, $job) {
         if (-not (Test-AllowedPath $path)) { throw "path not allowed: $path" }
         $lines += 'LoadModel("' + $path.Replace('\','/') + '"); result.loaded = true;'
     }
+    elseif ($operation -eq 'batch_load') {
+        $lines += 'result.batches = [];'
+        foreach ($pathValue in @($job.models)) {
+            $path = [string]$pathValue
+            if (-not (Test-AllowedPath $path)) { throw "path not allowed: $path" }
+            $lines += 'LoadModel("' + $path.Replace('\','/') + '");'
+            $lines += 'var batchPanels = []; Model.forEachPanel(function(p) { batchPanels.push({name:String(p.Name), w:p.ContourWidth, h:p.ContourHeight, t:p.Thickness, material:String(p.MaterialName), gx:p.GabMin.x, gy:p.GabMin.y, gz:p.GabMin.z}); });'
+            $lines += 'result.batches.push({path:"' + $path.Replace('\','/') + '", count:batchPanels.length, panels:batchPanels});'
+        }
+        $lines += 'result.batchCount = result.batches.length;'
+    }
     elseif ($operation -ne 'extract') {
         throw "unsupported operation: $operation"
     }

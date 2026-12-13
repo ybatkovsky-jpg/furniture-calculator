@@ -48,6 +48,15 @@ def test_b_vlm_absent_central_wide_chosen():
         assert 0.0 <= conf <= 1.0
 
 
+def test_small_dimension_is_not_total_when_large_exists():
+    candidates = [
+        _c(905, x=0.90, y=0.50, w=0.04),
+        _c(1584, x=0.45, y=0.78, w=0.08),
+    ]
+    value, _ = select_total_width(candidates, None)
+    assert value == 1584
+
+
 def test_c_no_candidates_returns_none():
     """(в) Кандидатов нет → (None, 0)."""
     assert select_total_width([], 3000) == (None, 0.0)

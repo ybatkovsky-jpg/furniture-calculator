@@ -183,14 +183,14 @@ def select_total_width(
                 # Слабое единственное число — отдаём его, но с низким
                 # доверием: вызывающий код не станет заменять габарит модели.
                 return best_near["value"], round(min(0.69, 0.35 + 0.35 * q_near), 3)
-            return _largest_with_dominance(pool)
+            return _largest_with_dominance(pool, quality)
 
     # (б) vlm отсутствует или рядом с ним нет правдоподобного OCR-числа:
     # габарит по ширине — обычно КРУПНЕЙШЕЕ число на чертеже. Confidence растёт
     # с доминированием над вторым по величине числом.
     # (Ограничение: у высоких изделий высота может быть больше ширины — но сюда
     # попадаем только когда модель уже дала ширину без OCR-подтверждения.)
-    return _largest_with_dominance(valid)
+    return _largest_with_dominance(valid, quality)
 
 
 DEPTH_LIKE_MM = (300, 320, 350, 560, 580, 600, 620)
@@ -220,11 +220,20 @@ def _dim_line_quality(c: dict, duplicates: int = 1) -> float:
 
 def _largest_with_dominance(
     candidates: list[dict],
+    quality: dict[int, float] | None = None,
 ) -> tuple[int | None, float]:
-    """Крупнейшее число + confidence по доминированию над вторым по величине."""
+    """Лучший кандидат по признакам размерной линии, не просто максимум."""
     if not candidates:
         return None, 0.0
-    best = max(candidates, key=lambda c: c["value"])
+    # Малые числа (толщины, зазоры) не могут быть габаритом, если рядом есть
+    # крупное число. Но для узкого изделия <1000 оставляем единственное.
+    if any(c["value"] >= 1000 for c in candidates):
+        candidates = [c for c in candidates if c["value"] >= 1000]
+    quality = quality or {}
+    best = max(
+        candidates,
+        key=lambda c: (quality.get(id(c), 0.0), c["value"]),
+    )
     others = [c["value"] for c in candidates if c["value"] != best["value"]]
     second = max(others) if others else 0
     dominance = (best["value"] - second) / best["value"] if second else 0.5

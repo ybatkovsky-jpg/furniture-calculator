@@ -95,4 +95,12 @@ def apply_best(module: Any) -> dict[str, Any] | None:
         )
     )
     module.needs_confirmation = not bool(entry.get("confirmed"))
+    from app.services.module_validation import validate_module
+
+    issues = validate_module(module, entry)
+    if issues:
+        module.assumptions = list(
+            dict.fromkeys(list(module.assumptions) + issues)
+        )
+        module.needs_confirmation = True
     return entry

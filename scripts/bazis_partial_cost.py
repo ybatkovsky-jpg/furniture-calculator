@@ -35,7 +35,8 @@ def main() -> int:
     ldsp = prices.get("LAMARTY однотон") or {}
     hdf = prices.get("ХДФ") or {}
     facade = prices.get("ФАСАДЫ АКРИЛОВЫЕ 18ММ МАТОВЫЙ") or {}
-    edge = 17.5  # EGGER/EXTRAVERT 0.4 мм; код K04 в спецификации
+    edge_item = prices.get("EGGER 0,4*19") or {}
+    edge = float(edge_item.get("unit_price") or 0)
     sheet_area = 2.8 * 2.07
     areas: dict[str, float] = {}
     for panel in tree.get("panels") or []:
@@ -62,7 +63,7 @@ def main() -> int:
                       "amount": round(facade_area * facade["unit_price"], 2),
                       "note": "площадь фасадов, без запаса"})
     total_edge = sum(float(edge.get("length_mm") or 0) for edge in tree.get("edges") or []) / 1000
-    if total_edge:
+    if total_edge and edge:
         lines.append({"item": "Кромка 0,4 мм", "qty": round(total_edge, 2), "unit": "м",
                       "price": edge, "amount": round(total_edge * edge, 2),
                       "note": "K04x19/K04x43; ширина/толщина из кода, свес не подтверждён"})

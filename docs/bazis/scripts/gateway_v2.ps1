@@ -78,7 +78,7 @@ function Build-Script([string]$id, $job) {
         if (-not (Test-AllowedPath $source)) { throw "path not allowed: $source" }
         if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
         $lines += 'LoadModel("' + $source.Replace('\','/') + '"); var ps=[]; Model.forEachPanel(function(p){ps.push(p);}); var pairs=[];'
-        $lines += 'for(var i=0;i<ps.length;i++){ var p=ps[i]; var c=AddCopy(p); var gm=NewVector(c.GabMin.x,c.GabMin.y,c.GabMin.z); var w=p.ContourWidth, h=p.ContourHeight; if(i!==0&&i!==1){ var lm=p.GMin; c.Contour.Fit(lm.x,lm.y,lm.x+w+' + $delta + ',lm.y+h); } c.Build(); var nm=c.GabMin; c.TranslateGCS(NewVector(gm.x-nm.x,gm.y-nm.y,gm.z-nm.z)); try{Model.Add(c);}catch(e){} pairs.push({src:p,copy:c,i:i}); }'
+        $lines += 'for(var i=0;i<ps.length;i++){ var p=ps[i]; var base=NewVector(p.GabMin.x,p.GabMin.y,p.GabMin.z); var c=AddCopy(p); try{Model.Add(c);}catch(e){} var w=p.ContourWidth, h=p.ContourHeight; if(i!==0&&i!==1){ var lm=p.GMin; c.Contour.Fit(lm.x,lm.y,lm.x+w+' + $delta + ',lm.y+h); } c.Build(); var nm=c.GabMin; c.TranslateGCS(NewVector(base.x-nm.x,base.y-nm.y,base.z-nm.z)); try{Model.Add(c);}catch(e){} pairs.push({src:p,copy:c,i:i}); }'
         $lines += 'for(var j=0;j<pairs.length;j++){ try{DeleteObject(pairs[j].src);}catch(e){} }'
         $lines += 'result.copies=pairs.map(function(x){return {i:x.i,w:x.copy.ContourWidth,h:x.copy.ContourHeight,material:String(x.copy.MaterialName),bt:x.copy.Butts.Count};}); result.copyCount=result.copies.length;'
         $lines += 'SaveModel("' + $saveTo.Replace('\','/') + '"); result.saved=true;'
@@ -182,6 +182,8 @@ function Build-Script([string]$id, $job) {
             $lines += '  try { node.w = o.ContourWidth; node.h = o.ContourHeight; } catch(e) {}'
             $lines += '  try { var c = o.Contour; if (c && c.Count) { node.contour = []; for (var k=0;k<c.Count;k++) { try { node.contour.push({len:c.Objects[k].ObjLength()}); } catch(e) { node.contour.push({len:null}); } } } } catch(e) {}'
             $lines += '  try { var butts = o.Butts; if (butts && butts.Count) { node.butts = []; for (var b=0;b<butts.Count;b++) { try { var bt=butts[b]; node.butts.push({sign:String(bt.Sign), material:String(bt.Material), thickness:bt.Thickness, width:bt.Width, elem:bt.ElemIndex}); } catch(e) {} } } } catch(e) {}'
+        $lines += '  try { var hs=o.Holes; if(hs && hs.Count){ node.holes=[]; for(var hh=0;hh<hs.Count;hh++){ try{node.holes.push({d:hs.Holes[hh].Diameter, depth:hs.Holes[hh].Depth});}catch(e){} } } } catch(e) {}'
+        $lines += '  try { var cs=o.Cuts; if(cs && cs.Count){ node.cuts=cs.Count; } } catch(e) {}'
             $lines += '  result.objects.push(node);'
             $lines += '  var n = 0; try { n = o.Count || 0; } catch(e) {}'
             $lines += '  if (depth < 12) { for (var i=0;i<n;i++) { try { walkNode(o.Objects[i], path+"."+i, depth+1); } catch(e) {} } }'
@@ -221,6 +223,8 @@ function Build-Script([string]$id, $job) {
         $lines += '  try { node.w = o.ContourWidth; node.h = o.ContourHeight; } catch(e) {}'
         $lines += '  try { var c = o.Contour; if (c && c.Count) { node.contour = []; for (var k=0;k<c.Count;k++) { try { node.contour.push({len:c.Objects[k].ObjLength()}); } catch(e) { node.contour.push({len:null}); } } } } catch(e) {}'
         $lines += '  try { var butts = o.Butts; if (butts && butts.Count) { node.butts = []; for (var b=0;b<butts.Count;b++) { try { var bt=butts[b]; node.butts.push({sign:String(bt.Sign), material:String(bt.Material), thickness:bt.Thickness, width:bt.Width, elem:bt.ElemIndex}); } catch(e) {} } } } catch(e) {}'
+        $lines += '  try { var hs=o.Holes; if(hs && hs.Count){ node.holes=[]; for(var hh=0;hh<hs.Count;hh++){ try{node.holes.push({d:hs.Holes[hh].Diameter, depth:hs.Holes[hh].Depth});}catch(e){} } } } catch(e) {}'
+        $lines += '  try { var cs=o.Cuts; if(cs && cs.Count){ node.cuts=cs.Count; } } catch(e) {}'
         $lines += '  try { node.gx = o.GabMin.x; node.gy = o.GabMin.y; node.gz = o.GabMin.z; } catch(e) {}'
         $lines += '  result.objects.push(node);'
         $lines += '  var n = 0; try { n = o.Count || 0; } catch(e) {}'

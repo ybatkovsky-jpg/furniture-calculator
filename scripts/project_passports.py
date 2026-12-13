@@ -11,7 +11,7 @@ def _load(name: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def build_passport(record: dict, supplement: dict | None) -> dict:
+def build_passport(record: dict, supplement: dict | None, project_id: str = "P00") -> dict:
     estimate = record.get("estimate") or {}
     components = estimate.get("components") or {}
     manager = record.get("manager") or {}
@@ -46,12 +46,10 @@ def build_passport(record: dict, supplement: dict | None) -> dict:
             category = value
             break
     return {
-        "id": f"{project}::{record.get('sheet')}",
+        "id": project_id,
         "category": category,
         "source_format": "manager_xlsx + pro100_details",
         "source": {
-            "book": record.get("book"),
-            "sheet": record.get("sheet"),
             "confidence": record.get("confidence"),
         },
         "dimensions": None,
@@ -100,10 +98,22 @@ def main() -> int:
         for row in supplement.get("completed") or []
     }
     records = list(cost.get("accepted") or []) + list(cost.get("rejected") or [])
-    passports = [
-        build_passport(record, sup_rows.get((record.get("project"), record.get("sheet"))))
-        for record in records
-    ]
+    passports = []
+    project_map = {}
+    for index, record in enumerate(records, start=1):
+        project_id = f"P{index:02d}"
+        project_map[project_id] = str(record.get("project") or "")
+        passports.append(
+            build_passport(
+                record,
+                sup_rows.get((record.get("project"), record.get("sheet"))),
+                project_id,
+            )
+        )
+    Path("temp").mkdir(exist_ok=True)
+    Path("temp/passports_project_map.json").write_text(
+        json.dumps(project_map, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     payload = {
         "version": "2026-12-13",
         "count": len(passports),

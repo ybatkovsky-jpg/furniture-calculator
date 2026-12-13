@@ -1,0 +1,139 @@
+{
+  "projects": 28,
+  "with_actual_cost": 28,
+  "with_mode_c": 27,
+  "with_mode_b": 0,
+  "mode_a_vs_actual": {
+    "count": 28,
+    "mean": 0.8269,
+    "max": 2.6866,
+    "within_10": 4
+  },
+  "mode_c_vs_actual": {
+    "count": 27,
+    "mean": 1.1892,
+    "max": 6.1625,
+    "within_10": 6
+  },
+  "mode_c_vs_spec": {
+    "count": 27,
+    "mean": 0.2609,
+    "max": 0.9429,
+    "within_10": 11
+  },
+  "financial_gap_rub": 1463655.7,
+  "metric_impact_rub": {
+    "ldsp_sheets": 212699.17,
+    "edge_m": 112944.31,
+    "hdf_sheets": 33120.0,
+    "hinges": 4995.0,
+    "drawer_systems": 54648.0
+  },
+  "metric_projects": {
+    "ldsp_sheets": 27,
+    "edge_m": 22,
+    "hdf_sheets": 19,
+    "hinges": 27,
+    "drawer_systems": 19
+  },
+  "calibration": {
+    "ldsp_sheets": {
+      "matched_projects": 27,
+      "missing_zero": 1,
+      "count": 26,
+      "mean_error": 0.5829,
+      "median_error": 0.2,
+      "max_error": 4.0,
+      "within_10": 11
+    },
+    "edge_m": {
+      "matched_projects": 22,
+      "missing_zero": 1,
+      "count": 21,
+      "mean_error": 0.4772,
+      "median_error": 0.4829,
+      "max_error": 0.9886,
+      "within_10": 1
+    },
+    "hdf_sheets": {
+      "matched_projects": 19,
+      "missing_zero": 0,
+      "count": 19,
+      "mean_error": 0.2954,
+      "median_error": 0.3333,
+      "max_error": 0.6667,
+      "within_10": 7
+    },
+    "hinges": {
+      "matched_projects": 27,
+      "missing_zero": 7,
+      "count": 20,
+      "mean_error": 0.6094,
+      "median_error": 0.3131,
+      "max_error": 1.5,
+      "within_10": 3
+    },
+    "drawer_systems": {
+      "matched_projects": 19,
+      "missing_zero": 14,
+      "count": 5,
+      "mean_error": 0.7838,
+      "median_error": 0.8,
+      "max_error": 0.9231,
+      "within_10": 0
+    }
+  },
+  "mode_b_design": {
+    "modules": 10,
+    "bom_modules": 10,
+    "bom_parts": 60,
+    "sheets": 4,
+    "edge_m": 202.0,
+    "hinges": 24,
+    "drawers": 0,
+    "cost_price": 95704.88,
+    "final_cash": 332890.88,
+    "line_sum": 95704.88,
+    "line_sum_gap": 0.0,
+    "missing_prices": [],
+    "can_issue_kp": true,
+    "seconds": 0.016,
+    "error_to_C": 4.72,
+    "error_to_book": 32.08,
+    "checks": {
+      "line_sum_matches": true,
+      "no_missing_prices": true,
+      "bom_not_empty": true,
+      "can_issue": true
+    }
+  },
+  "mode_c_design": {
+    "auto": {
+      "cost_price": 89457.0,
+      "final_cash": 312094.0,
+      "error_to_C": 2.12,
+      "error_to_book": 36.51,
+      "seconds": 0.139
+    },
+    "confirmed": {
+      "cost_price": 95706.0,
+      "final_cash": 332895.0,
+      "error_to_C": 4.72,
+      "error_to_book": 32.07,
+      "seconds": 0.085,
+      "modules": 10,
+      "can_issue_kp": true
+    },
+    "review_seconds": 0.017,
+    "export": {
+      "approval_status": 200,
+      "excel_bytes": 181491,
+      "pdf_bytes": 86527
+    },
+    "targets": {
+      "cost_error_le_5": true,
+      "time_le_120": true,
+      "exports_ok": true
+    }
+  }
+}

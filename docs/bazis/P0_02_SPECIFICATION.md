@@ -57,3 +57,4 @@
 
 
 Реестр: [PRICE_MAPPING.md](PRICE_MAPPING.md).
+Импорт в `BazisSpec`: [tree_bazis_spec.json](tree_bazis_spec.json).

@@ -1,0 +1,1563 @@
+{
+  "schema_version": "bazis-spec-2022",
+  "project": {
+    "name": "BAZIS tree",
+    "number": null,
+    "version": "tree"
+  },
+  "products": [
+    {
+      "name": "BAZIS tree",
+      "article": null,
+      "position": null,
+      "quantity": 1,
+      "panels": [
+        {
+          "type": "Панель",
+          "name": "ШН Бок лв",
+          "code": null,
+          "part_code": null,
+          "length_mm": 520,
+          "width_mm": 704.0000000000001,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 3,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 704.0000000000001,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 704,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Бок пр",
+          "code": null,
+          "part_code": null,
+          "length_mm": 520,
+          "width_mm": 704.0000000000001,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 3,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 704.0000000000001,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 704,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Дно накл",
+          "code": null,
+          "part_code": null,
+          "length_mm": 599.9999999999999,
+          "width_mm": 520,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 1,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 599.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 520,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 519.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 599.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Планка",
+          "code": null,
+          "part_code": null,
+          "length_mm": 567.9999999999999,
+          "width_mm": 80.00000000000017,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 567.9999999999998,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 567.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Планка",
+          "code": null,
+          "part_code": null,
+          "length_mm": 567.9999999999999,
+          "width_mm": 80.00000000000017,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 567.9999999999998,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 567.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Планка",
+          "code": null,
+          "part_code": null,
+          "length_mm": 567.9999999999999,
+          "width_mm": 50.00000000000017,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 567.9999999999997,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 567.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Дверь лв",
+          "code": null,
+          "part_code": null,
+          "length_mm": 596.9999999999928,
+          "width_mm": 717.0000000000003,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 717.0000000000003,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 596.9999999999927,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 717.0000000000003,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 596.9999999999928,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "Столешница",
+          "code": null,
+          "part_code": null,
+          "length_mm": 600,
+          "width_mm": 600,
+          "thickness_mm": 38,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 3,
+              "name": "Кромка в ТОН\rK04x43-S/ST",
+              "code": null,
+              "length_mm": 600,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка в ТОН\rK04x43-S/ST",
+              "code": null,
+              "length_mm": 599.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Цоколь",
+          "code": null,
+          "part_code": null,
+          "length_mm": 599.9999999999999,
+          "width_mm": 100.00000000000007,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 599.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 100.00000000000007,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 599.9999999999998,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 100.00000000000003,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Бок лв",
+          "code": null,
+          "part_code": null,
+          "length_mm": 520,
+          "width_mm": 704.0000000000001,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 3,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 704.0000000000001,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Бок пр",
+          "code": null,
+          "part_code": null,
+          "length_mm": 520,
+          "width_mm": 704.0000000000001,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 3,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 704.0000000000001,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Дно накл",
+          "code": null,
+          "part_code": null,
+          "length_mm": 599.9999999999999,
+          "width_mm": 520,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 1,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 599.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 520,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 519.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Планка",
+          "code": null,
+          "part_code": null,
+          "length_mm": 567.9999999999997,
+          "width_mm": 80.00000000000017,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 567.9999999999997,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Планка",
+          "code": null,
+          "part_code": null,
+          "length_mm": 567.9999999999997,
+          "width_mm": 80.00000000000017,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 567.9999999999997,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Стенка",
+          "code": null,
+          "part_code": null,
+          "length_mm": 595.9999999999999,
+          "width_mm": 715.9999999999998,
+          "thickness_mm": 4,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Полка",
+          "code": null,
+          "part_code": null,
+          "length_mm": 565.9999999999956,
+          "width_mm": 500,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 1,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 500,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 565.9999999999955,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 500,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 565.9999999999956,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "Короб ящика Н120",
+          "code": null,
+          "part_code": null,
+          "length_mm": 558,
+          "width_mm": 500,
+          "thickness_mm": 120,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "Короб ящика Н120",
+          "code": null,
+          "part_code": null,
+          "length_mm": 526,
+          "width_mm": 467.99999999999994,
+          "thickness_mm": 104,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Фасад ящика",
+          "code": null,
+          "part_code": null,
+          "length_mm": 597,
+          "width_mm": 177.00000000000003,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 597,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 176.99999999999997,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 597,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 177,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Дверь лв",
+          "code": null,
+          "part_code": null,
+          "length_mm": 596.9999999999927,
+          "width_mm": 537.0000194256811,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 537.0000194256811,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 596.9999999999927,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 537.0000194256811,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 596.9999999999927,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "Столешница",
+          "code": null,
+          "part_code": null,
+          "length_mm": 600,
+          "width_mm": 600,
+          "thickness_mm": 38,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 3,
+              "name": "Кромка в ТОН\rK04x43-S/ST",
+              "code": null,
+              "length_mm": 600,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка в ТОН\rK04x43-S/ST",
+              "code": null,
+              "length_mm": 599.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Цоколь",
+          "code": null,
+          "part_code": null,
+          "length_mm": 599.9999999999999,
+          "width_mm": 100.00000000000007,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 599.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 100.00000000000007,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 599.9999999999998,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 100.00000000000003,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШП Бок лв",
+          "code": null,
+          "part_code": null,
+          "length_mm": 549.9999999999998,
+          "width_mm": 2064.000000000001,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 2,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 549.9999999999997,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 2064.000000000001,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 2064.000000000001,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШП Бок пр",
+          "code": null,
+          "part_code": null,
+          "length_mm": 549.9999999999998,
+          "width_mm": 2064.000000000001,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 2,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 549.9999999999997,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 2064.000000000001,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 2064.000000000001,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШП Стяжка",
+          "code": null,
+          "part_code": null,
+          "length_mm": 568,
+          "width_mm": 499.9999999999998,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 2,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 568,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 568,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШП Стяжка",
+          "code": null,
+          "part_code": null,
+          "length_mm": 568,
+          "width_mm": 499.99999999999983,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 2,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 568,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 568,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШП Стяжка",
+          "code": null,
+          "part_code": null,
+          "length_mm": 568,
+          "width_mm": 499.99999999999983,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 2,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 568,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 568,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШП Стенка корпус",
+          "code": null,
+          "part_code": null,
+          "length_mm": 568.0000011979992,
+          "width_mm": 728,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШП Стенка корпус",
+          "code": null,
+          "part_code": null,
+          "length_mm": 568.0000011979992,
+          "width_mm": 688.0000000000005,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШП Дно накл",
+          "code": null,
+          "part_code": null,
+          "length_mm": 600,
+          "width_mm": 550,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 1,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 600,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 549.9999999999998,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 4,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 50,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 6,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 50,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 549.9999999999998,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 50,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 7,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 500,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 5,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 50,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШВ Стяжка",
+          "code": null,
+          "part_code": null,
+          "length_mm": 568.0000011979993,
+          "width_mm": 483.9999999999998,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 568.0000011979993,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШП Полка",
+          "code": null,
+          "part_code": null,
+          "length_mm": 566.0000011979992,
+          "width_mm": 463.9999999999999,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 1,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 463.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 566.0000011979992,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка КОРПУС скрытая\rK04x19-S2",
+              "code": null,
+              "length_mm": 463.99999999999983,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 0,
+              "name": "Кромка КОРПУС лицевая\rK04x19-S1",
+              "code": null,
+              "length_mm": 566.0000011979992,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШП Барная",
+          "code": null,
+          "part_code": null,
+          "length_mm": 597.0000011980701,
+          "width_mm": 356.99999999999955,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 356.99999999999955,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 597.0000011980701,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 356.99999999999955,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 597.0000011980701,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШП Барная",
+          "code": null,
+          "part_code": null,
+          "length_mm": 597.0000000000108,
+          "width_mm": 396.99999999999955,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 396.99999999999955,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 597.0000000000108,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 396.99999999999955,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 597.0000000000108,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШП Дверь лв",
+          "code": null,
+          "part_code": null,
+          "length_mm": 296.9999999999927,
+          "width_mm": 717.0000000000006,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 717.0000000000006,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 296.99999999999267,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 717.0000000000006,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 296.9999999999927,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШП Дверь пр",
+          "code": null,
+          "part_code": null,
+          "length_mm": 296.9999999999927,
+          "width_mm": 717.0000000000006,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 717.0000000000006,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 296.99999999999267,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 717.0000000000006,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 296.9999999999927,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        },
+        {
+          "type": "Панель",
+          "name": "ШН Цоколь",
+          "code": null,
+          "part_code": null,
+          "length_mm": 599.9999999999999,
+          "width_mm": 100.00000000000007,
+          "thickness_mm": 16,
+          "quantity": 1,
+          "texture_orientation": null,
+          "edges": [
+            {
+              "side": 0,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 599.9999999999999,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 1,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 100.00000000000007,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 2,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 599.9999999999998,
+              "width_mm": -1,
+              "thickness_mm": 0
+            },
+            {
+              "side": 3,
+              "name": "Кромка ФАСАД\rK04x19-S/F",
+              "code": null,
+              "length_mm": 100.00000000000003,
+              "width_mm": -1,
+              "thickness_mm": 0
+            }
+          ],
+          "extra_materials": [],
+          "operations": []
+        }
+      ],
+      "extra_materials": [
+        {
+          "name": "Евровинт 7х50 х50",
+          "code": null,
+          "quantity": 29,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Евровинт 7х50\rEK-7x50",
+          "code": null,
+          "quantity": 96,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Евровинт 7х50",
+          "code": null,
+          "quantity": 48,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "ШН Фасад 16мм, 1Д-ФН лв, ручка верх ¦",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Ручка-скоба 96мм\rRS/96",
+          "code": null,
+          "quantity": 14,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Ручка-скоба 96мм",
+          "code": null,
+          "quantity": 7,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Петля накладная х100А салон",
+          "code": null,
+          "quantity": 5,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Петля накладная\rPS0",
+          "code": null,
+          "quantity": 20,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Петля накладная, ответная планка",
+          "code": null,
+          "quantity": 10,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Петля накладная, плечо петли",
+          "code": null,
+          "quantity": 10,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Петля накладная, поворот",
+          "code": null,
+          "quantity": 10,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Петля накладная, чашка петли",
+          "code": null,
+          "quantity": 10,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "ШН Фасад ящика 16мм, ФН, ручка-0",
+          "code": null,
+          "quantity": 1,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "ШП Фасад 16мм, 1Б-ФН, ручка низ -",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "ШВ Газлифты-А",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Газлифт лв\rGLL",
+          "code": null,
+          "quantity": 4,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Опора",
+          "code": null,
+          "quantity": 4,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Газлифт лв, опора",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Газлифт лв, вращение",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Газлифт лв, подъем",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Газлифт лв, поворот",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Газлифт пр\rGLR",
+          "code": null,
+          "quantity": 4,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Газлифт пр, опора",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Газлифт пр, вращение",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Газлифт пр, подъем",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Газлифт пр, поворот",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Петля полунакладная х100А салон",
+          "code": null,
+          "quantity": 1,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Петля полунакладная\rPS8",
+          "code": null,
+          "quantity": 4,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Петля полунакладная, ответная планка",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Петля полунакладная, плечо петли",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Петля полунакладная, поворот",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "Петля полунакладная, чашка петли",
+          "code": null,
+          "quantity": 2,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "ШП Фасад 16мм, 1Д-ФН лв, ручка верх ¦",
+          "code": null,
+          "quantity": 1,
+          "unit": "шт",
+          "price": null
+        },
+        {
+          "name": "ШП Фасад 16мм, 1Д-ФН пр, ручка верх ¦",
+          "code": null,
+          "quantity": 1,
+          "unit": "шт",
+          "price": null
+        }
+      ],
+      "operations": []
+    }
+  ],
+  "warnings": [],
+  "complete": true
+}

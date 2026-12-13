@@ -65,6 +65,12 @@ def select_main_projection(
     info: dict = {"clusters": 0, "chosen": 0, "widths_mm": [], "reason": "одна проекция"}
     clusters = split_clusters(facades, gap_pct)
     info["clusters"] = len(clusters)
+    for index, cluster in enumerate(clusters):
+        for facade in cluster:
+            if isinstance(facade, dict):
+                facade["projection_id"] = f"cluster-{index}"
+            elif hasattr(facade, "projection_id"):
+                facade.projection_id = f"cluster-{index}"
     if len(clusters) <= 1:
         return facades, info
 

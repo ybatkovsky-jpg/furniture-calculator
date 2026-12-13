@@ -102,6 +102,7 @@ class ModuleSpec:
     options: Mapping[str, bool] = field(default_factory=dict)
     bbox: Mapping[str, Any] | None = None
     page_id: str | None = None
+    projection_id: str | None = None
     element_kind: str = "carcass"
     parent_id: str | None = None
     confidence: float | None = None
@@ -208,6 +209,7 @@ class ModuleSpec:
             "drawer_boxes": self.drawer_boxes,
             "bbox": dict(self.bbox) if self.bbox else None,
             "page_id": self.page_id,
+            "projection_id": self.projection_id,
             "element_kind": self.element_kind,
             "parent_id": self.parent_id,
             "confidence": self.confidence,
@@ -389,6 +391,9 @@ def module_spec_from_dict(
         options=options,
         bbox=(dict(raw["bbox"]) if isinstance(raw.get("bbox"), Mapping) else None),
         page_id=(str(raw["page_id"]) if raw.get("page_id") else None),
+        projection_id=(
+            str(raw["projection_id"]) if raw.get("projection_id") else None
+        ),
         element_kind=str(raw.get("element_kind") or "carcass"),
         parent_id=(str(raw["parent_id"]) if raw.get("parent_id") else None),
         confidence=(

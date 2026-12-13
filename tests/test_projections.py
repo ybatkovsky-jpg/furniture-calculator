@@ -9,7 +9,11 @@ from app.services.projections import select_main_projection, split_clusters
 
 def facade(x_pct: float, width_pct: float, width_mm: int) -> SimpleNamespace:
     return SimpleNamespace(
-        bbox_x_pct=x_pct, bbox_w_pct=width_pct, width_mm=width_mm, zone="lower"
+        bbox_x_pct=x_pct,
+        bbox_w_pct=width_pct,
+        width_mm=width_mm,
+        zone="lower",
+        projection_id=None,
     )
 
 
@@ -56,6 +60,15 @@ def test_penal_from_other_view_is_kept() -> None:
     chosen, info = select_main_projection(lower + [penal], 1200)
     assert info["clusters"] == 2
     assert any(getattr(item, "zone", "") == "penal" for item in chosen)
+
+
+def test_projection_ids_are_assigned_to_clusters() -> None:
+    left = [facade(5, 10, 600), facade(16, 10, 600)]
+    right = [facade(65, 10, 600), facade(76, 10, 600)]
+    chosen, info = select_main_projection(left + right, 1200)
+    assert info["clusters"] == 2
+    assert {item.projection_id for item in left} == {"cluster-0"}
+    assert {item.projection_id for item in right} == {"cluster-1"}
 
 
 def test_split_clusters_merges_close_facades() -> None:

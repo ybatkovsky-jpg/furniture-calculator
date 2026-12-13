@@ -64,6 +64,7 @@ class RecognizedModule:
     # y/h промпт не возвращает, поэтому complete=False.
     bbox: dict[str, Any] | None = None  # {"x", "y", "w", "h", "source", "complete"}
     page_id: str | None = None
+    projection_id: str | None = None
     element_kind: str = "carcass"  # carcass | door | drawer | panel | niche | appliance
     parent_id: str | None = None   # предполагаемый корпус
     confidence: float | None = None
@@ -1579,6 +1580,17 @@ class GeminiImageAnalyzer:
 
                 i = j
 
+        for module in modules:
+            bbox = module.bbox or {}
+            module.projection_id = next(
+                (
+                    facade.projection_id
+                    for facade in scaled_facades
+                    if abs(float(bbox.get("x") or -1) - facade.bbox_x_pct) <= 0.5
+                    and facade.width_mm <= module.width + 2
+                ),
+                None,
+            )
         return modules
 
     # -----------------------------------------------------------

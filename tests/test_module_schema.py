@@ -40,6 +40,7 @@ FULL_MODULE = {
     "options": {"led": True},
     "bbox": {"x": 10, "y": 20, "w": 30, "h": 40, "complete": True},
     "page_id": "page-01",
+    "projection_id": "cluster-0",
     "element_kind": "carcass",
     "parent_id": "item-1",
     "confidence": 0.82,
@@ -72,6 +73,7 @@ def test_full_module_round_trip_preserves_fields() -> None:
     assert legacy["_schema"]["provenance"]["width"]["page"] == 3
     assert legacy["bbox"]["complete"] is True
     assert legacy["page_id"] == "page-01"
+    assert legacy["projection_id"] == "cluster-0"
     assert legacy["template_key"] == "tpl:wardrobe_hinged"
     assert legacy["construction"]["top_mode"] == "between_sides"
     assert legacy["assumptions"] == ["полки приняты"]

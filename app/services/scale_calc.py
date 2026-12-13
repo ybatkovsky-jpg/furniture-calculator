@@ -31,6 +31,7 @@ class ScaledFacade:
     bbox_y_pct: float | None = None
     bbox_h_pct: float | None = None
     element_kind: str = "door"  # door | panel | drawer | niche | appliance
+    projection_id: str | None = None
     is_corner: bool = False   # признак углового фасада (от модели, пробрасывается из JSON)
     corrected: bool = False   # ширина была принудительно исправлена (P2-06)
 

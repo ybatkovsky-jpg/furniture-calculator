@@ -675,6 +675,7 @@ def _dict_to_recognized_module(m: dict):
         door_system=(str(m["door_system"]).lower() if m.get("door_system") else None),
         handle_mode=(str(m["handle_mode"]).lower() if m.get("handle_mode") else None),
         page_id=m.get("page_id"),
+        projection_id=m.get("projection_id"),
         element_kind=str(m.get("element_kind") or "carcass"),
         parent_id=m.get("parent_id"),
         confidence=m.get("confidence"),

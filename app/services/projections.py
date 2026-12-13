@@ -99,6 +99,18 @@ def select_main_projection(
         info["reason"] = "габарит неизвестен — взята самая широкая проекция"
 
     info["chosen"] = best
+    info["dropped_observations"] = [
+        {
+            "projection_id": f"cluster-{index}",
+            "zone": _zone(facade),
+            "width_mm": _field(facade, "width_mm"),
+            "bbox_x_pct": _field(facade, "bbox_x_pct"),
+            "is_corner": bool(_field(facade, "is_corner")),
+        }
+        for index, cluster in enumerate(clusters)
+        if index != best
+        for facade in cluster
+    ]
     info["dropped_zones"] = {
         zone: sum(
             counts.get(zone, 0)

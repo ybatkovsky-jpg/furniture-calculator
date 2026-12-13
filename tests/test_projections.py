@@ -71,6 +71,16 @@ def test_projection_ids_are_assigned_to_clusters() -> None:
     assert {item.projection_id for item in right} == {"cluster-1"}
 
 
+def test_dropped_projection_observations_are_preserved() -> None:
+    left = [facade(5, 10, 600), facade(16, 10, 600)]
+    right = [facade(65, 10, 600), facade(76, 10, 600)]
+    chosen, info = select_main_projection(left + right, 1200)
+    assert info["dropped_observations"]
+    assert {item["projection_id"] for item in info["dropped_observations"]} == {
+        "cluster-1"
+    }
+
+
 def test_split_clusters_merges_close_facades() -> None:
     facades = [facade(10, 20, 600), facade(31, 20, 600), facade(75, 20, 600)]
     clusters = split_clusters(facades)

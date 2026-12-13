@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from scripts.bazis_mcp_server import (
     TOOLS,
+    edge_geometry,
     extract_edges,
     extract_hardware,
     extract_panels,
@@ -83,6 +84,11 @@ def test_edge_length_comes_from_contour() -> None:
     result = extract_edges(_tree())
     assert result["edge_count"] == 1
     assert result["total_m"] == 0.1
+
+
+def test_edge_code_gives_thickness_and_width() -> None:
+    assert edge_geometry("Кромка K04x19-S1") == (0.4, 19.0)
+    assert edge_geometry("Кромка K04x43-S/ST") == (0.4, 43.0)
 
 
 def test_hardware_separates_components_and_modules() -> None:

@@ -1561,752 +1561,752 @@
     {
       "panel": "ШН Бок лв",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 704.0000000000001
     },
     {
       "panel": "ШН Бок лв",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 704
     },
     {
       "panel": "ШН Бок пр",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 704.0000000000001
     },
     {
       "panel": "ШН Бок пр",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 704
     },
     {
       "panel": "ШН Дно накл",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 599.9999999999999
     },
     {
       "panel": "ШН Дно накл",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 520
     },
     {
       "panel": "ШН Дно накл",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 519.9999999999999
     },
     {
       "panel": "ШН Дно накл",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 599.9999999999999
     },
     {
       "panel": "ШН Планка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 567.9999999999998
     },
     {
       "panel": "ШН Планка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 567.9999999999999
     },
     {
       "panel": "ШН Планка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 567.9999999999998
     },
     {
       "panel": "ШН Планка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 567.9999999999999
     },
     {
       "panel": "ШН Планка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 567.9999999999997
     },
     {
       "panel": "ШН Планка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 567.9999999999999
     },
     {
       "panel": "ШН Дверь лв",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 717.0000000000003
     },
     {
       "panel": "ШН Дверь лв",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 596.9999999999927
     },
     {
       "panel": "ШН Дверь лв",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 717.0000000000003
     },
     {
       "panel": "ШН Дверь лв",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 596.9999999999928
     },
     {
       "panel": "Столешница",
       "material": "Кромка в ТОН\rK04x43-S/ST",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 43.0,
       "sign": "Кр в ТОН",
       "length_mm": 600
     },
     {
       "panel": "Столешница",
       "material": "Кромка в ТОН\rK04x43-S/ST",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 43.0,
       "sign": "Кр в ТОН",
       "length_mm": 599.9999999999999
     },
     {
       "panel": "ШН Цоколь",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 599.9999999999999
     },
     {
       "panel": "ШН Цоколь",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 100.00000000000007
     },
     {
       "panel": "ШН Цоколь",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 599.9999999999998
     },
     {
       "panel": "ШН Цоколь",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 100.00000000000003
     },
     {
       "panel": "ШН Бок лв",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 704.0000000000001
     },
     {
       "panel": "ШН Бок пр",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 704.0000000000001
     },
     {
       "panel": "ШН Дно накл",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 599.9999999999999
     },
     {
       "panel": "ШН Дно накл",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 520
     },
     {
       "panel": "ШН Дно накл",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 519.9999999999999
     },
     {
       "panel": "ШН Планка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 567.9999999999997
     },
     {
       "panel": "ШН Планка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 567.9999999999997
     },
     {
       "panel": "ШН Полка",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 500
     },
     {
       "panel": "ШН Полка",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 565.9999999999955
     },
     {
       "panel": "ШН Полка",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 500
     },
     {
       "panel": "ШН Полка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 565.9999999999956
     },
     {
       "panel": "ШН Фасад ящика",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 597
     },
     {
       "panel": "ШН Фасад ящика",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 176.99999999999997
     },
     {
       "panel": "ШН Фасад ящика",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 597
     },
     {
       "panel": "ШН Фасад ящика",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 177
     },
     {
       "panel": "ШН Дверь лв",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 537.0000194256811
     },
     {
       "panel": "ШН Дверь лв",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 596.9999999999927
     },
     {
       "panel": "ШН Дверь лв",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 537.0000194256811
     },
     {
       "panel": "ШН Дверь лв",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 596.9999999999927
     },
     {
       "panel": "Столешница",
       "material": "Кромка в ТОН\rK04x43-S/ST",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 43.0,
       "sign": "Кр в ТОН",
       "length_mm": 600
     },
     {
       "panel": "Столешница",
       "material": "Кромка в ТОН\rK04x43-S/ST",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 43.0,
       "sign": "Кр в ТОН",
       "length_mm": 599.9999999999999
     },
     {
       "panel": "ШН Цоколь",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 599.9999999999999
     },
     {
       "panel": "ШН Цоколь",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 100.00000000000007
     },
     {
       "panel": "ШН Цоколь",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 599.9999999999998
     },
     {
       "panel": "ШН Цоколь",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 100.00000000000003
     },
     {
       "panel": "ШП Бок лв",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 549.9999999999997
     },
     {
       "panel": "ШП Бок лв",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 2064.000000000001
     },
     {
       "panel": "ШП Бок лв",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 2064.000000000001
     },
     {
       "panel": "ШП Бок пр",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 549.9999999999997
     },
     {
       "panel": "ШП Бок пр",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 2064.000000000001
     },
     {
       "panel": "ШП Бок пр",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 2064.000000000001
     },
     {
       "panel": "ШП Стяжка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 568
     },
     {
       "panel": "ШП Стяжка",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 568
     },
     {
       "panel": "ШП Стяжка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 568
     },
     {
       "panel": "ШП Стяжка",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 568
     },
     {
       "panel": "ШП Стяжка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 568
     },
     {
       "panel": "ШП Стяжка",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 568
     },
     {
       "panel": "ШП Дно накл",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 600
     },
     {
       "panel": "ШП Дно накл",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 549.9999999999998
     },
     {
       "panel": "ШП Дно накл",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 50
     },
     {
       "panel": "ШП Дно накл",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 50
     },
     {
       "panel": "ШП Дно накл",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 549.9999999999998
     },
     {
       "panel": "ШП Дно накл",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 50
     },
     {
       "panel": "ШП Дно накл",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 500
     },
     {
       "panel": "ШП Дно накл",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 50
     },
     {
       "panel": "ШВ Стяжка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 568.0000011979993
     },
     {
       "panel": "ШП Полка",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 463.9999999999999
     },
     {
       "panel": "ШП Полка",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 566.0000011979992
     },
     {
       "panel": "ШП Полка",
       "material": "Кромка КОРПУС скрытая\rK04x19-S2",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 2",
       "length_mm": 463.99999999999983
     },
     {
       "panel": "ШП Полка",
       "material": "Кромка КОРПУС лицевая\rK04x19-S1",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр КОРПУС 1",
       "length_mm": 566.0000011979992
     },
     {
       "panel": "ШП Барная",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 356.99999999999955
     },
     {
       "panel": "ШП Барная",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 597.0000011980701
     },
     {
       "panel": "ШП Барная",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 356.99999999999955
     },
     {
       "panel": "ШП Барная",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 597.0000011980701
     },
     {
       "panel": "ШП Барная",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 396.99999999999955
     },
     {
       "panel": "ШП Барная",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 597.0000000000108
     },
     {
       "panel": "ШП Барная",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 396.99999999999955
     },
     {
       "panel": "ШП Барная",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 597.0000000000108
     },
     {
       "panel": "ШП Дверь лв",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 717.0000000000006
     },
     {
       "panel": "ШП Дверь лв",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 296.99999999999267
     },
     {
       "panel": "ШП Дверь лв",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 717.0000000000006
     },
     {
       "panel": "ШП Дверь лв",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 296.9999999999927
     },
     {
       "panel": "ШП Дверь пр",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 717.0000000000006
     },
     {
       "panel": "ШП Дверь пр",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 296.99999999999267
     },
     {
       "panel": "ШП Дверь пр",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 717.0000000000006
     },
     {
       "panel": "ШП Дверь пр",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 296.9999999999927
     },
     {
       "panel": "ШН Цоколь",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 599.9999999999999
     },
     {
       "panel": "ШН Цоколь",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 100.00000000000007
     },
     {
       "panel": "ШН Цоколь",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 599.9999999999998
     },
     {
       "panel": "ШН Цоколь",
       "material": "Кромка ФАСАД\rK04x19-S/F",
-      "thickness": 0,
-      "width": -1,
+      "thickness": 0.4,
+      "width": 19.0,
       "sign": "Кр ФАСАД",
       "length_mm": 100.00000000000003
     }

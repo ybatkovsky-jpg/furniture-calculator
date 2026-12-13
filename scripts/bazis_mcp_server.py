@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 import uuid
@@ -79,6 +80,15 @@ HARDWARE_WORDS = (
 HINGE_COMPONENT_WORDS = ("плечо", "чашка", "ответная", "поворот", "планка")
 DRAWER_WORDS = ("ящик", "короб ящика")
 MODULE_PREFIXES = ("ШН", "ШП", "МК-")
+EDGE_CODE = re.compile(r"K(\d+)x(\d+)", re.IGNORECASE)
+
+
+def edge_geometry(material: str | None) -> tuple[float | None, float | None]:
+    match = EDGE_CODE.search(material or "")
+    if not match:
+        return None, None
+    raw_t, raw_w = match.groups()
+    return (int(raw_t) / 10 if len(raw_t) <= 2 else float(raw_t)), float(raw_w)
 
 
 def tree(path: Path) -> dict:
@@ -140,11 +150,14 @@ def extract_edges(result: dict) -> dict:
                 length = contour[elem].get("len")
             if length:
                 total += float(length)
+            thickness, width = edge_geometry(butt.get("material"))
             edges.append(
                 {
                     "panel": item.get("name"),
                     "material": butt.get("material"),
                     "length_mm": length,
+                    "thickness_mm": thickness,
+                    "width_mm": width,
                     "sign": butt.get("sign"),
                 }
             )

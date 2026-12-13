@@ -65,7 +65,7 @@ def main() -> int:
     if total_edge:
         lines.append({"item": "Кромка 0,4 мм", "qty": round(total_edge, 2), "unit": "м",
                       "price": edge, "amount": round(total_edge * edge, 2),
-                      "note": "K04x19/K04x43; ширина/свес не подтверждены"})
+                      "note": "K04x19/K04x43; ширина/толщина из кода, свес не подтверждён"})
     evro = sum(
         count for name, count in (tree.get("hardware") or {}).items()
         if "евровинт" in name.casefold()

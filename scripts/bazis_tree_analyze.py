@@ -3,8 +3,21 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from pathlib import Path
+
+EDGE_CODE = re.compile(r"K(\d+)x(\d+)", re.IGNORECASE)
+
+
+def edge_geometry(material: str | None) -> tuple[float | None, float | None]:
+    """K04x19 -> 0.4 x 19 мм; K04x43 -> 0.4 x 43 мм."""
+    match = EDGE_CODE.search(material or "")
+    if not match:
+        return None, None
+    raw_t, raw_w = match.groups()
+    thickness = int(raw_t) / 10 if len(raw_t) <= 2 else float(raw_t)
+    return thickness, float(raw_w)
 
 HARDWARE_WORDS = (
     "евровинт",
@@ -62,12 +75,13 @@ def main() -> int:
                 length = None
                 if isinstance(elem, int) and 0 <= elem < len(contour):
                     length = contour[elem].get("len")
+                edge_t, edge_w = edge_geometry(butt.get("material"))
                 edges.append(
                     {
                         "panel": name,
                         "material": butt.get("material"),
-                        "thickness": butt.get("thickness"),
-                        "width": butt.get("width"),
+                        "thickness": edge_t if edge_t is not None else butt.get("thickness"),
+                        "width": edge_w if edge_w is not None else butt.get("width"),
                         "sign": butt.get("sign"),
                         "length_mm": length,
                     }

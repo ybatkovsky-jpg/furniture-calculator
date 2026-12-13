@@ -38,7 +38,7 @@ def main() -> int:
                 "unit": "м",
                 "length_mm": edge.get("length_mm"),
                 "width_mm": edge.get("width"),
-                "thickness_mm": None,
+                "thickness_mm": edge.get("thickness"),
                 "material": clean(edge.get("material")),
                 "note": f"панель: {edge.get('panel')}",
             }

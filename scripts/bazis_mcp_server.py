@@ -68,6 +68,7 @@ _TOOL_ARGS = {
     "bazis_job_status": ["job_id"],
     "bazis_cancel_job": ["job_id"],
     "bazis_export_3d": ["path"],
+    "bazis_export_bom": ["path"],
     "bazis_get_panels": ["path"],
     "bazis_get_edgebanding": ["path"],
     "bazis_get_hardware": ["path"],
@@ -195,6 +196,25 @@ def extract_hardware(result: dict) -> dict:
     }
 
 
+def extract_bom(result: dict) -> dict:
+    panels = extract_panels(result)
+    edges = extract_edges(result)
+    hardware = extract_hardware(result)
+    profiles = panels["profiles"]
+    return {
+        "status": "PARTIAL",
+        "complete": False,
+        "panel_count": panels["panel_count"],
+        "profile_count": len(profiles),
+        "edge_count": edges["edge_count"],
+        "edge_total_m": edges["total_m"],
+        "hardware_types": hardware["types"],
+        "hinge_components": len(hardware["hinge_components"]),
+        "drawer_components": len(hardware["drawer_components"]),
+        "reason": "цены и количество фурнитуры не подтверждены",
+    }
+
+
 def _json(payload: object) -> str:
     return json.dumps(payload, ensure_ascii=False, indent=2)
 
@@ -288,9 +308,9 @@ def tools_call(name: str, args: dict) -> dict:
                 "load_model", "inspect_module", "insert_module",
                 "assemble", "save_model", "get_panels",
             ],
-            "partial": ["resize_module", "get_edgebanding", "get_hardware"],
+            "partial": ["resize_module", "get_edgebanding", "get_hardware", "export_bom"],
             "unsupported": [
-                "create_project", "export_bom", "export_3d",
+                "create_project", "export_3d",
             ],
             "notes": {
                 "resize_module": "ElasticResize масштабирует, не пересчитывает зависимости",
@@ -310,8 +330,17 @@ def tools_call(name: str, args: dict) -> dict:
         if not _allowed(path):
             return {"status": "error", "error": "path not allowed"}
         return submit({"operation": "load", "path": str(path)})
-    if name in {"bazis_create_project", "bazis_export_bom", "bazis_export_3d"}:
+    if name in {"bazis_create_project", "bazis_export_3d"}:
         return {"status": "NOT_IMPLEMENTED", "tool": name}
+    if name == "bazis_export_bom":
+        path_value = args.get("path")
+        if not path_value:
+            return {"status": "NOT_IMPLEMENTED", "tool": name,
+                    "error": "нужен path для дерева"}
+        result = tree(Path(str(path_value)))
+        if result.get("status") != "success":
+            return result
+        return extract_bom(result)
     if name in {"bazis_get_edgebanding", "bazis_get_hardware"}:
         path_value = args.get("path")
         if not path_value:

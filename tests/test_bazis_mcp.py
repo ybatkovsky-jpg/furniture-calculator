@@ -5,6 +5,7 @@ from __future__ import annotations
 from scripts.bazis_mcp_server import (
     TOOLS,
     edge_geometry,
+    extract_bom,
     extract_edges,
     extract_hardware,
     extract_panels,
@@ -96,3 +97,11 @@ def test_hardware_separates_components_and_modules() -> None:
     assert result["hardware"] == {"Петля накладная PS0": 1}
     assert result["hinge_components"] == {"Плечо петли": 1}
     assert result["drawer_components"] == {"Короб ящика": 1}
+
+
+def test_bom_is_explicitly_partial() -> None:
+    result = extract_bom(_tree())
+    assert result["status"] == "PARTIAL"
+    assert result["complete"] is False
+    assert result["panel_count"] == 1
+    assert result["edge_count"] == 1

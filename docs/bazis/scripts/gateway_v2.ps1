@@ -45,6 +45,16 @@ function Write-ErrorResult([string]$id, [string]$message) {
     [IO.File]::WriteAllText((Join-Path $root "outbox\$id.json"), $payload, [Text.UTF8Encoding]::new($false))
 }
 
+function Get-AsciiPath([string]$path) {
+    if ($path -notmatch '[^\x00-\x7F]') { return $path }
+    $tmp = Join-Path $root 'temp'
+    New-Item -ItemType Directory -Force $tmp | Out-Null
+    $dest = Join-Path $tmp ((Split-Path $path -Leaf) -replace '[^\x00-\x7F]', '_')
+    $dest = Join-Path $tmp ([guid]::NewGuid().ToString('N') + '_' + (Split-Path $dest -Leaf))
+    Copy-Item -LiteralPath $path -Destination $dest -Force
+    return $dest
+}
+
 function Recover-Processing {
     Get-ChildItem (Join-Path $root 'processing') -Filter '*.json' -ErrorAction SilentlyContinue | ForEach-Object {
         $target = Join-Path $root "errors\$($_.Name)"
@@ -76,6 +86,7 @@ function Build-Script([string]$id, $job) {
         $saveTo = [string]$job.save_to
         $delta = [double]$job.width_delta
         if (-not (Test-AllowedPath $source)) { throw "path not allowed: $source" }
+        $source = Get-AsciiPath $source
         if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
         $lines += 'LoadModel("' + $source.Replace('\','/') + '"); var ps=[]; Model.forEachPanel(function(p){ps.push(p);}); var pairs=[];'
         $lines += 'var doorCount=0; for(var di=0;di<ps.length;di++){ if(Math.abs(ps[di].ContourHeight-717)<1){doorCount++;} } var doorSeen=0;'
@@ -91,6 +102,7 @@ function Build-Script([string]$id, $job) {
         $saveTo = [string]$job.save_to
         $delta = [double]$job.width_delta
         if (-not (Test-AllowedPath $source)) { throw "path not allowed: $source" }
+        $source = Get-AsciiPath $source
         if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
         $lines += 'LoadModel("' + $source.Replace('\','/') + '"); var ps=[]; Model.forEachPanel(function(p){ps.push(p);});'
         $lines += 'var changed=[]; for(var i=0;i<ps.length;i++){ var p=ps[i]; if(i===0||i===1) continue; var w=p.ContourWidth, h=p.ContourHeight; var c=p.Contour; c.Fit(0,0,w+' + $delta + ',h); p.Build(); changed.push({i:i,name:String(p.Name),w:p.ContourWidth,h:p.ContourHeight,material:String(p.MaterialName),bt:p.Butts.Count}); }'
@@ -103,6 +115,7 @@ function Build-Script([string]$id, $job) {
         $th = [double]$job.height
         $td = [double]$job.depth
         if (-not (Test-AllowedPath $source)) { throw "path not allowed: $source" }
+        $source = Get-AsciiPath $source
         if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
         $block = 'Adapt_' + [guid]::NewGuid().ToString('N').Substring(0,8)
         $lines += 'var b=AddBlock("' + $block + '"); b.Load("' + $source.Replace('\','/') + '"); b.Build(); b.ElasticResize(NewVector(' + $tw + ',' + $th + ',' + $td + ')); b.Build(); Model.Add(b);'
@@ -116,6 +129,7 @@ function Build-Script([string]$id, $job) {
         $th = [double]$job.height
         $mat = [string]$job.material
         if (-not (Test-AllowedPath $source)) { throw "path not allowed: $source" }
+        $source = Get-AsciiPath $source
         if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
         if ($tw -lt 100 -or $tw -gt 2000 -or $th -lt 100 -or $th -gt 2400) { throw "target size out of range" }
         $lines += 'LoadModel("' + $source.Replace('\','/') + '"); result.adapted=null;'
@@ -127,6 +141,7 @@ function Build-Script([string]$id, $job) {
         $source = [string]$job.path
         $saveTo = [string]$job.save_to
         if (-not (Test-AllowedPath $source)) { throw "path not allowed: $source" }
+        $source = Get-AsciiPath $source
         if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
         $lines += 'LoadModel("' + $source.Replace('\','/') + '"); result.copied=[];'
         $lines += 'function clonePanels(o){ var t=null; try{t=o.Thickness;}catch(e){} if(t!==null&&t!==undefined){ try{ var c=AddCopy(o); result.copied.push({name:String(c.Name), material:String(c.MaterialName), bt:c.Butts.Count}); }catch(e){} return; } var n=0; try{n=o.Count||0;}catch(e){} for(var i=0;i<n;i++){ try{clonePanels(o.Objects[i]);}catch(e){} } }'
@@ -164,6 +179,7 @@ function Build-Script([string]$id, $job) {
         foreach ($m in @($job.modules)) {
             $path = [string]$m.path
             if (-not (Test-AllowedPath $path)) { throw "path not allowed: $path" }
+            $path = Get-AsciiPath $path
             $x = [double]$m.x
             $block = 'Job_' + [guid]::NewGuid().ToString('N').Substring(0,8)
             $lines += 'var b = AddBlock("' + $block + '");'
@@ -197,6 +213,7 @@ function Build-Script([string]$id, $job) {
     elseif ($operation -eq 'load') {
         $path = [string]$job.path
         if (-not (Test-AllowedPath $path)) { throw "path not allowed: $path" }
+        $path = Get-AsciiPath $path
         $lines += 'LoadModel("' + $path.Replace('\','/') + '"); result.loaded = true;'
     }
     elseif ($operation -eq 'batch_load') {
@@ -214,6 +231,7 @@ function Build-Script([string]$id, $job) {
         if ($job.path) {
             $treePath = [string]$job.path
             if (-not (Test-AllowedPath $treePath)) { throw "path not allowed: $treePath" }
+            $treePath = Get-AsciiPath $treePath
             $lines += 'LoadModel("' + $treePath.Replace('\','/') + '"); result.loaded = true;'
         }
         $lines += 'result.objects = [];'

@@ -51,17 +51,17 @@ def main() -> int:
         sheets = math.ceil(ldsp_area * 1.3 / sheet_area)
         lines.append({"item": "ЛДСП LAMARTY однотон", "qty": sheets, "unit": "лист",
                       "price": ldsp["unit_price"], "amount": round(sheets * ldsp["unit_price"], 2),
-                      "note": f"площадь {ldsp_area:.2f} м², запас 30 %"})
+                      "note": f"площадь {ldsp_area:.2f} м², запас 30 %; бренд LAMARTY принят условно"})
     if hdf.get("unit_price") and hdf_area:
         sheets = math.ceil(hdf_area * 1.3 / sheet_area)
         lines.append({"item": "ХДФ", "qty": sheets, "unit": "лист",
                       "price": hdf["unit_price"], "amount": round(sheets * hdf["unit_price"], 2),
-                      "note": f"площадь {hdf_area:.2f} м², запас 30 %"})
+                      "note": f"площадь {hdf_area:.2f} м², запас 30 %; ХДФ без бренда"})
     if facade.get("unit_price") and facade_area:
         lines.append({"item": "Фасады акриловые 18 мм матовые", "qty": round(facade_area, 2),
                       "unit": "м²", "price": facade["unit_price"],
                       "amount": round(facade_area * facade["unit_price"], 2),
-                      "note": "площадь фасадов, без запаса"})
+                      "note": "площадь фасадов; принята категория акрил 18 мм, тип не подтверждён"})
     total_edge = sum(float(edge.get("length_mm") or 0) for edge in tree.get("edges") or []) / 1000
     if total_edge and edge:
         lines.append({"item": "Кромка 0,4 мм", "qty": round(total_edge, 2), "unit": "м",
@@ -102,7 +102,7 @@ def main() -> int:
     }
     Path("docs/bazis/COST_PARTIAL.md").write_text(
         "# Частичная стоимость БАЗИС\n\n"
-        + "\n".join(f"- {line['item']}: {line['amount']} ₽" for line in lines)
+        + "\n".join(f"- {line['item']}: {line['amount']} ₽ — {line['note']}" for line in lines)
         + f"\n\nИтого известное: **{known} ₽**. "
         f"Несопоставлено позиций: **{len(missing)}**. "
         "Это не полная BOM и не клиентское КП.\n",

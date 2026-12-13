@@ -71,7 +71,21 @@ function Build-Script([string]$id, $job) {
         '}',
         'try {'
     )
-    if ($operation -eq 'clone') {
+    if ($operation -eq 'adapt') {
+        $source = [string]$job.path
+        $saveTo = [string]$job.save_to
+        $tw = [double]$job.width
+        $th = [double]$job.height
+        $mat = [string]$job.material
+        if (-not (Test-AllowedPath $source)) { throw "path not allowed: $source" }
+        if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
+        if ($tw -lt 100 -or $tw -gt 2000 -or $th -lt 100 -or $th -gt 2400) { throw "target size out of range" }
+        $lines += 'LoadModel("' + $source.Replace('\','/') + '"); result.adapted=null;'
+        $lines += 'function findPanel(o,mat){ var t=null; try{t=o.Thickness;}catch(e){} if(t!==null&&t!==undefined&&t>0){ if(!mat || String(o.MaterialName).indexOf(mat)>=0) return o; } var n=0; try{n=o.Count||0;}catch(e){} for(var i=0;i<n;i++){ try{ var r=findPanel(o.Objects[i],mat); if(r) return r; }catch(e){} } return null; }'
+        $lines += 'var src=findPanel(Model,"' + $mat + '"); if(src){ var c=AddCopy(src); var cc=c.Contour; cc.Fit(0,0,' + $tw + ',' + $th + '); c.Build(); result.adapted={name:String(c.Name), w:c.ContourWidth, h:c.ContourHeight, t:c.Thickness, material:String(c.MaterialName), bt:c.Butts.Count}; }'
+        $lines += 'SaveModel("' + $saveTo.Replace('\','/') + '"); result.saved=true;'
+    }
+    elseif ($operation -eq 'clone') {
         $source = [string]$job.path
         $saveTo = [string]$job.save_to
         if (-not (Test-AllowedPath $source)) { throw "path not allowed: $source" }

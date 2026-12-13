@@ -66,12 +66,22 @@ def main() -> int:
         lines.append({"item": "Кромка 0,4 мм", "qty": round(total_edge, 2), "unit": "м",
                       "price": edge, "amount": round(total_edge * edge, 2),
                       "note": "K04x19/K04x43; ширина/свес не подтверждены"})
+    evro = sum(
+        count for name, count in (tree.get("hardware") or {}).items()
+        if "евровинт" in name.casefold()
+    )
+    if evro:
+        lines.append({"item": "Конфирмат 7×50", "qty": evro, "unit": "шт",
+                      "price": 2.0, "amount": round(evro * 2.0, 2),
+                      "note": "Евровинт 7×50; количество по объектам требует подтверждения"})
     known = round(sum(line["amount"] for line in lines), 2)
     matched_categories = {"LDSP/16", "LDVP/04", "F/16"}
     for key, area in areas.items():
         if not any(token in key for token in matched_categories):
             missing.append({"material": key, "area_m2": round(area, 2)})
     for name, count in (tree.get("hardware") or {}).items():
+        if "евровинт" in name.casefold():
+            continue
         missing.append({"hardware": name, "objects": count})
     for name, count in (tree.get("hinge_components") or {}).items():
         missing.append({"hinge_component": name, "objects": count})

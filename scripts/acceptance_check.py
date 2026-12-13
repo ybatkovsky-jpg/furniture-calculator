@@ -346,6 +346,11 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         "source",
         "confirmed",
         "assumptions",
+        "status",
+        "template_version",
+        "rules",
+        "parts",
+        "relations",
     }
     reconstructed_entries = [
         item for item in library_modules if str(item.get("id", "")).startswith("rec:")

@@ -63,7 +63,22 @@
         "высота ящиков не подтверждена",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:corner_lower",
@@ -124,7 +139,22 @@
         "форма угла не подтверждена",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:corner_upper",
@@ -185,7 +215,22 @@
         "глубина угла не подтверждена",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:dishwasher_base",
@@ -246,7 +291,22 @@
         "полки убраны",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:drawer_unit",
@@ -307,7 +367,22 @@
         "высота ящиков не подтверждена",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:lower_door",
@@ -368,7 +443,22 @@
         "одна полка принята",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:lower_double",
@@ -429,7 +519,22 @@
         "одна полка принята",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:open_shelf",
@@ -490,7 +595,22 @@
         "задняя стенка не подтверждена",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:oven_base",
@@ -551,7 +671,22 @@
         "полки убраны",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:penal",
@@ -612,7 +747,22 @@
         "глубина 560 принята",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:sink_base",
@@ -673,7 +823,22 @@
         "полки убраны под мойку",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:upper_door",
@@ -734,7 +899,22 @@
         "одна полка принята",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:upper_lift",
@@ -795,7 +975,22 @@
         "глубина 320 принята",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:wall_cabinet",
@@ -856,7 +1051,22 @@
         "глубина 450 принята",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "tpl:wardrobe_hinged",
@@ -917,7 +1127,22 @@
         "штанга не подтверждена",
         "внутреннее наполнение не подтверждено производством"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "prim:sliding_section",
@@ -976,7 +1201,22 @@
       "assumptions": [
         "универсальный примитив требует подтверждения технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "prim:showcase",
@@ -1035,7 +1275,22 @@
       "assumptions": [
         "универсальный примитив требует подтверждения технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "prim:console",
@@ -1094,7 +1349,22 @@
       "assumptions": [
         "универсальный примитив требует подтверждения технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "prim:niche",
@@ -1153,7 +1423,22 @@
       "assumptions": [
         "универсальный примитив требует подтверждения технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": null,
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "prim:decorative_panel",
@@ -1212,7 +1497,22 @@
       "assumptions": [
         "универсальный примитив требует подтверждения технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": null,
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "prim:custom_section",
@@ -1271,7 +1571,22 @@
       "assumptions": [
         "универсальный примитив требует подтверждения технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": null,
+      "edge_thickness_mm": 0.8,
+      "status": "hypothesis"
     },
     {
       "id": "ref:single_cabinet",
@@ -1338,7 +1653,22 @@
       "source": "technological_reference:single_cabinet",
       "confirmed": true,
       "assumptions": [],
-      "needs_confirmation": false
+      "needs_confirmation": false,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "confirmed"
     },
     {
       "id": "ref:double_cabinet",
@@ -1405,7 +1735,22 @@
       "source": "technological_reference:double_cabinet",
       "confirmed": true,
       "assumptions": [],
-      "needs_confirmation": false
+      "needs_confirmation": false,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "confirmed"
     },
     {
       "id": "ref:drawer_unit",
@@ -1472,7 +1817,22 @@
       "source": "technological_reference:drawer_unit",
       "confirmed": true,
       "assumptions": [],
-      "needs_confirmation": false
+      "needs_confirmation": false,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "confirmed"
     },
     {
       "id": "ref:upper_cabinet",
@@ -1539,7 +1899,22 @@
       "source": "technological_reference:upper_cabinet",
       "confirmed": true,
       "assumptions": [],
-      "needs_confirmation": false
+      "needs_confirmation": false,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "confirmed"
     },
     {
       "id": "ref:wardrobe",
@@ -1606,7 +1981,22 @@
       "source": "technological_reference:wardrobe",
       "confirmed": true,
       "assumptions": [],
-      "needs_confirmation": false
+      "needs_confirmation": false,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "confirmed"
     },
     {
       "id": "ref:extra_narrow",
@@ -1673,7 +2063,22 @@
       "source": "technological_reference:extra_narrow",
       "confirmed": true,
       "assumptions": [],
-      "needs_confirmation": false
+      "needs_confirmation": false,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "confirmed"
     },
     {
       "id": "ref:extra_tall_double",
@@ -1740,7 +2145,22 @@
       "source": "technological_reference:extra_tall_double",
       "confirmed": true,
       "assumptions": [],
-      "needs_confirmation": false
+      "needs_confirmation": false,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "confirmed"
     },
     {
       "id": "ref:extra_drawer_wide",
@@ -1807,7 +2227,22 @@
       "source": "technological_reference:extra_drawer_wide",
       "confirmed": true,
       "assumptions": [],
-      "needs_confirmation": false
+      "needs_confirmation": false,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "confirmed"
     },
     {
       "id": "ref:extra_upper_wide",
@@ -1874,7 +2309,22 @@
       "source": "technological_reference:extra_upper_wide",
       "confirmed": true,
       "assumptions": [],
-      "needs_confirmation": false
+      "needs_confirmation": false,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "confirmed"
     },
     {
       "id": "ref:extra_wardrobe_rod",
@@ -1941,7 +2391,22 @@
       "source": "technological_reference:extra_wardrobe_rod",
       "confirmed": true,
       "assumptions": [],
-      "needs_confirmation": false
+      "needs_confirmation": false,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "confirmed"
     },
     {
       "id": "rec:01:740",
@@ -2007,7 +2472,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:02:500",
@@ -2073,7 +2553,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:03:500",
@@ -2139,7 +2634,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:04:570",
@@ -2205,7 +2715,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:05:600",
@@ -2271,7 +2796,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:06:600",
@@ -2337,7 +2877,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:07:600",
@@ -2403,7 +2958,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:08:560",
@@ -2469,7 +3039,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:09:560",
@@ -2535,7 +3120,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:10:600",
@@ -2601,7 +3201,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:11:570",
@@ -2667,7 +3282,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:12:570",
@@ -2733,7 +3363,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:13:580",
@@ -2799,7 +3444,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:14:560",
@@ -2865,7 +3525,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     },
     {
       "id": "rec:15:560",
@@ -2931,7 +3606,22 @@
         "ширина 600 принята",
         "требуется подтверждение технолога"
       ],
-      "needs_confirmation": true
+      "needs_confirmation": true,
+      "parts": [],
+      "coordinates": null,
+      "relations": [],
+      "connections": [],
+      "joining": null,
+      "image": null,
+      "template_version": "2026-12-13",
+      "rules": {
+        "roof": "between_sides",
+        "bottom": "between_sides",
+        "sides": "full_height"
+      },
+      "back": "ХДФ",
+      "edge_thickness_mm": 0.8,
+      "status": "reconstructed"
     }
   ]
 }

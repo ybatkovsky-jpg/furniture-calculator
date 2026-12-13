@@ -224,6 +224,33 @@ def main() -> int:
             )
             reconstructed += 1
 
+    for item in modules:
+        item.setdefault("parts", [])
+        item.setdefault("coordinates", None)
+        item.setdefault("relations", [])
+        item.setdefault("connections", [])
+        item.setdefault("joining", None)
+        item.setdefault("image", None)
+        item.setdefault("template_version", "2026-12-13")
+        item.setdefault(
+            "rules",
+            {
+                "roof": (item.get("construction") or {}).get("top_mode"),
+                "bottom": (item.get("construction") or {}).get("top_mode"),
+                "sides": "full_height",
+            },
+        )
+        item.setdefault("back", item.get("back_wall"))
+        item.setdefault("edge_thickness_mm", 0.8)
+        item.setdefault(
+            "status",
+            "confirmed"
+            if item.get("confirmed")
+            else "reconstructed"
+            if item.get("category") == "reconstructed"
+            else "hypothesis",
+        )
+
     payload = {
         "version": "2026-12-13",
         "count": len(modules),

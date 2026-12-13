@@ -1,0 +1,52 @@
+[
+  {
+    "name": "cabinet_600x720x500_s2_f2",
+    "panels": 9,
+    "doors": 2,
+    "shelves": 2,
+    "edge_m": 7.79,
+    "hinges": 4,
+    "handles": 2,
+    "shelf_supports": 8
+  },
+  {
+    "name": "cabinet_800x720x500_s3_f2",
+    "panels": 10,
+    "doors": 2,
+    "shelves": 3,
+    "edge_m": 9.76,
+    "hinges": 4,
+    "handles": 2,
+    "shelf_supports": 12
+  },
+  {
+    "name": "cabinet_800x820x550_s2_f1",
+    "panels": 8,
+    "doors": 1,
+    "shelves": 2,
+    "edge_m": 7.95,
+    "hinges": 2,
+    "handles": 1,
+    "shelf_supports": 8
+  },
+  {
+    "name": "cabinet_900x720x500_s4_f3",
+    "panels": 12,
+    "doors": 3,
+    "shelves": 4,
+    "edge_m": 12.77,
+    "hinges": 6,
+    "handles": 3,
+    "shelf_supports": 16
+  },
+  {
+    "name": "cabinet_900x900x600_s5_f4",
+    "panels": 14,
+    "doors": 4,
+    "shelves": 5,
+    "edge_m": 16.88,
+    "hinges": 8,
+    "handles": 4,
+    "shelf_supports": 20
+  }
+]

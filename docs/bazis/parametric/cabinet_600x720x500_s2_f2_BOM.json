@@ -1,0 +1,203 @@
+{
+  "parameters": {
+    "width": 600,
+    "height": 720,
+    "depth": 500,
+    "shelves": 2,
+    "doors": 2
+  },
+  "rows": [
+    {
+      "kind": "PANEL",
+      "name": "panel_1",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 500,
+      "width_mm": 720,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_2",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 500,
+      "width_mm": 720,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_3",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 568,
+      "width_mm": 500,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_4",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 568,
+      "width_mm": 500,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_5",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 568,
+      "width_mm": 500,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_6",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 568,
+      "width_mm": 500,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_7",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 600,
+      "width_mm": 720,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_8",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 300,
+      "width_mm": 720,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_9",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 300,
+      "width_mm": 720,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 720.0,
+      "rule": "передняя кромка корпуса"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 720.0,
+      "rule": "передняя кромка корпуса"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 568.0,
+      "rule": "передняя кромка корпуса"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 568.0,
+      "rule": "передняя кромка корпуса"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 568.0,
+      "rule": "передняя кромка корпуса"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 568.0,
+      "rule": "передняя кромка корпуса"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 2040.0,
+      "rule": "периметр фасада"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 2040.0,
+      "rule": "периметр фасада"
+    },
+    {
+      "kind": "HARDWARE",
+      "name": "Петля",
+      "qty": 4,
+      "unit": "шт",
+      "rule": "2 на фасад"
+    },
+    {
+      "kind": "HARDWARE",
+      "name": "Ручка",
+      "qty": 2,
+      "unit": "шт",
+      "rule": "1 на фасад"
+    },
+    {
+      "kind": "HARDWARE",
+      "name": "Полкодержатель",
+      "qty": 8,
+      "unit": "шт",
+      "rule": "4 на полку"
+    },
+    {
+      "kind": "HARDWARE",
+      "name": "Конфирмат",
+      "qty": 16,
+      "unit": "шт",
+      "rule": "предварительно"
+    }
+  ],
+  "rules": "предварительные"
+}

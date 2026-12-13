@@ -51,13 +51,20 @@ def main() -> int:
             cell.fill = fill
 
     variants = wb.create_sheet("Параметрика")
-    variants.append(["Вариант", "W", "H", "D", "Полки", "Фасады", "Панелей", "Файл модели"])
+    variants.append(["Вариант", "W", "H", "D", "Полки", "Фасады", "Панелей",
+                     "Кромка, м", "Петли", "Ручки", "Полкодержатели", "Файл модели"])
+    bom_path = ROOT / "parametric" / "BOM_SUMMARY.json"
+    bom = {row["name"]: row for row in json.loads(bom_path.read_text(encoding="utf-8"))} if bom_path.exists() else {}
     for path in sorted((ROOT / "parametric").glob("*.json")):
+        if path.name.endswith("_BOM.json") or path.name == "BOM_SUMMARY.json":
+            continue
         data = json.loads(path.read_text(encoding="utf-8"))
         p = data.get("parameters") or {}
+        extra = bom.get(path.stem, {})
         variants.append([data.get("name"), p.get("width"), p.get("height"), p.get("depth"),
                          p.get("shelves"), p.get("doors"), data.get("panel_count"),
-                         f"parametric/models/{path.stem}.b3d"])
+                         extra.get("edge_m"), extra.get("hinges"), extra.get("handles"),
+                         extra.get("shelf_supports"), f"parametric/models/{path.stem}.b3d"])
     for cell in variants[1]:
         cell.font = Font(bold=True)
 

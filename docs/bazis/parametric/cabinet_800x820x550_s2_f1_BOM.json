@@ -1,0 +1,184 @@
+{
+  "parameters": {
+    "width": 800,
+    "height": 820,
+    "depth": 550,
+    "shelves": 2,
+    "doors": 1
+  },
+  "rows": [
+    {
+      "kind": "PANEL",
+      "name": "panel_1",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 550,
+      "width_mm": 820,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_2",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 550,
+      "width_mm": 820,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_3",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 768,
+      "width_mm": 550,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_4",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 768,
+      "width_mm": 550,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_5",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 768,
+      "width_mm": 550,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_6",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 768,
+      "width_mm": 550,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_7",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 800,
+      "width_mm": 820,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "PANEL",
+      "name": "panel_8",
+      "qty": 1,
+      "unit": "шт",
+      "length_mm": 800,
+      "width_mm": 820,
+      "thickness_mm": 16,
+      "material": "ДСП бук",
+      "rule": "геометрия"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 820.0,
+      "rule": "передняя кромка корпуса"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 820.0,
+      "rule": "передняя кромка корпуса"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 768.0,
+      "rule": "передняя кромка корпуса"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 768.0,
+      "rule": "передняя кромка корпуса"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 768.0,
+      "rule": "передняя кромка корпуса"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 768.0,
+      "rule": "передняя кромка корпуса"
+    },
+    {
+      "kind": "EDGE",
+      "name": "K04x19",
+      "qty": 1,
+      "unit": "м",
+      "length_mm": 3240.0,
+      "rule": "периметр фасада"
+    },
+    {
+      "kind": "HARDWARE",
+      "name": "Петля",
+      "qty": 2,
+      "unit": "шт",
+      "rule": "2 на фасад"
+    },
+    {
+      "kind": "HARDWARE",
+      "name": "Ручка",
+      "qty": 1,
+      "unit": "шт",
+      "rule": "1 на фасад"
+    },
+    {
+      "kind": "HARDWARE",
+      "name": "Полкодержатель",
+      "qty": 8,
+      "unit": "шт",
+      "rule": "4 на полку"
+    },
+    {
+      "kind": "HARDWARE",
+      "name": "Конфирмат",
+      "qty": 16,
+      "unit": "шт",
+      "rule": "предварительно"
+    }
+  ],
+  "rules": "предварительные"
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from datetime import datetime
 from pathlib import Path
 
@@ -44,7 +45,9 @@ def _dataset(tmp_path):
     folder = root / "client_alpha" / "kitchen"
     folder.mkdir(parents=True)
     _workbook(folder / "Расчёт.xlsx")
-    _workbook(folder / "Расчёт (1).xlsx")  # ревизия/дубль
+    # Точная копия: два независимых save() дают разные ZIP-таймстампы и
+    # иногда разный sha256, из-за чего тест дублей был плавающим.
+    shutil.copyfile(folder / "Расчёт.xlsx", folder / "Расчёт (1).xlsx")
     (folder / "details.txt").write_text(
         "Боковина\t560\t820\t16\t2\tЛДСП\nПолка\t536\t800\t16\t1\tЛДСП\n",
         encoding="utf-8",

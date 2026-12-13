@@ -1008,6 +1008,7 @@ class GeminiImageAnalyzer:
             (modules, zone_type, materials, confidence[, meta])
         """
         # Переспрос с уточнением — отдельная версия промпта (и отдельный кэш).
+        self._kind_correction = False
         prompt_text = UNIFIED_PROMPT_V2
         if hint:
             prompt_text = f"{UNIFIED_PROMPT_V2}\n\nУТОЧНЕНИЕ: {hint}"
@@ -1200,6 +1201,18 @@ class GeminiImageAnalyzer:
                 logger.info(
                     f"📏 Масштаб: {len(scaled_facades)} дверей с вычисленными размерами"
                 )
+                from app.services.facade_classification import correct_missing_doors
+
+                corrected_doors = correct_missing_doors(
+                    scaled_facades, int(data.get("door_count") or 0)
+                )
+                self._kind_correction = corrected_doors > 0
+                if corrected_doors:
+                    logger.warning(
+                        "kind-коррекция: %s фасадов переклассифицированы в двери "
+                        "по door_count модели",
+                        corrected_doors,
+                    )
                 # Многоракурсный лист: оставляем одну проекцию, иначе ширины
                 # складываются из разных видов и покрытие уходит за 110 %.
                 scaled_facades, projection = select_main_projection(
@@ -1257,6 +1270,10 @@ class GeminiImageAnalyzer:
                 module.template_key = key
                 module.construction = construction
                 module.assumptions = assumptions
+                if getattr(self, "_kind_correction", False):
+                    module.assumptions.append(
+                        "двери восстановлены по door_count модели — проверить"
+                    )
                 module.needs_confirmation = True
                 from app.services.module_matcher import apply_best
 

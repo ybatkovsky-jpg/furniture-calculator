@@ -208,6 +208,26 @@ def test_joint_nesting_does_not_round_each_module():
     )
 
 
+def test_led_power_supply_is_shared_between_modules():
+    materials, hardware = _prices()
+    module = {
+        "type": "lower_base", "width": 1200, "depth": 560, "height": 720,
+        "facades": {"count": 2}, "drawers": {"count": 0},
+    }
+    result = calculate_full_cost(
+        [module, dict(module)],
+        materials,
+        hardware,
+        [],
+        zone_type="Кухня",
+        options={"led": True},
+        price_book={"led_strip": 1820, "led_power": 1171, "led_sensor": 1555},
+    )
+    power = [line.quantity for line in result.lines if line.name == "Блок питания LED"]
+    assert power == [1.0]
+    assert result.led_strip_m > 0
+
+
 def test_manual_drawers_get_handles_without_hinges():
     """Ручная схема: filling="drawers", quantity=3 — ящики без дверей.
 

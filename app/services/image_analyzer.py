@@ -1388,6 +1388,14 @@ class GeminiImageAnalyzer:
             if module.type not in {"upper_base"}
         ]
         dimension_chain_gap = chain_gap(float(total_width_mm or 0), segment_widths)
+        if (
+            dimension_chain_gap is not None
+            and float(total_width_mm or 0) > 0
+            and dimension_chain_gap > max(200.0, float(total_width_mm) * 0.05)
+        ):
+            flags.append(
+                f"размерная цепочка не сходится на {dimension_chain_gap:.0f} мм"
+            )
         if modules and share < 0.8:
             flags.append(
                 f"полный bbox у {share:.0%} модулей — координаты y/h не подтверждены"

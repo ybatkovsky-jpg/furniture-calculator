@@ -158,6 +158,7 @@ def test_critical_coverage_sets_critical_flag() -> None:
     meta = analyzer._build_meta([module], 1800, {}, "Кухня")
     assert meta["critical"] is True
     assert meta["quality_score"] <= 0.5
+    assert any("цепочка" in flag for flag in meta["quality_flags"])
 
 
 def test_template_selection_matches_filling() -> None:

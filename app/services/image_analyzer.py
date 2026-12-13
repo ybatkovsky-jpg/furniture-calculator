@@ -1361,6 +1361,14 @@ class GeminiImageAnalyzer:
         )
         share = round(complete / len(modules), 3) if modules else 0.0
         flags = list(quality.flags)
+        from app.services.dimension_chain import chain_gap
+
+        segment_widths = [
+            float(module.width or 0) * max(1, int(module.quantity or 1))
+            for module in modules
+            if module.type not in {"upper_base"}
+        ]
+        dimension_chain_gap = chain_gap(float(total_width_mm or 0), segment_widths)
         if modules and share < 0.8:
             flags.append(
                 f"полный bbox у {share:.0%} модулей — координаты y/h не подтверждены"
@@ -1375,6 +1383,7 @@ class GeminiImageAnalyzer:
             "quality_score": quality.score,
             "quality_flags": flags,
             "bbox_complete_share": share,
+            "dimension_chain_gap_mm": dimension_chain_gap,
             "coverage": quality.coverage,
             "doors_per_m": quality.doors_per_m,
             "projection": dict(getattr(self, "_projection", {}) or {}),

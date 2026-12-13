@@ -187,6 +187,27 @@ def test_manual_doors_do_not_multiply_carcass():
     assert one.hardware_calc.hinges_total == 4
 
 
+def test_joint_nesting_does_not_round_each_module():
+    materials, hardware = _prices()
+    lower = {
+        "type": "lower_base", "width": 600, "depth": 560, "height": 720,
+        "facades": {"count": 1}, "drawers": {"count": 0},
+    }
+    upper = {
+        "type": "upper_base", "width": 800, "depth": 320, "height": 600,
+        "facades": {"count": 2}, "drawers": {"count": 0},
+    }
+    combined = calculate_full_cost([lower, upper], materials, hardware, [])
+    first = calculate_full_cost([lower], materials, hardware, [])
+    second = calculate_full_cost([upper], materials, hardware, [])
+    assert combined.sheets_calc.total_sheets <= (
+        first.sheets_calc.total_sheets + second.sheets_calc.total_sheets
+    )
+    assert len(combined.nesting.layouts) <= (
+        len(first.nesting.layouts) + len(second.nesting.layouts)
+    )
+
+
 def test_manual_drawers_get_handles_without_hinges():
     """Ручная схема: filling="drawers", quantity=3 — ящики без дверей.
 

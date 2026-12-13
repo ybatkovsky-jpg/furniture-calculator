@@ -181,10 +181,12 @@ function Build-Script([string]$id, $job) {
             if (-not (Test-AllowedPath $path)) { throw "path not allowed: $path" }
             $path = Get-AsciiPath $path
             $x = [double]$m.x
+            $y = if ($null -ne $m.y) { [double]$m.y } else { 0 }
+            $z = if ($null -ne $m.z) { [double]$m.z } else { 0 }
             $block = 'Job_' + [guid]::NewGuid().ToString('N').Substring(0,8)
             $lines += 'var b = AddBlock("' + $block + '");'
             $lines += 'b.Load("' + $path.Replace('\','/') + '"); b.Build();'
-            $lines += 'b.TranslateGCS(NewVector(' + $x + ',0,0)); Model.Add(b);'
+            $lines += 'b.TranslateGCS(NewVector(' + $x + ',' + $y + ',' + $z + ')); Model.Add(b);'
             $lines += 'var mp = []; collect(b, mp); result.modules.push({id:"' + $block + '",count:mp.length,panels:mp});'
         }
         $saveTo = [string]$job.save_to

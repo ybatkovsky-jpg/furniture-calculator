@@ -89,6 +89,11 @@ def main() -> int:
         )
         book_cost = book_costs.get((record["project"], record["sheet"])) or 0.0
         coverage = round(manager / book_cost, 3) if book_cost else None
+        ldsp_derived = float(components.get("ldsp_sheets") or 0)
+        ldsp_manager = float(quantities.get("ldsp") or 0)
+        ldsp_ratio = (
+            round(ldsp_manager / ldsp_derived, 3) if ldsp_derived else None
+        )
         completed.append(
             {
                 "project": record["project"],
@@ -99,6 +104,7 @@ def main() -> int:
                 "full_cost": round(full, 2),
                 "manager_cost": round(manager, 2),
                 "coverage": coverage,
+                "ldsp_ratio": ldsp_ratio,
                 "derived_ratio": derived_ratio,
                 "edge_topup": round(edge_topup, 2),
                 "error": round(error, 4),
@@ -113,6 +119,8 @@ def main() -> int:
         and 0.7 <= item["coverage"] <= 1.3
         and item.get("derived_ratio") is not None
         and item["derived_ratio"] <= 1.2
+        and item.get("ldsp_ratio") is not None
+        and item["ldsp_ratio"] >= 0.7
     ]
     valid_errors = [item["error"] for item in valid]
     errors = [item["error"] for item in completed]

@@ -142,7 +142,7 @@ def main() -> int:
         elif "профиль" in low:
             price = 3550.0
         if qty > 0:
-            hardware_lines.append({"name": name, "qty": qty, "price": price, "amount": qty * price})
+            hardware_lines.append({"name": name, "qty": qty, "price": price or None, "amount": qty * price, "missing": price <= 0})
     hardware_cost = sum(item["amount"] for item in hardware_lines)
     cost = calculate_cost(material_cost=material_cost, edge_cost=edge_cost,
                           facade_cost=facade_cost, hardware_cost=hardware_cost)
@@ -156,6 +156,8 @@ def main() -> int:
         "edge_m": round(total_edge_m, 2), "edge08_m": round(edge08_m, 2), "edge04_m": round(edge04_m, 2), "facade_m2": round(facade_area, 3),
         "material_cost": round(material_cost, 2), "facade_cost": round(facade_cost, 2),
         "edge_cost": round(edge_cost, 2), "hardware_cost": round(hardware_cost, 2),
+        "hardware_lines": hardware_lines,
+        "hardware_missing": [x for x in hardware_lines if x["missing"]],
         "cost35": asdict(cost),
         "cost_price": cost.cost_price, "subtotal": cost.subtotal,
         "final_cash": cost.final_cash, "final_noncash": cost.final_noncash,

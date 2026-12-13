@@ -7,19 +7,20 @@ from collections import Counter
 from pathlib import Path
 
 HARDWARE_WORDS = (
-    "петл",
+    "евровинт",
+    "саморез",
+    "петля",
+    "ручк",
+    "опора",
+    "газлифт",
     "направляющ",
     "tandembox",
     "legrabox",
     "movento",
-    "ящик",
-    "ручк",
-    "саморез",
-    "евровинт",
-    "креп",
-    "опора",
-    "профиль",
 )
+HINGE_COMPONENT_WORDS = ("плечо", "чашка", "ответная", "поворот", "планка")
+DRAWER_WORDS = ("ящик", "короб ящика")
+MODULE_PREFIXES = ("ШН", "ШП", "МК-")
 NON_SHEET_MATERIALS = ("хром", "чёрный", "черный", "металл")
 
 
@@ -32,6 +33,9 @@ def main() -> int:
     panels = []
     edges = []
     hardware = Counter()
+    hinge_components = Counter()
+    drawer_components = Counter()
+    modules = Counter()
     profiles = []
     for item in objects:
         name = str(item.get("name") or "")
@@ -74,7 +78,13 @@ def main() -> int:
                  "material": material}
             )
         low = name.casefold()
-        if any(word in low for word in HARDWARE_WORDS):
+        if name.startswith(MODULE_PREFIXES):
+            modules[name] += 1
+        elif any(word in low for word in HINGE_COMPONENT_WORDS) and "петл" in low:
+            hinge_components[name] += 1
+        elif any(word in low for word in DRAWER_WORDS):
+            drawer_components[name] += 1
+        elif any(word in low for word in HARDWARE_WORDS):
             hardware[name] += 1
     payload = {
         "version": "2026-12-13",
@@ -88,9 +98,12 @@ def main() -> int:
         ),
         "profiles": profiles,
         "hardware": dict(hardware.most_common()),
+        "hinge_components": dict(hinge_components.most_common()),
+        "drawer_components": dict(drawer_components.most_common()),
+        "modules": dict(modules.most_common()),
         "notes": [
             "Длина кромки берётся из ObjLength элемента контура, если ElemIndex валиден.",
-            "Фурнитура найдена по именам объектов, количество требует подтверждения.",
+            "Фурнитура отделена от компонентов петель и деталей ящиков; количество требует подтверждения.",
         ],
     }
     Path("docs/bazis/tree_spec.json").write_text(

@@ -66,30 +66,6 @@
       "objects": 14
     },
     {
-      "hardware": "Плечо петли",
-      "objects": 12
-    },
-    {
-      "hardware": "Чашка петли",
-      "objects": 12
-    },
-    {
-      "hardware": "Петля накладная, ответная планка",
-      "objects": 10
-    },
-    {
-      "hardware": "Петля накладная, плечо петли",
-      "objects": 10
-    },
-    {
-      "hardware": "Петля накладная, поворот",
-      "objects": 10
-    },
-    {
-      "hardware": "Петля накладная, чашка петли",
-      "objects": 10
-    },
-    {
       "hardware": "Ручка-скоба 96мм",
       "objects": 7
     },
@@ -98,7 +74,15 @@
       "objects": 5
     },
     {
+      "hardware": "Газлифт лв\rGLL",
+      "objects": 4
+    },
+    {
       "hardware": "Опора",
+      "objects": 4
+    },
+    {
+      "hardware": "Газлифт пр\rGLR",
       "objects": 4
     },
     {
@@ -106,19 +90,7 @@
       "objects": 4
     },
     {
-      "hardware": "Ящик Н180х120х500",
-      "objects": 3
-    },
-    {
-      "hardware": "Короб ящика Н120",
-      "objects": 3
-    },
-    {
-      "hardware": "ШН Фасад 16мм, 1Д-ФН лв, ручка верх ¦",
-      "objects": 2
-    },
-    {
-      "hardware": "ШП Фасад 16мм, 1Б-ФН, ручка низ -",
+      "hardware": "ШВ Газлифты-А",
       "objects": 2
     },
     {
@@ -126,99 +98,183 @@
       "objects": 2
     },
     {
+      "hardware": "Газлифт лв, вращение",
+      "objects": 2
+    },
+    {
+      "hardware": "Газлифт лв, подъем",
+      "objects": 2
+    },
+    {
+      "hardware": "Газлифт лв, поворот",
+      "objects": 2
+    },
+    {
       "hardware": "Газлифт пр, опора",
       "objects": 2
     },
     {
-      "hardware": "Петля полунакладная, ответная планка",
+      "hardware": "Газлифт пр, вращение",
       "objects": 2
     },
     {
-      "hardware": "Петля полунакладная, плечо петли",
+      "hardware": "Газлифт пр, подъем",
       "objects": 2
     },
     {
-      "hardware": "Петля полунакладная, поворот",
+      "hardware": "Газлифт пр, поворот",
       "objects": 2
-    },
-    {
-      "hardware": "Петля полунакладная, чашка петли",
-      "objects": 2
-    },
-    {
-      "hardware": "ШН720х550х600-СН-Ящики-1Д-1ящ-лв",
-      "objects": 1
-    },
-    {
-      "hardware": "Ящик Н180х120х250",
-      "objects": 1
-    },
-    {
-      "hardware": "Ящик Н180х120х270",
-      "objects": 1
-    },
-    {
-      "hardware": "Ящик Н180х120х300",
-      "objects": 1
-    },
-    {
-      "hardware": "Ящик Н180х120х350",
-      "objects": 1
-    },
-    {
-      "hardware": "Ящик Н180х120х400",
-      "objects": 1
-    },
-    {
-      "hardware": "Ящик Н180х120х450",
-      "objects": 1
-    },
-    {
-      "hardware": "Короб ящика х500",
-      "objects": 1
-    },
-    {
-      "hardware": "Короб ящика H120",
-      "objects": 1
-    },
-    {
-      "hardware": "Короб ящика Н120\rKB/120",
-      "objects": 1
-    },
-    {
-      "hardware": "ШН Фасад ящика ПВ х500",
-      "objects": 1
-    },
-    {
-      "hardware": "ШН Фасад ящика 16мм, ФН, ручка-0",
-      "objects": 1
-    },
-    {
-      "hardware": "ШН Фасад ящика 16мм, накладной -3-3",
-      "objects": 1
-    },
-    {
-      "hardware": "ШН Фасад ящика",
-      "objects": 1
     },
     {
       "hardware": "Петля полунакладная х100А салон",
       "objects": 1
     },
     {
-      "hardware": "ШП Фасад 16мм, 1Д-ФН лв, ручка верх ¦",
+      "hinge_component": "Плечо петли",
+      "objects": 12
+    },
+    {
+      "hinge_component": "Чашка петли",
+      "objects": 12
+    },
+    {
+      "hinge_component": "Петля накладная, ответная планка",
+      "objects": 10
+    },
+    {
+      "hinge_component": "Петля накладная, плечо петли",
+      "objects": 10
+    },
+    {
+      "hinge_component": "Петля накладная, поворот",
+      "objects": 10
+    },
+    {
+      "hinge_component": "Петля накладная, чашка петли",
+      "objects": 10
+    },
+    {
+      "hinge_component": "Петля полунакладная, ответная планка",
+      "objects": 2
+    },
+    {
+      "hinge_component": "Петля полунакладная, плечо петли",
+      "objects": 2
+    },
+    {
+      "hinge_component": "Петля полунакладная, поворот",
+      "objects": 2
+    },
+    {
+      "hinge_component": "Петля полунакладная, чашка петли",
+      "objects": 2
+    },
+    {
+      "drawer_component": "Ящик Н180х120х500",
+      "objects": 3
+    },
+    {
+      "drawer_component": "Короб ящика Н120",
+      "objects": 3
+    },
+    {
+      "drawer_component": "Ящик Н180х120х250",
       "objects": 1
     },
     {
-      "hardware": "ШП Фасад 16мм, 1Д-ФН пр, ручка верх ¦",
+      "drawer_component": "Ящик Н180х120х270",
       "objects": 1
     },
     {
-      "hardware": "Профиль1",
+      "drawer_component": "Ящик Н180х120х300",
       "objects": 1
+    },
+    {
+      "drawer_component": "Ящик Н180х120х350",
+      "objects": 1
+    },
+    {
+      "drawer_component": "Ящик Н180х120х400",
+      "objects": 1
+    },
+    {
+      "drawer_component": "Ящик Н180х120х450",
+      "objects": 1
+    },
+    {
+      "drawer_component": "Короб ящика х500",
+      "objects": 1
+    },
+    {
+      "drawer_component": "Короб ящика H120",
+      "objects": 1
+    },
+    {
+      "drawer_component": "Короб ящика Н120\rKB/120",
+      "objects": 1
+    },
+    {
+      "profile": "Профиль1",
+      "material": "Хром"
+    },
+    {
+      "profile": "Панель",
+      "material": "Чёрный"
+    },
+    {
+      "profile": "Панель",
+      "material": "Хром"
+    },
+    {
+      "profile": "Панель",
+      "material": "Чёрный"
+    },
+    {
+      "profile": "Панель",
+      "material": "Хром"
+    },
+    {
+      "profile": "Панель",
+      "material": "Хром"
+    },
+    {
+      "profile": "Панель",
+      "material": "Хром"
+    },
+    {
+      "profile": "Панель",
+      "material": "Хром"
+    },
+    {
+      "profile": "Панель",
+      "material": "Хром"
+    },
+    {
+      "profile": "Панель",
+      "material": "Хром"
+    },
+    {
+      "profile": "Панель",
+      "material": "Чёрный"
+    },
+    {
+      "profile": "Панель",
+      "material": "Хром"
+    },
+    {
+      "profile": "Панель",
+      "material": "Хром"
+    },
+    {
+      "profile": "Панель",
+      "material": "Хром"
+    },
+    {
+      "profile": "Панель",
+      "material": "Хром"
     }
   ],
-  "missing_count": 45,
+  "missing_count": 59,
   "complete": false,
   "note": "Частичная стоимость: только однозначно сопоставленные позиции прайса."
 }

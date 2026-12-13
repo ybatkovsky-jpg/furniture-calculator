@@ -30,7 +30,7 @@
 | `bazis_assemble` | VERIFIED | композиция + `SaveModel` |
 | `bazis_get_panels` | PARTIAL с `path` | 37 листовых панелей + 15 профилей; без path — NOT_IMPLEMENTED |
 | `bazis_get_edgebanding` | PARTIAL с `path` | 94 участка, 53,57 м из дерева |
-| `bazis_get_hardware` | PARTIAL с `path` | 42 типа по именам; комплектность не подтверждена |
+| `bazis_get_hardware` | PARTIAL с `path` | 21 тип; компоненты петель/ящиков отдельно; комплектность не подтверждена |
 | `bazis_export_bom` | NOT_IMPLEMENTED | нужен штатный XML Сметы |
 | `bazis_save_model` | VERIFIED | build + `SaveModel` |
 | `bazis_export_3d` | NOT_IMPLEMENTED | 3D-экспорт не подтверждён |
@@ -43,7 +43,7 @@
 - `bazis_health` → `status:ok`;
 - `bazis_get_capabilities` → корректный JSON;
 - `get_panels` → 37 панелей + 15 профилей;
-- `get_edgebanding` → 94 участка/53,57 м; `get_hardware` → 42 типа;
+- `get_edgebanding` → 94 участка/53,57 м; `get_hardware` → 21 тип + компоненты;
 - stdio-цикл отвечает на `tools/list` и `tools/call`.
 
 ## Ограничение

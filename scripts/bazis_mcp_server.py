@@ -73,9 +73,12 @@ _TOOL_ARGS = {
 }
 
 HARDWARE_WORDS = (
-    "петл", "направляющ", "tandembox", "legrabox", "movento",
-    "ящик", "ручк", "саморез", "евровинт", "креп", "опора",
+    "евровинт", "саморез", "петля", "ручк", "опора", "газлифт",
+    "направляющ", "tandembox", "legrabox", "movento",
 )
+HINGE_COMPONENT_WORDS = ("плечо", "чашка", "ответная", "поворот", "планка")
+DRAWER_WORDS = ("ящик", "короб ящика")
+MODULE_PREFIXES = ("ШН", "ШП", "МК-")
 
 
 def tree(path: Path) -> dict:
@@ -156,16 +159,26 @@ def extract_edges(result: dict) -> dict:
 
 def extract_hardware(result: dict) -> dict:
     found: dict[str, int] = {}
+    hinge: dict[str, int] = {}
+    drawers: dict[str, int] = {}
     for item in result.get("objects") or []:
         name = str(item.get("name") or "")
         low = name.casefold()
-        if any(word in low for word in HARDWARE_WORDS):
+        if name.startswith(MODULE_PREFIXES):
+            continue
+        if any(word in low for word in HINGE_COMPONENT_WORDS) and "петл" in low:
+            hinge[name] = hinge.get(name, 0) + 1
+        elif any(word in low for word in DRAWER_WORDS):
+            drawers[name] = drawers.get(name, 0) + 1
+        elif any(word in low for word in HARDWARE_WORDS):
             found[name] = found.get(name, 0) + 1
     return {
         "status": "success",
         "types": len(found),
         "hardware": found,
-        "note": "Количество — число объектов в дереве; комплектность требует подтверждения.",
+        "hinge_components": hinge,
+        "drawer_components": drawers,
+        "note": "Количество — число объектов; компоненты петель/ящиков не суммированы в фурнитуру.",
     }
 
 

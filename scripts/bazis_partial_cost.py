@@ -73,6 +73,12 @@ def main() -> int:
             missing.append({"material": key, "area_m2": round(area, 2)})
     for name, count in (tree.get("hardware") or {}).items():
         missing.append({"hardware": name, "objects": count})
+    for name, count in (tree.get("hinge_components") or {}).items():
+        missing.append({"hinge_component": name, "objects": count})
+    for name, count in (tree.get("drawer_components") or {}).items():
+        missing.append({"drawer_component": name, "objects": count})
+    for item in tree.get("profiles") or []:
+        missing.append({"profile": item.get("name"), "material": item.get("material")})
     payload = {
         "version": "2026-12-13",
         "source": "docs/bazis/tree_spec.json",

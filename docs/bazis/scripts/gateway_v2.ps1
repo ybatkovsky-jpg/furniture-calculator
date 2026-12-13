@@ -4,6 +4,7 @@ $ErrorActionPreference = 'Stop'
 $root = 'C:\Users\Public\BazisGateway'
 $exe = 'C:\Program Files (x86)\BazisSoft\Bazis\Bazis.exe'
 $allowedRoots = @('C:\Users\Public\BazisGateway', 'D:\BazisMebel')
+$outputRoot = Join-Path $root 'output'
 $timeoutSec = 120
 $logPath = Join-Path $root 'gateway.log'
 $statusPath = Join-Path $root 'status.json'
@@ -30,6 +31,13 @@ function Test-AllowedPath([string]$path) {
         if ($full.StartsWith($b, [StringComparison]::OrdinalIgnoreCase)) { return $true }
     }
     return $false
+}
+
+function Test-OutputPath([string]$path) {
+    if ([string]::IsNullOrWhiteSpace($path)) { return $false }
+    $full = [IO.Path]::GetFullPath($path)
+    $b = [IO.Path]::GetFullPath($outputRoot).TrimEnd('\') + '\'
+    return $full.StartsWith($b, [StringComparison]::OrdinalIgnoreCase)
 }
 
 function Write-ErrorResult([string]$id, [string]$message) {
@@ -75,7 +83,7 @@ function Build-Script([string]$id, $job) {
             $lines += 'var mp = []; collect(b, mp); result.modules.push({id:"' + $block + '",count:mp.length,panels:mp});'
         }
         $saveTo = [string]$job.save_to
-        if (-not (Test-AllowedPath $saveTo)) { throw "save_to not allowed: $saveTo" }
+        if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
         $lines += 'SaveModel("' + $saveTo.Replace('\','/') + '"); result.saved = true;'
     }
     elseif ($operation -eq 'load') {
@@ -93,6 +101,24 @@ function Build-Script([string]$id, $job) {
             $lines += 'result.batches.push({path:"' + $path.Replace('\','/') + '", count:batchPanels.length, panels:batchPanels});'
         }
         $lines += 'result.batchCount = result.batches.length;'
+    }
+    elseif ($operation -eq 'tree') {
+        $lines += 'result.objects = [];'
+        $lines += 'function walkNode(o, path, depth) {'
+        $lines += '  var node = {path:path, depth:depth, name:"?", type:"?", count:null, thickness:null, material:null};'
+        $lines += '  try { node.name = String(o.Name); } catch(e) {}'
+        $lines += '  try { node.type = String(o.ElType); } catch(e) {}'
+        $lines += '  try { node.thickness = o.Thickness; } catch(e) {}'
+        $lines += '  try { node.material = String(o.MaterialName); } catch(e) {}'
+        $lines += '  try { node.w = o.ContourWidth; node.h = o.ContourHeight; } catch(e) {}'
+        $lines += '  try { var c = o.Contour; if (c && c.Count) { node.contour = []; for (var k=0;k<c.Count;k++) { try { node.contour.push({len:c.Objects[k].ObjLength()}); } catch(e) { node.contour.push({len:null}); } } } } catch(e) {}'
+        $lines += '  try { var butts = o.Butts; if (butts && butts.Count) { node.butts = []; for (var b=0;b<butts.Count;b++) { try { var bt=butts[b]; node.butts.push({sign:String(bt.Sign), material:String(bt.Material), thickness:bt.Thickness, width:bt.Width, elem:bt.ElemIndex}); } catch(e) {} } } } catch(e) {}'
+        $lines += '  try { node.gx = o.GabMin.x; node.gy = o.GabMin.y; node.gz = o.GabMin.z; } catch(e) {}'
+        $lines += '  result.objects.push(node);'
+        $lines += '  var n = 0; try { n = o.Count || 0; } catch(e) {}'
+        $lines += '  if (depth < 12) { for (var i=0;i<n;i++) { try { walkNode(o.Objects[i], path+"."+i, depth+1); } catch(e) {} } }'
+        $lines += '}'
+        $lines += 'walkNode(Model, "model", 0);'
     }
     elseif ($operation -ne 'extract') {
         throw "unsupported operation: $operation"
@@ -121,7 +147,12 @@ while ($true) {
         Build-Script $id $job | Set-Content $scriptPath -Encoding ASCII
         Set-Status 'running' $id
         Write-Log "job $id start"
-        $p = Start-Process -FilePath $exe -ArgumentList "--eval `"$scriptPath`"" -PassThru -WindowStyle Hidden
+        $psi = New-Object System.Diagnostics.ProcessStartInfo
+        $psi.FileName = $exe
+        $psi.Arguments = "--eval `"$scriptPath`""
+        $psi.UseShellExecute = $false
+        $psi.WindowStyle = [System.Diagnostics.ProcessWindowStyle]::Hidden
+        $p = [System.Diagnostics.Process]::Start($psi)
         $timer = [Diagnostics.Stopwatch]::StartNew()
         $resultPath = Join-Path $root "outbox\$id.json"
         while (!(Test-Path $resultPath) -and $timer.Elapsed.TotalSeconds -lt $timeoutSec) {

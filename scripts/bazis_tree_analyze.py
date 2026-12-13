@@ -1,0 +1,117 @@
+"""Разбор дерева объектов БАЗИС в технологическую сводку."""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+
+HARDWARE_WORDS = (
+    "петл",
+    "направляющ",
+    "tandembox",
+    "legrabox",
+    "movento",
+    "ящик",
+    "ручк",
+    "саморез",
+    "евровинт",
+    "креп",
+    "опора",
+    "профиль",
+)
+
+
+def main() -> int:
+    source = Path("temp/bazis_tree.json")
+    if not source.exists():
+        raise SystemExit("нет temp/bazis_tree.json — сначала выполните job tree")
+    data = json.loads(source.read_text(encoding="utf-8-sig"))
+    objects = data.get("objects") or []
+    panels = []
+    edges = []
+    hardware = Counter()
+    profiles = []
+    for item in objects:
+        name = str(item.get("name") or "")
+        w = float(item.get("w") or 0)
+        h = float(item.get("h") or 0)
+        t = float(item.get("thickness") or 0)
+        if t > 0 and w > 0 and h > 0:
+            panel = {
+                "path": item.get("path"),
+                "name": name,
+                "w": w,
+                "h": h,
+                "t": t,
+                "material": item.get("material"),
+                "butts": item.get("butts") or [],
+                "contour": item.get("contour") or [],
+            }
+            panels.append(panel)
+            for butt in panel["butts"]:
+                contour = panel["contour"]
+                elem = butt.get("elem")
+                length = None
+                if isinstance(elem, int) and 0 <= elem < len(contour):
+                    length = contour[elem].get("len")
+                edges.append(
+                    {
+                        "panel": name,
+                        "material": butt.get("material"),
+                        "thickness": butt.get("thickness"),
+                        "width": butt.get("width"),
+                        "sign": butt.get("sign"),
+                        "length_mm": length,
+                    }
+                )
+        elif t < 0 or "профиль" in name.casefold():
+            profiles.append(
+                {"path": item.get("path"), "name": name, "thickness": t,
+                 "material": item.get("material")}
+            )
+        low = name.casefold()
+        if any(word in low for word in HARDWARE_WORDS):
+            hardware[name] += 1
+    payload = {
+        "version": "2026-12-13",
+        "objects": len(objects),
+        "panels": panels,
+        "panel_count": len(panels),
+        "edges": edges,
+        "edge_count": len(edges),
+        "edge_materials": dict(
+            Counter(str(edge.get("material")) for edge in edges).most_common()
+        ),
+        "profiles": profiles,
+        "hardware": dict(hardware.most_common()),
+        "notes": [
+            "Длина кромки берётся из ObjLength элемента контура, если ElemIndex валиден.",
+            "Фурнитура найдена по именам объектов, количество требует подтверждения.",
+        ],
+    }
+    Path("docs/bazis/tree_spec.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    lines = [
+        "# Дерево объектов БАЗИС — сводка",
+        "",
+        (
+            f"Объектов: **{len(objects)}**, панелей: **{len(panels)}**, "
+            f"кромочных записей: **{len(edges)}**, профилей: **{len(profiles)}**."
+        ),
+        "",
+        f"Кромка по материалам: {payload['edge_materials']}",
+        "",
+        "Фурнитура по именам:",
+    ]
+    for name, count in payload["hardware"].items():
+        lines.append(f"- {name} — {count}")
+    Path("docs/bazis/TREE_SPEC.md").write_text("\n".join(lines), encoding="utf-8")
+    print(json.dumps({"objects": len(objects), "panels": len(panels),
+                      "edges": len(edges), "profiles": len(profiles)}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -162,7 +162,7 @@ def tools_call(name: str, args: dict) -> dict:
         if not _allowed(path):
             return {"status": "error", "error": "path not allowed"}
         return submit({"operation": "build", "modules": [{"path": str(path), "x": 0}],
-                       "save_to": str(ROOT / "inspect_temp.b3d")})
+                       "save_to": str(ROOT / "output" / "inspect_temp.b3d")})
     if name == "bazis_load_model":
         path = Path(args["path"])
         if not _allowed(path):
@@ -188,7 +188,7 @@ def tools_call(name: str, args: dict) -> dict:
             if not _allowed(path):
                 return {"status": "error", "error": f"path not allowed: {path}"}
             clean.append({"path": str(path), "x": float(item.get("x", 0))})
-        save_to = Path(args.get("save_to", ROOT / f"{uuid.uuid4().hex}.b3d"))
+        save_to = Path(args.get("save_to", ROOT / "output" / f"{uuid.uuid4().hex}.b3d"))
         if not _allowed(save_to):
             return {"status": "error", "error": "save_to not allowed"}
         return submit({"operation": "build", "modules": clean, "save_to": str(save_to)})

@@ -115,12 +115,37 @@ def main() -> int:
     )
     facade_cost = facade_area * 9700.0  # EVOSOFT 18 мм, м²
     edge_cost = edge08_m * 34.0 + edge04_m * 17.5
-    hardware_cost = 24 * 357.0  # 24 петли Hettich из сметы
+    hardware_lines = []
+    for line in (ROOT / "source" / "elements.txt").read_text(encoding="utf-8", errors="replace").splitlines():
+        parts = line.split("\t")
+        if len(parts) < 2:
+            continue
+        name, raw_qty = parts[0].strip(), parts[1].strip()
+        try:
+            qty = float(raw_qty)
+        except ValueError:
+            continue
+        low = name.casefold()
+        price = 0.0
+        if "петля" in low:
+            price = 357.0
+        elif "ножка" in low:
+            price = 50.0
+        elif "подвес" in low:
+            price = 120.0
+        elif "ручка" in low:
+            price = 550.0
+        elif "aventos" in low or "подъем" in low:
+            price = 250.0
+        elif "саморез" in low:
+            price = 2.0
+        elif "профиль" in low:
+            price = 3550.0
+        if qty > 0:
+            hardware_lines.append({"name": name, "qty": qty, "price": price, "amount": qty * price})
+    hardware_cost = sum(item["amount"] for item in hardware_lines)
     cost = calculate_cost(material_cost=material_cost, edge_cost=edge_cost,
                           facade_cost=facade_cost, hardware_cost=hardware_cost)
-    cost30 = calculate_cost(material_cost=material_cost, edge_cost=edge_cost,
-                            facade_cost=facade_cost, hardware_cost=hardware_cost,
-                            profit_rate=0.30)
     payload = {
         "unique": len(items), "qty": sum(i["qty"] for i in items),
         "by_kind": dict(by_kind), "qty_by_kind": dict(qty_kind),
@@ -132,7 +157,6 @@ def main() -> int:
         "material_cost": round(material_cost, 2), "facade_cost": round(facade_cost, 2),
         "edge_cost": round(edge_cost, 2), "hardware_cost": round(hardware_cost, 2),
         "cost35": asdict(cost),
-        "cost30": asdict(cost30),
         "cost_price": cost.cost_price, "subtotal": cost.subtotal,
         "final_cash": cost.final_cash, "final_noncash": cost.final_noncash,
         "assumptions": [

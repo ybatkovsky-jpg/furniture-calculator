@@ -1,0 +1,20 @@
+{
+  "name": "BAZIS-2022",
+  "generation": 2,
+  "memory_gb": 8,
+  "memory_dynamic_max_gb": 8,
+  "cpu": 3,
+  "disk_gb": 120,
+  "vm_root": "C:\\Hyper-V\\BAZIS",
+  "switch": "Bazis-External",
+  "iso": null,
+  "start_after_create": false,
+  "license_change": false,
+  "notes": [
+    "16 ГБ VM на 16 ГБ хоста не рекомендуется",
+    "4 vCPU на 4 потоках хоста оставляют хост без запаса",
+    "диск D свободен ~40 ГБ, поэтому выбран C:",
+    "VT-x в прошивке выключен; создание/запуск до BIOS+reboot невозможно",
+    "OpenGL 4.0 в Hyper-V требует отдельной проверки"
+  ]
+}

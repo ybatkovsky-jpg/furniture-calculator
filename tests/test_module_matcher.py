@@ -3,7 +3,12 @@
 from __future__ import annotations
 
 from app.services.image_analyzer import RecognizedModule
-from app.services.module_matcher import apply_best, best_module, load_library
+from app.services.module_matcher import (
+    apply_best,
+    best_module,
+    load_library,
+    ranked_modules,
+)
 
 
 def test_library_has_confirmed_and_primitives() -> None:
@@ -41,6 +46,20 @@ def test_apply_best_sets_template_and_construction() -> None:
     assert entry is not None
     assert module.template_key
     assert module.construction
+
+
+def test_top_modules_returns_alternatives() -> None:
+    module = RecognizedModule(
+        type="lower_base",
+        width=600,
+        depth=560,
+        height=716,
+        facades={"count": 1, "type": "doors"},
+        drawers={"count": 0},
+    )
+    ranked = ranked_modules(module, limit=3)
+    assert len(ranked) >= 2
+    assert ranked[0]["score"] >= ranked[1]["score"]
 
 
 def test_unknown_type_has_no_match() -> None:

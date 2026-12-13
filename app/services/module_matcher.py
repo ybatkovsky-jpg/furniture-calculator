@@ -61,16 +61,23 @@ def score_module(entry: dict[str, Any], module: Any) -> float:
     return round(min(1.0, score), 4)
 
 
-def best_module(module: Any) -> dict[str, Any] | None:
+def ranked_modules(module: Any, limit: int = 3) -> list[dict[str, Any]]:
     library = load_library()
     ranked = sorted(
         ((score_module(entry, module), entry) for entry in library),
         key=lambda item: item[0],
         reverse=True,
     )
-    if not ranked or ranked[0][0] < 0.6:
-        return None
-    return {**ranked[0][1], "score": ranked[0][0]}
+    return [
+        {**entry, "score": score}
+        for score, entry in ranked[:limit]
+        if score >= 0.6
+    ]
+
+
+def best_module(module: Any) -> dict[str, Any] | None:
+    ranked = ranked_modules(module, limit=1)
+    return ranked[0] if ranked else None
 
 
 def apply_best(module: Any) -> dict[str, Any] | None:

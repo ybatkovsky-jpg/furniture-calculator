@@ -679,6 +679,39 @@ def test_confirmation_page_has_template_apply(monkeypatch) -> None:
     assert "tpl_select" in response.text
 
 
+def test_save_confirmed_module_to_library(tmp_path, monkeypatch) -> None:
+    from app.web import server
+
+    monkeypatch.setattr(server, "MODULE_LIBRARY_PATH", tmp_path / "library.json")
+    payload = {
+        "approved_by": "технолог",
+        "module": {
+            "id": "mgr:test",
+            "title": "Подтверждённая тумба",
+            "functional_type": "lower_base",
+            "dimensions": {"width_mm": 600, "depth_mm": 560, "height_mm": 720},
+            "facades": {"count": 1},
+            "drawers": {"count": 0},
+        },
+    }
+    response = client.post("/api/module-library/save", json=payload)
+    assert response.status_code == 201
+    assert response.json()["count"] == 1
+    saved = client.get("/api/module-library").json()
+    assert saved["modules"][0]["confirmed"] is True
+
+
+def test_save_module_requires_technologist(tmp_path, monkeypatch) -> None:
+    from app.web import server
+
+    monkeypatch.setattr(server, "MODULE_LIBRARY_PATH", tmp_path / "library.json")
+    response = client.post(
+        "/api/module-library/save",
+        json={"module": {"functional_type": "lower_base"}},
+    )
+    assert response.status_code == 400
+
+
 def test_recalc_unknown_quote_returns_404() -> None:
     response = client.post("/api/recalc/нет-такого", json={"modules": []})
     assert response.status_code == 404

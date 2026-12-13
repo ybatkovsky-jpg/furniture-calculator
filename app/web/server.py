@@ -314,7 +314,8 @@ td,th{{border:1px solid #999;padding:6px}}input{{width:80px}}</style></head><bod
 <div id="materials"><em>Загрузка материалов…</em></div>
 <div>Шаблон: <select id="tpl_select"></select>
 № модуля <input id="tpl_index" type="number" value="1" style="width:50px">
-<button onclick="applyTemplate()">Применить шаблон</button></div>
+<button onclick="applyTemplate()">Применить шаблон</button>
+<button onclick="saveToLibrary()">Сохранить модуль в библиотеку</button></div>
 <table><thead><tr><th>#</th><th>Тип</th><th>Ширина, мм</th><th>Глубина, мм</th>
 <th>Высота, мм</th><th>Двери</th><th>Ящики</th><th></th></tr></thead><tbody>
 {''.join(rows)}
@@ -418,6 +419,33 @@ function addModule() {{
   row.id = 'row' + index;
   document.querySelector('tbody').appendChild(row);
 }}
+async function saveToLibrary() {{
+  const index = Number(document.getElementById('tpl_index').value) - 1;
+  const module = modules[index];
+  if (!module) return;
+  const approvedBy = prompt('Кто из технологов подтвердил конструкцию?');
+  if (!approvedBy) return;
+  const response = await fetch('/api/module-library/save', {{
+    method: 'POST', headers: {{'Content-Type': 'application/json'}},
+    body: JSON.stringify({{
+      approved_by: approvedBy,
+      module: {{
+        id: 'mgr:' + Date.now(),
+        title: module.template_key || module.type,
+        functional_type: module.type,
+        dimensions: {{width_mm: module.width, depth_mm: module.depth,
+          height_mm: module.height}},
+        facades: module.facades || {{count: 0}},
+        drawers: module.drawers || {{count: 0}},
+        construction: module.construction || {{}},
+        assumptions: module.assumptions || [],
+      }},
+    }}),
+  }});
+  const data = await response.json();
+  alert(response.ok ? 'Сохранено, модулей: ' + data.count
+    : 'Ошибка: ' + (data.detail || response.status));
+}}
 async function recalc() {{
   const active = modules.filter(m => !m._deleted);
   active.forEach((m) => {{
@@ -470,13 +498,59 @@ async function recalc() {{
     return HTMLResponse(html)
 
 
+MODULE_LIBRARY_PATH = Path("docs") / "module_library_2026-12-13.json"
+
+
 @app.get("/api/module-library")
 async def module_library() -> JSONResponse:
     """Библиотека конструктивных модулей: 15 шаблонов + 10 эталонов."""
-    path = Path("docs") / "module_library_2026-12-13.json"
+    path = MODULE_LIBRARY_PATH
     if not path.exists():
         return JSONResponse({"version": None, "count": 0, "modules": []})
     return JSONResponse(json.loads(path.read_text(encoding="utf-8")))
+
+
+@app.post("/api/module-library/save")
+async def save_module_to_library(payload: dict = Body(...)) -> JSONResponse:  # noqa: B008
+    """Сохранить подтверждённую технологом конструкцию в библиотеку."""
+    approved_by = str(payload.get("approved_by") or "").strip()
+    module = payload.get("module")
+    if not approved_by:
+        raise HTTPException(400, "Нужно имя технолога, подтвердившего конструкцию")
+    if not isinstance(module, dict) or not module.get("functional_type"):
+        raise HTTPException(400, "Некорректная конструкция")
+    path = MODULE_LIBRARY_PATH
+    library = (
+        json.loads(path.read_text(encoding="utf-8"))
+        if path.exists()
+        else {"version": "2026-12-13", "modules": []}
+    )
+    modules = list(library.get("modules") or [])
+    identifier = str(module.get("id") or f"mgr:{len(modules) + 1}")
+    if any(item.get("id") == identifier for item in modules):
+        raise HTTPException(409, "Модуль с таким id уже есть")
+    saved = {
+        "id": identifier,
+        "title": str(module.get("title") or identifier),
+        "functional_type": module["functional_type"],
+        "dimensions": module.get("dimensions") or {},
+        "construction": module.get("construction") or {},
+        "facades": module.get("facades") or {"count": 0},
+        "drawers": module.get("drawers") or {"count": 0},
+        "source": f"manager_confirmed:{approved_by}",
+        "confirmed": True,
+        "confidence": "manager",
+        "assumptions": list(module.get("assumptions") or []),
+        "version": "2026-12-13",
+    }
+    modules.append(saved)
+    library["modules"] = modules
+    library["count"] = len(modules)
+    library["confirmed"] = sum(1 for item in modules if item.get("confirmed"))
+    path.write_text(
+        json.dumps(library, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    return JSONResponse({"saved": saved, "count": library["count"]}, status_code=201)
 
 
 @app.get("/api/catalog/options")

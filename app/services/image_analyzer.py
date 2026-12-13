@@ -1382,6 +1382,7 @@ class GeminiImageAnalyzer:
             # Оценка по проверяемым фактам (покрытие, двери на метр) — не от модели.
             "quality_score": quality.score,
             "quality_flags": flags,
+            "critical": bool(quality.critical),
             "bbox_complete_share": share,
             "dimension_chain_gap_mm": dimension_chain_gap,
             "coverage": quality.coverage,

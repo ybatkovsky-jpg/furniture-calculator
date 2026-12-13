@@ -80,6 +80,7 @@ def run(image: Path, out_dir: Path, *, zone: str | None, fresh: bool) -> dict[st
             "drawer_count": meta.get("drawer_count"),
             "quality_score": meta.get("quality_score"),
             "quality_flags": meta.get("quality_flags"),
+            "critical": meta.get("critical"),
             "image_flags": meta.get("image_flags"),
             "from_cache": meta.get("from_cache", False),
             "provider": meta.get("provider"),
@@ -115,7 +116,7 @@ def run(image: Path, out_dir: Path, *, zone: str | None, fresh: bool) -> dict[st
         "cost_price": round(cost.cost_breakdown.cost_price, 2),
         "final_cash": round(cost.cost_breakdown.final_cash, 2),
         "final_noncash": round(cost.total_noncash, 2),
-        "can_issue_kp": bool(cost.can_issue_kp),
+        "can_issue_kp": bool(cost.can_issue_kp) and not bool(meta.get("critical")),
         "missing_prices": list(cost.missing_prices or [])[:20],
         "quote_id": quote.get("quote_id"),
     }

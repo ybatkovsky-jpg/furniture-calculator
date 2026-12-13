@@ -146,6 +146,20 @@ def test_incomplete_bbox_sets_quality_flag() -> None:
     assert any("bbox" in flag for flag in meta["quality_flags"])
 
 
+def test_critical_coverage_sets_critical_flag() -> None:
+    analyzer = GeminiImageAnalyzer()
+    module = RecognizedModule(
+        type="lower_base",
+        width=100,
+        depth=560,
+        height=716,
+        bbox={"x": 0, "y": 0, "w": 5, "h": 40, "complete": True},
+    )
+    meta = analyzer._build_meta([module], 1800, {}, "Кухня")
+    assert meta["critical"] is True
+    assert meta["quality_score"] <= 0.5
+
+
 def test_template_selection_matches_filling() -> None:
     single = RecognizedModule(type="lower_base", width=600, depth=560, height=716, facades={"count": 1})
     double = RecognizedModule(type="lower_base", width=1000, depth=560, height=716, facades={"count": 2})

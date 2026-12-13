@@ -1017,7 +1017,13 @@ async def _analyze_image_path(
     )
     if corridor.get("ok") is False:
         flags.append(f"Цена вне коридора 22 КП: {corridor['reason']}")
-    can_issue = bool(result.can_issue_kp) and str(confidence).lower() != "low"
+    can_issue = (
+        bool(result.can_issue_kp)
+        and str(confidence).lower() != "low"
+        and not bool(meta.get("critical"))
+    )
+    if meta.get("critical"):
+        flags.append("критическое противоречие состава — автоматическая выдача КП запрещена")
     payload: dict[str, Any] = {
         "ok": True,
         "quote_id": quote_id,

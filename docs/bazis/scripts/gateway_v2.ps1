@@ -110,7 +110,7 @@ while ($true) {
         Build-Script $id $job | Set-Content $scriptPath -Encoding ASCII
         Set-Status 'running' $id
         Write-Log "job $id start"
-        $p = Start-Process -FilePath $exe -ArgumentList "--eval `"$scriptPath`"" -PassThru
+        $p = Start-Process -FilePath $exe -ArgumentList "--eval `"$scriptPath`"" -PassThru -WindowStyle Hidden
         $timer = [Diagnostics.Stopwatch]::StartNew()
         $resultPath = Join-Path $root "outbox\$id.json"
         while (!(Test-Path $resultPath) -and $timer.Elapsed.TotalSeconds -lt $timeoutSec) {
@@ -120,6 +120,7 @@ while ($true) {
             if ($p -and !$p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
             throw "timeout ${timeoutSec}s"
         }
+        if ($p -and !$p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
         $raw = [IO.File]::ReadAllBytes($resultPath)
         $text = [Text.Encoding]::GetEncoding(1251).GetString($raw)
         $parsed = $text | ConvertFrom-Json

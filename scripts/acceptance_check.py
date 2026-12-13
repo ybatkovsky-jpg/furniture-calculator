@@ -347,11 +347,18 @@ def evaluate(data: dict[str, Any]) -> dict[str, Any]:
         "confirmed",
         "assumptions",
     }
+    reconstructed_entries = [
+        item for item in library_modules if str(item.get("id", "")).startswith("rec:")
+    ]
     library_ok = (
         int(library.get("count") or 0) >= 46
         and int(library.get("confirmed") or 0) >= 10
         and int(library.get("reconstructed") or 0) >= 15
         and all(required_fields.issubset(item) for item in library_modules)
+        and all(
+            item.get("source_project") and item.get("source_version")
+            for item in reconstructed_entries
+        )
     )
     checks.append(
         {

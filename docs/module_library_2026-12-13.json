@@ -1996,6 +1996,9 @@
         "facade": 2
       },
       "source": "pro100_details:Вордкласс каб.медика",
+      "source_project": "Вордкласс каб.медика",
+      "source_version": "b865e5e6e0734d7bb82cc98d21e83c575108cd13f1d5a70cd0b7088893fa32db",
+      "panel_rows": 74,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2059,6 +2062,9 @@
         "facade": 2
       },
       "source": "pro100_details:гардероб культура Виктория",
+      "source_project": "гардероб культура Виктория",
+      "source_version": "4a7a621371bc254fecfd266c8c2a19d4b4e003d334bac40c22f780a2992f90de",
+      "panel_rows": 57,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2122,6 +2128,9 @@
         "facade": 2
       },
       "source": "pro100_details:гардероб развертка с размерами",
+      "source_project": "гардероб развертка с размерами",
+      "source_version": "5bd85c79fb3cc9cb844ce2b54ad2e757e19611d8f3900cc64aa80f7f3c5410d7",
+      "panel_rows": 53,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2185,6 +2194,9 @@
         "facade": 2
       },
       "source": "pro100_details:Дмитрий и Галина",
+      "source_project": "Дмитрий и Галина",
+      "source_version": "b6845a3672aa81c0f441c96240200de78f57ea6cebb3cb41efff5e4e69e737b7",
+      "panel_rows": 88,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2248,6 +2260,9 @@
         "facade": 2
       },
       "source": "pro100_details:жк графит вариант с кварцем",
+      "source_project": "жк графит вариант с кварцем",
+      "source_version": "6345cf527edb9ee77e895d7421be9d1417f52f9cbde36d0a76b599278b9df3e8",
+      "panel_rows": 82,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2311,6 +2326,9 @@
         "facade": 2
       },
       "source": "pro100_details:жк графит вариант с кварцем (1)",
+      "source_project": "жк графит вариант с кварцем (1)",
+      "source_version": "4b2fb6ddf71ae03818d0653d5ffb2f145944657dbc8d384a86111eda7d161a90",
+      "panel_rows": 88,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2374,6 +2392,9 @@
         "facade": 2
       },
       "source": "pro100_details:жк графит второй вариант",
+      "source_project": "жк графит второй вариант",
+      "source_version": "6345cf527edb9ee77e895d7421be9d1417f52f9cbde36d0a76b599278b9df3e8",
+      "panel_rows": 82,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2437,6 +2458,9 @@
         "facade": 2
       },
       "source": "pro100_details:жк графит недоделаный",
+      "source_project": "жк графит недоделаный",
+      "source_version": "954954aeb18993031624a90290f87c8cc75f410b72872c79051af27b2cea4e80",
+      "panel_rows": 62,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2500,6 +2524,9 @@
         "facade": 2
       },
       "source": "pro100_details:Кухня",
+      "source_project": "Кухня",
+      "source_version": "c5417c4b28c49661c8a0e3bd781a56da631846f4753aba0eb2c1f78dc896ffb0",
+      "panel_rows": 71,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2563,6 +2590,9 @@
         "facade": 2
       },
       "source": "pro100_details:Кухня AGT 384",
+      "source_project": "Кухня AGT 384",
+      "source_version": "e322308ac51f8783ed5601476ca0ddbbdce2befb0ec1ecb4c06dd1ac89f9e4fd",
+      "panel_rows": 88,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2626,6 +2656,9 @@
         "facade": 2
       },
       "source": "pro100_details:Кухня без верхних шкафов",
+      "source_project": "Кухня без верхних шкафов",
+      "source_version": "2a2ab3a6eb198ccd07ec54b333ed8b2811b750c0d19908363a152c9e5c5a40de",
+      "panel_rows": 85,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2689,6 +2722,9 @@
         "facade": 2
       },
       "source": "pro100_details:Кухня без верхних шкафов с витриной",
+      "source_project": "Кухня без верхних шкафов с витриной",
+      "source_version": "1e528253145cba9e2de8b8d4f943bb6398cb178daf3865958a7fa615f02fa97a",
+      "panel_rows": 101,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2752,6 +2788,9 @@
         "facade": 2
       },
       "source": "pro100_details:кухня Евгения Эко",
+      "source_project": "кухня Евгения Эко",
+      "source_version": "82b5626dd1372045f33ec971941120ddbf8ce14ecdbdf9d5093f5c2c0545577a",
+      "panel_rows": 94,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2815,6 +2854,9 @@
         "facade": 2
       },
       "source": "pro100_details:Кухня Истомина 23",
+      "source_project": "Кухня Истомина 23",
+      "source_version": "ce9592c843ea6f6a426c750261a155433350fbc2a05b20261a6f3c835bc8400f",
+      "panel_rows": 101,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,
@@ -2878,6 +2920,9 @@
         "facade": 2
       },
       "source": "pro100_details:Кухня Истомина 23 УГЛОВАЯ",
+      "source_project": "Кухня Истомина 23 УГЛОВАЯ",
+      "source_version": "a2ea40afed75f38f2afda1e0b36a860c249ad30373c0870147327a89b2223b81",
+      "panel_rows": 113,
       "category": "reconstructed",
       "confidence": "low",
       "confirmed": false,

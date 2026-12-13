@@ -1,0 +1,135 @@
+# BazisGateway v2 — расширение существующего файлового шлюза.
+# Не запускать параллельно со старым gateway.ps1.
+$ErrorActionPreference = 'Stop'
+$root = 'C:\Users\Public\BazisGateway'
+$exe = 'C:\Program Files (x86)\BazisSoft\Bazis\Bazis.exe'
+$allowedRoots = @('C:\Users\Public\BazisGateway', 'D:\BazisMebel')
+$timeoutSec = 120
+$logPath = Join-Path $root 'gateway.log'
+$statusPath = Join-Path $root 'status.json'
+
+foreach ($dir in @('inbox','outbox','processing','errors','scripts')) {
+    New-Item -ItemType Directory -Force (Join-Path $root $dir) | Out-Null
+}
+
+function Write-Log([string]$message) {
+    $line = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ' + $message
+    Add-Content -Path $logPath -Value $line -Encoding UTF8
+}
+
+function Set-Status([string]$state, [string]$job = '') {
+    @{ state = $state; job = $job; updated = (Get-Date).ToString('o') } |
+        ConvertTo-Json | Set-Content $statusPath -Encoding UTF8
+}
+
+function Test-AllowedPath([string]$path) {
+    if ([string]::IsNullOrWhiteSpace($path)) { return $false }
+    $full = [IO.Path]::GetFullPath($path)
+    foreach ($base in $allowedRoots) {
+        $b = [IO.Path]::GetFullPath($base).TrimEnd('\') + '\'
+        if ($full.StartsWith($b, [StringComparison]::OrdinalIgnoreCase)) { return $true }
+    }
+    return $false
+}
+
+function Write-ErrorResult([string]$id, [string]$message) {
+    $payload = @{ status = 'error'; error = $message } | ConvertTo-Json
+    [IO.File]::WriteAllText((Join-Path $root "outbox\$id.json"), $payload, [Text.UTF8Encoding]::new($false))
+}
+
+function Recover-Processing {
+    Get-ChildItem (Join-Path $root 'processing') -Filter '*.json' -ErrorAction SilentlyContinue | ForEach-Object {
+        $target = Join-Path $root "errors\$($_.Name)"
+        Move-Item $_.FullName $target -Force
+        Write-Log "recovered stale job -> errors/$($_.Name)"
+    }
+}
+
+function Build-Script([string]$id, $job) {
+    $resultPath = (Join-Path $root "outbox\$id.json").Replace('\','/')
+    $operation = if ($job.operation) { [string]$job.operation } else { 'extract' }
+    $lines = @(
+        'var outPath = "' + $resultPath + '";',
+        'var result = {status:"start", operation:"' + $operation + '", modules:[], panels:[]};',
+        'function collect(o, out) {',
+        '  var t = null; try { t = o.Thickness; } catch(e) {}',
+        '  if (t !== null && t !== undefined) {',
+        '    try { out.push({name:String(o.Name), w:o.ContourWidth, h:o.ContourHeight,',
+        '      t:t, material:String(o.MaterialName), gx:o.GabMin.x, gy:o.GabMin.y, gz:o.GabMin.z}); } catch(e) {}',
+        '    return;',
+        '  }',
+        '  var n = 0; try { n = o.Count || 0; } catch(e) {}',
+        '  for (var i=0;i<n;i++) { try { collect(o.Objects[i], out); } catch(e) {} }',
+        '}',
+        'try {'
+    )
+    if ($operation -eq 'build') {
+        foreach ($m in @($job.modules)) {
+            $path = [string]$m.path
+            if (-not (Test-AllowedPath $path)) { throw "path not allowed: $path" }
+            $x = [double]$m.x
+            $block = 'Job_' + [guid]::NewGuid().ToString('N').Substring(0,8)
+            $lines += 'var b = AddBlock("' + $block + '");'
+            $lines += 'b.Load("' + $path.Replace('\','/') + '"); b.Build();'
+            $lines += 'b.TranslateGCS(NewVector(' + $x + ',0,0)); Model.Add(b);'
+            $lines += 'var mp = []; collect(b, mp); result.modules.push({id:"' + $block + '",count:mp.length,panels:mp});'
+        }
+        $saveTo = [string]$job.save_to
+        if (-not (Test-AllowedPath $saveTo)) { throw "save_to not allowed: $saveTo" }
+        $lines += 'SaveModel("' + $saveTo.Replace('\','/') + '"); result.saved = true;'
+    }
+    elseif ($operation -eq 'load') {
+        $path = [string]$job.path
+        if (-not (Test-AllowedPath $path)) { throw "path not allowed: $path" }
+        $lines += 'LoadModel("' + $path.Replace('\','/') + '"); result.loaded = true;'
+    }
+    elseif ($operation -ne 'extract') {
+        throw "unsupported operation: $operation"
+    }
+    $lines += 'Model.forEachPanel(function(p) { result.panels.push({name:String(p.Name), w:p.ContourWidth, h:p.ContourHeight,'
+    $lines += ' t:p.Thickness, material:String(p.MaterialName), gx:p.GabMin.x, gy:p.GabMin.y, gz:p.GabMin.z}); });'
+    $lines += 'result.modelPanels = result.panels.length; result.status = "success";'
+    $lines += '} catch(e) { result.status = "error"; result.error = String(e); }'
+    $lines += 'system.writeTextFile(outPath, JSON.stringify(result, null, 2));'
+    return ($lines -join "`r`n")
+}
+
+Recover-Processing
+Write-Log 'gateway v2 started'
+while ($true) {
+    Set-Status 'idle'
+    $jobFile = Get-ChildItem (Join-Path $root 'inbox') -Filter '*.json' -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $jobFile) { Start-Sleep -Seconds 1; continue }
+    $id = $jobFile.BaseName
+    $processing = Join-Path $root "processing\$id.json"
+    try {
+        Move-Item $jobFile.FullName $processing -Force
+        $job = Get-Content $processing -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($id -notmatch '^[a-f0-9-]{8,64}$') { throw 'invalid job id' }
+        $scriptPath = Join-Path $root "scripts\$id.js"
+        Build-Script $id $job | Set-Content $scriptPath -Encoding ASCII
+        Set-Status 'running' $id
+        Write-Log "job $id start"
+        $p = Start-Process -FilePath $exe -ArgumentList "--eval `"$scriptPath`"" -PassThru
+        $timer = [Diagnostics.Stopwatch]::StartNew()
+        $resultPath = Join-Path $root "outbox\$id.json"
+        while (!(Test-Path $resultPath) -and $timer.Elapsed.TotalSeconds -lt $timeoutSec) {
+            Start-Sleep -Milliseconds 250
+        }
+        if (!(Test-Path $resultPath)) {
+            if ($p -and !$p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+            throw "timeout ${timeoutSec}s"
+        }
+        $raw = [IO.File]::ReadAllBytes($resultPath)
+        $text = [Text.Encoding]::GetEncoding(1251).GetString($raw)
+        $parsed = $text | ConvertFrom-Json
+        [IO.File]::WriteAllText($resultPath, ($parsed | ConvertTo-Json -Depth 20), [Text.UTF8Encoding]::new($false))
+        if ($parsed.status -ne 'success') { throw ([string]$parsed.error) }
+        Remove-Item $processing -Force
+        Write-Log "job $id success"
+    } catch {
+        Write-Log "job $id error: $($_.Exception.Message)"
+        Write-ErrorResult $id $_.Exception.Message
+        Move-Item $processing (Join-Path $root "errors\$id.json") -Force -ErrorAction SilentlyContinue
+    }
+}

@@ -1,0 +1,300 @@
+"""Минимальный stdio MCP-сервер поверх существующего BazisGateway.
+
+Не запускает GUI, не управляет мышью/фокусом. Все операции идут через
+файловую очередь C:\\Users\\Public\\BazisGateway.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import uuid
+from pathlib import Path
+
+ROOT = Path(os.environ.get("BAZIS_GATEWAY_ROOT", r"C:\Users\Public\BazisGateway"))
+MODULE_ROOTS = [Path(r"D:\BazisMebel"), ROOT]
+TIMEOUT = float(os.environ.get("BAZIS_JOB_TIMEOUT", "120"))
+PROTOCOL = "2024-11-05"
+SERVER = {"name": "bazis-gateway", "version": "2.0"}
+
+TOOLS = {
+    "bazis_health": "Проверить статус шлюза.",
+    "bazis_get_capabilities": "Вернуть подтверждённые/недоступные операции.",
+    "bazis_list_modules": "Найти модули .b3d в локальных библиотеках.",
+    "bazis_inspect_module": "Загрузить модуль и вернуть панели.",
+    "bazis_load_model": "Загрузить .b3d через LoadModel.",
+    "bazis_create_project": "Создать проект (NOT_IMPLEMENTED: модальное NewModel).",
+    "bazis_insert_module": "Вставить и построить модуль в модели.",
+    "bazis_resize_module": "Изменить размеры (UNSUPPORTED: только ElasticResize).",
+    "bazis_assemble": "Собрать композицию и сохранить .b3d.",
+    "bazis_get_panels": "Получить панели текущей/собранной модели.",
+    "bazis_get_edgebanding": "Кромка (UNSUPPORTED: длина не извлекается).",
+    "bazis_get_hardware": "Фурнитура (UNSUPPORTED: нет отдельных позиций).",
+    "bazis_export_bom": "Полная BOM (NOT_IMPLEMENTED: нужен XML Сметы).",
+    "bazis_save_model": "Сохранить модель через build.",
+    "bazis_export_3d": "3D-экспорт (NOT_IMPLEMENTED).",
+    "bazis_job_status": "Статус задания по id.",
+    "bazis_cancel_job": "Отменить задание в inbox.",
+}
+
+_ARG = {
+    "path": {"type": "string", "description": "Абсолютный путь .b3d"},
+    "query": {"type": "string"},
+    "limit": {"type": "integer", "minimum": 1, "maximum": 500},
+    "job_id": {"type": "string"},
+    "modules": {
+        "type": "array",
+        "items": {
+            "type": "object",
+            "properties": {
+                "path": {"type": "string"},
+                "x": {"type": "number"},
+            },
+            "required": ["path"],
+        },
+    },
+    "save_to": {"type": "string"},
+}
+_TOOL_ARGS = {
+    "bazis_list_modules": ["query", "limit"],
+    "bazis_inspect_module": ["path"],
+    "bazis_load_model": ["path"],
+    "bazis_insert_module": ["modules", "save_to"],
+    "bazis_assemble": ["modules", "save_to"],
+    "bazis_save_model": ["modules", "save_to"],
+    "bazis_job_status": ["job_id"],
+    "bazis_cancel_job": ["job_id"],
+    "bazis_export_3d": ["path"],
+    "bazis_get_panels": ["path"],
+}
+
+
+def _json(payload: object) -> str:
+    return json.dumps(payload, ensure_ascii=False, indent=2)
+
+
+def _read_json(path: Path) -> dict | None:
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return None
+
+
+def _write_json(path: Path, payload: object) -> None:
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def _allowed(path: Path) -> bool:
+    try:
+        resolved = path.resolve()
+        return any(
+            resolved == root.resolve() or root.resolve() in resolved.parents
+            for root in MODULE_ROOTS
+        )
+    except OSError:
+        return False
+
+
+def submit(job: dict) -> dict:
+    job_id = uuid.uuid4().hex
+    inbox = ROOT / "inbox"
+    outbox = ROOT / "outbox"
+    inbox.mkdir(exist_ok=True)
+    outbox.mkdir(exist_ok=True)
+    _write_json(inbox / f"{job_id}.json", {**job, "job_id": job_id})
+    deadline = time.monotonic() + TIMEOUT
+    while time.monotonic() < deadline:
+        if (outbox / f"{job_id}.json").exists():
+            return _read_json(outbox / f"{job_id}.json") or {"status": "error"}
+        time.sleep(0.25)
+    return {"status": "error", "error": f"timeout {TIMEOUT}s", "job_id": job_id}
+
+
+def list_modules(query: str = "", limit: int = 100) -> dict:
+    rows = []
+    needle = query.casefold().strip()
+    for base in MODULE_ROOTS:
+        if not base.exists():
+            continue
+        for path in base.rglob("*.b3d"):
+            if needle and needle not in str(path).casefold():
+                continue
+            rows.append(
+                {
+                    "id": path.stem,
+                    "path": str(path),
+                    "bytes": path.stat().st_size,
+                }
+            )
+            if len(rows) >= limit:
+                break
+        if len(rows) >= limit:
+            break
+    return {"count": len(rows), "modules": rows}
+
+
+def tools_call(name: str, args: dict) -> dict:
+    if name == "bazis_health":
+        status = _read_json(ROOT / "status.json") or {}
+        return {"status": "ok" if status else "error", "gateway": status}
+    if name == "bazis_get_capabilities":
+        return {
+            "verified": [
+                "load_model", "inspect_module", "insert_module",
+                "assemble", "save_model", "get_panels",
+            ],
+            "partial": ["resize_module"],
+            "unsupported": [
+                "create_project", "get_edgebanding", "get_hardware",
+                "export_bom", "export_3d",
+            ],
+            "notes": {
+                "resize_module": "ElasticResize масштабирует, не пересчитывает зависимости",
+                "export_bom": "нужен штатный XML Спецификации",
+            },
+        }
+    if name == "bazis_list_modules":
+        return list_modules(args.get("query", ""), int(args.get("limit", 100)))
+    if name == "bazis_inspect_module":
+        path = Path(args["path"])
+        if not _allowed(path):
+            return {"status": "error", "error": "path not allowed"}
+        return submit({"operation": "build", "modules": [{"path": str(path), "x": 0}],
+                       "save_to": str(ROOT / "inspect_temp.b3d")})
+    if name == "bazis_load_model":
+        path = Path(args["path"])
+        if not _allowed(path):
+            return {"status": "error", "error": "path not allowed"}
+        return submit({"operation": "load", "path": str(path)})
+    if name in {"bazis_create_project", "bazis_export_bom", "bazis_export_3d"}:
+        return {"status": "NOT_IMPLEMENTED", "tool": name}
+    if name in {"bazis_get_edgebanding", "bazis_get_hardware"}:
+        return {"status": "UNSUPPORTED", "tool": name}
+    if name == "bazis_resize_module":
+        return {
+            "status": "UNSUPPORTED",
+            "tool": name,
+            "reason": "ElasticResize меняет геометрию механически; зависимые детали не пересчитываются",
+        }
+    if name in {"bazis_insert_module", "bazis_assemble", "bazis_save_model"}:
+        modules = args.get("modules") or []
+        if not modules:
+            return {"status": "error", "error": "modules required"}
+        clean = []
+        for item in modules:
+            path = Path(item["path"])
+            if not _allowed(path):
+                return {"status": "error", "error": f"path not allowed: {path}"}
+            clean.append({"path": str(path), "x": float(item.get("x", 0))})
+        save_to = Path(args.get("save_to", ROOT / f"{uuid.uuid4().hex}.b3d"))
+        if not _allowed(save_to):
+            return {"status": "error", "error": "save_to not allowed"}
+        return submit({"operation": "build", "modules": clean, "save_to": str(save_to)})
+    if name == "bazis_get_panels":
+        path_value = args.get("path")
+        if not path_value:
+            return {
+                "status": "NOT_IMPLEMENTED",
+                "error": "нужен path: состояние модели не сохраняется между заданиями",
+            }
+        path = Path(str(path_value))
+        if not _allowed(path):
+            return {"status": "error", "error": "path not allowed"}
+        return submit({"operation": "load", "path": str(path)})
+    if name == "bazis_job_status":
+        job_id = str(args.get("job_id", ""))
+        for folder in ("outbox", "processing", "inbox", "errors"):
+            path = ROOT / folder / f"{job_id}.json"
+            if path.exists():
+                return {"status": "found", "folder": folder, "result": _read_json(path)}
+        return {"status": "not_found", "job_id": job_id}
+    if name == "bazis_cancel_job":
+        job_id = str(args.get("job_id", ""))
+        src = ROOT / "inbox" / f"{job_id}.json"
+        if not src.exists():
+            return {"status": "not_cancellable", "job_id": job_id}
+        src.replace(ROOT / "errors" / f"{job_id}.json")
+        return {"status": "cancelled", "job_id": job_id}
+    return {"status": "NOT_IMPLEMENTED", "tool": name}
+
+
+def response(msg_id, result=None, error=None) -> dict:
+    payload = {"jsonrpc": "2.0", "id": msg_id}
+    if error is not None:
+        payload["error"] = {"code": -32601, "message": str(error)}
+    else:
+        payload["result"] = result
+    return payload
+
+
+def main() -> int:
+    ROOT.mkdir(exist_ok=True)
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            msg = json.loads(line)
+        except ValueError:
+            print(json.dumps(response(None, error="invalid json")), flush=True)
+            continue
+        method = msg.get("method")
+        msg_id = msg.get("id")
+        if method == "initialize":
+            result = {
+                "protocolVersion": PROTOCOL,
+                "capabilities": {"tools": {}},
+                "serverInfo": SERVER,
+            }
+        elif method == "notifications/initialized":
+            continue
+        elif method == "tools/list":
+            result = {
+                "tools": [
+                    {
+                        "name": name,
+                        "description": desc,
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                key: _ARG[key] for key in _TOOL_ARGS.get(name, [])
+                            },
+                            "required": [
+                                key
+                                for key in _TOOL_ARGS.get(name, [])
+                                if key in {"path", "job_id", "modules"}
+                            ],
+                            "additionalProperties": False,
+                        },
+                    }
+                    for name, desc in TOOLS.items()
+                ]
+            }
+        elif method == "tools/call":
+            params = msg.get("params") or {}
+            name = params.get("name")
+            if name not in TOOLS:
+                print(json.dumps(response(msg_id, error=f"unknown tool {name}")), flush=True)
+                continue
+            try:
+                payload = tools_call(name, params.get("arguments") or {})
+                result = {
+                    "content": [{"type": "text", "text": _json(payload)}],
+                    "isError": payload.get("status") in {"error", "NOT_IMPLEMENTED", "UNSUPPORTED"},
+                }
+            except Exception as exc:  # noqa: BLE001
+                result = {
+                    "content": [{"type": "text", "text": _json({"status": "error", "error": str(exc)})}],
+                    "isError": True,
+                }
+        else:
+            print(json.dumps(response(msg_id, error=f"method {method}")), flush=True)
+            continue
+        print(json.dumps(response(msg_id, result), ensure_ascii=False), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

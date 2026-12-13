@@ -16,7 +16,7 @@ from app.domain.nesting import nest_parts_guillotine
 from app.domain.parts import Part
 from app.services.cost_calc import calculate_cost
 
-MODEL = ROOT / "temp" / "kitchen_model_v2.json"
+MODEL = ROOT / "temp" / "confirmed_kitchen.json"
 OUT = Path(r"C:\Users\Public\FurnitureCalculator\REAL-KITCHEN-02")
 
 
@@ -89,7 +89,7 @@ def main() -> int:
         writer.writerows(all_items)
     payload = {
         "model": str(MODEL),
-        "model_file": "kitchen_model_v2.b3d",
+        "model_file": "confirmed_kitchen.b3d",
         "objects": len(all_items),
         "included_in_sheet_nesting": len(parts),
         "by_kind": dict(counts),

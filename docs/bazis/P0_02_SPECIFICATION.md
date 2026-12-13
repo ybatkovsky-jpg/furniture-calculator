@@ -62,3 +62,5 @@
 
 
 MCP `bazis_export_bom` на `mvp_final.b3d`: **PARTIAL**, 37 панелей, 15 профилей, 94 кромки, 53,57 м, 21 тип фурнитуры.
+
+Excel для менеджера: [PRICE_MAPPING.xlsx](PRICE_MAPPING.xlsx).

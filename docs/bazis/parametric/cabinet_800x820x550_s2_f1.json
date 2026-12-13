@@ -1,0 +1,99 @@
+{
+  "name": "cabinet_800x820x550_s2_f1",
+  "parameters": {
+    "width": 800,
+    "height": 820,
+    "depth": 550,
+    "shelves": 2,
+    "doors": 1
+  },
+  "panels": [
+    {
+      "name": "Панель1",
+      "w": 550,
+      "h": 820,
+      "t": 16,
+      "material": "ДСП бук",
+      "gx": 0,
+      "gy": 0,
+      "gz": 0
+    },
+    {
+      "name": "Панель1",
+      "w": 550,
+      "h": 820,
+      "t": 16,
+      "material": "ДСП бук",
+      "gx": 784,
+      "gy": 0,
+      "gz": 0
+    },
+    {
+      "name": "Панель1",
+      "w": 768,
+      "h": 550,
+      "t": 16,
+      "material": "ДСП бук",
+      "gx": 16,
+      "gy": -1.2212453270876722e-13,
+      "gz": 0
+    },
+    {
+      "name": "Панель1",
+      "w": 768,
+      "h": 550,
+      "t": 16,
+      "material": "ДСП бук",
+      "gx": 16,
+      "gy": 803.9999999999999,
+      "gz": 0
+    },
+    {
+      "name": "Панель1",
+      "w": 768,
+      "h": 550,
+      "t": 16,
+      "material": "ДСП бук",
+      "gx": 16,
+      "gy": 278.6666666666666,
+      "gz": 0
+    },
+    {
+      "name": "Панель1",
+      "w": 768,
+      "h": 550,
+      "t": 16,
+      "material": "ДСП бук",
+      "gx": 16,
+      "gy": 541.3333333333333,
+      "gz": 0
+    },
+    {
+      "name": "Панель",
+      "w": 800,
+      "h": 820,
+      "t": 16,
+      "material": "ДСП бук",
+      "gx": 0,
+      "gy": 0,
+      "gz": 534
+    },
+    {
+      "name": "Панель",
+      "w": 800,
+      "h": 820,
+      "t": 16,
+      "material": "ДСП бук",
+      "gx": 0,
+      "gy": 0,
+      "gz": 0
+    }
+  ],
+  "panel_count": 8,
+  "source": "BAZIS Script API AddVertPanel/AddHorizPanel/AddFrontPanel",
+  "limitations": [
+    "no edges generated",
+    "no hardware objects",
+    "material is default ДСП бук"
+  ]
+}

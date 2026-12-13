@@ -71,7 +71,35 @@ function Build-Script([string]$id, $job) {
         '}',
         'try {'
     )
-    if ($operation -eq 'build' -or $operation -eq 'build_tree') {
+    if ($operation -eq 'cabinet') {
+        $w = [int]$job.width
+        $h = [int]$job.height
+        $d = [int]$job.depth
+        $shelves = [int]$job.shelves
+        $doors = [int]$job.doors
+        if ($w -lt 300 -or $w -gt 1200 -or $h -lt 300 -or $h -gt 1200 -or $d -lt 200 -or $d -gt 800) {
+            throw "cabinet dimensions out of range"
+        }
+        if ($shelves -lt 0 -or $shelves -gt 8 -or $doors -lt 0 -or $doors -gt 4) {
+            throw "shelves/doors out of range"
+        }
+        $saveTo = [string]$job.save_to
+        if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
+        $name = 'Cabinet_' + $w + 'x' + $h + 'x' + $d
+        $lines += 'var W=' + $w + ', H=' + $h + ', D=' + $d + ', T=16, N=' + $shelves + ', F=' + $doors + ';'
+        $lines += 'var b=BeginBlock("' + $name + '");'
+        $lines += 'var p;'
+        $lines += 'p=AddVertPanel(0,0,D,H,0);'
+        $lines += 'p=AddVertPanel(0,0,D,H,W-T);'
+        $lines += 'p=AddHorizPanel(T,0,W-T,D,0);'
+        $lines += 'p=AddHorizPanel(T,0,W-T,D,H-T);'
+        $lines += 'for(var s=1;s<=N;s++){ var sy=T+(H-2*T)*s/(N+1); p=AddHorizPanel(T,0,W-T,D,sy); }'
+        $lines += 'p=AddFrontPanel(0,0,W,H,D-T);'
+        $lines += 'for(var f=0;f<F;f++){ var x1=W*f/F, x2=W*(f+1)/F; p=AddFrontPanel(x1,0,x2,H,0); }'
+        $lines += 'EndBlock(); Model.Add(b); SaveModel("' + $saveTo.Replace('\','/') + '"); result.saved=true;'
+        $lines += 'result.parameters={width:W,height:H,depth:D,shelves:N,doors:F};'
+    }
+    elseif ($operation -eq 'build' -or $operation -eq 'build_tree') {
         foreach ($m in @($job.modules)) {
             $path = [string]$m.path
             if (-not (Test-AllowedPath $path)) { throw "path not allowed: $path" }

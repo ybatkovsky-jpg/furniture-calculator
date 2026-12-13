@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -16,7 +17,7 @@ from app.domain.nesting import nest_parts_guillotine
 from app.domain.parts import Part
 from app.services.cost_calc import calculate_cost
 
-MODEL = ROOT / "temp" / "confirmed_kitchen.json"
+MODEL = Path(os.environ.get("MODEL_PATH", str(ROOT / "temp" / "confirmed_kitchen.json")))
 OUT = Path(r"C:\Users\Public\FurnitureCalculator\REAL-KITCHEN-02")
 
 

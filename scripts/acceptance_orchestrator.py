@@ -71,8 +71,18 @@ def main() -> int:
         missing.append("нет объектов модели")
     if cost.get("by_kind", {}).get("PROFILE", 0) and not cost.get("hardware_cost"):
         missing.append("профиль/фурнитура без цены")
-    if int(cost.get("objects", 0)) < 60:
-        missing.append(f"модель неполная: {cost.get('objects')} объектов")
+    # Никакого фиксированного порога 60: проверяем роли деталей и обязательные данные.
+    kinds = cost.get("by_kind") or {}
+    if not kinds.get("LDSP"):
+        missing.append("нет листовых деталей")
+    if not kinds.get("FACADE"):
+        missing.append("нет фасадов")
+    if not cost.get("hardware_cost"):
+        missing.append("фурнитура отсутствует/без цены")
+    if not cost.get("edge_m"):
+        missing.append("кромка не рассчитана")
+    if not cost.get("objects"):
+        missing.append("модель пуста")
     status = "preliminary" if missing else "ready_for_review"
     result = {"status": status, "modules": len(modules), "objects": cost.get("objects"),
               "sheets": cost.get("sheets"), "cost_30": cost.get("cost_default_30"),

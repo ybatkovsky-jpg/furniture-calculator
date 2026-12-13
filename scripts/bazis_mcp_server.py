@@ -209,25 +209,37 @@ def _allowed(path: Path) -> bool:
 
 
 def submit(job: dict) -> dict:
-    job_id = uuid.uuid4().hex
-    inbox = ROOT / "inbox"
-    outbox = ROOT / "outbox"
-    inbox.mkdir(exist_ok=True)
-    outbox.mkdir(exist_ok=True)
-    _write_json(inbox / f"{job_id}.json", {**job, "job_id": job_id})
-    deadline = time.monotonic() + TIMEOUT
-    while time.monotonic() < deadline:
-        if (outbox / f"{job_id}.json").exists():
-            parsed = _read_json(outbox / f"{job_id}.json")
-            if parsed is None:
-                # Файл мог быть создан, но ещё не дописан.
-                time.sleep(0.3)
+    last: dict = {"status": "error"}
+    for attempt in (1, 2):
+        job_id = uuid.uuid4().hex
+        inbox = ROOT / "inbox"
+        outbox = ROOT / "outbox"
+        inbox.mkdir(exist_ok=True)
+        outbox.mkdir(exist_ok=True)
+        _write_json(inbox / f"{job_id}.json", {**job, "job_id": job_id})
+        deadline = time.monotonic() + TIMEOUT
+        while time.monotonic() < deadline:
+            if (outbox / f"{job_id}.json").exists():
                 parsed = _read_json(outbox / f"{job_id}.json")
-            if parsed is None:
-                return {"status": "error", "error": "bad_json", "job_id": job_id}
-            return parsed
-        time.sleep(0.25)
-    return {"status": "error", "error": f"timeout {TIMEOUT}s", "job_id": job_id}
+                if parsed is None:
+                    time.sleep(0.3)
+                    parsed = _read_json(outbox / f"{job_id}.json")
+                if parsed is None:
+                    last = {"status": "error", "error": "bad_json", "job_id": job_id}
+                    break
+                if parsed.get("status") == "success":
+                    parsed["attempt"] = attempt
+                    return parsed
+                last = {**parsed, "attempt": attempt}
+                if "timeout" not in str(parsed.get("error", "")).casefold():
+                    return last
+                break
+            time.sleep(0.25)
+        else:
+            last = {"status": "error", "error": f"timeout {TIMEOUT}s", "job_id": job_id}
+        if attempt == 1:
+            time.sleep(0.5)
+    return last
 
 
 def list_modules(query: str = "", limit: int = 100) -> dict:

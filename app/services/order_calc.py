@@ -15,6 +15,66 @@ from app.services.cost_calc import CostBreakdown, calculate_cost
 
 
 @dataclass
+class Customer:
+    id: str
+    name: str
+
+
+@dataclass
+class Property:
+    id: str
+    customer_id: str
+    address: str = ""
+
+
+@dataclass
+class Room:
+    id: str
+    property_id: str
+    name: str
+
+
+@dataclass
+class ModuleNode:
+    id: str
+    product_id: str
+    kind: str
+    width_mm: int = 0
+    height_mm: int = 0
+    depth_mm: int = 0
+
+
+@dataclass
+class DetailNode:
+    id: str
+    module_id: str
+    name: str
+    width_mm: int = 0
+    height_mm: int = 0
+    material: str = ""
+
+
+@dataclass
+class ProjectHierarchy:
+    customer: Customer
+    property: Property
+    rooms: list[Room] = field(default_factory=list)
+    products: list[str] = field(default_factory=list)
+    modules: list[ModuleNode] = field(default_factory=list)
+    details: list[DetailNode] = field(default_factory=list)
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "customer": self.customer.__dict__,
+            "property": self.property.__dict__,
+            "rooms": [r.__dict__ for r in self.rooms],
+            "products": self.products,
+            "modules": [m.__dict__ for m in self.modules],
+            "details": [d.__dict__ for d in self.details],
+        }
+
+
+@dataclass
 class OrderProduct:
     """Одно изделие в заказе; стоимости — без общих расходов заказа."""
 
@@ -44,6 +104,7 @@ class JointNesting:
     sheets: int
     used_area_m2: float
     waste_percent: float
+    layout: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass
@@ -79,7 +140,7 @@ class OrderTotals:
         }
 
 
-def joint_nesting(products: list[OrderProduct], sheet_sizes: dict[str, tuple[int, int]] | None = None) -> list[JointNesting]:
+def joint_nesting(products: list[OrderProduct], sheet_sizes: dict[str, tuple[int, int]] | None = None, *, grain_locked: bool = False) -> list[JointNesting]:
     """Оптимизация раскроя по всем изделиям, не по отдельности.
 
     Группировка: материал + толщина (декор передаётся в material).
@@ -91,12 +152,23 @@ def joint_nesting(products: list[OrderProduct], sheet_sizes: dict[str, tuple[int
             groups.setdefault(key, []).append(part)
     result: list[JointNesting] = []
     for (material, thickness), parts in groups.items():
-        nest = nest_parts_guillotine(parts, sheet_sizes=sheet_sizes, grain_locked=False)
+        nest = nest_parts_guillotine(parts, sheet_sizes=sheet_sizes, grain_locked=grain_locked)
+        layout = [
+            {"sheet": sheet.sheet_index, "x": p.x_mm, "y": p.y_mm, "w": p.width_mm,
+             "h": p.height_mm, "part": p.name, "rotated": p.rotated}
+            for sheet in nest.layouts for p in sheet.parts
+        ]
         result.append(JointNesting(
             material=material, thickness_mm=thickness, parts=sum(p.quantity for p in parts),
             sheets=nest.sheets_count, used_area_m2=nest.used_area_m2, waste_percent=nest.waste_percent,
+            layout=layout,
         ))
     return result
+
+
+def calculate_single_order(product: OrderProduct, **kwargs: Any) -> OrderTotals:
+    """Любое одиночное изделие — заказ из одного изделия (общий путь)."""
+    return calculate_order([product], **kwargs)
 
 
 def calculate_order(

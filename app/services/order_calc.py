@@ -104,6 +104,8 @@ class JointNesting:
     sheets: int
     used_area_m2: float
     waste_percent: float
+    remnant_area_m2: float = 0.0
+    technological_waste_m2: float = 0.0
     layout: list[dict[str, Any]] = field(default_factory=list)
 
 
@@ -158,10 +160,13 @@ def joint_nesting(products: list[OrderProduct], sheet_sizes: dict[str, tuple[int
              "h": p.height_mm, "part": p.name, "rotated": p.rotated}
             for sheet in nest.layouts for p in sheet.parts
         ]
+        sheet = (sheet_sizes or {}).get(material, (2800, 2070))
+        unused_area = sheet[0] * sheet[1] / 1_000_000 * nest.sheets_count - nest.used_area_m2
         result.append(JointNesting(
             material=material, thickness_mm=thickness, parts=sum(p.quantity for p in parts),
             sheets=nest.sheets_count, used_area_m2=nest.used_area_m2, waste_percent=nest.waste_percent,
-            layout=layout,
+            remnant_area_m2=round(max(0.0, unused_area), 4),
+            technological_waste_m2=0.0, layout=layout,
         ))
     return result
 

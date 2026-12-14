@@ -63,6 +63,7 @@ def test_joint_map_three_bases_one_sheet() -> None:
     assert joints[0].parts == 18
     assert joints[0].sheets == 1
     assert joints[0].layout
+    assert joints[0].remnant_area_m2 > 0
 
 
 def test_exports_do_not_duplicate_shared(tmp_path: Path) -> None:

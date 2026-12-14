@@ -29,6 +29,7 @@ from app.services.bazis_estimate_bridge import estimate_from_procurement
 from app.services.bazis_procurement import build_procurement
 from app.services.bazis_spec import BazisSpec
 from app.services.cost_calc import calculate_cost
+from app.services.financial_policy import policy_compliance_issues, policy_fingerprint
 from app.services.pricing_policy import coerce_policy
 from app.services.variant_catalog import Requirements, Rule, load_catalog, select_entry
 from app.services.variant_tiers import TIER_BY_KEY
@@ -286,10 +287,19 @@ def tier_estimate(
     priced_spec = _hardware_spec(spec, hardware_counts, selections)
     procurement = build_procurement(priced_spec, price_items, [])
 
-    estimate: Estimate = estimate_from_procurement(procurement, job_id=job_id, spec=priced_spec)
     policy = coerce_policy(None)
     if profit_rate is not None:
         policy = replace(policy, profit_rate=float(profit_rate))
+    policy_issues = policy_compliance_issues(policy)
+    policy_status = (
+        "scenario" if profit_rate is not None and policy_issues
+        else "unverified" if policy_issues
+        else policy.policy_status
+    )
+    estimate: Estimate = estimate_from_procurement(
+        procurement, job_id=job_id, spec=priced_spec,
+        policy_version=policy.version, policy_status=policy_status,
+    )
 
     # Разложить известные строки закупки по компонентам себестоимости.
     components = {
@@ -386,9 +396,12 @@ def tier_estimate(
             "final_cash": breakdown.final_cash,
             "final_noncash": breakdown.final_noncash,
         },
-        "policy": {"version": policy.version, "status": policy.policy_status,
+        "policy": {"version": policy.version, "status": policy_status,
                    "profit_rate": policy.profit_rate,
-                   "installation_rate": policy.installation_rate},
+                   "installation_rate": policy.installation_rate,
+                   "fingerprint": policy_fingerprint(policy),
+                   "compliance_issues": policy_issues},
+        "diagnostic_only": True,
         "missing": missing,
         "lines_total": round(lines_total, 2),
         "lines_match_subtotal": abs(lines_total - known) <= 0.05,

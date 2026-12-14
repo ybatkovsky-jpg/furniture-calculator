@@ -36,6 +36,7 @@ def test_manager_token_protects_api(monkeypatch) -> None:
     from app.web import server
 
     monkeypatch.setattr(server.settings, "web_manager_token", "secret-token")
+    server.QUOTES["any"] = {"owner": "manager", "quote": {}, "modules": []}
     assert client.get("/api/quotes/any/versions").status_code == 401
     response = client.get(
         "/api/quotes/any/versions",
@@ -211,7 +212,8 @@ def test_approve_quote_sets_author(monkeypatch) -> None:
     )
     assert response.status_code == 200, response.json()
     approval = server.QUOTES["approve-quote"]["quote"]["approval"]
-    assert approval["approved_by"] == "Иван Петров"
+    # SEC-01: автор — аутентифицированная identity, а не approved_by из тела.
+    assert approval["approved_by"] == "local"
     assert approval["quote_hash"]
     assert len(approval["variants"]) == 3
     assert [row["tier"] for row in approval["variants"]] == [
@@ -320,6 +322,7 @@ def test_quote_versions_endpoint(monkeypatch) -> None:
     async def fake_versions(quote_id):
         return [{"version_no": 1, "reason": "initial"}]
 
+    server.QUOTES["abc"] = {"owner": "", "quote": {}, "modules": []}
     monkeypatch.setattr(server, "list_web_quote_versions", fake_versions)
     response = client.get("/api/quotes/abc/versions")
     assert response.status_code == 200

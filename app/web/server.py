@@ -57,6 +57,7 @@ from app.services.order_export import (
     write_excel,
 )
 from app.services.order_store import (
+    OrderConflictError,
     approve_order,
     backup_database,
     get_approval,
@@ -123,6 +124,20 @@ async def _get_quote(quote_id: str) -> dict[str, Any] | None:
     if loaded is not None:
         QUOTES[quote_id] = loaded
     return loaded
+
+
+def _require_quote_owner(request: Request, data: dict[str, Any]) -> None:
+    """STO-05: расчёт доступен только своему менеджеру.
+
+    Старые снимки без owner в dev считаются локальными; в prod такой доступ
+    запрещён, пока владелец не будет проставлен.
+    """
+    manager = require_manager(request)
+    owner = str(data.get("owner") or "")
+    if owner and owner != manager.id:
+        raise HTTPException(403, "Нет доступа к расчёту")
+    if not owner and settings.is_production:
+        raise HTTPException(403, "Расчёт без владельца: доступ запрещён")
 
 
 async def _put_quote(quote_id: str, data: dict[str, Any]) -> None:
@@ -343,11 +358,12 @@ async def catalog_problems() -> JSONResponse:
 
 
 @app.get("/confirmation/{quote_id}", response_class=HTMLResponse)
-async def confirmation_page(quote_id: str) -> HTMLResponse:
+async def confirmation_page(quote_id: str, request: Request) -> HTMLResponse:
     """P2: подтверждение распознанной конструкции менеджером."""
     data = await _get_quote(quote_id)
     if not data:
         raise HTTPException(404, "Расчёт не найден")
+    _require_quote_owner(request, data)
     modules = data.get("modules") or []
     payload = json.dumps(modules, ensure_ascii=False).replace("</", "<\\/")
     rows = []
@@ -993,6 +1009,7 @@ async def project_page(project_id: str, page_index: int) -> FileResponse:
 async def _analyze_image_path(
     image_path: Path,
     *,
+    owner: str = "",
     project_id: str | None = None,
     page_index: int = 0,
     pages_total: int = 1,
@@ -1056,6 +1073,7 @@ async def _analyze_image_path(
             "image": str(image_path),
             "project_id": project_id,
             "page_index": page_index,
+            "owner": owner,
         },
     )
     await save_web_quote_version(
@@ -1141,6 +1159,7 @@ async def analyze_project_page(
         )
     data = await _analyze_image_path(
         Path(page.image_path),
+        owner=require_manager(request).id,
         project_id=project_id,
         page_index=page_index,
         pages_total=len(project.pages),
@@ -1171,22 +1190,27 @@ async def analyze(request: Request, file: UploadFile = File(...)) -> JSONRespons
     except OSError as exc:
         raise HTTPException(500, f"Не удалось сохранить файл: {exc}") from exc
 
-    data = await _analyze_image_path(temp_path)
+    data = await _analyze_image_path(temp_path, owner=require_manager(request).id)
     return JSONResponse(data)
 
 
 
 @app.get("/api/quotes/{quote_id}/versions")
-async def quote_versions(quote_id: str) -> JSONResponse:
+async def quote_versions(quote_id: str, request: Request) -> JSONResponse:
     """История редакций состава для веб-расчёта."""
+    data = await _get_quote(quote_id)
+    if not data:
+        raise HTTPException(404, "Расчёт не найден")
+    _require_quote_owner(request, data)
     return JSONResponse({"versions": await list_web_quote_versions(quote_id)})
 
 
 @app.get("/api/quotes/{quote_id}/approval")
-async def quote_approval(quote_id: str) -> JSONResponse:
+async def quote_approval(quote_id: str, request: Request) -> JSONResponse:
     data = await _get_quote(quote_id)
     if not data:
         raise HTTPException(404, "Расчёт не найден")
+    _require_quote_owner(request, data)
     approval = (data.get("quote") or {}).get("approval") or {}
     return JSONResponse({"approval": approval, "approved": bool(approval)})
 
@@ -1207,7 +1231,8 @@ async def approve_quote(
     data = await _get_quote(quote_id)
     if not data:
         raise HTTPException(404, "Расчёт не найден")
-    approved_by = str(payload.get("approved_by") or "manager").strip()[:120]
+    _require_quote_owner(request, data)
+    approved_by = require_manager(request).id
     try:
         approval = build_approval(
             data,
@@ -1265,11 +1290,12 @@ async def approve_quote(
 
 
 @app.get("/api/excel/{quote_id}")
-async def excel(quote_id: str) -> FileResponse:
+async def excel(quote_id: str, request: Request) -> FileResponse:
     """Excel из снимка расчёта — тот же путь, что у бота."""
     data = await _get_quote(quote_id)
     if not data:
         raise HTTPException(404, "Расчёт не найден — распознайте заново")
+    _require_quote_owner(request, data)
     quote = data["quote"]
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     output = OUT_DIR / f"расчёт-{quote_id}.xlsx"
@@ -1308,6 +1334,7 @@ IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 @app.post("/api/kp/{quote_id}")
 async def kp_docx(
     quote_id: str,
+    request: Request,
     payload: str = Form("{}"),
     images: list[UploadFile] = File(default=[]),  # noqa: B008 — идиома FastAPI
 ) -> FileResponse:
@@ -1315,6 +1342,7 @@ async def kp_docx(
     data = await _get_quote(quote_id)
     if not data:
         raise HTTPException(404, "Расчёт не найден — распознайте заново")
+    _require_quote_owner(request, data)
     try:
         payload_data = json.loads(payload or "{}")
     except json.JSONDecodeError as exc:
@@ -1477,6 +1505,7 @@ def _resolve_selections(payload: Any, label: str) -> dict[str, Any]:
 @app.post("/api/kp-pdf/{quote_id}")
 async def kp_pdf(
     quote_id: str,
+    request: Request,
     payload: str = Form("{}"),
     images: list[UploadFile] = File(default=[]),  # noqa: B008
 ) -> FileResponse:
@@ -1484,6 +1513,7 @@ async def kp_pdf(
     data = await _get_quote(quote_id)
     if not data:
         raise HTTPException(404, "Расчёт не найден — распознайте заново")
+    _require_quote_owner(request, data)
     try:
         payload_data = json.loads(payload or "{}")
     except json.JSONDecodeError as exc:
@@ -1570,11 +1600,12 @@ def _validate_modules(modules: Any) -> list[dict]:
 
 
 @app.post("/api/recalc/{quote_id}")
-async def recalc(quote_id: str, payload: dict = Body(default={})) -> JSONResponse:  # noqa: B008
+async def recalc(quote_id: str, request: Request, payload: dict = Body(default={})) -> JSONResponse:  # noqa: B008
     """Пересчитать смету по составу, отредактированному в вебе."""
     data = await _get_quote(quote_id)
     if not data:
         raise HTTPException(404, "Расчёт не найден — распознайте заново")
+    _require_quote_owner(request, data)
 
     modules = _validate_modules(payload.get("modules"))
     default_materials_, default_hardware = default_materials()
@@ -2288,15 +2319,27 @@ def order_save(order_id: str, payload: dict, request: Request) -> dict:
     if stored is not None:
         _require_owner(request, stored)
     calc = _calculate_web_order(payload)
-    saved = save_order(
-        order_id, payload.get("products", []), totals=calc.as_dict(),
-        price_version=str(payload.get("price_version") or "current"),
-        policy_version=str(getattr(settings, "policy_version", "1.0") or "1.0"),
-        reason=str(payload.get("reason") or "web-order"),
-        meta={"payload": payload, "customer": payload.get("customer", {}),
-              "property": payload.get("property", {}), "rooms": payload.get("rooms", [])},
-        owner=manager.id,
-    )
+    expected = payload.get("expected_version")
+    try:
+        saved = save_order(
+            order_id, payload.get("products", []), totals=calc.as_dict(),
+            price_version=str(payload.get("price_version") or "current"),
+            policy_version=str(getattr(settings, "policy_version", "1.0") or "1.0"),
+            reason=str(payload.get("reason") or "web-order"),
+            meta={"payload": payload, "customer": payload.get("customer", {}),
+                  "property": payload.get("property", {}), "rooms": payload.get("rooms", [])},
+            owner=manager.id,
+            expected_version=int(expected) if expected is not None else None,
+        )
+    except OrderConflictError as exc:
+        return JSONResponse(
+            {
+                "detail": str(exc),
+                "current_version": exc.current,
+                "expected_version": exc.expected,
+            },
+            status_code=409,
+        )
     return {"saved": saved, "totals": calc.as_dict()}
 
 

@@ -25,6 +25,7 @@ class WebQuote(Base):
     quote = Column(JSON, nullable=True)
     validation = Column(JSON, nullable=True)
     image_path = Column(String(500), nullable=True)
+    owner = Column(String(64), nullable=True, index=True)
     created_at = Column(DateTime, default=utc_now, index=True)
 
     def __repr__(self) -> str:

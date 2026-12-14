@@ -33,6 +33,7 @@ async def save_web_quote(quote_id: str, data: dict[str, Any]) -> bool:
             row.quote = data.get("quote")
             row.validation = data.get("validation")
             row.image_path = data.get("image")
+            row.owner = data.get("owner")
             await session.commit()
         return True
     except (SQLAlchemyError, OSError) as exc:
@@ -55,6 +56,7 @@ async def load_web_quote(quote_id: str) -> dict[str, Any] | None:
                 "image": row.image_path,
                 "project_id": row.project_id,
                 "page_index": row.page_index,
+                "owner": row.owner,
             }
     except (SQLAlchemyError, OSError) as exc:
         logger.warning("Веб-расчёт %s не прочитан из БД: %s", quote_id, exc)

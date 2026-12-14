@@ -60,6 +60,16 @@ if _SESSION_DB.exists():
     finally:
         _cleanup.close()
 
+# Схема тестовой БД: в CI рабочей БД нет, а копия рабочей может отставать
+# от моделей. Применяем Alembic к временной БД, а не create_all.
+from alembic import command  # noqa: E402
+from alembic.config import Config  # noqa: E402
+
+_ROOT = Path(__file__).resolve().parents[1]
+_alembic = Config(str(_ROOT / "alembic.ini"))
+_alembic.set_main_option("script_location", str(_ROOT / "alembic"))
+command.upgrade(_alembic, "head")
+
 
 @pytest.fixture(scope="session", autouse=True)
 def _isolated_database_paths():

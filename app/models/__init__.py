@@ -6,6 +6,7 @@ from app.models.base import Base
 from app.models.calculation import Calculation, CommercialOffer
 from app.models.calculation_version import CalculationVersion
 from app.models.glass import GlassType
+from app.models.order import Order, OrderApproval, OrderVersion
 from app.models.price import PriceHistory, PriceItem
 from app.models.project import Project
 from app.models.project_status import ProjectStatus
@@ -20,6 +21,9 @@ __all__ = [
     "CalculationVersion",
     "CommercialOffer",
     "GlassType",
+    "Order",
+    "OrderApproval",
+    "OrderVersion",
     "PriceHistory",
     "PriceItem",
     "Project",

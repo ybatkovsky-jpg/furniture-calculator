@@ -18,7 +18,9 @@ from app.domain.parts import Part
 from app.services.cost_calc import calculate_cost
 
 MODEL = Path(os.environ.get("MODEL_PATH", str(ROOT / "temp" / "confirmed_kitchen.json")))
-OUT = Path(r"C:\Users\Public\FurnitureCalculator\REAL-KITCHEN-02")
+OUT = Path(os.environ.get("MODEL_OUTPUT_DIR", r"C:\Users\Public\FurnitureCalculator\REAL-KITCHEN-02"))
+JOB_ID = os.environ.get("MODEL_JOB_ID", "")
+MODEL_FILE = os.environ.get("MODEL_FILE", "confirmed_kitchen.b3d")
 
 
 def classify(material: str, name: str = "") -> str:
@@ -60,6 +62,10 @@ def main() -> int:
             "sheet_kind": kind if kind in {"LDSP", "HDF", "MDF"} else "",
         })
 
+    if not all_items:
+        raise ValueError("empty model: no panels")
+    OUT.mkdir(parents=True, exist_ok=True)
+
     parts = [
         Part(
             id=str(item["id"]),
@@ -94,7 +100,8 @@ def main() -> int:
         writer.writerows(all_items)
     payload = {
         "model": str(MODEL),
-        "model_file": "confirmed_kitchen.b3d",
+        "model_file": MODEL_FILE,
+        "job_id": JOB_ID,
         "objects": len(all_items),
         "included_in_sheet_nesting": len(parts),
         "by_kind": dict(counts),

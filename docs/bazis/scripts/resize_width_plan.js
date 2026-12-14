@@ -1,6 +1,19 @@
-/* Diagnostic width-only edit. BAZIS Script API; no automatic production approval. */
+/* Diagnostic width edit for arbitrary construction types. BAZIS Script API;
+   no automatic production approval.
+
+   schema_version 2 adds:
+   - axis (0 = X, 1 = Y): the axis along which the module's width grows;
+   - per-panel growth 0..delta and per-object shift 0..delta (so two doors can
+     share the increase and keep their gap);
+   - panel dimension mapping by measured span, not by assuming global X;
+   - new-overlap and door-gap checks, so a "successful" save cannot contain
+     overlapping doors or changed gaps.
+
+   schema_version 1 (axis = X, each panel grows 0 or delta) stays readable.
+*/
 function applyResizeWidthPlan(plan, savePath) {
     var tol = 0.1;
+    var gapTol = 0.5;
     function fail(msg) { throw new Error(msg); }
     function finite(v) { return typeof v === 'number' && isFinite(v); }
     function vector(v) {
@@ -20,6 +33,9 @@ function applyResizeWidthPlan(plan, savePath) {
     function equalBox(a, b) { return equalVec(a.min, b.min) && equalVec(a.max, b.max); }
     function span(b, i) { return b.max[i] - b.min[i]; }
     function size(o) { return vector([o.ContourWidth, o.ContourHeight, o.Thickness]); }
+    function overlap(aMin, aMax, bMin, bMax) {
+        return Math.min(aMax, bMax) - Math.max(aMin, bMin);
+    }
     function lookup(path) {
         if (typeof path !== 'string' || !/^model(?:\.(?:0|[1-9][0-9]*))+$/.test(path)) fail('invalid object path');
         var ids = path.split('.'), o = Model;
@@ -57,11 +73,20 @@ function applyResizeWidthPlan(plan, savePath) {
     }
     function material(o) { return String(o.MaterialName); }
     function edgeCount(o) { try { return o.Butts.Count; } catch (e) { return null; } }
-    if (!plan || plan.schema_version !== 1 || !Array.isArray(plan.entries) || !plan.entries.length) fail('invalid resize plan');
+    if (!plan || (plan.schema_version !== 1 && plan.schema_version !== 2) ||
+            !Array.isArray(plan.entries) || !plan.entries.length) fail('invalid resize plan');
+    var axis = plan.schema_version === 2 ? Number(plan.axis) : 0;
+    if (axis !== 0 && axis !== 1) fail('only X or Y width growth supported');
+    var others = [0, 1, 2].filter(function(a) { return a !== axis; });
     var before = box(plan.source_bounds_mm), target = box(plan.target_bounds_mm);
-    var delta = span(target, 0) - span(before, 0);
-    if (!finite(delta) || delta <= 0 || !equalVec(before.min, target.min) ||
-            !same(before.max[1], target.max[1]) || !same(before.max[2], target.max[2])) fail('only positive X-width growth supported');
+    var delta = span(target, axis) - span(before, axis);
+    if (!finite(delta) || delta <= 0) fail('only positive width growth supported');
+    for (var k = 0; k < 3; k++) {
+        if (k === axis) continue;
+        if (!same(before.min[k], target.min[k]) || !same(before.max[k], target.max[k])) {
+            fail('only width growth supported: other axes must not change');
+        }
+    }
     if (!equalBox(modelBounds(), before)) fail('source model bounds mismatch');
     var states = [], paths = [], expectedPanels = 0, actualPanels = 0;
     Model.forEachPanel(function(p) { actualPanels++; });
@@ -73,36 +98,93 @@ function applyResizeWidthPlan(plan, savePath) {
             if (p === entry.path || p.indexOf(entry.path + '.') === 0 || entry.path.indexOf(p + '.') === 0) fail('overlapping object paths');
         });
         paths.push(entry.path);
-        var dx = dst.min[0] - src.min[0];
-        if (dx < -tol || dx > delta + tol || !same(src.min[1], dst.min[1]) || !same(src.min[2], dst.min[2]) ||
-                !same(src.max[1], dst.max[1]) || !same(src.max[2], dst.max[2])) fail('non-width transformation: ' + entry.path);
-        var state = {entry: entry, object: o, material: null, edges: null};
+        var dx = dst.min[axis] - src.min[axis];
+        var grow = span(dst, axis) - span(src, axis);
+        if (!finite(dx) || !finite(grow) || dx < -tol || grow < -tol || dx > delta + tol || grow > delta + tol ||
+                dx + grow > delta + tol) fail('non-width transformation: ' + entry.path);
+        for (var k = 0; k < 3; k++) {
+            if (k === axis) continue;
+            if (!same(src.min[k], dst.min[k]) || !same(src.max[k], dst.max[k])) {
+                fail('non-width transformation (other axis): ' + entry.path);
+            }
+        }
+        var state = {entry: entry, object: o, material: null, edges: null, growDimension: null};
         if (entry.kind === 'panel') {
             expectedPanels++;
             var s = vector(entry.source_size_mm), t = vector(entry.target_size_mm);
             if (!equalVec(size(o), s) || s.some(function(v) { return v <= 0; }) || t.some(function(v) { return v <= 0; }) ||
-                    !same(s[1], t[1]) || !same(s[2], t[2])) fail('invalid panel dimensions: ' + entry.path);
-            var dw = t[0] - s[0];
-            if ((!same(dw, 0) && !same(dw, delta)) || !same(span(dst, 0) - span(src, 0), dw)) fail('panel width/bounds mismatch: ' + entry.path);
-            if (!same(dw, 0) && !same(span(src, 0), s[0])) fail('contour width not aligned with X: ' + entry.path);
+                    !same(s[2], t[2])) fail('invalid panel dimensions: ' + entry.path);
+            if (same(grow, 0)) {
+                if (!equalVec(s, t)) fail('move-only panel cannot change size: ' + entry.path);
+            } else {
+                var wAligned = same(span(src, axis), s[0]);
+                var hAligned = same(span(src, axis), s[1]);
+                if (!wAligned && !hAligned) fail('panel contour not aligned with growth axis: ' + entry.path);
+                // Square panel (например, столешница 600×600): шириной считаем
+                // ContourWidth, как в проверенном плане 650. Если локальная
+                // ось на самом деле другая, verify поймает расхождение bounds
+                // до сохранения.
+                if (wAligned) {
+                    if (!same(t[0], s[0] + grow) || !same(t[1], s[1])) fail('panel width growth mismatch: ' + entry.path);
+                    state.growDimension = 'width';
+                } else {
+                    if (!same(t[1], s[1] + grow) || !same(t[0], s[0])) fail('panel height growth mismatch: ' + entry.path);
+                    state.growDimension = 'height';
+                }
+            }
             state.material = material(o); state.edges = edgeCount(o);
         } else if (entry.kind === 'rigid') {
-            if (!same(span(src, 0), span(dst, 0))) fail('rigid group cannot resize');
+            if (!same(span(src, axis), span(dst, axis))) fail('rigid group cannot resize');
             // A rigid group may contain fittings, not sheet panels.
-            function containsPanel(node) {
-                try { if (finite(node.Thickness) && node.Thickness > 0) return true; } catch (e) {}
-                for (var j = 0; j < (node.Count || 0); j++) if (containsPanel(node.Objects[j])) return true;
+            function containsSheet(node) {
+                try { if (finite(node.Thickness) && node.Thickness > 0 && node.Thickness <= 60) return true; } catch (e) {}
+                for (var j = 0; j < (node.Count || 0); j++) if (containsSheet(node.Objects[j])) return true;
                 return false;
             }
-            if (containsPanel(o)) fail('rigid path contains panel: ' + entry.path);
+            if (containsSheet(o)) fail('rigid path contains sheet panel: ' + entry.path);
         } else fail('unknown entry kind');
         states.push(state);
     });
     if (expectedPanels !== actualPanels) fail('not every panel is explicitly listed');
+
+    // Panels: no new overlap and no changed small gap (doors) along the axis.
+    var panels = states.filter(function(s) { return s.entry.kind === 'panel'; });
+    for (var i = 0; i < panels.length; i++) {
+        for (var j = i + 1; j < panels.length; j++) {
+            var a = panels[i].entry, b = panels[j].entry;
+            // Только компланарные панели (одна и та же плоскость на обоих
+            // остальных осях): иначе боковина и дверь «пересекаются» в узле.
+            var sameRow = true;
+            for (var q = 0; q < others.length; q++) {
+                var kk = others[q];
+                if (!same(a.source_bounds_mm.min[kk], b.source_bounds_mm.min[kk]) ||
+                        !same(a.source_bounds_mm.max[kk], b.source_bounds_mm.max[kk])) {
+                    sameRow = false;
+                    break;
+                }
+            }
+            if (!sameRow) continue;
+            var beforeAxis = overlap(a.source_bounds_mm.min[axis], a.source_bounds_mm.max[axis],
+                                     b.source_bounds_mm.min[axis], b.source_bounds_mm.max[axis]);
+            var afterAxis = overlap(a.target_bounds_mm.min[axis], a.target_bounds_mm.max[axis],
+                                    b.target_bounds_mm.min[axis], b.target_bounds_mm.max[axis]);
+            if (afterAxis > Math.max(0, beforeAxis) + gapTol) {
+                fail('new panel overlap: ' + a.path + ' / ' + b.path);
+            }
+            if (beforeAxis < -gapTol && -beforeAxis < 20) {
+                if (Math.abs((-afterAxis) - (-beforeAxis)) > gapTol) {
+                    fail('panel gap changed: ' + a.path + ' / ' + b.path);
+                }
+            }
+        }
+    }
+
     var original = snapshot();
     states.forEach(function(state) {
         var entry = state.entry, o = state.object;
-        if (entry.kind === 'panel' && !same(entry.source_size_mm[0], entry.target_size_mm[0])) {
+        if (entry.kind === 'panel' &&
+                (!same(entry.source_size_mm[0], entry.target_size_mm[0]) ||
+                 !same(entry.source_size_mm[1], entry.target_size_mm[1]))) {
             var local = o.GMin;
             o.Contour.Fit(local.x, local.y, local.x + entry.target_size_mm[0], local.y + entry.target_size_mm[1]);
             o.Build();
@@ -112,9 +194,9 @@ function applyResizeWidthPlan(plan, savePath) {
         if (move.some(function(v) { return Math.abs(v) > tol; })) o.TranslateGCS(NewVector(move[0], move[1], move[2]));
     });
     function verify(stage) {
-        var rows = [], panels = 0;
-        Model.forEachPanel(function(p) { panels++; });
-        if (panels !== actualPanels || !equalBox(modelBounds(), target)) fail(stage + ': model bounds/count mismatch');
+        var rows = [], panelsCount = 0;
+        Model.forEachPanel(function(p) { panelsCount++; });
+        if (panelsCount !== actualPanels || !equalBox(modelBounds(), target)) fail(stage + ': model bounds/count mismatch');
         states.forEach(function(state) {
             var entry = state.entry, o = lookup(entry.path), b = bounds(o);
             if (String(o.Name) !== entry.source_name || !equalBox(b, entry.target_bounds_mm)) fail(stage + ': object bounds mismatch: ' + entry.path);
@@ -134,17 +216,18 @@ function applyResizeWidthPlan(plan, savePath) {
                 if (p.indexOf(path + '.') === 0) ancestor = true;
             });
             if (ancestor || (related && related.kind === 'panel')) return;
-            var dx = related ? related.target_bounds_mm.min[0] - related.source_bounds_mm.min[0] : 0;
+            var d = related ? related.target_bounds_mm.min[axis] - related.source_bounds_mm.min[axis] : 0;
             var shifted = {min: a.bounds.min.slice(), max: a.bounds.max.slice()};
-            shifted.min[0] += dx; shifted.max[0] += dx;
+            shifted.min[axis] += d; shifted.max[axis] += d;
             if (!equalBox(shifted, b.bounds)) fail(stage + ': unexpected object displacement: ' + path);
         });
-        return {stage: stage, bounds_mm: modelBounds(), panel_count: panels, object_count: keys.length,
+        return {stage: stage, bounds_mm: modelBounds(), axis: axis, panel_count: panelsCount, object_count: keys.length,
                 unmeasured_object_count: unmeasured, entries: rows};
     }
     var built = verify('before_save');
     SaveModel(savePath);
     LoadModel(savePath);
     var reloaded = verify('after_reload');
-    return {diagnostic_only: true, production_verified: false, before_save: built, after_reload: reloaded};
+    return {diagnostic_only: true, production_verified: false, axis: axis, delta_mm: delta,
+            before_save: built, after_reload: reloaded};
 }

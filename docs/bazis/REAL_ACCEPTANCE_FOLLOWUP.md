@@ -66,3 +66,37 @@ rejected.
 
 The native XML export and the fast unavailable-gateway rejection remain
 open. Do not merge the branches or change the working price DB.
+
+## Width plan v2 — five construction types (2026-12-14)
+
+`resize_width_plan.js` now accepts `schema_version: 2`:
+
+- `axis` is 0 (X) or 1 (Y). The library fragment orientation must come from
+  the measured tree, not from the module name: `upper` and `corner` grow
+  along Y.
+- Every panel has its own growth in `0..delta`, every rigid object its own
+  shift in `0..delta`. Two doors can share the increase and keep the gap.
+- Which contour side grows (`ContourWidth`/`ContourHeight`) is derived from
+  the measured span along the axis, not assumed to be global X.
+- Before saving, coplanar panels must not gain a new overlap and small
+  gaps (< 20 mm, doors) must not change. After reload every panel size,
+  material, edge count, hierarchy and untouched object position is checked.
+
+`test_resize_width_plan.js` covers X, Y, shared growth, overlap, gap drift
+and reload drift: 9 mock tests pass.
+
+Diagnostic results (600 -> 650, isolated acceptance gateway, no merge):
+
+| Type | Before | After | Panels | Reload | Outside bounds |
+|---|---|---|---:|---|---:|
+| Lower base with door | 600x858x600 | 650x858x600 | 9 | match | 0 |
+| Drawer unit | 600x858x600 | 650x858x600 | 13 | match | 0 |
+| Upper cabinet | 400x1080x346 | 400x1130x346 | 10 | match | 0 |
+| Tall unit | 600x2180x600 | 650x2180x600 | 29 | match | 0 |
+| Corner cabinet | 500x1080x500 | 500x1130x500 | 11 | match | 0 |
+
+Door gaps stayed 3.0 mm in `upper` and `tall`; no object left the new
+bounds. This is still diagnostic-only (`production_verified=false`):
+connections, drilling, grooves, edges, texture, gaps, drawer system sizing
+and hardware overlay require a technologist. See the main-tree report
+`docs/audit/2026-12-14/BAZIS_RESIZE_5TYPES_2026-12-14.md`.

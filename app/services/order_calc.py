@@ -1,0 +1,163 @@
+"""Расчёт заказа из нескольких изделий.
+
+Расчёт по изделию остаётся в `cost_calc`; здесь агрегируются компоненты,
+совместный раскрой и общие расходы. Общие расходы добавляются один раз.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from app.domain.nesting import nest_parts_guillotine
+from app.domain.parts import Part
+from app.services.cost_calc import CostBreakdown, calculate_cost
+
+
+@dataclass
+class OrderProduct:
+    """Одно изделие в заказе; стоимости — без общих расходов заказа."""
+
+    id: str
+    name: str
+    room: str = ""
+    material_cost: float = 0.0
+    edge_cost: float = 0.0
+    facade_cost: float = 0.0
+    hardware_cost: float = 0.0
+    glass_cost: float = 0.0
+    lighting_cost: float = 0.0
+    countertop_cost: float = 0.0
+    accessories_cost: float = 0.0
+    subcontractor_cost: float = 0.0
+    fastener_cost: float = 0.0
+    parts: list[Part] = field(default_factory=list)
+
+
+@dataclass
+class JointNesting:
+    """Совместный раскрой по материалу/толщине/декору."""
+
+    material: str
+    thickness_mm: float
+    parts: int
+    sheets: int
+    used_area_m2: float
+    waste_percent: float
+
+
+@dataclass
+class OrderTotals:
+    products: list[OrderProduct]
+    aggregate: CostBreakdown
+    measurement: float
+    delivery: float
+    trips: int
+    pickup: bool
+    shared: list[dict[str, Any]]
+    joint_nesting: list[JointNesting]
+    final_cash: float
+    final_noncash: float
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "products": [{"id": p.id, "name": p.name, "room": p.room} for p in self.products],
+            "aggregate": {
+                "cost_price": self.aggregate.cost_price,
+                "subtotal": self.aggregate.subtotal,
+                "profit": self.aggregate.profit,
+                "total_base_cash": self.aggregate.total_base_cash,
+            },
+            "measurement": self.measurement,
+            "delivery": self.delivery,
+            "trips": self.trips,
+            "pickup": self.pickup,
+            "shared": self.shared,
+            "joint_nesting": [n.__dict__ for n in self.joint_nesting],
+            "final_cash": self.final_cash,
+            "final_noncash": self.final_noncash,
+        }
+
+
+def joint_nesting(products: list[OrderProduct], sheet_sizes: dict[str, tuple[int, int]] | None = None) -> list[JointNesting]:
+    """Оптимизация раскроя по всем изделиям, не по отдельности.
+
+    Группировка: материал + толщина (декор передаётся в material).
+    """
+    groups: dict[tuple[str, float], list[Part]] = {}
+    for product in products:
+        for part in product.parts:
+            key = (str(part.material), float(part.thickness_mm))
+            groups.setdefault(key, []).append(part)
+    result: list[JointNesting] = []
+    for (material, thickness), parts in groups.items():
+        nest = nest_parts_guillotine(parts, sheet_sizes=sheet_sizes, grain_locked=False)
+        result.append(JointNesting(
+            material=material, thickness_mm=thickness, parts=sum(p.quantity for p in parts),
+            sheets=nest.sheets_count, used_area_m2=nest.used_area_m2, waste_percent=nest.waste_percent,
+        ))
+    return result
+
+
+def calculate_order(
+    products: list[OrderProduct],
+    *,
+    trips: int = 1,
+    delivery_per_trip: float = 10_000.0,
+    pickup: bool = False,
+    delivery_override: float | None = None,
+    measurement_fee: float = 2_500.0,
+    measurement_override: float | None = None,
+    sheet_sizes: dict[str, tuple[int, int]] | None = None,
+    material_cost_override: float | None = None,
+    profit_rate: float = 0.30,
+) -> OrderTotals:
+    """Свести изделия в один заказ.
+
+    Общие расходы (замер, доставка) добавляются ровно один раз. Стоимости
+    изделий должны быть без этих общих расходов.
+    """
+    if not products:
+        raise ValueError("заказ без изделий")
+    if trips < 0:
+        raise ValueError("число рейсов не может быть отрицательным")
+    aggregate = calculate_cost(
+        material_cost=(
+            material_cost_override
+            if material_cost_override is not None
+            else sum(p.material_cost for p in products)
+        ),
+        edge_cost=sum(p.edge_cost for p in products),
+        facade_cost=sum(p.facade_cost for p in products),
+        hardware_cost=sum(p.hardware_cost for p in products),
+        glass_cost=sum(p.glass_cost for p in products),
+        lighting_cost=sum(p.lighting_cost for p in products),
+        countertop_cost=sum(p.countertop_cost for p in products),
+        accessories_cost=sum(p.accessories_cost for p in products),
+        subcontractor_cost=sum(p.subcontractor_cost for p in products),
+        fastener_cost=sum(p.fastener_cost for p in products),
+        measurement_fee=measurement_fee if measurement_override is None else measurement_override,
+        delivery_fee=0.0,
+        delivery_fee_client=0.0,
+        profit_rate=profit_rate,
+    )
+    measurement = measurement_fee if measurement_override is None else measurement_override
+    if delivery_override is not None:
+        delivery = delivery_override
+    elif pickup:
+        delivery = 0.0
+    else:
+        delivery = delivery_per_trip * trips
+    shared = [
+        {"name": "Замер объекта", "amount": measurement},
+        {"name": "Доставка", "amount": delivery, "trips": trips, "pickup": pickup},
+    ]
+    # Замер уже входит в aggregate один раз; доставка — отдельная строка.
+    final_cash = round(aggregate.total_base_cash + delivery, 2)
+    final_noncash = round(aggregate.furniture_cash * 1.10 + delivery, 2)
+    return OrderTotals(
+        products=products, aggregate=aggregate, measurement=measurement, delivery=delivery,
+        trips=trips, pickup=pickup, shared=shared,
+        joint_nesting=joint_nesting(products, sheet_sizes),
+        final_cash=final_cash, final_noncash=final_noncash,
+    )

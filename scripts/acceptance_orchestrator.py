@@ -206,10 +206,12 @@ def main() -> int:
             return finish("error", 1, error="pipeline_model_mismatch")
         if cost.get("objects") != len(data["panels"]):
             return finish("error", 1, error="pipeline_object_count_mismatch")
-        # model_pipeline still uses estimates and lacks full hardware verification.
-        # BAZ-01 only guarantees that an estimate belongs to this job.
+        # The adapter returns only a partial procurement amount, never a client price.
+        if cost.get("complete") is not False or cost.get("can_issue_kp") is not False:
+            return finish("error", 1, error="invalid_procurement_status")
         return finish("preliminary", 0, modules=len(modules), objects=cost.get("objects"),
-                      sheets=cost.get("sheets"), cost_30=cost.get("cost_default_30"),
+                      known_purchase_cost_rub=cost.get("known_purchase_cost_rub"),
+                      price_version=cost.get("price_version"),
                       missing=["полная технологическая спецификация не подтверждена"],
                       model=str(model), cost_path=str(cost_path), geometry=geometry,
                       specification_path=str(spec_path), specification_complete=spec.complete,

@@ -1,0 +1,33 @@
+﻿req_id,requirement,implementation,evidence,status,gap_defects
+R01,"Загрузка фотографий, чертежей, PDF, дизайн-проектов",app/web/server.py:843-940; app/services/importing/*; ProjectImportService,import PDF/JPG/PNG/WEBP/BMP/STO/details.txt; лимиты размера; safe_filename,Реализовано,
+R02,OCR размеров (Tesseract) как заземление VLM,app/services/dim_ocr.py; app/services/image_analyzer.py:1142-1200,"test_dim_ocr: 0002 -> 4860, 0011 -> 1581; OCR включается до scale_calc",Реализовано,
+R03,Распознавание мебели VLM (фото/рендер/чертёж),app/services/image_analyzer.py:986-1341,"EVIDENCE/recognition_metrics.json: 0001 1650/2, 0002 4860/15, 0004 1830, 0011 1581/4; 0008 без кэша",Частично,"REC-02,REC-03"
+R04,Восстановление структуры (модули/фасады/ящики),"module_matcher.py, template_selector.py, module_adaptation.py, projection_dedup.py",46 модулей в docs/module_library_2026-12-13.json; подбор по типу/габаритам; assumptions,Частично,"REC-02,REC-03"
+R05,Подтверждение менеджером,"app/web/server.py:305-522 (confirmation), 1157-1227 (approve)","quote_approval.build_approval: hash сметы, варианты, policy_version; тест test_web_approval",Реализовано,FIN-02
+R06,Библиотека готовых конструкций БАЗИС,docs/bazis/*; scripts/bazis_*.py,"library_catalog.json, .b3d в docs/bazis/parametric; MVP_RESULTS: PARTIAL",Заготовка,"BAZ-08,BAZ-10"
+R07,Подбор и адаптация модуля по типу и размерам,module_matcher.py:64-114; module_adaptation.py:12-49; docs/bazis/MODULE_FIT_650.md,адаптация 600->650 по деталям в артефактах; в приложении — только фасады/перегородки,Частично,"BAZ-02,BAZ-06"
+R08,Построение модели БАЗИС,scripts/acceptance_orchestrator.py; scripts/model_pipeline.py; scripts/bazis_mcp_server.py,build_tree через gateway; EVIDENCE/bazis_stale_logs.txt,Частично,"BAZ-01,BAZ-02,BAZ-08"
+R09,Деталировка до детали,app/domain/bom.py; app/domain/parts.py; app/domain/parametric_templates.py,template_bom: 6 деталей; в заказ не передаются (CORE-02),Частично,"CORE-02,BAZ-06"
+R10,"Фурнитура (петли, ящики, ручки, крепёж)",app/domain/cost_lines.py; app/services/hardware_calc.py; app/services/compatibility.py,петли/ручки/ящики/крепёж в CostLine; REAL-KITCHEN HARDWARE.md: 4/11 без цены,Частично,"BAZ-04,FIN-09"
+R11,Кромка по каждому торцу,app/domain/parts.py:EdgeOperation; edge_totals; quantity_calc,"4 торца на панель, 0.8/0.4; длина из геометрии",Реализовано,BAZ-10
+R12,"Сверловка (отверстия, присадка)",нет полей в Part/BOM; module_fit docs: 0 отверстий,grep holes -> нет,Отсутствует,BAZ-07
+R13,Совместный раскрой нескольких изделий,app/services/order_calc.py:145-171; app/domain/nesting.py; nesting_algorithms.py,"EVIDENCE/test_cd_logs.txt: n=1/2/3 -> листы 2/2/3, но цена xN",Частично,"CORE-01,CORE-02"
+R14,Закупочная стоимость из раскроя и прайса,calc_engine.py:269-329; cost_lines.py; price_book.py,листы из parts_nesting для одного изделия; в заказе — сумма,Частично,"CORE-01,BAZ-03"
+R15,Себестоимость (полная),app/services/cost_calc.py:203-243,subtotal = закупка+изготовление+монтаж+замер+проект+накладные; EVIDENCE/finance_logs.txt,Реализовано,"FIN-01,FIN-10,DOC-02"
+R16,Коммерческая цена (наличка/безнал),app/services/cost_calc.py:244-306,"30 %, ×1.10, монтаж 15 %; контрольный расчёт совпал 0 ₽",Реализовано,"CORE-04,FIN-06"
+R17,Фотореалистичная визуализация,"нет 3D-рендера; ANNOTATED_KITCHEN.png, MODEL_PREVIEW.png, parametric *_3d.png",только схемы/превью; BAZIS export_3d — PARTIAL,Отсутствует,BAZ-08
+R18,КП Стандарт / Премиум / VIP,"app/services/kp_variants.py:46-83,252-314",3 варианта с разными материалами/фурнитурой; цены различаются; скидка пост-фактум,Частично,"FIN-05,FIN-08,FIN-09"
+R19,Отдельное изделие,calculate_single_order -> calculate_order([product]),test_single_product_uses_order_path,Реализовано,CORE-04
+R20,Комплексная меблировка квартиры (несколько изделий),order_calc ProjectHierarchy/OrderTotals; order_store; web /order,"EVIDENCE/test_cd_logs.txt: 4 изделия, замер/доставка один раз",Частично,"WEB-01,WEB-02,CORE-01"
+R21,Telegram-бот,app/bot/*; handlers image/calculation/materials/kp/excel,команды и FSM есть; заказ только ссылкой на localhost,Частично,WEB-03
+R22,Web-панель менеджера,app/web/server.py (2359 строк),загрузка/распознавание/расчёт/Excel/КП/утверждение; заказ — ручные суммы,Частично,"WEB-01,WEB-02,SEC-01,SEC-02"
+R23,Хранение заказов и версий,order_store.py; orders/order_versions/order_approvals,версии и approvals; импорт JSON теряет историю; конкурентная запись,Частично,"STO-01,STO-02,STO-03"
+R24,Excel-смета,template_filler.py; excel_export.py; order_export.write_excel,паритет с quote на 10 сценариях (тесты); в заказе строка изделия неполная,Частично,"FIN-04,DOC-02"
+R25,КП PDF и DOCX,kp_pdf.py; kp_docx.py; kp_generator.py (мёртвый),два рендерера из approved snapshot; 22 PDF-образца,Реализовано,ARC-04
+R26,Прайс и закупочная спецификация,"price_items (532, активных 311), price_history (180), price_book/price_catalog/price_manager","импорт xlsx, история цен; 46 позиций без цены; дублей по (name,unit) нет",Частично,"BAZ-03,ARC-04"
+R27,"Финансовая политика 30/35, доставка 10k, замер 2.5k",financial_policy.py; cost_calc.py; config.py,30 %/×1.10/15 %; 35 % — альтернатива; EVIDENCE/finance_logs.txt,Реализовано,"FIN-06,FIN-07,CORE-04"
+R28,"База данных, миграции, PostgreSQL","alembic/ (12 миграций, head c8f1e3a5b7d2); SQLAlchemy; order_store sqlite3",alembic current=head; orders вне миграций; Postgres -> SQLite fallback,Частично,"STO-03,STO-04"
+R29,Разграничение доступа и безопасность,manager_auth; access.py; quote_approval,токен/allowlist; owner по заголовку; нет ролей; IDOR записи,Частично,"SEC-01,SEC-02,SEC-04,SEC-06"
+R30,Тесты и CI,tests/ 136 файлов; .github; pytest.ini,"1051 passed, 1 skipped, 70 %, 72.5 с; 59/59 check_phases; ruff clean",Реализовано,"TST-01,TST-02"
+R31,Документация и воспроизводимость,"AGENTS.md, docs/, README",устаревшие числа; абсолютные пути; CV вне requirements,Частично,"DOC-01,BAZ-09,REC-04"
+R32,Готовность к коммерческой эксплуатации,весь конвейер,"ключевые разрывы: заказ вручную, БАЗИС offline, КП-гейт неполный, IDOR, прибыль",Не готово,"CORE-01,CORE-03,BAZ-01,SEC-01,FIN-01,WEB-01"

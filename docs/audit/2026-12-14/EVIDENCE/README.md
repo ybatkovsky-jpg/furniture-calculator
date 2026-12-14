@@ -117,7 +117,7 @@ $env:PYTHONIOENCODING='utf-8'
 ## 5. Чего в EVIDENCE нет и почему
 
 - Значений секретов и точных путей с именами клиентов.
-- Содержимого `data/furniture.db`, `orders.json`, `Olga_project/`, `KP/`, `pdfs/`.
+- Содержимого `data/furniture.db`, `orders.json`, `проекты дизайнера/`, `KP/`, `pdfs/`.
 - Полных логов БАЗИС с клиентскими данными.
 - Коммерческих PDF/Excel клиентов.
 

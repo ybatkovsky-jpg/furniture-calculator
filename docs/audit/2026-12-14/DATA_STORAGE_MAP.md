@@ -19,7 +19,7 @@
 | Кэш распознавания | `data/recognition_cache/*.json` (38 файлов) | `recognition_cache.save()` | JSON | — | рабочее |
 | Проекты-файлы | `data/projects/<id>/project.json` + source | `ProjectImportService` | JSON | — | рабочее |
 | Бэкапы | `backups/furniture_20261212_201027.db` (901 КБ) | `scripts/backup_db.py` | SQLite | — | одноразовый |
-| Артефакты | `temp/`, `output/`, `pdfs/`, `KP/`, `Olga_project/` | прогоны | файлы | — | вне Git |
+| Артефакты | `temp/`, `output/`, `pdfs/`, `KP/`, `проекты дизайнера/` | прогоны | файлы | — | вне Git |
 | PostgreSQL | `docker-compose.postgres.yml`, `asyncpg`, `psycopg` | заявлен | — | — | **не используется заказами** |
 
 ---

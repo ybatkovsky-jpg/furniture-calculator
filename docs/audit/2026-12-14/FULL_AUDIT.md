@@ -66,7 +66,7 @@ Diff `commit-changes..reconstruction-engine-plan`: **370 файлов, +61 033 /
 
 - Незакоммиченных изменений tracked-файлов **нет**.
 - Один untracked-файл: `sam2_t.pt` (78 064 050 байт).
-- Рабочий каталог ~4,4 ГБ (включая `.venv`, `input_images`, `Olga_project`, `pdfs`, `temp`, `output`).
+- Рабочий каталог ~4,4 ГБ (включая `.venv`, `input_images`, `проекты дизайнера`, `pdfs`, `temp`, `output`).
 
 ### 2.3. Размер проекта
 
@@ -94,7 +94,7 @@ Diff `commit-changes..reconstruction-engine-plan`: **370 файлов, +61 033 /
 
 ### 2.6. Клиентские данные и секреты
 
-**В текущем дереве (не в Git):** `data/furniture.db` (ПДн), `data/orders.json`, `data/projects/`, `backups/*.db`, `Olga_project/`, `KP/`, `pdfs/`, `input_images/`. Всё в `.gitignore`, но лежит на диске в открытом виде.
+**В текущем дереве (не в Git):** `data/furniture.db` (ПДн), `data/orders.json`, `data/projects/`, `backups/*.db`, `проекты дизайнера/`, `KP/`, `pdfs/`, `input_images/`. Всё в `.gitignore`, но лежит на диске в открытом виде.
 
 **В истории Git:**
 

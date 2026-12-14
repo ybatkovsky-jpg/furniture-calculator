@@ -23,6 +23,10 @@ from app.services.bazis_real_kitchen import MODULES, RealModule
 ROOT = Path(__file__).resolve().parents[2]
 CONTOUR = "B"
 DEFAULT_INDEX = ROOT / "docs" / "bazis" / "B3D_INDEX.csv"
+DIAGNOSTIC_MODULES_PATH = (
+    ROOT / "docs" / "bazis" / "real_kitchen_02"
+    / "contour_b_modules_2026-12-15.json"
+)
 
 
 def _module_type(module: RealModule) -> str:
@@ -266,3 +270,255 @@ __all__ = [
     "estimate_contour_b",
     "unconfirmed_b_modules",
 ]
+
+
+# ---------------------------------------------------------------------------
+# Диагностическая сборка B из пяти ранее испытанных библиотечных конструкций.
+# Используются только выгрузки reload после проверенного resize-механизма.
+# ---------------------------------------------------------------------------
+
+def load_library_bundle(path: str | Path | None = None) -> dict:
+    target = Path(path) if path is not None else DIAGNOSTIC_MODULES_PATH
+    data = deepcopy(__import__("json").loads(target.read_text(encoding="utf-8")))
+    if not isinstance(data.get("modules"), list) or not data["modules"]:
+        raise TypeError("в библиотечном пакете B нет modules")
+    return data
+
+
+def library_price_matches() -> list[dict]:
+    """PriceMatch библиотечных материалов к действующему прайсу.
+
+    Это общий базис сравнения с A: ЛДСП 16 -> LAMARTY однотон, фасад 16 ->
+    EVOGLOSS 16, ЛДВП 4 -> ХДФ 3 (различие толщины фиксируется в note).
+    """
+    return [
+        {
+            "source_name": "ЛДСП 16мм\rLDSP/16",
+            "source_category": "ldsp", "source_unit": "лист",
+            "price_item_id": 302, "grade": "confirmed",
+            "confirmed_by": "library_project_price_basis",
+            "note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+        },
+        {
+            "source_name": "Фасад 16мм\rF/16",
+            "source_category": "facades", "source_unit": "лист",
+            "price_item_id": 307, "grade": "confirmed",
+            "confirmed_by": "library_project_price_basis",
+            "note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+        },
+        {
+            "source_name": "ЛДВП 04мм\rLDVP/04",
+            "source_category": "hdf", "source_unit": "лист",
+            "price_item_id": 305, "grade": "confirmed",
+            "confirmed_by": "library_project_price_basis",
+            "note": "ЛДВП 4 мм библиотеки -> ХДФ 3 мм прайса; разница толщины 1 мм зафиксирована",
+        },
+    ]
+
+
+def build_library_spec(bundle: dict):
+    from app.services.bazis_spec import BazisSpec
+
+    panels = []
+    for module in bundle.get("modules") or []:
+        for index, panel in enumerate(module.get("panels") or []):
+            panels.append({
+                "type": "Панель",
+                "name": str(panel.get("name") or ""),
+                "code": None,
+                "part_code": None,
+                "source_path": f"lib.{module.get('id')}.{index}",
+                "source_index": index,
+                "material": str(panel.get("material") or ""),
+                "length_mm": float(panel.get("w") or 0),
+                "width_mm": float(panel.get("h") or 0),
+                "thickness_mm": float(panel.get("t") or 0),
+                "quantity": 1,
+                "edges": [],
+                "holes": None,
+                "contour": None,
+                "texture_orientation": None,
+                "extra_materials": [],
+                "variant_material": None,
+                "operations": [],
+                "purchase_verified": False,
+                "library_module": module.get("id"),
+                "library_real_module": module.get("real_module_id"),
+            })
+    return BazisSpec(
+        project={
+            "name": "REAL-KITCHEN-02 contour B (library diagnostic)",
+            "number": "REAL-KITCHEN-02-B",
+            "version": "contour-b-library-1.0",
+            "production_verified": False,
+        },
+        products=[{
+            "name": "REAL-KITCHEN-02 — библиотечная сборка B",
+            "article": None, "position": None, "quantity": 1,
+            "panels": panels, "other_objects": [],
+            "extra_materials": [], "operations": [],
+            "object_inventory": [],
+        }],
+        warnings=[
+            "B собрана из диагностических reload-выгрузок библиотечных конструкций",
+            "кромки/сверловка/соединения библиотечных модулей требуют приёмки технологом",
+        ],
+    )
+
+
+def assemble_diagnostic_contour_b(
+    catalog: dict[str, list[dict]],
+    policy: Any,
+    *,
+    bundle: dict | None = None,
+    job_id: str = "real-kitchen-02-b-library",
+) -> dict:
+    """Собрать B из reload-выгрузок пяти проверенных resize-конструкций."""
+    bundle = bundle if bundle is not None else load_library_bundle()
+    spec = build_library_spec(bundle)
+    from app.services.bazis_real_kitchen_a import empty_selections
+    from app.services.bazis_tier_estimate import tier_estimate
+
+    row = tier_estimate(
+        spec,
+        tier_key="base",
+        catalog=catalog,
+        hardware_counts={},
+        job_id=job_id,
+        selections=empty_selections(),
+        policy=policy,
+        matches=library_price_matches(),
+    )
+    row.update({
+        "contour": "B",
+        "status": "diagnostic_library",
+        "used_verified_library": True,
+        "production_verified": False,
+        "experimental_fallback": False,
+        "library_modules": [
+            {
+                "id": module.get("id"),
+                "construction_id": module.get("construction_id"),
+                "source_file": module.get("source_file"),
+                "source_sha256": module.get("source_sha256"),
+                "reload_job": module.get("reload_job"),
+                "axis": module.get("axis"),
+                "delta_mm": module.get("delta_mm"),
+                "measured_mm": module.get("measured_mm"),
+                "real_module_id": module.get("real_module_id"),
+                "panel_count": len(module.get("panels") or []),
+            }
+            for module in bundle.get("modules") or []
+        ],
+        "panel_count": len(spec.products[0]["panels"]),
+        "note": (
+            "Диагностическая сборка B из библиотечных reload-выгрузок; "
+            "не производственная приёмка."
+        ),
+    })
+    client = row.setdefault("client_price", {})
+    client.update({
+        "available": False,
+        "status": "blocked",
+        "amount_cash": None,
+        "amount_noncash": None,
+    })
+    return row
+
+
+def compare_b_with_a(
+    b_result: dict,
+    registry: dict,
+    a_result: dict | None = None,
+) -> dict:
+    """Сопоставить B с исходной деталировкой A по ролям, размерам, количествам, стоимости."""
+    from collections import Counter
+
+    from app.services.bazis_real_kitchen_a import detail_role
+
+    a_units: list[dict] = []
+    for row in registry["rows"]:
+        for _ in range(int(float(row["quantity"]))):
+            a_units.append({
+                "role": detail_role(row) or "unclassified",
+                "dimensions": (
+                    round(float(row["width_mm"]), 2),
+                    round(float(row["height_mm"]), 2),
+                    round(float(row["thickness_mm"]), 2),
+                ),
+                "material": row["material"],
+            })
+    b_spec_panels = []
+    for module in b_result.get("library_modules") or []:
+        bundle = load_library_bundle()
+        for item in bundle["modules"]:
+            if item["id"] == module["id"]:
+                for panel in item.get("panels") or []:
+                    from app.services.bazis_tier_estimate import panel_role
+                    b_spec_panels.append({
+                        "role": panel_role(
+                            str(panel.get("material") or ""),
+                            panel.get("t"), str(panel.get("name") or ""),
+                        ) or "unclassified",
+                        "dimensions": (
+                            round(float(panel.get("w") or 0), 2),
+                            round(float(panel.get("h") or 0), 2),
+                            round(float(panel.get("t") or 0), 2),
+                        ),
+                        "material": panel.get("material"),
+                        "module": item.get("id"),
+                    })
+                break
+    a_size = Counter(unit["dimensions"] for unit in a_units)
+    b_size = Counter(unit["dimensions"] for unit in b_spec_panels)
+    matched = sum(min(a_size[key], b_size[key]) for key in set(a_size) | set(b_size))
+    a_roles = Counter(unit["role"] for unit in a_units)
+    b_roles = Counter(unit["role"] for unit in b_spec_panels)
+    a_materials = Counter(unit["material"] for unit in a_units)
+    b_materials = Counter(unit["material"] for unit in b_spec_panels)
+    return {
+        "project": "REAL-KITCHEN-02",
+        "A": {
+            "panels": len(a_units),
+            "role_counts": dict(a_roles),
+            "material_counts": dict(a_materials),
+            "purchase_known": (a_result or {}).get("financial", {}).get(
+                "purchase_known", 0
+            ),
+        },
+        "B": {
+            "panels": len(b_spec_panels),
+            "role_counts": dict(b_roles),
+            "material_counts": dict(b_materials),
+            "purchase_known": b_result.get("financial", {}).get(
+                "purchase_known", 0
+            ),
+        },
+        "dimensions": {
+            "B_panels": len(b_spec_panels),
+            "exact_size_matches_A_units": matched,
+            "B_unmatched_units": len(b_spec_panels) - matched,
+            "A_unmatched_units": len(a_units) - matched,
+            "B_sizes": [
+                {"size_mm": list(key), "count": value}
+                for key, value in sorted(b_size.items())
+            ],
+        },
+        "cost": {
+            "A_known": (a_result or {}).get("financial", {}).get(
+                "purchase_known", 0
+            ),
+            "B_known": b_result.get("financial", {}).get("purchase_known", 0),
+            "difference": round(
+                float(b_result.get("financial", {}).get("purchase_known", 0) or 0)
+                - float((a_result or {}).get("financial", {}).get(
+                    "purchase_known", 0) or 0),
+                2,
+            ),
+            "note": "Суммы частичные: B не содержит кромок и части цен библиотечных материалов.",
+        },
+        "note": (
+            "B — диагностическая сборка из пяти испытанных библиотечных конструкций; "
+            "размеры/набор модулей не совпадают с REAL-KITCHEN-02, расхождения показаны явно."
+        ),
+    }

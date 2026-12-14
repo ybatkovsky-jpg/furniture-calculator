@@ -1,0 +1,175 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "cards": [
+  {
+   "id": "lower_door",
+   "library_type": "lower_base",
+   "construction_id": "lower_base_600_door",
+   "real_module_id": "L1",
+   "source_file": "module_door_600.b3d",
+   "source_sha256": "86befc849e578976b4f6a6c4cd209ce2550217dac1937c81503241b05059d288",
+   "reload_job": null,
+   "axis": 0,
+   "delta_mm": 50,
+   "measured_mm": {
+    "width": 650.0,
+    "height": 858.0,
+    "depth": 600.0
+   },
+   "panel_count": 9,
+   "status": "diagnostic_pass_pending_technologist",
+   "production_verified": false,
+   "technologist_checks": [
+    "соединения и стяжки после изменения размера",
+    "сверловка и пазы под фурнитуру",
+    "кромка: толщина, ширина, стороны",
+    "текстура/направление рисунка",
+    "зазоры дверей и ящиков",
+    "готовые системы ящиков: подбор типоразмера, не растяжение",
+    "количество и положение крепежа/петель"
+   ],
+   "decision": {
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "evidence": null,
+    "approved": false
+   }
+  },
+  {
+   "id": "drawer",
+   "library_type": "drawer_base",
+   "construction_id": "drawer_600",
+   "real_module_id": "L3",
+   "source_file": "drawer_src.b3d",
+   "source_sha256": "165ade7578dc8d444dfdfb1543c42dae4d2868bfdb1d318f1835c759e65096e3",
+   "reload_job": "cf5c0c86c22b419397d06a25fccf1db9",
+   "axis": 0,
+   "delta_mm": 50,
+   "measured_mm": {
+    "width": 650.0,
+    "height": 858.0,
+    "depth": 600.0
+   },
+   "panel_count": 13,
+   "status": "diagnostic_pass_pending_technologist",
+   "production_verified": false,
+   "technologist_checks": [
+    "соединения и стяжки после изменения размера",
+    "сверловка и пазы под фурнитуру",
+    "кромка: толщина, ширина, стороны",
+    "текстура/направление рисунка",
+    "зазоры дверей и ящиков",
+    "готовые системы ящиков: подбор типоразмера, не растяжение",
+    "количество и положение крепежа/петель"
+   ],
+   "decision": {
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "evidence": null,
+    "approved": false
+   }
+  },
+  {
+   "id": "upper",
+   "library_type": "upper_base",
+   "construction_id": "upper_400",
+   "real_module_id": "U1",
+   "source_file": "upper_src.b3d",
+   "source_sha256": "9842adeca18bd1c5b3c3617799be6cea9c4c62e97b966f9faa90532b487ec6ad",
+   "reload_job": "03680fc4b9534f08bdbc73c23716637d",
+   "axis": 1,
+   "delta_mm": 50,
+   "measured_mm": {
+    "width": 400.0,
+    "height": 1130.0,
+    "depth": 346.0
+   },
+   "panel_count": 10,
+   "status": "diagnostic_pass_pending_technologist",
+   "production_verified": false,
+   "technologist_checks": [
+    "соединения и стяжки после изменения размера",
+    "сверловка и пазы под фурнитуру",
+    "кромка: толщина, ширина, стороны",
+    "текстура/направление рисунка",
+    "зазоры дверей и ящиков",
+    "готовые системы ящиков: подбор типоразмера, не растяжение",
+    "количество и положение крепежа/петель"
+   ],
+   "decision": {
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "evidence": null,
+    "approved": false
+   }
+  },
+  {
+   "id": "tall",
+   "library_type": "tall",
+   "construction_id": "tall_600",
+   "real_module_id": "T1",
+   "source_file": "tall_src.b3d",
+   "source_sha256": "8e421f9bf2d9f96392235481e0f5d9aeefcdab233a7b47d32c9006a61c9d3451",
+   "reload_job": "c08402e9642a40b4ab76397bc89533f3",
+   "axis": 0,
+   "delta_mm": 50,
+   "measured_mm": {
+    "width": 650.0,
+    "height": 2180.0,
+    "depth": 600.0
+   },
+   "panel_count": 29,
+   "status": "diagnostic_pass_pending_technologist",
+   "production_verified": false,
+   "technologist_checks": [
+    "соединения и стяжки после изменения размера",
+    "сверловка и пазы под фурнитуру",
+    "кромка: толщина, ширина, стороны",
+    "текстура/направление рисунка",
+    "зазоры дверей и ящиков",
+    "готовые системы ящиков: подбор типоразмера, не растяжение",
+    "количество и положение крепежа/петель"
+   ],
+   "decision": {
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "evidence": null,
+    "approved": false
+   }
+  },
+  {
+   "id": "corner",
+   "library_type": "corner",
+   "construction_id": "corner_500",
+   "real_module_id": null,
+   "source_file": "corner_src.b3d",
+   "source_sha256": "4cc61478578c1c7288df971b4b18689ef7991b80f9412c8e76d030130a7c9c3e",
+   "reload_job": "5d63d4292cb04b90bb4284af8ad26c3c",
+   "axis": 1,
+   "delta_mm": 50,
+   "measured_mm": {
+    "width": 500.0,
+    "height": 1130.0,
+    "depth": 500.0
+   },
+   "panel_count": 11,
+   "status": "diagnostic_pass_pending_technologist",
+   "production_verified": false,
+   "technologist_checks": [
+    "соединения и стяжки после изменения размера",
+    "сверловка и пазы под фурнитуру",
+    "кромка: толщина, ширина, стороны",
+    "текстура/направление рисунка",
+    "зазоры дверей и ящиков",
+    "готовые системы ящиков: подбор типоразмера, не растяжение",
+    "количество и положение крепежа/петель"
+   ],
+   "decision": {
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "evidence": null,
+    "approved": false
+   }
+  }
+ ]
+}

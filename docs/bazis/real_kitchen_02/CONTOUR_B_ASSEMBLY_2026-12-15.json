@@ -1,0 +1,1692 @@
+{
+ "tier": "base",
+ "name": "Стандарт",
+ "selections": {
+  "ldsp": {
+   "compatibility": "missing",
+   "name": null,
+   "article": null,
+   "unit_price": null,
+   "unit": null
+  },
+  "facades": {
+   "compatibility": "missing",
+   "name": null,
+   "article": null,
+   "unit_price": null,
+   "unit": null
+  },
+  "edge": {
+   "compatibility": "missing",
+   "name": null,
+   "article": null,
+   "unit_price": null,
+   "unit": null
+  },
+  "hinges": {
+   "compatibility": "missing",
+   "name": null,
+   "article": null,
+   "unit_price": null,
+   "unit": null
+  },
+  "drawers": {
+   "compatibility": "missing",
+   "name": null,
+   "article": null,
+   "unit_price": null,
+   "unit": null
+  },
+  "handles": {
+   "compatibility": "missing",
+   "name": null,
+   "article": null,
+   "unit_price": null,
+   "unit": null
+  }
+ },
+ "procurement": {
+  "price_version": "bfcab3f1c06ce78ca348401e89567d69a2adde9b81e2422dc572729782013bfd",
+  "lines": [
+   {
+    "source": "LAMARTY однотон",
+    "source_refs": [
+     "lib.lower_door.0",
+     "lib.lower_door.1",
+     "lib.lower_door.2",
+     "lib.lower_door.3",
+     "lib.lower_door.4",
+     "lib.lower_door.5",
+     "lib.drawer.0",
+     "lib.drawer.1",
+     "lib.drawer.2",
+     "lib.drawer.3",
+     "lib.drawer.4",
+     "lib.drawer.6",
+     "lib.upper.0",
+     "lib.upper.1",
+     "lib.upper.2",
+     "lib.upper.3",
+     "lib.upper.5",
+     "lib.upper.6",
+     "lib.tall.0",
+     "lib.tall.1",
+     "lib.tall.2",
+     "lib.tall.3",
+     "lib.tall.4",
+     "lib.tall.5",
+     "lib.tall.6",
+     "lib.tall.7",
+     "lib.tall.8",
+     "lib.tall.9",
+     "lib.corner.0",
+     "lib.corner.1",
+     "lib.corner.2",
+     "lib.corner.3",
+     "lib.corner.4",
+     "lib.corner.5",
+     "lib.corner.6",
+     "lib.corner.7"
+    ],
+    "price_item_id": 302,
+    "sku": null,
+    "internal_id": "CAT-00302",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00302",
+    "price_name": "LAMARTY однотон",
+    "price_category": "ЛДСП",
+    "brand": "LAMARTY",
+    "confirmation_status": "legacy",
+    "role": "ldsp",
+    "unit": "лист",
+    "quantity": "3",
+    "unit_price_rub": "5100.0",
+    "amount_rub": "15300.00",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.045671+00:00",
+    "quantity_basis": "geometric_sheet_nesting",
+    "sheet_format_mm": [
+     2800,
+     2070
+    ],
+    "characteristic_status": "verified",
+    "thickness_assumed_mm": null,
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVOGLOSS 16мм",
+    "source_refs": [
+     "lib.lower_door.6",
+     "lib.lower_door.8",
+     "lib.drawer.9",
+     "lib.drawer.10",
+     "lib.drawer.12",
+     "lib.upper.7",
+     "lib.upper.8",
+     "lib.upper.9",
+     "lib.tall.10",
+     "lib.tall.11",
+     "lib.tall.12",
+     "lib.tall.13",
+     "lib.tall.28",
+     "lib.corner.9",
+     "lib.corner.10"
+    ],
+    "price_item_id": 307,
+    "sku": null,
+    "internal_id": "CAT-00307",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00307",
+    "price_name": "EVOGLOSS 16мм",
+    "price_category": "МДФ плиты",
+    "brand": "EVOGLOSS",
+    "confirmation_status": "legacy",
+    "role": "facades",
+    "unit": "лист",
+    "quantity": "2",
+    "unit_price_rub": "6000.0",
+    "amount_rub": "12000.00",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.045671+00:00",
+    "quantity_basis": "geometric_sheet_nesting",
+    "sheet_format_mm": [
+     2800,
+     1220
+    ],
+    "characteristic_status": "verified",
+    "thickness_assumed_mm": null,
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "ХДФ",
+    "source_refs": [
+     "lib.drawer.5",
+     "lib.upper.4",
+     "lib.corner.8"
+    ],
+    "price_item_id": 305,
+    "sku": null,
+    "internal_id": "CAT-00305",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00305",
+    "price_name": "ХДФ",
+    "price_category": "ХДФ",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "hdf",
+    "unit": "лист",
+    "quantity": "1",
+    "unit_price_rub": "1380.0",
+    "amount_rub": "1380.00",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-11-15 10:47:54.830114",
+    "quantity_basis": "geometric_sheet_nesting",
+    "sheet_format_mm": [
+     2800,
+     2070
+    ],
+    "characteristic_status": "verified",
+    "thickness_assumed_mm": null,
+    "cost_class": "confirmed"
+   }
+  ],
+  "missing": [
+   {
+    "source": "Столешница 38мм\rST/38",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [
+     "lib.lower_door.7"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Короб ящика Н120\rKB/120",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.drawer.7"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Короб ящика Н120\rKB/120",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.drawer.8"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Столешница 38мм\rST/38",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [
+     "lib.drawer.11"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Чёрный",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.14"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Хром",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.15"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Чёрный",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.16"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Хром",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.17"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Хром",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.18"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Хром",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.19"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Хром",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.20"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Хром",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.21"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Хром",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.22"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Чёрный",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.23"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Хром",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.24"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Хром",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.25"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Хром",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.26"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Хром",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "lib.tall.27"
+    ],
+    "amount_rub": null
+   }
+  ],
+  "unverified_quantities": [],
+  "assumptions": [],
+  "joint_nesting_scope": "order",
+  "known_purchase_cost_rub": "28680.00",
+  "confirmed_purchase_cost_rub": "28680.00",
+  "assumed_characteristic_cost_rub": "0.00",
+  "unverified_quantity_cost_rub": "0.00",
+  "cost_breakdown_by_status": {
+   "confirmed": "28680.00",
+   "assumed_characteristic": "0.00",
+   "unverified_quantity": "0.00"
+  },
+  "complete": false,
+  "can_issue_kp": false,
+  "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
+ },
+ "estimate": "Estimate(quote_id='bazis:real-kitchen-02-b-library', lines=(EstimateLine(sku='', category='material', kind='ldsp', name='LAMARTY однотон', quantity=Decimal('3.000'), unit='лист', purchase_quantity=Decimal('3.000'), purchase_unit='лист', unit_price=Decimal('5100.00'), total=Decimal('15300.00'), source='bazis_procurement', reason='закупка БАЗИС; основание количества: geometric_sheet_nesting; источники: lib.lower_door.0, lib.lower_door.1, lib.lower_door.2…; подтверждение цены: legacy', module_id=None, door_index=None, field=None, price_item_id=302), EstimateLine(sku='', category='other', kind='', name='EVOGLOSS 16мм', quantity=Decimal('2.000'), unit='лист', purchase_quantity=Decimal('2.000'), purchase_unit='лист', unit_price=Decimal('6000.00'), total=Decimal('12000.00'), source='bazis_procurement', reason='закупка БАЗИС; основание количества: geometric_sheet_nesting; источники: lib.lower_door.6, lib.lower_door.8, lib.drawer.9…; подтверждение цены: legacy', module_id=None, door_index=None, field=None, price_item_id=307), EstimateLine(sku='', category='material', kind='hdf', name='ХДФ', quantity=Decimal('1.000'), unit='лист', purchase_quantity=Decimal('1.000'), purchase_unit='лист', unit_price=Decimal('1380.00'), total=Decimal('1380.00'), source='bazis_procurement', reason='закупка БАЗИС; основание количества: geometric_sheet_nesting; источники: lib.drawer.5, lib.upper.4, lib.corner.8; подтверждение цены: legacy', module_id=None, door_index=None, field=None, price_item_id=305)), totals=EstimateTotals(purchase_cost=Decimal('28680.00'), work_cost=Decimal('0.00'), profit=Decimal('0.00'), salaries=Decimal('0.00'), tax=Decimal('0.00'), discount=Decimal('0.00'), delivery_client=Decimal('0.00'), furniture_cash=Decimal('0.00'), final_cash=Decimal('0.00'), final_noncash=Decimal('0.00')), policy_version='1.0', policy_status='approved', price_catalog_version='bfcab3f1c06ce78ca348401e89567d69a2adde9b81e2422dc572729782013bfd', created_at='2026-12-14T23:24:13+00:00', schema_version='1.0', currency='RUB', issues=(EstimateIssue(code='procurement_missing_no_exact_price_match', message='«Столешница 38мм\\rST/38»: no_exact_price_match; ссылки: lib.lower_door.7. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Столешница 38мм\\rST/38'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Короб ящика Н120\\rKB/120»: material_identity_missing; ссылки: lib.drawer.7. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Короб ящика Н120\\rKB/120'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Короб ящика Н120\\rKB/120»: material_identity_missing; ссылки: lib.drawer.8. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Короб ящика Н120\\rKB/120'), EstimateIssue(code='procurement_missing_no_exact_price_match', message='«Столешница 38мм\\rST/38»: no_exact_price_match; ссылки: lib.drawer.11. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Столешница 38мм\\rST/38'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Чёрный»: material_identity_missing; ссылки: lib.tall.14. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Чёрный'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Хром»: material_identity_missing; ссылки: lib.tall.15. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Хром'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Чёрный»: material_identity_missing; ссылки: lib.tall.16. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Чёрный'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Хром»: material_identity_missing; ссылки: lib.tall.17. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Хром'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Хром»: material_identity_missing; ссылки: lib.tall.18. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Хром'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Хром»: material_identity_missing; ссылки: lib.tall.19. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Хром'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Хром»: material_identity_missing; ссылки: lib.tall.20. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Хром'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Хром»: material_identity_missing; ссылки: lib.tall.21. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Хром'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Хром»: material_identity_missing; ссылки: lib.tall.22. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Хром'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Чёрный»: material_identity_missing; ссылки: lib.tall.23. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Чёрный'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Хром»: material_identity_missing; ссылки: lib.tall.24. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Хром'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Хром»: material_identity_missing; ссылки: lib.tall.25. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Хром'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Хром»: material_identity_missing; ссылки: lib.tall.26. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Хром'), EstimateIssue(code='procurement_missing_material_identity_missing', message='«Хром»: material_identity_missing; ссылки: lib.tall.27. Строка не рассчитана: нулевая цена не подставляется, выпуск КП запрещён.', severity='blocking', line_name='Хром'), EstimateIssue(code='procurement_incomplete', message='Закупочная оценка БАЗИС частичная: рассчитано строк — 3, без цены/подтверждения — 18. Это не полная себестоимость.', severity='blocking', line_name=''), EstimateIssue(code='client_price_not_computed', message='Цена клиенту не рассчитана: работы, прибыль, зарплаты, налоги, скидка и доставка отсутствуют (в итогах нули). Выпуск КП по закупочной оценке запрещён.', severity='blocking', line_name=''), EstimateIssue(code='procurement_category_unknown', message='Категория прайса не сопоставлена с видом сметы: МДФ плиты. Строки сохранены как «other», цена не менялась.', severity='warning', line_name=''), EstimateIssue(code='spec_not_verified', message='Экспорт БАЗИС не прошёл проверку импорта (2 замечаний): B собрана из диагностических reload-выгрузок библиотечных конструкций; кромки/сверловка/соединения библиотечных модулей требуют приёмки технологом. Состав нельзя считать подтверждённым.', severity='blocking', line_name='')))",
+ "components": {
+  "material": 16680.0,
+  "edge": 0.0,
+  "facade": 12000.0,
+  "hardware": 0.0,
+  "countertop": 0.0
+ },
+ "components_confirmed": {
+  "material": 16680.0,
+  "edge": 0.0,
+  "facade": 12000.0,
+  "hardware": 0.0,
+  "countertop": 0.0
+ },
+ "components_assumed": {
+  "material": 0.0,
+  "edge": 0.0,
+  "facade": 0.0,
+  "hardware": 0.0,
+  "countertop": 0.0
+ },
+ "components_unverified_quantity": {
+  "material": 0.0,
+  "edge": 0.0,
+  "facade": 0.0,
+  "hardware": 0.0,
+  "countertop": 0.0
+ },
+ "financial": {
+  "purchase_known": 28680.0,
+  "purchase_confirmed": 28680.0,
+  "purchase_assumed": 0.0,
+  "purchase_unverified_quantity": 0.0,
+  "manufacturing": 22944.0,
+  "installation": 14276.0,
+  "design": 2294.0,
+  "overhead": 1434.0,
+  "subtotal": 72128.0,
+  "profit": 21638.0,
+  "salaries": 1406.0,
+  "furniture_cash": 95172.0,
+  "delivery_client": 10000.0,
+  "final_cash": 105172.0,
+  "final_noncash": 114689.2,
+  "delivery_trips": 1,
+  "delivery_charged_once": 10000.0,
+  "measurement": 2500.0
+ },
+ "policy": {
+  "version": "1.0",
+  "status": "approved",
+  "profit_rate": 0.3,
+  "installation_rate": 0.15,
+  "source": "config",
+  "fingerprint": "f53a9a92870c70b0",
+  "compliance_issues": []
+ },
+ "diagnostic_only": true,
+ "missing": [
+  {
+   "source": "Столешница 38мм\rST/38",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "source_refs": [
+    "lib.lower_door.7"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Короб ящика Н120\rKB/120",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.drawer.7"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Короб ящика Н120\rKB/120",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.drawer.8"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Столешница 38мм\rST/38",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "source_refs": [
+    "lib.drawer.11"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Чёрный",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.14"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Хром",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.15"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Чёрный",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.16"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Хром",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.17"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Хром",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.18"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Хром",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.19"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Хром",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.20"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Хром",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.21"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Хром",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.22"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Чёрный",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.23"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Хром",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.24"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Хром",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.25"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Хром",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.26"
+   ],
+   "amount_rub": null
+  },
+  {
+   "source": "Хром",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "source_refs": [
+    "lib.tall.27"
+   ],
+   "amount_rub": null
+  }
+ ],
+ "unverified_quantities": [],
+ "assumptions": [],
+ "assignments": [
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.lower_door.0",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.lower_door.1",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.lower_door.2",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.lower_door.3",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.lower_door.4",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.lower_door.5",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.lower_door.6",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.lower_door.8",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.drawer.0",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.drawer.1",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.drawer.2",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.drawer.3",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.drawer.4",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДВП 04мм\rLDVP/04",
+   "role": "hdf",
+   "source_ref": "lib.drawer.5",
+   "assignment": "price_match",
+   "price_item_id": 305,
+   "article": "CAT-00305",
+   "name": "ХДФ",
+   "thickness_mm": 3.0,
+   "unit": "лист",
+   "design_material": "ЛДВП 04мм\rLDVP/04",
+   "constructive_material": "ХДФ",
+   "design_thickness_mm": 4.0,
+   "price_thickness_mm": 3.0,
+   "match_note": "ЛДВП 4 мм библиотеки -> ХДФ 3 мм прайса; разница толщины 1 мм зафиксирована",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.drawer.6",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.drawer.9",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.drawer.10",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.drawer.12",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.upper.0",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.upper.1",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.upper.2",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.upper.3",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДВП 04мм\rLDVP/04",
+   "role": "hdf",
+   "source_ref": "lib.upper.4",
+   "assignment": "price_match",
+   "price_item_id": 305,
+   "article": "CAT-00305",
+   "name": "ХДФ",
+   "thickness_mm": 3.0,
+   "unit": "лист",
+   "design_material": "ЛДВП 04мм\rLDVP/04",
+   "constructive_material": "ХДФ",
+   "design_thickness_mm": 4.0,
+   "price_thickness_mm": 3.0,
+   "match_note": "ЛДВП 4 мм библиотеки -> ХДФ 3 мм прайса; разница толщины 1 мм зафиксирована",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.upper.5",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.upper.6",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.upper.7",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.upper.8",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.upper.9",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.tall.0",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.tall.1",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.tall.2",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.tall.3",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.tall.4",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.tall.5",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.tall.6",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.tall.7",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.tall.8",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.tall.9",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.tall.10",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.tall.11",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.tall.12",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.tall.13",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.tall.28",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.corner.0",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.corner.1",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.corner.2",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.corner.3",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.corner.4",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.corner.5",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.corner.6",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
+   "source_ref": "lib.corner.7",
+   "assignment": "price_match",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечная ЛДСП 16 мм оценена по LAMARTY однотон (A)",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "ЛДВП 04мм\rLDVP/04",
+   "role": "hdf",
+   "source_ref": "lib.corner.8",
+   "assignment": "price_match",
+   "price_item_id": 305,
+   "article": "CAT-00305",
+   "name": "ХДФ",
+   "thickness_mm": 3.0,
+   "unit": "лист",
+   "design_material": "ЛДВП 04мм\rLDVP/04",
+   "constructive_material": "ХДФ",
+   "design_thickness_mm": 4.0,
+   "price_thickness_mm": 3.0,
+   "match_note": "ЛДВП 4 мм библиотеки -> ХДФ 3 мм прайса; разница толщины 1 мм зафиксирована",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.corner.9",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  },
+  {
+   "kind": "panel",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
+   "source_ref": "lib.corner.10",
+   "assignment": "price_match",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
+   "thickness_mm": 16.0,
+   "unit": "лист",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
+   "design_thickness_mm": 16.0,
+   "price_thickness_mm": 16.0,
+   "match_note": "библиотечный фасад 16 мм -> EVOGLOSS 16мм",
+   "match_source": "price_matches"
+  }
+ ],
+ "lines_total": 28680.0,
+ "lines_match_subtotal": true,
+ "complete": false,
+ "joint_nesting_scope": "order",
+ "geometry_notes": [
+  "фасад CAD 16 мм: в комплектации нет совместимой позиции — цена не подставлена, толщина не подменялась"
+ ],
+ "client_price": {
+  "available": false,
+  "status": "blocked",
+  "amount_cash": null,
+  "amount_noncash": null,
+  "diagnostic_amount_cash": 105172.0,
+  "diagnostic_amount_noncash": 114689.2,
+  "blocking_reasons": [
+   "закупка неполная или содержит допущения/неподтверждённые количества",
+   "procurement_missing_no_exact_price_match",
+   "procurement_missing_material_identity_missing",
+   "procurement_incomplete",
+   "client_price_not_computed",
+   "spec_not_verified"
+  ],
+  "note": "Не цена клиенту: неполная закупка/допущения; сумма выше — только диагностика."
+ },
+ "blocking": "закупка неполная: итог не является полной стоимостью",
+ "contour": "B",
+ "status": "diagnostic_library",
+ "used_verified_library": true,
+ "production_verified": false,
+ "experimental_fallback": false,
+ "library_modules": [
+  {
+   "id": "lower_door",
+   "construction_id": "lower_base_600_door",
+   "source_file": "module_door_600.b3d",
+   "source_sha256": "86befc849e578976b4f6a6c4cd209ce2550217dac1937c81503241b05059d288",
+   "reload_job": null,
+   "axis": 0,
+   "delta_mm": 50,
+   "measured_mm": {
+    "width": 650.0,
+    "height": 858.0,
+    "depth": 600.0
+   },
+   "real_module_id": "L1",
+   "panel_count": 9
+  },
+  {
+   "id": "drawer",
+   "construction_id": "drawer_600",
+   "source_file": "drawer_src.b3d",
+   "source_sha256": "165ade7578dc8d444dfdfb1543c42dae4d2868bfdb1d318f1835c759e65096e3",
+   "reload_job": "cf5c0c86c22b419397d06a25fccf1db9",
+   "axis": 0,
+   "delta_mm": 50,
+   "measured_mm": {
+    "width": 650.0,
+    "height": 858.0,
+    "depth": 600.0
+   },
+   "real_module_id": "L3",
+   "panel_count": 13
+  },
+  {
+   "id": "upper",
+   "construction_id": "upper_400",
+   "source_file": "upper_src.b3d",
+   "source_sha256": "9842adeca18bd1c5b3c3617799be6cea9c4c62e97b966f9faa90532b487ec6ad",
+   "reload_job": "03680fc4b9534f08bdbc73c23716637d",
+   "axis": 1,
+   "delta_mm": 50,
+   "measured_mm": {
+    "width": 400.0,
+    "height": 1130.0,
+    "depth": 346.0
+   },
+   "real_module_id": "U1",
+   "panel_count": 10
+  },
+  {
+   "id": "tall",
+   "construction_id": "tall_600",
+   "source_file": "tall_src.b3d",
+   "source_sha256": "8e421f9bf2d9f96392235481e0f5d9aeefcdab233a7b47d32c9006a61c9d3451",
+   "reload_job": "c08402e9642a40b4ab76397bc89533f3",
+   "axis": 0,
+   "delta_mm": 50,
+   "measured_mm": {
+    "width": 650.0,
+    "height": 2180.0,
+    "depth": 600.0
+   },
+   "real_module_id": "T1",
+   "panel_count": 29
+  },
+  {
+   "id": "corner",
+   "construction_id": "corner_500",
+   "source_file": "corner_src.b3d",
+   "source_sha256": "4cc61478578c1c7288df971b4b18689ef7991b80f9412c8e76d030130a7c9c3e",
+   "reload_job": "5d63d4292cb04b90bb4284af8ad26c3c",
+   "axis": 1,
+   "delta_mm": 50,
+   "measured_mm": {
+    "width": 500.0,
+    "height": 1130.0,
+    "depth": 500.0
+   },
+   "real_module_id": null,
+   "panel_count": 11
+  }
+ ],
+ "panel_count": 72,
+ "note": "Диагностическая сборка B из библиотечных reload-выгрузок; не производственная приёмка."
+}

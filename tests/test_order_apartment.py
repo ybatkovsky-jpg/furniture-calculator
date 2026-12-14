@@ -72,3 +72,28 @@ def test_exports_do_not_duplicate_shared(tmp_path: Path) -> None:
     assert round(sum(line["amount"] for line in payload["lines"] if line["name"] != "ИТОГО"), 2) == order.final_cash
     path = write_excel(order, tmp_path / "order.xlsx")
     assert path.exists()
+
+
+def test_order_store_versions(tmp_path: Path, monkeypatch) -> None:
+    import app.services.order_store as store
+    monkeypatch.setattr(store, "STORE", tmp_path / "orders.json")
+    saved = store.save_order(None, [{"id": "P1", "name": "Тумба"}], totals={"final_cash": 100},
+                             price_version="price-1", policy_version="1.0")
+    oid = saved["id"]
+    store.save_order(oid, [{"id": "P1", "name": "Тумба 650"}], totals={"final_cash": 110},
+                     price_version="price-1", policy_version="1.0", reason="edit")
+    assert store.load_order(oid)["totals"]["final_cash"] == 110
+    assert len(store.list_versions(oid)) == 2
+
+
+def test_same_order_exact_across_exports() -> None:
+    from openpyxl import load_workbook
+    items = [product("A", "Кухня"), product("B", "Спальня")]
+    a = calculate_order(items)
+    b = calculate_order(items)
+    assert a.final_cash == b.final_cash
+    assert round(sum(x["amount"] for x in kp_dict(a)["lines"] if x["name"] != "ИТОГО"), 2) == a.final_cash
+    path = write_excel(a, Path("temp") / "order_identity.xlsx")
+    wb = load_workbook(path, data_only=True)
+    values = [row[2] for row in wb.active.iter_rows(values_only=True) if row and row[0] == "Наличными"]
+    assert values and values[0] == a.final_cash

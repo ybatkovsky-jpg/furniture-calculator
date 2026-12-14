@@ -122,8 +122,8 @@
   "Фасад 19 мм по PRO100; в текущем прайсе EVOGLOSS есть только 16/18 мм — цена 18-мм листа к 19-мм фасаду не применяется."
  ],
  "model_metrics": {
-  "panel_count": 82,
-  "area_m2": 30.227,
+  "panel_count": 90,
+  "area_m2": 30.3445,
   "by_role": {
    "ldsp": {
     "count": 54,
@@ -138,8 +138,8 @@
     "area_m2": 2.79
    },
    "other": {
-    "count": 8,
-    "area_m2": 2.6084
+    "count": 16,
+    "area_m2": 2.7258
    }
   },
   "by_thickness_mm": {
@@ -158,6 +158,10 @@
    "5": {
     "count": 8,
     "area_m2": 2.6084
+   },
+   "18": {
+    "count": 8,
+    "area_m2": 0.1174
    }
   },
   "hardware": [
@@ -1201,6 +1205,42 @@
     "amount_rub": null
    },
    {
+    "source": "Алюминиевый профиль витрины",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U1.frame_l_1"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Алюминиевый профиль витрины",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U1.frame_r_1"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Алюминиевый профиль витрины",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U1.frame_t_1"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Алюминиевый профиль витрины",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U1.frame_b_1"
+    ],
+    "amount_rub": null
+   },
+   {
     "source": "Кромка LAMARTY 0,4*19",
     "reason": "edge_dimensions_unverified",
     "category": "material_incompatible",
@@ -1498,6 +1538,42 @@
     "category": "technology_operation",
     "source_refs": [
      "real.U2.door_1"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Алюминиевый профиль витрины",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U2.frame_l_1"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Алюминиевый профиль витрины",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U2.frame_r_1"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Алюминиевый профиль витрины",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U2.frame_t_1"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Алюминиевый профиль витрины",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U2.frame_b_1"
     ],
     "amount_rub": null
    },
@@ -5739,7 +5815,7 @@
    "source_body_ge16_units": 122.0,
    "source_16mm_units": 97.0,
    "source_19mm_units": 17.0,
-   "model_total": 82,
+   "model_total": 90,
    "model_16mm": {
     "count": 54,
     "area_m2": 18.8986
@@ -5968,16 +6044,16 @@
     ],
     "note": "Не цена клиенту: неполная закупка/допущения; сумма выше — только диагностика."
    },
-   "model_missing_count": 258,
-   "model_missing_unique_groups": 18,
+   "model_missing_count": 266,
+   "model_missing_unique_groups": 19,
    "note": "Историческая стоимость не является целью; сравнение полной цены некорректно, пока текущий прайс не покрывает фасады 19 мм, FIRMAX, кромку LAMARTY и часть фурнитуры."
   }
  },
  "artifacts": {
-  "tree": "temp\\real_kitchen\\reconstruction_v4\\real_kitchen_tree.json",
-  "spec": "temp\\real_kitchen\\reconstruction_v4\\real_kitchen_spec.json",
-  "geometry": "temp\\real_kitchen\\reconstruction_v4\\real_kitchen_geometry.json",
-  "estimate": "temp\\real_kitchen\\reconstruction_v4\\real_kitchen_estimate.json",
-  "summary": "temp\\real_kitchen\\reconstruction_v4\\real_kitchen_summary.json"
+  "tree": "temp\\real_kitchen\\reconstruction_v5\\real_kitchen_tree.json",
+  "spec": "temp\\real_kitchen\\reconstruction_v5\\real_kitchen_spec.json",
+  "geometry": "temp\\real_kitchen\\reconstruction_v5\\real_kitchen_geometry.json",
+  "estimate": "temp\\real_kitchen\\reconstruction_v5\\real_kitchen_estimate.json",
+  "summary": "temp\\real_kitchen\\reconstruction_v5\\real_kitchen_summary.json"
  }
 }

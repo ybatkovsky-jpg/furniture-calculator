@@ -93,10 +93,25 @@ def test_geometry_is_valid_and_context_is_explicitly_marked():
     context = build_blender_geometry(context_tree)
     assert validate_geometry_against_tree(billable, tree) == []
     assert validate_geometry_against_tree(context, context_tree) == []
-    assert len(billable["panels"]) == 82
+    assert len(billable["panels"]) == 90
     assert len(context["panels"]) == 8
     assert all(panel["decorative_context"] for panel in context["panels"])
     assert all(not panel["decorative_context"] for panel in billable["panels"])
+    body = [panel for panel in billable["panels"]
+            if (panel.get("material") or {}).get("article") == "CAT-00302"]
+    assert body
+    assert all(
+        (panel["material"] or {}).get("decor_code") == "LAMARTY white"
+        for panel in body
+    )
+    facade = [panel for panel in billable["panels"]
+              if "EVOGLOSS" in str((panel.get("material") or {}).get("price_material"))]
+    assert facade
+    assert all(
+        (panel["material"] or {}).get("decor_code") == "P101 Bianco"
+        and (panel["material"] or {}).get("article") is None
+        for panel in facade
+    )
 
 
 def test_real_project_cost_is_blocked_not_fitted_to_history():

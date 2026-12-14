@@ -73,6 +73,46 @@ def _floor(name: str, base, seed: int):
     _save(name, image)
 
 
+def _tiles(name: str, base, grout, seed: int, cells: int = 4):
+    rng = np.random.default_rng(seed)
+    noise = _noise(rng, scale=18) - 0.5
+    image = np.empty((SIZE, SIZE, 3), dtype=np.float32)
+    for channel in range(3):
+        image[..., channel] = base[channel] * (1 + noise * 0.08)
+    step = SIZE // cells
+    width = max(2, SIZE // 180)
+    for index in range(cells + 1):
+        position = min(SIZE - 1, index * step)
+        image[:, position:position + width, :] = grout
+        image[position:position + width, :, :] = grout
+    # Лёгкий блик глазури по каждой плитке.
+    for row in range(cells):
+        for column in range(cells):
+            y0 = row * step + width
+            y1 = (row + 1) * step
+            x0 = column * step + width
+            x1 = (column + 1) * step
+            image[y0:y1, x0:x1, :] *= 1.0 + 0.025 * np.sin(
+                (np.arange(x0, x1) - x0) / max(1, x1 - x0) * np.pi
+            )[None, :, None]
+    _save(name, image)
+
+
+def _stone(name: str, base, seed: int):
+    rng = np.random.default_rng(seed)
+    noise = _noise(rng, scale=24) - 0.5
+    image = np.empty((SIZE, SIZE, 3), dtype=np.float32)
+    for channel in range(3):
+        image[..., channel] = base[channel] * (1 + noise * 0.035)
+    # Крупные и мелкие вкрапления кварца.
+    for count, radius, factor in ((38, 2, 0.82), (90, 1, 0.9)):
+        for _ in range(count):
+            y = int(rng.integers(radius, SIZE - radius))
+            x = int(rng.integers(radius, SIZE - radius))
+            image[y - radius:y + radius, x - radius:x + radius, :] *= factor
+    _save(name, image)
+
+
 def _save(name: str, image: np.ndarray):
     OUT.mkdir(parents=True, exist_ok=True)
     pixels = np.clip(image, 0, 255).astype("uint8")
@@ -92,6 +132,12 @@ def main():
     _floor("floor_wood.png", (150, 110, 74), 41)
     _solid("wall_plaster.png", (228, 224, 214), 0.025, 43)
     _solid("backsplash_tile.png", (198, 198, 193), 0.04, 47, speckle=False)
+    # REAL-KITCHEN-02: декоры по материалам КП 29.06.
+    _wood("ldsp_lamarty_white.png", (236, 233, 225), (218, 213, 200), 53, vertical=True)
+    _solid("facade_evogloss_bianco.png", (241, 233, 217), 0.015, 57, speckle=False)
+    _stone("countertop_grandex_d315.png", (231, 229, 220), 61)
+    _tiles("backsplash_teal.png", (48, 105, 98), (31, 70, 66), 67, cells=4)
+    _solid("appliance_black_glass.png", (9, 10, 12), 0.12, 71, speckle=False)
 
 
 if __name__ == "__main__":

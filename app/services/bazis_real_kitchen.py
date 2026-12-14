@@ -32,6 +32,7 @@ BODY_MATERIAL = "ЛДСП LAMARTY 16 мм (белый)"
 FACADE_MATERIAL = "Фасад МДФ EVOGLOSS P101 Bianco 19 мм"
 HDF_MATERIAL = "ХДФ 3 мм"
 GLASS_MATERIAL = "Стекло 5 мм"
+ALUMINUM_FRAME_MATERIAL = "Алюминиевый профиль витрины"
 EDGE_LDSP = "Кромка LAMARTY 0,4*19"
 EDGE_FACADE = "Кромка EVO 1*22"
 
@@ -198,6 +199,13 @@ def _variant_material(material_name: str, thickness: float) -> dict | None:
     if material_name == GLASS_MATERIAL:
         return {"name": "Стекло 5 мм", "article": None, "item_id": None,
                 "thickness_mm": thickness, "thickness_status": "visualization"}
+    if material_name == ALUMINUM_FRAME_MATERIAL:
+        return {
+            "name": "Алюминиевый профиль витрины",
+            "article": None, "item_id": None, "thickness_mm": thickness,
+            "thickness_status": "source_offer",
+            "decor_code": "aluminum",
+        }
     return None
 
 
@@ -332,6 +340,25 @@ def _fronts(tree: dict, module: RealModule, material: str,
                (panel_width, panel_height, thickness),
                (panel_x, panel_y, module.depth_mm),
                ((1, 0, 0), (0, 1, 0), (0, 0, 1)))
+        if module.kind == "upper_glass":
+            # Тонкая алюминиевая рамка витрины из КП 29.06.
+            frame = 20.0
+            frame_z = module.depth_mm + thickness
+            for suffix, dims, origin in (
+                ("frame_l", (frame, panel_height, 18),
+                 (panel_x, panel_y, frame_z)),
+                ("frame_r", (frame, panel_height, 18),
+                 (panel_x + panel_width - frame, panel_y, frame_z)),
+                ("frame_t", (panel_width - 2 * frame, frame, 18),
+                 (panel_x + frame, panel_y + panel_height - frame, frame_z)),
+                ("frame_b", (panel_width - 2 * frame, frame, 18),
+                 (panel_x + frame, panel_y, frame_z)),
+            ):
+                _panel(
+                    tree, module, f"{suffix}_{index + 1}",
+                    "Алюминиевая рамка", ALUMINUM_FRAME_MATERIAL,
+                    dims, origin, ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
+                )
 
 
 def _drawer_boxes(tree: dict, module: RealModule) -> None:

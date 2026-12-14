@@ -64,7 +64,27 @@ def test_black_ldsp_is_not_discarded_as_metal():
 def test_drawer_box_geometry_is_not_sheet_stock():
     spec = tree_to_spec({"objects": [panel(name="Короб ящика Н120", thickness=120)]})
     assert not spec.products[0]["panels"]
-    assert spec.products[0]["classification_counts"] == {"drawer_component_candidate": 1}
+    # Готовая система ящиков — не панель ЛДСП и не «короб ящика» для раскроя.
+    assert spec.products[0]["classification_counts"] == {"drawer_system_candidate": 1}
+    row = spec.products[0]["object_inventory"][0]
+    assert row["factory_system"] is True
+    assert row["resizable"] is False
+    assert row["nominal_width_mm"] is None
+
+
+def test_nested_drawer_box_counts_once_and_parses_size():
+    spec = tree_to_spec({"objects": [
+        {"path": "model.1", "name": "Короб ящика х500", "material": "undefined"},
+        {"path": "model.1.1", "name": "Короб ящика H120", "material": "undefined"},
+        {"path": "model.1.1.1", "name": "Короб ящика Н120", "material": "KB/120",
+         "w": 608, "h": 500, "thickness": 120},
+    ]})
+    counts = spec.products[0]["classification_counts"]
+    assert counts == {"drawer_system_candidate": 1, "drawer_system_component": 2}
+    assert not spec.products[0]["panels"]
+    outer = spec.products[0]["object_inventory"][0]
+    assert outer["nominal_width_mm"] == 500
+    assert outer["height_mm"] is None
 
 
 @pytest.mark.parametrize("elem", [-1, 9, True, None])

@@ -17,8 +17,22 @@
 function applyResizeWidthPlan(plan, savePath) {
     var tol = 0.1;
     var gapTol = 0.5;
+    // Заводские системы ящиков нельзя растягивать как панель ЛДСП: при
+    // изменении ширины они подбираются заново по номинальному размеру.
+    var FACTORY_SYSTEM = /(\u043a\u043e\u0440\u043e\u0431 \u044f\u0449\u0438\u043a\u0430)|(\u043d\u0430\u043f\u0440\u0430\u0432\u043b\u044f\u044e\u0449)|legrabox|tandembox|metabox|avantech|innotech|start\s*push/i;
     function fail(msg) { throw new Error(msg); }
     function finite(v) { return typeof v === 'number' && isFinite(v); }
+    function isFactory(node) {
+        try { return FACTORY_SYSTEM.test(String(node.Name)); } catch (e) { return false; }
+    }
+    function factoryAncestor(node) {
+        var current = node;
+        for (var depth = 0; depth < 40 && current; depth++) {
+            if (isFactory(current)) return true;
+            try { current = current.Owner; } catch (e) { current = null; }
+        }
+        return false;
+    }
     function vector(v) {
         if (!Array.isArray(v) || v.length !== 3 || !v.every(finite)) fail('invalid vector');
         return v;
@@ -122,6 +136,11 @@ function applyResizeWidthPlan(plan, savePath) {
     if (plan && plan.auto) plan = buildAutoResizePlan(plan.axis, plan.delta);
     if (!plan || (plan.schema_version !== 1 && plan.schema_version !== 2) ||
             !Array.isArray(plan.entries) || !plan.entries.length) fail('invalid resize plan');
+    plan.entries.forEach(function(entry) {
+        if (entry.kind === 'panel' && factoryAncestor(lookup(entry.path))) {
+            fail('factory drawer system must be reselected, not stretched: ' + entry.path);
+        }
+    });
     var axis = plan.schema_version === 2 ? Number(plan.axis) : 0;
     if (axis !== 0 && axis !== 1 && axis !== 2) fail('only X, Y or Z axis supported');
     var others = [0, 1, 2].filter(function(a) { return a !== axis; });
@@ -326,6 +345,12 @@ function buildAutoResizePlan(axis, delta) {
                    n.indexOf('\u041b\u0438\u043d\u0438\u044f \u0441\u0442\u044b\u043a\u0430') >= 0;
         } catch (e) { return false; }
     }
+    function aIsFactory(o) {
+        try {
+            return /(\u043a\u043e\u0440\u043e\u0431 \u044f\u0449\u0438\u043a\u0430)|(\u043d\u0430\u043f\u0440\u0430\u0432\u043b\u044f\u044e\u0449)|legrabox|tandembox|metabox|avantech|innotech|start\s*push/i
+                .test(String(o.Name));
+        } catch (e) { return false; }
+    }
     function aSpan(b, i) { return b.max[i] - b.min[i]; }
     function aSame(a, b) { return Math.abs(a - b) <= 0.1; }
     function aModelBounds() {
@@ -353,25 +378,39 @@ function buildAutoResizePlan(axis, delta) {
     var before = aModelBounds();
     var spanW = aSpan(before, axis);
     var rows = [];
-    function collect(o, path) {
+    function collect(o, path, factoryParent) {
         var b = null;
         try { b = aBounds(o); } catch (e) {}
         var n = 0; try { n = o.Count || 0; } catch (e) {}
+        var factory = Boolean(factoryParent) || aIsFactory(o);
         if (b) {
             rows.push({
                 path: path, object: o, name: String(o.Name), bounds: b, count: n,
                 thickness: (typeof o.Thickness === 'number' ? o.Thickness : null),
                 w: (typeof o.ContourWidth === 'number' ? o.ContourWidth : null),
                 h: (typeof o.ContourHeight === 'number' ? o.ContourHeight : null),
-                aux: aIsAux(o)
+                aux: aIsAux(o), factory: factory
             });
         }
-        for (var i = 0; i < n; i++) collect(o.Objects[i], path + '.' + i);
+        for (var i = 0; i < n; i++) collect(o.Objects[i], path + '.' + i, factory);
     }
     for (var i = 0; i < Model.Count; i++) collect(Model.Objects[i], 'model.' + i);
     var panels = rows.filter(function(r) {
-        return r.thickness !== null && r.thickness > 0 && !r.aux && r.w !== null && r.h !== null;
+        return r.thickness !== null && r.thickness > 0 && !r.aux && !r.factory &&
+            r.w !== null && r.h !== null;
     });
+    // Готовая система ящиков остаётся неизменной по размеру; изменить ширину
+    // модуля можно только заменой системы на стандартный размер, а не
+    // растяжением её панелей. Поэтому автоматический план отказывает.
+    var factorySystems = rows.filter(function(r) {
+        return r.factory && r.thickness !== null && r.thickness > 0;
+    });
+    if (factorySystems.length) {
+        throw new Error('auto: factory drawer system must be reselected, not stretched: ' +
+                        factorySystems.slice(0, 3).map(function(r) {
+                            return r.name + ' [' + r.path + ']';
+                        }).join('; '));
+    }
     function spans(r) {
         return [r.bounds.max[0] - r.bounds.min[0], r.bounds.max[1] - r.bounds.min[1],
                 r.bounds.max[2] - r.bounds.min[2]];

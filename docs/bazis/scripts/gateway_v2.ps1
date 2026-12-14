@@ -326,6 +326,9 @@ function Build-Script([string]$id, $job) {
             $lines += '  try { var butts = o.Butts; if (butts && butts.Count) { node.butts = []; for (var b=0;b<butts.Count;b++) { try { var bt=butts[b]; node.butts.push({sign:String(bt.Sign), material:String(bt.Material), thickness:bt.Thickness, width:bt.Width, elem:bt.ElemIndex}); } catch(e) {} } } } catch(e) {}'
         $lines += '  try { var hs=o.Holes; if(hs && hs.Count){ node.holes=[]; for(var hh=0;hh<hs.Count;hh++){ try{node.holes.push({d:hs.Holes[hh].Diameter, depth:hs.Holes[hh].Depth});}catch(e){} } } } catch(e) {}'
         $lines += '  try { var cs=o.Cuts; if(cs && cs.Count){ node.cuts=cs.Count; } } catch(e) {}'
+        $lines += '  try { node.gx=o.GabMin.x; node.gy=o.GabMin.y; node.gz=o.GabMin.z; var lo=o.GabMin, hi=o.GabMax; node.bounds_mm={min:[lo.x,lo.y,lo.z],max:[hi.x,hi.y,hi.z]}; } catch(e) { node.bounds_error=String(e); }'
+        $lines += '  try { var o0=o.ToGlobal(NewVector(0,0,0)); var x1=o.ToGlobal(NewVector(1,0,0)); var y1=o.ToGlobal(NewVector(0,1,0)); var z1=o.ToGlobal(NewVector(0,0,1)); node.transform={origin:[o0.x,o0.y,o0.z],x:[x1.x-o0.x,x1.y-o0.y,x1.z-o0.z],y:[y1.x-o0.x,y1.y-o0.y,y1.z-o0.z],z:[z1.x-o0.x,z1.y-o0.y,z1.z-o0.z]}; } catch(e) { node.transform_error=String(e); }'
+        $lines += '  try { var c2=o.Contour; if (c2 && c2.Count) { node.contour_points=[]; for (var k2=0;k2<c2.Count;k2++) { try { var seg2=c2.Objects[k2].AsLine(); if (seg2) { var p1=seg2.Pos1, p2=seg2.Pos2; node.contour_points.push([p1.x,p1.y,p2.x,p2.y]); } } catch(e) {} } } } catch(e) {}'
             $lines += '  result.objects.push(node);'
             $lines += '  var n = 0; try { n = o.Count || 0; } catch(e) {}'
             $lines += '  if (depth < 12) { for (var i=0;i<n;i++) { try { walkNode(o.Objects[i], path+"."+i, depth+1); } catch(e) {} } }'
@@ -365,12 +368,15 @@ function Build-Script([string]$id, $job) {
         $lines += '  try { node.thickness = o.Thickness; } catch(e) {}'
         $lines += '  try { node.material = String(o.MaterialName); } catch(e) {}'
         $lines += '  try { node.w = o.ContourWidth; node.h = o.ContourHeight; } catch(e) {}'
-        $lines += '  try { var c = o.Contour; if (c && c.Count) { node.contour = []; for (var k=0;k<c.Count;k++) { try { node.contour.push({len:c.Objects[k].ObjLength()}); } catch(e) { node.contour.push({len:null}); } } } } catch(e) {}'
+        $lines += '  try { var c = o.Contour; if (c && c.Count) { node.contour = []; node.contour_points = []; for (var k=0;k<c.Count;k++) { try { node.contour.push({len:c.Objects[k].ObjLength()}); } catch(e) { node.contour.push({len:null}); } try { var seg=c.Objects[k].AsLine(); if (seg) { var s1=seg.Pos1, s2=seg.Pos2; node.contour_points.push([s1.x,s1.y,s2.x,s2.y]); } } catch(e) {} } } } catch(e) {}'
         $lines += '  try { var butts = o.Butts; if (butts && butts.Count) { node.butts = []; for (var b=0;b<butts.Count;b++) { try { var bt=butts[b]; node.butts.push({sign:String(bt.Sign), material:String(bt.Material), thickness:bt.Thickness, width:bt.Width, elem:bt.ElemIndex}); } catch(e) {} } } } catch(e) {}'
         $lines += '  try { var hs=o.Holes; if(hs && hs.Count){ node.holes=[]; for(var hh=0;hh<hs.Count;hh++){ try{node.holes.push({d:hs.Holes[hh].Diameter, depth:hs.Holes[hh].Depth});}catch(e){} } } } catch(e) {}'
         $lines += '  try { var cs=o.Cuts; if(cs && cs.Count){ node.cuts=cs.Count; } } catch(e) {}'
         $lines += '  try { node.gx = o.GabMin.x; node.gy = o.GabMin.y; node.gz = o.GabMin.z; } catch(e) {}'
         $lines += '  try { var lo=o.GabMin, hi=o.GabMax; node.bounds_mm={min:[lo.x,lo.y,lo.z],max:[hi.x,hi.y,hi.z]}; } catch(e) { node.bounds_error=String(e); }'
+        # Ориентация панели: локальные оси в глобальной СК. Без неё Blender
+        # не может отличить боковину от полки при одинаковых габаритах.
+        $lines += '  try { var o0=o.ToGlobal(NewVector(0,0,0)); var x1=o.ToGlobal(NewVector(1,0,0)); var y1=o.ToGlobal(NewVector(0,1,0)); var z1=o.ToGlobal(NewVector(0,0,1)); node.transform={origin:[o0.x,o0.y,o0.z],x:[x1.x-o0.x,x1.y-o0.y,x1.z-o0.z],y:[y1.x-o0.x,y1.y-o0.y,y1.z-o0.z],z:[z1.x-o0.x,z1.y-o0.y,z1.z-o0.z]}; } catch(e) { node.transform_error=String(e); }'
         $lines += '  try { node.count = o.Count || 0; } catch(e) {}'
         $lines += '  result.objects.push(node);'
         $lines += '  var n = 0; try { n = o.Count || 0; } catch(e) {}'
@@ -381,8 +387,12 @@ function Build-Script([string]$id, $job) {
     elseif ($operation -ne 'extract') {
         throw "unsupported operation: $operation"
     }
-    $lines += 'Model.forEachPanel(function(p) { result.panels.push({name:String(p.Name), w:p.ContourWidth, h:p.ContourHeight,'
-    $lines += ' t:p.Thickness, material:String(p.MaterialName), gx:p.GabMin.x, gy:p.GabMin.y, gz:p.GabMin.z}); });'
+    $lines += 'Model.forEachPanel(function(p) { var rec={name:String(p.Name), w:p.ContourWidth, h:p.ContourHeight,'
+    $lines += ' t:p.Thickness, material:String(p.MaterialName), gx:p.GabMin.x, gy:p.GabMin.y, gz:p.GabMin.z,'
+    $lines += ' gx2:p.GabMax.x, gy2:p.GabMax.y, gz2:p.GabMax.z};'
+    $lines += ' try { var o0=p.ToGlobal(NewVector(0,0,0)); var x1=p.ToGlobal(NewVector(1,0,0)); var y1=p.ToGlobal(NewVector(0,1,0)); var z1=p.ToGlobal(NewVector(0,0,1)); rec.transform={origin:[o0.x,o0.y,o0.z],x:[x1.x-o0.x,x1.y-o0.y,x1.z-o0.z],y:[y1.x-o0.x,y1.y-o0.y,y1.z-o0.z],z:[z1.x-o0.x,z1.y-o0.y,z1.z-o0.z]}; } catch(e) { rec.transform_error=String(e); }'
+    $lines += ' try { var c=p.Contour; if (c && c.Count) { rec.contour_points=[]; for (var k=0;k<c.Count;k++) { try { var seg=c.Objects[k].AsLine(); if (seg) { var s1=seg.Pos1, s2=seg.Pos2; rec.contour_points.push([s1.x,s1.y,s2.x,s2.y]); } } catch(e) {} } } } catch(e) {}'
+    $lines += ' result.panels.push(rec); });'
     $lines += 'result.modelPanels = result.panels.length; result.status = "success";'
     $lines += '} catch(e) { result.status = "error"; result.error = String(e); }'
     $lines += 'system.writeTextFile(outPath, JSON.stringify(result, null, 2));'
@@ -438,3 +448,4 @@ while ($true) {
         Move-Item $processing (Join-Path $root "errors\$id.json") -Force -ErrorAction SilentlyContinue
     }
 }
+

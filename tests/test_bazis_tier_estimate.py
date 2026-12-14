@@ -176,3 +176,77 @@ def test_35_percent_override_is_not_approved_policy() -> None:
     assert row["policy"]["compliance_issues"]
     assert row["diagnostic_only"] is True
     assert row["estimate"].can_approve is False
+
+
+def test_real_price_items_replace_synthetic_ids_and_keep_articles() -> None:
+    row = tier_estimate(spec(), tier_key="base", catalog=catalog(),
+                        hardware_counts={"hinges": 2, "handles": 1})
+    lines = row["procurement"]["lines"]
+    assert lines
+    # Никаких 900000/950000: только реальные позиции каталога.
+    assert all(int(line["price_item_id"]) < 900000 for line in lines)
+    assert all(line.get("sku") or line.get("internal_id") for line in lines)
+    assert {line["price_item_id"] for line in lines} >= {1, 20, 30, 50}
+    # Артикулы сохранены, а не заменены именем комплектации.
+    articles = {row["assignments"][i]["article"] for i in range(len(row["assignments"]))}
+    assert "TOM-16" in articles
+
+
+def test_facade_thickness_is_not_substituted() -> None:
+    # В прайсе только фасады 18 мм, а CAD-фасад 16 мм: цена не подставляется.
+    row = tier_estimate(spec(), tier_key="base", catalog=catalog(),
+                        hardware_counts={"hinges": 2, "handles": 1})
+    facade_lines = [
+        line for line in row["procurement"]["lines"]
+        if "фасад" in str(line.get("price_category") or "").casefold()
+    ]
+    assert facade_lines == []
+    assert any(
+        item.get("category") == "material_incompatible"
+        and "Фасад" in str(item.get("source"))
+        for item in row["missing"]
+    )
+    assert any("толщина не подменялась" in note for note in row["geometry_notes"])
+
+
+def test_joint_nesting_and_delivery_are_order_level() -> None:
+    row = tier_estimate(spec(), tier_key="base", catalog=catalog(),
+                        hardware_counts={"hinges": 2, "handles": 1})
+    assert row["joint_nesting_scope"] == "order"
+    assert row["financial"]["delivery_trips"] == 1
+    assert row["financial"]["delivery_charged_once"] == 10_000
+    assert row["financial"]["final_cash"] == round(
+        row["financial"]["furniture_cash"] + 10_000, 2
+    )
+
+
+def test_unverified_hardware_quantity_is_priced_but_not_confirmed() -> None:
+    row = tier_estimate(spec(), tier_key="base", catalog=catalog(),
+                        hardware_counts={"hinges": 2, "handles": 1})
+    names = {item["source"] for item in row["unverified_quantities"]}
+    assert "Петля EVO накладная 90°" in names
+    assert "Ручка торцевая" in names
+    assert all(item["category"] == "quantity_unverified"
+               for item in row["unverified_quantities"])
+    assert row["complete"] is False
+
+
+def test_missing_sheet_thickness_is_an_explicit_assumption() -> None:
+    catalog_without_thickness = catalog()
+    for item in catalog_without_thickness["ldsp"]:
+        item["thickness_mm"] = None
+    row = tier_estimate(spec(), tier_key="base",
+                        catalog=catalog_without_thickness,
+                        hardware_counts={"hinges": 2, "handles": 1})
+    ldsp_lines = [
+        line for line in row["procurement"]["lines"]
+        if line.get("role") == "ldsp"
+    ]
+    assert ldsp_lines
+    assert ldsp_lines[0]["characteristic_status"] == "assumed"
+    assert float(ldsp_lines[0]["thickness_assumed_mm"]) == 16
+    assert any(
+        item["characteristic"] == "thickness_mm"
+        and float(item["assumed_value"]) == 16
+        for item in row["assumptions"]
+    )

@@ -13,6 +13,8 @@ HARDWARE = ("евровинт", "саморез", "петля", "ручк", "о�
             "направляющ", "демпфер", "уголок", "крепеж", "крепёж")
 SHEET = ("лдсп", "ldsp", "лдвп", "хдф", "hdf", "мдф", "mdf", "дсп", "фанера")
 EDGE_CODE = re.compile(r"\bK(\d{2})x(\d+)(?:\b|-)", re.IGNORECASE)
+DRAWER_WIDTH = re.compile(r"[хx]\s*(\d{3,4})", re.IGNORECASE)
+DRAWER_HEIGHT = re.compile(r"[hн]\s*(\d{2,3})", re.IGNORECASE)
 
 
 def _number(value: object, *, positive: bool = True) -> float | None:
@@ -77,6 +79,13 @@ def tree_to_spec(tree: dict) -> BazisSpec:
             while "." in path:
                 path = path.rsplit(".", 1)[0]
                 parent_paths.add(path)
+    # Готовые (заводские) системы ящиков: короб и всё его содержимое нельзя
+    # считать панелями ЛДСП и нельзя растягивать при изменении ширины модуля.
+    drawer_paths = {
+        item["path"] for item in objects
+        if isinstance(item, dict) and isinstance(item.get("path"), str)
+        and "короб ящика" in str(item.get("name") or "").casefold()
+    }
     paths = set()
     for index, item in enumerate(objects):
         if not isinstance(item, dict):
@@ -99,11 +108,41 @@ def tree_to_spec(tree: dict) -> BazisSpec:
         # Do not discard black LDSP merely because its decor contains 'чёрный'.
         profile = (signed_t is not None and signed_t < 0) or "профиль" in name.casefold()
         profile = profile or (low in {"хром", "чёрный", "черный", "металл"})
-        box = "короб ящика" in name.casefold()
+        box_path = next((p for p in drawer_paths if path == p), None) if isinstance(path, str) else None
+        box_parent = next(
+            (p for p in drawer_paths
+             if isinstance(path, str) and path.startswith(p + ".")),
+            None,
+        )
+        # Кандидат — только внешний короб; вложенные короба и панели — его
+        # компоненты, иначе один ящик посчитался бы несколько раз.
+        box = box_path is not None and box_parent is None
         if profile:
             classification = "profile_candidate"
         elif box:
-            classification = "drawer_component_candidate"
+            classification = "drawer_system_candidate"
+            width_match = DRAWER_WIDTH.search(name)
+            height_match = DRAWER_HEIGHT.search(name)
+            inventory.append({
+                "index": index,
+                "classification": classification,
+                "source": deepcopy(item),
+                "nominal_width_mm": int(width_match.group(1)) if width_match else None,
+                "height_mm": int(height_match.group(1)) if height_match else None,
+                "resizable": False,
+                "factory_system": True,
+            })
+            continue
+        elif box_parent is not None:
+            classification = "drawer_system_component"
+            inventory.append({
+                "index": index,
+                "classification": classification,
+                "source": deepcopy(item),
+                "parent_factory_system": box_parent,
+                "resizable": False,
+            })
+            continue
         elif w is not None and h is not None and t is not None:
             classification = "panel_candidate"
             if not material:

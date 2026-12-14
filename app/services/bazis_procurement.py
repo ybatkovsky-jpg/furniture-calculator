@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import defaultdict
-from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_HALF_UP
+from decimal import ROUND_CEILING, ROUND_HALF_UP, Decimal, InvalidOperation
 from types import SimpleNamespace
 
 
@@ -28,6 +28,76 @@ def _unit(value):
 
 def _amount(value):
     return str(value.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
+
+
+# Пять классов неподтверждённых позиций (требование интеграции):
+# 1) missing_price — цены действительно нет в действующем прайсе;
+# 2) price_not_mapped — цена есть, но позиция CAD не сопоставлена;
+# 3) quantity_unverified — цена есть, количество не подтверждено;
+# 4) material_incompatible — цена есть, характеристики не совпадают;
+# 5) technology_operation — технологическая операция/данные не выгружены.
+_MISSING_CATEGORY = {
+    'no_exact_price_match': 'missing_price',
+    'price_exists_unmapped': 'price_not_mapped',
+    'ambiguous_price_item': 'price_not_mapped',
+    'unit_conversion_required': 'price_not_mapped',
+    'incompatible_price_unit': 'material_incompatible',
+    'ambiguous_or_incompatible_mapping': 'material_incompatible',
+    'material_identity_missing': 'technology_operation',
+    'price_unavailable_or_unconfirmed': 'missing_price',
+    'panel_geometry_or_thickness_unverified': 'material_incompatible',
+    'panel_material_rule_unverified': 'material_incompatible',
+    'no_compatible_tier_material': 'material_incompatible',
+    'edge_dimensions_unverified': 'material_incompatible',
+    'edge_list_unverified': 'technology_operation',
+    'sheet_format_missing': 'technology_operation',
+    'grain_convention_unverified': 'technology_operation',
+    'sheet_nesting_incomplete': 'technology_operation',
+    'hardware_purchase_quantity_unverified': 'quantity_unverified',
+    'drawer_system_width_unverified': 'price_not_mapped',
+    'drawer_system_geometry_unverified': 'quantity_unverified',
+    'drawer_system_not_in_catalog': 'missing_price',
+    'profile_candidate': 'technology_operation',
+    'unresolved_geometry': 'technology_operation',
+    'invalid': 'technology_operation',
+}
+
+
+def missing_category(reason: str) -> str:
+    """Класс неподтверждённой позиции по коду причины."""
+    return _MISSING_CATEGORY.get(str(reason or ''), 'missing_price')
+
+
+def _edge_width(item) -> Decimal | None:
+    """Ширина кромки из позиции прайса: явное поле, metadata или код артикула."""
+    explicit = _decimal(item.get('edge_width_mm'))
+    if explicit is not None:
+        return explicit
+    meta = item.get('metadata_json') or {}
+    if isinstance(meta, dict):
+        width = _decimal(meta.get('width_mm'))
+        if width is not None:
+            return width
+    import re
+    match = re.search(r'K\d{2}x(\d+)', str(item.get('name') or ''), re.IGNORECASE)
+    return Decimal(match.group(1)) if match else None
+
+
+def _similar_price_exists(label: str, items) -> bool:
+    """Есть ли в прайсе позиция с тем же назначением, но другим названием.
+
+    Проверка нужна только для классификации: «цены нет» и «цена есть, но
+    сопоставления нет» — разные категории. Цена по этой проверке не берётся.
+    """
+    tokens = [token for token in label.replace('\\', ' ').replace('/', ' ').split()
+              if len(token) >= 5]
+    if not tokens:
+        return False
+    for item in items:
+        text = _norm(item.get('name'))
+        if any(token in text for token in tokens):
+            return True
+    return False
 
 
 async def load_catalog():
@@ -77,7 +147,9 @@ def _price_ref(source, units, items, matches):
     # Ambiguity is checked BEFORE price availability: a disabled/zero-priced
     # alternative must not silently change the chosen material or vendor.
     if len(candidates) != 1:
-        return None, 'ambiguous_price_item' if candidates else 'no_exact_price_match'
+        if candidates:
+            return None, 'ambiguous_price_item'
+        return None, 'no_exact_price_match'
     item = candidates[0]
     unit = _unit(item.get('price_unit'))
     if unit not in units:
@@ -96,47 +168,156 @@ def _price_ref(source, units, items, matches):
     return item, None
 
 
-def build_procurement(spec, items, matches, *, nest=None):
+def _drawer_width(item) -> Decimal | None:
+    """Номинальная ширина готовой системы ящиков из позиции прайса.
+
+    Ширина не выводится из цены и не подставляется «ближайшая»: если её нет
+    ни в явном поле, ни в metadata, ни в артикуле — сопоставление не
+    подтверждено.
+    """
+    for key in ('nominal_width_mm', 'drawer_width_mm', 'width_mm'):
+        value = _decimal(item.get(key))
+        if value is not None:
+            return value
+    meta = item.get('metadata_json') or {}
+    if isinstance(meta, dict):
+        for key in ('nominal_width_mm', 'drawer_width_mm', 'width_mm', 'length_mm'):
+            value = _decimal(meta.get(key))
+            if value is not None:
+                return value
+    import re
+    match = re.search(r'(?<!\d)(\d{3})(?!\d)\s*мм', str(item.get('name') or ''), re.IGNORECASE)
+    return Decimal(match.group(1)) if match else None
+
+
+def select_drawer_system(system, candidates):
+    """Подобрать заводскую систему ящиков по номинальной ширине и высоте.
+
+    Возвращает `(item, reason, candidates_preview)`. Готовый ящик нельзя
+    растянуть как панель ЛДСП: при отсутствии подтверждённой ширины в прайсе
+    система остаётся неподобранной, а не получает цену «похожего» размера.
+    """
+    width = _decimal(system.get('nominal_width_mm'))
+    height = _decimal(system.get('height_mm'))
+    if width is None:
+        return None, 'drawer_system_geometry_unverified', []
+    preview = [{'id': item.get('id'), 'name': item.get('name'),
+                'unit_price': str(item.get('unit_price')),
+                'width_mm': str(_drawer_width(item)) if _drawer_width(item) else None}
+               for item in candidates]
+    exact = []
+    width_known = False
+    for item in candidates:
+        item_width = _drawer_width(item)
+        if item_width is None:
+            continue
+        width_known = True
+        if abs(item_width - width) > Decimal('0.5'):
+            continue
+        if height is not None:
+            item_height = _decimal(item.get('height_mm'))
+            meta = item.get('metadata_json') or {}
+            if item_height is None and isinstance(meta, dict):
+                item_height = _decimal(meta.get('height_mm'))
+            if item_height is not None and abs(item_height - height) > Decimal(12):
+                continue
+        exact.append(item)
+    if len(exact) == 1:
+        return exact[0], None, preview
+    if len(exact) > 1:
+        return None, 'ambiguous_price_item', preview
+    if width_known:
+        return None, 'drawer_system_not_in_catalog', preview
+    return None, 'drawer_system_width_unverified', preview
+
+
+def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None):
     """Price only traceable quantities. Sheet packing delegates to existing domain.
 
     This is a partial procurement diagnostic, never a new financial engine.
     No confirmed hardware quantity is inferred from CAD component counts.
     """
-    lines, missing = [], []
+    lines, missing, unverified, assumptions = [], [], [], []
     groups = defaultdict(list)
     catalog_payload = {'items': sorted(items, key=lambda x: x['id']),
                        'matches': sorted(matches, key=lambda x: json.dumps(x, sort_keys=True, default=str))}
     version = hashlib.sha256(json.dumps(catalog_payload, sort_keys=True, default=str,
                                        ensure_ascii=False).encode()).hexdigest()
 
-    def issue(source, code, refs):
-        missing.append({'source': source, 'reason': code, 'source_refs': refs, 'amount_rub': None})
+    def issue(source, code, refs, **extra):
+        category = extra.pop('category', missing_category(code))
+        candidate_prices = None
+        if code == 'no_exact_price_match' and _similar_price_exists(_norm(source), items):
+            # Цена в прайсе есть, но позиция CAD не сопоставлена: это не
+            # «цены нет», а отсутствие подтверждённого сопоставления.
+            category = 'price_not_mapped'
+            candidate_prices = [{'id': item.get('id'), 'name': item.get('name'),
+                                 'unit_price': str(item.get('unit_price'))}
+                                for item in items
+                                if any(token in _norm(item.get('name'))
+                                       for token in _norm(source).split() if len(token) >= 5)][:8]
+        missing.append({'source': source, 'reason': code,
+                        'category': category,
+                        'source_refs': refs, 'amount_rub': None,
+                        **({'candidate_prices': candidate_prices} if candidate_prices else {}),
+                        **extra})
 
     def line(item, source, quantity, refs, **extra):
         rate = _decimal(item['unit_price'])
-        lines.append({'source': source, 'source_refs': refs, 'price_item_id': item['id'],
-                      'sku': item.get('sku'), 'internal_id': item.get('internal_id'),
-                      'manufacturer_sku': item.get('manufacturer_sku'), 'supplier_sku': item.get('supplier_sku'),
-                      'price_name': item['name'], 'price_category': item.get('category'),
-                      'brand': item.get('brand'), 'confirmation_status': item.get('confirmation_status'),
-                      'unit': _unit(item['price_unit']),
-                      'quantity': str(quantity), 'unit_price_rub': str(rate),
-                      'amount_rub': _amount(quantity * rate), 'price_source': item.get('price_source'),
-                      'price_date': str(item['price_date']) if item.get('price_date') else None,
-                      'price_updated_at': str(item['updated_at']) if item.get('updated_at') else None,
-                      **extra})
+        row = {'source': source, 'source_refs': refs, 'price_item_id': item['id'],
+               'sku': item.get('sku'), 'internal_id': item.get('internal_id'),
+               'manufacturer_sku': item.get('manufacturer_sku'), 'supplier_sku': item.get('supplier_sku'),
+               'price_name': item['name'], 'price_category': item.get('category'),
+               'brand': item.get('brand'), 'confirmation_status': item.get('confirmation_status'),
+               'role': item.get('source_role'),
+               'unit': _unit(item['price_unit']),
+               'quantity': str(quantity), 'unit_price_rub': str(rate),
+               'amount_rub': _amount(quantity * rate), 'price_source': item.get('price_source'),
+               'price_date': str(item['price_date']) if item.get('price_date') else None,
+               'price_updated_at': str(item['updated_at']) if item.get('updated_at') else None,
+               **extra}
+        lines.append(row)
+        return row
 
     for product in spec.products:
         for panel in product.get('panels', []):
             source = panel.get('material')
-            ref = str(panel.get('source_path') or panel.get('source_index'))
+            ref = str(panel.get('source_path') or panel.get('source_index')
+                      or panel.get('name') or '')
             w, h, t, q = (_decimal(panel.get(k)) for k in ('length_mm', 'width_mm', 'thickness_mm', 'quantity'))
             item, error = _price_ref(source, {'лист', 'м²'}, items, matches)
+            item_thickness = _decimal(item.get('thickness_mm')) if item else None
+            thickness_assumed = (
+                item is not None and item_thickness is None
+                and _unit(item['price_unit']) in ('лист', 'м²') and t is not None
+            )
             if error:
                 issue(source, error, [ref])
             elif (None in (w, h, t, q) or q != q.to_integral_value()
-                  or _decimal(item.get('thickness_mm')) != t):
+                  or (item_thickness is not None and item_thickness != t)):
                 issue(source, 'panel_geometry_or_thickness_unverified', [ref])
+            elif thickness_assumed:
+                # У позиции прайса толщина не заполнена. Мы не переписываем
+                # характеристику позиции: фиксируем допущение отдельно.
+                assumptions.append({
+                    'source': source, 'ref': ref, 'characteristic': 'thickness_mm',
+                    'assumed_value': str(t),
+                    'basis': 'толщина CAD-панели; в позиции прайса толщина не указана',
+                    'price_item_id': item.get('id'),
+                })
+                if _unit(item['price_unit']) == 'м²':
+                    line(item, source, w * h * q / Decimal(1_000_000), [ref],
+                         quantity_basis='rectangular_blank_area',
+                         characteristic_status='assumed',
+                         thickness_assumed_mm=str(t))
+                else:
+                    sw, sh = (_decimal(item.get(k)) for k in ('sheet_width_mm', 'sheet_height_mm'))
+                    if (sw is None or sh is None or any(v != v.to_integral_value() for v in (sw, sh))):
+                        issue(source, 'sheet_format_missing', [ref])
+                    elif _norm(item.get('grain_direction')) not in ('нет', 'none', 'без текстуры'):
+                        issue(source, 'grain_convention_unverified', [ref])
+                    else:
+                        groups[(item['id'], source, t)].append((item, ref, w, h, int(q), t))
             elif _unit(item['price_unit']) == 'м²':
                 line(item, source, w * h * q / Decimal(1_000_000), [ref],
                      quantity_basis='rectangular_blank_area')
@@ -149,7 +330,7 @@ def build_procurement(spec, items, matches, *, nest=None):
                 elif _norm(item.get('grain_direction')) not in ('нет', 'none', 'без текстуры'):
                     issue(source, 'grain_convention_unverified', [ref])
                 else:
-                    groups[(item['id'], source, t)].append((item, ref, w, h, int(q)))
+                    groups[(item['id'], source, t)].append((item, ref, w, h, int(q), t))
             edges = panel.get('edges')
             if edges is None:
                 issue(panel.get('name'), 'edge_list_unverified', [ref])
@@ -161,8 +342,7 @@ def build_procurement(spec, items, matches, *, nest=None):
                 if error_e:
                     issue(source_e, error_e, [e_ref])
                     continue
-                meta = item_e.get('metadata_json') or {}
-                stock_width = _decimal(meta.get('width_mm')) if isinstance(meta, dict) else None
+                stock_width = _edge_width(item_e)
                 if (_norm(item_e.get('category')) != 'кромка' or None in (length, width, thickness, q)
                         or q != q.to_integral_value() or stock_width != width
                         or _decimal(item_e.get('thickness_mm')) != thickness):
@@ -174,20 +354,74 @@ def build_procurement(spec, items, matches, *, nest=None):
             source = hardware.get('name')
             q = _decimal(hardware.get('quantity'))
             unit = _unit(hardware.get('unit'))
-            if hardware.get('purchase_verified') is not True or q is None or unit not in ('шт', 'комплект'):
-                issue(source, 'hardware_purchase_quantity_unverified', [])
+            quantity_status = str(hardware.get('quantity_status') or '')
+            unverified_quantity = (
+                quantity_status == 'unverified'
+                or hardware.get('quantity_verified') is False
+            )
+            if (hardware.get('purchase_verified') is not True and not unverified_quantity) \
+                    or q is None or unit not in ('шт', 'комплект'):
+                issue(source, 'hardware_purchase_quantity_unverified', [],
+                      quantity=str(q) if q is not None else None, unit=unit or None,
+                      quantity_basis=hardware.get('quantity_basis'))
                 continue
             item, error = _price_ref(source, {unit}, items, matches)
             if error:
                 issue(source, error, [])
             elif q != q.to_integral_value():
-                issue(source, 'hardware_purchase_quantity_unverified', [])
+                issue(source, 'hardware_purchase_quantity_unverified', [],
+                      quantity=str(q), unit=unit)
             else:
-                line(item, source, q, [], quantity_basis='verified_purchase_quantity')
+                basis = ('structural_sets_unverified' if unverified_quantity
+                         else 'verified_purchase_quantity')
+                row = line(item, source, q, [], quantity_basis=basis,
+                           quantity_status='unverified' if unverified_quantity else 'verified')
+                if unverified_quantity:
+                    unverified.append({
+                        'source': source, 'category': 'quantity_unverified',
+                        'reason': 'structural_sets_unverified',
+                        'quantity': str(q), 'unit': unit,
+                        'amount_rub': row['amount_rub'],
+                        'price_item_id': item.get('id'),
+                        'quantity_basis': hardware.get('quantity_basis') or basis,
+                    })
         for row in product.get('object_inventory', []):
-            if row['classification'] in ('profile_candidate', 'drawer_component_candidate', 'unresolved_geometry', 'invalid'):
-                raw = row['source'] if isinstance(row['source'], dict) else {}
-                issue(raw.get('name'), row['classification'], [str(row['index'])])
+            classification = row.get('classification')
+            raw = row['source'] if isinstance(row['source'], dict) else {}
+            name = raw.get('name')
+            if classification == 'drawer_system_candidate':
+                item, reason, candidates = select_drawer_system(
+                    raw, list(drawer_candidates or [])
+                )
+                if item is not None:
+                    line(item, name, Decimal(1), [str(row.get('index'))],
+                         quantity_basis='factory_drawer_system_selected_by_width',
+                         quantity_status='unverified',
+                         nominal_width_mm=raw.get('nominal_width_mm'),
+                         drawer_height_mm=raw.get('height_mm'))
+                    unverified.append({
+                        'source': name, 'category': 'quantity_unverified',
+                        'reason': 'factory_drawer_system_count',
+                        'quantity': '1', 'unit': 'шт',
+                        'amount_rub': _amount(_decimal(item['unit_price'])),
+                        'price_item_id': item.get('id'),
+                        'nominal_width_mm': raw.get('nominal_width_mm'),
+                        'drawer_height_mm': raw.get('height_mm'),
+                    })
+                else:
+                    issue(name, reason or 'drawer_system_not_in_catalog',
+                          [str(row.get('index'))],
+                          nominal_width_mm=raw.get('nominal_width_mm'),
+                          drawer_height_mm=raw.get('height_mm'),
+                          candidate_prices=candidates)
+            elif classification in ('profile_candidate', 'unresolved_geometry', 'invalid'):
+                issue(name, classification, [str(row.get('index'))])
+            elif classification in ('drawer_system_component', 'drawer_component_candidate',
+                                     'facade_assembly_candidate'):
+                # Компоненты готовой системы/фасадной сборки не являются
+                # самостоятельной закупочной позицией: их учитывает родитель
+                # или фасадная панель.
+                continue
 
     for (item_id, source, thickness), rows in groups.items():
         item = rows[0][0]
@@ -200,16 +434,23 @@ def build_procurement(spec, items, matches, *, nest=None):
         parts = [SimpleNamespace(material=key, name=f'{ref}:{i}', width_mm=int(w.to_integral_value(rounding=ROUND_CEILING)),
                                   height_mm=int(h.to_integral_value(rounding=ROUND_CEILING)), quantity=q,
                                   grain_direction=None)
-                 for i, (_, ref, w, h, q) in enumerate(rows)]
+                 for i, (_, ref, w, h, q, _t) in enumerate(rows)]
         result = nest(parts, sheet_sizes={key: (int(item['sheet_width_mm']), int(item['sheet_height_mm']))})
         placed = sum(len(layout.parts) for layout in result.layouts)
         if result.unplaced or placed != sum(p.quantity for p in parts) or result.sheets_count <= 0:
             issue(source, 'sheet_nesting_incomplete', refs)
         else:
             line(item, source, Decimal(result.sheets_count), refs, quantity_basis='geometric_sheet_nesting',
-                 sheet_format_mm=[item['sheet_width_mm'], item['sheet_height_mm']])
+                 sheet_format_mm=[item['sheet_width_mm'], item['sheet_height_mm']],
+                 characteristic_status=('assumed' if _decimal(item.get('thickness_mm')) is None
+                                         else 'verified'),
+                 thickness_assumed_mm=(str(rows[0][5])
+                                       if _decimal(item.get('thickness_mm')) is None else None))
 
     return {'price_version': version, 'lines': lines, 'missing': missing,
+            'unverified_quantities': unverified,
+            'assumptions': assumptions,
+            'joint_nesting_scope': 'order',
             'known_purchase_cost_rub': _amount(sum((Decimal(row['amount_rub']) for row in lines), Decimal(0))) if lines else None,
             'complete': False, 'can_issue_kp': False,
             'note': 'Частичная закупочная оценка; не полная себестоимость и не цена клиенту.'}

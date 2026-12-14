@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from app.services.bazis_procurement import build_procurement
+from app.services.bazis_procurement import build_procurement, select_drawer_system
 from app.services.bazis_spec import BazisSpec
 
 
@@ -142,7 +142,7 @@ def test_sheet_groups_do_not_merge_different_catalog_items():
     ({'grain_direction': 'вдоль'}, 'grain_convention_unverified'),
 ])
 def test_sheet_unknown_format_or_texture_blocks_cost(change, reason):
-    item = price(price_unit='лист', sheet_width_mm=1200, sheet_height_mm=1000, grain_direction='нет', **{})
+    item = price(price_unit='лист', sheet_width_mm=1200, sheet_height_mm=1000, grain_direction='нет')
     result = build_procurement(spec([panel()]), [{**item, **change}], [], nest=lambda *a, **k: pytest.fail('must not nest'))
     assert result['known_purchase_cost_rub'] is None
     assert result['missing'][0]['reason'] == reason
@@ -219,3 +219,46 @@ def test_mapping_unit_must_match_actual_price_unit():
                                nest=lambda *a, **k: pytest.fail('must not nest'))
     assert result['known_purchase_cost_rub'] is None
     assert result['missing'][0]['reason'] == 'unit_conversion_required'
+
+
+def drawer_price(**changes):
+    row = price(
+        id=77,
+        name='Ящик стандартный СТАРТ h=116',
+        sku='DRW-116',
+        category='Ящики',
+        price_unit='шт',
+        thickness_mm=None,
+        metadata_json={'width_mm': 500, 'height_mm': 116},
+    )
+    return {**row, **changes}
+
+
+def test_factory_drawer_system_is_selected_by_nominal_width():
+    system = {'name': 'Короб ящика х500', 'nominal_width_mm': 500, 'height_mm': 120}
+    item, reason, _ = select_drawer_system(system, [drawer_price()])
+    assert reason is None
+    assert item['id'] == 77
+
+    # Цена есть, но ширина в прайсе не подтверждена: растягивать нельзя.
+    no_width = drawer_price(metadata_json=None)
+    item, reason, preview = select_drawer_system(system, [no_width])
+    assert item is None
+    assert reason == 'drawer_system_width_unverified'
+    assert preview[0]['id'] == 77
+
+
+def test_drawer_system_is_not_priced_as_a_panel_without_confirmed_width():
+    inventory = [{
+        'index': 0,
+        'classification': 'drawer_system_candidate',
+        'source': {'name': 'Короб ящика х500', 'nominal_width_mm': 500,
+                   'height_mm': 120},
+    }]
+    result = build_procurement(
+        spec(inventory=inventory), [drawer_price(metadata_json=None)], [],
+        drawer_candidates=[drawer_price(metadata_json=None)],
+    )
+    assert result['lines'] == []
+    assert result['missing'][0]['reason'] == 'drawer_system_width_unverified'
+    assert result['missing'][0]['category'] == 'price_not_mapped'

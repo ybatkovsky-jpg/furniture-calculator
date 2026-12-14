@@ -28,13 +28,18 @@ from app.domain.estimate import Estimate
 from app.services.bazis_estimate_bridge import estimate_from_procurement
 from app.services.bazis_procurement import build_procurement
 from app.services.bazis_spec import BazisSpec
-from app.services.cost_calc import calculate_cost
+from app.services.cost_calc import DiscountInfo
 from app.services.financial_policy import policy_compliance_issues, policy_fingerprint
-from app.services.pricing_policy import coerce_policy
-from app.services.variant_catalog import Requirements, Rule, load_catalog, select_entry
+from app.services.order_calc import OrderProduct, calculate_order
+from app.services.pricing_policy import coerce_policy, load_policy_from_sqlite
+from app.services.variant_catalog import (
+    CatalogEntry,
+    Requirements,
+    Rule,
+    load_catalog,
+    select_entry,
+)
 from app.services.variant_tiers import TIER_BY_KEY
-
-DEFAULT_SHEET_MM = (2800, 2070)  # формат по умолчанию, если у бренда его нет
 
 
 def panel_role(material: str) -> str | None:
@@ -69,45 +74,105 @@ def select_tier(
     }
 
 
-def _item(
-    *,
-    item_id: int,
-    name: str,
-    price: float,
-    unit: str,
-    category: str,
-    sku: str,
-    thickness: float | None,
-    sheet: tuple[int, int] | None = None,
-    metadata: dict | None = None,
-    status: str = "legacy",
-) -> dict:
+def _catalog_item(entry: CatalogEntry, role: str) -> dict:
+    """Позиция прайса как есть: реальный ID, артикул, характеристики, цена.
+
+    Никаких синтетических ID и переписанных толщин: если характеристика
+    позиции не совпала с CAD-панелью, позиция не подставляется, а панель
+    уходит в неподтверждённые с причиной.
+    """
+    sheet = entry.sheet_format_mm
+    edge_thickness, edge_width = entry.edge_size_mm
+    metadata = dict(entry.metadata or {})
     return {
-        "id": item_id,
-        "internal_id": sku,
-        "sku": sku,
-        "manufacturer_sku": None,
+        "id": entry.id,
+        "internal_id": entry.internal_id or f"ID-{entry.id}",
+        "sku": entry.sku or None,
+        "manufacturer_sku": entry.manufacturer_sku or None,
         "supplier_sku": None,
-        "name": name,
-        "category": category,
-        "brand": None,
-        "unit_price": price,
-        "price_unit": unit,
-        "purchase_unit": unit,
-        "calculation_unit": unit,
+        "name": entry.name,
+        "category": entry.category,
+        "brand": entry.brand or None,
+        "unit_price": entry.price,
+        "price_unit": entry.unit,
+        "purchase_unit": entry.unit,
+        "calculation_unit": entry.unit,
         "unit_conversion": 1,
-        "thickness_mm": thickness,
+        "thickness_mm": entry.thickness_mm if entry.thickness_mm is not None else edge_thickness,
         "sheet_width_mm": sheet[0] if sheet else None,
         "sheet_height_mm": sheet[1] if sheet else None,
-        "grain_direction": "нет" if sheet else None,
-        "metadata_json": metadata or {},
-        "price_source": "tier",
+        "grain_direction": "нет" if role == "ldsp" else None,
+        "metadata_json": metadata,
+        "price_source": "price_catalog",
         "price_date": None,
         "updated_at": None,
-        "confirmation_status": status,
+        "confirmation_status": entry.confirmation_status or "legacy",
         "is_active": 1,
         "requires_manual_price": 0,
+        "article": entry.article,
+        "article_status": entry.article_status,
+        "edge_width_mm": edge_width,
+        "edge_thickness_mm": edge_thickness,
+        "source_role": role,
     }
+
+
+def _row_item(row: dict, role: str) -> dict:
+    """Позиция прайса из `load_catalog` (dict) в том же виде, что `CatalogEntry`."""
+    sheet = row.get("sheet_format_mm")
+    edge = row.get("edge_size_mm") or (None, None)
+    return {
+        **row,
+        "id": int(row.get("id") or 0),
+        "internal_id": row.get("internal_id") or f"ID-{row.get('id')}",
+        "sku": row.get("sku") or None,
+        "manufacturer_sku": row.get("manufacturer_sku") or None,
+        "supplier_sku": row.get("supplier_sku"),
+        "unit_price": row.get("unit_price") if row.get("unit_price") is not None else row.get("price"),
+        "price_unit": row.get("price_unit") or row.get("unit"),
+        "purchase_unit": row.get("purchase_unit") or row.get("price_unit") or row.get("unit"),
+        "calculation_unit": row.get("calculation_unit") or row.get("price_unit") or row.get("unit"),
+        "unit_conversion": row.get("unit_conversion", 1),
+        "sheet_width_mm": sheet[0] if sheet else row.get("sheet_width_mm"),
+        "sheet_height_mm": sheet[1] if sheet else row.get("sheet_height_mm"),
+        "grain_direction": row.get("grain_direction", "нет" if role == "ldsp" else None),
+        "metadata_json": row.get("metadata_json") or row.get("metadata") or {},
+        "price_source": row.get("price_source") or "price_catalog",
+        "confirmation_status": row.get("confirmation_status") or "legacy",
+        "article": row.get("article") or row.get("sku") or row.get("internal_id") or f"ID-{row.get('id')}",
+        "edge_width_mm": edge[1] if len(edge) > 1 else row.get("edge_width_mm"),
+        "edge_thickness_mm": edge[0] if edge else row.get("edge_thickness_mm"),
+        "source_role": role,
+    }
+
+
+def _norm(value: object) -> str:
+    return " ".join(str(value or "").casefold().split())
+
+
+def _find_exact(catalog: dict[str, list[dict]], role: str, material: str) -> dict | None:
+    """Точное совпадение имени материала CAD с позицией прайса (без угадывания)."""
+    key = _norm(material)
+    if not key:
+        return None
+    for row in catalog.get(role, []):
+        if _norm(row.get("name")) == key:
+            return row
+    return None
+
+
+def _facade_thickness(spec: BazisSpec) -> float | None:
+    """Толщина фасада из CAD: цена фасада подбирается только под неё."""
+    values = [
+        float(panel.get("thickness_mm"))
+        for product in spec.products
+        for panel in product.get("panels", [])
+        if panel_role(str(panel.get("material") or "")) == "facades"
+        and panel.get("thickness_mm") is not None
+    ]
+    if not values:
+        return None
+    return max(set(values), key=values.count)
 
 
 def _edge_code(name: str) -> tuple[float | None, float | None]:
@@ -119,152 +184,276 @@ def _edge_code(name: str) -> tuple[float | None, float | None]:
     return int(match.group(1)) / 10, float(match.group(2))
 
 
-def _synthetic_items(spec: BazisSpec, selections: dict[str, Any]) -> list[dict]:
-    """Позиции прайса комплектации под точные имена материалов БАЗИС."""
-    items: dict[str, dict] = {}
-    next_id = 900000
-
-    def add(name: str, **kwargs) -> None:
-        nonlocal next_id
-        if not name or name in items:
-            return
-        next_id += 1
-        items[name] = _item(item_id=next_id, name=name, **kwargs)
-
-    for product in spec.products:
-        for panel in product.get("panels", []):
-            material = str(panel.get("material") or "")
-            role = panel_role(material)
-            selection = selections.get(role or "")
-            entry = selection.entry if selection else None
-            if entry is None:
-                continue
-            thickness = panel.get("thickness_mm")
-            if role == "ldsp":
-                if thickness is not None and abs(float(thickness) - 16.0) > 0.01:
-                    continue
-                sheet = entry.sheet_format_mm or DEFAULT_SHEET_MM
-                add(
-                    material,
-                    price=entry.price,
-                    unit="лист",
-                    category=entry.category or "ЛДСП",
-                    sku=entry.article,
-                    thickness=16.0,
-                    sheet=sheet,
-                )
-            elif role == "facades":
-                add(
-                    material,
-                    price=entry.price,
-                    unit="м²",
-                    category="Фасады",
-                    sku=entry.article,
-                    # Толщина в закупке — толщина панели CAD; цена комплектации
-                    # задана за м². Смена толщины фасада помечается отдельно.
-                    thickness=float(thickness) if thickness is not None else entry.thickness_mm,
-                )
-            # СТОЛЕШНИЦА и ХДФ: цена за метр/лист не сводится к площади панели
-            # без подтверждённого правила — оставляем missing, не ноль.
-            for edge in panel.get("edges") or []:
-                edge_name = str(edge.get("name") or "")
-                width = edge.get("width_mm")
-                thickness_e = edge.get("thickness_mm")
-                if width is None or thickness_e is None:
-                    nominal_width = (edge.get("nominal_from_code") or {}).get("width_mm")
-                    nominal_thickness = (edge.get("nominal_from_code") or {}).get("thickness_mm")
-                    width = width if width is not None else nominal_width
-                    thickness_e = thickness_e if thickness_e is not None else nominal_thickness
-                if width is None or thickness_e is None:
-                    width2, thick2 = _edge_code(edge_name)
-                    width = width if width is not None else width2
-                    thickness_e = thickness_e if thickness_e is not None else thick2
-                edge_selection = selections.get("edge")
-                edge_entry = edge_selection.entry if edge_selection else None
-                if edge_entry is None:
-                    continue
-                # Кромка 43 мм не подменяется 19-мм позицией.
-                if abs(float(width or 0) - 19.0) > 0.01 or abs(float(thickness_e or 0) - 0.4) > 0.01:
-                    continue
-                add(
-                    edge_name,
-                    price=edge_entry.price,
-                    unit="м",
-                    category="Кромка",
-                    sku=edge_entry.article,
-                    thickness=0.4,
-                    metadata={"width_mm": 19},
-                )
-    return list(items.values())
+def _compat_reason(entry: CatalogEntry | None, role: str, thickness: float | None) -> str | None:
+    """Причина, по которой позиция прайса не заменяет CAD-материал."""
+    if entry is None:
+        return "no_tier_material"
+    thickness_entry = entry.thickness_mm
+    if thickness_entry is None and role == "edge":
+        thickness_entry = entry.edge_size_mm[0]
+    if role in ("ldsp", "facades"):
+        if thickness is None:
+            return "cad_thickness_missing"
+        if thickness_entry is None and role == "facades":
+            return "selected_thickness_missing"
+        if thickness_entry is not None and abs(float(thickness_entry) - float(thickness)) > 0.01:
+            return "panel_thickness_incompatible"
+    if role == "ldsp" and entry.unit != "лист":
+        return "ldsp_unit_not_sheet"
+    if role == "facades" and entry.unit != "м²":
+        return "facade_unit_not_m2"
+    return None
 
 
-def _hardware_spec(
-    spec: BazisSpec, hardware_counts: dict[str, int], selections: dict[str, Any]
-) -> BazisSpec:
-    """Заменить непроверенные петли/ручки на структурно подсчитанные комплекты."""
+def _row_compat_reason(row: dict, role: str, thickness: float | None) -> str | None:
+    if thickness is None:
+        return "cad_thickness_missing"
+    thickness_row = row.get("thickness_mm")
+    if thickness_row is None and role == "edge":
+        edge = row.get("edge_size_mm") or (None, None)
+        thickness_row = edge[0]
+    if role in ("ldsp", "facades"):
+        if thickness_row is None and role == "facades":
+            return "selected_thickness_missing"
+        if thickness_row is not None and abs(float(thickness_row) - float(thickness)) > 0.01:
+            return "panel_thickness_incompatible"
+    if role == "ldsp" and (row.get("price_unit") or row.get("unit")) != "лист":
+        return "ldsp_unit_not_sheet"
+    if role == "facades" and (row.get("price_unit") or row.get("unit")) != "м²":
+        return "facade_unit_not_m2"
+    return None
+
+
+def _merge_missing(primary: list[dict], explicit: list[dict]) -> list[dict]:
+    """Объединить missing без дублей; явная причина материала важнее общей."""
+    merged: list[dict] = []
+    index: dict[tuple, int] = {}
+    for row in list(explicit) + list(primary):
+        key = (str(row.get("source") or ""), tuple(str(ref) for ref in row.get("source_refs") or []))
+        if key in index:
+            if row.get("category") == "material_incompatible":
+                merged[index[key]] = row
+            continue
+        index[key] = len(merged)
+        merged.append(row)
+    return merged
+
+
+def _assign_panels(
+    spec: BazisSpec,
+    selections: dict[str, Any],
+    catalog: dict[str, list[dict]],
+) -> tuple[BazisSpec, list[dict], list[dict], list[dict]]:
+    """Подставить реальные позиции прайса, не подменяя характеристики.
+
+    Возвращает (спецификация с именами реальных позиций, позиции прайса,
+    назначения материалов, явные замечания о несовместимости).
+    """
     copy = BazisSpec(
         project=deepcopy(spec.project),
         products=deepcopy(spec.products),
         warnings=list(spec.warnings),
     )
-    labels = {"hinges": "BAZIS: петли (комплект)", "handles": "BAZIS: ручки (комплект)"}
+    items: dict[int, dict] = {}
+    assignments: list[dict] = []
+    issues: list[dict] = []
+
+    def add(entry: CatalogEntry, role: str) -> dict:
+        item = _catalog_item(entry, role)
+        items[item["id"]] = item
+        return item
+
+    def issue(source: str, reason: str, ref: str, **extra) -> None:
+        from app.services.bazis_procurement import missing_category
+
+        issues.append({
+            "source": source, "reason": reason,
+            "category": missing_category(reason),
+            "source_refs": [ref], "amount_rub": None, **extra,
+        })
+
+    for product in copy.products:
+        for panel in product.get("panels", []):
+            original = str(panel.get("material") or "")
+            role = panel_role(original)
+            ref = str(
+                panel.get("source_path") or panel.get("source_index")
+                or panel.get("name") or ""
+            )
+            thickness = panel.get("thickness_mm")
+            if role is None:
+                issue(original, "material_identity_missing", ref)
+                continue
+            chosen: dict | None = None
+            source_kind = ""
+            if role in ("ldsp", "facades"):
+                exact = _find_exact(catalog, role, original)
+                if exact is not None and _row_compat_reason(exact, role, thickness) is None:
+                    chosen = _row_item(exact, role)
+                    items[chosen["id"]] = chosen
+                    source_kind = "cad_material_exact"
+                else:
+                    selection = selections.get(role)
+                    entry = selection.entry if selection else None
+                    reason = _compat_reason(entry, role, thickness)
+                    if entry is not None and reason is None:
+                        chosen = add(entry, role)
+                        source_kind = "tier_material"
+                    else:
+                        has_same_role = bool(catalog.get(role))
+                        if entry is None and has_same_role:
+                            reason = "no_compatible_tier_material"
+                        issue(
+                            original, reason or "no_tier_material", ref,
+                            cad_thickness_mm=thickness,
+                            selected_material=entry.name if entry else None,
+                            selected_thickness_mm=entry.thickness_mm if entry else None,
+                            selected_article=entry.article if entry else None,
+                        )
+            else:
+                # Столешница/ХДФ: только точное совпадение с прайсом и та же
+                # единица; иначе правило пересчёта не подтверждено.
+                exact = _find_exact(catalog, role, original)
+                if exact is None:
+                    issue(original, "price_exists_unmapped" if any(
+                        _norm(original) in _norm(row.get("name"))
+                        for row in catalog.get(role, [])
+                    ) else "no_exact_price_match", ref)
+                else:
+                    chosen = _row_item(exact, role)
+                    items[chosen["id"]] = chosen
+                    source_kind = "cad_material_exact"
+            if chosen is not None:
+                panel["cad_material"] = original
+                panel["material"] = chosen["name"]
+                panel["material_source"] = source_kind
+                panel["price_item_id"] = chosen["id"]
+                panel["price_article"] = chosen.get("article")
+                assignments.append({
+                    "kind": "panel", "source": original, "role": role,
+                    "source_ref": ref, "assignment": source_kind,
+                    "price_item_id": chosen["id"], "article": chosen.get("article"),
+                    "name": chosen["name"], "thickness_mm": chosen.get("thickness_mm"),
+                    "unit": chosen.get("price_unit"),
+                })
+
+            for edge in panel.get("edges") or []:
+                edge_name = str(edge.get("name") or "")
+                if not edge_name:
+                    continue
+                edge_ref = f"{ref}:edge:{edge.get('side')}"
+                width = edge.get("width_mm")
+                thickness_e = edge.get("thickness_mm")
+                nominal = edge.get("nominal_from_code") or {}
+                if width is None:
+                    width = nominal.get("width_mm")
+                if thickness_e is None:
+                    thickness_e = nominal.get("thickness_mm")
+                if width is None or thickness_e is None:
+                    parsed_width, parsed_thickness = _edge_code(edge_name)
+                    width = width if width is not None else parsed_width
+                    thickness_e = thickness_e if thickness_e is not None else parsed_thickness
+                measured_size = (
+                    edge.get("width_mm") is not None
+                    and edge.get("thickness_mm") is not None
+                )
+                edge_selection = selections.get("edge")
+                entry = edge_selection.entry if edge_selection else None
+                if entry is None:
+                    issue(edge_name, "no_tier_material", edge_ref)
+                    continue
+                entry_thickness, entry_width = entry.edge_size_mm
+                if entry_thickness is None:
+                    entry_thickness = entry.thickness_mm
+                if (width is None or thickness_e is None
+                        or entry_width is None or entry_thickness is None
+                        or abs(float(width) - float(entry_width)) > 0.01
+                        or abs(float(thickness_e) - float(entry_thickness)) > 0.01):
+                    issue(
+                        edge_name, "edge_dimensions_unverified", edge_ref,
+                        cad_width_mm=width, cad_thickness_mm=thickness_e,
+                        selected_material=entry.name,
+                        selected_width_mm=entry_width,
+                        selected_thickness_mm=entry_thickness,
+                        selected_article=entry.article,
+                    )
+                    continue
+                item = add(entry, "edge")
+                edge["cad_material"] = edge_name
+                edge["name"] = item["name"]
+                edge["price_item_id"] = item["id"]
+                edge["stock_width_mm"] = entry_width
+                # Номинальный размер из кода материала записываем в саму
+                # кромку с пометкой источника: иначе procurement увидит
+                # пустую ширину и отбросит корректно сопоставленную кромку.
+                if edge.get("width_mm") is None:
+                    edge["width_mm"] = width
+                if edge.get("thickness_mm") is None:
+                    edge["thickness_mm"] = thickness_e
+                edge["size_source"] = "measured" if measured_size else "nominal_code"
+                assignments.append({
+                    "kind": "edge", "source": edge_name, "role": "edge",
+                    "source_ref": edge_ref, "assignment": "tier_material",
+                    "price_item_id": item["id"], "article": item.get("article"),
+                    "name": item["name"], "width_mm": entry_width,
+                    "thickness_mm": entry_thickness, "unit": item.get("price_unit"),
+                })
+    return copy, list(items.values()), assignments, issues
+
+
+def _hardware_spec(
+    spec: BazisSpec, hardware_counts: dict[str, int], selections: dict[str, Any]
+) -> tuple[BazisSpec, list[dict], list[dict]]:
+    """Структурные комплекты петель/ручек — реальными позициями прайса.
+
+    Количество по-прежнему структурное (чашка = петля, тело ручки = ручка) и
+    не подтверждено технологом, поэтому строка помечается
+    `quantity_status="unverified"`, а не выдаётся за проверенную закупку.
+    """
+    copy = BazisSpec(
+        project=deepcopy(spec.project),
+        products=deepcopy(spec.products),
+        warnings=list(spec.warnings),
+    )
+    items: dict[int, dict] = {}
+    assignments: list[dict] = []
     for product in copy.products:
         remaining = []
         for row in product.get("extra_materials", []):
             name = str(row.get("name") or "").casefold()
             if any(word in name for word in ("петл", "ручк")):
-                continue  # заменяем на структурно проверенный комплект
+                continue  # заменяем на структурно подсчитанный комплект
             remaining.append(row)
-        for role, label in labels.items():
+        for role in ("hinges", "handles"):
             count = int(hardware_counts.get(role) or 0)
-            if count <= 0 or selections[role].entry is None:
+            entry = selections[role].entry
+            if count <= 0 or entry is None:
                 continue
-            remaining.append(
-                {
-                    "name": label,
-                    "code": None,
-                    "quantity": count,
-                    "unit": "шт",
-                    "price": None,
-                    "object_count": count,
-                    "purchase_verified": True,
-                    "quantity_basis": "structurally_complete_sets",
-                }
-            )
+            item = _catalog_item(entry, role)
+            items[item["id"]] = item
+            remaining.append({
+                "name": entry.name,
+                "code": item.get("article"),
+                "quantity": count,
+                "unit": "шт",
+                "price": entry.price,
+                "object_count": count,
+                "purchase_verified": True,
+                "quantity_verified": False,
+                "quantity_status": "unverified",
+                "quantity_basis": "structural_complete_sets",
+                "price_item_id": entry.id,
+                "cad_source": role,
+            })
+            assignments.append({
+                "kind": "hardware", "source": role, "role": role,
+                "source_ref": "structural", "assignment": "tier_material",
+                "price_item_id": entry.id, "article": item.get("article"),
+                "name": item["name"], "quantity": count,
+                "quantity_status": "unverified", "unit": "шт",
+            })
         product["extra_materials"] = remaining
-        # Размер кромки из кода материала (K04x19) — номинальный, не из API.
-        # Помечаем источник, чтобы отчёт не выдавал его за измеренный.
-        for panel in product.get("panels", []):
-            for edge in panel.get("edges") or []:
-                nominal = edge.get("nominal_from_code") or {}
-                if edge.get("width_mm") is None and nominal.get("width_mm") is not None:
-                    edge["width_mm"] = nominal["width_mm"]
-                    edge["size_source"] = "nominal_code"
-                if edge.get("thickness_mm") is None and nominal.get("thickness_mm") is not None:
-                    edge["thickness_mm"] = nominal["thickness_mm"]
-                    edge["size_source"] = "nominal_code"
-    return copy
-
-
-def _hardware_items(selections: dict[str, Any]) -> list[dict]:
-    items = []
-    labels = {"hinges": "BAZIS: петли (комплект)", "handles": "BAZIS: ручки (комплект)"}
-    for index, (role, label) in enumerate(labels.items(), start=1):
-        entry = selections[role].entry
-        if entry is None:
-            continue
-        items.append(
-            _item(
-                item_id=950000 + index,
-                name=label,
-                price=entry.price,
-                unit="шт",
-                category=entry.category or "Фурнитура",
-                sku=entry.article,
-                thickness=None,
-            )
-        )
-    return items
+    return copy, list(items.values()), assignments
 
 
 def tier_estimate(
@@ -280,14 +469,35 @@ def tier_estimate(
 ) -> dict[str, Any]:
     """Закупка + каноническая смета + финансовые блоки одной комплектации."""
     catalog = catalog if catalog is not None else load_catalog(db_path)
-    selections = select_tier(catalog, tier_key)
+    facade_thickness = _facade_thickness(spec)
+    selections = select_tier(
+        catalog, tier_key, facade_thickness_mm=facade_thickness
+    )
     hardware_counts = hardware_counts or {}
 
-    price_items = _synthetic_items(spec, selections) + _hardware_items(selections)
-    priced_spec = _hardware_spec(spec, hardware_counts, selections)
-    procurement = build_procurement(priced_spec, price_items, [])
+    priced_spec, panel_items, panel_assignments, material_issues = _assign_panels(
+        spec, selections, catalog
+    )
+    priced_spec, hardware_items, hardware_assignments = _hardware_spec(
+        priced_spec, hardware_counts, selections
+    )
+    procurement = build_procurement(
+        priced_spec,
+        panel_items + hardware_items,
+        [],
+        drawer_candidates=catalog.get("drawers", []),
+    )
+    missing = _merge_missing(procurement.get("missing") or [], material_issues)
+    procurement["missing"] = missing
 
-    policy = coerce_policy(None)
+    # Финансовая политика: сначала профиль из БД (только чтение), иначе
+    # config.py. 35 % — не «рабочая» ставка, а явный альтернативный сценарий:
+    # он помечается и блокирует утверждение.
+    policy = (
+        load_policy_from_sqlite(db_path)
+        if db_path is not None
+        else coerce_policy(None)
+    )
     if profit_rate is not None:
         policy = replace(policy, profit_rate=float(profit_rate))
     policy_issues = policy_compliance_issues(policy)
@@ -312,49 +522,59 @@ def tier_estimate(
     for line in procurement.get("lines") or []:
         amount = float(line.get("amount_rub") or 0)
         category = str(line.get("price_category") or "").casefold()
-        if "кромк" in category:
+        role = str(line.get("role") or "")
+        if role == "edge" or "кромк" in category:
             components["edge"] += amount
-        elif "фасад" in category:
+        elif role == "facades" or "фасад" in category or "эфтри" in category or "пвх" in category:
             components["facade"] += amount
-        elif "столешниц" in category:
+        elif role == "countertop" or "столешниц" in category:
             components["countertop"] += amount
-        elif "лдсп" in category or "хдф" in category or "дсп" in category:
+        elif role in ("ldsp", "hdf") or "лдсп" in category or "хдф" in category or "дсп" in category:
             components["material"] += amount
         else:
             components["hardware"] += amount
 
-    breakdown = calculate_cost(
+    # Заказ из одного изделия через актуальное финансовое ядро: доставка
+    # начисляется один раз за рейс, замер и работы — теми же функциями, что
+    # у обычной сметы. Совместный раскрой уже выполнен в build_procurement
+    # по всему заказу, поэтому повторно деталировку не раскраиваем.
+    discount = (
+        DiscountInfo(discount_type="percent", discount_value=discount_percent)
+        if discount_percent
+        else None
+    )
+    order_product = OrderProduct(
+        id=job_id,
+        name=TIER_BY_KEY[tier_key][0],
         material_cost=components["material"],
         edge_cost=components["edge"],
         facade_cost=components["facade"],
         hardware_cost=components["hardware"],
         countertop_cost=components["countertop"],
-        manufacturing_rate=policy.manufacturing_rate,
-        installation_rate=policy.installation_rate,
-        design_rate=policy.design_rate,
-        overhead_rate=policy.overhead_rate,
-        profit_rate=policy.profit_rate,
-        risk_reserve_rate=policy.risk_reserve_rate,
-        tech_director_rate=policy.tech_director_rate,
-        manager_rate=policy.manager_rate,
-        designer_rate=policy.designer_rate,
-        measurement_fee=policy.measurement_fee,
-        delivery_fee=policy.delivery_fee,
-        delivery_fee_client=policy.delivery_fee_client,
-        noncash_markup=policy.noncash_markup,
-        min_margin_rate=policy.min_margin_rate,
     )
+    order = calculate_order(
+        [order_product],
+        trips=1,
+        delivery_per_trip=policy.delivery_fee_client,
+        measurement_fee=policy.measurement_fee,
+        discount=discount,
+        policy=policy,
+    )
+    breakdown = order.aggregate
 
     known = float(procurement.get("known_purchase_cost_rub") or 0)
     lines_total = sum(float(line.get("amount_rub") or 0) for line in procurement.get("lines") or [])
-    missing = list(procurement.get("missing") or [])
-    complete = not missing and bool(procurement.get("complete"))
+    unverified = list(procurement.get("unverified_quantities") or [])
+    complete = not missing and not unverified and bool(procurement.get("complete"))
     geometry_notes: list[str] = []
     facade = selections["facades"].entry
-    if facade is not None and facade.thickness_mm is not None and abs(facade.thickness_mm - 16) > 0.01:
+    if facade_thickness is not None and (
+        facade is None or facade.thickness_mm is None
+        or abs(facade.thickness_mm - facade_thickness) > 0.01
+    ):
         geometry_notes.append(
-            f"фасад {facade.thickness_mm:g} мм вместо 16 мм: в CAD-деталировке "
-            "глубина/петли не перестроены, требуется проверка технолога"
+            f"фасад CAD {facade_thickness:g} мм: в комплектации нет совместимой "
+            "позиции — цена не подставлена, толщина не подменялась"
         )
     if any(
         (edge.get("size_source") == "nominal_code")
@@ -395,17 +615,28 @@ def tier_estimate(
             "delivery_client": breakdown.delivery_client,
             "final_cash": breakdown.final_cash,
             "final_noncash": breakdown.final_noncash,
+            "delivery_trips": order.trips,
+            "delivery_charged_once": order.delivery,
+            "measurement": order.measurement,
         },
         "policy": {"version": policy.version, "status": policy_status,
                    "profit_rate": policy.profit_rate,
                    "installation_rate": policy.installation_rate,
+                   "source": policy.source,
                    "fingerprint": policy_fingerprint(policy),
                    "compliance_issues": policy_issues},
         "diagnostic_only": True,
         "missing": missing,
+        "unverified_quantities": unverified,
+        "assumptions": procurement.get("assumptions") or [],
+        "assignments": panel_assignments + hardware_assignments,
         "lines_total": round(lines_total, 2),
         "lines_match_subtotal": abs(lines_total - known) <= 0.05,
         "complete": complete,
+        "joint_nesting_scope": procurement.get("joint_nesting_scope"),
         "geometry_notes": geometry_notes,
-        "blocking": "закупка неполная: итог не является полной стоимостью" if not complete else "",
+        "blocking": (
+            "закупка неполная: итог не является полной стоимостью"
+            if not complete else ""
+        ),
     }

@@ -11,7 +11,10 @@
 
 from __future__ import annotations
 
+import sqlite3
 from dataclasses import asdict, dataclass
+from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 from sqlalchemy import select
@@ -212,3 +215,33 @@ def load_default_policy_sync() -> PricingPolicy:
         raise PolicyUnavailableError(
             "Финансовая политика недоступна: проверьте БД и повторите расчёт"
         ) from exc
+
+
+def load_policy_from_sqlite(path: str | Path) -> PricingPolicy:
+    """Прочитать активный профиль политики из указанной SQLite-базы (только чтение).
+
+    Нужно для диагностических прогонов по изолированной копии прайса: рабочая
+    `data/furniture.db` не открывается на запись и не изменяется. Если таблицы
+    или активной строки нет, возвращается политика из `config.py` с
+    `source="config"` — подменять коэффициенты «похожими» нельзя.
+    """
+    resolved = Path(path)
+    if not resolved.exists():
+        raise PolicyUnavailableError(f"база политики не найдена: {resolved}")
+    connection = sqlite3.connect(f"file:{resolved}?mode=ro", uri=True)
+    connection.row_factory = sqlite3.Row
+    try:
+        table = connection.execute(
+            "select name from sqlite_master where type='table' and name='calc_settings'"
+        ).fetchone()
+        if table is None:
+            return PricingPolicy.from_config()
+        row = connection.execute(
+            "select * from calc_settings where is_active=1 "
+            "order by is_default desc, id limit 1"
+        ).fetchone()
+        if row is None:
+            return PricingPolicy.from_config()
+        return PricingPolicy.from_calc_settings(SimpleNamespace(**dict(row)))
+    finally:
+        connection.close()

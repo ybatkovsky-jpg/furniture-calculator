@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sqlite3
 from pathlib import Path
 
 import pytest
@@ -15,7 +16,7 @@ from app.services.financial_policy import (
     policy_compliance_issues,
     policy_fingerprint,
 )
-from app.services.pricing_policy import PricingPolicy
+from app.services.pricing_policy import PricingPolicy, load_policy_from_sqlite
 
 MODULE = {
     "type": "lower_base", "width": 600, "depth": 560, "height": 820,
@@ -150,3 +151,33 @@ def test_calc_settings_cannot_silently_override_core() -> None:
 @pytest.mark.parametrize("version", ["", "1.0.0", "approved"])
 def test_versions_are_exact(version: str) -> None:
     assert get_policy(version) is None
+
+
+def test_policy_is_read_from_database_file(tmp_path: Path) -> None:
+    """Финансовая политика берётся из БД (только чтение), а не из .env."""
+    path = tmp_path / "price.db"
+    connection = sqlite3.connect(path)
+    connection.execute(
+        "create table calc_settings (id integer primary key, is_active int, "
+        "is_default int, profit_rate real, version text, policy_status text)"
+    )
+    connection.execute(
+        "insert into calc_settings (is_active, is_default, profit_rate, version, "
+        "policy_status) values (1, 1, 0.30, '1.0', 'approved')"
+    )
+    connection.commit()
+    connection.close()
+
+    policy = load_policy_from_sqlite(path)
+    assert policy.source == "db"
+    assert policy.profit_rate == 0.30
+    assert policy.version == "1.0"
+    assert policy_compliance_issues(policy) == []
+
+
+def test_missing_database_policy_falls_back_to_config(tmp_path: Path) -> None:
+    path = tmp_path / "empty.db"
+    sqlite3.connect(path).close()
+    policy = load_policy_from_sqlite(path)
+    assert policy.source == "config"
+    assert policy.profit_rate == 0.30

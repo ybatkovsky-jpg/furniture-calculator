@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 import time
 import uuid
 from collections import Counter
@@ -25,6 +26,8 @@ from pathlib import Path
 
 ROOT = Path(r"C:\Users\Public\BazisAcceptanceGateway")
 WORK = Path(__file__).resolve().parents[1]
+if str(WORK) not in sys.path:
+    sys.path.insert(0, str(WORK))
 OUT = WORK / "temp" / "kitchen"
 MODULE_BATCH = Path(
     r"D:\БИЗНЕС\ПРО МЕБЕЛЬ\furniture-calculator\temp\stage2\batch_width_plus.json"
@@ -182,6 +185,10 @@ def main() -> None:
             "lines_total": row["lines_total"],
             "lines_match_subtotal": row["lines_match_subtotal"],
             "missing": row["missing"],
+            "unverified_quantities": row.get("unverified_quantities") or [],
+            "assumptions": row.get("assumptions") or [],
+            "assignments": row.get("assignments") or [],
+            "joint_nesting_scope": row.get("joint_nesting_scope"),
             "complete": row["complete"],
             "blocking": row["blocking"],
             "geometry_notes": row["geometry_notes"],

@@ -1,0 +1,12087 @@
+{
+ "schema_version": "bazis-blender-geometry-1.0",
+ "units": "mm",
+ "source": {
+  "tree_job": "cbc1d43e099c4125a9d57a623f1c4569",
+  "tree_objects": 1688,
+  "spec_warnings": 269
+ },
+ "prices": {
+  "assignments": [
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.1.1.1.1.0",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.0:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.0:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.1.1.1.1.1",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.1.1.1.1.2",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.2:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.2:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.2:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.2:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.1.1.1.1.3",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.3:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.3:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.1.1.1.1.4",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.4:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.4:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.1.1.1.1.5",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.5:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.1.1.1.1.5:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.1.1.2.1.0.0.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.1.1.2.1.0.0.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.1.1.2.1.0.0.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.1.1.2.1.0.0.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.1.1.4.1.0:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.1.1.4.1.0:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.1.1.4.1.0:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.1.1.4.1.0:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.2.1.1.1.0",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.2.1.1.1.0:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.2.1.1.1.1",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.2.1.1.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.2.1.1.1.2",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.2.1.1.1.2:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.2.1.1.1.2:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.2.1.1.1.2:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.2.1.1.1.3",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.2.1.1.1.3:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.2.1.1.1.4",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.2.1.1.1.4:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.2.1.2.1.1",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.2.1.2.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.2.1.2.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.2.1.2.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.2.1.2.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.2.1.3.7.1.1.1.1.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.2.1.3.7.1.1.1.1.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.2.1.3.7.1.1.1.1.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.2.1.3.7.1.1.1.1.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.2.1.4.1.0.0.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.2.1.4.1.0.0.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.2.1.4.1.0.0.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.2.1.4.1.0.0.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.2.1.6.1.0:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.2.1.6.1.0:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.2.1.6.1.0:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.2.1.6.1.0:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.3.1.1.1.0",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.0:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.0:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.0:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.3.1.1.1.1",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.3.1.1.1.2",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.2:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.2:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.3.1.1.1.3",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.3:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.3:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.3.1.1.1.4",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.4:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.4:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.3.1.1.1.5",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.3.1.1.1.6",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.3.1.1.1.7",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.7:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.7:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.7:edge:4",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.7:edge:6",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.7:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.7:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.7:edge:7",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.1.1.7:edge:5",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.3.1.2.1",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.3.1.2.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.3.1.3.1.1",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.3.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.3.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.3.1.3.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.3.1.3.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.4.1.0.0.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.4.1.0.0.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.4.1.0.0.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.4.1.0.0.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.5.1.0.0.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.5.1.0.0.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.5.1.0.0.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.5.1.0.0.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.6.1.0.0.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.6.1.0.0.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.6.1.0.0.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.6.1.0.0.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.6.2.0.0.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.6.2.0.0.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.6.2.0.0.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.6.2.0.0.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.8.1.0:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.8.1.0:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.8.1.0:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.3.1.8.1.0:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.4.1.1.1.0",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.4.1.1.1.0:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.4.1.1.1.0:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.4.1.1.1.0:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.4.1.1.1.0:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.4.1.1.1.1",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.4.1.1.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.4.1.1.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.4.1.1.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.4.1.1.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.4.1.1.1.2",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.4.1.1.1.2:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.4.1.1.1.2:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.4.1.1.1.3",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.4.1.1.1.3:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.4.1.1.1.3:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.4.1.2.1",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.4.1.2.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.4.1.3.1",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.4.1.3.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.4.1.4.1.0.0.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.4.1.4.1.0.0.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.4.1.4.1.0.0.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.4.1.4.1.0.0.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.4.1.5.1.0.0.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.4.1.5.1.0.0.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.4.1.5.1.0.0.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.4.1.5.1.0.0.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.4.1.5.2.0.0.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.4.1.5.2.0.0.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.4.1.5.2.0.0.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.4.1.5.2.0.0.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.5.1.1.1.0",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.0:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.0:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.0:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.0:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.5.1.1.1.1",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.5.1.1.1.2",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.2:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.2:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.2:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.5.1.1.1.3",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.3:edge:5",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.3:edge:4",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.3:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.5.1.1.1.4",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.4:edge:4",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.4:edge:5",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.4:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.5.1.1.1.5",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.5:edge:4",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.5:edge:5",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.5.1.1.1.6",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.6:edge:5",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.6:edge:4",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "panel",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "role": "ldsp",
+    "source_ref": "model.5.1.1.1.7",
+    "assignment": "tier_material",
+    "price_item_id": 302,
+    "article": "CAT-00302",
+    "name": "LAMARTY однотон",
+    "thickness_mm": null,
+    "unit": "лист"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.7:edge:5",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка КОРПУС лицевая\rK04x19-S1",
+    "role": "edge",
+    "source_ref": "model.5.1.1.1.7:edge:4",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.5.1.2.1.0.0.0.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.5.1.2.1.0.0.0.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.5.1.2.1.0.0.0.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.5.1.2.1.0.0.0.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.5.1.2.1.0.1.1.1:edge:0",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.5.1.2.1.0.1.1.1:edge:1",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.5.1.2.1.0.1.1.1:edge:2",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "edge",
+    "source": "Кромка ФАСАД\rK04x19-S/F",
+    "role": "edge",
+    "source_ref": "model.5.1.2.1.0.1.1.1:edge:3",
+    "assignment": "tier_material",
+    "price_item_id": 8,
+    "article": "CAT-00008",
+    "name": "EGGER 0,4*19",
+    "width_mm": 19.0,
+    "thickness_mm": 0.4,
+    "unit": "м"
+   },
+   {
+    "kind": "hardware",
+    "source": "hinges",
+    "role": "hinges",
+    "source_ref": "structural",
+    "assignment": "tier_material",
+    "price_item_id": 112,
+    "article": "CAT-00112",
+    "name": "Петля Боярд EVO 155°",
+    "quantity": 24,
+    "quantity_status": "unverified",
+    "unit": "шт"
+   },
+   {
+    "kind": "hardware",
+    "source": "handles",
+    "role": "handles",
+    "source_ref": "structural",
+    "assignment": "tier_material",
+    "price_item_id": 493,
+    "article": "CAT-00493",
+    "name": "Ручка торцевая",
+    "quantity": 11,
+    "quantity_status": "unverified",
+    "unit": "шт"
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": "panel-model.1.1.1.1.0",
+   "path": "model.1.1.1.1.0",
+   "name": "ШН Бок лв",
+   "contour": [
+    [
+     519.9999999999999,
+     720.0
+    ],
+    [
+     2.2042914368802778e-14,
+     719.9999999999999
+    ],
+    [
+     0.0,
+     15.999999999999872
+    ],
+    [
+     520.0,
+     15.999999999999899
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 520.0,
+   "height_mm": 704.0000000000001,
+   "transform": {
+    "origin": [
+     16.0,
+     100.0,
+     29.999999999999996
+    ],
+    "x": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      16.0,
+      820.0,
+      550.0
+     ],
+     [
+      16.0,
+      820.0,
+      30.0
+     ],
+     [
+      16.0,
+      116.0,
+      30.0
+     ],
+     [
+      16.0,
+      116.0,
+      550.0
+     ],
+     [
+      0.0,
+      820.0,
+      550.0
+     ],
+     [
+      0.0,
+      820.0,
+      30.0
+     ],
+     [
+      0.0,
+      116.0,
+      30.0
+     ],
+     [
+      0.0,
+      116.0,
+      550.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     0.0,
+     116.0,
+     30.0
+    ],
+    "max": [
+     16.0,
+     820.0,
+     550.0
+    ],
+    "size": [
+     16.0,
+     704.0,
+     520.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.1.1.1.1.1",
+   "path": "model.1.1.1.1.1",
+   "name": "ШН Бок пр",
+   "contour": [
+    [
+     -519.9999999999999,
+     720.0
+    ],
+    [
+     -2.204291436880274e-14,
+     719.9999999999999
+    ],
+    [
+     5.048709793414476e-29,
+     15.999999999999872
+    ],
+    [
+     -520.0,
+     15.999999999999895
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 520.0,
+   "height_mm": 704.0000000000001,
+   "transform": {
+    "origin": [
+     634.0,
+     100.0,
+     29.999999999999996
+    ],
+    "x": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      634.0,
+      820.0,
+      550.0
+     ],
+     [
+      634.0,
+      820.0,
+      30.0
+     ],
+     [
+      634.0,
+      116.0,
+      30.0
+     ],
+     [
+      634.0,
+      116.0,
+      550.0
+     ],
+     [
+      650.0,
+      820.0,
+      550.0
+     ],
+     [
+      650.0,
+      820.0,
+      30.0
+     ],
+     [
+      650.0,
+      116.0,
+      30.0
+     ],
+     [
+      650.0,
+      116.0,
+      550.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     634.0,
+     116.0,
+     30.0
+    ],
+    "max": [
+     650.0,
+     820.0,
+     550.0
+    ],
+    "size": [
+     16.0,
+     704.0,
+     520.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.1.1.1.1.2",
+   "path": "model.1.1.1.1.2",
+   "name": "ШН Дно накл",
+   "contour": [
+    [
+     65.99999999999984,
+     -2.8398992587956425e-29
+    ],
+    [
+     65.99999999999987,
+     -520.0
+    ],
+    [
+     -584.0,
+     -519.9999999999999
+    ],
+    [
+     -584.0,
+     2.449212707644755e-14
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 649.9999999999999,
+   "height_mm": 520.0,
+   "transform": {
+    "origin": [
+     66.0,
+     115.99999999999976,
+     30.0
+    ],
+    "x": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      0.0,
+      116.0,
+      30.0
+     ],
+     [
+      0.0,
+      116.0,
+      550.0
+     ],
+     [
+      650.0,
+      116.0,
+      550.0
+     ],
+     [
+      650.0,
+      116.0,
+      30.0
+     ],
+     [
+      0.0,
+      100.0,
+      30.0
+     ],
+     [
+      0.0,
+      100.0,
+      550.0
+     ],
+     [
+      650.0,
+      100.0,
+      550.0
+     ],
+     [
+      650.0,
+      100.0,
+      30.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     0.0,
+     100.0,
+     30.0
+    ],
+    "max": [
+     650.0,
+     116.0,
+     550.0
+    ],
+    "size": [
+     650.0,
+     16.0,
+     520.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.1.1.1.1.3",
+   "path": "model.1.1.1.1.3",
+   "name": "ШН Планка",
+   "contour": [
+    [
+     -2.9390552491737054e-14,
+     -550.0
+    ],
+    [
+     617.9999999999998,
+     -549.9999999999998
+    ],
+    [
+     617.9999999999999,
+     -469.99999999999983
+    ],
+    [
+     0.0,
+     -469.99999999999983
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 617.9999999999999,
+   "height_mm": 80.00000000000017,
+   "transform": {
+    "origin": [
+     16.0,
+     665.9999999999999,
+     30.0
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      16.0,
+      116.0,
+      30.0
+     ],
+     [
+      634.0,
+      116.0,
+      30.0
+     ],
+     [
+      634.0,
+      196.0,
+      30.0
+     ],
+     [
+      16.0,
+      196.0,
+      30.0
+     ],
+     [
+      16.0,
+      116.0,
+      46.0
+     ],
+     [
+      634.0,
+      116.0,
+      46.0
+     ],
+     [
+      634.0,
+      196.0,
+      46.0
+     ],
+     [
+      16.0,
+      196.0,
+      46.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     16.0,
+     116.0,
+     30.0
+    ],
+    "max": [
+     634.0,
+     196.0,
+     46.0
+    ],
+    "size": [
+     618.0,
+     80.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.1.1.1.1.4",
+   "path": "model.1.1.1.1.4",
+   "name": "ШН Планка",
+   "contour": [
+    [
+     -2.9390552491737054e-14,
+     -550.0
+    ],
+    [
+     617.9999999999998,
+     -549.9999999999998
+    ],
+    [
+     617.9999999999999,
+     -469.99999999999983
+    ],
+    [
+     0.0,
+     -469.99999999999983
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 617.9999999999999,
+   "height_mm": 80.00000000000017,
+   "transform": {
+    "origin": [
+     16.0,
+     1289.9999999999998,
+     30.0
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      16.0,
+      740.0,
+      30.0
+     ],
+     [
+      634.0,
+      740.0,
+      30.0
+     ],
+     [
+      634.0,
+      820.0,
+      30.0
+     ],
+     [
+      16.0,
+      820.0,
+      30.0
+     ],
+     [
+      16.0,
+      740.0,
+      46.0
+     ],
+     [
+      634.0,
+      740.0,
+      46.0
+     ],
+     [
+      634.0,
+      820.0,
+      46.0
+     ],
+     [
+      16.0,
+      820.0,
+      46.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     16.0,
+     740.0,
+     30.0
+    ],
+    "max": [
+     634.0,
+     820.0,
+     46.0
+    ],
+    "size": [
+     618.0,
+     80.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.1.1.1.1.5",
+   "path": "model.1.1.1.1.5",
+   "name": "ШН Планка",
+   "contour": [
+    [
+     -3.421498110875443e-14,
+     -520.0
+    ],
+    [
+     617.9999999999997,
+     -519.9999999999998
+    ],
+    [
+     617.9999999999999,
+     -469.99999999999983
+    ],
+    [
+     0.0,
+     -469.99999999999983
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 617.9999999999999,
+   "height_mm": 50.00000000000017,
+   "transform": {
+    "origin": [
+     16.000000000000032,
+     1289.9999999999998,
+     534.0
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      16.0,
+      770.0,
+      534.0
+     ],
+     [
+      634.0,
+      770.0,
+      534.0
+     ],
+     [
+      634.0,
+      820.0,
+      534.0
+     ],
+     [
+      16.0,
+      820.0,
+      534.0
+     ],
+     [
+      16.0,
+      770.0,
+      550.0
+     ],
+     [
+      634.0,
+      770.0,
+      550.0
+     ],
+     [
+      634.0,
+      820.0,
+      550.0
+     ],
+     [
+      16.0,
+      820.0,
+      550.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     16.0,
+     770.0,
+     534.0
+    ],
+    "max": [
+     634.0,
+     820.0,
+     550.0
+    ],
+    "size": [
+     618.0,
+     50.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.1.1.2.1.0.0.1.1",
+   "path": "model.1.1.2.1.0.0.1.1",
+   "name": "ШН Дверь лв",
+   "contour": [
+    [
+     1.4695276245868565e-14,
+     497.00000000000034
+    ],
+    [
+     0.0,
+     -220.0
+    ],
+    [
+     646.9999999999927,
+     -220.00000000000003
+    ],
+    [
+     646.9999999999928,
+     497.00000000000034
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 646.9999999999928,
+   "height_mm": 717.0000000000003,
+   "transform": {
+    "origin": [
+     1.5000000000000249,
+     321.49999999999966,
+     550.0000000000086
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1.5,
+      818.5,
+      550.0
+     ],
+     [
+      1.5,
+      101.5,
+      550.0
+     ],
+     [
+      648.5,
+      101.5,
+      550.0
+     ],
+     [
+      648.5,
+      818.5,
+      550.0
+     ],
+     [
+      1.5,
+      818.5,
+      566.0
+     ],
+     [
+      1.5,
+      101.5,
+      566.0
+     ],
+     [
+      648.5,
+      101.5,
+      566.0
+     ],
+     [
+      648.5,
+      818.5,
+      566.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1.5,
+     101.5,
+     550.0
+    ],
+    "max": [
+     648.5,
+     818.5,
+     566.0
+    ],
+    "size": [
+     647.0,
+     717.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.1.1.3.1.0",
+   "path": "model.1.1.3.1.0",
+   "name": "Столешница",
+   "contour": [
+    [
+     -3.216286000285675e-16,
+     0.0
+    ],
+    [
+     650.0,
+     6.432571489356498e-14
+    ],
+    [
+     650.0,
+     600.0
+    ],
+    [
+     -3.216286000285675e-16,
+     600.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 38.0,
+   "width_mm": 650.0,
+   "height_mm": 600.0,
+   "transform": {
+    "origin": [
+     -1.0835776720341525e-13,
+     819.9999999999999,
+     600.0
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     -6.123031769111886e-17,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Столешница 38мм / ST/38",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.74,
+    0.428,
+    0.526
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      -0.0,
+      820.0,
+      600.0
+     ],
+     [
+      650.0,
+      820.0,
+      600.0
+     ],
+     [
+      650.0,
+      820.0,
+      0.0
+     ],
+     [
+      -0.0,
+      820.0,
+      0.0
+     ],
+     [
+      -0.0,
+      858.0,
+      600.0
+     ],
+     [
+      650.0,
+      858.0,
+      600.0
+     ],
+     [
+      650.0,
+      858.0,
+      0.0
+     ],
+     [
+      -0.0,
+      858.0,
+      0.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     -0.0,
+     820.0,
+     0.0
+    ],
+    "max": [
+     650.0,
+     858.0,
+     600.0
+    ],
+    "size": [
+     650.0,
+     38.0,
+     600.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.1.1.4.1.0",
+   "path": "model.1.1.4.1.0",
+   "name": "ШН Цоколь",
+   "contour": [
+    [
+     5.3290705182007514e-14,
+     -7.105427357600964e-15
+    ],
+    [
+     649.9999999999999,
+     -9.070218534579195e-15
+    ],
+    [
+     649.9999999999998,
+     100.00000000000006
+    ],
+    [
+     -7.105427357601002e-15,
+     100.00000000000001
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 649.9999999999999,
+   "height_mm": 100.00000000000007,
+   "transform": {
+    "origin": [
+     7.105427357601002e-15,
+     3.356234561102674e-14,
+     483.99999982315944
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      0.0,
+      0.0,
+      484.0
+     ],
+     [
+      650.0,
+      0.0,
+      484.0
+     ],
+     [
+      650.0,
+      100.0,
+      484.0
+     ],
+     [
+      0.0,
+      100.0,
+      484.0
+     ],
+     [
+      0.0,
+      0.0,
+      500.0
+     ],
+     [
+      650.0,
+      0.0,
+      500.0
+     ],
+     [
+      650.0,
+      100.0,
+      500.0
+     ],
+     [
+      0.0,
+      100.0,
+      500.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     0.0,
+     0.0,
+     484.0
+    ],
+    "max": [
+     650.0,
+     100.0,
+     500.0
+    ],
+    "size": [
+     650.0,
+     100.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.2.1.1.1.0",
+   "path": "model.2.1.1.1.0",
+   "name": "ШН Бок лв",
+   "contour": [
+    [
+     519.9999999999999,
+     720.0
+    ],
+    [
+     2.2042914368802778e-14,
+     719.9999999999999
+    ],
+    [
+     -1.1478542468547926e-31,
+     15.999999999999872
+    ],
+    [
+     520.0,
+     15.999999999999899
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 520.0,
+   "height_mm": 704.0000000000001,
+   "transform": {
+    "origin": [
+     666.0,
+     100.00000000000006,
+     29.999999999999996
+    ],
+    "x": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      666.0,
+      820.0,
+      550.0
+     ],
+     [
+      666.0,
+      820.0,
+      30.0
+     ],
+     [
+      666.0,
+      116.0,
+      30.0
+     ],
+     [
+      666.0,
+      116.0,
+      550.0
+     ],
+     [
+      650.0,
+      820.0,
+      550.0
+     ],
+     [
+      650.0,
+      820.0,
+      30.0
+     ],
+     [
+      650.0,
+      116.0,
+      30.0
+     ],
+     [
+      650.0,
+      116.0,
+      550.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     650.0,
+     116.0,
+     30.0
+    ],
+    "max": [
+     666.0,
+     820.0,
+     550.0
+    ],
+    "size": [
+     16.0,
+     704.0,
+     520.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.2.1.1.1.1",
+   "path": "model.2.1.1.1.1",
+   "name": "ШН Бок пр",
+   "contour": [
+    [
+     -519.9999999999999,
+     720.0
+    ],
+    [
+     -2.204291436880274e-14,
+     719.9999999999999
+    ],
+    [
+     5.048709793414476e-29,
+     15.999999999999872
+    ],
+    [
+     -520.0,
+     15.999999999999895
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 520.0,
+   "height_mm": 704.0000000000001,
+   "transform": {
+    "origin": [
+     1284.0,
+     100.00000000000006,
+     29.999999999999996
+    ],
+    "x": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1284.0,
+      820.0,
+      550.0
+     ],
+     [
+      1284.0,
+      820.0,
+      30.0
+     ],
+     [
+      1284.0,
+      116.0,
+      30.0
+     ],
+     [
+      1284.0,
+      116.0,
+      550.0
+     ],
+     [
+      1300.0,
+      820.0,
+      550.0
+     ],
+     [
+      1300.0,
+      820.0,
+      30.0
+     ],
+     [
+      1300.0,
+      116.0,
+      30.0
+     ],
+     [
+      1300.0,
+      116.0,
+      550.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1284.0,
+     116.0,
+     30.0
+    ],
+    "max": [
+     1300.0,
+     820.0,
+     550.0
+    ],
+    "size": [
+     16.0,
+     704.0,
+     520.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.2.1.1.1.2",
+   "path": "model.2.1.1.1.2",
+   "name": "ШН Дно накл",
+   "contour": [
+    [
+     65.99999999999984,
+     -2.8398992587956425e-29
+    ],
+    [
+     65.99999999999987,
+     -520.0
+    ],
+    [
+     -584.0,
+     -519.9999999999999
+    ],
+    [
+     -584.0,
+     2.449212707644755e-14
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 649.9999999999999,
+   "height_mm": 520.0,
+   "transform": {
+    "origin": [
+     716.0,
+     115.99999999999982,
+     30.0
+    ],
+    "x": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      650.0,
+      116.0,
+      30.0
+     ],
+     [
+      650.0,
+      116.0,
+      550.0
+     ],
+     [
+      1300.0,
+      116.0,
+      550.0
+     ],
+     [
+      1300.0,
+      116.0,
+      30.0
+     ],
+     [
+      650.0,
+      100.0,
+      30.0
+     ],
+     [
+      650.0,
+      100.0,
+      550.0
+     ],
+     [
+      1300.0,
+      100.0,
+      550.0
+     ],
+     [
+      1300.0,
+      100.0,
+      30.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     650.0,
+     100.0,
+     30.0
+    ],
+    "max": [
+     1300.0,
+     116.0,
+     550.0
+    ],
+    "size": [
+     650.0,
+     16.0,
+     520.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.2.1.1.1.3",
+   "path": "model.2.1.1.1.3",
+   "name": "ШН Планка",
+   "contour": [
+    [
+     -2.9390552491737054e-14,
+     -550.0
+    ],
+    [
+     617.9999999999997,
+     -550.0
+    ],
+    [
+     617.9999999999997,
+     -469.99999999999983
+    ],
+    [
+     -4.3633868820037215e-30,
+     -469.99999999999983
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 617.9999999999997,
+   "height_mm": 80.00000000000017,
+   "transform": {
+    "origin": [
+     666.0,
+     804.0,
+     0.0
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      666.0,
+      804.0,
+      550.0
+     ],
+     [
+      1284.0,
+      804.0,
+      550.0
+     ],
+     [
+      1284.0,
+      804.0,
+      470.0
+     ],
+     [
+      666.0,
+      804.0,
+      470.0
+     ],
+     [
+      666.0,
+      820.0,
+      550.0
+     ],
+     [
+      1284.0,
+      820.0,
+      550.0
+     ],
+     [
+      1284.0,
+      820.0,
+      470.0
+     ],
+     [
+      666.0,
+      820.0,
+      470.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     666.0,
+     804.0,
+     470.0
+    ],
+    "max": [
+     1284.0,
+     820.0,
+     550.0
+    ],
+    "size": [
+     618.0,
+     16.0,
+     80.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.2.1.1.1.4",
+   "path": "model.2.1.1.1.4",
+   "name": "ШН Планка",
+   "contour": [
+    [
+     -2.9390552491737054e-14,
+     -550.0
+    ],
+    [
+     617.9999999999997,
+     -550.0
+    ],
+    [
+     617.9999999999997,
+     -469.99999999999983
+    ],
+    [
+     -4.3633868820037215e-30,
+     -469.99999999999983
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 617.9999999999997,
+   "height_mm": 80.00000000000017,
+   "transform": {
+    "origin": [
+     666.0,
+     804.0,
+     -439.99999999999994
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      666.0,
+      804.0,
+      110.0
+     ],
+     [
+      1284.0,
+      804.0,
+      110.0
+     ],
+     [
+      1284.0,
+      804.0,
+      30.0
+     ],
+     [
+      666.0,
+      804.0,
+      30.0
+     ],
+     [
+      666.0,
+      820.0,
+      110.0
+     ],
+     [
+      1284.0,
+      820.0,
+      110.0
+     ],
+     [
+      1284.0,
+      820.0,
+      30.0
+     ],
+     [
+      666.0,
+      820.0,
+      30.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     666.0,
+     804.0,
+     30.0
+    ],
+    "max": [
+     1284.0,
+     820.0,
+     110.0
+    ],
+    "size": [
+     618.0,
+     16.0,
+     80.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.2.1.1.1.5",
+   "path": "model.2.1.1.1.5",
+   "name": "ШН Стенка",
+   "contour": [
+    [
+     -8.999999999999934,
+     1.1368683772161603e-13
+    ],
+    [
+     636.9999999999998,
+     1.0181764285854822e-13
+    ],
+    [
+     637.0,
+     715.9999999999999
+    ],
+    [
+     -8.999999999999838,
+     715.9999999999999
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 4.0,
+   "width_mm": 645.9999999999999,
+   "height_mm": 715.9999999999998,
+   "transform": {
+    "origin": [
+     661.0,
+     101.99999999999994,
+     25.999999999999986
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДВП 04мм / LDVP/04",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.33,
+    0.65,
+    0.689
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      652.0,
+      102.0,
+      26.0
+     ],
+     [
+      1298.0,
+      102.0,
+      26.0
+     ],
+     [
+      1298.0,
+      818.0,
+      26.0
+     ],
+     [
+      652.0,
+      818.0,
+      26.0
+     ],
+     [
+      652.0,
+      102.0,
+      30.0
+     ],
+     [
+      1298.0,
+      102.0,
+      30.0
+     ],
+     [
+      1298.0,
+      818.0,
+      30.0
+     ],
+     [
+      652.0,
+      818.0,
+      30.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     652.0,
+     102.0,
+     26.0
+    ],
+    "max": [
+     1298.0,
+     818.0,
+     30.0
+    ],
+    "size": [
+     646.0,
+     716.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.2.1.2.1.1",
+   "path": "model.2.1.2.1.1",
+   "name": "ШН Полка",
+   "contour": [
+    [
+     1.9999999999999718,
+     -200.0
+    ],
+    [
+     617.9999999999956,
+     -200.00000000000003
+    ],
+    [
+     617.9999999999955,
+     300.0
+    ],
+    [
+     1.9999999999999987,
+     300.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 615.9999999999956,
+   "height_mm": 500.0,
+   "transform": {
+    "origin": [
+     665.0,
+     370.00000971284055,
+     330.0
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      667.0,
+      370.0,
+      530.0
+     ],
+     [
+      1283.0,
+      370.0,
+      530.0
+     ],
+     [
+      1283.0,
+      370.0,
+      30.0
+     ],
+     [
+      667.0,
+      370.0,
+      30.0
+     ],
+     [
+      667.0,
+      386.0,
+      530.0
+     ],
+     [
+      1283.0,
+      386.0,
+      530.0
+     ],
+     [
+      1283.0,
+      386.0,
+      30.0
+     ],
+     [
+      667.0,
+      386.0,
+      30.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     667.0,
+     370.0,
+     30.0
+    ],
+    "max": [
+     1283.0,
+     386.0,
+     530.0
+    ],
+    "size": [
+     616.0,
+     16.0,
+     500.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.2.1.3.7.1.1.1.1.1.1",
+   "path": "model.2.1.3.7.1.1.1.1.1.1",
+   "name": "ШН Фасад ящика",
+   "contour": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     647.0,
+     -3.673819061467132e-14
+    ],
+    [
+     647.0,
+     176.99999999999994
+    ],
+    [
+     0.0,
+     177.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 647.0,
+   "height_mm": 177.00000000000003,
+   "transform": {
+    "origin": [
+     651.500000000004,
+     641.5000194256817,
+     550.0
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      651.5,
+      641.5,
+      550.0
+     ],
+     [
+      1298.5,
+      641.5,
+      550.0
+     ],
+     [
+      1298.5,
+      818.5,
+      550.0
+     ],
+     [
+      651.5,
+      818.5,
+      550.0
+     ],
+     [
+      651.5,
+      641.5,
+      566.0
+     ],
+     [
+      1298.5,
+      641.5,
+      566.0
+     ],
+     [
+      1298.5,
+      818.5,
+      566.0
+     ],
+     [
+      651.5,
+      818.5,
+      566.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     651.5,
+     641.5,
+     550.0
+    ],
+    "max": [
+     1298.5,
+     818.5,
+     566.0
+    ],
+    "size": [
+     647.0,
+     177.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.2.1.4.1.0.0.1.1",
+   "path": "model.2.1.4.1.0.0.1.1",
+   "name": "ШН Дверь лв",
+   "contour": [
+    [
+     -7.347635744053012e-15,
+     317.0000194256811
+    ],
+    [
+     0.0,
+     -220.0
+    ],
+    [
+     646.9999999999927,
+     -220.00000000000003
+    ],
+    [
+     646.9999999999927,
+     317.0000194256811
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 646.9999999999927,
+   "height_mm": 537.0000194256811,
+   "transform": {
+    "origin": [
+     651.5,
+     321.49999999999994,
+     550.0000000000086
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      651.5,
+      638.5,
+      550.0
+     ],
+     [
+      651.5,
+      101.5,
+      550.0
+     ],
+     [
+      1298.5,
+      101.5,
+      550.0
+     ],
+     [
+      1298.5,
+      638.5,
+      550.0
+     ],
+     [
+      651.5,
+      638.5,
+      566.0
+     ],
+     [
+      651.5,
+      101.5,
+      566.0
+     ],
+     [
+      1298.5,
+      101.5,
+      566.0
+     ],
+     [
+      1298.5,
+      638.5,
+      566.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     651.5,
+     101.5,
+     550.0
+    ],
+    "max": [
+     1298.5,
+     638.5,
+     566.0
+    ],
+    "size": [
+     647.0,
+     537.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.2.1.5.1.0",
+   "path": "model.2.1.5.1.0",
+   "name": "Столешница",
+   "contour": [
+    [
+     -3.216286000285675e-16,
+     0.0
+    ],
+    [
+     650.0,
+     6.432571489356498e-14
+    ],
+    [
+     650.0,
+     600.0
+    ],
+    [
+     -3.216286000285675e-16,
+     600.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 38.0,
+   "width_mm": 650.0,
+   "height_mm": 600.0,
+   "transform": {
+    "origin": [
+     649.9999999999999,
+     819.9999999999999,
+     600.0
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Столешница 38мм / ST/38",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.74,
+    0.428,
+    0.526
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      650.0,
+      820.0,
+      600.0
+     ],
+     [
+      1300.0,
+      820.0,
+      600.0
+     ],
+     [
+      1300.0,
+      820.0,
+      0.0
+     ],
+     [
+      650.0,
+      820.0,
+      0.0
+     ],
+     [
+      650.0,
+      858.0,
+      600.0
+     ],
+     [
+      1300.0,
+      858.0,
+      600.0
+     ],
+     [
+      1300.0,
+      858.0,
+      0.0
+     ],
+     [
+      650.0,
+      858.0,
+      0.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     650.0,
+     820.0,
+     0.0
+    ],
+    "max": [
+     1300.0,
+     858.0,
+     600.0
+    ],
+    "size": [
+     650.0,
+     38.0,
+     600.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.2.1.6.1.0",
+   "path": "model.2.1.6.1.0",
+   "name": "ШН Цоколь",
+   "contour": [
+    [
+     5.3290705182007514e-14,
+     -7.105427357600964e-15
+    ],
+    [
+     649.9999999999999,
+     -9.070218534579197e-15
+    ],
+    [
+     649.9999999999998,
+     100.00000000000006
+    ],
+    [
+     -7.105427357601002e-15,
+     100.00000000000001
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 649.9999999999999,
+   "height_mm": 100.00000000000007,
+   "transform": {
+    "origin": [
+     650.0,
+     3.356234561102674e-14,
+     483.99999982315944
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      650.0,
+      0.0,
+      484.0
+     ],
+     [
+      1300.0,
+      0.0,
+      484.0
+     ],
+     [
+      1300.0,
+      100.0,
+      484.0
+     ],
+     [
+      650.0,
+      100.0,
+      484.0
+     ],
+     [
+      650.0,
+      0.0,
+      500.0
+     ],
+     [
+      1300.0,
+      0.0,
+      500.0
+     ],
+     [
+      1300.0,
+      100.0,
+      500.0
+     ],
+     [
+      650.0,
+      100.0,
+      500.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     650.0,
+     0.0,
+     484.0
+    ],
+    "max": [
+     1300.0,
+     100.0,
+     500.0
+    ],
+    "size": [
+     650.0,
+     100.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.1.1.0",
+   "path": "model.3.1.1.1.0",
+   "name": "ШП Бок лв",
+   "contour": [
+    [
+     -49.99999999999972,
+     6.123031769111852e-15
+    ],
+    [
+     500.0,
+     0.0
+    ],
+    [
+     500.00000000000006,
+     2064.000000000001
+    ],
+    [
+     -49.99999999999963,
+     2064.000000000001
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 549.9999999999998,
+   "height_mm": 2064.000000000001,
+   "transform": {
+    "origin": [
+     1316.0,
+     116.0,
+     49.99999999999972
+    ],
+    "x": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1316.0,
+      116.0,
+      0.0
+     ],
+     [
+      1316.0,
+      116.0,
+      550.0
+     ],
+     [
+      1316.0,
+      2180.0,
+      550.0
+     ],
+     [
+      1316.0,
+      2180.0,
+      0.0
+     ],
+     [
+      1300.0,
+      116.0,
+      0.0
+     ],
+     [
+      1300.0,
+      116.0,
+      550.0
+     ],
+     [
+      1300.0,
+      2180.0,
+      550.0
+     ],
+     [
+      1300.0,
+      2180.0,
+      0.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1300.0,
+     116.0,
+     0.0
+    ],
+    "max": [
+     1316.0,
+     2180.0,
+     550.0
+    ],
+    "size": [
+     16.0,
+     2064.0,
+     550.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.1.1.1",
+   "path": "model.3.1.1.1.1",
+   "name": "ШП Бок пр",
+   "contour": [
+    [
+     49.99999999999972,
+     6.123031769111852e-15
+    ],
+    [
+     -500.0,
+     0.0
+    ],
+    [
+     -500.00000000000006,
+     2064.000000000001
+    ],
+    [
+     49.99999999999963,
+     2064.000000000001
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 549.9999999999998,
+   "height_mm": 2064.000000000001,
+   "transform": {
+    "origin": [
+     1934.000001197999,
+     116.0,
+     49.99999999999972
+    ],
+    "x": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1934.0,
+      116.0,
+      0.0
+     ],
+     [
+      1934.0,
+      116.0,
+      550.0
+     ],
+     [
+      1934.0,
+      2180.0,
+      550.0
+     ],
+     [
+      1934.0,
+      2180.0,
+      0.0
+     ],
+     [
+      1950.0,
+      116.0,
+      0.0
+     ],
+     [
+      1950.0,
+      116.0,
+      550.0
+     ],
+     [
+      1950.0,
+      2180.0,
+      550.0
+     ],
+     [
+      1950.0,
+      2180.0,
+      0.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1934.0,
+     116.0,
+     0.0
+    ],
+    "max": [
+     1950.0,
+     2180.0,
+     550.0
+    ],
+    "size": [
+     16.0,
+     2064.0,
+     550.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.1.1.2",
+   "path": "model.3.1.1.1.2",
+   "name": "ШП Стяжка",
+   "contour": [
+    [
+     618.0,
+     419.9999999999998
+    ],
+    [
+     1.3003878984502616e-30,
+     419.9999999999998
+    ],
+    [
+     0.0,
+     -80.0
+    ],
+    [
+     618.0,
+     -80.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 618.0,
+   "height_mm": 499.9999999999998,
+   "transform": {
+    "origin": [
+     1315.999999999999,
+     1420.0000000000005,
+     469.9999999999997
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1934.0,
+      1420.0,
+      50.0
+     ],
+     [
+      1316.0,
+      1420.0,
+      50.0
+     ],
+     [
+      1316.0,
+      1420.0,
+      550.0
+     ],
+     [
+      1934.0,
+      1420.0,
+      550.0
+     ],
+     [
+      1934.0,
+      1436.0,
+      50.0
+     ],
+     [
+      1316.0,
+      1436.0,
+      50.0
+     ],
+     [
+      1316.0,
+      1436.0,
+      550.0
+     ],
+     [
+      1934.0,
+      1436.0,
+      550.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1316.0,
+     1420.0,
+     50.0
+    ],
+    "max": [
+     1934.0,
+     1436.0,
+     550.0
+    ],
+    "size": [
+     618.0,
+     16.0,
+     500.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.1.1.3",
+   "path": "model.3.1.1.1.3",
+   "name": "ШП Стяжка",
+   "contour": [
+    [
+     618.0,
+     419.99999999999983
+    ],
+    [
+     1.3003878984502616e-30,
+     419.99999999999983
+    ],
+    [
+     0.0,
+     -80.0
+    ],
+    [
+     618.0,
+     -80.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 618.0,
+   "height_mm": 499.99999999999983,
+   "transform": {
+    "origin": [
+     1316.0000011979992,
+     2164.0000000000005,
+     469.9999999999997
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1934.0,
+      2164.0,
+      50.0
+     ],
+     [
+      1316.0,
+      2164.0,
+      50.0
+     ],
+     [
+      1316.0,
+      2164.0,
+      550.0
+     ],
+     [
+      1934.0,
+      2164.0,
+      550.0
+     ],
+     [
+      1934.0,
+      2180.0,
+      50.0
+     ],
+     [
+      1316.0,
+      2180.0,
+      50.0
+     ],
+     [
+      1316.0,
+      2180.0,
+      550.0
+     ],
+     [
+      1934.0,
+      2180.0,
+      550.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1316.0,
+     2164.0,
+     50.0
+    ],
+    "max": [
+     1934.0,
+     2180.0,
+     550.0
+    ],
+    "size": [
+     618.0,
+     16.0,
+     500.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.1.1.4",
+   "path": "model.3.1.1.1.4",
+   "name": "ШП Стяжка",
+   "contour": [
+    [
+     618.0,
+     419.99999999999983
+    ],
+    [
+     1.3003878984502616e-30,
+     419.99999999999983
+    ],
+    [
+     0.0,
+     -80.0
+    ],
+    [
+     618.0,
+     -80.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 618.0,
+   "height_mm": 499.99999999999983,
+   "transform": {
+    "origin": [
+     1316.0000011979992,
+     804.0000000000005,
+     470.00000000000585
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1934.0,
+      804.0,
+      50.0
+     ],
+     [
+      1316.0,
+      804.0,
+      50.0
+     ],
+     [
+      1316.0,
+      804.0,
+      550.0
+     ],
+     [
+      1934.0,
+      804.0,
+      550.0
+     ],
+     [
+      1934.0,
+      820.0,
+      50.0
+     ],
+     [
+      1316.0,
+      820.0,
+      50.0
+     ],
+     [
+      1316.0,
+      820.0,
+      550.0
+     ],
+     [
+      1934.0,
+      820.0,
+      550.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1316.0,
+     804.0,
+     50.0
+    ],
+    "max": [
+     1934.0,
+     820.0,
+     550.0
+    ],
+    "size": [
+     618.0,
+     16.0,
+     500.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.1.1.5",
+   "path": "model.3.1.1.1.5",
+   "name": "ШП Стенка корпус",
+   "contour": [
+    [
+     13.999998802000828,
+     -242.00000000000023
+    ],
+    [
+     632.0,
+     -242.00000000000023
+    ],
+    [
+     632.0,
+     485.9999999999998
+    ],
+    [
+     13.999998802000828,
+     485.9999999999998
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 618.0000011979992,
+   "height_mm": 728.0,
+   "transform": {
+    "origin": [
+     1302.0000011979992,
+     1678.0000000000005,
+     50.00000000000006
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1316.0,
+      1436.0,
+      50.0
+     ],
+     [
+      1934.0,
+      1436.0,
+      50.0
+     ],
+     [
+      1934.0,
+      2164.0,
+      50.0
+     ],
+     [
+      1316.0,
+      2164.0,
+      50.0
+     ],
+     [
+      1316.0,
+      1436.0,
+      66.0
+     ],
+     [
+      1934.0,
+      1436.0,
+      66.0
+     ],
+     [
+      1934.0,
+      2164.0,
+      66.0
+     ],
+     [
+      1316.0,
+      2164.0,
+      66.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1316.0,
+     1436.0,
+     50.0
+    ],
+    "max": [
+     1934.0,
+     2164.0,
+     66.0
+    ],
+    "size": [
+     618.0,
+     728.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.1.1.6",
+   "path": "model.3.1.1.1.6",
+   "name": "ШП Стенка корпус",
+   "contour": [
+    [
+     13.999998802000807,
+     -202.00000000000068
+    ],
+    [
+     632.0,
+     -202.00000000000068
+    ],
+    [
+     632.0,
+     485.9999999999998
+    ],
+    [
+     13.999998802000828,
+     485.9999999999998
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 618.0000011979992,
+   "height_mm": 688.0000000000005,
+   "transform": {
+    "origin": [
+     1302.0000011979992,
+     318.0000000000007,
+     50.00000000000609
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1316.0,
+      116.0,
+      50.0
+     ],
+     [
+      1934.0,
+      116.0,
+      50.0
+     ],
+     [
+      1934.0,
+      804.0,
+      50.0
+     ],
+     [
+      1316.0,
+      804.0,
+      50.0
+     ],
+     [
+      1316.0,
+      116.0,
+      66.0
+     ],
+     [
+      1934.0,
+      116.0,
+      66.0
+     ],
+     [
+      1934.0,
+      804.0,
+      66.0
+     ],
+     [
+      1316.0,
+      804.0,
+      66.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1316.0,
+     116.0,
+     50.0
+    ],
+    "max": [
+     1934.0,
+     804.0,
+     66.0
+    ],
+    "size": [
+     618.0,
+     688.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.1.1.7",
+   "path": "model.3.1.1.1.7",
+   "name": "ШП Дно накл",
+   "contour": [
+    [
+     0.0,
+     49.99999999999972
+    ],
+    [
+     0.0,
+     -500.0
+    ],
+    [
+     650.0,
+     -500.0
+    ],
+    [
+     650.0,
+     49.99999999999972
+    ],
+    [
+     50.0,
+     0.0
+    ],
+    [
+     0.0,
+     49.99999999999972
+    ],
+    [
+     600.0,
+     -7.460698725481052e-13
+    ],
+    [
+     600.0,
+     49.999999999999254
+    ],
+    [
+     50.0,
+     0.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 650.0,
+   "height_mm": 550.0,
+   "transform": {
+    "origin": [
+     1300.0000011979992,
+     100.0,
+     49.99999999999972
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1300.0,
+      100.0,
+      0.0
+     ],
+     [
+      1300.0,
+      100.0,
+      550.0
+     ],
+     [
+      1950.0,
+      100.0,
+      550.0
+     ],
+     [
+      1950.0,
+      100.0,
+      0.0
+     ],
+     [
+      1350.0,
+      100.0,
+      50.0
+     ],
+     [
+      1300.0,
+      100.0,
+      0.0
+     ],
+     [
+      1900.0,
+      100.0,
+      50.0
+     ],
+     [
+      1900.0,
+      100.0,
+      0.0
+     ],
+     [
+      1350.0,
+      100.0,
+      50.0
+     ],
+     [
+      1300.0,
+      116.0,
+      0.0
+     ],
+     [
+      1300.0,
+      116.0,
+      550.0
+     ],
+     [
+      1950.0,
+      116.0,
+      550.0
+     ],
+     [
+      1950.0,
+      116.0,
+      0.0
+     ],
+     [
+      1350.0,
+      116.0,
+      50.0
+     ],
+     [
+      1300.0,
+      116.0,
+      0.0
+     ],
+     [
+      1900.0,
+      116.0,
+      50.0
+     ],
+     [
+      1900.0,
+      116.0,
+      0.0
+     ],
+     [
+      1350.0,
+      116.0,
+      50.0
+     ]
+    ],
+    "faces": [
+     [
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     [
+      0,
+      1,
+      10,
+      9
+     ],
+     [
+      1,
+      2,
+      11,
+      10
+     ],
+     [
+      2,
+      3,
+      12,
+      11
+     ],
+     [
+      3,
+      4,
+      13,
+      12
+     ],
+     [
+      4,
+      5,
+      14,
+      13
+     ],
+     [
+      5,
+      6,
+      15,
+      14
+     ],
+     [
+      6,
+      7,
+      16,
+      15
+     ],
+     [
+      7,
+      8,
+      17,
+      16
+     ],
+     [
+      8,
+      0,
+      9,
+      17
+     ]
+    ],
+    "vertices_count": 18,
+    "faces_count": 11
+   },
+   "bounds_mm": {
+    "min": [
+     1300.0,
+     100.0,
+     0.0
+    ],
+    "max": [
+     1950.0,
+     116.0,
+     550.0
+    ],
+    "size": [
+     650.0,
+     16.0,
+     550.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.2.1",
+   "path": "model.3.1.2.1",
+   "name": "ШВ Стяжка",
+   "contour": [
+    [
+     0.9999999999999774,
+     -183.99999999999972
+    ],
+    [
+     619.0000011979993,
+     -183.99999999999974
+    ],
+    [
+     619.0000011979992,
+     300.0
+    ],
+    [
+     0.9999999999999999,
+     300.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 618.0000011979993,
+   "height_mm": 483.9999999999998,
+   "transform": {
+    "origin": [
+     1314.9999999999998,
+     1812.0000000000005,
+     366.0
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1316.0,
+      1812.0,
+      550.0
+     ],
+     [
+      1934.0,
+      1812.0,
+      550.0
+     ],
+     [
+      1934.0,
+      1812.0,
+      66.0
+     ],
+     [
+      1316.0,
+      1812.0,
+      66.0
+     ],
+     [
+      1316.0,
+      1828.0,
+      550.0
+     ],
+     [
+      1934.0,
+      1828.0,
+      550.0
+     ],
+     [
+      1934.0,
+      1828.0,
+      66.0
+     ],
+     [
+      1316.0,
+      1828.0,
+      66.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1316.0,
+     1812.0,
+     66.0
+    ],
+    "max": [
+     1934.0,
+     1828.0,
+     550.0
+    ],
+    "size": [
+     618.0,
+     16.0,
+     484.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.3.1.1",
+   "path": "model.3.1.3.1.1",
+   "name": "ШП Полка",
+   "contour": [
+    [
+     1.9999999999999762,
+     -163.99999999999983
+    ],
+    [
+     618.0000011979992,
+     -163.99999999999986
+    ],
+    [
+     618.0000011979992,
+     300.0
+    ],
+    [
+     1.9999999999999987,
+     300.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 616.0000011979992,
+   "height_mm": 463.9999999999999,
+   "transform": {
+    "origin": [
+     1314.9999999999998,
+     452.0000000000002,
+     366.0000000000061
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1317.0,
+      452.0,
+      530.0
+     ],
+     [
+      1933.0,
+      452.0,
+      530.0
+     ],
+     [
+      1933.0,
+      452.0,
+      66.0
+     ],
+     [
+      1317.0,
+      452.0,
+      66.0
+     ],
+     [
+      1317.0,
+      468.0,
+      530.0
+     ],
+     [
+      1933.0,
+      468.0,
+      530.0
+     ],
+     [
+      1933.0,
+      468.0,
+      66.0
+     ],
+     [
+      1317.0,
+      468.0,
+      66.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1317.0,
+     452.0,
+     66.0
+    ],
+    "max": [
+     1933.0,
+     468.0,
+     530.0
+    ],
+    "size": [
+     616.0,
+     16.0,
+     464.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.4.1.0.0.1.1",
+   "path": "model.3.1.4.1.0.0.1.1",
+   "name": "ШП Барная",
+   "contour": [
+    [
+     -2.939055249173711e-14,
+     136.99999999999955
+    ],
+    [
+     0.0,
+     -220.0
+    ],
+    [
+     647.0000011980701,
+     -220.00000000000003
+    ],
+    [
+     647.0000011980701,
+     136.99999999999952
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 647.0000011980701,
+   "height_mm": 356.99999999999955,
+   "transform": {
+    "origin": [
+     1301.4999999999998,
+     2041.5000000000005,
+     550.0000000000083
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1301.5,
+      2178.5,
+      550.0
+     ],
+     [
+      1301.5,
+      1821.5,
+      550.0
+     ],
+     [
+      1948.5,
+      1821.5,
+      550.0
+     ],
+     [
+      1948.5,
+      2178.5,
+      550.0
+     ],
+     [
+      1301.5,
+      2178.5,
+      566.0
+     ],
+     [
+      1301.5,
+      1821.5,
+      566.0
+     ],
+     [
+      1948.5,
+      1821.5,
+      566.0
+     ],
+     [
+      1948.5,
+      2178.5,
+      566.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1301.5,
+     1821.5,
+     550.0
+    ],
+    "max": [
+     1948.5,
+     2178.5,
+     566.0
+    ],
+    "size": [
+     647.0,
+     357.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.5.1.0.0.1.1",
+   "path": "model.3.1.5.1.0.0.1.1",
+   "name": "ШП Барная",
+   "contour": [
+    [
+     -2.4492127076447602e-14,
+     176.99999999999955
+    ],
+    [
+     0.0,
+     -220.0
+    ],
+    [
+     647.0000000000108,
+     -220.00000000000003
+    ],
+    [
+     647.0000000000108,
+     176.99999999999952
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 647.0000000000108,
+   "height_mm": 396.99999999999955,
+   "transform": {
+    "origin": [
+     1301.4999999999877,
+     1641.5000000000005,
+     550.0000000000083
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1301.5,
+      1818.5,
+      550.0
+     ],
+     [
+      1301.5,
+      1421.5,
+      550.0
+     ],
+     [
+      1948.5,
+      1421.5,
+      550.0
+     ],
+     [
+      1948.5,
+      1818.5,
+      550.0
+     ],
+     [
+      1301.5,
+      1818.5,
+      566.0
+     ],
+     [
+      1301.5,
+      1421.5,
+      566.0
+     ],
+     [
+      1948.5,
+      1421.5,
+      566.0
+     ],
+     [
+      1948.5,
+      1818.5,
+      566.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1301.5,
+     1421.5,
+     550.0
+    ],
+    "max": [
+     1948.5,
+     1818.5,
+     566.0
+    ],
+    "size": [
+     647.0,
+     397.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.6.1.0.0.1.1",
+   "path": "model.3.1.6.1.0.0.1.1",
+   "name": "ШП Дверь лв",
+   "contour": [
+    [
+     1.4695276245868603e-14,
+     497.00000000000057
+    ],
+    [
+     0.0,
+     -220.0
+    ],
+    [
+     321.99999999999267,
+     -219.99999999999997
+    ],
+    [
+     321.9999999999927,
+     497.00000000000057
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 321.9999999999927,
+   "height_mm": 717.0000000000006,
+   "transform": {
+    "origin": [
+     1301.5000011979992,
+     321.4999999999999,
+     550.0000000000147
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1301.5,
+      818.5,
+      550.0
+     ],
+     [
+      1301.5,
+      101.5,
+      550.0
+     ],
+     [
+      1623.5,
+      101.5,
+      550.0
+     ],
+     [
+      1623.5,
+      818.5,
+      550.0
+     ],
+     [
+      1301.5,
+      818.5,
+      566.0
+     ],
+     [
+      1301.5,
+      101.5,
+      566.0
+     ],
+     [
+      1623.5,
+      101.5,
+      566.0
+     ],
+     [
+      1623.5,
+      818.5,
+      566.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1301.5,
+     101.5,
+     550.0
+    ],
+    "max": [
+     1623.5,
+     818.5,
+     566.0
+    ],
+    "size": [
+     322.0,
+     717.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.6.2.0.0.1.1",
+   "path": "model.3.1.6.2.0.0.1.1",
+   "name": "ШП Дверь пр",
+   "contour": [
+    [
+     1.4695276245868603e-14,
+     497.00000000000057
+    ],
+    [
+     0.0,
+     -220.0
+    ],
+    [
+     321.99999999999267,
+     -219.99999999999997
+    ],
+    [
+     321.9999999999927,
+     497.00000000000057
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 321.9999999999927,
+   "height_mm": 717.0000000000006,
+   "transform": {
+    "origin": [
+     1626.5000011979992,
+     321.4999999999999,
+     550.0000000000147
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1626.5,
+      818.5,
+      550.0
+     ],
+     [
+      1626.5,
+      101.5,
+      550.0
+     ],
+     [
+      1948.5,
+      101.5,
+      550.0
+     ],
+     [
+      1948.5,
+      818.5,
+      550.0
+     ],
+     [
+      1626.5,
+      818.5,
+      566.0
+     ],
+     [
+      1626.5,
+      101.5,
+      566.0
+     ],
+     [
+      1948.5,
+      101.5,
+      566.0
+     ],
+     [
+      1948.5,
+      818.5,
+      566.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1626.5,
+     101.5,
+     550.0
+    ],
+    "max": [
+     1948.5,
+     818.5,
+     566.0
+    ],
+    "size": [
+     322.0,
+     717.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.3.1.8.1.0",
+   "path": "model.3.1.8.1.0",
+   "name": "ШН Цоколь",
+   "contour": [
+    [
+     5.3290705182007514e-14,
+     -7.105427357600964e-15
+    ],
+    [
+     649.9999999999999,
+     -9.070218534579197e-15
+    ],
+    [
+     649.9999999999998,
+     100.00000000000006
+    ],
+    [
+     -7.105427357601002e-15,
+     100.00000000000001
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 649.9999999999999,
+   "height_mm": 100.00000000000007,
+   "transform": {
+    "origin": [
+     1300.0,
+     3.356234561102674e-14,
+     483.99999982315944
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1300.0,
+      0.0,
+      484.0
+     ],
+     [
+      1950.0,
+      0.0,
+      484.0
+     ],
+     [
+      1950.0,
+      100.0,
+      484.0
+     ],
+     [
+      1300.0,
+      100.0,
+      484.0
+     ],
+     [
+      1300.0,
+      0.0,
+      500.0
+     ],
+     [
+      1950.0,
+      0.0,
+      500.0
+     ],
+     [
+      1950.0,
+      100.0,
+      500.0
+     ],
+     [
+      1300.0,
+      100.0,
+      500.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1300.0,
+     0.0,
+     484.0
+    ],
+    "max": [
+     1950.0,
+     100.0,
+     500.0
+    ],
+    "size": [
+     650.0,
+     100.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.4.1.1.1.0",
+   "path": "model.4.1.1.1.0",
+   "name": "ШВ Бок лв",
+   "contour": [
+    [
+     300.00000000000006,
+     1080.0
+    ],
+    [
+     4.408582873760558e-14,
+     1080.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     300.0,
+     0.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 300.00000000000006,
+   "height_mm": 1080.0,
+   "transform": {
+    "origin": [
+     16.0,
+     858.0,
+     -3.552713678800501e-15
+    ],
+    "x": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     -1.0,
+     0.0,
+     2.220446049250313e-16
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      16.0,
+      1938.0,
+      300.0
+     ],
+     [
+      16.0,
+      1938.0,
+      0.0
+     ],
+     [
+      16.0,
+      858.0,
+      -0.0
+     ],
+     [
+      16.0,
+      858.0,
+      300.0
+     ],
+     [
+      0.0,
+      1938.0,
+      300.0
+     ],
+     [
+      0.0,
+      1938.0,
+      0.0
+     ],
+     [
+      0.0,
+      858.0,
+      0.0
+     ],
+     [
+      0.0,
+      858.0,
+      300.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     0.0,
+     858.0,
+     0.0
+    ],
+    "max": [
+     16.0,
+     1938.0,
+     300.0
+    ],
+    "size": [
+     16.0,
+     1080.0,
+     300.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.4.1.1.1.1",
+   "path": "model.4.1.1.1.1",
+   "name": "ШВ Бок пр",
+   "contour": [
+    [
+     -299.99999999999994,
+     1080.0
+    ],
+    [
+     5.1433466860539845e-14,
+     1080.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -300.0,
+     0.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 300.00000000000006,
+   "height_mm": 1080.0,
+   "transform": {
+    "origin": [
+     433.99999999999966,
+     858.0,
+     -3.552713678800501e-15
+    ],
+    "x": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     1.0,
+     0.0,
+     -2.220446049250313e-16
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      434.0,
+      1938.0,
+      300.0
+     ],
+     [
+      434.0,
+      1938.0,
+      -0.0
+     ],
+     [
+      434.0,
+      858.0,
+      -0.0
+     ],
+     [
+      434.0,
+      858.0,
+      300.0
+     ],
+     [
+      450.0,
+      1938.0,
+      300.0
+     ],
+     [
+      450.0,
+      1938.0,
+      -0.0
+     ],
+     [
+      450.0,
+      858.0,
+      -0.0
+     ],
+     [
+      450.0,
+      858.0,
+      300.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     434.0,
+     858.0,
+     -0.0
+    ],
+    "max": [
+     450.0,
+     1938.0,
+     300.0
+    ],
+    "size": [
+     16.0,
+     1080.0,
+     300.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.4.1.1.1.2",
+   "path": "model.4.1.1.1.2",
+   "name": "ШВ Стяжка",
+   "contour": [
+    [
+     1.2246063538223773e-15,
+     -300.0
+    ],
+    [
+     417.99999999999966,
+     -300.0
+    ],
+    [
+     417.9999999999997,
+     1.224606353822381e-14
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 417.9999999999997,
+   "height_mm": 300.0,
+   "transform": {
+    "origin": [
+     16.0,
+     1922.0,
+     0.0
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     2.220446049250313e-16
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      16.0,
+      1922.0,
+      300.0
+     ],
+     [
+      434.0,
+      1922.0,
+      300.0
+     ],
+     [
+      434.0,
+      1922.0,
+      -0.0
+     ],
+     [
+      16.0,
+      1922.0,
+      0.0
+     ],
+     [
+      16.0,
+      1938.0,
+      300.0
+     ],
+     [
+      434.0,
+      1938.0,
+      300.0
+     ],
+     [
+      434.0,
+      1938.0,
+      -0.0
+     ],
+     [
+      16.0,
+      1938.0,
+      0.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     16.0,
+     1922.0,
+     -0.0
+    ],
+    "max": [
+     434.0,
+     1938.0,
+     300.0
+    ],
+    "size": [
+     418.0,
+     16.0,
+     300.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.4.1.1.1.3",
+   "path": "model.4.1.1.1.3",
+   "name": "ШВ Стяжка",
+   "contour": [
+    [
+     50.0,
+     0.0
+    ],
+    [
+     50.0,
+     -300.0
+    ],
+    [
+     -367.99999999999966,
+     -300.0
+    ],
+    [
+     -367.9999999999997,
+     2.449212707644759e-14
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 417.9999999999997,
+   "height_mm": 300.0,
+   "transform": {
+    "origin": [
+     66.0,
+     873.9999999999998,
+     0.0
+    ],
+    "x": [
+     -1.0,
+     0.0,
+     -2.465190328815662e-32
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     -1.0,
+     -2.220446049250313e-16
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      16.0,
+      874.0,
+      -0.0
+     ],
+     [
+      16.0,
+      874.0,
+      300.0
+     ],
+     [
+      434.0,
+      874.0,
+      300.0
+     ],
+     [
+      434.0,
+      874.0,
+      -0.0
+     ],
+     [
+      16.0,
+      858.0,
+      -0.0
+     ],
+     [
+      16.0,
+      858.0,
+      300.0
+     ],
+     [
+      434.0,
+      858.0,
+      300.0
+     ],
+     [
+      434.0,
+      858.0,
+      -0.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     16.0,
+     858.0,
+     -0.0
+    ],
+    "max": [
+     434.0,
+     874.0,
+     300.0
+    ],
+    "size": [
+     418.0,
+     16.0,
+     300.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.4.1.1.1.4",
+   "path": "model.4.1.1.1.4",
+   "name": "ШВ Стенка",
+   "contour": [
+    [
+     -2.0,
+     7.0
+    ],
+    [
+     429.9999999999997,
+     7.000000000000013
+    ],
+    [
+     429.9999999999999,
+     1069.0000000000002
+    ],
+    [
+     -1.9999999999998601,
+     1069.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 4.0,
+   "width_mm": 431.9999999999999,
+   "height_mm": 1062.0000000000002,
+   "transform": {
+    "origin": [
+     11.000000000000004,
+     859.9999999999999,
+     15.999999999999998
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0000000000000018
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДВП 04мм / LDVP/04",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.33,
+    0.65,
+    0.689
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      9.0,
+      867.0,
+      16.0
+     ],
+     [
+      441.0,
+      867.0,
+      16.0
+     ],
+     [
+      441.0,
+      1929.0,
+      16.0
+     ],
+     [
+      9.0,
+      1929.0,
+      16.0
+     ],
+     [
+      9.0,
+      867.0,
+      20.0
+     ],
+     [
+      441.0,
+      867.0,
+      20.0
+     ],
+     [
+      441.0,
+      1929.0,
+      20.0
+     ],
+     [
+      9.0,
+      1929.0,
+      20.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     9.0,
+     867.0,
+     16.0
+    ],
+    "max": [
+     441.0,
+     1929.0,
+     20.0
+    ],
+    "size": [
+     432.0,
+     1062.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.4.1.2.1",
+   "path": "model.4.1.2.1",
+   "name": "ШВ Стяжка",
+   "contour": [
+    [
+     1.0000000000000024,
+     20.0
+    ],
+    [
+     418.9999999999997,
+     19.99999999999999
+    ],
+    [
+     418.9999999999997,
+     300.0
+    ],
+    [
+     0.9999999999999999,
+     300.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 417.9999999999997,
+   "height_mm": 280.0,
+   "transform": {
+    "origin": [
+     15.000000000000005,
+     1570.0,
+     319.99999999999994
+    ],
+    "x": [
+     0.9999999999999982,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      16.0,
+      1570.0,
+      300.0
+     ],
+     [
+      434.0,
+      1570.0,
+      300.0
+     ],
+     [
+      434.0,
+      1570.0,
+      20.0
+     ],
+     [
+      16.0,
+      1570.0,
+      20.0
+     ],
+     [
+      16.0,
+      1586.0,
+      300.0
+     ],
+     [
+      434.0,
+      1586.0,
+      300.0
+     ],
+     [
+      434.0,
+      1586.0,
+      20.0
+     ],
+     [
+      16.0,
+      1586.0,
+      20.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     16.0,
+     1570.0,
+     20.0
+    ],
+    "max": [
+     434.0,
+     1586.0,
+     300.0
+    ],
+    "size": [
+     418.0,
+     16.0,
+     280.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.4.1.3.1",
+   "path": "model.4.1.3.1",
+   "name": "ШВ Стяжка",
+   "contour": [
+    [
+     1.0000000000000024,
+     20.0
+    ],
+    [
+     418.9999999999997,
+     19.99999999999999
+    ],
+    [
+     418.9999999999997,
+     300.0
+    ],
+    [
+     0.9999999999999999,
+     300.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 417.9999999999997,
+   "height_mm": 280.0,
+   "transform": {
+    "origin": [
+     14.999999999999945,
+     1210.0,
+     319.99999999999994
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      16.0,
+      1210.0,
+      300.0
+     ],
+     [
+      434.0,
+      1210.0,
+      300.0
+     ],
+     [
+      434.0,
+      1210.0,
+      20.0
+     ],
+     [
+      16.0,
+      1210.0,
+      20.0
+     ],
+     [
+      16.0,
+      1226.0,
+      300.0
+     ],
+     [
+      434.0,
+      1226.0,
+      300.0
+     ],
+     [
+      434.0,
+      1226.0,
+      20.0
+     ],
+     [
+      16.0,
+      1226.0,
+      20.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     16.0,
+     1210.0,
+     20.0
+    ],
+    "max": [
+     434.0,
+     1226.0,
+     300.0
+    ],
+    "size": [
+     418.0,
+     16.0,
+     280.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.4.1.4.1.0.0.1.1",
+   "path": "model.4.1.4.1.0.0.1.1",
+   "name": "ШВ Барная",
+   "contour": [
+    [
+     -2.9390552491737054e-14,
+     137.0
+    ],
+    [
+     0.0,
+     -220.0
+    ],
+    [
+     446.99999999999994,
+     -220.0
+    ],
+    [
+     446.99999999999994,
+     137.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 447.0,
+   "height_mm": 357.0,
+   "transform": {
+    "origin": [
+     1.499999999999885,
+     1799.5,
+     300.0000000000085
+    ],
+    "x": [
+     0.9999999999999996,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1.5,
+      1936.5,
+      300.0
+     ],
+     [
+      1.5,
+      1579.5,
+      300.0
+     ],
+     [
+      448.5,
+      1579.5,
+      300.0
+     ],
+     [
+      448.5,
+      1936.5,
+      300.0
+     ],
+     [
+      1.5,
+      1936.5,
+      316.0
+     ],
+     [
+      1.5,
+      1579.5,
+      316.0
+     ],
+     [
+      448.5,
+      1579.5,
+      316.0
+     ],
+     [
+      448.5,
+      1936.5,
+      316.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1.5,
+     1579.5,
+     300.0
+    ],
+    "max": [
+     448.5,
+     1936.5,
+     316.0
+    ],
+    "size": [
+     447.0,
+     357.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.4.1.5.1.0.0.1.1",
+   "path": "model.4.1.5.1.0.0.1.1",
+   "name": "ШВ Барная",
+   "contour": [
+    [
+     -2.9390552491737054e-14,
+     137.0
+    ],
+    [
+     0.0,
+     -220.0
+    ],
+    [
+     446.99999999999994,
+     -220.0
+    ],
+    [
+     446.99999999999994,
+     137.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 447.0,
+   "height_mm": 357.0,
+   "transform": {
+    "origin": [
+     1.4999999999285742,
+     1439.5,
+     300.00000000000847
+    ],
+    "x": [
+     0.9999999999999993,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1.5,
+      1576.5,
+      300.0
+     ],
+     [
+      1.5,
+      1219.5,
+      300.0
+     ],
+     [
+      448.5,
+      1219.5,
+      300.0
+     ],
+     [
+      448.5,
+      1576.5,
+      300.0
+     ],
+     [
+      1.5,
+      1576.5,
+      316.0
+     ],
+     [
+      1.5,
+      1219.5,
+      316.0
+     ],
+     [
+      448.5,
+      1219.5,
+      316.0
+     ],
+     [
+      448.5,
+      1576.5,
+      316.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1.5,
+     1219.5,
+     300.0
+    ],
+    "max": [
+     448.5,
+     1576.5,
+     316.0
+    ],
+    "size": [
+     447.0,
+     357.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.4.1.5.2.0.0.1.1",
+   "path": "model.4.1.5.2.0.0.1.1",
+   "name": "ШВ Барная",
+   "contour": [
+    [
+     -2.9390552491737054e-14,
+     137.0
+    ],
+    [
+     0.0,
+     -220.0
+    ],
+    [
+     446.99999999999994,
+     -220.0
+    ],
+    [
+     446.99999999999994,
+     137.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 447.0,
+   "height_mm": 357.0,
+   "transform": {
+    "origin": [
+     1.4999999999285742,
+     1079.5,
+     300.0000000000086
+    ],
+    "x": [
+     0.9999999999999993,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1.5,
+      1216.5,
+      300.0
+     ],
+     [
+      1.5,
+      859.5,
+      300.0
+     ],
+     [
+      448.5,
+      859.5,
+      300.0
+     ],
+     [
+      448.5,
+      1216.5,
+      300.0
+     ],
+     [
+      1.5,
+      1216.5,
+      316.0
+     ],
+     [
+      1.5,
+      859.5,
+      316.0
+     ],
+     [
+      448.5,
+      859.5,
+      316.0
+     ],
+     [
+      448.5,
+      1216.5,
+      316.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1.5,
+     859.5,
+     300.0
+    ],
+    "max": [
+     448.5,
+     1216.5,
+     316.0
+    ],
+    "size": [
+     447.0,
+     357.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.5.1.1.1.0",
+   "path": "model.5.1.1.1.0",
+   "name": "ШВ Бок лв",
+   "contour": [
+    [
+     350.00000000000006,
+     1080.0
+    ],
+    [
+     6.612874310640837e-14,
+     1080.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     350.0,
+     1.2246063538223773e-15
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 350.00000000000006,
+   "height_mm": 1080.0,
+   "transform": {
+    "origin": [
+     650.0000004447636,
+     858.0,
+     483.99999999999983
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1000.0,
+      1938.0,
+      484.0
+     ],
+     [
+      650.0,
+      1938.0,
+      484.0
+     ],
+     [
+      650.0,
+      858.0,
+      484.0
+     ],
+     [
+      1000.0,
+      858.0,
+      484.0
+     ],
+     [
+      1000.0,
+      1938.0,
+      500.0
+     ],
+     [
+      650.0,
+      1938.0,
+      500.0
+     ],
+     [
+      650.0,
+      858.0,
+      500.0
+     ],
+     [
+      1000.0,
+      858.0,
+      500.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     650.0,
+     858.0,
+     484.0
+    ],
+    "max": [
+     1000.0,
+     1938.0,
+     500.0
+    ],
+    "size": [
+     350.0,
+     1080.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.5.1.1.1.1",
+   "path": "model.5.1.1.1.1",
+   "name": "ШВ Бок пр",
+   "contour": [
+    [
+     -300.00000000000006,
+     1080.0
+    ],
+    [
+     0.0,
+     1080.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -300.0,
+     0.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 300.00000000000006,
+   "height_mm": 1080.0,
+   "transform": {
+    "origin": [
+     1184.0000004447636,
+     858.0000000000001,
+     1.6310303802002935e-14
+    ],
+    "x": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     1.0,
+     0.0,
+     -2.220446049250313e-16
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1184.0,
+      1938.0,
+      300.0
+     ],
+     [
+      1184.0,
+      1938.0,
+      0.0
+     ],
+     [
+      1184.0,
+      858.0,
+      0.0
+     ],
+     [
+      1184.0,
+      858.0,
+      300.0
+     ],
+     [
+      1200.0,
+      1938.0,
+      300.0
+     ],
+     [
+      1200.0,
+      1938.0,
+      0.0
+     ],
+     [
+      1200.0,
+      858.0,
+      0.0
+     ],
+     [
+      1200.0,
+      858.0,
+      300.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1184.0,
+     858.0,
+     0.0
+    ],
+    "max": [
+     1200.0,
+     1938.0,
+     300.0
+    ],
+    "size": [
+     16.0,
+     1080.0,
+     300.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.5.1.1.1.2",
+   "path": "model.5.1.1.1.2",
+   "name": "ШВ Бок внутр",
+   "contour": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     534.0000004447636,
+     0.0
+    ],
+    [
+     534.0000004447636,
+     1080.0000016112608
+    ],
+    [
+     0.0,
+     1080.0000016112608
+    ]
+   ],
+   "contour_source": "rectangle_from_contour_sides",
+   "thickness_mm": 16.0,
+   "width_mm": 534.0000004447636,
+   "height_mm": 1080.0000016112608,
+   "transform": {
+    "origin": [
+     700.0000004447637,
+     858.0000000000001,
+     15.999999999999979
+    ],
+    "x": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      700.0,
+      858.0,
+      16.0
+     ],
+     [
+      166.0,
+      858.0,
+      16.0
+     ],
+     [
+      166.0,
+      1938.0,
+      16.0
+     ],
+     [
+      700.0,
+      1938.0,
+      16.0
+     ],
+     [
+      700.0,
+      858.0,
+      -0.0
+     ],
+     [
+      166.0,
+      858.0,
+      -0.0
+     ],
+     [
+      166.0,
+      1938.0,
+      -0.0
+     ],
+     [
+      700.0,
+      1938.0,
+      -0.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     166.0,
+     858.0,
+     -0.0
+    ],
+    "max": [
+     700.0,
+     1938.0,
+     16.0
+    ],
+    "size": [
+     534.0,
+     1080.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.5.1.1.1.3",
+   "path": "model.5.1.1.1.3",
+   "name": "ШВ Стяжка уголГ",
+   "contour": [
+    [
+     -467.9999999999996,
+     -300.0
+    ],
+    [
+     -467.99999999999966,
+     50.0
+    ],
+    [
+     1.7763568394002505e-14,
+     -484.0
+    ],
+    [
+     -3.552713678800501e-15,
+     50.0
+    ],
+    [
+     -283.9999999999999,
+     -484.0
+    ],
+    [
+     -284.0,
+     -299.99999999999955
+    ],
+    [
+     -284.00000000000045,
+     -483.9999999999995
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 468.0000000000001,
+   "height_mm": 534.0,
+   "transform": {
+    "origin": [
+     700.0000004447636,
+     1922.0,
+     15.999999999999998
+    ],
+    "x": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "y": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1000.0,
+      1922.0,
+      484.0
+     ],
+     [
+      650.0,
+      1922.0,
+      484.0
+     ],
+     [
+      1184.0,
+      1922.0,
+      16.0
+     ],
+     [
+      650.0,
+      1922.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1922.0,
+      300.0
+     ],
+     [
+      1000.0,
+      1922.0,
+      300.0
+     ],
+     [
+      1184.0,
+      1922.0,
+      300.0
+     ],
+     [
+      1000.0,
+      1938.0,
+      484.0
+     ],
+     [
+      650.0,
+      1938.0,
+      484.0
+     ],
+     [
+      1184.0,
+      1938.0,
+      16.0
+     ],
+     [
+      650.0,
+      1938.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1938.0,
+      300.0
+     ],
+     [
+      1000.0,
+      1938.0,
+      300.0
+     ],
+     [
+      1184.0,
+      1938.0,
+      300.0
+     ]
+    ],
+    "faces": [
+     [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     [
+      0,
+      1,
+      8,
+      7
+     ],
+     [
+      1,
+      2,
+      9,
+      8
+     ],
+     [
+      2,
+      3,
+      10,
+      9
+     ],
+     [
+      3,
+      4,
+      11,
+      10
+     ],
+     [
+      4,
+      5,
+      12,
+      11
+     ],
+     [
+      5,
+      6,
+      13,
+      12
+     ],
+     [
+      6,
+      0,
+      7,
+      13
+     ]
+    ],
+    "vertices_count": 14,
+    "faces_count": 9
+   },
+   "bounds_mm": {
+    "min": [
+     650.0,
+     1922.0,
+     16.0
+    ],
+    "max": [
+     1184.0,
+     1938.0,
+     484.0
+    ],
+    "size": [
+     534.0,
+     16.0,
+     468.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.5.1.1.1.4",
+   "path": "model.5.1.1.1.4",
+   "name": "ШВ Стяжка уголГ",
+   "contour": [
+    [
+     467.9999999999996,
+     -300.0
+    ],
+    [
+     467.99999999999966,
+     50.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     -8.526512829121201e-14,
+     -484.0000000000001
+    ],
+    [
+     284.0,
+     -483.9999999999999
+    ],
+    [
+     284.0000000000004,
+     -299.9999999999998
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 468.00000000000057,
+   "height_mm": 534.0000000000001,
+   "transform": {
+    "origin": [
+     700.0000004447637,
+     874.0,
+     15.999999999999979
+    ],
+    "x": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "y": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1000.0,
+      874.0,
+      484.0
+     ],
+     [
+      650.0,
+      874.0,
+      484.0
+     ],
+     [
+      650.0,
+      874.0,
+      16.0
+     ],
+     [
+      1184.0,
+      874.0,
+      16.0
+     ],
+     [
+      1184.0,
+      874.0,
+      300.0
+     ],
+     [
+      1000.0,
+      874.0,
+      300.0
+     ],
+     [
+      1000.0,
+      858.0,
+      484.0
+     ],
+     [
+      650.0,
+      858.0,
+      484.0
+     ],
+     [
+      650.0,
+      858.0,
+      16.0
+     ],
+     [
+      1184.0,
+      858.0,
+      16.0
+     ],
+     [
+      1184.0,
+      858.0,
+      300.0
+     ],
+     [
+      1000.0,
+      858.0,
+      300.0
+     ]
+    ],
+    "faces": [
+     [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     [
+      0,
+      1,
+      7,
+      6
+     ],
+     [
+      1,
+      2,
+      8,
+      7
+     ],
+     [
+      2,
+      3,
+      9,
+      8
+     ],
+     [
+      3,
+      4,
+      10,
+      9
+     ],
+     [
+      4,
+      5,
+      11,
+      10
+     ],
+     [
+      5,
+      0,
+      6,
+      11
+     ]
+    ],
+    "vertices_count": 12,
+    "faces_count": 8
+   },
+   "bounds_mm": {
+    "min": [
+     650.0,
+     858.0,
+     16.0
+    ],
+    "max": [
+     1184.0,
+     874.0,
+     484.0
+    ],
+    "size": [
+     534.0,
+     16.0,
+     468.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.5.1.1.1.5",
+   "path": "model.5.1.1.1.5",
+   "name": "ШВ Стяжка уголГ",
+   "contour": [
+    [
+     -12.00000000000017,
+     34.00000000000033
+    ],
+    [
+     -12.00000000000017,
+     -479.99999999999955
+    ],
+    [
+     -12.00000000000017,
+     34.00000000000033
+    ],
+    [
+     -276.0000000000002,
+     -479.99999999999955
+    ],
+    [
+     -480.0,
+     34.00000000000021
+    ],
+    [
+     -275.9999999999998,
+     -276.0
+    ],
+    [
+     -480.00000000000006,
+     -276.00000000000034
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 467.9999999999999,
+   "height_mm": 514.0000000000007,
+   "transform": {
+    "origin": [
+     704.0000004447638,
+     1390.0000000000002,
+     3.9999999999997726
+    ],
+    "x": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "y": [
+     -1.0,
+     0.0,
+     4.440892098500626e-16
+    ],
+    "z": [
+     0.0,
+     1.0,
+     -4.440892098500626e-16
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      670.0,
+      1390.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1390.0,
+      16.0
+     ],
+     [
+      670.0,
+      1390.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1390.0,
+      280.0
+     ],
+     [
+      670.0,
+      1390.0,
+      484.0
+     ],
+     [
+      980.0,
+      1390.0,
+      280.0
+     ],
+     [
+      980.0,
+      1390.0,
+      484.0
+     ],
+     [
+      670.0,
+      1406.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1406.0,
+      16.0
+     ],
+     [
+      670.0,
+      1406.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1406.0,
+      280.0
+     ],
+     [
+      670.0,
+      1406.0,
+      484.0
+     ],
+     [
+      980.0,
+      1406.0,
+      280.0
+     ],
+     [
+      980.0,
+      1406.0,
+      484.0
+     ]
+    ],
+    "faces": [
+     [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     [
+      0,
+      1,
+      8,
+      7
+     ],
+     [
+      1,
+      2,
+      9,
+      8
+     ],
+     [
+      2,
+      3,
+      10,
+      9
+     ],
+     [
+      3,
+      4,
+      11,
+      10
+     ],
+     [
+      4,
+      5,
+      12,
+      11
+     ],
+     [
+      5,
+      6,
+      13,
+      12
+     ],
+     [
+      6,
+      0,
+      7,
+      13
+     ]
+    ],
+    "vertices_count": 14,
+    "faces_count": 9
+   },
+   "bounds_mm": {
+    "min": [
+     670.0,
+     1390.0,
+     16.0
+    ],
+    "max": [
+     1184.0,
+     1406.0,
+     484.0
+    ],
+    "size": [
+     514.0,
+     16.0,
+     468.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.5.1.1.1.6",
+   "path": "model.5.1.1.1.6",
+   "name": "ШВ Стяжка уголГ",
+   "contour": [
+    [
+     -12.00000000000017,
+     34.00000000000021
+    ],
+    [
+     -12.00000000000017,
+     -479.99999999999955
+    ],
+    [
+     -12.00000000000017,
+     34.00000000000021
+    ],
+    [
+     -276.0000000000002,
+     -479.99999999999955
+    ],
+    [
+     -480.0,
+     34.0000000000001
+    ],
+    [
+     -275.9999999999997,
+     -276.0
+    ],
+    [
+     -275.9999999999998,
+     -479.9999999999995
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 467.99999999999983,
+   "height_mm": 513.9999999999998,
+   "transform": {
+    "origin": [
+     704.0000004447639,
+     1656.0000000000005,
+     3.9999999999997726
+    ],
+    "x": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "y": [
+     -1.0,
+     0.0,
+     4.440892098500626e-16
+    ],
+    "z": [
+     0.0,
+     1.0,
+     -4.440892098500626e-16
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      670.0,
+      1656.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1656.0,
+      16.0
+     ],
+     [
+      670.0,
+      1656.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1656.0,
+      280.0
+     ],
+     [
+      670.0,
+      1656.0,
+      484.0
+     ],
+     [
+      980.0,
+      1656.0,
+      280.0
+     ],
+     [
+      1184.0,
+      1656.0,
+      280.0
+     ],
+     [
+      670.0,
+      1672.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1672.0,
+      16.0
+     ],
+     [
+      670.0,
+      1672.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1672.0,
+      280.0
+     ],
+     [
+      670.0,
+      1672.0,
+      484.0
+     ],
+     [
+      980.0,
+      1672.0,
+      280.0
+     ],
+     [
+      1184.0,
+      1672.0,
+      280.0
+     ]
+    ],
+    "faces": [
+     [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     [
+      0,
+      1,
+      8,
+      7
+     ],
+     [
+      1,
+      2,
+      9,
+      8
+     ],
+     [
+      2,
+      3,
+      10,
+      9
+     ],
+     [
+      3,
+      4,
+      11,
+      10
+     ],
+     [
+      4,
+      5,
+      12,
+      11
+     ],
+     [
+      5,
+      6,
+      13,
+      12
+     ],
+     [
+      6,
+      0,
+      7,
+      13
+     ]
+    ],
+    "vertices_count": 14,
+    "faces_count": 9
+   },
+   "bounds_mm": {
+    "min": [
+     670.0,
+     1656.0,
+     16.0
+    ],
+    "max": [
+     1184.0,
+     1672.0,
+     484.0
+    ],
+    "size": [
+     514.0,
+     16.0,
+     468.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.5.1.1.1.7",
+   "path": "model.5.1.1.1.7",
+   "name": "ШВ Стяжка уголГ",
+   "contour": [
+    [
+     -12.00000000000017,
+     34.00000000000021
+    ],
+    [
+     -12.00000000000017,
+     -479.99999999999955
+    ],
+    [
+     -12.00000000000017,
+     34.00000000000021
+    ],
+    [
+     -276.0000000000002,
+     -479.99999999999955
+    ],
+    [
+     -480.0,
+     34.0000000000001
+    ],
+    [
+     -275.99999999999994,
+     -275.99999999999216
+    ],
+    [
+     -275.9999999999999,
+     -479.9999999999994
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 468.0,
+   "height_mm": 513.9999999999998,
+   "transform": {
+    "origin": [
+     704.0000004447639,
+     1124.0000000000002,
+     3.9999999999997726
+    ],
+    "x": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "y": [
+     -1.0,
+     0.0,
+     4.440892098500626e-16
+    ],
+    "z": [
+     0.0,
+     1.0,
+     -4.440892098500626e-16
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДСП 16мм / LDSP/16",
+    "price_material": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "price_item_id": 302,
+    "material_source": "tier_material"
+   },
+   "color_rgb": [
+    0.517,
+    0.625,
+    0.413
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      670.0,
+      1124.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1124.0,
+      16.0
+     ],
+     [
+      670.0,
+      1124.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1124.0,
+      280.0
+     ],
+     [
+      670.0,
+      1124.0,
+      484.0
+     ],
+     [
+      980.0,
+      1124.0,
+      280.0
+     ],
+     [
+      1184.0,
+      1124.0,
+      280.0
+     ],
+     [
+      670.0,
+      1140.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1140.0,
+      16.0
+     ],
+     [
+      670.0,
+      1140.0,
+      16.0
+     ],
+     [
+      1184.0,
+      1140.0,
+      280.0
+     ],
+     [
+      670.0,
+      1140.0,
+      484.0
+     ],
+     [
+      980.0,
+      1140.0,
+      280.0
+     ],
+     [
+      1184.0,
+      1140.0,
+      280.0
+     ]
+    ],
+    "faces": [
+     [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     [
+      0,
+      1,
+      8,
+      7
+     ],
+     [
+      1,
+      2,
+      9,
+      8
+     ],
+     [
+      2,
+      3,
+      10,
+      9
+     ],
+     [
+      3,
+      4,
+      11,
+      10
+     ],
+     [
+      4,
+      5,
+      12,
+      11
+     ],
+     [
+      5,
+      6,
+      13,
+      12
+     ],
+     [
+      6,
+      0,
+      7,
+      13
+     ]
+    ],
+    "vertices_count": 14,
+    "faces_count": 9
+   },
+   "bounds_mm": {
+    "min": [
+     670.0,
+     1124.0,
+     16.0
+    ],
+    "max": [
+     1184.0,
+     1140.0,
+     484.0
+    ],
+    "size": [
+     514.0,
+     16.0,
+     468.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.5.1.1.1.8",
+   "path": "model.5.1.1.1.8",
+   "name": "ШВ Стенка",
+   "contour": [
+    [
+     2.0,
+     7.0
+    ],
+    [
+     -479.99999999999966,
+     7.0
+    ],
+    [
+     -479.9999999999998,
+     1069.0
+    ],
+    [
+     1.9999999999999265,
+     1069.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 4.0,
+   "width_mm": 481.9999999999998,
+   "height_mm": 1062.0,
+   "transform": {
+    "origin": [
+     666.0000004447637,
+     860.0,
+     10.999999999999963
+    ],
+    "x": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "ЛДВП 04мм / LDVP/04",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.33,
+    0.65,
+    0.689
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      666.0,
+      867.0,
+      9.0
+     ],
+     [
+      666.0,
+      867.0,
+      491.0
+     ],
+     [
+      666.0,
+      1929.0,
+      491.0
+     ],
+     [
+      666.0,
+      1929.0,
+      9.0
+     ],
+     [
+      670.0,
+      867.0,
+      9.0
+     ],
+     [
+      670.0,
+      867.0,
+      491.0
+     ],
+     [
+      670.0,
+      1929.0,
+      491.0
+     ],
+     [
+      670.0,
+      1929.0,
+      9.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     666.0,
+     867.0,
+     9.0
+    ],
+    "max": [
+     670.0,
+     1929.0,
+     491.0
+    ],
+    "size": [
+     4.0,
+     1062.0,
+     482.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.5.1.2.1.0.0.0.1.1",
+   "path": "model.5.1.2.1.0.0.0.1.1",
+   "name": "ШВ Дверь лв",
+   "contour": [
+    [
+     -5.878110498347411e-14,
+     857.0
+    ],
+    [
+     0.0,
+     -220.0
+    ],
+    [
+     180.0000202967307,
+     -219.99999999999997
+    ],
+    [
+     180.00002029673067,
+     857.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 180.00002029673075,
+   "height_mm": 1077.0,
+   "transform": {
+    "origin": [
+     1018.4999797032549,
+     1079.5,
+     300.0000000000001
+    ],
+    "x": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      1018.5,
+      1936.5,
+      300.0
+     ],
+     [
+      1018.5,
+      859.5,
+      300.0
+     ],
+     [
+      1198.5,
+      859.5,
+      300.0
+     ],
+     [
+      1198.5,
+      1936.5,
+      300.0
+     ],
+     [
+      1018.5,
+      1936.5,
+      316.0
+     ],
+     [
+      1018.5,
+      859.5,
+      316.0
+     ],
+     [
+      1198.5,
+      859.5,
+      316.0
+     ],
+     [
+      1198.5,
+      1936.5,
+      316.0
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     1018.5,
+     859.5,
+     300.0
+    ],
+    "max": [
+     1198.5,
+     1936.5,
+     316.0
+    ],
+    "size": [
+     180.0,
+     1077.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "panel-model.5.1.2.1.0.1.1.1",
+   "path": "model.5.1.2.1.0.1.1.1",
+   "name": "ШВ Дверь лв",
+   "contour": [
+    [
+     5.878110498347411e-14,
+     857.0
+    ],
+    [
+     0.0,
+     -220.0
+    ],
+    [
+     180.00002029673047,
+     -219.99999999999997
+    ],
+    [
+     180.0000202967306,
+     857.0
+    ]
+   ],
+   "contour_source": "api_contour_points",
+   "thickness_mm": 16.0,
+   "width_mm": 180.0000202967306,
+   "height_mm": 1077.0,
+   "transform": {
+    "origin": [
+     950.0,
+     1079.5,
+     498.4999999999998
+    ],
+    "x": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "y": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "z": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "orientation_source": "api_ToGlobal",
+    "orientation_confidence": "verified_by_cad_api"
+   },
+   "material": {
+    "cad_material": "Фасад 16мм / F/16",
+    "price_material": null,
+    "article": null,
+    "price_item_id": null,
+    "material_source": null
+   },
+   "color_rgb": [
+    0.723,
+    0.391,
+    0.434
+   ],
+   "mesh": {
+    "vertices": [
+     [
+      950.0,
+      1936.5,
+      498.5
+     ],
+     [
+      950.0,
+      859.5,
+      498.5
+     ],
+     [
+      950.0,
+      859.5,
+      318.5
+     ],
+     [
+      950.0,
+      1936.5,
+      318.5
+     ],
+     [
+      966.0,
+      1936.5,
+      498.5
+     ],
+     [
+      966.0,
+      859.5,
+      498.5
+     ],
+     [
+      966.0,
+      859.5,
+      318.5
+     ],
+     [
+      966.0,
+      1936.5,
+      318.5
+     ]
+    ],
+    "faces": [
+     [
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      7
+     ]
+    ],
+    "vertices_count": 8,
+    "faces_count": 6
+   },
+   "bounds_mm": {
+    "min": [
+     950.0,
+     859.5,
+     318.5
+    ],
+    "max": [
+     966.0,
+     1936.5,
+     498.5
+    ],
+    "size": [
+     16.0,
+     1077.0,
+     180.0
+    ]
+   }
+  }
+ ],
+ "factory_systems": [
+  {
+   "path": "model.2.1.3.7.1.1.0",
+   "name": "Короб ящика х500",
+   "nominal_width_mm": 500,
+   "height_mm": null,
+   "resizable": false,
+   "reason": "factory system: select by standard width, never stretch"
+  }
+ ],
+ "profiles": [
+  {
+   "path": "model.3.1.7.1.0.0",
+   "name": "Профиль1",
+   "material": "Хром"
+  },
+  {
+   "path": "model.3.1.7.1.0.1",
+   "name": "Панель",
+   "material": "Чёрный"
+  },
+  {
+   "path": "model.3.1.7.1.1.0.0.0",
+   "name": "Панель",
+   "material": "Хром"
+  },
+  {
+   "path": "model.3.1.7.1.1.0.0.1",
+   "name": "Панель",
+   "material": "Чёрный"
+  },
+  {
+   "path": "model.3.1.7.1.1.0.1",
+   "name": "Панель",
+   "material": "Хром"
+  },
+  {
+   "path": "model.3.1.7.1.1.1",
+   "name": "Панель",
+   "material": "Хром"
+  },
+  {
+   "path": "model.3.1.7.1.2",
+   "name": "Панель",
+   "material": "Хром"
+  },
+  {
+   "path": "model.3.1.7.1.3",
+   "name": "Панель",
+   "material": "Хром"
+  },
+  {
+   "path": "model.3.1.7.1.4",
+   "name": "Панель",
+   "material": "Хром"
+  },
+  {
+   "path": "model.3.1.7.1.5",
+   "name": "Панель",
+   "material": "Хром"
+  },
+  {
+   "path": "model.3.1.7.1.6",
+   "name": "Панель",
+   "material": "Чёрный"
+  },
+  {
+   "path": "model.3.1.7.1.7",
+   "name": "Панель",
+   "material": "Хром"
+  },
+  {
+   "path": "model.3.1.7.1.8",
+   "name": "Панель",
+   "material": "Хром"
+  },
+  {
+   "path": "model.3.1.7.1.9",
+   "name": "Панель",
+   "material": "Хром"
+  },
+  {
+   "path": "model.3.1.7.1.10",
+   "name": "Панель",
+   "material": "Хром"
+  }
+ ],
+ "skipped": [],
+ "summary": {
+  "panels": 56,
+  "factory_systems": 1,
+  "profiles": 15,
+  "skipped": 0,
+  "orientation_sources": {
+   "api_ToGlobal": 56
+  },
+  "contour_sources": {
+   "api_contour_points": 55,
+   "rectangle_from_contour_sides": 1
+  }
+ }
+}

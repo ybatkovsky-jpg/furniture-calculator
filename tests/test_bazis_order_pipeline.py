@@ -75,7 +75,8 @@ def test_snapshot_has_five_hashes_and_is_not_overwritten(tmp_path):
         tree(), "standard", catalog=_catalog(), policy=_policy(), job_id="t"
     )
     assert set(snapshot["hashes"]) == {
-        "construction", "spec", "price", "policy", "visualization"
+        "construction", "spec", "price", "policy", "visualization",
+        "parameters",
     }
     assert all(len(value) == 64 for value in snapshot["hashes"].values())
     path = write_snapshot(snapshot, tmp_path)
@@ -86,6 +87,29 @@ def test_snapshot_has_five_hashes_and_is_not_overwritten(tmp_path):
     tampered["spec"]["products"][0]["panels"][0]["material"] = "подмена"
     with pytest.raises(ValueError, match="изменён"):
         verify_snapshot(tampered)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("tier", "comfort"),
+        ("job_id", "другой-заказ"),
+        ("selections", {}),
+        ("hardware_counts", {"hinges": 99, "handles": 99}),
+        ("schema_version", "bazis-order-snapshot-0.0"),
+        ("production_verified", True),
+    ],
+)
+def test_snapshot_protects_calculation_parameters(field, value):
+    snapshot = build_snapshot(
+        tree(), "standard", catalog=_catalog(), policy=_policy(), job_id="t"
+    )
+    tampered = deepcopy(snapshot)
+    tampered[field] = value
+    with pytest.raises(ValueError, match="изменён"):
+        verify_snapshot(tampered)
+    with pytest.raises(ValueError, match="изменён"):
+        estimate_from_snapshot(tampered)
 
 
 def test_estimate_from_snapshot_does_not_reselect_materials(monkeypatch):

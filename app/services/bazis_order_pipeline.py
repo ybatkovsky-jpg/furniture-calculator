@@ -10,8 +10,10 @@
 
 Снимок комплектации неизменяем: после записи файл не перезаписывается, а
 пять доменных блоков (конструкция, спецификация, прайс, политика,
-визуализация) защищены SHA-256. Расчёт из снимка использует только
-зафиксированные выборы и не обращается к БД/каталогу заново.
+визуализация) и все параметры расчёта (комплектация, job_id, selections,
+hardware_counts и версия схемы) защищены SHA-256. Расчёт из снимка
+использует только зафиксированные выборы и не обращается к БД/каталогу
+заново.
 """
 
 from __future__ import annotations
@@ -43,7 +45,7 @@ from app.services.variant_catalog import (
     load_catalog,
 )
 
-SCHEMA_VERSION = "bazis-order-snapshot-1.0"
+SCHEMA_VERSION = "bazis-order-snapshot-1.1"
 
 
 def canonical_json(value: Any) -> str:
@@ -170,7 +172,26 @@ def build_snapshot(
         "snapshot_id": sha256_json(hashes),
         "production_verified": False,
     }
+    # Параметры расчёта лежат вне доменных блоков, но влияют на результат:
+    # подмена tier/selections/hardware_counts не должна обходить проверку.
+    hashes["parameters"] = sha256_json(_calculation_parameters(snapshot))
+    snapshot["snapshot_id"] = sha256_json(hashes)
     return snapshot
+
+
+_PARAMETER_FIELDS = (
+    "schema_version",
+    "tier",
+    "job_id",
+    "selections",
+    "hardware_counts",
+    "production_verified",
+)
+
+
+def _calculation_parameters(snapshot: dict) -> dict:
+    """Все внеблочные параметры, от которых зависит расчёт снимка."""
+    return {field: deepcopy(snapshot.get(field)) for field in _PARAMETER_FIELDS}
 
 
 def compute_snapshot_hashes(snapshot: dict) -> tuple[dict[str, str], str]:
@@ -180,6 +201,7 @@ def compute_snapshot_hashes(snapshot: dict) -> tuple[dict[str, str], str]:
         "price": sha256_json(snapshot["price"]),
         "policy": sha256_json(snapshot["policy"]),
         "visualization": sha256_json(snapshot["visualization"]),
+        "parameters": sha256_json(_calculation_parameters(snapshot)),
     }
     return hashes, sha256_json(hashes)
 

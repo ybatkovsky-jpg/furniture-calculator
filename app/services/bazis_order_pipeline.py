@@ -289,7 +289,10 @@ def _article_maps(snapshot: dict, estimate: dict) -> dict:
     for obj in tree.get("objects") or []:
         material = obj.get("variant_material")
         if isinstance(material, dict):
-            role = panel_role(str(obj.get("material") or "")) or "material"
+            role = panel_role(
+                str(obj.get("material") or ""), obj.get("thickness"),
+                str(obj.get("name") or ""),
+            ) or "material"
             add(cad, role, material.get("article"))
         hardware = obj.get("variant_hardware")
         if isinstance(hardware, dict):
@@ -311,7 +314,10 @@ def _article_maps(snapshot: dict, estimate: dict) -> dict:
     geometry = snapshot["visualization"]["geometry"]
     for panel in geometry.get("panels") or []:
         material = panel.get("material") or {}
-        role = panel_role(str(material.get("cad_material") or "")) or "material"
+        role = panel_role(
+            str(material.get("cad_material") or ""), panel.get("thickness_mm"),
+            str(panel.get("name") or ""),
+        ) or "material"
         add(render, role, material.get("article"))
         for edge in panel.get("edges") or []:
             add(render, "edge", edge.get("article"))
@@ -573,7 +579,10 @@ def part_crosswalk(snapshot: dict, estimate: dict) -> dict:
             h = float(obj.get("h"))
             thickness = float(obj.get("thickness"))
             quantity = 1
-            role = panel_role(str(obj.get("material") or "")) or "material"
+            role = panel_role(
+                str(obj.get("material") or ""), obj.get("thickness"),
+                str(obj.get("name") or ""),
+            ) or "material"
             cad = {
                 "id": path, "article": material.get("article"),
                 "price_item_id": material.get("item_id"),

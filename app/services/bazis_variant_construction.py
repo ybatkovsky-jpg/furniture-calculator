@@ -147,7 +147,10 @@ def _facade_gaps(tree: dict, tolerance: float = 20.0) -> list[dict]:
     """Зазоры между соседними фасадами в одной плоскости (по текущей модели)."""
     objects = [
         obj for obj in tree.get("objects") or []
-        if panel_role(str(obj.get("material") or "")) == "facades"
+        if panel_role(
+            str(obj.get("material") or ""), obj.get("thickness"),
+            str(obj.get("name") or ""),
+        ) == "facades"
         and obj.get("bounds_mm")
         and "цокол" not in str(obj.get("name") or "").casefold()
     ]
@@ -264,7 +267,10 @@ def build_variant_tree(
     for obj in variant.get("objects") or []:
         if obj.get("w") is None or obj.get("h") is None or obj.get("thickness") is None:
             continue
-        role = panel_role(str(obj.get("material") or ""))
+        role = panel_role(
+            str(obj.get("material") or ""), obj.get("thickness"),
+            str(obj.get("name") or ""),
+        )
         if role == "facades" and facade_entry is not None:
             if facade_thickness is not None and abs(float(facade_thickness) - float(obj["thickness"])) > 0.01:
                 old_thickness = float(obj["thickness"])

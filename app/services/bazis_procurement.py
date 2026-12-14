@@ -130,7 +130,7 @@ async def load_catalog():
     return list(items.values()), matches
 
 
-def _price_ref(source, units, items, matches):
+def _price_ref(source, units, items, matches, preferred_id=None):
     """Exact identity or an existing confirmed mapping; no fuzzy first hit."""
     label = _norm(source)
     if not label:
@@ -147,6 +147,14 @@ def _price_ref(source, units, items, matches):
                       for key in ('name', 'sku', 'manufacturer_sku', 'supplier_sku', 'internal_id'))]
     # Ambiguity is checked BEFORE price availability: a disabled/zero-priced
     # alternative must not silently change the chosen material or vendor.
+    if len(candidates) != 1:
+        if preferred_id is not None:
+            preferred = [
+                item for item in candidates
+                if item.get('id') == preferred_id
+            ]
+            if len(preferred) == 1:
+                candidates = preferred
     if len(candidates) != 1:
         if candidates:
             return None, 'ambiguous_price_item'
@@ -377,7 +385,10 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
             ref = str(panel.get('source_path') or panel.get('source_index')
                       or panel.get('name') or '')
             w, h, t, q = (_decimal(panel.get(k)) for k in ('length_mm', 'width_mm', 'thickness_mm', 'quantity'))
-            item, error = _price_ref(source, {'лист', 'м²'}, items, matches)
+            item, error = _price_ref(
+                source, {'лист', 'м²'}, items, matches,
+                preferred_id=panel.get('price_item_id'),
+            )
             item_thickness = _decimal(item.get('thickness_mm')) if item else None
             thickness_assumed = (
                 item is not None and item_thickness is None
@@ -434,7 +445,10 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
                 source_e = edge.get('name')
                 e_ref = f'{ref}:edge:{edge.get("side")}'
                 length, width, thickness = (_decimal(edge.get(k)) for k in ('length_mm', 'width_mm', 'thickness_mm'))
-                item_e, error_e = _price_ref(source_e, {'м'}, items, matches)
+                item_e, error_e = _price_ref(
+                    source_e, {'м'}, items, matches,
+                    preferred_id=edge.get('price_item_id'),
+                )
                 if error_e:
                     issue(source_e, error_e, [e_ref])
                     continue
@@ -461,7 +475,10 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
                       quantity=str(q) if q is not None else None, unit=unit or None,
                       quantity_basis=hardware.get('quantity_basis'))
                 continue
-            item, error = _price_ref(source, {unit}, items, matches)
+            item, error = _price_ref(
+                source, {unit}, items, matches,
+                preferred_id=hardware.get('price_item_id'),
+            )
             if error:
                 issue(source, error, [])
             elif q != q.to_integral_value():

@@ -1,0 +1,918 @@
+{
+ "schema_version": "real-kitchen-02-pro100-details-1.0",
+ "project": "REAL-KITCHEN-02",
+ "source": {
+  "file": "PRO100 details.txt",
+  "sha256": "844be74fe90610ce4a457d3a839a1a63ec66f13bcfa2e1cf96cfb06570116817",
+  "total_rows": 114,
+  "note": "Обезличенная деталировка; клиентские данные не включены."
+ },
+ "selection": {
+  "rule": "материал начинается с Цвета или ЛДСП; строки Стоевая исключены (не входили в утверждённый реестр 168 деталей)",
+  "furniture_rows": 89,
+  "furniture_units": 178,
+  "registry_rows": 81,
+  "registry_units": 168
+ },
+ "rows": [
+  {
+   "row_id": "PRO100-001",
+   "source_line": 15,
+   "name": "",
+   "width_mm": 2059,
+   "height_mm": 79,
+   "thickness_mm": 14,
+   "quantity": 1,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-002",
+   "source_line": 16,
+   "name": "",
+   "width_mm": 520,
+   "height_mm": 70,
+   "thickness_mm": 14,
+   "quantity": 3,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-003",
+   "source_line": 17,
+   "name": "",
+   "width_mm": 2059,
+   "height_mm": 77,
+   "thickness_mm": 14,
+   "quantity": 1,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-004",
+   "source_line": 18,
+   "name": "",
+   "width_mm": 1162,
+   "height_mm": 520,
+   "thickness_mm": 5,
+   "quantity": 1,
+   "material": "Цвета\\Белый 2"
+  },
+  {
+   "row_id": "PRO100-005",
+   "source_line": 19,
+   "name": "",
+   "width_mm": 687,
+   "height_mm": 520,
+   "thickness_mm": 5,
+   "quantity": 1,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-006",
+   "source_line": 20,
+   "name": "",
+   "width_mm": 40,
+   "height_mm": 702,
+   "thickness_mm": 8,
+   "quantity": 1,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-007",
+   "source_line": 21,
+   "name": "",
+   "width_mm": 25,
+   "height_mm": 2059,
+   "thickness_mm": 8,
+   "quantity": 2,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-008",
+   "source_line": 22,
+   "name": "",
+   "width_mm": 16,
+   "height_mm": 699,
+   "thickness_mm": 8,
+   "quantity": 1,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-009",
+   "source_line": 23,
+   "name": "",
+   "width_mm": 2059,
+   "height_mm": 78,
+   "thickness_mm": 14,
+   "quantity": 1,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-010",
+   "source_line": 24,
+   "name": "",
+   "width_mm": 515,
+   "height_mm": 70,
+   "thickness_mm": 14,
+   "quantity": 3,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-011",
+   "source_line": 25,
+   "name": "",
+   "width_mm": 2059,
+   "height_mm": 76,
+   "thickness_mm": 14,
+   "quantity": 1,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-012",
+   "source_line": 26,
+   "name": "",
+   "width_mm": 1162,
+   "height_mm": 515,
+   "thickness_mm": 5,
+   "quantity": 1,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-013",
+   "source_line": 27,
+   "name": "",
+   "width_mm": 687,
+   "height_mm": 515,
+   "thickness_mm": 5,
+   "quantity": 1,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-014",
+   "source_line": 28,
+   "name": "",
+   "width_mm": 40,
+   "height_mm": 695,
+   "thickness_mm": 8,
+   "quantity": 1,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-015",
+   "source_line": 29,
+   "name": "",
+   "width_mm": 16,
+   "height_mm": 694,
+   "thickness_mm": 8,
+   "quantity": 1,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-016",
+   "source_line": 32,
+   "name": "",
+   "width_mm": 14,
+   "height_mm": 495,
+   "thickness_mm": 10,
+   "quantity": 4,
+   "material": "Цвета\\Черный 2"
+  },
+  {
+   "row_id": "PRO100-017",
+   "source_line": 33,
+   "name": "",
+   "width_mm": 959,
+   "height_mm": 17,
+   "thickness_mm": 10,
+   "quantity": 4,
+   "material": "Цвета\\Черный 2"
+  },
+  {
+   "row_id": "PRO100-018",
+   "source_line": 34,
+   "name": "",
+   "width_mm": 987,
+   "height_mm": 495,
+   "thickness_mm": 6,
+   "quantity": 2,
+   "material": "Цвета\\Белый"
+  },
+  {
+   "row_id": "PRO100-019",
+   "source_line": 35,
+   "name": "",
+   "width_mm": 770,
+   "height_mm": 990,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-020",
+   "source_line": 36,
+   "name": "",
+   "width_mm": 958,
+   "height_mm": 990,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-021",
+   "source_line": 43,
+   "name": "80.G13.AL707 (профиль с 2-м закруглением)",
+   "width_mm": 73,
+   "height_mm": 26,
+   "thickness_mm": 600,
+   "quantity": 2,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-022",
+   "source_line": 44,
+   "name": "80.G13.AL707 (профиль с 2-м закруглением)",
+   "width_mm": 73,
+   "height_mm": 26,
+   "thickness_mm": 568,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-023",
+   "source_line": 45,
+   "name": "Tandem_бок_фрезеровка",
+   "width_mm": 526,
+   "height_mm": 230,
+   "thickness_mm": 16,
+   "quantity": 8,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-024",
+   "source_line": 46,
+   "name": "Tandem_дно",
+   "width_mm": 494,
+   "height_mm": 526,
+   "thickness_mm": 16,
+   "quantity": 4,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-025",
+   "source_line": 47,
+   "name": "Tandem_Зад",
+   "width_mm": 526,
+   "height_mm": 217,
+   "thickness_mm": 16,
+   "quantity": 8,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-026",
+   "source_line": 48,
+   "name": "Верх",
+   "width_mm": 540,
+   "height_mm": 598,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-027",
+   "source_line": 49,
+   "name": "Верх",
+   "width_mm": 560,
+   "height_mm": 598,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-028",
+   "source_line": 50,
+   "name": "Верх",
+   "width_mm": 568,
+   "height_mm": 300,
+   "thickness_mm": 16,
+   "quantity": 9,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-029",
+   "source_line": 51,
+   "name": "Верх",
+   "width_mm": 488,
+   "height_mm": 300,
+   "thickness_mm": 16,
+   "quantity": 3,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-030",
+   "source_line": 52,
+   "name": "Верх",
+   "width_mm": 560,
+   "height_mm": 27,
+   "thickness_mm": 16,
+   "quantity": 3,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-031",
+   "source_line": 53,
+   "name": "Верх",
+   "width_mm": 820,
+   "height_mm": 27,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-032",
+   "source_line": 54,
+   "name": "Верх",
+   "width_mm": 468,
+   "height_mm": 300,
+   "thickness_mm": 16,
+   "quantity": 3,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-033",
+   "source_line": 55,
+   "name": "Верх",
+   "width_mm": 577,
+   "height_mm": 568,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-034",
+   "source_line": 56,
+   "name": "ДВП",
+   "width_mm": 780,
+   "height_mm": 600,
+   "thickness_mm": 3,
+   "quantity": 2,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-035",
+   "source_line": 57,
+   "name": "Дно",
+   "width_mm": 577,
+   "height_mm": 600,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-036",
+   "source_line": 58,
+   "name": "Дно",
+   "width_mm": 487,
+   "height_mm": 332,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-037",
+   "source_line": 59,
+   "name": "Дно",
+   "width_mm": 487,
+   "height_mm": 244,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-038",
+   "source_line": 60,
+   "name": "Дно",
+   "width_mm": 990,
+   "height_mm": 172,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-039",
+   "source_line": 61,
+   "name": "ДСП",
+   "width_mm": 764,
+   "height_mm": 558,
+   "thickness_mm": 16,
+   "quantity": 4,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-040",
+   "source_line": 62,
+   "name": "ДСП",
+   "width_mm": 600,
+   "height_mm": 558,
+   "thickness_mm": 16,
+   "quantity": 2,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-041",
+   "source_line": 63,
+   "name": "ДСП",
+   "width_mm": 568,
+   "height_mm": 62,
+   "thickness_mm": 16,
+   "quantity": 2,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-042",
+   "source_line": 64,
+   "name": "ДСП",
+   "width_mm": 568,
+   "height_mm": 150,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-043",
+   "source_line": 65,
+   "name": "ДСП",
+   "width_mm": 764,
+   "height_mm": 560,
+   "thickness_mm": 16,
+   "quantity": 6,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-044",
+   "source_line": 66,
+   "name": "ДСП",
+   "width_mm": 600,
+   "height_mm": 560,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-045",
+   "source_line": 67,
+   "name": "ДСП",
+   "width_mm": 488,
+   "height_mm": 150,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-046",
+   "source_line": 68,
+   "name": "ДСП",
+   "width_mm": 520,
+   "height_mm": 560,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-047",
+   "source_line": 69,
+   "name": "ДСП",
+   "width_mm": 468,
+   "height_mm": 150,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-048",
+   "source_line": 70,
+   "name": "ДСП",
+   "width_mm": 500,
+   "height_mm": 560,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-049",
+   "source_line": 71,
+   "name": "ДСП",
+   "width_mm": 600,
+   "height_mm": 2470,
+   "thickness_mm": 16,
+   "quantity": 2,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-050",
+   "source_line": 72,
+   "name": "Задняя стенка ДВП",
+   "width_mm": 607,
+   "height_mm": 487,
+   "thickness_mm": 3,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-051",
+   "source_line": 73,
+   "name": "Задняя стенка ДВП",
+   "width_mm": 980,
+   "height_mm": 577,
+   "thickness_mm": 3,
+   "quantity": 3,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-052",
+   "source_line": 74,
+   "name": "Задняя стенка ДВП",
+   "width_mm": 980,
+   "height_mm": 497,
+   "thickness_mm": 3,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-053",
+   "source_line": 75,
+   "name": "Задняя стенка ДВП",
+   "width_mm": 980,
+   "height_mm": 477,
+   "thickness_mm": 3,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-054",
+   "source_line": 76,
+   "name": "Задняя стенка ДВП",
+   "width_mm": 2370,
+   "height_mm": 600,
+   "thickness_mm": 3,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-055",
+   "source_line": 78,
+   "name": "Крыша",
+   "width_mm": 990,
+   "height_mm": 182,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-056",
+   "source_line": 79,
+   "name": "МДФ",
+   "width_mm": 597,
+   "height_mm": 357,
+   "thickness_mm": 19,
+   "quantity": 4,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-057",
+   "source_line": 80,
+   "name": "МДФ",
+   "width_mm": 747,
+   "height_mm": 597,
+   "thickness_mm": 19,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-058",
+   "source_line": 81,
+   "name": "МДФ",
+   "width_mm": 747,
+   "height_mm": 517,
+   "thickness_mm": 19,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-059",
+   "source_line": 82,
+   "name": "МДФ",
+   "width_mm": 747,
+   "height_mm": 497,
+   "thickness_mm": 19,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-060",
+   "source_line": 83,
+   "name": "МДФ",
+   "width_mm": 95,
+   "height_mm": 2820,
+   "thickness_mm": 19,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-061",
+   "source_line": 86,
+   "name": "МДФ",
+   "width_mm": 983,
+   "height_mm": 597,
+   "thickness_mm": 19,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-062",
+   "source_line": 87,
+   "name": "МДФ",
+   "width_mm": 357,
+   "height_mm": 597,
+   "thickness_mm": 19,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-063",
+   "source_line": 88,
+   "name": "МДФ",
+   "width_mm": 95,
+   "height_mm": 600,
+   "thickness_mm": 19,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-064",
+   "source_line": 89,
+   "name": "Низ_паз_12",
+   "width_mm": 580,
+   "height_mm": 598,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-065",
+   "source_line": 90,
+   "name": "Низ_паз_12",
+   "width_mm": 568,
+   "height_mm": 300,
+   "thickness_mm": 16,
+   "quantity": 3,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-066",
+   "source_line": 91,
+   "name": "Низ_паз_12",
+   "width_mm": 488,
+   "height_mm": 300,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-067",
+   "source_line": 92,
+   "name": "Низ_паз_12",
+   "width_mm": 15,
+   "height_mm": 446,
+   "thickness_mm": 1,
+   "quantity": 5,
+   "material": "ЛДСП\\Egger\\EGGER\\U 707 ST9"
+  },
+  {
+   "row_id": "PRO100-068",
+   "source_line": 93,
+   "name": "Низ_паз_12",
+   "width_mm": 468,
+   "height_mm": 300,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-069",
+   "source_line": 94,
+   "name": "Полка",
+   "width_mm": 577,
+   "height_mm": 568,
+   "thickness_mm": 16,
+   "quantity": 6,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-070",
+   "source_line": 95,
+   "name": "Профиль GOLA в верхней модуль L-образный, Scilm",
+   "width_mm": 18,
+   "height_mm": 20,
+   "thickness_mm": 568,
+   "quantity": 3,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-071",
+   "source_line": 96,
+   "name": "Профиль GOLA в верхней модуль L-образный, Scilm",
+   "width_mm": 18,
+   "height_mm": 20,
+   "thickness_mm": 488,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-072",
+   "source_line": 97,
+   "name": "Профиль GOLA в верхней модуль L-образный, Scilm",
+   "width_mm": 18,
+   "height_mm": 20,
+   "thickness_mm": 468,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-073",
+   "source_line": 106,
+   "name": "Стойка",
+   "width_mm": 2354,
+   "height_mm": 577,
+   "thickness_mm": 16,
+   "quantity": 2,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-074",
+   "source_line": 107,
+   "name": "Стойка_паз_12",
+   "width_mm": 580,
+   "height_mm": 497,
+   "thickness_mm": 16,
+   "quantity": 2,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-075",
+   "source_line": 108,
+   "name": "Стойка_паз_12",
+   "width_mm": 990,
+   "height_mm": 320,
+   "thickness_mm": 16,
+   "quantity": 10,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-076",
+   "source_line": 109,
+   "name": "Фасад",
+   "width_mm": 494,
+   "height_mm": 627,
+   "thickness_mm": 19,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-077",
+   "source_line": 110,
+   "name": "Фасад",
+   "width_mm": 597,
+   "height_mm": 987,
+   "thickness_mm": 19,
+   "quantity": 3,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-078",
+   "source_line": 111,
+   "name": "Фасад",
+   "width_mm": 517,
+   "height_mm": 987,
+   "thickness_mm": 19,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-079",
+   "source_line": 112,
+   "name": "Фасад",
+   "width_mm": 497,
+   "height_mm": 987,
+   "thickness_mm": 19,
+   "quantity": 1,
+   "material": "Цвета\\NCS\\S2005-R10B"
+  },
+  {
+   "row_id": "PRO100-080",
+   "source_line": 113,
+   "name": "Фасад",
+   "width_mm": 2482,
+   "height_mm": 75,
+   "thickness_mm": 5,
+   "quantity": 1,
+   "material": "Цвета\\Белая глянцевая краска"
+  },
+  {
+   "row_id": "PRO100-081",
+   "source_line": 114,
+   "name": "Фасад",
+   "width_mm": 2482,
+   "height_mm": 58,
+   "thickness_mm": 5,
+   "quantity": 1,
+   "material": "Цвета\\Белая глянцевая краска"
+  }
+ ],
+ "extra_rows": [
+  {
+   "row_id": "PRO100-001",
+   "source_line": 98,
+   "name": "Стоевая",
+   "width_mm": 864,
+   "height_mm": 331,
+   "thickness_mm": 16,
+   "quantity": 2,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-002",
+   "source_line": 99,
+   "name": "Стоевая",
+   "width_mm": 864,
+   "height_mm": 314,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-003",
+   "source_line": 100,
+   "name": "Стоевая",
+   "width_mm": 78,
+   "height_mm": 487,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-004",
+   "source_line": 101,
+   "name": "Стоевая",
+   "width_mm": 77,
+   "height_mm": 487,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-005",
+   "source_line": 102,
+   "name": "Стоевая",
+   "width_mm": 1590,
+   "height_mm": 200,
+   "thickness_mm": 16,
+   "quantity": 2,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-006",
+   "source_line": 103,
+   "name": "Стоевая",
+   "width_mm": 957,
+   "height_mm": 156,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-007",
+   "source_line": 104,
+   "name": "Стоевая",
+   "width_mm": 761,
+   "height_mm": 504,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  },
+  {
+   "row_id": "PRO100-008",
+   "source_line": 105,
+   "name": "Стоевая",
+   "width_mm": 760,
+   "height_mm": 504,
+   "thickness_mm": 16,
+   "quantity": 1,
+   "material": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny"
+  }
+ ],
+ "totals": {
+  "rows": 81,
+  "units": 168,
+  "area_m2": 43.6949,
+  "extra_rows": 8,
+  "extra_units": 10
+ }
+}

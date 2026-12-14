@@ -44,9 +44,45 @@ from app.services.variant_catalog import (
 from app.services.variant_tiers import TIER_BY_KEY
 
 
-def panel_role(material: str) -> str | None:
-    """Роль панели по имени материала БАЗИС (не по цене)."""
+def panel_role(
+    material: str, thickness_mm: float | None = None, name: str = ""
+) -> str | None:
+    """Роль панели по материалу/имени/толщине (не по цене).
+
+    Без толщины сохраняется прежнее эвристическое распознавание по одному
+    материалу. С толщиной «Цвета» из PRO100 разбираются как ЛДСП 15–17 мм,
+    фасады ≥18 мм, а тонкие цветные элементы не притворяются корпусом.
+    """
     text = str(material or "").casefold()
+    folded_name = str(name or "").casefold()
+    if thickness_mm is not None:
+        thickness = float(thickness_mm)
+        if "профиль" in folded_name or folded_name.strip().startswith("80.g"):
+            return None
+        if "задняя" in folded_name or folded_name.strip() == "двп" or "двп" in folded_name:
+            return "hdf"
+        if ("фасад" in folded_name or folded_name.strip() == "мдф") and thickness >= 18:
+            return "facades"
+        if "фасад" in text:
+            return "facades"
+        if "цвета" in text:
+            if thickness >= 18:
+                return "facades"
+            if 15 <= thickness <= 17:
+                return "ldsp"
+            return None
+        if any(token in text for token in ("лдсп", "ldsp", "kronospan", "egger")) \
+                and 15 <= thickness <= 17:
+            return "ldsp"
+        if "столешниц" in text or "искусственный камень" in text:
+            return "countertop"
+        if "хдф" in text or "hdf" in text or "двп" in text:
+            return "hdf"
+        if "фасад" in text and thickness >= 18:
+            return "facades"
+        if "мдф" in text and thickness >= 18:
+            return "facades"
+        return None
     if "фасад" in text:
         return "facades"
     if "столешниц" in text:
@@ -178,7 +214,11 @@ def _facade_thickness(spec: BazisSpec) -> float | None:
         float(panel.get("thickness_mm"))
         for product in spec.products
         for panel in product.get("panels", [])
-        if panel_role(str(panel.get("material") or "")) == "facades"
+        if panel_role(
+            str(panel.get("material") or ""),
+            panel.get("thickness_mm"),
+            str(panel.get("name") or ""),
+        ) == "facades"
         and panel.get("thickness_mm") is not None
     ]
     if not values:
@@ -300,7 +340,10 @@ def _assign_panels(
     for product in copy.products:
         for panel in product.get("panels", []):
             original = str(panel.get("material") or "")
-            role = panel_role(original)
+            role = panel_role(
+                original, panel.get("thickness_mm"),
+                str(panel.get("name") or ""),
+            )
             ref = str(
                 panel.get("source_path") or panel.get("source_index")
                 or panel.get("name") or ""
@@ -579,6 +622,7 @@ def tier_estimate(
     profit_rate: float | None = None,
     selections: dict[str, Any] | None = None,
     policy: Any | None = None,
+    extra_items: list[dict] | None = None,
 ) -> dict[str, Any]:
     """Закупка + каноническая смета + финансовые блоки одной комплектации."""
     catalog = catalog if catalog is not None else load_catalog(db_path)
@@ -599,7 +643,7 @@ def tier_estimate(
     drawer_entry = selections["drawers"].entry
     procurement = build_procurement(
         priced_spec,
-        panel_items + hardware_items,
+        panel_items + hardware_items + list(extra_items or []),
         [],
         drawer_candidates=(
             [_catalog_item(drawer_entry, "drawers")] if drawer_entry is not None else []

@@ -166,3 +166,13 @@ def test_components_sum_to_purchase() -> None:
                         hardware_counts={"hinges": 2, "handles": 1})
     total = sum(row["components"].values())
     assert abs(total - float(row["procurement"]["known_purchase_cost_rub"])) <= 0.05
+
+def test_35_percent_override_is_not_approved_policy() -> None:
+    row = tier_estimate(spec(), tier_key="base", catalog=catalog(),
+                        hardware_counts={"hinges": 2, "handles": 1},
+                        profit_rate=0.35)
+    assert row["policy"]["profit_rate"] == 0.35
+    assert row["policy"]["status"] == "scenario"
+    assert row["policy"]["compliance_issues"]
+    assert row["diagnostic_only"] is True
+    assert row["estimate"].can_approve is False

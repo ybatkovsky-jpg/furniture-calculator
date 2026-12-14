@@ -29,6 +29,8 @@ def main() -> None:
                         help="tiers.json: перенести в JSON материалы и артикулы прайса")
     parser.add_argument("--tier", default=None,
                         help="ключ комплектации (base/standard/comfort); по умолчанию первая")
+    parser.add_argument("--layout", choices=("kitchen",), default=None,
+                        help="применить корректную компоновку кухни")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     tree = json.loads(args.tree.read_text(encoding="utf-8"))
@@ -40,7 +42,7 @@ def main() -> None:
             if args.tier else (rows[0] if rows else None)
         )
         prices_meta = {"assignments": row.get("assignments") or []} if row else None
-    payload = build_blender_geometry(tree, prices_meta=prices_meta)
+    payload = build_blender_geometry(tree, prices_meta=prices_meta, layout=args.layout)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(payload["summary"], ensure_ascii=False, indent=1))

@@ -40,12 +40,11 @@ MODULE_FILES = {
     "tall": "stage2_width_plus_tall.b3d",
     "corner": "stage2_width_plus_corner.b3d",
 }
+from app.services.bazis_kitchen_layout import MODULES as KITCHEN_MODULES
+
 PLACEMENT = {
-    "base": (0, 0, 0),
-    "drawer": (650, 0, 0),
-    "tall": (1300, 0, 0),
-    "upper": (0, 858, 0),
-    "corner": (650, 858, 0),
+    module.key: (module.target_x_mm, module.target_y_mm, module.z_mm)
+    for module in KITCHEN_MODULES
 }
 
 

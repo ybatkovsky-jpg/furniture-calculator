@@ -24,8 +24,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from collections import defaultdict
 
+from app.services.bazis_kitchen_layout import apply_kitchen_layout
 from app.services.bazis_tree_import import tree_to_spec
 
 SCHEMA_VERSION = "bazis-blender-geometry-1.0"
@@ -49,22 +51,151 @@ def _polygon_area(points: list[list[float]]) -> float:
     return abs(area) / 2.0
 
 
+def _distance(a: list[float] | tuple[float, ...], b: list[float] | tuple[float, ...]) -> float:
+    return math.hypot(float(a[0]) - float(b[0]), float(a[1]) - float(b[1]))
+
+
+def _arc_points(element: dict, tolerance: float = 0.05) -> list[list[float]]:
+    """Разбить дугу БАЗИС на точки, сохранив направление и радиус."""
+    try:
+        p1 = [float(element["p1"][0]), float(element["p1"][1])]
+        p2 = [float(element["p2"][0]), float(element["p2"][1])]
+        center = [float(element["center"][0]), float(element["center"][1])]
+    except (KeyError, TypeError, ValueError, IndexError) as exc:
+        raise ValueError("неполные данные дуги") from exc
+    radius1 = _distance(center, p1)
+    radius2 = _distance(center, p2)
+    if radius1 <= tolerance or radius2 <= tolerance:
+        raise ValueError("нулевой радиус дуги")
+    if abs(radius1 - radius2) > max(tolerance, radius1 * 0.002):
+        raise ValueError(
+            f"радиусы дуги не совпадают: {radius1:.3f} и {radius2:.3f} мм"
+        )
+    angle1 = math.atan2(p1[1] - center[1], p1[0] - center[0])
+    angle2 = math.atan2(p2[1] - center[1], p2[0] - center[0])
+    counterclockwise = bool(element.get("dir", True))
+    if counterclockwise:
+        sweep = (angle2 - angle1) % (2 * math.pi)
+        if sweep < 1e-9:
+            sweep = 2 * math.pi
+    else:
+        sweep = -((angle1 - angle2) % (2 * math.pi))
+        if abs(sweep) < 1e-9:
+            sweep = -2 * math.pi
+    steps = max(4, min(256, math.ceil(abs(sweep) / math.radians(5))))
+    points = [
+        [
+            center[0] + radius1 * math.cos(angle1 + sweep * index / steps),
+            center[1] + radius1 * math.sin(angle1 + sweep * index / steps),
+        ]
+        for index in range(steps + 1)
+    ]
+    points[0] = p1
+    points[-1] = p2
+    return points
+
+
+def _assemble_loop(
+    segments: list[tuple[float, float, float, float]],
+    tolerance: float = 0.05,
+) -> tuple[list[list[float]], str | None]:
+    """Собрать ровно один замкнутый контур; разрывы не склеивать.
+
+    Элементы контура БАЗИС приходят не обязательно в порядке обхода и с
+    произвольным направлением. Здесь они соединяются по совпадению концов:
+    если цепочка не сходится, ветвится или образует несколько контуров —
+    это ошибка, а не молчаливая склейка.
+    """
+    if not segments:
+        return [], "контур не содержит сегментов"
+    remaining = list(segments)
+    x1, y1, x2, y2 = remaining.pop(0)
+    if _distance((x1, y1), (x2, y2)) <= tolerance:
+        return [], "нулевой сегмент контура"
+    start: tuple[float, float] = (x1, y1)
+    current: tuple[float, float] = (x2, y2)
+    loop: list[list[float]] = [[x1, y1], [x2, y2]]
+    while remaining:
+        matches: list[tuple[int, tuple[float, float]]] = []
+        for index, (ax, ay, bx, by) in enumerate(remaining):
+            if _distance(current, (ax, ay)) <= tolerance:
+                matches.append((index, (bx, by)))
+            elif _distance(current, (bx, by)) <= tolerance:
+                matches.append((index, (ax, ay)))
+        if not matches:
+            return [], (
+                f"разрыв контура: конец {current[0]:.3f},{current[1]:.3f} "
+                "не соединён со следующим сегментом"
+            )
+        if len(matches) > 1:
+            return [], (
+                "неоднозначное соединение контура (ветвление или несколько "
+                f"контуров) в точке {current[0]:.3f},{current[1]:.3f}"
+            )
+        index, nxt = matches[0]
+        remaining.pop(index)
+        loop.append([nxt[0], nxt[1]])
+        current = nxt
+        if _distance(current, start) <= tolerance and remaining:
+            return [], "контур замкнулся раньше конца списка (несколько контуров)"
+    if _distance(current, start) > tolerance:
+        return [], (
+            f"контур не замкнут: конец {current[0]:.3f},{current[1]:.3f}, "
+            f"начало {start[0]:.3f},{start[1]:.3f}"
+        )
+    if len(loop) > 1 and _close(loop[0][0], loop[-1][0]) and _close(loop[0][1], loop[-1][1]):
+        loop.pop()
+    if len(loop) < 3 or _polygon_area(loop) <= 0.5:
+        return [], "контур вырожден (меньше трёх точек или нулевая площадь)"
+    return loop, None
+
+
 def _contour_points(obj: dict) -> tuple[list[list[float]], str, str | None]:
     """Точки контура в локальной плоскости панели и источник."""
+    elements = obj.get("contour_elements")
+    if isinstance(elements, list) and elements:
+        segments: list[tuple[float, float, float, float]] = []
+        for element in elements:
+            if not isinstance(element, dict):
+                return [], "broken_or_unsupported", "некорректная запись элемента контура"
+            kind = str(element.get("type") or "")
+            if kind == "line":
+                try:
+                    segments.append((
+                        float(element["p1"][0]), float(element["p1"][1]),
+                        float(element["p2"][0]), float(element["p2"][1]),
+                    ))
+                except (KeyError, TypeError, ValueError, IndexError):
+                    return [], "broken_or_unsupported", "у линейного элемента нет точек"
+            elif kind == "arc":
+                try:
+                    arc = _arc_points(element)
+                except ValueError as exc:
+                    return [], "broken_or_unsupported", f"дуга не перенесена: {exc}"
+                for index in range(len(arc) - 1):
+                    segments.append((arc[index][0], arc[index][1],
+                                     arc[index + 1][0], arc[index + 1][1]))
+            else:
+                return [], "broken_or_unsupported", (
+                    f"элемент контура типа «{element.get('eltype') or kind or '?'}» "
+                    "не поддержан: потеря дуги/окружности недопустима"
+                )
+        loop, error = _assemble_loop(segments)
+        if error:
+            return [], "broken_or_unsupported", error
+        return loop, "api_contour_elements", None
+
     segments = obj.get("contour_points")
     if isinstance(segments, list) and segments:
-        points: list[list[float]] = []
+        parsed: list[tuple[float, float, float, float]] = []
         for segment in segments:
             if not isinstance(segment, (list, tuple)) or len(segment) != 4:
-                continue
-            x1, y1, x2, y2 = (float(value) for value in segment)
-            if not points:
-                points.append([x1, y1])
-            points.append([x2, y2])
-        if len(points) > 2 and _close(points[0][0], points[-1][0]) and _close(points[0][1], points[-1][1]):
-            points.pop()
-        if len(points) >= 3 and _polygon_area(points) > 0.5:
-            return points, "api_contour_points", None
+                return [], "broken_or_unsupported", "некорректный сегмент контура"
+            parsed.append(tuple(float(value) for value in segment))
+        loop, error = _assemble_loop(parsed)
+        if error:
+            return [], "broken_or_unsupported", error
+        return loop, "api_contour_points", None
 
     contour = obj.get("contour")
     widths = obj.get("w")
@@ -81,7 +212,7 @@ def _contour_points(obj: dict) -> tuple[list[list[float]], str, str | None]:
     if isinstance(contour, list) and len(contour) >= 3:
         return [], "unavailable", (
             "контур не прямоугольный, а шлюз не выгрузил точки "
-            "(contour_points): построить сетку по длинам сторон нельзя"
+            "(contour_elements/contour_points): построить сетку по длинам сторон нельзя"
         )
     return [], "unavailable", "контур панели не выгружен"
 
@@ -288,8 +419,11 @@ def build_blender_geometry(
     *,
     priced_spec=None,
     prices_meta: dict | None = None,
+    layout: str | None = None,
 ) -> dict:
     """Собрать промежуточный JSON для Blender из дерева БАЗИС."""
+    if layout == "kitchen":
+        tree = apply_kitchen_layout(tree)
     spec = priced_spec if priced_spec is not None else tree_to_spec(tree)
     product = spec.products[0] if spec.products else {}
     priced_by_path = {
@@ -426,3 +560,62 @@ def export_blender_json(tree: dict, path, *, priced_spec=None, prices_meta=None)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     return payload
+
+
+def cad_to_blender_mm(point) -> tuple[float, float, float]:
+    """БАЗИС (Y вверх, +Z фронт) → Blender (Z вверх, -Y фронт)."""
+    x, y, z = point
+    return (float(x), -float(z), float(y))
+
+
+def validate_geometry_against_tree(payload: dict, tree: dict) -> list[str]:
+    """Сверить мировой габарит каждой сетки с исходной геометрией БАЗИС.
+
+    Сетка в JSON — в координатах БАЗИС (мм); проверяется и она, и габарит
+    после перехода в систему Blender `(x, -z, y)`. Допуск 0,6 мм учитывает
+    округление точек контура и разбиение дуг.
+    """
+    errors: list[str] = []
+    source = {
+        str(obj.get("path")): obj
+        for obj in _merge_panel_records(tree)
+        if isinstance(obj.get("bounds_mm"), dict)
+    }
+    for panel in payload.get("panels") or []:
+        path = str(panel.get("path"))
+        obj = source.get(path)
+        if obj is None:
+            errors.append(f"{path}: исходный объект дерева не найден")
+            continue
+        source_bounds = obj["bounds_mm"]
+        mesh_bounds = panel.get("bounds_mm") or {}
+        try:
+            for index in range(3):
+                if abs(float(mesh_bounds["min"][index]) - float(source_bounds["min"][index])) > 0.6:
+                    errors.append(f"{path}: min[{index}] не совпадает с БАЗИС")
+                if abs(float(mesh_bounds["max"][index]) - float(source_bounds["max"][index])) > 0.6:
+                    errors.append(f"{path}: max[{index}] не совпадает с БАЗИС")
+        except (KeyError, TypeError, ValueError, IndexError):
+            errors.append(f"{path}: нет габарита сетки или источника")
+            continue
+        try:
+            expected_min = cad_to_blender_mm([
+                source_bounds["min"][0], source_bounds["min"][1], source_bounds["max"][2]
+            ])
+            expected_max = cad_to_blender_mm([
+                source_bounds["max"][0], source_bounds["max"][1], source_bounds["min"][2]
+            ])
+            blender_min = cad_to_blender_mm([
+                mesh_bounds["min"][0], mesh_bounds["min"][1], mesh_bounds["max"][2]
+            ])
+            blender_max = cad_to_blender_mm([
+                mesh_bounds["max"][0], mesh_bounds["max"][1], mesh_bounds["min"][2]
+            ])
+            for index in range(3):
+                if abs(blender_min[index] - expected_min[index]) > 0.6:
+                    errors.append(f"{path}: габарит Blender min[{index}] не совпадает")
+                if abs(blender_max[index] - expected_max[index]) > 0.6:
+                    errors.append(f"{path}: габарит Blender max[{index}] не совпадает")
+        except (KeyError, TypeError, ValueError, IndexError):
+            errors.append(f"{path}: не удалось проверить габарит Blender")
+    return errors

@@ -7,8 +7,11 @@ import json
 from app.services.bazis_blender_geometry import (
     SCHEMA_VERSION,
     build_blender_geometry,
+    cad_to_blender_mm,
     export_blender_json,
+    validate_geometry_against_tree,
 )
+from app.services.bazis_kitchen_layout import apply_kitchen_layout, layout_checks
 
 
 def panel_object(**changes):
@@ -99,3 +102,66 @@ def test_export_writes_json(tmp_path):
     stored = json.loads(target.read_text(encoding="utf-8"))
     assert stored["summary"]["panels"] == 1
     assert payload["summary"]["contour_sources"] == {"rectangle_from_contour_sides": 1}
+
+
+def test_broken_contour_is_rejected_not_silently_joined():
+    points = [
+        [0, 0, 100, 0], [100, 0, 100, 50], [0, 50, 0, 0],
+    ]
+    payload = build_blender_geometry({"objects": [
+        panel_object(contour_points=points, contour=[{"len": 1}] * 3)
+    ]})
+    assert payload["panels"] == []
+    reason = payload["skipped"][0]["reason"]
+    assert "разрыв контура" in reason
+
+
+def test_arc_is_tessellated_not_lost():
+    elements = [
+        {"type": "line", "p1": [0, 0], "p2": [100, 0]},
+        {"type": "arc", "p1": [100, 0], "p2": [0, 0],
+         "center": [50, 0], "dir": True},
+    ]
+    payload = build_blender_geometry({"objects": [
+        panel_object(contour_elements=elements, contour=[{"len": 1}] * 2)
+    ]})
+    panel = payload["panels"][0]
+    assert panel["contour_source"] == "api_contour_elements"
+    assert len(panel["contour"]) > 10
+    # Точка на верхней дуге присутствует, окружность не превратилась в хорду.
+    assert any(point[1] > 40 for point in panel["contour"])
+
+
+def test_unsupported_contour_element_is_not_dropped_silently():
+    elements = [
+        {"type": "line", "p1": [0, 0], "p2": [100, 0]},
+        {"type": "other", "eltype": "3"},
+    ]
+    payload = build_blender_geometry({"objects": [
+        panel_object(contour_elements=elements, contour=[{"len": 1}] * 2)
+    ]})
+    assert payload["panels"] == []
+    assert "не поддержан" in payload["skipped"][0]["reason"]
+
+
+def test_world_bounds_of_mesh_match_source_geometry():
+    row = panel_object()
+    row["bounds_mm"] = {"min": [10, 4, 30], "max": [110, 20, 80]}
+    tree = {"objects": [row]}
+    payload = build_blender_geometry(tree)
+    assert validate_geometry_against_tree(payload, tree) == []
+    assert cad_to_blender_mm((650, 858, 600)) == (650.0, -600.0, 858.0)
+
+
+def test_kitchen_layout_has_work_zone_and_adjacencies():
+    assert layout_checks() == []
+    tree = {"objects": [{
+        "path": "model.4", "name": "Верхний шкаф",
+        "bounds_mm": {"min": [0, 858, 0], "max": [450, 1938, 346]},
+        "transform": {"origin": [0, 858, 0], "x": [1, 0, 0],
+                      "y": [0, 1, 0], "z": [0, 0, 1]},
+    }]}
+    moved = apply_kitchen_layout(tree)
+    obj = moved["objects"][0]
+    assert obj["bounds_mm"]["min"] == [550.0, 1500.0, 0.0]
+    assert obj["transform"]["origin"] == [550.0, 1500.0, 0.0]

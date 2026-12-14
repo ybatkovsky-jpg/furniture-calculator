@@ -39,8 +39,8 @@
 - 1688 объектов дерева;
 - 72 объекта с геометрией: **72 с `bounds_mm`**, **72 с `transform`**;
 - у 56 листовых панелей: **56 с проверенной ориентацией `api_ToGlobal`**,
-  **55 с точками контура `api_contour_points`**, 1 прямоугольная панель
-  восстановлена по длинам четырёх сторон (`rectangle_from_contour_sides`);
+  **56 с реальными элементами контура `api_contour_elements`** (линии и,
+  при наличии, дуги; разрывы и неподдержанные элементы не склеиваются);
 - 15 профилей и 1 внешняя заводская система ящиков в сетки панелей не
   попадают (вынесены в `profiles` и `factory_systems`).
 
@@ -50,8 +50,8 @@
 
 ```powershell
 python scripts/bazis_blender_export.py `
-  --tree temp/kitchen/tree_full2.json `
-  --tiers temp/kitchen/tiers.json --tier standard `
+  --tree temp/kitchen/tree_elements.json `
+  --tiers temp/kitchen/tiers.json --tier standard --layout kitchen `
   --out docs/bazis/blender/kitchen_geometry_2026-12-14.json
 ```
 
@@ -94,22 +94,24 @@ python scripts/bazis_blender_export.py `
 ```powershell
 blender -b --python docs/bazis/blender/build_scene.py -- `
   docs/bazis/blender/kitchen_geometry_2026-12-14.json `
-  temp/kitchen/kitchen.blend temp/kitchen/kitchen_preview.png
+  temp/kitchen/kitchen.blend --views temp/kitchen/views
 ```
 
 Проверено на Blender 4.5.10 LTS:
 
 - построено **56 meshes**, пропущено 0, заводская система ящиков 1;
-- сцена сохранена, кадр отрендерен;
-- предпросмотр: `docs/audit/2026-12-14/BAZIS_BLENDER_KITCHEN_2026-12-14.png`.
+- сцена сохранена, `BAZIS_BLENDER_VALIDATE errors=0`;
+- три технических ракурса: `BAZIS_KITCHEN_FRONT_2026-12-14.png`,
+  `BAZIS_KITCHEN_TOP_2026-12-14.png`, `BAZIS_KITCHEN_ISO_2026-12-14.png`
+  (компоновка и проверка — `BAZIS_VISUALIZATION_2026-12-14.md`).
 
 JSON-пример: `docs/bazis/blender/kitchen_geometry_2026-12-14.json`.
 
 ## 6. Ограничения
 
-- Дуги контура (`AsArc`) не переводятся в точки: экспорт берёт только
-  линейные элементы `AsLine()`. Для панели с дугой и без линейных сегментов
-  сетка не строится, панель уходит в `skipped`.
+- Дуги контура (`AsArc`) разбиваются в точки с сохранением центра, радиуса
+  и направления; неподдержанные элементы и разрывы не теряются молча —
+  панель уходит в `skipped` с причиной.
 - Отверстия/пазы выгружены в дерево (`holes`, `cuts`), но в сеть не
   вырезаются: задача была — контур, толщина, координаты, ориентация,
   материал.

@@ -8,8 +8,8 @@ BAZ-02,P0,Подтверждённые размеры и неподдержив�
 REC-01,P0,Неразмещённые при раскрое детали не блокируют выпуск КП,VERIFIED,0f9a713,agent,2026-12-14T03:54:10+00:00,unplaced -> blocking; 16 деталей -> can_issue false/409; test_unplaced_part_blocks_kp
 FIN-01,P0,Чистая прибыль и налоговая база завышены: в расходах только закупка,VERIFIED,ca7cf57,agent,2026-12-14T03:42:19+00:00,"tax_base=final-subtotal-delivery_internal-tech-salaries; 76 623 / 65 129,55"
 SEC-01,P0,Перезапись чужого заказа по order_id и смена владельца,VERIFIED,ee47e06,agent,2026-12-14T03:29:42+00:00,tests/test_order_access.py: 8 passed; X-Client-Id удалён; owner из сессии
-STO-01,P0,Импорт orders.json теряет историю версий и владельца и переименовывает источник,OPEN,,,,
-STO-02,P0,Конкурентная запись заказа теряет сохранения (UNIQUE constraint),OPEN,,,,
+STO-01,P0,Импорт orders.json теряет историю версий и владельца и переименовывает источник,VERIFIED,8165d0a,agent,2026-12-14T04:23:44+00:00,"3 заказа/2 версии, owner сохранён, исходник цел; tests/test_order_store_history.py"
+STO-02,P0,Конкурентная запись заказа теряет сохранения (UNIQUE constraint),VERIFIED,8165d0a,agent,2026-12-14T04:23:44+00:00,"10 потоков -> 10 версий, 0 ошибок; expected_version -> 409"
 SEC-03,P0,Действующий API-ключ в истории Git,IN_PROGRESS,,,,процедура SEC03_KEY_ROTATION.md подготовлена; нужна ротация и разрешение на историю
 CORE-05,P1,calculate_order молча игнорирует risk_reserve_rate и min_margin_rate политики,VERIFIED,ca7cf57,agent,2026-12-14T03:42:19+00:00,policy.as_cost_kwargs: risk/min_margin; test_order_respects_policy
 FIN-02,P1,При бонусе дизайнера проверка сходимости итога отключается,VERIFIED,ca7cf57,agent,2026-12-14T03:42:19+00:00,bonus входит в формулу; test_bonus_does_not_disable_final_total_check
@@ -28,9 +28,9 @@ BAZ-08,P1,Интеграция БАЗИС не подключена к прил�
 BAZ-09,P1,Абсолютные пути и зависимость от конкретного ПК,OPEN,,,,
 REC-02,P1,Нет независимой эталонной выборки для precision/recall/IoU,OPEN,,,,
 REC-04,P1,Grounding DINO/SAM2 не воспроизводимы: нет зависимостей и веса в репозитории,OPEN,,,,
-STO-03,P1,"Таблицы заказов создаются ad-hoc, вне Alembic",OPEN,,,,
-STO-04,P1,При DATABASE_URL=Postgres заказы продолжают писаться в SQLite,OPEN,,,,
-STO-05,P1,Веб-расчёты (web_quotes) не имеют владельца: доступ по quote_id,OPEN,,,,
+STO-03,P1,"Таблицы заказов создаются ad-hoc, вне Alembic",VERIFIED,8165d0a,agent,2026-12-14T04:23:44+00:00,модели + Alembic d1f2a3b4c5d6; тест миграций
+STO-04,P1,При DATABASE_URL=Postgres заказы продолжают писаться в SQLite,VERIFIED,8165d0a,agent,2026-12-14T04:23:44+00:00,"sync URL PostgreSQL, db_path=None, нет SQLite fallback"
+STO-05,P1,Веб-расчёты (web_quotes) не имеют владельца: доступ по quote_id,VERIFIED,8165d0a,agent,2026-12-14T04:23:45+00:00,"owner web_quotes, 403 чужому, 401 без сессии"
 SEC-02,P1,Владелец заказа определяется незаутентифицированным заголовком X-Client-Id,VERIFIED,ee47e06,agent,2026-12-14T03:29:43+00:00,владелец только из identity; негативные тесты
 SEC-04,P1,ПДн хранятся в незашифрованной SQLite и бэкапах,OPEN,,,,
 SEC-06,P1,"Нет ролей: один токен даёт полный доступ, включая утверждение КП и цены",OPEN,,,,

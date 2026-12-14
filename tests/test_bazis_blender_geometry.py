@@ -165,3 +165,19 @@ def test_kitchen_layout_has_work_zone_and_adjacencies():
     obj = moved["objects"][0]
     assert obj["bounds_mm"]["min"] == [550.0, 1500.0, 0.0]
     assert obj["transform"]["origin"] == [550.0, 1500.0, 0.0]
+
+
+def test_handle_and_hinge_leaves_become_metal_proxies():
+    payload = build_blender_geometry({"objects": [
+        panel_object(),
+        {"path": "model.2", "name": "Ручка-скоба 96мм", "count": None,
+         "thickness": 0, "bounds_mm": {"min": [0, 100, 0], "max": [96, 112, 10]}},
+        {"path": "model.3", "name": "Чашка петли", "count": None,
+         "thickness": 0, "bounds_mm": {"min": [0, 100, 0], "max": [35, 135, 12]}},
+        {"path": "model.4", "name": "Евровинт 7x50", "count": None,
+         "thickness": 0, "bounds_mm": {"min": [0, 0, 0], "max": [7, 50, 7]}},
+    ]})
+    proxies = payload["hardware_proxies"]
+    assert {item["kind"] for item in proxies} == {"handle", "hinge"}
+    assert all(item["material"] == "metal" for item in proxies)
+    assert payload["summary"]["hardware_proxies"] == 2

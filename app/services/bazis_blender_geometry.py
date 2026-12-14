@@ -450,6 +450,7 @@ def build_blender_geometry(
     skipped: list[dict] = []
     factory_systems: list[dict] = []
     profiles: list[dict] = []
+    hardware_proxies: list[dict] = []
 
     for row in inventory:
         classification = str(row.get("classification") or "")
@@ -525,6 +526,29 @@ def build_blender_geometry(
         geometry["bounds_mm"] = _span_summary(geometry["mesh"]["vertices"])
         panels.append(geometry)
 
+    for obj in objects:
+        bounds = obj.get("bounds_mm")
+        if not isinstance(bounds, dict) or obj.get("count"):
+            continue
+        if (obj.get("thickness") or 0) > 0:
+            continue
+        name = str(obj.get("name") or "")
+        folded = name.casefold()
+        if "ручка" in folded:
+            kind = "handle"
+        elif "чашка петли" in folded:
+            kind = "hinge"
+        else:
+            continue
+        hardware_proxies.append({
+            "id": f"hw-{obj.get('path')}",
+            "path": obj.get("path"),
+            "kind": kind,
+            "name": name,
+            "bounds_mm": bounds,
+            "material": "metal",
+        })
+
     return {
         "schema_version": SCHEMA_VERSION,
         "units": "mm",
@@ -535,11 +559,13 @@ def build_blender_geometry(
         },
         "prices": prices_meta or {},
         "panels": panels,
+        "hardware_proxies": hardware_proxies,
         "factory_systems": factory_systems,
         "profiles": profiles,
         "skipped": skipped,
         "summary": {
             "panels": len(panels),
+            "hardware_proxies": len(hardware_proxies),
             "factory_systems": len(factory_systems),
             "profiles": len(profiles),
             "skipped": len(skipped),

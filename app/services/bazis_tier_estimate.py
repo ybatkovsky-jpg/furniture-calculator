@@ -24,6 +24,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
+from app.config import settings
 from app.domain.estimate import Estimate
 from app.services.bazis_estimate_bridge import estimate_from_procurement
 from app.services.bazis_procurement import build_procurement
@@ -503,7 +504,12 @@ def tier_estimate(
     )
     if profit_rate is not None:
         policy = replace(policy, profit_rate=float(profit_rate))
-    policy_issues = policy_compliance_issues(policy)
+    policy_issues = list(policy_compliance_issues(policy))
+    if db_path is not None and policy.source != "db" and settings.is_production:
+        policy_issues.append(
+            "В производственном режиме нет активной политики в БД: "
+            "утверждение КП запрещено"
+        )
     policy_status = (
         "scenario" if profit_rate is not None and policy_issues
         else "unverified" if policy_issues

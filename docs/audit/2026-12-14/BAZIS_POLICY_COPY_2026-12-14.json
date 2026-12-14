@@ -1,0 +1,31 @@
+{
+ "target_db": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\kitchen\\price_backfilled_policy1.db",
+ "policy_version": "1.0",
+ "policy_status": "approved",
+ "source": "db",
+ "profit_rate": 0.3,
+ "installation_rate": 0.15,
+ "noncash_markup": 1.1,
+ "compliance_issues": [],
+ "inserted": {
+  "name": "Политика 1.0 (утверждена 2026-11-24)",
+  "description": "Рабочая ставка 30 % (решение 13.12.2026), 35 % — альтернативный сценарий; ×1,10 / монтаж 15 % от конечной цены клиента.",
+  "manufacturing_rate": 0.8,
+  "installation_rate": 0.15,
+  "design_rate": 0.1,
+  "overhead_rate": 0.05,
+  "profit_rate": 0.3,
+  "tech_director_rate": 0.015,
+  "manager_rate": 0.0,
+  "designer_rate": 0.0,
+  "measurement_fee": 2500.0,
+  "delivery_fee": 6500.0,
+  "delivery_fee_client": 10000.0,
+  "noncash_markup": 1.1,
+  "sheet_utilization": 0.85,
+  "designer_bonus_rate": 0.1,
+  "is_default": 1,
+  "is_active": 1,
+  "updated_at": "2026-12-14T13:16:22+00:00"
+ }
+}

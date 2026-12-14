@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 PROJECT_STATUSES = (
     "IMPORTED",
     "RECOGNIZED",
+    "NEEDS_REVIEW",
     "CALCULATED",
     "APPROVED",
     "SENT",

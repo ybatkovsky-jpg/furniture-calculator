@@ -148,6 +148,7 @@ def estimate_contour_c(
     recognition: dict | None = None,
     tier_key: str = "standard",
     job_id: str = "real-kitchen-02-c",
+    library_index: str | Path | None = None,
 ) -> dict:
     """Автоматический контур C: распознавание → модули → BOM → смета."""
     recognition = recognition if recognition is not None else load_recognition()
@@ -168,6 +169,18 @@ def estimate_contour_c(
                 "blocking_reasons": ["нет корпусных модулей"],
             },
         }
+    from app.services.bazis_real_kitchen_library_review import (
+        candidates_for_module,
+    )
+    index_path = Path(library_index) if library_index is not None else None
+    library_selection = {
+        "mechanism": "scripts.bazis_module_selector.discover (контур B)",
+        "all_selected_reviewed": False,
+        "modules": [
+            candidates_for_module(module, index=index_path, limit=3)
+            for module in normalized["modules"]
+        ],
+    }
     selected = selections_for_c(catalog, tier_key)
     from app.services.calc_engine import calculate_full_cost
 
@@ -219,6 +232,7 @@ def estimate_contour_c(
         "complete": available,
         "recognition": normalized,
         "modules": normalized["modules"],
+        "library_selection": library_selection,
         "detailing": {
             "modules": detailing,
             "parts_total": parts_total,

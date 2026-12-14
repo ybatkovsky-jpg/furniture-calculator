@@ -1054,18 +1054,101 @@ async def _analyze_image_path(
         confidence=confidence,
         meta=meta,
     )
-    if not validation.can_calculate:
+    module_dicts = [module_to_dict(module) for module in modules]
+    needs_review = (
+        not validation.can_calculate
+        or bool(meta.get("critical"))
+        or str(confidence).lower() == "low"
+        or any(
+            bool(getattr(module, "needs_confirmation", False))
+            for module in modules
+        )
+    )
+    if needs_review:
+        # Неподтверждённое распознавание не теряем: отдаём менеджеру
+        # черновик с редактируемым составом в Web-интерфейсе.
+        materials, hardware = default_materials()
+        result = None
+        quote = {}
+        if validation.can_calculate:
+            try:
+                result = calculate_full_cost(
+                    module_dicts, materials, hardware, [],
+                    zone_type=zone_type,
+                    price_book=load_price_book_sync(DB_PATH),
+                    settings=load_default_policy_sync(),
+                )
+                quote = quote_from_result(
+                    result, reason="web-review",
+                    price_catalog=_price_catalog_snapshot(),
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning(
+                    "Предварительный расчёт распознавания не выполнен: %s", exc
+                )
+        quote_id = uuid.uuid4().hex
+        await _put_quote(quote_id, {
+            "quote": quote,
+            "modules": module_dicts,
+            "materials": materials,
+            "hardware": hardware,
+            "validation": validation.as_dict(),
+            "zone": zone_type,
+            "image": str(image_path),
+            "project_id": project_id,
+            "page_index": page_index,
+            "owner": owner,
+            "needs_manager_review": True,
+            "review_reasons": list(validation.blocking) + list(
+                meta.get("quality_flags") or []
+            ),
+        })
+        flags = (
+            list(meta.get("quality_flags") or [])
+            + list(validation.blocking)
+            + list(validation.questions)
+        )
+        if not flags:
+            flags = ["распознавание требует подтверждения менеджера"]
         return {
-            "ok": False,
-            "reason": validation.blocking[0],
-            "flags": validation.blocking,
+            "ok": True,
+            "needs_manager_review": True,
+            "review_reasons": list(validation.blocking) + list(
+                meta.get("quality_flags") or []
+            ),
+            "quote_id": quote_id,
+            "zone": zone_type,
+            "confidence": confidence,
+            "total_width_mm": int(meta.get("total_width_mm") or 0),
+            "doors": int(meta.get("door_count") or 0),
+            "drawers": int(meta.get("drawer_count") or 0),
+            "modules": [_module_row(module) for module in modules],
+            "totals": {
+                "cost_price": (
+                    round(result.cost_breakdown.cost_price) if result else 0
+                ),
+                "subtotal": (
+                    round(result.cost_breakdown.subtotal) if result else 0
+                ),
+                "final_cash": (
+                    round(result.cost_breakdown.final_cash) if result else 0
+                ),
+                "final_noncash": round(result.total_noncash) if result else 0,
+            },
+            "flags": flags,
             "questions": validation.questions,
             "validation": validation.as_dict(),
+            "can_issue_kp": False,
+            "missing_prices": (
+                list(result.missing_prices or []) if result else []
+            ),
             "quality_score": meta.get("quality_score"),
+            "project_id": project_id,
+            "page_index": page_index,
+            "pages_total": pages_total,
         }
 
     materials, hardware = default_materials()
-    module_dicts = [module_to_dict(module) for module in modules]
     result = calculate_full_cost(
         module_dicts,
         materials,
@@ -1179,7 +1262,9 @@ async def analyze_project_page(
         pages_total=len(project.pages),
     )
     if data.get("ok"):
-        project.status = "CALCULATED"
+        project.status = (
+            "NEEDS_REVIEW" if data.get("needs_manager_review") else "CALCULATED"
+        )
         service.store.save_manifest(project)
         await set_project_status(project_id, project.status)
         data["project_status"] = project.status
@@ -2097,6 +2182,9 @@ function render(data) {
   }
   if (data.can_issue_kp === false) {
     flags.push('КП блокируется — есть позиции без цены, нужен счёт поставщика');
+  }
+  if (data.needs_manager_review) {
+    flags.push('Требуется проверка и корректировка состава менеджером');
   }
   document.getElementById('flags').innerHTML = flags.length
     ? flags.map(f => `<div class="flag">⚠ ${escapeHtml(String(f))}</div>`).join('')

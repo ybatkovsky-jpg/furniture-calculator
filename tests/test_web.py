@@ -543,6 +543,73 @@ def test_recalc_rejects_price_override_from_body(monkeypatch) -> None:
         assert unknown.json()["totals"]["cost_price"] > 0
 
 
+def test_unconfirmed_recognition_is_handed_to_manager_editor(tmp_path, monkeypatch):
+    """Неподтверждённое распознавание отдаётся в Web-редактор, а не теряется."""
+    from app.services.image_analyzer import RecognizedModule
+    from app.web import server
+
+    monkeypatch.setattr(server, "PROJECTS_DIR", tmp_path / "projects")
+    monkeypatch.setattr(server, "INCOMING_DIR", tmp_path / "incoming")
+    monkeypatch.setattr(server, "default_materials", lambda: (MATERIALS, HARDWARE))
+    monkeypatch.setattr(server, "load_price_book_sync", lambda *a, **k: {})
+
+    async def no_save(quote_id, data):
+        return False
+
+    monkeypatch.setattr(server, "save_web_quote", no_save)
+
+    class ReviewAnalyzer:
+        async def analyze_page(self, path, return_meta=True):
+            module = RecognizedModule(
+                type="lower_base", width=0, depth=560, height=820,
+                quantity=1, facades={"count": 2}, drawers={"count": 0},
+                needs_confirmation=True,
+            )
+            return [module], "Кухня", [], "low", {
+                "total_width_mm": 0,
+                "door_count": 2,
+                "drawer_count": 0,
+                "quality_flags": ["размеры не подтверждены"],
+                "critical": True,
+            }
+
+        async def close(self):
+            return None
+
+    monkeypatch.setattr(server, "GeminiImageAnalyzer", ReviewAnalyzer)
+    image = io.BytesIO()
+    from PIL import Image
+
+    Image.new("RGB", (80, 60), "white").save(image, format="PNG")
+    imported = client.post(
+        "/api/projects/import",
+        files={"file": ("план.png", image.getvalue(), "image/png")},
+    ).json()
+    response = client.post(
+        f"/api/projects/{imported['project_id']}/analyze",
+        json={"page_index": 0},
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["ok"] is True
+    assert data["needs_manager_review"] is True
+    assert data["can_issue_kp"] is False
+    assert data["modules"]
+    assert data["quote_id"] in server.QUOTES
+    assert server.QUOTES[data["quote_id"]]["needs_manager_review"] is True
+    assert server.QUOTES[data["quote_id"]]["modules"]
+
+    corrected = client.post(
+        f"/api/recalc/{data['quote_id']}",
+        json={"modules": [{
+            "type": "lower_base", "width": 600, "depth": 560, "height": 820,
+            "quantity": 1, "facades": {"count": 2}, "drawers": {"count": 0},
+        }]},
+    )
+    assert corrected.status_code == 200
+    assert corrected.json()["ok"] is True
+    assert corrected.json()["totals"]["final_cash"] > 0
+
 def test_project_status_can_be_updated(monkeypatch) -> None:
     from app.web import server
 
@@ -733,4 +800,3 @@ def test_recalc_updates_saved_snapshot(monkeypatch) -> None:
     assert response.status_code == 200
     assert len(server.QUOTES[quote]["modules"]) == 1
     assert server.QUOTES[quote]["quote"]  # снимок пересобран
-

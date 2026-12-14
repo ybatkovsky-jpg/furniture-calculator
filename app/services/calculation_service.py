@@ -25,6 +25,11 @@ from app.models.price import PriceItem
 from app.services.calc_engine import CalculationResult, calculate_full_cost
 from app.services.calculation_persist import apply_result
 from app.services.cost_calc import DiscountInfo
+from app.services.order_calc import (
+    apply_order_totals,
+    calculate_order,
+    product_from_result,
+)
 from app.services.price_book import load_price_book
 from app.services.pricing_policy import (
     PricingPolicy,
@@ -89,13 +94,14 @@ class CalculationService:
         `price_book`/`policy` можно передать явно — так тесты и Excel
         используют тот же путь, что бот, без второго набора формул.
         """
-        return calculate_full_cost(
+        resolved_policy = policy or await self._get_policy()
+        result = calculate_full_cost(
             modules=modules or [],
             selected_materials=selected_materials or {},
             selected_hardware=selected_hardware or {},
             glass_items=glass_items or [],
             discount_info=discount,
-            settings=policy or await self._get_policy(),
+            settings=resolved_policy,
             zone_type=zone_type,
             price_book=(
                 price_book
@@ -104,6 +110,12 @@ class CalculationService:
             ),
             has_spec=has_spec,
         )
+        # Компоненты считает существующее ядро; итог/общие расходы — OrderTotals.
+        order = calculate_order(
+            [product_from_result(result, name=zone_type or "Изделие")],
+            discount=discount, policy=resolved_policy,
+        )
+        return apply_order_totals(result, order)
 
     async def preview_calculation(
         self,

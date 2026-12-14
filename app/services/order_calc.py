@@ -11,7 +11,7 @@ from typing import Any
 
 from app.domain.nesting import nest_parts_guillotine
 from app.domain.parts import Part
-from app.services.cost_calc import CostBreakdown, calculate_cost
+from app.services.cost_calc import CostBreakdown, DiscountInfo, calculate_cost
 
 
 @dataclass
@@ -187,7 +187,9 @@ def calculate_order(
     measurement_override: float | None = None,
     sheet_sizes: dict[str, tuple[int, int]] | None = None,
     material_cost_override: float | None = None,
-    profit_rate: float = 0.30,
+    discount: DiscountInfo | None = None,
+    policy: Any | None = None,
+    profit_rate: float | None = None,
 ) -> OrderTotals:
     """Свести изделия в один заказ.
 
@@ -216,7 +218,16 @@ def calculate_order(
         measurement_fee=0.0,
         delivery_fee=0.0,
         delivery_fee_client=0.0,
-        profit_rate=profit_rate,
+        discount=discount,
+        manufacturing_rate=getattr(policy, "manufacturing_rate", 0.80),
+        installation_rate=getattr(policy, "installation_rate", 0.15),
+        design_rate=getattr(policy, "design_rate", 0.10),
+        overhead_rate=getattr(policy, "overhead_rate", 0.05),
+        tech_director_rate=getattr(policy, "tech_director_rate", 0.015),
+        manager_rate=getattr(policy, "manager_rate", 0.0),
+        designer_rate=getattr(policy, "designer_rate", 0.0),
+        noncash_markup=getattr(policy, "noncash_markup", 1.10),
+        profit_rate=(getattr(policy, "profit_rate", 0.30) if policy is not None else (0.30 if profit_rate is None else profit_rate)),
     )
     measurement = measurement_fee if measurement_override is None else measurement_override
     if delivery_override is not None:
@@ -230,11 +241,58 @@ def calculate_order(
         {"name": "Доставка", "amount": delivery, "trips": trips, "pickup": pickup},
     ]
     # Замер и доставка — отдельные общие строки, в агрегат изделий не входят.
-    final_cash = round(aggregate.total_base_cash + measurement + delivery, 2)
-    final_noncash = round(aggregate.furniture_cash * 1.10 + measurement + delivery, 2)
+    final_cash = round(aggregate.final_cash + measurement + delivery, 2)
+    final_noncash = round(aggregate.final_noncash + measurement + delivery, 2)
     return OrderTotals(
         products=products, aggregate=aggregate, measurement=measurement, delivery=delivery,
         trips=trips, pickup=pickup, shared=shared,
         joint_nesting=joint_nesting(products, sheet_sizes),
         final_cash=final_cash, final_noncash=final_noncash,
     )
+
+
+def product_from_result(result: Any, product_id: str = "P01", name: str = "Изделие", room: str = "") -> OrderProduct:
+    """Компоненты существующего результата -> изделие заказа.
+
+    `calculate_full_cost` остаётся калькулятором компонентов; финальные
+    общие расходы формирует только OrderTotals.
+    """
+    b = result.cost_breakdown
+    return OrderProduct(
+        id=product_id, name=name, room=room,
+        material_cost=float(getattr(b, "material_cost", 0)),
+        edge_cost=float(getattr(b, "edge_cost", 0)),
+        facade_cost=float(getattr(b, "facade_cost", 0)),
+        hardware_cost=float(getattr(b, "hardware_cost", 0)),
+        glass_cost=float(getattr(b, "glass_cost", 0)),
+        lighting_cost=float(getattr(b, "lighting_cost", 0)),
+        countertop_cost=float(getattr(b, "countertop_cost", 0)),
+        accessories_cost=float(getattr(b, "accessories_cost", 0)),
+        subcontractor_cost=float(getattr(b, "subcontractor_cost", 0)),
+        fastener_cost=float(getattr(b, "fastener_cost", 0)),
+    )
+
+
+def apply_order_totals(result: Any, order: OrderTotals) -> Any:
+    """Перенести итоговые общие расходы заказа в существующий CalculationResult."""
+    b = result.cost_breakdown
+    b.measurement = order.measurement
+    b.delivery_client = order.delivery
+    b.cost_price = order.aggregate.cost_price
+    b.subtotal = order.aggregate.subtotal + order.measurement
+    b.manufacturing = order.aggregate.manufacturing
+    b.installation = order.aggregate.installation
+    b.design = order.aggregate.design
+    b.overhead = order.aggregate.overhead
+    b.profit = order.aggregate.profit
+    b.tech_director = order.aggregate.tech_director
+    b.total_base_cash = order.aggregate.total_base_cash
+    b.discount_amount = order.aggregate.discount_amount
+    b.price_after_discount = order.aggregate.price_after_discount
+    b.designer_bonus_amount = order.aggregate.designer_bonus_amount
+    b.furniture_cash = order.aggregate.furniture_cash
+    b.final_cash = order.final_cash
+    b.final_noncash = order.final_noncash
+    result.total_cash = order.final_cash
+    result.total_noncash = order.final_noncash
+    return result

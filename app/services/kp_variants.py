@@ -16,6 +16,11 @@ from pathlib import Path
 from typing import Any
 
 from app.services.calc_engine import calculate_full_cost
+from app.services.order_calc import (
+    apply_order_totals,
+    calculate_order,
+    product_from_result,
+)
 from app.services.price_book import load_price_book_sync
 
 DB_PATH = Path(__file__).resolve().parents[2] / "data" / "furniture.db"
@@ -280,6 +285,9 @@ def build_variants(
             zone_type=zone_type,
             options=options or None,
             price_book=price_book,
+        )
+        result = apply_order_totals(
+            result, calculate_order([product_from_result(result, name=f"{name}")])
         )
         breakdown = result.cost_breakdown
         cash = float(breakdown.final_cash)

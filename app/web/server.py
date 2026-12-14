@@ -48,6 +48,11 @@ from app.services.importing import (
 )
 from app.services.kp_docx import build_kp_docx
 from app.services.kp_pdf import build_kp_pdf
+from app.services.order_calc import (
+    apply_order_totals,
+    calculate_order,
+    product_from_result,
+)
 from app.services.price_book import load_price_book_sync, load_price_catalog_sync
 from app.services.project_status_store import (
     PROJECT_STATUSES,
@@ -985,6 +990,9 @@ async def _analyze_image_path(
         zone_type=zone_type,
         price_book=load_price_book_sync(DB_PATH),
     )
+    result = apply_order_totals(
+        result, calculate_order([product_from_result(result, name=zone_type or "Изделие")])
+    )
     quote = quote_from_result(result, reason="web", price_catalog=_price_catalog_snapshot())
     quote_id = uuid.uuid4().hex
     await _put_quote(
@@ -1533,6 +1541,9 @@ async def recalc(quote_id: str, payload: dict = Body(default={})) -> JSONRespons
     result = calculate_full_cost(
         modules, materials, hardware, [], zone_type=data.get("zone"),
         price_book=load_price_book_sync(DB_PATH),
+    )
+    result = apply_order_totals(
+        result, calculate_order([product_from_result(result, name=data.get("zone") or "Изделие")])
     )
     breakdown = result.cost_breakdown
 

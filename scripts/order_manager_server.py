@@ -22,8 +22,12 @@ from app.services.order_calc import OrderProduct, calculate_order
 from app.services.order_export import kp_markdown, write_excel
 
 app = FastAPI(title="Furniture order manager")
-STATE: dict[str, Any] = {"products": [], "trips": 1, "pickup": False, "delivery_override": None,
-                         "measurement": 2500.0}
+ORDERS: dict[str, dict[str, Any]] = {}
+
+
+def state(order_id: str) -> dict[str, Any]:
+    return ORDERS.setdefault(order_id, {"products": [], "trips": 1, "pickup": False,
+                                        "delivery_override": None, "measurement": 2500.0})
 OUT = Path(r"C:\Users\Public\FurnitureCalculator\ORDER_MANAGER")
 
 
@@ -44,51 +48,52 @@ class SettingsIn(BaseModel):
     measurement: float | None = None
 
 
-def order():
+def order(order_id: str = "default"):
+    st = state(order_id)
     products = [OrderProduct(
         id=f"P{i:02d}", name=p["name"], room=p["room"], material_cost=p["material"],
         edge_cost=p["edge"], facade_cost=p["facade"], hardware_cost=p["hardware"],
-        countertop_cost=p["countertop"]) for i, p in enumerate(STATE["products"], 1)]
+        countertop_cost=p["countertop"]) for i, p in enumerate(st["products"], 1)]
     return calculate_order(
-        products, trips=STATE["trips"], pickup=STATE["pickup"],
-        delivery_override=STATE["delivery_override"], measurement_fee=STATE["measurement"],
+        products, trips=st["trips"], pickup=st["pickup"],
+        delivery_override=st["delivery_override"], measurement_fee=st["measurement"],
     )
 
 
 @app.get("/api/order")
-def get_order() -> dict:
-    return order().as_dict() if STATE["products"] else {"products": [], "shared": []}
+def get_order(order_id: str = "default") -> dict:
+    return order(order_id).as_dict() if state(order_id)["products"] else {"products": [], "shared": []}
 
 
 @app.post("/api/product")
-def add_product(payload: ProductIn) -> dict:
-    STATE["products"].append(payload.model_dump())
-    return get_order()
+def add_product(payload: ProductIn, order_id: str = "default") -> dict:
+    state(order_id)["products"].append(payload.model_dump())
+    return get_order(order_id)
 
 
 @app.delete("/api/product/{index}")
-def delete_product(index: int) -> dict:
-    if 0 <= index < len(STATE["products"]):
-        STATE["products"].pop(index)
-    return get_order()
+def delete_product(index: int, order_id: str = "default") -> dict:
+    if 0 <= index < len(state(order_id)["products"]):
+        state(order_id)["products"].pop(index)
+    return get_order(order_id)
 
 
 @app.post("/api/settings")
-def settings(payload: SettingsIn) -> dict:
+def settings(payload: SettingsIn, order_id: str = "default") -> dict:
     data = payload.model_dump(exclude_none=True)
-    STATE.update(data)
-    return get_order()
+    state(order_id).update(data)
+    return get_order(order_id)
 
 
 @app.get("/api/kp")
-def kp() -> dict:
-    return {"markdown": kp_markdown(order())} if STATE["products"] else {"error": "no_products"}
+def kp(order_id: str = "default") -> dict:
+    return {"markdown": kp_markdown(order(order_id))} if state(order_id)["products"] else {"error": "no_products"}
 
 
 @app.get("/api/excel")
-def excel() -> dict:
+def excel(order_id: str = "default") -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
-    path = write_excel(order(), OUT / "order.xlsx") if STATE["products"] else None
+    path = write_excel(order(order_id), OUT / f"order_{order_id}.xlsx") if state(order_id)["products"] else None
     return {"path": str(path)} if path else {"error": "no_products"}
 
 

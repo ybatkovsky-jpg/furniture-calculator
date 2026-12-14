@@ -145,7 +145,7 @@ def test_discount_keeps_all_components_and_matches_engine():
         # Итог = база − скидка; скидка = 10 % полной базы (округление до ₽).
         base_cash = result.cost_breakdown.total_base_cash
         discount_amount = result.cost_breakdown.discount_amount
-        furniture = result.total_cash - result.cost_breakdown.delivery_client
+        furniture = result.total_cash - result.cost_breakdown.delivery_client - result.cost_breakdown.measurement
         assert abs(discount_amount - base_cash * 0.10) <= 0.5
         assert abs(furniture - (base_cash - discount_amount)) <= 0.01
 

@@ -25,11 +25,6 @@ from app.models.price import PriceItem
 from app.services.calc_engine import CalculationResult, calculate_full_cost
 from app.services.calculation_persist import apply_result
 from app.services.cost_calc import DiscountInfo
-from app.services.order_calc import (
-    apply_order_totals,
-    calculate_order,
-    product_from_result,
-)
 from app.services.price_book import load_price_book
 from app.services.pricing_policy import (
     PricingPolicy,
@@ -110,12 +105,10 @@ class CalculationService:
             ),
             has_spec=has_spec,
         )
-        # Компоненты считает существующее ядро; итог/общие расходы — OrderTotals.
-        order = calculate_order(
-            [product_from_result(result, name=zone_type or "Изделие")],
-            discount=discount, policy=resolved_policy,
-        )
-        return apply_order_totals(result, order)
+        # CORE-04: финальные деньги уже посчитаны `calculate_full_cost`
+        # (тот же `calculate_cost`, что и у заказа). Второго расчёта и
+        # перезаписи полей через OrderTotals здесь больше нет.
+        return result
 
     async def preview_calculation(
         self,

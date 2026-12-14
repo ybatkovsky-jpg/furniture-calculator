@@ -96,7 +96,9 @@ def test_discount_lowers_every_variant() -> None:
     )
     for before, after in zip(full, discounted):
         assert after.final_cash < before.final_cash
-        assert abs(after.final_cash - before.final_cash * 0.9) < 1
+        # Скидка применяется к цене мебели; доставка 10 000 не скидывается.
+        expected = round((before.final_cash - 10_000) * 0.9 + 10_000, 2)
+        assert abs(after.final_cash - expected) < 1
 
 
 def test_variants_differ_by_materials() -> None:

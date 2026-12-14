@@ -98,13 +98,14 @@ class PricingPolicy:
         return data
 
     def as_cost_kwargs(self) -> dict[str, float]:
-        """Только параметры, которые принимает `calculate_cost`."""
+        """Все параметры, которые принимает `calculate_cost`."""
         return {
             "manufacturing_rate": self.manufacturing_rate,
             "installation_rate": self.installation_rate,
             "design_rate": self.design_rate,
             "overhead_rate": self.overhead_rate,
             "profit_rate": self.profit_rate,
+            "risk_reserve_rate": self.risk_reserve_rate,
             "tech_director_rate": self.tech_director_rate,
             "manager_rate": self.manager_rate,
             "designer_rate": self.designer_rate,

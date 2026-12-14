@@ -33,7 +33,8 @@ def test_single_product_uses_order_path() -> None:
     same = calculate_order([product("A", "Кухня")])
     assert one.final_cash == same.final_cash
     assert one.measurement == 2500
-    assert one.aggregate.total_base_cash + 2500 + 10000 == one.final_cash
+    assert one.aggregate.measurement == 2500
+    assert one.aggregate.total_base_cash + 10000 == one.final_cash
 
 
 def test_apartment_four_products_shared_once() -> None:
@@ -43,7 +44,7 @@ def test_apartment_four_products_shared_once() -> None:
     assert len(order.products) == 4
     assert sum(1 for row in order.shared if row["name"] == "Замер объекта") == 1
     assert sum(1 for row in order.shared if row["name"] == "Доставка") == 1
-    assert order.final_cash == order.aggregate.total_base_cash + 12500
+    assert order.final_cash == order.aggregate.total_base_cash + 10000
 
 
 def test_hierarchy() -> None:

@@ -193,13 +193,34 @@ def calculate_order(
 ) -> OrderTotals:
     """Свести изделия в один заказ.
 
-    Общие расходы (замер, доставка) добавляются ровно один раз. Стоимости
-    изделий должны быть без этих общих расходов.
+    CORE-04: финальные деньги считает **один** `calculate_cost` — тот же,
+    что и у одиночного расчёта. Замер и доставка передаются в него сразу,
+    а не добавляются повторно сверху; `apply_order_totals` больше не нужен.
+    Общие расходы (замер, доставка) входят в заказ ровно один раз.
     """
     if not products:
         raise ValueError("заказ без изделий")
     if trips < 0:
         raise ValueError("число рейсов не может быть отрицательным")
+
+    from app.services.pricing_policy import coerce_policy
+
+    resolved_policy = coerce_policy(policy)
+    measurement = measurement_fee if measurement_override is None else measurement_override
+    if delivery_override is not None:
+        delivery = delivery_override
+    elif pickup:
+        delivery = 0.0
+    else:
+        delivery = delivery_per_trip * trips
+
+    policy_kwargs = resolved_policy.as_cost_kwargs()
+    # Суммы замера/доставки заказа важнее значений политики по умолчанию.
+    policy_kwargs.pop("measurement_fee", None)
+    policy_kwargs.pop("delivery_fee_client", None)
+    if profit_rate is not None:
+        policy_kwargs["profit_rate"] = profit_rate
+
     aggregate = calculate_cost(
         material_cost=(
             material_cost_override
@@ -215,39 +236,20 @@ def calculate_order(
         accessories_cost=sum(p.accessories_cost for p in products),
         subcontractor_cost=sum(p.subcontractor_cost for p in products),
         fastener_cost=sum(p.fastener_cost for p in products),
-        measurement_fee=0.0,
-        delivery_fee=0.0,
-        delivery_fee_client=0.0,
+        measurement_fee=measurement,
+        delivery_fee_client=delivery,
         discount=discount,
-        manufacturing_rate=getattr(policy, "manufacturing_rate", 0.80),
-        installation_rate=getattr(policy, "installation_rate", 0.15),
-        design_rate=getattr(policy, "design_rate", 0.10),
-        overhead_rate=getattr(policy, "overhead_rate", 0.05),
-        tech_director_rate=getattr(policy, "tech_director_rate", 0.015),
-        manager_rate=getattr(policy, "manager_rate", 0.0),
-        designer_rate=getattr(policy, "designer_rate", 0.0),
-        noncash_markup=getattr(policy, "noncash_markup", 1.10),
-        profit_rate=(getattr(policy, "profit_rate", 0.30) if policy is not None else (0.30 if profit_rate is None else profit_rate)),
+        **policy_kwargs,
     )
-    measurement = measurement_fee if measurement_override is None else measurement_override
-    if delivery_override is not None:
-        delivery = delivery_override
-    elif pickup:
-        delivery = 0.0
-    else:
-        delivery = delivery_per_trip * trips
     shared = [
         {"name": "Замер объекта", "amount": measurement},
         {"name": "Доставка", "amount": delivery, "trips": trips, "pickup": pickup},
     ]
-    # Замер и доставка — отдельные общие строки, в агрегат изделий не входят.
-    final_cash = round(aggregate.final_cash + measurement + delivery, 2)
-    final_noncash = round(aggregate.final_noncash + measurement + delivery, 2)
     return OrderTotals(
         products=products, aggregate=aggregate, measurement=measurement, delivery=delivery,
         trips=trips, pickup=pickup, shared=shared,
         joint_nesting=joint_nesting(products, sheet_sizes),
-        final_cash=final_cash, final_noncash=final_noncash,
+        final_cash=aggregate.final_cash, final_noncash=aggregate.final_noncash,
     )
 
 
@@ -271,28 +273,3 @@ def product_from_result(result: Any, product_id: str = "P01", name: str = "Из�
         subcontractor_cost=float(getattr(b, "subcontractor_cost", 0)),
         fastener_cost=float(getattr(b, "fastener_cost", 0)),
     )
-
-
-def apply_order_totals(result: Any, order: OrderTotals) -> Any:
-    """Перенести итоговые общие расходы заказа в существующий CalculationResult."""
-    b = result.cost_breakdown
-    b.measurement = order.measurement
-    b.delivery_client = order.delivery
-    b.cost_price = order.aggregate.cost_price
-    b.subtotal = order.aggregate.subtotal + order.measurement
-    b.manufacturing = order.aggregate.manufacturing
-    b.installation = order.aggregate.installation
-    b.design = order.aggregate.design
-    b.overhead = order.aggregate.overhead
-    b.profit = order.aggregate.profit
-    b.tech_director = order.aggregate.tech_director
-    b.total_base_cash = order.aggregate.total_base_cash
-    b.discount_amount = order.aggregate.discount_amount
-    b.price_after_discount = order.aggregate.price_after_discount
-    b.designer_bonus_amount = order.aggregate.designer_bonus_amount
-    b.furniture_cash = order.aggregate.furniture_cash
-    b.final_cash = order.final_cash
-    b.final_noncash = order.final_noncash
-    result.total_cash = order.final_cash
-    result.total_noncash = order.final_noncash
-    return result

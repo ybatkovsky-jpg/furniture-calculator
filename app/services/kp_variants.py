@@ -16,11 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from app.services.calc_engine import calculate_full_cost
-from app.services.order_calc import (
-    apply_order_totals,
-    calculate_order,
-    product_from_result,
-)
+from app.services.cost_calc import DiscountInfo
 from app.services.price_book import load_price_book_sync
 
 DB_PATH = Path(__file__).resolve().parents[2] / "data" / "furniture.db"
@@ -277,25 +273,24 @@ def build_variants(
         materials, hardware, materials_text = _materials_for(catalog, rules, share)
         if not materials.get("ldsp"):
             continue
+        discount = (
+            DiscountInfo(discount_type="percent", discount_value=discount_percent)
+            if discount_percent > 0
+            else None
+        )
         result = calculate_full_cost(
             modules,
             materials,
             hardware,
             [],
+            discount_info=discount,
             zone_type=zone_type,
             options=options or None,
             price_book=price_book,
         )
-        result = apply_order_totals(
-            result, calculate_order([product_from_result(result, name=f"{name}")])
-        )
         breakdown = result.cost_breakdown
         cash = float(breakdown.final_cash)
-        # Наценку безнала берём отношением из расчёта — политика уже применена.
-        ratio = (float(result.total_noncash) / cash) if cash else 1.0
-        if discount_percent > 0:
-            cash = round(cash * (1 - discount_percent / 100), 2)
-        noncash = round(cash * ratio, 2)
+        noncash = float(breakdown.final_noncash)
         variants.append(
             Variant(
                 name=name,

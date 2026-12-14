@@ -595,15 +595,16 @@ def build_estimate(
             totals.purchase_cost + totals.work_cost + totals.profit + totals.salaries
         )
         bonus = money((quote.get("totals") or {}).get("designer_bonus_amount"))
-        if bonus == 0 and abs(
-            expected_base - totals.discount - totals.furniture_cash
-        ) > TOTAL_TOLERANCE:
+        # FIN-02: бонус дизайнера не отключает проверку, а входит в формулу.
+        expected_furniture = expected_base - totals.discount + bonus
+        if abs(expected_furniture - totals.furniture_cash) > TOTAL_TOLERANCE:
             issues.append(
                 EstimateIssue(
                     code="final_total_mismatch",
                     message=(
                         "Цена мебели не собирается из блоков: "
-                        "себестоимость + работы + прибыль + зарплаты − скидка"
+                        "себестоимость + работы + прибыль + зарплаты "
+                        "− скидка + бонус дизайнера"
                     ),
                 )
             )

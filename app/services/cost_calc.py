@@ -318,11 +318,23 @@ def calculate_cost(
         )
 
     # 7. УСН 15% от прибыли; НДС 0. На цену клиенту не влияет.
+    # FIN-01: в расходы входит ПОЛНАЯ себестоимость (subtotal уже включает
+    # закупку, изготовление, монтаж, замер, проектирование и накладные),
+    # внутренняя доставка и выплаты техдиректору/менеджеру/дизайнеру.
+    # Доход — final_cash, включая клиентскую доставку: исключать её из
+    # налоговой базы без подтверждённого основания нельзя.
     from app.services.tax_policy import TaxPolicy
 
+    deductible_expenses = (
+        r.subtotal
+        + r.delivery_internal
+        + r.tech_director
+        + r.manager_salary
+        + r.designer_salary
+    )
     tax = TaxPolicy.from_config().calculate(
         revenue=r.final_cash,
-        deductible_expenses=r.cost_price + r.delivery_internal,
+        deductible_expenses=deductible_expenses,
     )
     r.tax_base = tax.tax_base
     r.tax_usn = tax.tax_usn

@@ -36,6 +36,30 @@ if _SOURCE_DB.exists():
 os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{_SESSION_DB.as_posix()}"
 os.environ["PROJECTS_DIR"] = str(_SESSION_DIR / "projects")
 
+# Копия рабочей БД может содержать заказы, созданные прошлыми прогонами
+# тестов. Убираем их из копии, чтобы версии/утверждения не протекали между
+# запусками (иначе test_approved_kp_is_frozen видит старое утверждение).
+if _SESSION_DB.exists():
+    _cleanup = sqlite3.connect(_SESSION_DB)
+    try:
+        for table in ("order_approvals", "order_versions"):
+            try:
+                _cleanup.execute(
+                    f"delete from {table} "
+                    "where order_id like 'itg-%' or order_id like 'iso-%'"
+                )
+            except sqlite3.OperationalError:
+                pass
+        try:
+            _cleanup.execute(
+                "delete from orders where id like 'itg-%' or id like 'iso-%'"
+            )
+        except sqlite3.OperationalError:
+            pass
+        _cleanup.commit()
+    finally:
+        _cleanup.close()
+
 
 @pytest.fixture(scope="session", autouse=True)
 def _isolated_database_paths():

@@ -55,5 +55,13 @@ def test_cost_breakdown_includes_tax_and_delivery_not_in_base():
     )
     # Налог — от прибыли, НДС 0, цена от налога не зависит.
     assert result.vat == 0
-    assert result.tax_base == result.final_cash - result.cost_price - 6_500
+    # FIN-01: расходы — полная себестоимость + внутренняя доставка + выплаты.
+    deductible = (
+        result.subtotal
+        + result.delivery_internal
+        + result.tech_director
+        + result.manager_salary
+        + result.designer_salary
+    )
+    assert result.tax_base == result.final_cash - deductible
     assert result.tax_accrual == max(result.tax_usn, result.min_tax)

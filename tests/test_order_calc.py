@@ -23,7 +23,10 @@ def test_two_products_shared_costs_once() -> None:
     assert order.delivery == 10_000
     assert order.shared[0]["amount"] == 2500
     assert order.shared[1]["amount"] == 10_000
-    assert order.final_cash == round(order.aggregate.total_base_cash + 12_500, 2)
+    # CORE-04: замер входит в общий расчёт один раз (внутри total_base_cash),
+    # доставка добавляется отдельной строкой без наценки.
+    assert order.aggregate.measurement == 2500
+    assert order.final_cash == round(order.aggregate.total_base_cash + 10_000, 2)
     assert order.aggregate.cost_price == 3600
 
 

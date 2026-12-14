@@ -68,7 +68,7 @@ function Build-Script([string]$id, $job) {
     $operation = if ($job.operation) { [string]$job.operation } else { 'extract' }
     $lines = @(
         'var outPath = "' + $resultPath + '";',
-        'var result = {status:"start", operation:"' + $operation + '", modules:[], panels:[]};',
+        'var result = {status:"start", job_id:"' + $id + '", operation:"' + $operation + '", modules:[], panels:[]};',
         'function collect(o, out) {',
         '  var t = null; try { t = o.Thickness; } catch(e) {}',
         '  if (t !== null && t !== undefined) {',
@@ -176,6 +176,9 @@ function Build-Script([string]$id, $job) {
         $lines += 'result.parameters={width:W,height:H,depth:D,shelves:N,doors:F};'
     }
     elseif ($operation -eq 'build' -or $operation -eq 'build_tree') {
+        if ($job.geometry_contract -eq 1) {
+            $lines += 'result.geometry_contract = 1;'
+        }
         foreach ($m in @($job.modules)) {
             $path = [string]$m.path
             if (-not (Test-AllowedPath $path)) { throw "path not allowed: $path" }
@@ -187,7 +190,9 @@ function Build-Script([string]$id, $job) {
             $lines += 'var b = AddBlock("' + $block + '");'
             $lines += 'b.Load("' + $path.Replace('\','/') + '"); b.Build();'
             $lines += 'b.TranslateGCS(NewVector(' + $x + ',' + $y + ',' + $z + ')); Model.Add(b);'
-            $lines += 'var mp = []; collect(b, mp); result.modules.push({id:"' + $block + '",count:mp.length,panels:mp});'
+            $lines += 'var mp = []; collect(b, mp); var rec={id:"' + $block + '",request_index:result.modules.length,count:mp.length,panels:mp};'
+            $lines += 'try { var lo=b.GabMin, hi=b.GabMax; rec.bounds_mm={min:[lo.x,lo.y,lo.z],max:[hi.x,hi.y,hi.z]}; } catch(e) { rec.bounds_error=String(e); }'
+            $lines += 'result.modules.push(rec);'
         }
         $saveTo = [string]$job.save_to
         if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }

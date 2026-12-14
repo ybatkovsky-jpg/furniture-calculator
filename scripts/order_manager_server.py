@@ -6,12 +6,17 @@ UI: http://127.0.0.1:8015/
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from app.services.order_calc import OrderProduct, calculate_order
 from app.services.order_export import kp_markdown, write_excel

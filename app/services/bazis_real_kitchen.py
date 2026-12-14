@@ -178,8 +178,10 @@ def _variant_material(material_name: str, thickness: float) -> dict | None:
     if material_name == BODY_MATERIAL:
         return {
             "name": "LAMARTY однотон (белый, 16 мм)",
-            "article": "CAT-00302",
-            "item_id": 302,
+            # Артикул не подтверждён исходным PRO100/КП для конкретной
+            # позиции: реконструкция не вправе назначать ценовую позицию.
+            "article": None,
+            "item_id": None,
             "thickness_mm": thickness,
             "thickness_status": "project_evidence",
             "decor_code": "LAMARTY white",
@@ -579,19 +581,26 @@ def real_kitchen_spec(*, with_hardware: bool = True) -> BazisSpec:
     return spec
 
 
-def project_catalog(catalog: dict[str, list[dict]]) -> dict[str, list[dict]]:
-    """Проектная копия каталога: LAMARTY 16 мм по КП 29.06, без записи в БД.
+def project_catalog(
+    catalog: dict[str, list[dict]], *, confirmed_articles: tuple[str, ...] = ()
+) -> dict[str, list[dict]]:
+    """Проектная копия каталога без принудительной подмены характеристик.
 
-    Цена 5 100 ₽/лист уже есть в прайсе проекта; толщина 16 мм следует из
-    КП. Это проектная привязка с доказательством, а не изменение прайса.
+    Ранее здесь артикулу CAT-00302 (LAMARTY однотон) дописывалась толщина
+    16 мм по упоминанию в КП. Это меняло характеристику позиции прайса без
+    подтверждения конкретного артикула. Теперь каталог возвращается как
+    есть; решение о привязке принимает ``project_selections`` и только для
+    артикула из явного списка подтверждений.
     """
     result = copy.deepcopy(catalog)
-    for row in result.get("ldsp", []):
-        if row.get("id") == 302:
-            row["thickness_mm"] = 16.0
-            row["project_evidence"] = (
-                "КП 29.06: корпус ЛДСП 16 мм Lamarty; цена 5100 из прайса проекта"
-            )
+    confirmed = set(confirmed_articles)
+    for rows in result.values():
+        for row in rows:
+            if any(
+                str(row.get(key) or "") in confirmed
+                for key in ("article", "sku", "internal_id", "manufacturer_sku")
+            ):
+                row["project_evidence"] = "артикул подтверждён для проекта отдельно"
     return result
 
 
@@ -616,45 +625,71 @@ def build_project_story_materials(source_stats: dict) -> dict:
     }
 
 
-def project_selections(catalog: dict[str, list[dict]]) -> dict[str, Any]:
+def project_selections(
+    catalog: dict[str, list[dict]], *, confirmed_articles: tuple[str, ...] = ()
+) -> dict[str, Any]:
     """Зафиксированные выборы проекта без перебора комплектаций.
 
-    Для корпуса используется только LAMARTY 16 мм (проектная привязка).
+    Позиция прайса попадает в выбор только если:
+    * её артикул явно подтверждён для проекта (``confirmed_articles``);
+    * её собственные характеристики уже совместимы с CAD (толщина, единица,
+      формат, направление текстуры) — характеристики не переписываются.
     Остальные роли намеренно пусты: FIRMAX/EVOGLOSS 19 мм в текущем прайсе
     не сопоставлены, поэтому подменять их другими брендами/толщинами нельзя.
     """
     from app.services.variant_catalog import Selection, canonical_entries
 
-    resolved = project_catalog(catalog)
+    resolved = project_catalog(catalog, confirmed_articles=confirmed_articles)
     row = next(
         (item for item in resolved.get("ldsp", []) if item.get("id") == 302),
         None,
     )
-    entry = canonical_entries([row], "ldsp")[0] if row else None
+    confirmed = set(confirmed_articles)
+    article_ids = {
+        str((row or {}).get(key) or "")
+        for key in ("article", "sku", "internal_id", "manufacturer_sku")
+    } - {""}
+    article = next(iter(sorted(article_ids)), "")
+    is_confirmed = bool(article_ids & confirmed)
+    entry = (
+        canonical_entries([row], "ldsp")[0]
+        if row and is_confirmed
+        else None
+    )
     selections: dict[str, Any] = {
         role: Selection(entry=None, compatibility="missing")
         for role in ("ldsp", "edge", "facades", "hinges", "drawers", "handles")
     }
     if entry is not None:
-        selections["ldsp"] = Selection(
-            entry=entry, compatibility="verified",
-            matched_by="project_evidence",
-            warnings=(
-                "LAMARTY 16 мм: толщина и цена из КП/прайса проекта; "
-                "в рабочей БД толщина позиции не заполнена",
-            ),
-        )
+        if entry.thickness_mm is not None and abs(entry.thickness_mm - 16.0) <= 0.01:
+            selections["ldsp"] = Selection(
+                entry=entry, compatibility="verified",
+                matched_by="confirmed_article",
+                warnings=(),
+            )
+        else:
+            selections["ldsp"] = Selection(
+                entry=None, compatibility="mismatch",
+                matched_by="confirmed_article",
+                warnings=(
+                    f"артикул {article} подтверждён, но толщина позиции "
+                    f"{entry.thickness_mm!r} не равна 16 мм; характеристика "
+                    "прайса не переписывается",
+                ),
+            )
     return selections
 
 
 def estimate_real_kitchen(
     catalog: dict[str, list[dict]],
     policy: Any,
+    *,
+    confirmed_articles: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Смета реального проекта существующим ядром `tier_estimate`."""
     from app.services.bazis_tier_estimate import tier_estimate
 
-    resolved = project_catalog(catalog)
+    resolved = project_catalog(catalog, confirmed_articles=confirmed_articles)
     spec = real_kitchen_spec()
     row = tier_estimate(
         spec,
@@ -662,7 +697,9 @@ def estimate_real_kitchen(
         catalog=resolved,
         hardware_counts={},
         job_id="real-kitchen-02",
-        selections=project_selections(catalog),
+        selections=project_selections(
+            catalog, confirmed_articles=confirmed_articles
+        ),
         policy=policy,
     )
     row["tier"] = "real"

@@ -25,6 +25,7 @@ def item(item_id: int, name: str, price: float, unit: str, *, category: str,
         "sku": sku,
         "sheet_width_mm": extra.get("sheet_width_mm"),
         "sheet_height_mm": extra.get("sheet_height_mm"),
+        "grain_direction": extra.get("grain_direction"),
     }
 
 
@@ -32,11 +33,14 @@ def catalog() -> dict[str, list[dict]]:
     return {
         "ldsp": [
             item(1, "ТОМЛЕСДРЕВ белый", 3600, "лист", category="ЛДСП", thickness=16,
-                 sku="TOM-16", sheet_width_mm=2800, sheet_height_mm=2070),
+                 sku="TOM-16", sheet_width_mm=2800, sheet_height_mm=2070,
+                 grain_direction="нет"),
             item(2, "LAMARTY однотон", 5100, "лист", category="ЛДСП", thickness=16,
-                 sku="LAM-16", sheet_width_mm=2800, sheet_height_mm=2070),
+                 sku="LAM-16", sheet_width_mm=2800, sheet_height_mm=2070,
+                 grain_direction="нет"),
             item(3, "EGGER ЛДСП", 6650, "лист", category="ЛДСП", thickness=16,
-                 sku="EGG-16", sheet_width_mm=2750, sheet_height_mm=1830),
+                 sku="EGG-16", sheet_width_mm=2750, sheet_height_mm=1830,
+                 grain_direction="нет"),
         ],
         "facades": [
             item(10, "ФАСАДЫ ПВХ ЭФТРИ ПРОСТАЯ ФРЕЗЕРОВКА (I ГРУППА) 18 мм", 4751, "м²",
@@ -251,6 +255,21 @@ def test_missing_sheet_thickness_blocks_16mm_carcass_pricing() -> None:
         for item in row["missing"]
     )
     assert row["assumptions"] == []
+
+
+def test_missing_grain_direction_is_not_forced() -> None:
+    catalog_without_grain = catalog()
+    for item in catalog_without_grain["ldsp"]:
+        item["grain_direction"] = None
+    row = tier_estimate(spec(), tier_key="base",
+                        catalog=catalog_without_grain,
+                        hardware_counts={"hinges": 2, "handles": 1})
+    assert [line for line in row["procurement"]["lines"]
+            if line.get("role") == "ldsp"] == []
+    assert any(
+        item.get("reason") == "grain_convention_unverified"
+        for item in row["missing"]
+    )
 
 
 def test_32mm_sheet_price_never_prices_16mm_carcass() -> None:

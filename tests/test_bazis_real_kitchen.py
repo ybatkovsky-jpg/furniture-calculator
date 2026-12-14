@@ -15,6 +15,8 @@ from app.services.bazis_real_kitchen import (
     build_real_kitchen_context_tree,
     build_real_kitchen_tree,
     estimate_real_kitchen,
+    project_catalog,
+    project_selections,
     real_kitchen_spec,
 )
 from app.services.pricing_policy import coerce_policy
@@ -98,12 +100,9 @@ def test_geometry_is_valid_and_context_is_explicitly_marked():
     assert all(panel["decorative_context"] for panel in context["panels"])
     assert all(not panel["decorative_context"] for panel in billable["panels"])
     body = [panel for panel in billable["panels"]
-            if (panel.get("material") or {}).get("article") == "CAT-00302"]
+            if (panel.get("material") or {}).get("article") is None
+            and (panel.get("material") or {}).get("decor_code") == "LAMARTY white"]
     assert body
-    assert all(
-        (panel["material"] or {}).get("decor_code") == "LAMARTY white"
-        for panel in body
-    )
     facade = [panel for panel in billable["panels"]
               if "EVOGLOSS" in str((panel.get("material") or {}).get("price_material"))]
     assert facade
@@ -147,3 +146,41 @@ def test_source_inventory_is_anonymized_and_keeps_counts():
     assert data["details"]["by_thickness_mm"]["16"]["units"] == 97
     assert data["hardware"]["positions"] == 13
     assert "Истомина" not in path.read_text(encoding="utf-8")
+
+
+def test_project_catalog_never_forces_price_item_characteristics():
+    data = _catalog()
+    before = deepcopy(data)
+    resolved = project_catalog(data, confirmed_articles=("CAT-00302",))
+    row = next(item for item in resolved["ldsp"] if item["id"] == 302)
+    # Толщину позиции прайса не дописываем даже при подтверждённом артикуле.
+    assert row["thickness_mm"] is None
+    assert row["project_evidence"]
+    assert data == before
+
+
+def test_project_selection_requires_confirmed_article_and_matching_thickness():
+    data = _catalog()
+    unconfirmed = project_selections(data)
+    assert unconfirmed["ldsp"].entry is None
+    # Артикул подтверждён, но характеристика прайса (толщина) не заполнена:
+    # выбор не подменяет её, а честно фиксирует несовместимость.
+    mismatch = project_selections(data, confirmed_articles=("CAT-00302",))
+    assert mismatch["ldsp"].entry is None
+    assert mismatch["ldsp"].compatibility == "mismatch"
+    assert "толщина" in " ".join(mismatch["ldsp"].warnings)
+
+    filled = _catalog()
+    next(item for item in filled["ldsp"] if item["id"] == 302)["thickness_mm"] = 16
+    selected = project_selections(filled, confirmed_articles=("CAT-00302",))
+    assert selected["ldsp"].entry is not None
+    assert selected["ldsp"].compatibility == "verified"
+
+
+def test_estimate_without_confirmed_article_does_not_use_lamarty_sheet():
+    row = estimate_real_kitchen(_catalog(), coerce_policy(None))
+    assert not any(
+        line.get("role") == "ldsp"
+        for line in row["procurement"]["lines"]
+    )
+    assert row["client_price"]["status"] == "blocked"

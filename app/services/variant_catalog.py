@@ -198,6 +198,9 @@ class CatalogEntry:
     purchase_unit: str = ""
     calculation_unit: str = ""
     supplier_sku: str = ""
+    grain_direction: str | None = None
+    is_active: int = 1
+    requires_manual_price: int = 0
 
     @property
     def text(self) -> str:
@@ -249,6 +252,9 @@ class CatalogEntry:
             "purchase_unit": self.purchase_unit,
             "calculation_unit": self.calculation_unit,
             "supplier_sku": self.supplier_sku,
+            "grain_direction": self.grain_direction,
+            "is_active": self.is_active,
+            "requires_manual_price": self.requires_manual_price,
         }
 
 
@@ -310,6 +316,17 @@ def _make_entry(row: Any, role: str) -> CatalogEntry:
         purchase_unit=str(_field(row, "purchase_unit", "") or ""),
         calculation_unit=str(_field(row, "calculation_unit", "") or ""),
         supplier_sku=str(_field(row, "supplier_sku", "") or ""),
+        grain_direction=(
+            str(_field(row, "grain_direction"))
+            if _field(row, "grain_direction") is not None
+            else None
+        ),
+        is_active=int(_field(row, "is_active", 1) if _field(row, "is_active") is not None else 1),
+        requires_manual_price=int(
+            _field(row, "requires_manual_price", 0)
+            if _field(row, "requires_manual_price") is not None
+            else 0
+        ),
     )
 
 
@@ -348,6 +365,7 @@ def load_catalog(db_path: str | Path | None = None) -> dict[str, list[dict]]:
             "purchase_unit",
             "calculation_unit",
             "supplier_sku",
+            "grain_direction",
         ]
         select_columns = base_columns + [c for c in optional if c in columns]
         manual_filter = "and coalesce(requires_manual_price, 0) = 0" if "requires_manual_price" in columns else ""

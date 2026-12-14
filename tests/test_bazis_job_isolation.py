@@ -19,14 +19,26 @@ class TestBazisJobIsolation(unittest.TestCase):
         self.base = self.root / "base"
         self.gateway = self.root / "gateway"
         self.confirmed = self.root / "confirmed.json"
-        self.lib = self.root / "lib.b3d"
+        self.library = self.root / "library"
+        self.library.mkdir()
+        self.lib = self.library / "lib.b3d"
         self.lib.write_text("fake library")
-        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base", "library_width_mm": 600, "height_mm": 720, "depth_mm": 560}]}))
+        self.gateway.mkdir()
+        from scripts.bazis_module_selector import digest
+        rows = [{"id": f"{width}-{height}-{depth}", "type": "lower_base", "construction_id": "door",
+                 "features": {"facades": 1, "drawers": 0}, "root": "library", "path": "lib.b3d",
+                 "status": "reviewed", "reviewed_by": "fixture", "evidence": "fixture",
+                 "sha256": digest(self.lib), "measured_mm": {"width": width, "height": height, "depth": depth}}
+                for width, height, depth in ((600, 720, 560), (650, 720, 560),
+                                              (600, 725, 560), (600, 720, 565))]
+        (self.gateway / "reviewed_modules.json").write_text(json.dumps({"schema_version": 1, "modules": rows}))
+        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base", "construction_id": "door", "facades": 1, "drawers": 0, "library_width_mm": 600, "height_mm": 720, "depth_mm": 560}]}))
         self.base.mkdir()
         (self.base / "MODEL_COST.json").write_text(json.dumps({"cost_default_30": 999999}))
         self.addCleanup(patch.stopall)
         patch.multiple(orch, BASE=self.base, GATEWAY=self.gateway,
-                       CONFIRMED=self.confirmed, LIB={"lower_base": self.lib}).start()
+                       CONFIRMED=self.confirmed, LIBRARY_ROOT=self.library,
+                       INDEX=self.root / "no-index.csv").start()
         self.job_status = "success"
         self.reply_id = None
         self.make_model = True
@@ -137,12 +149,12 @@ class TestBazisJobIsolation(unittest.TestCase):
         self.assertEqual((a["cost_30"], b["cost_30"]), (500, 500))
 
     def test_unsupported_module_is_not_silently_removed(self):
-        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base", "library_width_mm": 600, "height_mm": 720, "depth_mm": 560}, {"type": "unknown"}]}))
+        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base", "construction_id": "door", "facades": 1, "drawers": 0, "library_width_mm": 600, "height_mm": 720, "depth_mm": 560}, {"type": "unknown"}]}))
         self.assert_failure("unsupported_or_missing_module")
         self.run.assert_not_called()
 
     def test_confirmed_650_cannot_be_priced_as_600(self):
-        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base",
+        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base", "construction_id": "door", "facades": 1, "drawers": 0,
             "library_width_mm": 600, "confirmed_width_mm": 650, "height_mm": 720, "depth_mm": 560}]}))
         self.assert_failure("module_dimension_mismatch")
         self.run.assert_not_called()
@@ -152,14 +164,14 @@ class TestBazisJobIsolation(unittest.TestCase):
     def test_depth_and_height_are_checked(self):
         for key in ("depth_mm", "height_mm"):
             with self.subTest(key=key):
-                module = {"type": "lower_base", "library_width_mm": 600, "height_mm": 720, "depth_mm": 560}
+                module = {"type": "lower_base", "construction_id": "door", "facades": 1, "drawers": 0, "library_width_mm": 600, "height_mm": 720, "depth_mm": 560}
                 module[key] += 5
                 self.confirmed.write_text(json.dumps({"modules": [module]}))
                 self.assert_failure("module_dimension_mismatch")
         self.run.assert_not_called()
 
     def test_missing_dimensions_are_not_guessed(self):
-        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base", "library_width_mm": 600}]}))
+        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base", "construction_id": "door", "facades": 1, "drawers": 0, "library_width_mm": 600}]}))
         self.assert_failure("invalid_confirmed_dimensions")
         self.run.assert_not_called()
 

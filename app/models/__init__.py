@@ -11,7 +11,7 @@ from app.models.price import PriceHistory, PriceItem
 from app.models.project import Project
 from app.models.project_status import ProjectStatus
 from app.models.settings import CalcSettings
-from app.models.web_quote import WebQuote
+from app.models.web_quote import WebQuote, WebQuoteOwnerAudit
 from app.models.web_quote_version import WebQuoteVersion
 
 __all__ = [
@@ -29,5 +29,6 @@ __all__ = [
     "Project",
     "ProjectStatus",
     "WebQuote",
+    "WebQuoteOwnerAudit",
     "WebQuoteVersion",
 ]

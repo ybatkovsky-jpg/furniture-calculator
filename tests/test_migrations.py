@@ -77,10 +77,13 @@ def test_init_db_applies_migrations_to_fresh_database(tmp_path):
         assert {"order_id", "version_no", "snapshot", "approved_by"} <= _columns(
             connection, "order_approvals"
         )
+        assert {"quote_id", "old_owner", "new_owner", "changed_by"} <= _columns(
+            connection, "web_quote_owner_audit"
+        )
         revision = connection.execute(
             "select version_num from alembic_version"
         ).fetchone()[0]
-        assert revision == "e2a3b4c5d6e7"
+        assert revision == "f3b4c5d6e7a8"
     finally:
         connection.close()
 

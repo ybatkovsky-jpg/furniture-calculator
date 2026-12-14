@@ -30,3 +30,18 @@ class WebQuote(Base):
 
     def __repr__(self) -> str:
         return f"<WebQuote {self.id}>"
+
+
+class WebQuoteOwnerAudit(Base):
+    """Журнал назначения владельцев старым веб-расчётам (STO-05)."""
+
+    __tablename__ = "web_quote_owner_audit"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    quote_id = Column(String(32), nullable=False, index=True)
+    old_owner = Column(String(64), nullable=True)
+    new_owner = Column(String(64), nullable=False)
+    changed_by = Column(String(120), nullable=False)
+    reason = Column(String(255), nullable=False)
+    changed_at = Column(DateTime, default=utc_now, nullable=False)
+

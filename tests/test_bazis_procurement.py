@@ -209,3 +209,13 @@ def test_database_failure_does_not_create_new_cost(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match='database unavailable'):
         pipeline.main()
     assert not (pipeline.OUT / 'MODEL_COST.json').exists()
+
+
+def test_mapping_unit_must_match_actual_price_unit():
+    mapping = {'source_name': 'CAD/16', 'source_unit': 'м²', 'price_item_id': 1,
+               'grade': 'confirmed', 'confirmed_by': 'technologist'}
+    item = price(price_unit='лист', sheet_width_mm=1200, sheet_height_mm=1000, grain_direction='нет')
+    result = build_procurement(spec([panel(material='CAD/16')]), [item], [mapping],
+                               nest=lambda *a, **k: pytest.fail('must not nest'))
+    assert result['known_purchase_cost_rub'] is None
+    assert result['missing'][0]['reason'] == 'unit_conversion_required'

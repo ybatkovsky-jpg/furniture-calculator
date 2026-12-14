@@ -1,9 +1,12 @@
 # BazisGateway v2 — расширение существующего файлового шлюза.
 # Не запускать параллельно со старым gateway.ps1.
 $ErrorActionPreference = 'Stop'
-$root = 'C:\Users\Public\BazisGateway'
-$exe = 'C:\Program Files (x86)\BazisSoft\Bazis\Bazis.exe'
-$allowedRoots = @('C:\Users\Public\BazisGateway', 'D:\BazisMebel')
+$root = if ($env:BAZIS_GATEWAY_ROOT) { [IO.Path]::GetFullPath($env:BAZIS_GATEWAY_ROOT) } else { 'C:\Users\Public\BazisGateway' }
+$exe = if ($env:BAZIS_EXE) { [IO.Path]::GetFullPath($env:BAZIS_EXE) } else { 'C:\Program Files (x86)\BazisSoft\Bazis\Bazis.exe' }
+$libraryRoot = if ($env:BAZIS_LIBRARY_ROOT) { [IO.Path]::GetFullPath($env:BAZIS_LIBRARY_ROOT) } else { 'D:\BazisMebel' }
+$allowedRoots = @($root, $libraryRoot)
+New-Item -ItemType Directory -Force $root | Out-Null
+if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw "BAZIS executable not found" }
 $outputRoot = Join-Path $root 'output'
 $timeoutSec = 300
 $logPath = Join-Path $root 'gateway.log'

@@ -86,6 +86,12 @@ def order_lines(order: OrderTotals) -> list[dict[str, Any]]:
     return rows
 
 
+def order_is_balanced(order: OrderTotals, tolerance: float = 0.05) -> bool:
+    """Сумма строк КП равна final_cash (CORE-03, этап 4)."""
+    rows = order_lines(order)
+    return abs(float(rows[-1]["amount"]) - float(order.final_cash)) <= tolerance
+
+
 def kp_markdown(order: OrderTotals, title: str = "Коммерческое предложение") -> str:
     lines = [f"# {title}", "", "| Позиция | Сумма |", "|---|---:|"]
     for row in order_lines(order):

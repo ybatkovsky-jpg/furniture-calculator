@@ -51,7 +51,11 @@ from app.services.order_calc import (
     OrderProduct,
     calculate_order,
 )
-from app.services.order_export import kp_markdown, write_excel
+from app.services.order_export import (
+    kp_markdown,
+    order_is_balanced,
+    write_excel,
+)
 from app.services.order_store import (
     approve_order,
     backup_database,
@@ -2313,6 +2317,16 @@ def order_approve(order_id: str, request: Request, payload: dict) -> dict:
     _require_owner(request, stored)
     manager = require_manager(request)
     calc = _calculate_web_order(stored["meta"]["payload"])
+    if not calc.can_issue_kp:
+        return JSONResponse(
+            {"detail": "КП заблокировано", "reasons": calc.blocking_reasons},
+            status_code=409,
+        )
+    if not order_is_balanced(calc):
+        return JSONResponse(
+            {"detail": "Сумма строк КП не равна итогу"},
+            status_code=409,
+        )
     snapshot = {
         "order_id": order_id,
         "version_no": int(payload.get("version") or len(stored.get("versions") or [])),
@@ -2346,6 +2360,16 @@ def order_kp(order_id: str, request: Request) -> dict:
         return {"markdown": approval.get("kp", ""), "frozen": True,
                 "version": approval.get("version_no")}
     calc = _calculate_web_order(stored["meta"]["payload"])
+    if not calc.can_issue_kp:
+        return JSONResponse(
+            {"detail": "КП заблокировано", "reasons": calc.blocking_reasons},
+            status_code=409,
+        )
+    if not order_is_balanced(calc):
+        return JSONResponse(
+            {"detail": "Сумма строк КП не равна итогу"},
+            status_code=409,
+        )
     return {"markdown": kp_markdown(calc), "frozen": False}
 
 

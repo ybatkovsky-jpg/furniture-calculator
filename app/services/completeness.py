@@ -64,9 +64,9 @@ def check_modules(
 
     for index, module in enumerate(modules):
         module_type = str(module.get("type") or "")
-        width = float(module.get("width") or 0)
-        height = float(module.get("height") or 0)
-        depth = float(module.get("depth") or 0)
+        width = float(module.get("width") or module.get("width_mm") or 0)
+        height = float(module.get("height") or module.get("height_mm") or 0)
+        depth = float(module.get("depth") or module.get("depth_mm") or 0)
         if module_type not in KNOWN_TYPES:
             issues.append(
                 CompletenessIssue(
@@ -87,10 +87,23 @@ def check_modules(
             )
 
         facades = module.get("facades") or {}
-        doors = int(facades.get("count") or 0)
+        if isinstance(facades, dict):
+            doors = int(facades.get("count") or 0)
+        elif isinstance(facades, list):
+            doors = len(facades)
+        else:
+            doors = 0
         door_system = str(module.get("door_system") or "").lower()
-        handle_mode = str(module.get("handle_mode") or "").lower()
-        drawers = int((module.get("drawers") or {}).get("count") or 0)
+        handle_mode = str(
+            module.get("handle_mode") or hardware.get("handle_mode") or ""
+        ).lower()
+        drawers_raw = module.get("drawers") or {}
+        if isinstance(drawers_raw, dict):
+            drawers = int(drawers_raw.get("count") or 0)
+        elif isinstance(drawers_raw, list):
+            drawers = len(drawers_raw)
+        else:
+            drawers = 0
 
         if doors > 0:
             if door_system not in SLIDING and not hinges_selected:
@@ -157,6 +170,8 @@ def check_modules(
                 )
         if drawers > 0 and drawers_selected:
             series = hardware.get("drawers") or {}
+            if isinstance(series, list):
+                series = series[0] if series and isinstance(series[0], dict) else {}
             if series.get("max_width_mm") and series.get("max_load_kg"):
                 issues.extend(
                     CompletenessIssue(issue.code, issue.severity, issue.message, index)

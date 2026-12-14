@@ -61,6 +61,11 @@ class CalculationResult:
     parts_area_m2: float = 0.0
     parts_edge_totals: dict[str, float] = field(default_factory=dict)
     purchase: PurchaseList | None = None
+    # CORE-01: текстура ЛДСП запрещает поворот деталей при раскрое.
+    grain_locked: bool = False
+    # REC-01/этап 4: конструктивная полнота и блокирующие причины.
+    completeness: dict[str, Any] = field(default_factory=dict)
+    blocking_reasons: list[str] = field(default_factory=list)
 
     # P1-10: снимок цен и коэффициентов, по которому посчитан результат.
     price_book: dict[str, float] = field(default_factory=dict)
@@ -273,6 +278,20 @@ def calculate_full_cost(
     from app.services.quantity_calc import SHEET_LDSP_BY_BRAND
 
     result.bom = build_bom(modules)
+    # CORE-01: декор/артикул и текстура попадают в физические детали, чтобы
+    # совместный раскрой не смешивал разные декоры и не крутил текстуру.
+    result.grain_locked = str(quantities.ldsp_material or "") == "текстура"
+    ldsp_value = (selected_materials or {}).get("ldsp")
+    ldsp_id = ""
+    if isinstance(ldsp_value, dict):
+        ldsp_id = str(ldsp_value.get("id") or "")
+    elif isinstance(ldsp_value, list) and ldsp_value and isinstance(ldsp_value[0], dict):
+        ldsp_id = str(ldsp_value[0].get("id") or "")
+    for module_bom in result.bom:
+        for part in module_bom.parts:
+            if material_group(part.material) == "ЛДСП":
+                part.decor = str(ldsp_name or "")
+                part.material_id = ldsp_id
     ldsp_sheet = SHEET_LDSP_BY_BRAND.get(
         quantities.ldsp_brand, SHEET_LDSP_BY_BRAND["default"]
     )
@@ -280,7 +299,7 @@ def calculate_full_cost(
         result.bom,
         sheet_sizes={"ЛДСП": (ldsp_sheet["width_mm"], ldsp_sheet["height_mm"])},
         # Направление рисунка: у текстурного ЛДСП детали не крутим.
-        grain_locked=str(quantities.ldsp_material or "") == "текстура",
+        grain_locked=result.grain_locked,
     )
 
     # Этап 3: параллельный Part-раскрой. Цену пока не меняет — нужен для
@@ -296,7 +315,7 @@ def calculate_full_cost(
     result.parts_nesting = nest_parts_guillotine(
         ldsp_parts,
         sheet_sizes={"ЛДСП": (ldsp_sheet["width_mm"], ldsp_sheet["height_mm"])},
-        grain_locked=str(quantities.ldsp_material or "") == "текстура",
+        grain_locked=result.grain_locked,
     )
     result.purchase = build_purchase_list(
         result.parts_nesting,
@@ -342,6 +361,8 @@ def calculate_full_cost(
     result.warnings = list(quantities.warnings) + list(lines_result.warnings)
     result.missing_prices = list(lines_result.missing)
     result.can_issue_kp = lines_result.can_issue_kp
+    if result.missing_prices:
+        result.blocking_reasons.extend(result.missing_prices)
     result.price_book = dict(price_book or {})
     result.policy = dict(policy.as_dict())
     # P1-17: тип фасада не выбран — КП не выпускаем до явного выбора.
@@ -361,6 +382,40 @@ def calculate_full_cost(
     compliance = policy_compliance_issues(policy)
     if compliance:
         result.warnings.extend(compliance)
+        result.can_issue_kp = False
+
+    # Этап 4: конструктивная полнота (петли/ручки/ящики/стенка) и раскрой.
+    from app.services.completeness import check_modules
+
+    result.completeness = check_modules(modules, selected_hardware or {})
+    for issue in result.completeness.get("issues", []):
+        if issue.get("severity") != "blocking":
+            continue
+        message = str(issue.get("message") or "неполная конструкция")
+        result.blocking_reasons.append(message)
+        result.warnings.append(message)
+        result.can_issue_kp = False
+
+    unplaced = list(
+        (result.parts_nesting.unplaced if result.parts_nesting else []) or []
+    ) + list((result.nesting.unplaced if result.nesting else []) or [])
+    if unplaced:
+        message = (
+            f"Раскрой: {len(unplaced)} деталей не размещены на листах — "
+            "выпуск КП запрещён"
+        )
+        result.blocking_reasons.append(message)
+        result.warnings.append(message)
+        result.can_issue_kp = False
+
+    invalid_parts = [
+        part for part in all_parts
+        if int(part.width_mm) <= 0 or int(part.height_mm) <= 0
+    ]
+    if invalid_parts:
+        message = f"Недопустимая геометрия деталей: {len(invalid_parts)}"
+        result.blocking_reasons.append(message)
+        result.warnings.append(message)
         result.can_issue_kp = False
 
     totals = lines_result.sum_by_kind()

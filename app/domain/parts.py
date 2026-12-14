@@ -49,6 +49,10 @@ class Part:
     grain_direction: str | None = None
     edge_operations: list[EdgeOperation] = field(default_factory=list)
     source_rule: str = "carcass"
+    # CORE-01: артикул и декор материала — чтобы не смешивать разные декоры
+    # в одну группу совместного раскроя.
+    material_id: str = ""
+    decor: str = ""
 
     def as_dict(self) -> dict[str, Any]:
         data = asdict(self)

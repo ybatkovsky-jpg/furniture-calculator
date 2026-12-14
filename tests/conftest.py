@@ -9,10 +9,46 @@
 
 from __future__ import annotations
 
+import os
+import shutil
 import sqlite3
+import tempfile
 from pathlib import Path
 
 import pytest
+
+# TST-03: тесты не должны писать в рабочую data/furniture.db. Изоляция
+# выставляется ДО первого импорта app.*, иначе Settings и SQLAlchemy-движок
+# захватят боевой DATABASE_URL. Копия делается через sqlite3.backup(), чтобы
+# учесть WAL; в CI, где БД нет, создаётся пустая тестовая база.
+_SESSION_DIR = Path(tempfile.mkdtemp(prefix="furniture-calc-tests-"))
+_SESSION_DB = _SESSION_DIR / "furniture.db"
+_SOURCE_DB = Path(__file__).resolve().parents[1] / "data" / "furniture.db"
+if _SOURCE_DB.exists():
+    _src = sqlite3.connect(_SOURCE_DB)
+    _dst = sqlite3.connect(_SESSION_DB)
+    try:
+        _src.backup(_dst)
+    finally:
+        _dst.close()
+        _src.close()
+
+os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{_SESSION_DB.as_posix()}"
+os.environ["PROJECTS_DIR"] = str(_SESSION_DIR / "projects")
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _isolated_database_paths():
+    """Все модульные DB_PATH указывают на копию, а не на рабочую базу."""
+    from app.services import kp_variants, price_match_store
+    from app.web import server
+
+    monkeypatch = pytest.MonkeyPatch()
+    for module in (server, kp_variants, price_match_store):
+        monkeypatch.setattr(module, "DB_PATH", _SESSION_DB)
+    yield
+    monkeypatch.undo()
+    shutil.rmtree(_SESSION_DIR, ignore_errors=True)
 
 # Схема повторяет реальную таблицу `price_items` в объёме, который читают
 # веб-сервер, `price_book` и каталог вариантов КП.

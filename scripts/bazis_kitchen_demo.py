@@ -111,6 +111,8 @@ def main() -> None:
     parser.add_argument("--tree", default="")
     parser.add_argument("--database", type=Path, required=True,
                         help="Изолированная копия прайса для диагностики")
+    parser.add_argument("--out-dir", type=Path, default=OUT,
+                        help="Каталог результатов (по умолчанию temp/kitchen)")
     parser.add_argument("--profit-rate", type=float, default=None,
                         help="Явный альтернативный сценарий, не утверждённая политика")
     args = parser.parse_args()
@@ -120,7 +122,8 @@ def main() -> None:
         tree = json.loads(Path(args.tree).read_text(encoding="utf-8"))
     else:
         tree = build_kitchen()
-    OUT.mkdir(parents=True, exist_ok=True)
+    out = args.out_dir
+    out.mkdir(parents=True, exist_ok=True)
 
     from app.services.bazis_order_pipeline import (
         ensure_snapshot,
@@ -138,14 +141,14 @@ def main() -> None:
         )
     # Та же компоновка, что и в bazis_variant_export.py, применяется один раз.
     tree = prepare_kitchen_tree(tree)
-    (OUT / "tree.json").write_text(
+    (out / "tree.json").write_text(
         json.dumps(tree, ensure_ascii=False), encoding="utf-8"
     )
     spec = tree_to_spec(tree)
 
     # Только текущее дерево: никаких batch_width_plus.json прошлых прогонов.
     hw, _ = hardware_counts(tree.get("objects") or [])
-    (OUT / "hardware.json").write_text(
+    (out / "hardware.json").write_text(
         json.dumps({"counts": hw, "by_module": {}}, ensure_ascii=False, indent=1),
         encoding="utf-8",
     )
@@ -160,7 +163,7 @@ def main() -> None:
             tree, tier, catalog=catalog, policy=policy,
             job_id="stage4-test-kitchen",
         )
-        ensure_snapshot(snapshot, OUT / "snapshots")
+        ensure_snapshot(snapshot, out / "snapshots")
         row["snapshot_id"] = snapshot["snapshot_id"]
         rows.append(row)
         crosswalks[tier] = crosswalk
@@ -213,10 +216,10 @@ def main() -> None:
         }
         for row in rows
     ]
-    (OUT / "tiers.json").write_text(
+    (out / "tiers.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8"
     )
-    (OUT / "spec.json").write_text(
+    (out / "spec.json").write_text(
         json.dumps(spec.as_dict(), ensure_ascii=False, indent=1), encoding="utf-8"
     )
     summary = {
@@ -229,7 +232,7 @@ def main() -> None:
             for row in payload
         ],
     }
-    (OUT / "summary.json").write_text(
+    (out / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8"
     )
     print("hardware:", hw, "spec warnings:", len(spec.warnings))

@@ -25,6 +25,22 @@ def _number(value: object, *, positive: bool = True) -> float | None:
     return float(value)
 
 
+def _extent(bounds: object) -> tuple[float, float, float] | None:
+    if not isinstance(bounds, dict):
+        return None
+    low, high = bounds.get("min"), bounds.get("max")
+    if not (isinstance(low, list) and isinstance(high, list)
+            and len(low) == 3 and len(high) == 3):
+        return None
+    try:
+        sizes = [float(high[i]) - float(low[i]) for i in range(3)]
+    except (TypeError, ValueError):
+        return None
+    if any(size <= 0 or not math.isfinite(size) for size in sizes):
+        return None
+    return sizes[0], sizes[1], sizes[2]
+
+
 def _edges(item: dict, label: str, warnings: list[str]) -> list[dict] | None:
     butts = item.get("butts")
     if not isinstance(butts, list):
@@ -126,12 +142,16 @@ def tree_to_spec(tree: dict) -> BazisSpec:
             classification = "drawer_system_candidate"
             width_match = DRAWER_WIDTH.search(name)
             height_match = DRAWER_HEIGHT.search(name)
+            extent = _extent(item.get("bounds_mm"))
             inventory.append({
                 "index": index,
                 "classification": classification,
                 "source": deepcopy(item),
                 "nominal_width_mm": int(width_match.group(1)) if width_match else None,
                 "height_mm": int(height_match.group(1)) if height_match else None,
+                "installation_width_mm": extent[0] if extent else None,
+                "installation_height_mm": extent[1] if extent else None,
+                "installation_depth_mm": extent[2] if extent else None,
                 "resizable": False,
                 "factory_system": True,
             })

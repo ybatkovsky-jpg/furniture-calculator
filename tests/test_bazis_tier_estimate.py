@@ -253,6 +253,21 @@ def test_missing_sheet_thickness_blocks_16mm_carcass_pricing() -> None:
     assert row["assumptions"] == []
 
 
+def test_32mm_sheet_price_never_prices_16mm_carcass() -> None:
+    catalog_32 = catalog()
+    for item in catalog_32["ldsp"]:
+        item["thickness_mm"] = 32
+        item["name"] = f"{item['name']} 32 мм"
+    row = tier_estimate(spec(), tier_key="base", catalog=catalog_32,
+                        hardware_counts={"hinges": 2, "handles": 1})
+    assert [line for line in row["procurement"]["lines"]
+            if line.get("role") == "ldsp"] == []
+    assert all("32" not in str(line.get("price_name") or "")
+               for line in row["procurement"]["lines"])
+    assert any(item.get("category") == "material_incompatible"
+               for item in row["missing"])
+
+
 def test_unconfirmed_characteristic_never_becomes_known_purchase() -> None:
     catalog_without_thickness = catalog()
     for item in catalog_without_thickness["ldsp"]:

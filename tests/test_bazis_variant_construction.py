@@ -74,4 +74,4 @@ def test_variant_changes_facade_thickness_and_recalculates_articles():
     # Заводская система не растягивается.
     system = metadata["drawer_systems"][0]
     assert system["resizable"] is False
-    assert system["selection_status"] == "drawer_system_width_unverified"
+    assert system["selection_status"] == "drawer_system_geometry_unverified"

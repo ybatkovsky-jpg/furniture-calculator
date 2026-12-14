@@ -248,6 +248,36 @@ def test_factory_drawer_system_is_selected_by_nominal_width():
     assert preview[0]['id'] == 77
 
 
+def test_factory_drawer_is_selected_by_actual_installation_dimensions():
+    system = {
+        'name': 'Короб ящика х500',
+        'nominal_width_mm': 500,
+        'height_mm': 120,
+        'installation_width_mm': 608,
+        'installation_height_mm': 120,
+        'installation_depth_mm': 500,
+    }
+    fits = drawer_price(metadata_json={
+        'outer_width_mm': 607, 'outer_height_mm': 116, 'outer_depth_mm': 500,
+    })
+    too_wide = drawer_price(id=78, metadata_json={
+        'outer_width_mm': 620, 'outer_height_mm': 116, 'outer_depth_mm': 500,
+    })
+    item, reason, _ = select_drawer_system(system, [too_wide, fits])
+    assert reason is None
+    assert item['id'] == 77
+
+    no_dims = drawer_price(id=79, metadata_json={'width_mm': 500, 'height_mm': 116})
+    item, reason, preview = select_drawer_system(system, [no_dims])
+    assert item is None
+    assert reason == 'drawer_system_geometry_unverified'
+    assert preview == []
+
+    item, reason, _ = select_drawer_system(system, [too_wide, fits], preferred=too_wide)
+    assert item is None
+    assert reason == 'drawer_system_not_in_catalog'
+
+
 def test_drawer_system_is_not_priced_as_a_panel_without_confirmed_width():
     inventory = [{
         'index': 0,

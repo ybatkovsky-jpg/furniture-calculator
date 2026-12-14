@@ -23,6 +23,7 @@ import json
 from pathlib import Path
 
 from app.services.bazis_procurement import select_drawer_system
+from app.services.bazis_hardware_compat import evaluate_hinge_compatibility
 from app.services.bazis_tier_estimate import _edge_code, panel_role, select_tier
 from app.services.bazis_tree_import import tree_to_spec
 from app.services.variant_catalog import load_catalog
@@ -234,6 +235,7 @@ def build_variant_tree(
 
     edge_totals: dict[tuple, dict] = {}
     door_rows: list[dict] = []
+    hinge_checks: list[dict] = []
     hinge_total = 0
     # Привязка фурнитуры к артикулу фиксируется в самом дереве, чтобы
     # геометрия/рендер и закупка читали один и тот же выбор. Это делается
@@ -309,6 +311,25 @@ def build_variant_tree(
                 "hinge_article": hinge_entry.article if hinge_entry else None,
                 "hinge_name": hinge_entry.name if hinge_entry else None,
             })
+            if hinge_entry is not None:
+                check = evaluate_hinge_compatibility(
+                    obj, hinge_entry, facade_entry=facade_entry,
+                    hinge_count=hinges,
+                )
+                check["path"] = obj.get("path")
+                check["door_name"] = obj.get("name")
+                door_rows[-1]["compatibility"] = check
+                hinge_checks.append(check)
+                if check["status"] != "verified":
+                    detail = ", ".join(
+                        check["reasons"] + check["missing"]
+                    )
+                    issues.append(
+                        f"{obj.get('path')}: петля "
+                        f"{hinge_entry.article} — совместимость "
+                        f"{check['status']}"
+                        + (f": {detail}" if detail else "")
+                    )
 
         if role in ("ldsp", "facades") and obj.get("butts"):
             for butt in obj.get("butts") or []:
@@ -410,6 +431,14 @@ def build_variant_tree(
                 if row.get("height_mm") is not None
                 else source.get("height_mm")
             ),
+            **{
+                key: row.get(key)
+                for key in (
+                    "installation_width_mm", "installation_height_mm",
+                    "installation_depth_mm",
+                )
+                if row.get(key) is not None
+            },
         }
         selected, reason, candidates = select_drawer_system(
             system_input, catalog.get("drawers", []),
@@ -419,6 +448,9 @@ def build_variant_tree(
             "path": source.get("path"), "name": source.get("name"),
             "nominal_width_mm": row.get("nominal_width_mm"),
             "height_mm": row.get("height_mm"),
+            "installation_width_mm": row.get("installation_width_mm"),
+            "installation_height_mm": row.get("installation_height_mm"),
+            "installation_depth_mm": row.get("installation_depth_mm"),
             "requested_tier_article": drawer_entry.article if drawer_entry else None,
             "requested_tier_name": drawer_entry.name if drawer_entry else None,
             "selected_article": (selected.get("article") if selected else None),
@@ -448,6 +480,16 @@ def build_variant_tree(
             "source_hinge_leaves": current_hinges,
             "rule": "<=900мм:2, <=1200мм:3, иначе 4 на створку",
             "doors": door_rows,
+            "door_checks": hinge_checks,
+            "verified_doors": sum(
+                1 for row in hinge_checks if row.get("status") == "verified"
+            ),
+            "unverified_doors": sum(
+                1 for row in hinge_checks if row.get("status") == "unverified"
+            ),
+            "incompatible_doors": sum(
+                1 for row in hinge_checks if row.get("status") == "incompatible"
+            ),
         },
         "handles": {
             "article": handle_entry.article if handle_entry else None,

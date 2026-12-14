@@ -1,0 +1,1875 @@
+[
+ {
+  "kind": "ldsp_thickness",
+  "price_item_id": 300,
+  "article": "CAT-00300",
+  "name": "EXTRAVERT однотон",
+  "problem": "не указана толщина плиты; 16 и 32 мм нельзя смешивать",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00300-16",
+    "name": "EXTRAVERT однотон 16 мм",
+    "thickness_mm": 16,
+    "sheet_width_mm": 2750,
+    "sheet_height_mm": 1830,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   },
+   {
+    "proposed_article": "CAT-00300-32",
+    "name": "EXTRAVERT однотон 32 мм",
+    "thickness_mm": 32,
+    "sheet_width_mm": 2750,
+    "sheet_height_mm": 1830,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   }
+  ]
+ },
+ {
+  "kind": "ldsp_thickness",
+  "price_item_id": 301,
+  "article": "CAT-00301",
+  "name": "EXTRAVERT текстуры",
+  "problem": "не указана толщина плиты; 16 и 32 мм нельзя смешивать",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00301-16",
+    "name": "EXTRAVERT текстуры 16 мм",
+    "thickness_mm": 16,
+    "sheet_width_mm": 2750,
+    "sheet_height_mm": 1830,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   },
+   {
+    "proposed_article": "CAT-00301-32",
+    "name": "EXTRAVERT текстуры 32 мм",
+    "thickness_mm": 32,
+    "sheet_width_mm": 2750,
+    "sheet_height_mm": 1830,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   }
+  ]
+ },
+ {
+  "kind": "ldsp_thickness",
+  "price_item_id": 302,
+  "article": "CAT-00302",
+  "name": "LAMARTY однотон",
+  "problem": "не указана толщина плиты; 16 и 32 мм нельзя смешивать",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00302-16",
+    "name": "LAMARTY однотон 16 мм",
+    "thickness_mm": 16,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 2070,
+    "unit_price": 5100.0,
+    "price_unit": "лист",
+    "action": "проверить, что 5 100 ₽/лист из сметы 29.06 относится к 16 мм; до проверки не применять"
+   },
+   {
+    "proposed_article": "CAT-00302-32",
+    "name": "LAMARTY однотон 32 мм",
+    "thickness_mm": 32,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 2070,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "запросить цену 32 мм у поставщика"
+   }
+  ]
+ },
+ {
+  "kind": "ldsp_thickness",
+  "price_item_id": 303,
+  "article": "CAT-00303",
+  "name": "LAMARTY текстуры",
+  "problem": "не указана толщина плиты; 16 и 32 мм нельзя смешивать",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00303-16",
+    "name": "LAMARTY текстуры 16 мм",
+    "thickness_mm": 16,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 2070,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   },
+   {
+    "proposed_article": "CAT-00303-32",
+    "name": "LAMARTY текстуры 32 мм",
+    "thickness_mm": 32,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 2070,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   }
+  ]
+ },
+ {
+  "kind": "ldsp_thickness",
+  "price_item_id": 304,
+  "article": "CAT-00304",
+  "name": "ТОМЛЕСДРЕВ белый",
+  "problem": "не указана толщина плиты; 16 и 32 мм нельзя смешивать",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00304-16",
+    "name": "ТОМЛЕСДРЕВ белый 16 мм",
+    "thickness_mm": 16,
+    "sheet_width_mm": null,
+    "sheet_height_mm": null,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   },
+   {
+    "proposed_article": "CAT-00304-32",
+    "name": "ТОМЛЕСДРЕВ белый 32 мм",
+    "thickness_mm": 32,
+    "sheet_width_mm": null,
+    "sheet_height_mm": null,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_unit",
+  "price_item_id": 380,
+  "article": "CAT-00380",
+  "name": "Ящик с 1м релингом для средних фасадов Innotech Atira (c доводчиком)",
+  "problem": "ящик продаётся в «м», а комплект ящика — штучный",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00380-SET",
+    "name": "Ящик с 1м релингом для средних фасадов Innotech Atira (c доводчиком) — комплект",
+    "unit_price": null,
+    "price_unit": "шт",
+    "action": "подтвердить комплектность и цену за комплект"
+   },
+   {
+    "proposed_article": "CAT-00380-RAIL",
+    "name": "Релинг 1 м (отдельная позиция)",
+    "unit_price": null,
+    "price_unit": "м",
+    "action": "запросить цену релинга за метр"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_unit",
+  "price_item_id": 383,
+  "article": "CAT-00383",
+  "name": "Ящик с 1м релингом для средних фасадов Innotech Atira (P20)",
+  "problem": "ящик продаётся в «м», а комплект ящика — штучный",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00383-SET",
+    "name": "Ящик с 1м релингом для средних фасадов Innotech Atira (P20) — комплект",
+    "unit_price": null,
+    "price_unit": "шт",
+    "action": "подтвердить комплектность и цену за комплект"
+   },
+   {
+    "proposed_article": "CAT-00383-RAIL",
+    "name": "Релинг 1 м (отдельная позиция)",
+    "unit_price": null,
+    "price_unit": "м",
+    "action": "запросить цену релинга за метр"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_unit",
+  "price_item_id": 396,
+  "article": "CAT-00396",
+  "name": "Ящик с 1м релингом для средних фасадов TANDEMBOX",
+  "problem": "ящик продаётся в «м», а комплект ящика — штучный",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00396-SET",
+    "name": "Ящик с 1м релингом для средних фасадов TANDEMBOX — комплект",
+    "unit_price": null,
+    "price_unit": "шт",
+    "action": "подтвердить комплектность и цену за комплект"
+   },
+   {
+    "proposed_article": "CAT-00396-RAIL",
+    "name": "Релинг 1 м (отдельная позиция)",
+    "unit_price": null,
+    "price_unit": "м",
+    "action": "запросить цену релинга за метр"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_unit",
+  "price_item_id": 401,
+  "article": "CAT-00401",
+  "name": "Ящик с 1м релингом для средних фасадов Tip-on Blumotion TANDEMBOX",
+  "problem": "ящик продаётся в «м», а комплект ящика — штучный",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00401-SET",
+    "name": "Ящик с 1м релингом для средних фасадов Tip-on Blumotion TANDEMBOX — комплект",
+    "unit_price": null,
+    "price_unit": "шт",
+    "action": "подтвердить комплектность и цену за комплект"
+   },
+   {
+    "proposed_article": "CAT-00401-RAIL",
+    "name": "Релинг 1 м (отдельная позиция)",
+    "unit_price": null,
+    "price_unit": "м",
+    "action": "запросить цену релинга за метр"
+   }
+  ]
+ },
+ {
+  "kind": "tabletop_unit",
+  "price_item_id": 496,
+  "article": "CAT-00496",
+  "name": "Столешница ЛДСП",
+  "problem": "категория «Подрядчики», цена 10 000 ₽/шт, CAD даёт столешницу 38 мм площадью в м²; единицы не совпадают",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00496-M2",
+    "name": "Столешница ЛДСП 38 мм (по размеру, м²)",
+    "thickness_mm": 38,
+    "unit_price": null,
+    "price_unit": "м²",
+    "action": "перенести в «Столешницы», запросить ₽/м²"
+   },
+   {
+    "proposed_article": "CAT-00496-PIECE",
+    "name": "Столешница ЛДСП 38 мм (фиксированный размер, шт)",
+    "thickness_mm": 38,
+    "unit_price": 10000.0,
+    "price_unit": "шт",
+    "action": "указать длину×ширину; только после этого сопоставлять с ST/38"
+   }
+  ]
+ },
+ {
+  "kind": "ldsp_thickness",
+  "price_item_id": 502,
+  "article": "CAT-00502",
+  "name": "ЛДСП SLOTEX 4200*600",
+  "problem": "не указана толщина плиты; 16 и 32 мм нельзя смешивать",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00502-16",
+    "name": "ЛДСП SLOTEX 4200*600 16 мм",
+    "thickness_mm": 16,
+    "sheet_width_mm": 4200,
+    "sheet_height_mm": 600,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   },
+   {
+    "proposed_article": "CAT-00502-32",
+    "name": "ЛДСП SLOTEX 4200*600 32 мм",
+    "thickness_mm": 32,
+    "sheet_width_mm": 4200,
+    "sheet_height_mm": 600,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   }
+  ]
+ },
+ {
+  "kind": "ldsp_thickness",
+  "price_item_id": 503,
+  "article": "CAT-00503",
+  "name": "ЛДСП SLOTEX 3000*600",
+  "problem": "не указана толщина плиты; 16 и 32 мм нельзя смешивать",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00503-16",
+    "name": "ЛДСП SLOTEX 3000*600 16 мм",
+    "thickness_mm": 16,
+    "sheet_width_mm": 3000,
+    "sheet_height_mm": 600,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   },
+   {
+    "proposed_article": "CAT-00503-32",
+    "name": "ЛДСП SLOTEX 3000*600 32 мм",
+    "thickness_mm": 32,
+    "sheet_width_mm": 3000,
+    "sheet_height_mm": 600,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   }
+  ]
+ },
+ {
+  "kind": "ldsp_thickness",
+  "price_item_id": 504,
+  "article": "CAT-00504",
+  "name": "ЛДСП SLOTEX 3000*1200",
+  "problem": "не указана толщина плиты; 16 и 32 мм нельзя смешивать",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00504-16",
+    "name": "ЛДСП SLOTEX 3000*1200 16 мм",
+    "thickness_mm": 16,
+    "sheet_width_mm": 3000,
+    "sheet_height_mm": 1200,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   },
+   {
+    "proposed_article": "CAT-00504-32",
+    "name": "ЛДСП SLOTEX 3000*1200 32 мм",
+    "thickness_mm": 32,
+    "sheet_width_mm": 3000,
+    "sheet_height_mm": 1200,
+    "unit_price": null,
+    "price_unit": "лист",
+    "action": "подтвердить цену и формат у поставщика"
+   }
+  ]
+ },
+ {
+  "kind": "edge_43",
+  "price_item_id": 510,
+  "article": "CAT-00510",
+  "name": "КРОМКА SLOTEX 42*4200",
+  "problem": "цена отсутствует; не заданы ширина/толщина кромки",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00510",
+    "name": "КРОМКА SLOTEX 42*4200 0,4×42 мм",
+    "width_mm": 42,
+    "thickness_mm": 0.4,
+    "unit_price": null,
+    "price_unit": "м",
+    "action": "ширина 42 мм из названия; толщина 0,4 мм требует подтверждения по коду K04; запросить цену, не подменять 19-мм"
+   }
+  ]
+ },
+ {
+  "kind": "edge_43",
+  "price_item_id": 511,
+  "article": "CAT-00511",
+  "name": "КРОМКА FORA&STYLE 42*3050",
+  "problem": "цена отсутствует; не заданы ширина/толщина кромки",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00511",
+    "name": "КРОМКА FORA&STYLE 42*3050 0,4×42 мм",
+    "width_mm": 42,
+    "thickness_mm": 0.4,
+    "unit_price": null,
+    "price_unit": "м",
+    "action": "ширина 42 мм из названия; толщина 0,4 мм требует подтверждения по коду K04; запросить цену, не подменять 19-мм"
+   }
+  ]
+ },
+ {
+  "kind": "edge_43",
+  "price_item_id": 512,
+  "article": "CAT-00512",
+  "name": "КРОМКА EGGER ABC 43mm",
+  "problem": "цена отсутствует; не заданы ширина/толщина кромки",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00512",
+    "name": "КРОМКА EGGER ABC 43mm 0,4×43 мм",
+    "width_mm": 43,
+    "thickness_mm": 0.4,
+    "unit_price": null,
+    "price_unit": "м",
+    "action": "ширина 43 мм из названия; толщина 0,4 мм требует подтверждения по коду K04; запросить цену, не подменять 19-мм"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 109,
+  "article": "CAT-00109",
+  "name": "Петля Боярд EVO 90°",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00109",
+    "name": "Петля Боярд EVO 90°",
+    "metadata_json": {
+     "manufacturer": "BOYARD",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 110,
+  "article": "CAT-00110",
+  "name": "Петля EVO Ф/П 180°, 45° (с пружиной, без пружины)",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00110",
+    "name": "Петля EVO Ф/П 180°, 45° (с пружиной, без пружины)",
+    "metadata_json": {
+     "manufacturer": "BOYARD",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 111,
+  "article": "CAT-00111",
+  "name": "Петля мебельная без пружины накладная 90°",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00111",
+    "name": "Петля мебельная без пружины накладная 90°",
+    "metadata_json": {
+     "manufacturer": "BOYARD",
+     "mount": "накладная",
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 112,
+  "article": "CAT-00112",
+  "name": "Петля Боярд EVO 155°",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00112",
+    "name": "Петля Боярд EVO 155°",
+    "metadata_json": {
+     "manufacturer": "BOYARD",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 113,
+  "article": "CAT-00113",
+  "name": "Петля Боярд для узкой алюм. Рамки (только с доводчиком) черная, никель",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00113",
+    "name": "Петля Боярд для узкой алюм. Рамки (только с доводчиком) черная, никель",
+    "metadata_json": {
+     "manufacturer": "BOYARD",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 114,
+  "article": "CAT-00114",
+  "name": "Петля Боярд для узкой алюм. Рамки без доводчика черная никель",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00114",
+    "name": "Петля Боярд для узкой алюм. Рамки без доводчика черная никель",
+    "metadata_json": {
+     "manufacturer": "BOYARD",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 115,
+  "article": "CAT-00115",
+  "name": "Петля Боярд для узкой алюм. Рамки (только с доводчиком)",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00115",
+    "name": "Петля Боярд для узкой алюм. Рамки (только с доводчиком)",
+    "metadata_json": {
+     "manufacturer": "BOYARD",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 121,
+  "article": "CAT-00121",
+  "name": "Blum холодильник ком. из 5ти петель",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00121",
+    "name": "Blum холодильник ком. из 5ти петель",
+    "metadata_json": {
+     "manufacturer": "BLUM",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 124,
+  "article": "CAT-00124",
+  "name": "Петля Hettich накладная с доводчиком",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00124",
+    "name": "Петля Hettich накладная с доводчиком",
+    "metadata_json": {
+     "manufacturer": "HETTICH",
+     "mount": "накладная",
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 125,
+  "article": "CAT-00125",
+  "name": "Петля Hettich полунакладная с доводчиком",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00125",
+    "name": "Петля Hettich полунакладная с доводчиком",
+    "metadata_json": {
+     "manufacturer": "HETTICH",
+     "mount": "накладная",
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 126,
+  "article": "CAT-00126",
+  "name": "Петля Hettich вкладная с доводчиком",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00126",
+    "name": "Петля Hettich вкладная с доводчиком",
+    "metadata_json": {
+     "manufacturer": "HETTICH",
+     "mount": "вкладная",
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 127,
+  "article": "CAT-00127",
+  "name": "Петля Hettich Ф/П с доводчиком",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00127",
+    "name": "Петля Hettich Ф/П с доводчиком",
+    "metadata_json": {
+     "manufacturer": "HETTICH",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 128,
+  "article": "CAT-00128",
+  "name": "Петля Hettich 165 с доводчиком",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00128",
+    "name": "Петля Hettich 165 с доводчиком",
+    "metadata_json": {
+     "manufacturer": "HETTICH",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 129,
+  "article": "CAT-00129",
+  "name": "Петля Hettich P20 накладная",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00129",
+    "name": "Петля Hettich P20 накладная",
+    "metadata_json": {
+     "manufacturer": "HETTICH",
+     "mount": "накладная",
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 130,
+  "article": "CAT-00130",
+  "name": "Петля Hettich под холодильник (поштучно)",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00130",
+    "name": "Петля Hettich под холодильник (поштучно)",
+    "metadata_json": {
+     "manufacturer": "HETTICH",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 131,
+  "article": "CAT-00131",
+  "name": "Петля Hettich для узкой алюм. Рамки (P2O)",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00131",
+    "name": "Петля Hettich для узкой алюм. Рамки (P2O)",
+    "metadata_json": {
+     "manufacturer": "HETTICH",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 132,
+  "article": "CAT-00132",
+  "name": "Петля Hettich для узкой алюм. Рамки (c доводчиком)",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00132",
+    "name": "Петля Hettich для узкой алюм. Рамки (c доводчиком)",
+    "metadata_json": {
+     "manufacturer": "HETTICH",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 357,
+  "article": "CAT-00357",
+  "name": "Петля Блюм накладная 110°",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00357",
+    "name": "Петля Блюм накладная 110°",
+    "metadata_json": {
+     "manufacturer": "BLUM",
+     "mount": "накладная",
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 358,
+  "article": "CAT-00358",
+  "name": "Петля Блюм полунакладная 110°",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00358",
+    "name": "Петля Блюм полунакладная 110°",
+    "metadata_json": {
+     "manufacturer": "BLUM",
+     "mount": "накладная",
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 359,
+  "article": "CAT-00359",
+  "name": "Петля Блюм вкладная 110°",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00359",
+    "name": "Петля Блюм вкладная 110°",
+    "metadata_json": {
+     "manufacturer": "BLUM",
+     "mount": "вкладная",
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 360,
+  "article": "CAT-00360",
+  "name": "Петля Блюм Ф/П 180°",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00360",
+    "name": "Петля Блюм Ф/П 180°",
+    "metadata_json": {
+     "manufacturer": "BLUM",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 361,
+  "article": "CAT-00361",
+  "name": "Петля Блюм 155°",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00361",
+    "name": "Петля Блюм 155°",
+    "metadata_json": {
+     "manufacturer": "BLUM",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 362,
+  "article": "CAT-00362",
+  "name": "Петля Блюм для узкой алюм. Рамки (только без пружины) хром сатин",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00362",
+    "name": "Петля Блюм для узкой алюм. Рамки (только без пружины) хром сатин",
+    "metadata_json": {
+     "manufacturer": "BLUM",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 363,
+  "article": "CAT-00363",
+  "name": "Петля Блюм для узкой алюм. Рамки (только без пружины) черная",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00363",
+    "name": "Петля Блюм для узкой алюм. Рамки (только без пружины) черная",
+    "metadata_json": {
+     "manufacturer": "BLUM",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 374,
+  "article": "CAT-00374",
+  "name": "Подъемник DTC Top Stay SE (HK-XS) 1 рычаг + 2 петли с доводчиком",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00374",
+    "name": "Подъемник DTC Top Stay SE (HK-XS) 1 рычаг + 2 петли с доводчиком",
+    "metadata_json": {
+     "manufacturer": "BLUM",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 375,
+  "article": "CAT-00375",
+  "name": "Подъемник DTC Top Stay SE (HK-XS) 2 рычага + 2 петли с доводчиком",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00375",
+    "name": "Подъемник DTC Top Stay SE (HK-XS) 2 рычага + 2 петли с доводчиком",
+    "metadata_json": {
+     "manufacturer": "BLUM",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 376,
+  "article": "CAT-00376",
+  "name": "Подъемник DTC Top Stay SE PUSH (HK-XS) 1 рычаг + 2 петли без пружины",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00376",
+    "name": "Подъемник DTC Top Stay SE PUSH (HK-XS) 1 рычаг + 2 петли без пружины",
+    "metadata_json": {
+     "manufacturer": "BLUM",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "hinge_spec",
+  "price_item_id": 377,
+  "article": "CAT-00377",
+  "name": "Подъемник DTC Top Stay SE PUSH (HK-XS) 2 рычага + 2 петли без пружины",
+  "problem": "нет подтверждённых характеристик для проверки по массе, материалу, типу открывания и производителю",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00377",
+    "name": "Подъемник DTC Top Stay SE PUSH (HK-XS) 2 рычага + 2 петли без пружины",
+    "metadata_json": {
+     "manufacturer": "BLUM",
+     "mount": null,
+     "max_door_mass_kg": null,
+     "door_material": [],
+     "opening_angle_deg": null
+    },
+    "action": "взять из паспорта производителя: тип монтажа, допустимая масса двери, материал фасада, угол"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 378,
+  "article": "CAT-00378",
+  "name": "Ящик внутренний Innotech Atira (c доводчиком)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00378",
+    "name": "Ящик внутренний Innotech Atira (c доводчиком)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 379,
+  "article": "CAT-00379",
+  "name": "Ящик стандартный для низких фасадов Innotech Atira (c доводчиком)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00379",
+    "name": "Ящик стандартный для низких фасадов Innotech Atira (c доводчиком)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 381,
+  "article": "CAT-00381",
+  "name": "Ящик с 2мя релингами для высоких фасадов Innotech Atira (c доводчиком)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00381",
+    "name": "Ящик с 2мя релингами для высоких фасадов Innotech Atira (c доводчиком)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 382,
+  "article": "CAT-00382",
+  "name": "Ящик стандартный для низких фасадов Innotech Atira (P20)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00382",
+    "name": "Ящик стандартный для низких фасадов Innotech Atira (P20)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 384,
+  "article": "CAT-00384",
+  "name": "Ящик с 2мя релингами для высоких фасадов Innotech Atira (P20)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00384",
+    "name": "Ящик с 2мя релингами для высоких фасадов Innotech Atira (P20)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 385,
+  "article": "CAT-00385",
+  "name": "Ящик внутренний Avantech You высота 101мм (с доводчиком)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00385",
+    "name": "Ящик внутренний Avantech You высота 101мм (с доводчиком)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 386,
+  "article": "CAT-00386",
+  "name": "Ящик стандартный для низких фасадов Avantech You высота 101мм (с доводчиком)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00386",
+    "name": "Ящик стандартный для низких фасадов Avantech You высота 101мм (с доводчиком)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 387,
+  "article": "CAT-00387",
+  "name": "Ящик для средних фасадов Avantech You высота 139мм (с доводчиком)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00387",
+    "name": "Ящик для средних фасадов Avantech You высота 139мм (с доводчиком)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 388,
+  "article": "CAT-00388",
+  "name": "Ящик для средних фасадов Avantech You высота 187мм (с доводчиком)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00388",
+    "name": "Ящик для средних фасадов Avantech You высота 187мм (с доводчиком)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 389,
+  "article": "CAT-00389",
+  "name": "Ящик для высоких фасадов Avantech You высота 251мм (с доводчиком)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00389",
+    "name": "Ящик для высоких фасадов Avantech You высота 251мм (с доводчиком)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 390,
+  "article": "CAT-00390",
+  "name": "Ящик стандартный для низких фасадов Avantech You высота 101мм (P20 + доводчик)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00390",
+    "name": "Ящик стандартный для низких фасадов Avantech You высота 101мм (P20 + доводчик)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 391,
+  "article": "CAT-00391",
+  "name": "Ящик для средних фасадов Avantech You  высота 139мм (P20 + доводчик)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00391",
+    "name": "Ящик для средних фасадов Avantech You  высота 139мм (P20 + доводчик)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 392,
+  "article": "CAT-00392",
+  "name": "Ящик  для высоких фасадов Avantech You  высота 187мм (P20 + доводчик)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00392",
+    "name": "Ящик  для высоких фасадов Avantech You  высота 187мм (P20 + доводчик)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 393,
+  "article": "CAT-00393",
+  "name": "Ящик  для высоких фасадов Avantech You  высота 251мм (P20 + доводчик)",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00393",
+    "name": "Ящик  для высоких фасадов Avantech You  высота 251мм (P20 + доводчик)",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 394,
+  "article": "CAT-00394",
+  "name": "Ящик внутренний TANDEMBOX",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00394",
+    "name": "Ящик внутренний TANDEMBOX",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 395,
+  "article": "CAT-00395",
+  "name": "Ящик стандартный для низких фасадов TANDEMBOX",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00395",
+    "name": "Ящик стандартный для низких фасадов TANDEMBOX",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 397,
+  "article": "CAT-00397",
+  "name": "Ящик с 2мя релингами для высоких фасадов TANDEMBOX",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00397",
+    "name": "Ящик с 2мя релингами для высоких фасадов TANDEMBOX",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 398,
+  "article": "CAT-00398",
+  "name": "Ящик под духовку TANDEMBOX",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00398",
+    "name": "Ящик под духовку TANDEMBOX",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 399,
+  "article": "CAT-00399",
+  "name": "Ящик внутренний Tip-on TANDEMBOX",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00399",
+    "name": "Ящик внутренний Tip-on TANDEMBOX",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 400,
+  "article": "CAT-00400",
+  "name": "Ящик стандартный для низких фасадов Tip-on Blumotion TANDEMBOX",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00400",
+    "name": "Ящик стандартный для низких фасадов Tip-on Blumotion TANDEMBOX",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 402,
+  "article": "CAT-00402",
+  "name": "Ящик с 2мя релингами для высоких фасадов Tip-on Blumotion TANDEMBOX",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00402",
+    "name": "Ящик с 2мя релингами для высоких фасадов Tip-on Blumotion TANDEMBOX",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 403,
+  "article": "CAT-00403",
+  "name": "Ящик внутренний LEGRABOX",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00403",
+    "name": "Ящик внутренний LEGRABOX",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 404,
+  "article": "CAT-00404",
+  "name": "Ящик стандартный для низких фасадов LEGRABOX",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00404",
+    "name": "Ящик стандартный для низких фасадов LEGRABOX",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 405,
+  "article": "CAT-00405",
+  "name": "Ящик  для средних фасадов LEGRABOX 144мм",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00405",
+    "name": "Ящик  для средних фасадов LEGRABOX 144мм",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 406,
+  "article": "CAT-00406",
+  "name": "Ящик  для высоких фасадов LEGRABOX 193 мм",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00406",
+    "name": "Ящик  для высоких фасадов LEGRABOX 193 мм",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 407,
+  "article": "CAT-00407",
+  "name": "Ящик  для высоких фасадов LEGRABOX 257 мм",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00407",
+    "name": "Ящик  для высоких фасадов LEGRABOX 257 мм",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 408,
+  "article": "CAT-00408",
+  "name": "Ящик под духовку LEGRABOX",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00408",
+    "name": "Ящик под духовку LEGRABOX",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 409,
+  "article": "CAT-00409",
+  "name": "Ящик внутренний LEGRABOX TI PON",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00409",
+    "name": "Ящик внутренний LEGRABOX TI PON",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 410,
+  "article": "CAT-00410",
+  "name": "Ящик стандартный для низких фасадов LEGRABOX TIP ON",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00410",
+    "name": "Ящик стандартный для низких фасадов LEGRABOX TIP ON",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 411,
+  "article": "CAT-00411",
+  "name": "Ящик  для средних фасадов LEGRABOX 144мм TIP ON",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00411",
+    "name": "Ящик  для средних фасадов LEGRABOX 144мм TIP ON",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 412,
+  "article": "CAT-00412",
+  "name": "Ящик  для высоких фасадов LEGRABOX 193 мм TIP ON",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00412",
+    "name": "Ящик  для высоких фасадов LEGRABOX 193 мм TIP ON",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 413,
+  "article": "CAT-00413",
+  "name": "Ящик  для высоких фасадов LEGRABOX 257 мм TIP ON",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00413",
+    "name": "Ящик  для высоких фасадов LEGRABOX 257 мм TIP ON",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 414,
+  "article": "CAT-00414",
+  "name": "Ящик под духовкуLEGRABOX TIP ON",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00414",
+    "name": "Ящик под духовкуLEGRABOX TIP ON",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 415,
+  "article": "CAT-00415",
+  "name": "Ящик внутренний",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00415",
+    "name": "Ящик внутренний",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 416,
+  "article": "CAT-00416",
+  "name": "Стандартный ящик тонкий СТАРТ h=86 мм для низких фасадов",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00416",
+    "name": "Стандартный ящик тонкий СТАРТ h=86 мм для низких фасадов",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 417,
+  "article": "CAT-00417",
+  "name": "Стандартный ящик тонкий СТАРТ h=116 мм для средних фасадов",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00417",
+    "name": "Стандартный ящик тонкий СТАРТ h=116 мм для средних фасадов",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 418,
+  "article": "CAT-00418",
+  "name": "Стандартный ящик тонкий СТАРТ h=167 мм для высоких фасадов",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00418",
+    "name": "Стандартный ящик тонкий СТАРТ h=167 мм для высоких фасадов",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 419,
+  "article": "CAT-00419",
+  "name": "Стандартный ящик тонкий СТАРТ h=199 мм для высоких фасадов",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00419",
+    "name": "Стандартный ящик тонкий СТАРТ h=199 мм для высоких фасадов",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 420,
+  "article": "CAT-00420",
+  "name": "Стандартный ящик тонкий СТАРТ PUSH h=86 мм",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00420",
+    "name": "Стандартный ящик тонкий СТАРТ PUSH h=86 мм",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 421,
+  "article": "CAT-00421",
+  "name": "Стандартный ящик тонкий СТАРТ PUSH h=116 мм",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00421",
+    "name": "Стандартный ящик тонкий СТАРТ PUSH h=116 мм",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 422,
+  "article": "CAT-00422",
+  "name": "Стандартный ящик тонкий СТАРТ PUSH h=167 мм",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00422",
+    "name": "Стандартный ящик тонкий СТАРТ PUSH h=167 мм",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ },
+ {
+  "kind": "drawer_dimensions",
+  "price_item_id": 423,
+  "article": "CAT-00423",
+  "name": "Трубка синхронизации для СТАРТ PUSH 1500мм",
+  "problem": "нет фактических монтажных размеров системы",
+  "proposed_split": [
+   {
+    "proposed_article": "CAT-00423",
+    "name": "Трубка синхронизации для СТАРТ PUSH 1500мм",
+    "metadata_json": {
+     "outer_width_mm": null,
+     "outer_height_mm": null,
+     "outer_depth_mm": null,
+     "nominal_width_mm": null,
+     "installation_type": null
+    },
+    "action": "заполнить паспортные наружные габариты и ширину серии"
+   }
+  ]
+ }
+]

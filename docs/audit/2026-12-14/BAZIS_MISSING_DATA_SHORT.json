@@ -1,0 +1,170 @@
+[
+ {
+  "key": "ldsp16",
+  "title": "ЛДСП корпуса 16 мм: подтвердить толщину/формат и разделить позиции 16/32 мм",
+  "action": "получить от поставщика толщину, формат и цену; не подставлять цену 32-мм плиты в 16-мм корпус",
+  "affects_tiers": [
+   "base",
+   "standard"
+  ],
+  "cad_object_count": 36,
+  "unique_sources": [
+   "ЛДСП 16мм"
+  ],
+  "articles": [],
+  "reasons": [
+   "no_compatible_tier_material"
+  ]
+ },
+ {
+  "key": "countertop38",
+  "title": "Столешница 38 мм (ST/38): цена есть в шт, CAD даёт м²",
+  "action": "разделить позицию на фиксированный размер (шт) и рез по размеру (м²), подтвердить единицу и цену",
+  "affects_tiers": [
+   "base",
+   "comfort",
+   "standard"
+  ],
+  "cad_object_count": 2,
+  "unique_sources": [
+   "Столешница 38мм"
+  ],
+  "articles": [],
+  "reasons": [
+   "no_exact_price_match"
+  ]
+ },
+ {
+  "key": "edge43",
+  "title": "Кромка 43×0,4 мм (K04x43): нет цены/совместимой позиции",
+  "action": "активировать отдельную позицию 43×0,4 мм и запросить цену; не заменять кромкой 19 мм",
+  "affects_tiers": [
+   "base",
+   "comfort",
+   "standard"
+  ],
+  "cad_object_count": 4,
+  "unique_sources": [
+   "Кромка в ТОН"
+  ],
+  "articles": [],
+  "reasons": [
+   "edge_dimensions_unverified"
+  ]
+ },
+ {
+  "key": "ldvp04",
+  "title": "ЛДВП 4 мм (LDVP/04): нет подтверждённой позиции прайса",
+  "action": "добавить/найти позицию ЛДВП 4 мм с ценой и форматом",
+  "affects_tiers": [
+   "base",
+   "comfort",
+   "standard"
+  ],
+  "cad_object_count": 3,
+  "unique_sources": [
+   "ЛДВП 04мм"
+  ],
+  "articles": [],
+  "reasons": [
+   "material_identity_missing"
+  ]
+ },
+ {
+  "key": "edgelists",
+  "title": "Списки кромок для 5 стенок не подтверждены",
+  "action": "технологу передать фактические торцы/кромки этих деталей",
+  "affects_tiers": [
+   "base",
+   "comfort",
+   "standard"
+  ],
+  "cad_object_count": 5,
+  "unique_sources": [
+   "ШВ Стенка",
+   "ШН Стенка",
+   "ШП Стенка корпус"
+  ],
+  "articles": [],
+  "reasons": [
+   "edge_list_unverified"
+  ]
+ },
+ {
+  "key": "hardware_quantities",
+  "title": "Количество крепежа и фурнитуры: евровинты, уголки, демпферы, газлифты, опоры",
+  "action": "технологу подтвердить структурное количество поузловым расчётом; CAD-листья не являются закупочным количеством",
+  "affects_tiers": [
+   "base",
+   "comfort",
+   "standard"
+  ],
+  "cad_object_count": 17,
+  "unique_sources": [
+   "газлифты",
+   "демпферы",
+   "евровинты",
+   "опоры",
+   "уголки"
+  ],
+  "articles": [],
+  "reasons": [
+   "hardware_purchase_quantity_unverified"
+  ]
+ },
+ {
+  "key": "drawer_dims",
+  "title": "Системы ящиков: нет фактических монтажных размеров",
+  "action": "заполнить паспортные наружные габариты (Ш×В×Г), ширину серии и тип установки для позиций прайса",
+  "affects_tiers": [
+   "base",
+   "comfort",
+   "standard"
+  ],
+  "cad_object_count": 1,
+  "unique_sources": [
+   "Короб ящика х500"
+  ],
+  "articles": [],
+  "reasons": [
+   "drawer_system_geometry_unverified"
+  ]
+ },
+ {
+  "key": "profiles",
+  "title": "Профили/панели без подтверждённой закупочной классификации",
+  "action": "подтвердить, что это профиль, а не ЛДСП; указать позицию прайса или признать не закупаемым",
+  "affects_tiers": [
+   "base",
+   "comfort",
+   "standard"
+  ],
+  "cad_object_count": 15,
+  "unique_sources": [
+   "Панель",
+   "Профиль1"
+  ],
+  "articles": [],
+  "reasons": [
+   "profile_candidate"
+  ]
+ },
+ {
+  "key": "hinge_specs",
+  "title": "Петли: нет подтверждённых характеристик для проверки массы, материала, типа открывания",
+  "action": "запросить паспорт производителя: max_door_mass_kg, mount, door_material, opening_angle_deg, производитель; без них совместимость unverified",
+  "affects_tiers": [
+   "base",
+   "comfort",
+   "standard"
+  ],
+  "cad_object_count": 0,
+  "unique_sources": [],
+  "articles": [
+   "CAT-00109",
+   "CAT-00112",
+   "CAT-00124"
+  ],
+  "reasons": []
+ }
+]

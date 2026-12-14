@@ -196,21 +196,104 @@ def _drawer_width(item) -> Decimal | None:
     return Decimal(match.group(1)) if match else None
 
 
-def select_drawer_system(system, candidates, preferred=None):
+def _candidate_outer_dims(item) -> tuple[Decimal, Decimal, Decimal] | None:
+    """Фактические наружные размеры готовой системы из метаданных/полей.
+
+    Номинальная ширина серии (`nominal_width_mm`/«х500») для монтажной
+    проверки не подходит: это не габарит короба.
+    """
+    meta = item.get("metadata_json") or {}
+    if isinstance(meta, str):
+        try:
+            meta = json.loads(meta)
+        except ValueError:
+            meta = {}
+    if not isinstance(meta, dict):
+        meta = {}
+    dims = []
+    for axis in ("width", "height", "depth"):
+        value = None
+        for key in (
+            f"outer_{axis}_mm", f"installation_{axis}_mm",
+            f"cabinet_inner_{axis}_mm",
+        ):
+            value = _decimal(item.get(key))
+            if value is not None:
+                break
+            value = _decimal(meta.get(key))
+            if value is not None:
+                break
+        if value is None:
+            return None
+        dims.append(value)
+    return dims[0], dims[1], dims[2]
+
+
+def select_drawer_system(
+    system,
+    candidates,
+    preferred=None,
+    *,
+    require_installation_dims: bool | None = None,
+):
     """Подобрать заводскую систему ящиков по номинальной ширине и высоте.
 
     Возвращает `(item, reason, candidates_preview)`. Готовый ящик нельзя
     растянуть как панель ЛДСП: при отсутствии подтверждённой ширины в прайсе
     система остаётся неподобранной, а не получает цену «похожего» размера.
+
+    Если у CAD-системы есть фактические монтажные габариты
+    (`installation_width_mm/height/depth`), подбор идёт только по наружным
+    габаритам позиции прайса (`outer_*` или `installation_*` в metadata).
+    Номинальная ширина серии в этом случае не используется.
     """
     candidates = [preferred] if preferred is not None else list(candidates)
     width = _decimal(system.get('nominal_width_mm'))
     height = _decimal(system.get('height_mm'))
+    install = tuple(
+        _decimal(system.get(key)) for key in (
+            "installation_width_mm", "installation_height_mm",
+            "installation_depth_mm",
+        )
+    )
+    actual = (
+        require_installation_dims
+        if require_installation_dims is not None
+        else any(value is not None for value in install)
+    )
+    if actual:
+        if any(value is None for value in install):
+            return None, 'drawer_system_geometry_unverified', []
+        with_dims = [
+            (item, dims) for item in candidates
+            if (dims := _candidate_outer_dims(item)) is not None
+        ]
+        preview = [{
+            'id': item.get('id'), 'name': item.get('name'),
+            'unit_price': str(item.get('unit_price')),
+            'outer_dims_mm': [str(value) for value in dims],
+        } for item, dims in with_dims]
+        if not with_dims:
+            return None, 'drawer_system_geometry_unverified', preview
+        tolerance = Decimal('1.0')
+        fits = [
+            item for item, dims in with_dims
+            if all(dims[i] <= install[i] + tolerance for i in range(3))
+        ]
+        if len(fits) == 1:
+            return fits[0], None, preview
+        if len(fits) > 1:
+            return None, 'ambiguous_price_item', preview
+        return None, 'drawer_system_not_in_catalog', preview
     if width is None:
         return None, 'drawer_system_geometry_unverified', []
     preview = [{'id': item.get('id'), 'name': item.get('name'),
-                'unit_price': str(item.get('unit_price')),
-                'width_mm': str(_drawer_width(item)) if _drawer_width(item) else None}
+            'unit_price': str(item.get('unit_price')),
+                'width_mm': str(_drawer_width(item)) if _drawer_width(item) else None,
+                'outer_dims_mm': (
+                    [str(value) for value in _candidate_outer_dims(item)]
+                    if _candidate_outer_dims(item) is not None else None
+                )}
                for item in candidates]
     exact = []
     width_known = False
@@ -415,6 +498,14 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
                         if row.get('height_mm') is not None
                         else raw.get('height_mm')
                     ),
+                    **{
+                        key: row.get(key)
+                        for key in (
+                            'installation_width_mm', 'installation_height_mm',
+                            'installation_depth_mm',
+                        )
+                        if row.get(key) is not None
+                    },
                 }
                 item, reason, candidates = select_drawer_system(
                     system_input, list(drawer_candidates or [])

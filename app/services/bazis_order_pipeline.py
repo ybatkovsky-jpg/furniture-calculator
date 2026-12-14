@@ -21,7 +21,7 @@ from __future__ import annotations
 import hashlib
 import json
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -160,7 +160,7 @@ def build_snapshot(
         "schema_version": SCHEMA_VERSION,
         "tier": tier_key,
         "job_id": str(job_id),
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "created_at": datetime.now(UTC).isoformat(),
         "selections": _selection_payload(selections),
         "hardware_counts": hardware_counts,
         "construction": construction_block,
@@ -881,8 +881,8 @@ __all__ = [
     "build_snapshot",
     "canonical_json",
     "compute_snapshot_hashes",
-    "estimate_from_snapshot",
     "ensure_snapshot",
+    "estimate_from_snapshot",
     "load_catalog",
     "load_snapshot",
     "part_crosswalk",

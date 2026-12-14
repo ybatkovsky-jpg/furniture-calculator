@@ -120,9 +120,12 @@ def evaluate_hinge_compatibility(
     )
     if door_material_spec and door_material:
         allowed = [part.strip() for part in door_material_spec.split(",") if part.strip()]
-        if "any" not in allowed and "люб" not in door_material_spec:
-            if not any(token in door_material for token in allowed):
-                reasons.append("door_material_incompatible")
+        if (
+            "any" not in allowed
+            and "люб" not in door_material_spec
+            and not any(token in door_material for token in allowed)
+        ):
+            reasons.append("door_material_incompatible")
     elif door_material_spec and not door_material:
         missing.append("door_material")
 

@@ -22,8 +22,8 @@ import copy
 import json
 from pathlib import Path
 
-from app.services.bazis_procurement import select_drawer_system
 from app.services.bazis_hardware_compat import evaluate_hinge_compatibility
+from app.services.bazis_procurement import select_drawer_system
 from app.services.bazis_tier_estimate import _edge_code, panel_role, select_tier
 from app.services.bazis_tree_import import tree_to_spec
 from app.services.variant_catalog import load_catalog

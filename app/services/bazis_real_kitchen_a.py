@@ -47,7 +47,7 @@ def load_detail_registry(path: str | Path | None = None) -> dict:
     data = json.loads(target.read_text(encoding="utf-8"))
     rows = data.get("rows")
     if not isinstance(rows, list):
-        raise ValueError("в реестре PRO100 нет списка rows")
+        raise TypeError("в реестре PRO100 нет списка rows")
     if len(rows) != EXPECTED_ROWS:
         raise ValueError(
             f"реестр PRO100 содержит {len(rows)} строк вместо {EXPECTED_ROWS}"
@@ -311,7 +311,7 @@ def source_accounting(registry: dict, estimate: dict) -> dict:
     unaccounted_rows = []
     for row in registry["rows"]:
         row_id = str(row.get("row_id"))
-        ((accounted_rows if row_id in refs else unaccounted_rows)).append(row_id)
+        (accounted_rows if row_id in refs else unaccounted_rows).append(row_id)
     accounted_units = sum(
         int(float(row["quantity"])) for row in registry["rows"]
         if str(row.get("row_id")) in refs

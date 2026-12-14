@@ -147,14 +147,13 @@ def _price_ref(source, units, items, matches, preferred_id=None):
                       for key in ('name', 'sku', 'manufacturer_sku', 'supplier_sku', 'internal_id'))]
     # Ambiguity is checked BEFORE price availability: a disabled/zero-priced
     # alternative must not silently change the chosen material or vendor.
-    if len(candidates) != 1:
-        if preferred_id is not None:
-            preferred = [
-                item for item in candidates
-                if item.get('id') == preferred_id
-            ]
-            if len(preferred) == 1:
-                candidates = preferred
+    if len(candidates) != 1 and preferred_id is not None:
+        preferred = [
+            item for item in candidates
+            if item.get('id') == preferred_id
+        ]
+        if len(preferred) == 1:
+            candidates = preferred
     if len(candidates) != 1:
         if candidates:
             return None, 'ambiguous_price_item'

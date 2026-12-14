@@ -13,9 +13,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from copy import deepcopy
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from app.services.bazis_real_kitchen import MODULES, RealModule
 

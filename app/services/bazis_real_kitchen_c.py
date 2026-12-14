@@ -37,7 +37,7 @@ def load_recognition(path: str | Path | None = None) -> dict:
     target = Path(path) if path is not None else RECOGNITION_PATH
     data = json.loads(target.read_text(encoding="utf-8"))
     if not isinstance(data, dict) or not isinstance(data.get("modules"), list):
-        raise ValueError("результат распознавания не содержит modules")
+        raise TypeError("результат распознавания не содержит modules")
     return data
 
 
@@ -46,7 +46,7 @@ def _positive(value: Any) -> int:
         number = int(float(value))
     except (TypeError, ValueError):
         return 0
-    return number if number > 0 else 0
+    return max(0, number)
 
 
 def normalize_modules(recognition: dict) -> dict:

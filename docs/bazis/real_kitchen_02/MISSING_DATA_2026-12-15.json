@@ -1,0 +1,777 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "contour": "A",
+ "source_registry": {
+  "rows": 81,
+  "units": 168,
+  "area_m2": 43.6949,
+  "extra_rows": 8,
+  "extra_units": 10
+ },
+ "estimate": {
+  "complete": false,
+  "purchase_known": 0.0,
+  "client_price": {
+   "available": false,
+   "status": "blocked",
+   "amount_cash": null,
+   "amount_noncash": null,
+   "diagnostic_amount_cash": 14113.0,
+   "diagnostic_amount_noncash": 14524.3,
+   "blocking_reasons": [
+    "закупка неполная или содержит допущения/неподтверждённые количества",
+    "procurement_missing_material_identity_missing",
+    "procurement_missing_no_compatible_tier_material",
+    "procurement_missing_no_exact_price_match",
+    "procurement_missing_edge_list_unverified",
+    "empty_estimate",
+    "procurement_incomplete",
+    "client_price_not_computed",
+    "spec_not_verified"
+   ],
+   "note": "Не цена клиенту: неполная закупка/допущения; сумма выше — только диагностика."
+  },
+  "missing_count": 175,
+  "missing_summary": [
+   {
+    "source": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "rows": 21,
+    "amount_rub": null
+   },
+   {
+    "source": "Цвета\\NCS\\S2005-R10B",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "rows": 28,
+    "amount_rub": null
+   },
+   {
+    "source": "80.G12.AL707 (профиль с 1-м закруглением)",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Дверная ручка правая",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Клипса на цоколь для Опоры мебельной пласмасовой",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 2,
+    "amount_rub": null
+   },
+   {
+    "source": "Петля накладная d=35",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Подвеска CAMAR на саморезах универсальная 804.16.01.VI.00 белый",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Подъемный механизм AVENTOS HK-XS. 20K1501. Силовой механизм",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Подъемный механизм AVENTOS HK-XS. 20K4101. Крепление фасада для деревянных фасадов на саморезы",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Подъемный механизм AVENTOS HK-XS. 20K5101. Крепление корпуса на саморезы",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Розетка 2 (тройная)",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Сaмoрeз 3.5 х 15 мм",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Саморез 4х16",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Цвета\\NCS\\S2005-R10B",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 4,
+    "amount_rub": null
+   },
+   {
+    "source": "ножка кухонная",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "петля накладная",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "80.G13.AL707 (профиль с 2-м закруглением)",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 2,
+    "amount_rub": null
+   },
+   {
+    "source": "Tandem_Зад",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Tandem_бок_фрезеровка",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Tandem_дно",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Верх",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 8,
+    "amount_rub": null
+   },
+   {
+    "source": "ДВП",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "ДСП",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 11,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-001",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-002",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-003",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-004",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-005",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-006",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-007",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-008",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-009",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-010",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-011",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-012",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-013",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-014",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-015",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-016",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-017",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-018",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-019",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Деталь PRO100-020",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Дно",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 4,
+    "amount_rub": null
+   },
+   {
+    "source": "Задняя стенка ДВП",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 5,
+    "amount_rub": null
+   },
+   {
+    "source": "Крыша",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "ЛДСП\\Egger\\EGGER\\U 707 ST9",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "МДФ",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 8,
+    "amount_rub": null
+   },
+   {
+    "source": "Низ_паз_12",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 5,
+    "amount_rub": null
+   },
+   {
+    "source": "Полка",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Профиль GOLA в верхней модуль L-образный, Scilm",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 3,
+    "amount_rub": null
+   },
+   {
+    "source": "Стойка",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Стойка_паз_12",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 2,
+    "amount_rub": null
+   },
+   {
+    "source": "Фасад",
+    "reason": "edge_list_unverified",
+    "category": "technology_operation",
+    "rows": 6,
+    "amount_rub": null
+   },
+   {
+    "source": "Цвета\\NCS\\S2005-R10B",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "rows": 4,
+    "amount_rub": null
+   },
+   {
+    "source": "Цвета\\Белая глянцевая краска",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "rows": 2,
+    "amount_rub": null
+   },
+   {
+    "source": "Цвета\\Белый",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "rows": 15,
+    "amount_rub": null
+   },
+   {
+    "source": "Цвета\\Белый 2",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "rows": 1,
+    "amount_rub": null
+   },
+   {
+    "source": "Цвета\\Черный 2",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "rows": 2,
+    "amount_rub": null
+   }
+  ]
+ },
+ "rows": [
+  {
+   "item": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
+   "kind": "цена + характеристики",
+   "quantity": "4 шт (4 строк)",
+   "thickness_mm": "19",
+   "used_in": "роль facades",
+   "who": "менеджер + технолог",
+   "missing": "подтвердить артикул, толщину, формат листа и цену; без подтверждения подмена материала запрещена",
+   "row_ids": [
+    "PRO100-061",
+    "PRO100-062",
+    "PRO100-063",
+    "PRO100-076"
+   ]
+  },
+  {
+   "item": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
+   "kind": "цена + характеристики",
+   "quantity": "2 шт (2 строк)",
+   "thickness_mm": "3",
+   "used_in": "роль hdf",
+   "who": "менеджер + технолог",
+   "missing": "подтвердить артикул, толщину, формат листа и цену; без подтверждения подмена материала запрещена",
+   "row_ids": [
+    "PRO100-050",
+    "PRO100-054"
+   ]
+  },
+  {
+   "item": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
+   "kind": "цена + характеристики",
+   "quantity": "27 шт (17 строк)",
+   "thickness_mm": "16",
+   "used_in": "роль ldsp",
+   "who": "менеджер + технолог",
+   "missing": "подтвердить артикул, толщину, формат листа и цену; без подтверждения подмена материала запрещена",
+   "row_ids": [
+    "PRO100-019",
+    "PRO100-020",
+    "PRO100-026",
+    "PRO100-027",
+    "PRO100-030",
+    "PRO100-031",
+    "PRO100-033",
+    "PRO100-035",
+    "PRO100-036",
+    "PRO100-037",
+    "PRO100-038",
+    "PRO100-049",
+    "PRO100-055",
+    "PRO100-064",
+    "PRO100-069",
+    "PRO100-073",
+    "PRO100-074"
+   ]
+  },
+  {
+   "item": "Цвета\\NCS\\S2005-R10B",
+   "kind": "цена + характеристики",
+   "quantity": "13 шт (8 строк)",
+   "thickness_mm": "19",
+   "used_in": "роль facades",
+   "who": "менеджер + технолог",
+   "missing": "подтвердить артикул, толщину, формат листа и цену; без подтверждения подмена материала запрещена",
+   "row_ids": [
+    "PRO100-056",
+    "PRO100-057",
+    "PRO100-058",
+    "PRO100-059",
+    "PRO100-060",
+    "PRO100-077",
+    "PRO100-078",
+    "PRO100-079"
+   ]
+  },
+  {
+   "item": "Цвета\\NCS\\S2005-R10B",
+   "kind": "цена + характеристики",
+   "quantity": "7 шт (4 строк)",
+   "thickness_mm": "3",
+   "used_in": "роль hdf",
+   "who": "менеджер + технолог",
+   "missing": "подтвердить артикул, толщину, формат листа и цену; без подтверждения подмена материала запрещена",
+   "row_ids": [
+    "PRO100-034",
+    "PRO100-051",
+    "PRO100-052",
+    "PRO100-053"
+   ]
+  },
+  {
+   "item": "Цвета\\NCS\\S2005-R10B",
+   "kind": "цена + характеристики",
+   "quantity": "70 шт (20 строк)",
+   "thickness_mm": "16",
+   "used_in": "роль ldsp",
+   "who": "менеджер + технолог",
+   "missing": "подтвердить артикул, толщину, формат листа и цену; без подтверждения подмена материала запрещена",
+   "row_ids": [
+    "PRO100-023",
+    "PRO100-024",
+    "PRO100-025",
+    "PRO100-028",
+    "PRO100-029",
+    "PRO100-032",
+    "PRO100-039",
+    "PRO100-040",
+    "PRO100-041",
+    "PRO100-042",
+    "PRO100-043",
+    "PRO100-044",
+    "PRO100-045",
+    "PRO100-046",
+    "PRO100-047",
+    "PRO100-048",
+    "PRO100-065",
+    "PRO100-066",
+    "PRO100-068",
+    "PRO100-075"
+   ]
+  },
+  {
+   "item": "Тонкие цветные детали (Цвета\\Белый, Цвета\\Чёрный и др.)",
+   "kind": "характеристики + цена",
+   "quantity": "37 шт (21 строк)",
+   "thickness_mm": "1, 5, 6, 8, 10, 14",
+   "used_in": "вне 90 панелей реконструкции",
+   "who": "технолог + менеджер",
+   "missing": "назначение и материал (профиль/фасад/вставка/стекло), толщина и единица измерения, затем цена",
+   "row_ids": []
+  },
+  {
+   "item": "Профили GOLA / 80.G13.AL707",
+   "kind": "характеристики + цена",
+   "quantity": "8 шт (5 строк)",
+   "thickness_mm": "—",
+   "used_in": "профиль, не листовая панель",
+   "who": "технолог + менеджер",
+   "missing": "подтвердить артикул профиля и единицу (шт/м), затем цену",
+   "row_ids": []
+  },
+  {
+   "item": "Кромка к деталям PRO100",
+   "kind": "технические характеристики + цена",
+   "quantity": "не выгружено из PRO100",
+   "thickness_mm": "—",
+   "used_in": "все 168 деталей реестра",
+   "who": "технолог + менеджер",
+   "missing": "марка/артикул кромки, толщина, ширина, стороны оклейки и цена за метр",
+   "row_ids": []
+  },
+  {
+   "item": "80.G12.AL707 (профиль с 1-м закруглением)",
+   "kind": "цена + артикул",
+   "quantity": "3 шт",
+   "thickness_mm": "—",
+   "used_in": "PRO100 elements.txt",
+   "who": "менеджер",
+   "missing": "подтвердить артикул и цену за единицу",
+   "row_ids": []
+  },
+  {
+   "item": "Дверная ручка правая",
+   "kind": "цена + артикул",
+   "quantity": "2 шт",
+   "thickness_mm": "—",
+   "used_in": "PRO100 elements.txt",
+   "who": "менеджер",
+   "missing": "подтвердить артикул и цену за единицу",
+   "row_ids": []
+  },
+  {
+   "item": "Клипса на цоколь для Опоры мебельной пласмасовой",
+   "kind": "цена + артикул",
+   "quantity": "12 шт",
+   "thickness_mm": "—",
+   "used_in": "PRO100 elements.txt",
+   "who": "менеджер",
+   "missing": "подтвердить артикул и цену за единицу",
+   "row_ids": []
+  },
+  {
+   "item": "ножка кухонная",
+   "kind": "цена + артикул",
+   "quantity": "24 шт",
+   "thickness_mm": "—",
+   "used_in": "PRO100 elements.txt",
+   "who": "менеджер",
+   "missing": "подтвердить артикул и цену за единицу",
+   "row_ids": []
+  },
+  {
+   "item": "петля накладная",
+   "kind": "цена + артикул",
+   "quantity": "15 шт",
+   "thickness_mm": "—",
+   "used_in": "PRO100 elements.txt",
+   "who": "менеджер",
+   "missing": "подтвердить артикул и цену за единицу",
+   "row_ids": []
+  },
+  {
+   "item": "Петля накладная d=35",
+   "kind": "цена + артикул",
+   "quantity": "12 шт",
+   "thickness_mm": "—",
+   "used_in": "PRO100 elements.txt",
+   "who": "менеджер",
+   "missing": "подтвердить артикул и цену за единицу",
+   "row_ids": []
+  },
+  {
+   "item": "Подвеска CAMAR на саморезах универсальная 804.16.01.VI.00 белый",
+   "kind": "цена + артикул",
+   "quantity": "12 шт",
+   "thickness_mm": "—",
+   "used_in": "PRO100 elements.txt",
+   "who": "менеджер",
+   "missing": "подтвердить артикул и цену за единицу",
+   "row_ids": []
+  },
+  {
+   "item": "Подъемный механизм AVENTOS HK-XS. 20K1501. Силовой механизм",
+   "kind": "цена + артикул",
+   "quantity": "1 шт",
+   "thickness_mm": "—",
+   "used_in": "PRO100 elements.txt",
+   "who": "менеджер",
+   "missing": "подтвердить артикул и цену за единицу",
+   "row_ids": []
+  },
+  {
+   "item": "Подъемный механизм AVENTOS HK-XS. 20K4101. Крепление фасада для деревянных фасадов на саморезы",
+   "kind": "цена + артикул",
+   "quantity": "1 шт",
+   "thickness_mm": "—",
+   "used_in": "PRO100 elements.txt",
+   "who": "менеджер",
+   "missing": "подтвердить артикул и цену за единицу",
+   "row_ids": []
+  },
+  {
+   "item": "Подъемный механизм AVENTOS HK-XS. 20K5101. Крепление корпуса на саморезы",
+   "kind": "цена + артикул",
+   "quantity": "1 шт",
+   "thickness_mm": "—",
+   "used_in": "PRO100 elements.txt",
+   "who": "менеджер",
+   "missing": "подтвердить артикул и цену за единицу",
+   "row_ids": []
+  },
+  {
+   "item": "Розетка 2 (тройная)",
+   "kind": "цена + артикул",
+   "quantity": "3 шт",
+   "thickness_mm": "—",
+   "used_in": "PRO100 elements.txt",
+   "who": "менеджер",
+   "missing": "подтвердить артикул и цену за единицу",
+   "row_ids": []
+  },
+  {
+   "item": "Сaмoрeз 3.5 х 15 мм",
+   "kind": "цена + артикул",
+   "quantity": "24 шт",
+   "thickness_mm": "—",
+   "used_in": "PRO100 elements.txt",
+   "who": "менеджер",
+   "missing": "подтвердить артикул и цену за единицу",
+   "row_ids": []
+  },
+  {
+   "item": "Саморез 4х16",
+   "kind": "цена + артикул",
+   "quantity": "64 шт",
+   "thickness_mm": "—",
+   "used_in": "PRO100 elements.txt",
+   "who": "менеджер",
+   "missing": "подтвердить артикул и цену за единицу",
+   "row_ids": []
+  },
+  {
+   "item": "Ящик FIRMAX с тонкой металлической боковиной",
+   "kind": "подтверждение состава + цена",
+   "quantity": "4 шт",
+   "thickness_mm": "—",
+   "used_in": "КП 29.06, отсутствует в PRO100 elements.txt",
+   "who": "технолог + менеджер",
+   "missing": "подтвердить, входит ли позиция в заказ, и указать артикул/характеристики/цену",
+   "row_ids": []
+  },
+  {
+   "item": "Стоевая (8 строк PRO100 details.txt)",
+   "kind": "подтверждение состава",
+   "quantity": "10 шт (8 строк)",
+   "thickness_mm": "16",
+   "used_in": "вне утверждённого реестра 168 деталей",
+   "who": "технолог + менеджер",
+   "missing": "подтвердить, включать ли эти детали в заказ, и дать цену/артикул материала",
+   "row_ids": [
+    "PRO100-001",
+    "PRO100-002",
+    "PRO100-003",
+    "PRO100-004",
+    "PRO100-005",
+    "PRO100-006",
+    "PRO100-007",
+    "PRO100-008"
+   ]
+  }
+ ]
+}

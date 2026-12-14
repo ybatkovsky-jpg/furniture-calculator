@@ -82,6 +82,9 @@ def _price_ref(source, units, items, matches):
     unit = _unit(item.get('price_unit'))
     if unit not in units:
         return None, 'incompatible_price_unit'
+    if explicit and not any(m['price_item_id'] == item['id'] and _unit(m.get('source_unit')) == unit
+                            for m in explicit):
+        return None, 'unit_conversion_required'
     if (item.get('is_active') != 1 or item.get('requires_manual_price') != 0
             or item.get('confirmation_status') in ('unconfirmed', 'rejected')
             or _decimal(item.get('unit_price')) is None):

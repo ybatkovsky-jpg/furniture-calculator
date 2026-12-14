@@ -56,6 +56,9 @@ from app.services.order_calc import (
 )
 from app.services.order_export import kp_markdown, write_excel
 from app.services.order_store import (
+    approve_order,
+    backup_database,
+    get_approval,
     list_orders,
     list_versions,
     load_order,
@@ -210,6 +213,7 @@ def validate_web_startup() -> None:
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     validate_web_startup()
+    backup_database()
     migrate_json()
     yield
 
@@ -2220,22 +2224,32 @@ def order_page() -> str:
     return ORDER_HTML
 
 
+def _order_owner(request: Request) -> str:
+    return (request.headers.get("X-Client-Id") or "local").strip() or "local"
+
+
+def _require_owner(request: Request, stored: dict) -> None:
+    if str(stored.get("owner") or "local") != _order_owner(request):
+        raise HTTPException(403, "Нет доступа к заказу")
+
+
 @app.get("/api/orders")
-def orders_list() -> dict:
-    return {"orders": list_orders()}
+def orders_list(request: Request) -> dict:
+    return {"orders": list_orders(_order_owner(request))}
 
 
 @app.get("/api/orders/{order_id}")
-def order_get(order_id: str) -> dict:
+def order_get(order_id: str, request: Request) -> dict:
     stored = load_order(order_id)
     if not stored:
         raise HTTPException(404, "Заказ не найден")
+    _require_owner(request, stored)
     calc = _calculate_web_order(stored.get("meta", {}).get("payload", {"products": stored["products"]}))
     return {"stored": stored, "totals": calc.as_dict(), "versions": list_versions(order_id)}
 
 
 @app.post("/api/orders/{order_id}")
-def order_save(order_id: str, payload: dict) -> dict:
+def order_save(order_id: str, payload: dict, request: Request) -> dict:
     if not payload.get("products"):
         raise HTTPException(400, "В заказе нет изделий")
     calc = _calculate_web_order(payload)
@@ -2246,29 +2260,69 @@ def order_save(order_id: str, payload: dict) -> dict:
         reason=str(payload.get("reason") or "web-order"),
         meta={"payload": payload, "customer": payload.get("customer", {}),
               "property": payload.get("property", {}), "rooms": payload.get("rooms", [])},
+        owner=_order_owner(request),
     )
     return {"saved": saved, "totals": calc.as_dict()}
 
 
 @app.get("/api/orders/{order_id}/versions")
-def order_versions(order_id: str) -> dict:
+def order_versions(order_id: str, request: Request) -> dict:
+    stored = load_order(order_id)
+    if not stored:
+        raise HTTPException(404, "Заказ не найден")
+    _require_owner(request, stored)
     return {"versions": list_versions(order_id)}
 
 
-@app.get("/api/orders/{order_id}/kp")
-def order_kp(order_id: str) -> dict:
+@app.post("/api/orders/{order_id}/approve")
+def order_approve(order_id: str, request: Request, payload: dict) -> dict:
     stored = load_order(order_id)
     if not stored:
         raise HTTPException(404, "Заказ не найден")
+    _require_owner(request, stored)
     calc = _calculate_web_order(stored["meta"]["payload"])
-    return {"markdown": kp_markdown(calc)}
+    snapshot = {
+        "order_id": order_id,
+        "version_no": int(payload.get("version") or len(stored.get("versions") or [])),
+        "totals": calc.as_dict(),
+        "kp": kp_markdown(calc),
+        "price_version": stored.get("price_version"),
+        "policy_version": stored.get("policy_version"),
+        "approved_by": str(payload.get("approved_by") or "manager"),
+    }
+    return {"approval": approve_order(order_id, snapshot["version_no"], snapshot,
+                                      snapshot["approved_by"])}
+
+
+@app.get("/api/orders/{order_id}/approval")
+def order_approval(order_id: str, request: Request) -> dict:
+    stored = load_order(order_id)
+    if not stored:
+        raise HTTPException(404, "Заказ не найден")
+    _require_owner(request, stored)
+    return {"approval": get_approval(order_id)}
+
+
+@app.get("/api/orders/{order_id}/kp")
+def order_kp(order_id: str, request: Request) -> dict:
+    stored = load_order(order_id)
+    if not stored:
+        raise HTTPException(404, "Заказ не найден")
+    _require_owner(request, stored)
+    approval = get_approval(order_id)
+    if approval:
+        return {"markdown": approval.get("kp", ""), "frozen": True,
+                "version": approval.get("version_no")}
+    calc = _calculate_web_order(stored["meta"]["payload"])
+    return {"markdown": kp_markdown(calc), "frozen": False}
 
 
 @app.get("/api/orders/{order_id}/excel")
-def order_excel(order_id: str):
+def order_excel(order_id: str, request: Request):
     stored = load_order(order_id)
     if not stored:
         raise HTTPException(404, "Заказ не найден")
+    _require_owner(request, stored)
     calc = _calculate_web_order(stored["meta"]["payload"])
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     path = write_excel(calc, OUT_DIR / f"order_{order_id}.xlsx")

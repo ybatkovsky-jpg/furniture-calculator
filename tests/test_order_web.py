@@ -52,3 +52,18 @@ def test_main_web_orders_isolated() -> None:
     client.post("/api/orders/iso-B", json=payload)
     assert len(client.get("/api/orders/iso-A").json()["totals"]["products"]) == 2
     assert len(client.get("/api/orders/iso-B").json()["totals"]["products"]) == 1
+
+
+def test_approved_kp_is_frozen() -> None:
+    client = TestClient(app)
+    oid = "itg-frozen-1"
+    client.post(f"/api/orders/{oid}", json=_payload())
+    first = client.get(f"/api/orders/{oid}/kp").json()["markdown"]
+    approved = client.post(f"/api/orders/{oid}/approve", json={"approved_by": "manager"})
+    assert approved.status_code == 200
+    assert approved.json()["approval"]["kp"] == first
+    changed = _payload(); changed["products"][0]["material"] += 1000
+    client.post(f"/api/orders/{oid}", json=changed)
+    frozen = client.get(f"/api/orders/{oid}/kp").json()
+    assert frozen["frozen"] is True
+    assert frozen["markdown"] == first

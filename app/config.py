@@ -1,5 +1,7 @@
 """Загрузка настроек из переменных окружения и .env."""
 
+import json
+
 from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -61,6 +63,30 @@ class Settings(BaseSettings):
     def is_production(self) -> bool:
         """True для prod/production (без учёта регистра)."""
         return self.environment.strip().lower() in {"prod", "production"}
+
+    @property
+    def manager_tokens(self) -> dict[str, str]:
+        """Реестр веб-менеджеров: {identity: token}.
+
+        `WEB_MANAGERS` — JSON-словарь. Если он не задан, используется
+        единственный `WEB_MANAGER_TOKEN` с identity `manager`. Пустой реестр
+        означает локальный режим без авторизации (только не в prod).
+        """
+        raw = (self.web_managers or "").strip()
+        if raw:
+            try:
+                data = json.loads(raw)
+            except (TypeError, json.JSONDecodeError):
+                return {}
+            if not isinstance(data, dict):
+                return {}
+            return {
+                str(identity).strip(): str(token).strip()
+                for identity, token in data.items()
+                if str(identity).strip() and str(token).strip()
+            }
+        token = (self.web_manager_token or "").strip()
+        return {"manager": token} if token else {}
 
     def is_admin(self, user_id: int | str) -> bool:
         """Проверить, является ли пользователь администратором.
@@ -241,6 +267,25 @@ class Settings(BaseSettings):
     # Настройки компании для КП
     # Если задан, API веб-менеджера требует заголовок X-Manager-Token.
     web_manager_token: str = Field(default="", description="Токен веб-менеджера")
+    # SEC-01: несколько менеджеров с собственными токенами.
+    # JSON: {"manager-1": "token-1", "manager-2": "token-2"}.
+    # Если пусто — используется web_manager_token с identity "manager".
+    web_managers: str = Field(
+        default="",
+        validation_alias=AliasChoices("WEB_MANAGERS"),
+        description="JSON-словарь token-id -> token для веб-менеджеров",
+    )
+    # SEC-01: секрет подписи сессионной cookie. Пусто — выводится из токена.
+    web_session_secret: str = Field(
+        default="",
+        validation_alias=AliasChoices("WEB_SESSION_SECRET"),
+        description="Секрет HMAC для cookie веб-сессии",
+    )
+    web_session_ttl_hours: int = Field(
+        default=12,
+        validation_alias=AliasChoices("WEB_SESSION_TTL_HOURS"),
+        description="Срок жизни веб-сессии, часы",
+    )
     # Защита от исчерпания бюджета VLM и памяти веб-процесса.
     web_recognition_rate_limit: int = Field(
         default=20,

@@ -11,7 +11,6 @@
 from __future__ import annotations
 
 import asyncio
-import hmac
 import json
 import logging
 import shutil
@@ -83,6 +82,17 @@ from app.services.web_quote_store import load_web_quote, save_web_quote
 from app.services.web_quote_versions import (
     list_web_quote_versions,
     save_web_quote_version,
+)
+from app.web.auth import (
+    ManagerIdentity,
+    clear_session_response,
+    identity_for_token,
+    require_manager,
+    resolve_manager,
+    session_response,
+)
+from app.web.auth import (
+    validate_web_startup as validate_web_auth_startup,
 )
 
 logger = logging.getLogger(__name__)
@@ -197,17 +207,8 @@ TYPE_LABELS = {
 }
 
 def validate_web_startup() -> None:
-    """Fail-closed: в prod веб без токена не запускается.
-
-    Локальный режим (ENV != prod) остаётся без токена — сервер слушает только
-    127.0.0.1. В production пустой WEB_MANAGER_TOKEN означал бы, что любой, кто
-    дотянется до порта, может утверждать сметы и скачивать КП.
-    """
-    if settings.is_production and not (settings.web_manager_token or "").strip():
-        raise RuntimeError(
-            "ENV=prod, но WEB_MANAGER_TOKEN пуст. Веб-интерфейс не запускается "
-            "без токена менеджера: иначе утверждение смет и КП открыты всем."
-        )
+    """Fail-closed: в prod веб без реестра менеджеров не запускается."""
+    validate_web_auth_startup()
 
 
 @asynccontextmanager
@@ -228,30 +229,67 @@ app = FastAPI(
 
 @app.middleware("http")
 async def manager_auth(request: Request, call_next):
-    """Опциональный токен менеджера; в prod без токена — отказ (fail closed)."""
-    token = (settings.web_manager_token or "").strip()
-    if request.url.path.startswith("/api/"):
-        if not token:
-            if settings.is_production:
-                return JSONResponse(
-                    {"detail": "Веб-интерфейс не настроен: нет WEB_MANAGER_TOKEN"},
-                    status_code=503,
-                )
-            return await call_next(request)
-        supplied = request.headers.get("X-Manager-Token", "")
-        if not supplied:
-            authorization = request.headers.get("Authorization", "")
-            if authorization.lower().startswith("bearer "):
-                supplied = authorization[7:].strip()
-        try:
-            matches = hmac.compare_digest(
-                supplied.encode("utf-8"), token.encode("utf-8")
-            )
-        except (UnicodeDecodeError, AttributeError):
-            matches = False
-        if not matches:
-            return JSONResponse({"detail": "Нужен токен менеджера"}, status_code=401)
+    """Аутентификация менеджера; владелец берётся из identity, не из заголовка."""
+    path = request.url.path
+    manager = resolve_manager(request)
+    request.state.manager = manager
+    if (
+        path.startswith("/api/")
+        and path not in {"/api/session"}
+        and settings.is_production
+        and not settings.manager_tokens
+    ):
+        return JSONResponse(
+            {"detail": "Веб-интерфейс не настроен: нет WEB_MANAGER_TOKEN"},
+            status_code=503,
+        )
+    if (
+        path.startswith("/api/")
+        and path not in {"/api/session"}
+        and manager is None
+    ):
+        return JSONResponse(
+            {"detail": "Нужна аутентификация менеджера"}, status_code=401
+        )
     return await call_next(request)
+
+
+@app.post("/api/session")
+async def create_session(request: Request, payload: dict = Body(default={})):  # noqa: B008
+    """Войти по токену менеджера и получить подписанную HttpOnly-cookie."""
+    token = str(payload.get("token") or "").strip()
+    if not token:
+        authorization = request.headers.get("Authorization", "")
+        if authorization.lower().startswith("bearer "):
+            token = authorization[7:].strip()
+    if not token:
+        token = request.headers.get("X-Manager-Token", "").strip()
+
+    identities = settings.manager_tokens
+    if not identities:
+        if settings.is_production:
+            return JSONResponse(
+                {"detail": "Веб-интерфейс не настроен: нет менеджеров"},
+                status_code=503,
+            )
+        return session_response(ManagerIdentity("local"))
+
+    identity = identity_for_token(token)
+    if identity is None:
+        return JSONResponse({"detail": "Неверный токен менеджера"}, status_code=401)
+    return session_response(identity)
+
+
+@app.delete("/api/session")
+async def delete_session():
+    """Выйти: удалить cookie сессии."""
+    return clear_session_response()
+
+
+@app.get("/api/session")
+async def current_session(request: Request) -> dict:
+    manager = require_manager(request)
+    return {"manager": manager.id, "role": manager.role}
 
 
 @app.get("/healthz")
@@ -1185,7 +1223,7 @@ async def approve_quote(
     data.setdefault("quote", {})["approval"] = approval
     # Аудит: чем подтверждено (токен/локальный режим) и откуда пришёл запрос.
     approval["auth_method"] = (
-        "token" if (settings.web_manager_token or "").strip() else "local"
+        "token" if settings.manager_tokens else "local"
     )
     approval["client_ip"] = request.client.host if request.client else ""
     await _put_quote(quote_id, data)
@@ -2224,18 +2262,15 @@ def order_page() -> str:
     return ORDER_HTML
 
 
-def _order_owner(request: Request) -> str:
-    return (request.headers.get("X-Client-Id") or "local").strip() or "local"
-
-
 def _require_owner(request: Request, stored: dict) -> None:
-    if str(stored.get("owner") or "local") != _order_owner(request):
+    """Доступ к заказу — только его владельцу (identity из сессии/токена)."""
+    if str(stored.get("owner") or "local") != require_manager(request).id:
         raise HTTPException(403, "Нет доступа к заказу")
 
 
 @app.get("/api/orders")
 def orders_list(request: Request) -> dict:
-    return {"orders": list_orders(_order_owner(request))}
+    return {"orders": list_orders(require_manager(request).id)}
 
 
 @app.get("/api/orders/{order_id}")
@@ -2252,6 +2287,10 @@ def order_get(order_id: str, request: Request) -> dict:
 def order_save(order_id: str, payload: dict, request: Request) -> dict:
     if not payload.get("products"):
         raise HTTPException(400, "В заказе нет изделий")
+    manager = require_manager(request)
+    stored = load_order(order_id)
+    if stored is not None:
+        _require_owner(request, stored)
     calc = _calculate_web_order(payload)
     saved = save_order(
         order_id, payload.get("products", []), totals=calc.as_dict(),
@@ -2260,7 +2299,7 @@ def order_save(order_id: str, payload: dict, request: Request) -> dict:
         reason=str(payload.get("reason") or "web-order"),
         meta={"payload": payload, "customer": payload.get("customer", {}),
               "property": payload.get("property", {}), "rooms": payload.get("rooms", [])},
-        owner=_order_owner(request),
+        owner=manager.id,
     )
     return {"saved": saved, "totals": calc.as_dict()}
 
@@ -2280,6 +2319,7 @@ def order_approve(order_id: str, request: Request, payload: dict) -> dict:
     if not stored:
         raise HTTPException(404, "Заказ не найден")
     _require_owner(request, stored)
+    manager = require_manager(request)
     calc = _calculate_web_order(stored["meta"]["payload"])
     snapshot = {
         "order_id": order_id,
@@ -2288,7 +2328,7 @@ def order_approve(order_id: str, request: Request, payload: dict) -> dict:
         "kp": kp_markdown(calc),
         "price_version": stored.get("price_version"),
         "policy_version": stored.get("policy_version"),
-        "approved_by": str(payload.get("approved_by") or "manager"),
+        "approved_by": manager.id,
     }
     return {"approval": approve_order(order_id, snapshot["version_no"], snapshot,
                                       snapshot["approved_by"])}

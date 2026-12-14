@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from app.config import settings
@@ -44,6 +46,44 @@ def test_current_policy_is_approved_and_matches_owner_decision() -> None:
 def test_default_policy_version_comes_from_config() -> None:
     policy = PricingPolicy.from_config()
     assert policy.version == settings.policy_version
+
+
+def test_env_example_matches_approved_registry() -> None:
+    """FIN-06: чистый .env из примера проходит сверку с политикой 1.0."""
+    example = Path(__file__).resolve().parents[1] / ".env.example"
+    values: dict[str, str] = {}
+    for line in example.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        values[key.strip()] = value.strip()
+
+    policy = PricingPolicy(
+        manufacturing_rate=float(values["MANUFACTURING_RATE"]),
+        installation_rate=float(values["INSTALLATION_RATE"]),
+        design_rate=float(values["DESIGN_RATE"]),
+        overhead_rate=float(values["OVERHEAD_RATE"]),
+        profit_rate=float(values["PROFIT_RATE"]),
+        tech_director_rate=float(values["TECH_DIRECTOR_RATE"]),
+        manager_rate=float(values["MANAGER_RATE"]),
+        designer_rate=float(values["DESIGNER_RATE"]),
+        noncash_markup=float(values["NONCASH_MARKUP"]),
+        min_margin_rate=float(values["MIN_MARGIN_RATE"]),
+        max_discount_percent=float(values["MAX_DISCOUNT_PERCENT"]),
+        sheet_reserve_rate=float(values["SHEET_RESERVE_RATE"]),
+        version=values.get("POLICY_VERSION", PRODUCTION_VERSION),
+        policy_status="approved",
+    )
+    assert policy_compliance_issues(policy) == []
+    record = current_policy()
+    for name in (
+        "manufacturing_rate", "installation_rate", "design_rate",
+        "overhead_rate", "profit_rate", "tech_director_rate",
+        "manager_rate", "designer_rate", "noncash_markup",
+        "min_margin_rate", "max_discount_percent", "sheet_reserve_rate",
+    ):
+        assert getattr(policy, name) == record.coefficients[name]
 
 
 def test_historical_policy_is_not_production_ready() -> None:

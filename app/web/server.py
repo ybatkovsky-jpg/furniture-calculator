@@ -55,7 +55,13 @@ from app.services.order_calc import (
     product_from_result,
 )
 from app.services.order_export import kp_markdown, write_excel
-from app.services.order_store import list_versions, load_order, save_order
+from app.services.order_store import (
+    list_orders,
+    list_versions,
+    load_order,
+    migrate_json,
+    save_order,
+)
 from app.services.price_book import load_price_book_sync, load_price_catalog_sync
 from app.services.project_status_store import (
     PROJECT_STATUSES,
@@ -204,6 +210,7 @@ def validate_web_startup() -> None:
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     validate_web_startup()
+    migrate_json()
     yield
 
 
@@ -2215,10 +2222,7 @@ def order_page() -> str:
 
 @app.get("/api/orders")
 def orders_list() -> dict:
-    from app.services.order_store import _load
-    data = _load().get("orders", {})
-    return {"orders": [{"id": k, "products": len(v.get("products", [])),
-                        "versions": len(v.get("versions", []))} for k, v in data.items()]}
+    return {"orders": list_orders()}
 
 
 @app.get("/api/orders/{order_id}")

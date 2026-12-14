@@ -1,28 +1,58 @@
-"""Хранение заказов и версий КП без второго расчёта.
+"""Заказы и версии КП в существующей SQLite-базе.
 
-Файл — локальный JSON; снимок фиксирует состав и версии прайса/политики.
+Замена JSON-файла: транзакции, история, снимок прайса/политики.
+Старый data/orders.json импортируется один раз.
 """
 
 from __future__ import annotations
 
 import json
+import sqlite3
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-STORE = Path("data/orders.json")
+from app.config import settings
+
+DEFAULT_DB = Path("data/furniture.db")
 
 
-def _load() -> dict[str, Any]:
-    if not STORE.exists():
-        return {"orders": {}}
-    return json.loads(STORE.read_text(encoding="utf-8"))
+def db_path(database_url: str | None = None) -> Path:
+    url = database_url or settings.database_url
+    if url.startswith("sqlite"):
+        raw = url.split("///", 1)[-1].split("?", 1)[0]
+        return Path(raw)
+    return DEFAULT_DB
 
 
-def _save(data: dict[str, Any]) -> None:
-    STORE.parent.mkdir(parents=True, exist_ok=True)
-    STORE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+def _connect(path: Path | None = None) -> sqlite3.Connection:
+    path = path or db_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(path, timeout=10)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys=ON")
+    conn.execute("PRAGMA busy_timeout=5000")
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS orders ("
+        "id TEXT PRIMARY KEY, customer TEXT, property TEXT, rooms TEXT,"
+        "products TEXT NOT NULL, settings TEXT, totals TEXT NOT NULL,"
+        "price_version TEXT, policy_version TEXT,"
+        "created_at TEXT NOT NULL, updated_at TEXT NOT NULL)"
+    )
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS order_versions ("
+        "id INTEGER PRIMARY KEY AUTOINCREMENT, order_id TEXT NOT NULL,"
+        "version_no INTEGER NOT NULL, snapshot TEXT NOT NULL, reason TEXT,"
+        "created_at TEXT NOT NULL,"
+        "UNIQUE(order_id, version_no),"
+        "FOREIGN KEY(order_id) REFERENCES orders(id) ON DELETE CASCADE)"
+    )
+    return conn
+
+
+def _dump(value: Any) -> str:
+    return json.dumps(value or {}, ensure_ascii=False)
 
 
 def save_order(
@@ -34,38 +64,112 @@ def save_order(
     policy_version: str = "1.0",
     reason: str = "save",
     meta: dict[str, Any] | None = None,
+    database_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Сохранить/обновить заказ и создать версию расчёта."""
-    data = _load()
     oid = order_id or uuid.uuid4().hex
-    versions = data["orders"].get(oid, {}).get("versions", [])
-    version = len(versions) + 1
-    snapshot = {
-        "version": version,
-        "created_at": datetime.now(UTC).isoformat(),
-        "reason": reason,
-        "products": products,
-        "totals": totals,
-        "price_version": price_version,
-        "policy_version": policy_version,
-    }
-    data["orders"][oid] = {
-        "id": oid,
-        "products": products,
-        "totals": totals,
-        "price_version": price_version,
-        "policy_version": policy_version,
-        "meta": meta or {},
-        "versions": versions + [snapshot],
-    }
-    _save(data)
-    return data["orders"][oid]
+    now = datetime.now(UTC).isoformat()
+    conn = _connect(database_path)
+    try:
+        with conn:
+            exists = conn.execute("SELECT id FROM orders WHERE id=?", (oid,)).fetchone()
+            version = conn.execute(
+                "SELECT COALESCE(MAX(version_no),0)+1 FROM order_versions WHERE order_id=?",
+                (oid,),
+            ).fetchone()[0]
+            meta = meta or {}
+            if exists:
+                conn.execute(
+                    "UPDATE orders SET customer=?, property=?, rooms=?, products=?, settings=?,"
+                    "totals=?, price_version=?, policy_version=?, updated_at=? WHERE id=?",
+                    (_dump(meta.get("customer")), _dump(meta.get("property")),
+                     _dump(meta.get("rooms")), _dump(products), _dump(meta.get("payload")),
+                     _dump(totals), price_version, policy_version, now, oid),
+                )
+            else:
+                conn.execute(
+                    "INSERT INTO orders(id,customer,property,rooms,products,settings,totals,"
+                    "price_version,policy_version,created_at,updated_at)"
+                    " VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                    (oid, _dump(meta.get("customer")), _dump(meta.get("property")),
+                     _dump(meta.get("rooms")), _dump(products), _dump(meta.get("payload")),
+                     _dump(totals), price_version, policy_version, now, now),
+                )
+            snapshot = {"version": version, "created_at": now, "reason": reason,
+                        "products": products, "totals": totals,
+                        "price_version": price_version, "policy_version": policy_version,
+                        "meta": meta}
+            conn.execute(
+                "INSERT INTO order_versions(order_id,version_no,snapshot,reason,created_at)"
+                " VALUES(?,?,?,?,?)",
+                (oid, version, _dump(snapshot), reason, now),
+            )
+    finally:
+        conn.close()
+    return load_order(oid, database_path=database_path) or {}
 
 
-def load_order(order_id: str) -> dict[str, Any] | None:
-    return _load()["orders"].get(order_id)
+def load_order(order_id: str, *, database_path: Path | None = None) -> dict[str, Any] | None:
+    conn = _connect(database_path)
+    try:
+        row = conn.execute("SELECT * FROM orders WHERE id=?", (order_id,)).fetchone()
+        if row is None:
+            return None
+        versions = conn.execute(
+            "SELECT snapshot FROM order_versions WHERE order_id=? ORDER BY version_no",
+            (order_id,),
+        ).fetchall()
+        return {
+            "id": row["id"],
+            "products": json.loads(row["products"]),
+            "customer": json.loads(row["customer"] or "{}"),
+            "property": json.loads(row["property"] or "{}"),
+            "rooms": json.loads(row["rooms"] or "[]"),
+            "totals": json.loads(row["totals"]),
+            "price_version": row["price_version"],
+            "policy_version": row["policy_version"],
+            "meta": {"payload": json.loads(row["settings"] or "{}"),
+                     "customer": json.loads(row["customer"] or "{}"),
+                     "property": json.loads(row["property"] or "{}"),
+                     "rooms": json.loads(row["rooms"] or "[]")},
+            "versions": [json.loads(v["snapshot"]) for v in versions],
+        }
+    finally:
+        conn.close()
 
 
-def list_versions(order_id: str) -> list[dict[str, Any]]:
-    order = load_order(order_id)
+def list_versions(order_id: str, *, database_path: Path | None = None) -> list[dict[str, Any]]:
+    order = load_order(order_id, database_path=database_path)
     return list(order.get("versions", [])) if order else []
+
+
+def migrate_json(path: Path = Path("data/orders.json"), *, database_path: Path | None = None) -> int:
+    """Один раз перенести старый JSON-стор в БД. Возвращает число заказов."""
+    if not path.exists():
+        return 0
+    data = json.loads(path.read_text(encoding="utf-8"))
+    count = 0
+    for oid, order in (data.get("orders") or {}).items():
+        save_order(
+            oid, order.get("products") or [], totals=order.get("totals") or {},
+            price_version=order.get("price_version") or "",
+            policy_version=order.get("policy_version") or "1.0",
+            reason="json-import", meta=order.get("meta") or {},
+            database_path=database_path,
+        )
+        count += 1
+    path.rename(path.with_suffix(".json.migrated"))
+    return count
+
+
+def list_orders(*, database_path: Path | None = None) -> list[dict[str, Any]]:
+    conn = _connect(database_path)
+    try:
+        rows = conn.execute(
+            "SELECT id, products, updated_at, price_version, policy_version FROM orders"
+            " ORDER BY updated_at DESC"
+        ).fetchall()
+        return [{"id": r["id"], "products": len(json.loads(r["products"])),
+                 "updated_at": r["updated_at"], "price_version": r["price_version"],
+                 "policy_version": r["policy_version"]} for r in rows]
+    finally:
+        conn.close()

@@ -43,3 +43,20 @@ def test_missing_depth_is_allowed():
         [RecognizedModule(type="lower_base", width=600, depth=0, height=820)]
     )
     assert quantities.ldsp_sheets >= 1
+
+
+def test_missing_depth_blocks_kp_but_not_preliminary_estimate():
+    """Глубина 0 — только предварительная оценка, не утверждение КП."""
+    from tests.test_core_mixed_materials import HARDWARE, MATERIALS
+
+    result = calculate_full_cost(
+        [_module(width=600, depth=0, height=820)],
+        MATERIALS,
+        HARDWARE,
+        [],
+        price_book={"hdf": 1380},
+    )
+    assert result.cost_breakdown.cost_price > 0
+    assert result.can_issue_kp is False
+    assert any("Глубина" in reason for reason in result.blocking_reasons)
+

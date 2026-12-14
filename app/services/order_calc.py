@@ -376,24 +376,30 @@ def calculate_order(
     if profit_rate is not None:
         policy_kwargs["profit_rate"] = profit_rate
 
-    merged_sizes: dict[str, tuple[int, int]] = dict(sheet_sizes or {})
+    warnings: list[str] = []
+    notes: list[str] = []
+    material_conflicts: list[str] = []
+
+    def _put(mapping: dict[str, Any], key: str, value: Any, label: str) -> None:
+        if not key:
+            return
+        if key in mapping and mapping[key] != value:
+            material_conflicts.append(
+                f"Конфликт {label} для «{key}»: {mapping[key]!r} и {value!r}"
+            )
+            return
+        mapping[key] = value
+
+    merged_sizes: dict[str, tuple[int, int]] = {}
+    for material, size in (sheet_sizes or {}).items():
+        _put(merged_sizes, material, size, "формата листа")
     merged_prices: dict[str, float] = {}
     for product in products:
         for material, size in product.sheet_sizes.items():
-            merged_sizes.setdefault(material, size)
+            _put(merged_sizes, material, size, "формата листа")
         for material, price in product.sheet_prices.items():
-            merged_prices.setdefault(material, price)
+            _put(merged_prices, material, price, "цены листа")
 
-    # CORE-01: совместный раскрой считается ДО закупочной стоимости.
-    joints = joint_nesting(
-        products,
-        merged_sizes,
-        grain_locked=any(product.grain_locked for product in products),
-        sheet_prices=merged_prices,
-    )
-    warnings: list[str] = []
-    notes: list[str] = []
-    joint_cost = round(sum(group.sheets_cost for group in joints), 2)
     joint_products = [
         product for product in products
         if product.parts and product.sheet_prices
@@ -402,6 +408,19 @@ def calculate_order(
     fallback_products = [
         product for product in products if id(product) not in joint_ids
     ]
+
+    # CORE-01: совместный раскрой только для изделий с полным набором цен.
+    # Изделия с деталями, но без цен, в раскрой не попадают: иначе их
+    # материал посчитался бы и в joint_cost, и в material_cost (двойной учёт).
+    joints = joint_nesting(
+        joint_products,
+        merged_sizes,
+        grain_locked=any(product.grain_locked for product in joint_products),
+        sheet_prices=merged_prices,
+    )
+    joint_cost = round(sum(group.sheets_cost for group in joints), 2)
+    if material_conflicts:
+        warnings.extend(material_conflicts)
     can_price_joint = (
         len(products) > 1
         and bool(joint_products)
@@ -489,6 +508,18 @@ def product_from_result(result: Any, product_id: str = "P01", name: str = "Из�
         parts.extend(getattr(module_bom, "parts", []) or [])
 
     sheet_prices: dict[str, float] = {}
+    conflicts: list[str] = []
+
+    def _put(mapping: dict[str, Any], key: str, value: Any, label: str) -> None:
+        if not key:
+            return
+        if key in mapping and mapping[key] != value:
+            conflicts.append(
+                f"Конфликт {label} для «{key}»: {mapping[key]!r} и {value!r}"
+            )
+            return
+        mapping[key] = value
+
     for line in getattr(result, "lines", []) or []:
         if getattr(line, "kind", "") not in {"ldsp", "hdf"}:
             continue
@@ -500,19 +531,19 @@ def product_from_result(result: Any, product_id: str = "P01", name: str = "Из�
         group = material_group(getattr(line, "name", ""))
         decor = str(getattr(line, "name", "") or "")
         item_id = str(getattr(line, "price_item_id", "") or "")
-        sheet_prices.setdefault(group, price)
+        _put(sheet_prices, group, price, "цены листа")
         if decor:
-            sheet_prices.setdefault(f"{group}|{decor}", price)
+            _put(sheet_prices, f"{group}|{decor}", price, "цены листа")
         if item_id:
-            sheet_prices.setdefault(item_id, price)
+            _put(sheet_prices, item_id, price, "цены листа")
 
     sheet_sizes: dict[str, tuple[int, int]] = {}
     nesting = getattr(result, "nesting", None)
     for layout in getattr(nesting, "layouts", []) or []:
         group = material_group(getattr(layout, "material", ""))
         size = (int(layout.width_mm), int(layout.height_mm))
-        sheet_sizes.setdefault(group, size)
-        sheet_sizes.setdefault(f"{group}|{size[0]}x{size[1]}", size)
+        _put(sheet_sizes, group, size, "формата листа")
+        _put(sheet_sizes, f"{group}|{size[0]}x{size[1]}", size, "формата листа")
 
     for part in parts:
         group = material_group(part.material)
@@ -521,12 +552,18 @@ def product_from_result(result: Any, product_id: str = "P01", name: str = "Из�
             or sheet_prices.get(group)
         )
         if base_price and part.material_id and part.sheet_format:
-            sheet_prices.setdefault(
-                f"{part.material_id}|{part.sheet_format}", float(base_price)
+            _put(
+                sheet_prices,
+                f"{part.material_id}|{part.sheet_format}",
+                float(base_price),
+                "цены листа",
             )
 
     can_issue = bool(getattr(result, "can_issue_kp", True))
     reasons = list(getattr(result, "blocking_reasons", []) or [])
+    if conflicts:
+        can_issue = False
+        reasons.extend(conflicts)
     if not can_issue and not reasons:
         reasons = (
             list(getattr(result, "missing_prices", []) or [])

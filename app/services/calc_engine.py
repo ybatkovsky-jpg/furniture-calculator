@@ -391,7 +391,6 @@ def calculate_full_cost(
     from app.services.completeness import check_modules
 
     hardware_for_check = dict(selected_hardware or {})
-    hardware_for_check.setdefault("hinge_count", int(quantities.hinges_count or 0))
     result.completeness = check_modules(modules, hardware_for_check)
     for issue in result.completeness.get("issues", []):
         if issue.get("severity") != "blocking":
@@ -399,6 +398,21 @@ def calculate_full_cost(
         message = str(issue.get("message") or "неполная конструкция")
         result.blocking_reasons.append(message)
         result.warnings.append(message)
+        result.can_issue_kp = False
+
+    # Глубина 0 допустима только для предварительной оценки: без неё нельзя
+    # утверждать КП (габарит и раскрой не подтверждены).
+    unknown_depth = [
+        module for module in modules
+        if float(module.get("depth") or module.get("depth_mm") or 0) == 0
+    ]
+    if unknown_depth:
+        reason = (
+            "Глубина модуля не подтверждена: предварительная оценка, "
+            "утверждение КП запрещено"
+        )
+        result.blocking_reasons.append(reason)
+        result.warnings.append(reason)
         result.can_issue_kp = False
 
     unplaced = list(

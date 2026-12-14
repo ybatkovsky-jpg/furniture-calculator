@@ -158,30 +158,61 @@ def check_modules(
             )
 
         if doors > 0 and hinges_selected:
-            hinge_config = hardware.get("hinges") or {}
+            module_hardware = (
+                module.get("hardware") if isinstance(module.get("hardware"), dict) else {}
+            )
+            hinge_config = module_hardware.get("hinges") or hardware.get("hinges") or {}
             brand = str(
                 hinge_config.get("brand") if isinstance(hinge_config, dict) else ""
             )
             need_per_door = hinges_per_door(height, brand.upper() or "FIRMAX")
-            hinge_count = int(hardware.get("hinge_count") or 0)
-            if not hinge_count:
-                # FIN-09: если количество не передано, проверяем минимум по
-                # высоте фасада, а не молча пропускаем совместимость.
-                hinge_count = need_per_door * doors
-            issues.extend(
-                CompletenessIssue(issue.code, issue.severity, issue.message, index)
-                for issue in check_hinges(
-                    doors=doors,
-                    hinge_count=hinge_count,
-                    door_height_mm=height,
-                    door_weight_kg=float(module.get("door_weight_kg") or 0),
-                    required_per_door=need_per_door,
-                )
+            hinge_count = int(
+                module.get("hinge_count")
+                or module_hardware.get("hinge_count")
+                or (hardware.get("hinge_count") if len(modules) == 1 else 0)
+                or 0
             )
+            if not hinge_count:
+                # Расчётное количество петель из quantity_calc — не
+                # подтверждённое количество установленных петель. Без явного
+                # количества проверка невозможна — нужен технолог.
+                issues.append(
+                    CompletenessIssue(
+                        "hinge_count_unconfirmed",
+                        "needs_confirmation",
+                        "количество установленных петель не подтверждено "
+                        "(расчётное значение не считается подтверждением)",
+                        index,
+                    )
+                )
+            else:
+                issues.extend(
+                    CompletenessIssue(issue.code, issue.severity, issue.message, index)
+                    for issue in check_hinges(
+                        doors=doors,
+                        hinge_count=hinge_count,
+                        door_height_mm=height,
+                        door_weight_kg=float(module.get("door_weight_kg") or 0),
+                        required_per_door=need_per_door,
+                    )
+                )
         if drawers > 0 and drawers_selected:
-            series = hardware.get("drawers") or {}
+            module_hardware = (
+                module.get("hardware") if isinstance(module.get("hardware"), dict) else {}
+            )
+            series = (
+                module_hardware.get("drawers")
+                or module.get("drawer_system")
+                or hardware.get("drawers")
+                or {}
+            )
             if isinstance(series, list):
                 series = series[0] if series and isinstance(series[0], dict) else {}
+            article = str(
+                module.get("drawer_article")
+                or (series.get("article") if isinstance(series, dict) else "")
+                or ""
+            )
             if series.get("max_width_mm") and series.get("max_load_kg"):
                 issues.extend(
                     CompletenessIssue(issue.code, issue.severity, issue.message, index)
@@ -194,12 +225,13 @@ def check_modules(
                     )
                 )
             else:
+                suffix = f" (артикул {article})" if article else ""
                 issues.append(
                     CompletenessIssue(
                         "drawer_series_data_missing",
                         "needs_confirmation",
                         "паспортная ширина/нагрузка системы ящиков не заданы — "
-                        "совместимость нельзя подтвердить",
+                        f"совместимость нельзя подтвердить{suffix}",
                         index,
                     )
                 )

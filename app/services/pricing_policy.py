@@ -20,6 +20,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config import settings
 
 
+class PolicyUnavailableError(RuntimeError):
+    """БД недоступна: нельзя незаметно подменить финансовую политику."""
+
+
 @dataclass(frozen=True)
 class PricingPolicy:
     """Коэффициенты и фиксированные сборы расчёта."""
@@ -50,6 +54,8 @@ class PricingPolicy:
     policy_status: str = "approved"
     designer_bonus_rate: float = 0.10
     sheet_utilization: float = 0.85
+    # Откуда взята политика: config | db. Нужен для диагностики, не для цены.
+    source: str = "config"
 
     @classmethod
     def from_config(cls) -> PricingPolicy:
@@ -85,10 +91,11 @@ class PricingPolicy:
             value = getattr(row, field_name, None)
             if value is None:
                 values[field_name] = base.__dict__[field_name]
-            elif field_name in {"version", "policy_status"}:
+            elif field_name in {"version", "policy_status", "source"}:
                 values[field_name] = str(value)
             else:
                 values[field_name] = float(value)
+        values["source"] = "db"
         return cls(**values)
 
     def as_dict(self) -> dict[str, Any]:
@@ -146,7 +153,7 @@ def coerce_policy(value: Any | None) -> PricingPolicy:
         merged = base.as_dict()
         for key, item in value.items():
             if key in merged and item is not None:
-                if key in ("policy_status", "version"):
+                if key in ("policy_status", "version", "source"):
                     merged[key] = str(item)
                 else:
                     merged[key] = float(item)
@@ -196,10 +203,12 @@ def load_default_policy_sync() -> PricingPolicy:
             if row is not None
             else PricingPolicy.from_config()
         )
-    except Exception:
+    except Exception as exc:
         import logging
 
-        logging.getLogger(__name__).warning(
-            "Не удалось загрузить политику из БД, использован config", exc_info=True
+        logging.getLogger(__name__).error(
+            "Финансовая политика недоступна в БД: %s", exc
         )
-        return PricingPolicy.from_config()
+        raise PolicyUnavailableError(
+            "Финансовая политика недоступна: проверьте БД и повторите расчёт"
+        ) from exc

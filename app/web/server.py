@@ -72,7 +72,7 @@ from app.services.order_store import (
     save_order,
 )
 from app.services.price_book import load_price_book_sync, load_price_catalog_sync
-from app.services.pricing_policy import load_default_policy_sync
+from app.services.pricing_policy import PolicyUnavailableError, load_default_policy_sync
 from app.services.project_status_store import (
     PROJECT_STATUSES,
     get_project_status,
@@ -247,6 +247,14 @@ app = FastAPI(
     redoc_url=None,
     lifespan=lifespan,
 )
+
+
+@app.exception_handler(PolicyUnavailableError)
+async def policy_unavailable_handler(
+    request: Request, exc: PolicyUnavailableError
+) -> JSONResponse:
+    """Не подменять политику при недоступной БД — явная ошибка 503."""
+    return JSONResponse({"detail": str(exc)}, status_code=503)
 
 
 @app.middleware("http")

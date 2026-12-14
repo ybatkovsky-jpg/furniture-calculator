@@ -105,3 +105,81 @@ def test_drawer_series_without_passport_is_not_silent() -> None:
     assert any(
         issue["code"] == "drawer_series_data_missing" for issue in result["issues"]
     )
+    issue = next(
+        issue for issue in result["issues"]
+        if issue["code"] == "drawer_series_data_missing"
+    )
+    assert issue["severity"] == "needs_confirmation"
+
+
+def test_calculated_hinge_count_is_not_confirmed() -> None:
+    """Расчётное количество петель не считается подтверждённым."""
+    result = check_modules(
+        [{
+            "type": "lower_base", "width": 600, "height": 820, "depth": 560,
+            "facades": {"count": 2},
+        }],
+        {"hinges": {"price": 1}, "handles": {"price": 1}},
+    )
+    codes = {issue["code"] for issue in result["issues"]}
+    assert "hinge_count_unconfirmed" in codes
+    assert result["ok"] is True  # это подтверждение, а не блокировка
+
+
+def test_compatibility_is_per_module_not_order_total() -> None:
+    """У каждого модуля свой артикул/количество, а не общий итог заказа."""
+    modules = [
+        {
+            "type": "lower_base", "width": 600, "height": 820, "depth": 560,
+            "facades": {"count": 2}, "hinge_count": 1, "hinge_article": "H-A",
+        },
+        {
+            "type": "lower_base", "width": 600, "height": 820, "depth": 560,
+            "facades": {"count": 2}, "hinge_count": 4, "hinge_article": "H-B",
+        },
+    ]
+    result = check_modules(
+        modules,
+        {"hinges": {"price": 1, "brand": "FIRMAX"}, "handles": {"price": 1}},
+    )
+    blocking = [
+        issue for issue in result["issues"]
+        if issue["severity"] == "blocking"
+    ]
+    assert [issue["module_index"] for issue in blocking] == [0]
+    assert blocking[0]["code"] == "hinges_insufficient"
+
+
+def test_drawer_compatibility_uses_module_series() -> None:
+    modules = [
+        {
+            "type": "lower_base", "width": 1200, "height": 820, "depth": 560,
+            "drawers": {"count": 1},
+            "hardware": {
+                "drawers": {
+                    "max_width_mm": 900, "max_load_kg": 30, "load_kg": 10,
+                    "article": "BOX-900",
+                }
+            },
+        },
+        {
+            "type": "lower_base", "width": 600, "height": 820, "depth": 560,
+            "drawers": {"count": 1},
+            "hardware": {
+                "drawers": {
+                    "max_width_mm": 900, "max_load_kg": 30, "load_kg": 10,
+                    "article": "BOX-900",
+                }
+            },
+        },
+    ]
+    result = check_modules(
+        modules,
+        {"drawers": {"price": 1}, "handles": {"price": 1}},
+    )
+    blocking = [
+        issue for issue in result["issues"]
+        if issue["severity"] == "blocking"
+    ]
+    assert [issue["module_index"] for issue in blocking] == [0]
+    assert blocking[0]["code"] == "drawer_width_over_series"

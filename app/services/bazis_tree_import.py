@@ -1,81 +1,153 @@
-"""Импорт дерева БАЗИС в структуру BazisSpec без штатного XML."""
+"""Loss-aware import of CAD tree evidence, not a certified purchase BOM."""
 
 from __future__ import annotations
 
+import math
+import re
+from collections import Counter
+from copy import deepcopy
+
 from app.services.bazis_spec import BazisSpec
 
-NON_SHEET = ("хром", "чёрный", "черный", "металл")
-HARDWARE = ("евровинт", "саморез", "петля", "ручк", "опора", "газлифт")
+HARDWARE = ("евровинт", "саморез", "петля", "ручк", "опора", "газлифт",
+            "направляющ", "демпфер", "уголок", "крепеж", "крепёж")
+SHEET = ("лдсп", "ldsp", "лдвп", "хдф", "hdf", "мдф", "mdf", "дсп", "фанера")
+EDGE_CODE = re.compile(r"\bK(\d{2})x(\d+)(?:\b|-)", re.IGNORECASE)
 
 
-def _panel(item: dict) -> dict:
+def _number(value: object, *, positive: bool = True) -> float | None:
+    if type(value) not in (int, float) or not math.isfinite(value):
+        return None
+    if positive and value <= 0:
+        return None
+    return float(value)
+
+
+def _edges(item: dict, label: str, warnings: list[str]) -> list[dict] | None:
+    butts = item.get("butts")
+    if not isinstance(butts, list):
+        warnings.append(f"{label}: нет подтверждённого списка кромок")
+        return None
+    contour = item.get("contour")
+    contour = contour if isinstance(contour, list) else []
     edges = []
-    contour = item.get("contour") or []
-    for butt in item.get("butts") or []:
+    for butt in butts:
+        if not isinstance(butt, dict):
+            warnings.append(f"{label}: некорректная запись кромки")
+            continue
         elem = butt.get("elem")
         length = None
-        if isinstance(elem, int) and 0 <= elem < len(contour):
-            length = contour[elem].get("len")
-        edges.append(
-            {
-                "side": elem,
-                "name": butt.get("material"),
-                "code": None,
-                "length_mm": length,
-                "width_mm": butt.get("width"),
-                "thickness_mm": butt.get("thickness"),
-            }
-        )
-    return {
-        "type": "Панель",
-        "name": item.get("name"),
-        "code": None,
-        "part_code": None,
-        "length_mm": item.get("w"),
-        "width_mm": item.get("h"),
-        "thickness_mm": item.get("thickness"),
-        "quantity": 1,
-        "texture_orientation": None,
-        "edges": edges,
-        "extra_materials": [],
-        "operations": [],
-    }
+        if type(elem) is int and 0 <= elem < len(contour) and isinstance(contour[elem], dict):
+            length = _number(contour[elem].get("len"))
+        if length is None:
+            warnings.append(f"{label}: кромка без длины из контура")
+        width = _number(butt.get("width"))
+        thickness = _number(butt.get("thickness"))
+        nominal = EDGE_CODE.search(str(butt.get("material") or ""))
+        inferred = ({"width_mm": float(nominal[2]), "thickness_mm": int(nominal[1]) / 10}
+                    if nominal and int(nominal[1]) and int(nominal[2]) else None)
+        if width is None or thickness is None:
+            warnings.append(f"{label}: размер кромки API не подтверждён")
+        if inferred and any(actual is not None and abs(actual - inferred[key]) > 0.001
+                            for key, actual in (("width_mm", width), ("thickness_mm", thickness))):
+            warnings.append(f"{label}: размер кромки расходится с кодом материала")
+        edges.append({"side": elem, "name": butt.get("material"), "code": None,
+                      "length_mm": length, "width_mm": width, "thickness_mm": thickness,
+                      "nominal_from_code": inferred, "sign": butt.get("sign"),
+                      "source": deepcopy(butt)})
+    return edges
 
 
 def tree_to_spec(tree: dict) -> BazisSpec:
-    panels: list[dict] = []
-    materials: dict[str, int] = {}
-    warnings: list[str] = []
-    for item in tree.get("objects") or []:
+    # A tree does not establish purchase quantities, machining completeness or
+    # the equivalence of a native BAZIS specification. Never certify it here.
+    warnings = ["Дерево БАЗИС: закупочная спецификация и технологические операции не подтверждены"]
+    panels, inventory = [], []
+    hardware: Counter[str] = Counter()
+    objects = tree.get("objects")
+    if not isinstance(objects, list):
+        warnings.append("нет исходного дерева объектов")
+        objects = []
+    # A facade assembly can contain "ручка" in its name but is not
+    # itself a handle or a procurement unit. Keep its actual children.
+    parent_paths = set()
+    for item in objects:
+        if isinstance(item, dict) and isinstance(item.get("path"), str):
+            path = item["path"]
+            while "." in path:
+                path = path.rsplit(".", 1)[0]
+                parent_paths.add(path)
+    paths = set()
+    for index, item in enumerate(objects):
+        if not isinstance(item, dict):
+            warnings.append(f"объект {index}: некорректная запись")
+            inventory.append({"index": index, "classification": "invalid", "source": deepcopy(item)})
+            continue
         name = str(item.get("name") or "")
         material = str(item.get("material") or "")
-        w = float(item.get("w") or 0)
-        h = float(item.get("h") or 0)
-        t = float(item.get("thickness") or 0)
-        non_sheet = any(word in material.casefold() for word in NON_SHEET)
-        if t > 0 and w > 0 and h > 0 and not non_sheet:
-            panel = _panel(item)
-            if any(edge["length_mm"] is None for edge in panel["edges"]):
-                warnings.append(f"{name}: кромка без длины")
-            panels.append(panel)
+        path = item.get("path")
+        label = f"{name} [{path or index}]"
+        if isinstance(path, str) and path:
+            if path in paths:
+                warnings.append(f"{label}: повтор идентификатора объекта")
+            paths.add(path)
+        else:
+            warnings.append(f"{label}: нет идентификатора объекта")
+        w, h, t = (_number(item.get(key)) for key in ("w", "h", "thickness"))
+        signed_t = _number(item.get("thickness"), positive=False)
+        low = material.casefold()
+        # Do not discard black LDSP merely because its decor contains 'чёрный'.
+        profile = (signed_t is not None and signed_t < 0) or "профиль" in name.casefold()
+        profile = profile or (low in {"хром", "чёрный", "черный", "металл"})
+        box = "короб ящика" in name.casefold()
+        if profile:
+            classification = "profile_candidate"
+        elif box:
+            classification = "drawer_component_candidate"
+        elif w is not None and h is not None and t is not None:
+            classification = "panel_candidate"
+            if not material:
+                warnings.append(f"{label}: материал не указан")
+            holes = item.get("holes")
+            holes = deepcopy(holes) if isinstance(holes, list) else None
+            if holes is None:
+                warnings.append(f"{label}: сверловка не выгружена")
+            elif any(not isinstance(hole, dict) or _number(hole.get("d")) is None
+                     or _number(hole.get("depth")) is None for hole in holes):
+                warnings.append(f"{label}: неполная запись отверстия")
+            orientation = item.get("texture_orientation")
+            if orientation is None:
+                warnings.append(f"{label}: направление текстуры не выгружено")
+            panels.append({"type": "Панель", "name": name, "code": item.get("code"),
+                           "part_code": item.get("part_code"), "source_path": path,
+                           "source_index": index, "material": material or None,
+                           "length_mm": w, "width_mm": h, "thickness_mm": t,
+                           "quantity": 1, "texture_orientation": orientation,
+                           "edges": _edges(item, label, warnings), "holes": holes,
+                           "contour": deepcopy(item.get("contour")), "extra_materials": [],
+                           "operations": [], "purchase_verified": False})
+        elif (re.match(r"^\s*(?:шн|шв|шп)\s+фасад\b", name, re.IGNORECASE)
+              and (path in parent_paths if isinstance(path, str) else False)):
+            classification = "facade_assembly_candidate"
+            # Retained as structural evidence; never infer its material,
+            # hardware quantity or purchase cost from the assembly label.
         elif any(word in name.casefold() for word in HARDWARE):
-            materials[name] = materials.get(name, 0) + 1
+            classification = "hardware_candidate"
+            hardware[name] += 1
+        elif any(word in low for word in SHEET) or any(value is not None for value in (w, h, t)):
+            classification = "unresolved_geometry"
+            warnings.append(f"{label}: неполная геометрия")
+        else:
+            classification = "unclassified"
+        inventory.append({"index": index, "classification": classification, "source": deepcopy(item)})
     if not panels:
         warnings.append("нет листовых панелей")
-    product = {
-        "name": "BAZIS tree",
-        "article": None,
-        "position": None,
-        "quantity": 1,
-        "panels": panels,
-        "extra_materials": [
-            {"name": name, "code": None, "quantity": qty, "unit": "шт", "price": None}
-            for name, qty in materials.items()
-        ],
-        "operations": [],
-    }
-    return BazisSpec(
-        project={"name": "BAZIS tree", "number": None, "version": "tree"},
-        products=[product],
-        warnings=warnings,
-    )
+    product = {"name": "BAZIS tree", "article": None, "position": None, "quantity": 1,
+               "panels": panels, "extra_materials": [
+                   {"name": name, "code": None, "quantity": None, "unit": None,
+                    "price": None, "object_count": count, "purchase_verified": False}
+                   for name, count in hardware.items()],
+               "operations": [], "object_inventory": inventory,
+               "classification_counts": dict(Counter(row["classification"] for row in inventory))}
+    return BazisSpec(project={"name": "BAZIS tree", "number": None, "version": "tree"},
+                     products=[product], warnings=warnings)

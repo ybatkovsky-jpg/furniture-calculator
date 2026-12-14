@@ -1,9 +1,12 @@
 # BazisGateway v2 — расширение существующего файлового шлюза.
 # Не запускать параллельно со старым gateway.ps1.
 $ErrorActionPreference = 'Stop'
-$root = 'C:\Users\Public\BazisGateway'
-$exe = 'C:\Program Files (x86)\BazisSoft\Bazis\Bazis.exe'
-$allowedRoots = @('C:\Users\Public\BazisGateway', 'D:\BazisMebel')
+$root = if ($env:BAZIS_GATEWAY_ROOT) { [IO.Path]::GetFullPath($env:BAZIS_GATEWAY_ROOT) } else { 'C:\Users\Public\BazisGateway' }
+$exe = if ($env:BAZIS_EXE) { [IO.Path]::GetFullPath($env:BAZIS_EXE) } else { 'C:\Program Files (x86)\BazisSoft\Bazis\Bazis.exe' }
+$libraryRoot = if ($env:BAZIS_LIBRARY_ROOT) { [IO.Path]::GetFullPath($env:BAZIS_LIBRARY_ROOT) } else { 'D:\BazisMebel' }
+$allowedRoots = @($root, $libraryRoot)
+New-Item -ItemType Directory -Force $root | Out-Null
+if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw "BAZIS executable not found" }
 $outputRoot = Join-Path $root 'output'
 $timeoutSec = 300
 $logPath = Join-Path $root 'gateway.log'
@@ -68,7 +71,7 @@ function Build-Script([string]$id, $job) {
     $operation = if ($job.operation) { [string]$job.operation } else { 'extract' }
     $lines = @(
         'var outPath = "' + $resultPath + '";',
-        'var result = {status:"start", operation:"' + $operation + '", modules:[], panels:[]};',
+        'var result = {status:"start", job_id:"' + $id + '", operation:"' + $operation + '", modules:[], panels:[]};',
         'function collect(o, out) {',
         '  var t = null; try { t = o.Thickness; } catch(e) {}',
         '  if (t !== null && t !== undefined) {',
@@ -81,7 +84,120 @@ function Build-Script([string]$id, $job) {
         '}',
         'try {'
     )
-    if ($operation -eq 'module_copy_fit') {
+    if ($operation -eq 'module_resize_plan') {
+        $source = [IO.Path]::GetFullPath([string]$job.path)
+        $saveTo = [IO.Path]::GetFullPath([string]$job.save_to)
+        if (-not (Test-AllowedPath $source)) { throw "source path not allowed" }
+        if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed" }
+        if ($source -ieq $saveTo -or (Test-Path -LiteralPath $saveTo)) { throw "candidate path must be new" }
+        if ($saveTo -match '[^\x00-\x7F]') { throw "candidate output path must be ASCII" }
+        if ([string]$job.source_sha256 -notmatch '^[a-fA-F0-9]{64}$') { throw "source_sha256 required" }
+        if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ine [string]$job.source_sha256) { throw "source hash mismatch" }
+        $source = Get-AsciiPath $source
+        if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ine [string]$job.source_sha256) { throw "staged source hash mismatch" }
+        if ($source -match '[^\x00-\x7F]') { throw "staged source path must be ASCII" }
+        $planJson = $job.plan | ConvertTo-Json -Depth 20 -Compress
+        $planJson = [regex]::Replace($planJson, '[^\x00-\x7F]', { param($m) '\u' + ('{0:x4}' -f [int][char]$m.Value) })
+        $helper = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'resize_width_plan.js') -Raw -Encoding UTF8
+        $lines += $helper
+        $lines += 'LoadModel("' + $source.Replace('\','/') + '");'
+        $lines += 'var resizePlan = ' + $planJson + ';'
+        $lines += 'result.resize = applyResizeWidthPlan(resizePlan,"' + $saveTo.Replace('\','/') + '"); result.saved = true;'
+    }
+    elseif ($operation -eq 'resize_auto' -or $operation -eq 'resize_cycle') {
+        $source = [IO.Path]::GetFullPath([string]$job.path)
+        $saveTo = [IO.Path]::GetFullPath([string]$job.save_to)
+        if (-not (Test-AllowedPath $source)) { throw "source path not allowed" }
+        if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed" }
+        if ($source -ieq $saveTo -or (Test-Path -LiteralPath $saveTo)) { throw "candidate path must be new" }
+        if ($saveTo -match '[^\x00-\x7F]') { throw "candidate output path must be ASCII" }
+        if ([string]$job.source_sha256 -notmatch '^[a-fA-F0-9]{64}$') { throw "source_sha256 required" }
+        if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ine [string]$job.source_sha256) { throw "source hash mismatch" }
+        $source = Get-AsciiPath $source
+        if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ine [string]$job.source_sha256) { throw "staged source hash mismatch" }
+        if ($source -match '[^\x00-\x7F]') { throw "staged source path must be ASCII" }
+        if ($operation -eq 'resize_auto') {
+            $axis = [int]$job.axis
+            $delta = [double]$job.delta
+            if ($axis -lt 0 -or $axis -gt 2) { throw "axis must be 0, 1 or 2" }
+            if ($delta -eq 0) { throw "delta must not be zero" }
+            $planJson = '{"auto":true,"axis":' + $axis + ',"delta":' + $delta.ToString([Globalization.CultureInfo]::InvariantCulture) + '}'
+        } else {
+            if (-not $job.plan) { throw "plan required" }
+            $planJson = $job.plan | ConvertTo-Json -Depth 20 -Compress
+            $planJson = [regex]::Replace($planJson, '[^\x00-\x7F]', { param($m) '\u' + ('{0:x4}' -f [int][char]$m.Value) })
+        }
+        $helper = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'resize_width_plan.js') -Raw -Encoding UTF8
+        $cycle = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'resize_cycle.js') -Raw -Encoding UTF8
+        $lines += $helper
+        $lines += $cycle
+        $lines += 'LoadModel("' + $source.Replace('\','/') + '");'
+        $lines += 'var resizePlan = ' + $planJson + ';'
+        $lines += 'result.resize = applyResizeWidthPlan(resizePlan,"' + $saveTo.Replace('\','/') + '"); result.saved = true;'
+        $lines += 'result.objects = exportTreeObjects(); result.modelPanels = result.resize.after_reload.panel_count;'
+    }
+    elseif ($operation -eq 'batch_resize') {
+        $items = @($job.items)
+        if ($items.Count -eq 0) { throw "batch items required" }
+        $helper = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'resize_width_plan.js') -Raw -Encoding UTF8
+        $cycle = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'resize_cycle.js') -Raw -Encoding UTF8
+        $lines += $helper
+        $lines += $cycle
+        $jsItems = @()
+        foreach ($it in $items) {
+            $itemId = [string]$it.id
+            if ($itemId -notmatch '^[A-Za-z0-9_-]{1,64}$') { throw "invalid item id" }
+            $source = [IO.Path]::GetFullPath([string]$it.path)
+            $saveTo = [IO.Path]::GetFullPath([string]$it.save_to)
+            if (-not (Test-AllowedPath $source)) { throw "source path not allowed: $itemId" }
+            if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $itemId" }
+            if ($source -ieq $saveTo -or (Test-Path -LiteralPath $saveTo)) { throw "candidate path must be new: $itemId" }
+            if ($saveTo -match '[^\x00-\x7F]') { throw "candidate output path must be ASCII: $itemId" }
+            if ([string]$it.source_sha256 -notmatch '^[a-fA-F0-9]{64}$') { throw "source_sha256 required: $itemId" }
+            if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ine [string]$it.source_sha256) { throw "source hash mismatch: $itemId" }
+            $source = Get-AsciiPath $source
+            if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ine [string]$it.source_sha256) { throw "staged source hash mismatch: $itemId" }
+            if ($source -match '[^\x00-\x7F]') { throw "staged source path must be ASCII: $itemId" }
+            if ($it.plan) {
+                $planJson = $it.plan | ConvertTo-Json -Depth 20 -Compress
+                $planJson = [regex]::Replace($planJson, '[^\x00-\x7F]', { param($m) '\u' + ('{0:x4}' -f [int][char]$m.Value) })
+            } else {
+                $axis = [int]$it.axis
+                $delta = [double]$it.delta
+                if ($axis -lt 0 -or $axis -gt 2) { throw "axis must be 0, 1 or 2: $itemId" }
+                if ($delta -eq 0) { throw "delta must not be zero: $itemId" }
+                $planJson = '{"auto":true,"axis":' + $axis + ',"delta":' + $delta.ToString([Globalization.CultureInfo]::InvariantCulture) + '}'
+            }
+            $jsItems += '{id:"' + $itemId + '",source:"' + $source.Replace('\','/') + '",save:"' + $saveTo.Replace('\','/') + '",plan:' + $planJson + '}'
+        }
+        $lines += 'var batchItems = [' + ($jsItems -join ',') + '];'
+        $lines += 'result.batch = []; result.status = "success";'
+        $lines += 'for (var bi = 0; bi < batchItems.length; bi++) {'
+        $lines += '  var item = batchItems[bi];'
+        $lines += '  var rec = {id: item.id, status: "start"};'
+        $lines += '  try {'
+        $lines += '    LoadModel(item.source);'
+        $lines += '    rec.resize = applyResizeWidthPlan(item.plan, item.save);'
+        $lines += '    rec.saved = true;'
+        $lines += '    rec.objects = exportTreeObjects();'
+        $lines += '    rec.modelPanels = rec.resize.after_reload.panel_count;'
+        $lines += '    rec.status = "success";'
+        $lines += '  } catch (e) { rec.status = "error"; rec.error = String(e); }'
+        $lines += '  result.batch.push(rec);'
+        $lines += '}'
+    }
+    elseif ($operation -eq 'save_as') {
+        $source = [IO.Path]::GetFullPath([string]$job.path)
+        $saveTo = [IO.Path]::GetFullPath([string]$job.save_to)
+        if (-not (Test-AllowedPath $source)) { throw "source path not allowed" }
+        if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed" }
+        if ($source -ieq $saveTo -or (Test-Path -LiteralPath $saveTo)) { throw "save path must be new" }
+        if ($saveTo -match '[^\x00-\x7F]') { throw "save path must be ASCII" }
+        $source = Get-AsciiPath $source
+        $lines += 'LoadModel("' + $source.Replace('\','/') + '");'
+        $lines += 'SaveModel("' + $saveTo.Replace('\','/') + '"); result.saved = true;'
+    }
+    elseif ($operation -eq 'module_copy_fit') {
         $source = [string]$job.path
         $saveTo = [string]$job.save_to
         $delta = [double]$job.width_delta
@@ -176,6 +292,9 @@ function Build-Script([string]$id, $job) {
         $lines += 'result.parameters={width:W,height:H,depth:D,shelves:N,doors:F};'
     }
     elseif ($operation -eq 'build' -or $operation -eq 'build_tree') {
+        if ($job.geometry_contract -eq 1) {
+            $lines += 'result.geometry_contract = 1;'
+        }
         foreach ($m in @($job.modules)) {
             $path = [string]$m.path
             if (-not (Test-AllowedPath $path)) { throw "path not allowed: $path" }
@@ -187,7 +306,9 @@ function Build-Script([string]$id, $job) {
             $lines += 'var b = AddBlock("' + $block + '");'
             $lines += 'b.Load("' + $path.Replace('\','/') + '"); b.Build();'
             $lines += 'b.TranslateGCS(NewVector(' + $x + ',' + $y + ',' + $z + ')); Model.Add(b);'
-            $lines += 'var mp = []; collect(b, mp); result.modules.push({id:"' + $block + '",count:mp.length,panels:mp});'
+            $lines += 'var mp = []; collect(b, mp); var rec={id:"' + $block + '",request_index:result.modules.length,count:mp.length,panels:mp};'
+            $lines += 'try { var lo=b.GabMin, hi=b.GabMax; rec.bounds_mm={min:[lo.x,lo.y,lo.z],max:[hi.x,hi.y,hi.z]}; } catch(e) { rec.bounds_error=String(e); }'
+            $lines += 'result.modules.push(rec);'
         }
         $saveTo = [string]$job.save_to
         if (-not (Test-OutputPath $saveTo)) { throw "save_to not allowed: $saveTo" }
@@ -249,6 +370,8 @@ function Build-Script([string]$id, $job) {
         $lines += '  try { var hs=o.Holes; if(hs && hs.Count){ node.holes=[]; for(var hh=0;hh<hs.Count;hh++){ try{node.holes.push({d:hs.Holes[hh].Diameter, depth:hs.Holes[hh].Depth});}catch(e){} } } } catch(e) {}'
         $lines += '  try { var cs=o.Cuts; if(cs && cs.Count){ node.cuts=cs.Count; } } catch(e) {}'
         $lines += '  try { node.gx = o.GabMin.x; node.gy = o.GabMin.y; node.gz = o.GabMin.z; } catch(e) {}'
+        $lines += '  try { var lo=o.GabMin, hi=o.GabMax; node.bounds_mm={min:[lo.x,lo.y,lo.z],max:[hi.x,hi.y,hi.z]}; } catch(e) { node.bounds_error=String(e); }'
+        $lines += '  try { node.count = o.Count || 0; } catch(e) {}'
         $lines += '  result.objects.push(node);'
         $lines += '  var n = 0; try { n = o.Count || 0; } catch(e) {}'
         $lines += '  if (depth < 12) { for (var i=0;i<n;i++) { try { walkNode(o.Objects[i], path+"."+i, depth+1); } catch(e) {} } }'
@@ -278,6 +401,10 @@ while ($true) {
         Move-Item $jobFile.FullName $processing -Force
         $job = Get-Content $processing -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($id -notmatch '^[a-f0-9-]{8,64}$') { throw 'invalid job id' }
+        $jobTimeout = $timeoutSec
+        if ($job.timeout_sec) {
+            $jobTimeout = [Math]::Max(30, [Math]::Min(3600, [double]$job.timeout_sec))
+        }
         $scriptPath = Join-Path $root "scripts\$id.js"
         Build-Script $id $job | Set-Content $scriptPath -Encoding ASCII
         Set-Status 'running' $id
@@ -290,12 +417,12 @@ while ($true) {
         $p = [System.Diagnostics.Process]::Start($psi)
         $timer = [Diagnostics.Stopwatch]::StartNew()
         $resultPath = Join-Path $root "outbox\$id.json"
-        while (!(Test-Path $resultPath) -and $timer.Elapsed.TotalSeconds -lt $timeoutSec) {
+        while (!(Test-Path $resultPath) -and $timer.Elapsed.TotalSeconds -lt $jobTimeout) {
             Start-Sleep -Milliseconds 250
         }
         if (!(Test-Path $resultPath)) {
             if ($p -and !$p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
-            throw "timeout ${timeoutSec}s"
+            throw "timeout ${jobTimeout}s"
         }
         if ($p -and !$p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
         $raw = [IO.File]::ReadAllBytes($resultPath)

@@ -24,6 +24,7 @@ function object(name, box, panelSize, children = [], map = [0, 1]) {
     return o;
 }
 function build(objects, plan, opts={}) {
+    if (opts.autoPlan) plan = opts.autoPlan;
     const Model={Objects:objects,Count:objects.length,forEachPanel(cb){objects.filter(o=>o.Thickness).forEach(cb);}};
     let saves=0,loads=0;
     const sandbox={Model,NewVector:(x,y,z)=>({x,y,z}),SaveModel(){saves++;},LoadModel(){loads++;if(opts.reloadDrift) objects[objects.length-1].TranslateGCS({x:1,y:0,z:0});}};
@@ -65,6 +66,44 @@ function yFixture() {
         entry(4,d[2],B([1.5,754.8333334,300],[398.5,1128.5,316]),[397,373.6666667,16])]};
     return build([left,right,...d], plan);
 }
+function xShrinkFixture() {
+    const left=object('left',B([0,0,0],[16,858,600]),[600,858,16],[],[2,1]);
+    const right=object('right',B([584,0,0],[600,858,600]),[600,858,16],[],[2,1]);
+    const top=object('top',B([0,842,0],[600,858,600]),[600,600,16],[],[0,2]);
+    const screw=object('screw',B([585,10,10],[595,20,20]));
+    const group=object('hardware',B([585,10,10],[595,20,20]),null,[screw]);
+    const plan={schema_version:2,axis:0,source_bounds_mm:B([0,0,0],[600,858,600]),target_bounds_mm:B([0,0,0],[550,858,600]),entries:[
+        entry(0,left,B([0,0,0],[16,858,600]),[600,858,16]),
+        entry(1,right,B([534,0,0],[550,858,600]),[600,858,16]),
+        entry(2,top,B([0,842,0],[550,858,600]),[550,600,16]),
+        entry(3,group,B([535,10,10],[545,20,20]))]};
+    return build([left,right,top,group], plan);
+}
+function zFixture() {
+    const left=object('sideL',B([0,0,0],[16,800,600]),[600,800,16],[],[2,1]);
+    const right=object('sideR',B([384,0,0],[400,800,600]),[600,800,16],[],[2,1]);
+    const top=object('top',B([0,792,0],[400,800,600]),[400,600,16],[],[0,2]);
+    const door=object('door',B([0,0,584],[400,800,600]),[400,800,16]);
+    const group=object('hardware',B([380,10,584],[390,20,600]));
+    const plan={schema_version:2,axis:2,source_bounds_mm:B([0,0,0],[400,800,600]),target_bounds_mm:B([0,0,0],[400,800,550]),entries:[
+        entry(0,left,B([0,0,0],[16,800,550]),[550,800,16]),
+        entry(1,right,B([384,0,0],[400,800,550]),[550,800,16]),
+        entry(2,top,B([0,792,0],[400,800,550]),[400,550,16]),
+        entry(3,door,B([0,0,534],[400,800,550]),[400,800,16]),
+        entry(4,group,B([380,10,534],[390,20,550]))]};
+    return build([left,right,top,door,group], plan);
+}
+function frameFixture() {
+    const left=object('left',B([0,0,0],[16,858,600]),[600,858,16],[],[2,1]);
+    const right=object('right',B([584,0,0],[600,858,600]),[600,858,16],[],[2,1]);
+    const top=object('top',B([0,842,0],[600,858,600]),[600,600,16],[],[0,2]);
+    const frame=object('Габаритная рамка',B([0,0,0],[600,858,600]));
+    const plan={schema_version:2,axis:0,source_bounds_mm:B([0,0,0],[600,858,600]),target_bounds_mm:B([0,0,0],[550,858,600]),entries:[
+        entry(0,left,B([0,0,0],[16,858,600]),[600,858,16]),
+        entry(1,right,B([534,0,0],[550,858,600]),[600,858,16]),
+        entry(2,top,B([0,842,0],[550,858,600]),[550,600,16])]};
+    return build([left,right,top,frame], plan);
+}
 let total=0;
 function test(name, fn) { fn(); total++; console.log('PASS', name); }
 test('X width grows, right side and hardware move once',()=>{const f=xFixture();const r=f.run();assert.equal(r.after_reload.bounds_mm.max[0],650);assert.equal(r.after_reload.bounds_mm.max[2],600);assert.equal(r.after_reload.panel_count,3);assert.equal(r.after_reload.object_count,6);assert.equal(r.production_verified,false);assert.equal(f.saves,1);assert.equal(f.loads,1);});
@@ -76,4 +115,8 @@ test('depth drift rejected before save',()=>{const f=xFixture();f.plan.entries[2
 test('uneven door growth rejected (gap changed)',()=>{const f=yFixture();f.plan.entries[3].target_bounds_mm={min:[1.5,370,300],max:[398.5,743.6666667,316]};assert.throws(f.run,/gap changed|overlap/);assert.equal(f.saves,0);});
 test('overlapping doors rejected',()=>{const f=yFixture();f.plan.entries[3].target_bounds_mm={min:[1.5,365,300],max:[398.5,738.6666667,316]};assert.throws(f.run,/overlap|gap/);assert.equal(f.saves,0);});
 test('reload descendant drift rejected',()=>{const f=xFixture({reloadDrift:true});assert.throws(f.run,/after_reload: unexpected object displacement/);assert.equal(f.saves,1);});
-console.log("9 tests passed (mock API, not BAZIS)");
+test('negative delta shrinks width and moves hardware',()=>{const f=xShrinkFixture();const r=f.run();assert.equal(r.after_reload.bounds_mm.max[0],550);assert.equal(r.after_reload.bounds_mm.max[2],600);assert.equal(r.after_reload.panel_count,3);});
+test('depth axis shrink resizes sides/shelves and moves the front',()=>{const f=zFixture();const r=f.run();assert.equal(r.after_reload.bounds_mm.max[2],550);assert.equal(r.after_reload.bounds_mm.max[0],400);assert.equal(r.after_reload.panel_count,4);});
+test('auxiliary drawing frame is excluded from product bounds',()=>{const f=frameFixture();const r=f.run();assert.equal(r.after_reload.bounds_mm.max[0],550);assert.equal(r.after_reload.panel_count,3);});
+test('auto plan derives growth and moves from the measured model',()=>{const f=xFixture({autoPlan:{schema_version:2,auto:true,axis:0,delta:50}});const r=f.run();assert.equal(r.after_reload.bounds_mm.max[0],650);assert.equal(r.after_reload.bounds_mm.max[2],600);assert.equal(r.after_reload.panel_count,3);});
+console.log("13 tests passed (mock API, not BAZIS)");

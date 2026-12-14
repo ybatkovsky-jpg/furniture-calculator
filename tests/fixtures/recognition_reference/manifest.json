@@ -1,0 +1,199 @@
+{
+  "version": "2026-12-14",
+  "description": "Независимый пилот REC-02: 12 реальных страниц альбома + 4 реальные выгрузки ПРО100",
+  "labels_policy": "Только owner brief и ПРО100 details; ответы модели/кэш не используются",
+  "items": [
+    {
+      "id": "album-page-0001",
+      "kind": "album_page",
+      "image": "images/page-0001.jpg",
+      "sha256": "edba604d14e91953ef1d205d85916952f912b8c232693617a7a9e8552a2df991",
+      "width_px": 4961,
+      "height_px": 3508,
+      "label_status": "confirmed",
+      "labels": {
+        "zone": "прихожая",
+        "total_width_mm": 1650,
+        "facades": 2
+      },
+      "source": "owner_brief_2026-12-13"
+    },
+    {
+      "id": "album-page-0002",
+      "kind": "album_page",
+      "image": "images/page-0002.jpg",
+      "sha256": "2cc17ec4b1cc2900841fd255ef5664345319ae597946c2bb848dc4bfcfb90934",
+      "width_px": 4961,
+      "height_px": 3508,
+      "label_status": "confirmed",
+      "labels": {
+        "zone": "угловая кухня",
+        "total_width_mm": 4860,
+        "facades": 15
+      },
+      "source": "owner_brief_2026-12-13"
+    },
+    {
+      "id": "album-page-0003",
+      "kind": "album_page",
+      "image": "images/page-0003.jpg",
+      "sha256": "b83b20b95604b62a5c9fd64928fd28e92efd46a2ede4ddad3ffbf8e7a4b2c1c2",
+      "width_px": 4961,
+      "height_px": 3508,
+      "label_status": "pending",
+      "labels": {},
+      "source": "pending_technologist"
+    },
+    {
+      "id": "album-page-0004",
+      "kind": "album_page",
+      "image": "images/page-0004.jpg",
+      "sha256": "be6f6cbb0c2b6283c6baed5bdbee135974317824fb0a544a993345a67ee2f8ab",
+      "width_px": 4961,
+      "height_px": 3508,
+      "label_status": "confirmed",
+      "labels": {
+        "zone": "гостиная",
+        "total_width_mm": 1830,
+        "facades": 2
+      },
+      "source": "owner_brief_2026-12-13"
+    },
+    {
+      "id": "album-page-0005",
+      "kind": "album_page",
+      "image": "images/page-0005.jpg",
+      "sha256": "860cef08906e6844ba830ca22a0af9352f8075d23809143125fbfbc3ffcbe74d",
+      "width_px": 4961,
+      "height_px": 3508,
+      "label_status": "pending",
+      "labels": {},
+      "source": "pending_technologist"
+    },
+    {
+      "id": "album-page-0006",
+      "kind": "album_page",
+      "image": "images/page-0006.jpg",
+      "sha256": "a770f1726aaa2632bf6e73ef99ffb127a2291c101cf6de849a51249b99d36c3c",
+      "width_px": 4961,
+      "height_px": 3508,
+      "label_status": "pending",
+      "labels": {},
+      "source": "pending_technologist"
+    },
+    {
+      "id": "album-page-0007",
+      "kind": "album_page",
+      "image": "images/page-0007.jpg",
+      "sha256": "775dbbf5e23f428ffe914ca42033446718c0528c67ed7fede57b829c7849c7c1",
+      "width_px": 4961,
+      "height_px": 3508,
+      "label_status": "pending",
+      "labels": {},
+      "source": "pending_technologist"
+    },
+    {
+      "id": "album-page-0008",
+      "kind": "album_page",
+      "image": "images/page-0008.jpg",
+      "sha256": "37ad2de372c553fd733b22afbbe555a08c9504273df05339a19cb8e5ff3b571b",
+      "width_px": 4961,
+      "height_px": 3508,
+      "label_status": "confirmed",
+      "labels": {
+        "zone": "детская",
+        "total_width_mm": 2200,
+        "facades": 0
+      },
+      "source": "owner_brief_2026-12-13"
+    },
+    {
+      "id": "album-page-0009",
+      "kind": "album_page",
+      "image": "images/page-0009.jpg",
+      "sha256": "fa4a680ea573a88972a7c1024c1a9ca8c9d341638a7758a52549b52912bc9824",
+      "width_px": 4961,
+      "height_px": 3508,
+      "label_status": "pending",
+      "labels": {},
+      "source": "pending_technologist"
+    },
+    {
+      "id": "album-page-0010",
+      "kind": "album_page",
+      "image": "images/page-0010.jpg",
+      "sha256": "7011c3a8ea48615f884f5a454e9d268894f4a9c6c57870b8c242cef500362331",
+      "width_px": 4961,
+      "height_px": 3508,
+      "label_status": "pending",
+      "labels": {},
+      "source": "pending_technologist"
+    },
+    {
+      "id": "album-page-0011",
+      "kind": "album_page",
+      "image": "images/page-0011.jpg",
+      "sha256": "6b63a6277ba6f2d2d99875d94a66a5462a52bc1b0dc148b3606b6a89a4418768",
+      "width_px": 4961,
+      "height_px": 3508,
+      "label_status": "confirmed",
+      "labels": {
+        "zone": "ванная",
+        "total_width_mm": 1581,
+        "facades": 3
+      },
+      "source": "owner_brief_2026-12-13"
+    },
+    {
+      "id": "album-page-0012",
+      "kind": "album_page",
+      "image": "images/page-0012.jpg",
+      "sha256": "76c23d4d29a643fe3bf959d450aa462932f95f867cccb786117231854724225b",
+      "width_px": 4961,
+      "height_px": 3508,
+      "label_status": "pending",
+      "labels": {},
+      "source": "pending_technologist"
+    },
+    {
+      "id": "pro100-project-a",
+      "kind": "pro100_project",
+      "label_status": "confirmed",
+      "labels": {
+        "panels_count": 13,
+        "details_count": 14
+      },
+      "source": "tests/fixtures/projects/pro100_project_a/details.txt"
+    },
+    {
+      "id": "pro100-project-b",
+      "kind": "pro100_project",
+      "label_status": "confirmed",
+      "labels": {
+        "panels_count": 176,
+        "details_count": 205
+      },
+      "source": "tests/fixtures/projects/pro100_project_b/details.txt"
+    },
+    {
+      "id": "pro100-project-c",
+      "kind": "pro100_project",
+      "label_status": "confirmed",
+      "labels": {
+        "panels_count": 60,
+        "details_count": 145
+      },
+      "source": "tests/fixtures/projects/pro100_project_c/details.txt"
+    },
+    {
+      "id": "pro100-project-d",
+      "kind": "pro100_project",
+      "label_status": "confirmed",
+      "labels": {
+        "panels_count": 52,
+        "details_count": 72
+      },
+      "source": "tests/fixtures/projects/pro100_project_d/details.txt"
+    }
+  ]
+}

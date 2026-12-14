@@ -520,8 +520,19 @@ def _hardware_spec(
         remaining = []
         for row in product.get("extra_materials", []):
             name = str(row.get("name") or "").casefold()
-            if any(word in name for word in ("петл", "ручк")):
-                continue  # заменяем на структурно подсчитанный комплект
+            role = (
+                "hinges" if "петл" in name
+                else "handles" if "ручк" in name
+                else None
+            )
+            if role is not None:
+                count = int(hardware_counts.get(role) or 0)
+                entry = selections[role].entry
+                # Если новая позиция не выбрана и структурного количества
+                # нет, сохраняем исходные строки проекта (например, FIRMAX),
+                # чтобы они не исчезли из закупки молча.
+                if count > 0 and entry is not None:
+                    continue
             remaining.append(row)
         for role in ("hinges", "handles"):
             count = int(hardware_counts.get(role) or 0)

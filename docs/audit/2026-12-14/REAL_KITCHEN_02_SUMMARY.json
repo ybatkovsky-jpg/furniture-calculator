@@ -1,0 +1,5983 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "reconstruction": true,
+ "policy": {
+  "version": "1.0",
+  "source": "db",
+  "policy_status": "approved"
+ },
+ "module_count": 8,
+ "modules": [
+  {
+   "key": "T1",
+   "name": "Высокий блок холодильника",
+   "kind": "tall_fridge",
+   "x_mm": 0,
+   "width_mm": 700,
+   "height_mm": 2470,
+   "depth_mm": 600,
+   "doors": 1,
+   "drawers": 0,
+   "shelves": 1,
+   "evidence": "PRO100: стойка 600×2470; визуализация; общий ряд 3800"
+  },
+  {
+   "key": "U1",
+   "name": "Верхняя витрина левая",
+   "kind": "upper_glass",
+   "x_mm": 700,
+   "width_mm": 700,
+   "height_mm": 720,
+   "depth_mm": 350,
+   "doors": 1,
+   "drawers": 0,
+   "shelves": 3,
+   "evidence": "подтверждено менеджером: 700×720×350"
+  },
+  {
+   "key": "U2",
+   "name": "Верхняя витрина правая",
+   "kind": "upper_glass",
+   "x_mm": 1800,
+   "width_mm": 900,
+   "height_mm": 720,
+   "depth_mm": 350,
+   "doors": 1,
+   "drawers": 0,
+   "shelves": 3,
+   "evidence": "подтверждено менеджером: 900×720×350"
+  },
+  {
+   "key": "U3",
+   "name": "Верхний шкаф правый",
+   "kind": "upper",
+   "x_mm": 2700,
+   "width_mm": 1100,
+   "height_mm": 720,
+   "depth_mm": 350,
+   "doors": 3,
+   "drawers": 0,
+   "shelves": 2,
+   "evidence": "полная визуализация; остаток ряда 3800"
+  },
+  {
+   "key": "L1",
+   "name": "Нижняя база левая",
+   "kind": "lower",
+   "x_mm": 700,
+   "width_mm": 700,
+   "height_mm": 820,
+   "depth_mm": 560,
+   "doors": 2,
+   "drawers": 0,
+   "shelves": 1,
+   "evidence": "подтверждено менеджером: 700×820×560"
+  },
+  {
+   "key": "L2",
+   "name": "Нижняя база с духовкой",
+   "kind": "lower_oven",
+   "x_mm": 1400,
+   "width_mm": 800,
+   "height_mm": 820,
+   "depth_mm": 560,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "evidence": "подтверждено менеджером: 800×820×560; техника — контекст"
+  },
+  {
+   "key": "L3",
+   "name": "Нижняя база с ящиками",
+   "kind": "lower_drawers",
+   "x_mm": 2200,
+   "width_mm": 600,
+   "height_mm": 820,
+   "depth_mm": 560,
+   "doors": 0,
+   "drawers": 4,
+   "shelves": 0,
+   "evidence": "4 короба Tandem 526 мм + визуализация; уточнение к 800"
+  },
+  {
+   "key": "L4",
+   "name": "Нижняя база под мойку",
+   "kind": "lower_sink",
+   "x_mm": 2800,
+   "width_mm": 1000,
+   "height_mm": 820,
+   "depth_mm": 560,
+   "doors": 2,
+   "drawers": 0,
+   "shelves": 1,
+   "evidence": "полная визуализация; столешница 990 из PRO100"
+  }
+ ],
+ "assumptions": [
+  "T1: 700×2470×600 — высокий блок холодильника; высота/глубина из PRO100 (боковины 600×2470), ширина 700 по визуализации и общему ряду 3800.",
+  "U3: 1100×720×350 — правая верхняя секция, которой нет в подтверждённых 5 модулях; взята по полной визуализации и остатку ряда 3800.",
+  "L4: 1000×820×560 — база под мойку справа; в подтверждённых 5 модулях отсутствует; 1000 согласуется с деталью столешницы 990 и полной визуализацией.",
+  "L3: принята 600 мм, а не 800 из предварительного подтверждения: четыре короба Tandem имеют ширину 526 мм (526+2×16 ≈ 558, внутренняя ширина базы 568 мм), что соответствует модулю 600 мм.",
+  "Высота низа 820 мм, верх начинается с 1500 мм (подтверждено); столешница, техника и фартук — декоративный контекст, не входят в смету.",
+  "Фасад 19 мм по PRO100; в текущем прайсе EVOGLOSS есть только 16/18 мм — цена 18-мм листа к 19-мм фасаду не применяется."
+ ],
+ "model_metrics": {
+  "panel_count": 82,
+  "area_m2": 30.227,
+  "by_role": {
+   "ldsp": {
+    "count": 54,
+    "area_m2": 18.8986
+   },
+   "hdf": {
+    "count": 8,
+    "area_m2": 5.93
+   },
+   "facades": {
+    "count": 12,
+    "area_m2": 2.79
+   },
+   "other": {
+    "count": 8,
+    "area_m2": 2.6084
+   }
+  },
+  "by_thickness_mm": {
+   "16": {
+    "count": 54,
+    "area_m2": 18.8986
+   },
+   "3": {
+    "count": 8,
+    "area_m2": 5.93
+   },
+   "19": {
+    "count": 12,
+    "area_m2": 2.79
+   },
+   "5": {
+    "count": 8,
+    "area_m2": 2.6084
+   }
+  },
+  "hardware": [
+   {
+    "name": "Петля FIRMAX накладная с доводчиком",
+    "quantity": 15,
+    "unit": "шт",
+    "source": "elements.txt"
+   },
+   {
+    "name": "Петля FIRMAX накладная d=35 с доводчиком",
+    "quantity": 12,
+    "unit": "шт",
+    "source": "elements.txt"
+   },
+   {
+    "name": "Дверная ручка правая",
+    "quantity": 2,
+    "unit": "шт",
+    "source": "elements.txt"
+   },
+   {
+    "name": "Клипса на цоколь для опоры мебельной пластиковой",
+    "quantity": 12,
+    "unit": "шт",
+    "source": "elements.txt"
+   },
+   {
+    "name": "ножка кухонная",
+    "quantity": 24,
+    "unit": "шт",
+    "source": "elements.txt"
+   },
+   {
+    "name": "Подвеска CAMAR на саморезах универсальная 804.16.01.VI.00 белый",
+    "quantity": 12,
+    "unit": "шт",
+    "source": "elements.txt"
+   },
+   {
+    "name": "Подъемный механизм AVENTOS HK-XS: силовой механизм",
+    "quantity": 1,
+    "unit": "шт",
+    "source": "elements.txt"
+   },
+   {
+    "name": "Подъемный механизм AVENTOS HK-XS: крепление фасада",
+    "quantity": 1,
+    "unit": "шт",
+    "source": "elements.txt"
+   },
+   {
+    "name": "Подъемный механизм AVENTOS HK-XS: крепление корпуса",
+    "quantity": 1,
+    "unit": "шт",
+    "source": "elements.txt"
+   },
+   {
+    "name": "Розетка 2 (тройная)",
+    "quantity": 3,
+    "unit": "шт",
+    "source": "elements.txt"
+   },
+   {
+    "name": "Саморез 3,5×15",
+    "quantity": 24,
+    "unit": "шт",
+    "source": "elements.txt"
+   },
+   {
+    "name": "Саморез 4×16",
+    "quantity": 64,
+    "unit": "шт",
+    "source": "elements.txt"
+   },
+   {
+    "name": "GOLA профиль 80.G12.AL707 (3 м)",
+    "quantity": 3,
+    "unit": "шт",
+    "source": "elements.txt"
+   },
+   {
+    "name": "Ящик FIRMAX с тонкой металлической боковиной",
+    "quantity": 4,
+    "unit": "шт",
+    "source": "offer 29.06"
+   }
+  ]
+ },
+ "source_inventory": {
+  "schema_version": "real-kitchen-02-source-inventory-1.0",
+  "project": "REAL-KITCHEN-02",
+  "note": "Обезличенная сводка артефактов. Пространственных координат модулей в PRO100-выгрузке нет.",
+  "details": {
+   "file": "PRO100 details (anonymized local export)",
+   "total_rows": 106,
+   "total_units": 369.0,
+   "furniture_rows": 81,
+   "furniture_units": 168.0,
+   "furniture_area_m2": 43.6949,
+   "body_ge16_rows": 54,
+   "body_ge16_units": 122.0,
+   "body_ge16_area_m2": 34.0063,
+   "hdf_rows": 6,
+   "hdf_units": 9.0,
+   "hdf_area_m2": 5.3045,
+   "by_thickness_mm": {
+    "14": {
+     "rows": 6,
+     "units": 10.0,
+     "area_m2": 0.8556
+    },
+    "5": {
+     "rows": 6,
+     "units": 6.0,
+     "area_m2": 2.2438
+    },
+    "8": {
+     "rows": 5,
+     "units": 6.0,
+     "area_m2": 0.1811
+    },
+    "10": {
+     "rows": 2,
+     "units": 8.0,
+     "area_m2": 0.0929
+    },
+    "6": {
+     "rows": 1,
+     "units": 2.0,
+     "area_m2": 0.9771
+    },
+    "16": {
+     "rows": 37,
+     "units": 97.0,
+     "area_m2": 27.7397
+    },
+    "600": {
+     "rows": 1,
+     "units": 2.0,
+     "area_m2": 0.0038
+    },
+    "568": {
+     "rows": 2,
+     "units": 4.0,
+     "area_m2": 0.003
+    },
+    "3": {
+     "rows": 6,
+     "units": 9.0,
+     "area_m2": 5.3045
+    },
+    "19": {
+     "rows": 12,
+     "units": 17.0,
+     "area_m2": 6.2591
+    },
+    "1": {
+     "rows": 1,
+     "units": 5.0,
+     "area_m2": 0.0335
+    },
+    "488": {
+     "rows": 1,
+     "units": 1.0,
+     "area_m2": 0.0004
+    },
+    "468": {
+     "rows": 1,
+     "units": 1.0,
+     "area_m2": 0.0004
+    }
+   },
+   "note": "В csv 106 строк/369 единиц, включая стены/технику/камень. Мебельные материалы: Цвета+ЛДСП = 81 строка/168 единиц."
+  },
+  "hardware": {
+   "positions": 13,
+   "units": 174.0,
+   "items": [
+    {
+     "name": "80.G12.AL707 (профиль с 1-м закруглением)",
+     "quantity": 3.0,
+     "unit": "шт"
+    },
+    {
+     "name": "Дверная ручка правая",
+     "quantity": 2.0,
+     "unit": "шт"
+    },
+    {
+     "name": "Клипса на цоколь для Опоры мебельной пласмасовой",
+     "quantity": 12.0,
+     "unit": "шт"
+    },
+    {
+     "name": "ножка кухонная",
+     "quantity": 24.0,
+     "unit": "шт"
+    },
+    {
+     "name": "петля накладная",
+     "quantity": 15.0,
+     "unit": "шт"
+    },
+    {
+     "name": "Петля накладная d=35",
+     "quantity": 12.0,
+     "unit": "шт"
+    },
+    {
+     "name": "Подвеска CAMAR на саморезах универсальная 804.16.01.VI.00 белый",
+     "quantity": 12.0,
+     "unit": "шт"
+    },
+    {
+     "name": "Подъемный механизм AVENTOS HK-XS. 20K1501. Силовой механизм",
+     "quantity": 1.0,
+     "unit": "шт"
+    },
+    {
+     "name": "Подъемный механизм AVENTOS HK-XS. 20K4101. Крепление фасада для деревянных фасадов на саморезы",
+     "quantity": 1.0,
+     "unit": "шт"
+    },
+    {
+     "name": "Подъемный механизм AVENTOS HK-XS. 20K5101. Крепление корпуса на саморезы",
+     "quantity": 1.0,
+     "unit": "шт"
+    },
+    {
+     "name": "Розетка 2 (тройная)",
+     "quantity": 3.0,
+     "unit": "шт"
+    },
+    {
+     "name": "Сaмoрeз 3.5 х 15 мм",
+     "quantity": 24.0,
+     "unit": "шт"
+    },
+    {
+     "name": "Саморез 4х16",
+     "quantity": 64.0,
+     "unit": "шт"
+    }
+   ],
+   "source": "PRO100 elements.txt"
+  },
+  "historical": {
+   "commercial_offer_2006_06_29": {
+    "cash_rub": 446200,
+    "noncash_rub": 491000,
+    "scope": "без столешницы, мойки, смесителя и техники"
+   },
+   "budget_workbook_sheet_P118": {
+    "cash_rub": 421495,
+    "noncash_rub": 476289.35,
+    "source_note": "кухня бюджетный.xlsx, лист Кухня P118; другой сценарий того же проекта"
+   },
+   "older_estimate_sheet": {
+    "cash_rub": 393060,
+    "noncash_rub": 444157.8,
+    "source_note": "Расчет кухни с корректировками 29.06.xlsx; старый сценарий"
+   },
+   "hardware_document_total_rub": 24157,
+   "hardware_document_positions": 11,
+   "note": "Артефакты дают разные исторические суммы; не использовать их как эталон для подгонки."
+  },
+  "historical_nesting": {
+   "sheets": 8,
+   "by_material": {
+    "ЛДСП": 5,
+    "ХДФ": 2,
+    "МДФ": 1
+   },
+   "sheet_area_m2": 43.988,
+   "used_area_m2": 27.6099,
+   "waste_percent": 37.2,
+   "unplaced": [
+    {
+     "material": "МДФ",
+     "part": "МДФ",
+     "width_mm": 95,
+     "height_mm": 2820
+    }
+   ]
+  },
+  "contradictions": [
+   "PRO100 details: фасадные панели 19 мм; прайс-лист проекта и текущий прайс EVOGLOSS содержат 18 мм.",
+   "PRO100 details: 4 короба Tandem шириной 526 мм соответствуют базе ~600 мм; предварительное подтверждение менеджера давало L3=800 мм.",
+   "Полная визуализация содержит правую верхнюю секцию и базу под мойку, которых нет в 5 подтверждённых модулях.",
+   "Исторические суммы: 446 200/491 000 (КП), 421 495/476 289,35 (лист P118), 393 060/444 157,80 (старый расчёт)."
+  ]
+ },
+ "estimate": {
+  "financial": {
+   "purchase_known": 21489.92,
+   "purchase_confirmed": 21489.92,
+   "purchase_assumed": 0.0,
+   "purchase_unverified_quantity": 0.0,
+   "manufacturing": 17192.0,
+   "installation": 10852.0,
+   "design": 1719.0,
+   "overhead": 1074.0,
+   "subtotal": 54826.92,
+   "profit": 16448.0,
+   "salaries": 1069.0,
+   "furniture_cash": 72343.92,
+   "delivery_client": 10000.0,
+   "final_cash": 82343.92,
+   "final_noncash": 89578.31,
+   "delivery_trips": 1,
+   "delivery_charged_once": 10000.0,
+   "measurement": 2500.0
+  },
+  "complete": false,
+  "client_price": {
+   "available": false,
+   "status": "blocked",
+   "amount_cash": null,
+   "amount_noncash": null,
+   "diagnostic_amount_cash": 82343.92,
+   "diagnostic_amount_noncash": 89578.31,
+   "blocking_reasons": [
+    "закупка неполная или содержит допущения/неподтверждённые количества",
+    "procurement_missing_edge_dimensions_unverified",
+    "procurement_missing_no_exact_price_match",
+    "procurement_missing_no_compatible_tier_material",
+    "procurement_missing_material_identity_missing",
+    "procurement_incomplete",
+    "client_price_not_computed",
+    "spec_not_verified"
+   ],
+   "note": "Не цена клиенту: неполная закупка/допущения; сумма выше — только диагностика."
+  },
+  "missing": [
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.side_l:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.side_l:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.side_l:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.side_l:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.side_r:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.side_r:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.side_r:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.side_r:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.bottom:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.bottom:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.bottom:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.bottom:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.top:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.top:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.top:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.top:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "ХДФ 3 мм",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [
+     "real.T1.back"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.shelf_1:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.shelf_1:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.shelf_1:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.shelf_1:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.fridge_top:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.fridge_top:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.fridge_top:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.fridge_top:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Фасад МДФ EVOGLOSS P101 Bianco 19 мм",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.T1.door_1"
+    ],
+    "amount_rub": null,
+    "cad_thickness_mm": 19.0,
+    "selected_material": null,
+    "selected_thickness_mm": null,
+    "selected_article": null
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.side_l:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.side_l:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.side_l:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.side_l:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.side_r:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.side_r:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.side_r:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.side_r:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.bottom:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.bottom:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.bottom:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.bottom:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.top:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.top:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.top:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U1.top:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "ХДФ 3 мм",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [
+     "real.U1.back"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Стекло 5 мм",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U1.shelf_1"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Стекло 5 мм",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U1.shelf_2"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Стекло 5 мм",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U1.shelf_3"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Стекло 5 мм",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U1.door_1"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.side_l:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.side_l:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.side_l:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.side_l:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.side_r:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.side_r:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.side_r:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.side_r:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.bottom:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.bottom:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.bottom:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.bottom:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.top:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.top:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.top:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U2.top:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "ХДФ 3 мм",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [
+     "real.U2.back"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Стекло 5 мм",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U2.shelf_1"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Стекло 5 мм",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U2.shelf_2"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Стекло 5 мм",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U2.shelf_3"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Стекло 5 мм",
+    "reason": "material_identity_missing",
+    "category": "technology_operation",
+    "source_refs": [
+     "real.U2.door_1"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.side_l:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.side_l:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.side_l:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.side_l:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.side_r:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.side_r:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.side_r:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.side_r:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.bottom:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.bottom:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.bottom:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.bottom:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.top:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.top:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.top:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.top:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "ХДФ 3 мм",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [
+     "real.U3.back"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.shelf_1:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.shelf_1:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.shelf_1:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.shelf_1:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.shelf_2:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.shelf_2:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.shelf_2:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.shelf_2:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Фасад МДФ EVOGLOSS P101 Bianco 19 мм",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.door_1"
+    ],
+    "amount_rub": null,
+    "cad_thickness_mm": 19.0,
+    "selected_material": null,
+    "selected_thickness_mm": null,
+    "selected_article": null
+   },
+   {
+    "source": "Фасад МДФ EVOGLOSS P101 Bianco 19 мм",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.door_2"
+    ],
+    "amount_rub": null,
+    "cad_thickness_mm": 19.0,
+    "selected_material": null,
+    "selected_thickness_mm": null,
+    "selected_article": null
+   },
+   {
+    "source": "Фасад МДФ EVOGLOSS P101 Bianco 19 мм",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.U3.door_3"
+    ],
+    "amount_rub": null,
+    "cad_thickness_mm": 19.0,
+    "selected_material": null,
+    "selected_thickness_mm": null,
+    "selected_article": null
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.side_l:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.side_l:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.side_l:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.side_l:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.side_r:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.side_r:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.side_r:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.side_r:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.bottom:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.bottom:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.bottom:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.bottom:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.top:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.top:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.top:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.top:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "ХДФ 3 мм",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [
+     "real.L1.back"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.shelf_1:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.shelf_1:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.shelf_1:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.shelf_1:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Фасад МДФ EVOGLOSS P101 Bianco 19 мм",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.door_1"
+    ],
+    "amount_rub": null,
+    "cad_thickness_mm": 19.0,
+    "selected_material": null,
+    "selected_thickness_mm": null,
+    "selected_article": null
+   },
+   {
+    "source": "Фасад МДФ EVOGLOSS P101 Bianco 19 мм",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L1.door_2"
+    ],
+    "amount_rub": null,
+    "cad_thickness_mm": 19.0,
+    "selected_material": null,
+    "selected_thickness_mm": null,
+    "selected_article": null
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.side_l:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.side_l:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.side_l:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.side_l:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.side_r:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.side_r:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.side_r:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.side_r:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.bottom:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.bottom:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.bottom:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.bottom:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.top:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.top:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.top:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L2.top:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "ХДФ 3 мм",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [
+     "real.L2.back"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.side_l:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.side_l:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.side_l:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.side_l:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.side_r:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.side_r:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.side_r:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.side_r:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.bottom:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.bottom:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.bottom:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.bottom:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.top:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.top:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.top:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.top:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "ХДФ 3 мм",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [
+     "real.L3.back"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Фасад МДФ EVOGLOSS P101 Bianco 19 мм",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.drawer_front_1"
+    ],
+    "amount_rub": null,
+    "cad_thickness_mm": 19.0,
+    "selected_material": null,
+    "selected_thickness_mm": null,
+    "selected_article": null
+   },
+   {
+    "source": "Фасад МДФ EVOGLOSS P101 Bianco 19 мм",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.drawer_front_2"
+    ],
+    "amount_rub": null,
+    "cad_thickness_mm": 19.0,
+    "selected_material": null,
+    "selected_thickness_mm": null,
+    "selected_article": null
+   },
+   {
+    "source": "Фасад МДФ EVOGLOSS P101 Bianco 19 мм",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.drawer_front_3"
+    ],
+    "amount_rub": null,
+    "cad_thickness_mm": 19.0,
+    "selected_material": null,
+    "selected_thickness_mm": null,
+    "selected_article": null
+   },
+   {
+    "source": "Фасад МДФ EVOGLOSS P101 Bianco 19 мм",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.drawer_front_4"
+    ],
+    "amount_rub": null,
+    "cad_thickness_mm": 19.0,
+    "selected_material": null,
+    "selected_thickness_mm": null,
+    "selected_article": null
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_l:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_l:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_l:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_l:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_r:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_r:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_r:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_r:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_bottom:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_bottom:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_bottom:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_bottom:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_back:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_back:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_back:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_1_back:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_l:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_l:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_l:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_l:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_r:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_r:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_r:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_r:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_bottom:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_bottom:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_bottom:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_bottom:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_back:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_back:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_back:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_2_back:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_l:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_l:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_l:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_l:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_r:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_r:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_r:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_r:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_bottom:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_bottom:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_bottom:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_bottom:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_back:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_back:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_back:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_3_back:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_l:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_l:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_l:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_l:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_r:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_r:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_r:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_r:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_bottom:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_bottom:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_bottom:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_bottom:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_back:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_back:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_back:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L3.box_4_back:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.side_l:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.side_l:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.side_l:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.side_l:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.side_r:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.side_r:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.side_r:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.side_r:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.bottom:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.bottom:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.bottom:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.bottom:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.top:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.top:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.top:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.top:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "ХДФ 3 мм",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [
+     "real.L4.back"
+    ],
+    "amount_rub": null
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.shelf_1:edge:0"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.shelf_1:edge:1"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.shelf_1:edge:2"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Кромка LAMARTY 0,4*19",
+    "reason": "edge_dimensions_unverified",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.shelf_1:edge:3"
+    ],
+    "amount_rub": null,
+    "cad_width_mm": 19.0,
+    "cad_thickness_mm": 0.4,
+    "selected_material": "LAMARTY 0,4*19",
+    "selected_width_mm": 19.0,
+    "selected_thickness_mm": 0.4,
+    "selected_article": null,
+    "note": "цена LAMARTY 0,4*19 отсутствует в текущем прайсе"
+   },
+   {
+    "source": "Фасад МДФ EVOGLOSS P101 Bianco 19 мм",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.door_1"
+    ],
+    "amount_rub": null,
+    "cad_thickness_mm": 19.0,
+    "selected_material": null,
+    "selected_thickness_mm": null,
+    "selected_article": null
+   },
+   {
+    "source": "Фасад МДФ EVOGLOSS P101 Bianco 19 мм",
+    "reason": "no_compatible_tier_material",
+    "category": "material_incompatible",
+    "source_refs": [
+     "real.L4.door_2"
+    ],
+    "amount_rub": null,
+    "cad_thickness_mm": 19.0,
+    "selected_material": null,
+    "selected_thickness_mm": null,
+    "selected_article": null
+   },
+   {
+    "source": "Петля FIRMAX накладная с доводчиком",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   },
+   {
+    "source": "Петля FIRMAX накладная d=35 с доводчиком",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   },
+   {
+    "source": "Дверная ручка правая",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   },
+   {
+    "source": "Клипса на цоколь для опоры мебельной пластиковой",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   },
+   {
+    "source": "ножка кухонная",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   },
+   {
+    "source": "Подвеска CAMAR на саморезах универсальная 804.16.01.VI.00 белый",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   },
+   {
+    "source": "Подъемный механизм AVENTOS HK-XS: силовой механизм",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   },
+   {
+    "source": "Подъемный механизм AVENTOS HK-XS: крепление фасада",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   },
+   {
+    "source": "Подъемный механизм AVENTOS HK-XS: крепление корпуса",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   },
+   {
+    "source": "Розетка 2 (тройная)",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   },
+   {
+    "source": "Саморез 3,5×15",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   },
+   {
+    "source": "Саморез 4×16",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   },
+   {
+    "source": "GOLA профиль 80.G12.AL707 (3 м)",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   },
+   {
+    "source": "Ящик FIRMAX с тонкой металлической боковиной",
+    "reason": "no_exact_price_match",
+    "category": "missing_price",
+    "source_refs": [],
+    "amount_rub": null
+   }
+  ],
+  "unverified_quantities": [],
+  "lines": [
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.T1.door_1:edge:0"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.694",
+    "unit_price_rub": "45.0",
+    "amount_rub": "31.23",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.T1.door_1:edge:1"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.567",
+    "unit_price_rub": "45.0",
+    "amount_rub": "25.52",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.T1.door_1:edge:2"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.694",
+    "unit_price_rub": "45.0",
+    "amount_rub": "31.23",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.T1.door_1:edge:3"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.567",
+    "unit_price_rub": "45.0",
+    "amount_rub": "25.52",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.U3.door_1:edge:0"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.3626666666666667",
+    "unit_price_rub": "45.0",
+    "amount_rub": "16.32",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.U3.door_1:edge:1"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.U3.door_1:edge:2"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.3626666666666667",
+    "unit_price_rub": "45.0",
+    "amount_rub": "16.32",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.U3.door_1:edge:3"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.U3.door_2:edge:0"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.3626666666666667",
+    "unit_price_rub": "45.0",
+    "amount_rub": "16.32",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.U3.door_2:edge:1"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.U3.door_2:edge:2"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.3626666666666667",
+    "unit_price_rub": "45.0",
+    "amount_rub": "16.32",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.U3.door_2:edge:3"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.U3.door_3:edge:0"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.3626666666666667",
+    "unit_price_rub": "45.0",
+    "amount_rub": "16.32",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.U3.door_3:edge:1"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.U3.door_3:edge:2"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.3626666666666667",
+    "unit_price_rub": "45.0",
+    "amount_rub": "16.32",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.U3.door_3:edge:3"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L1.door_1:edge:0"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.3455",
+    "unit_price_rub": "45.0",
+    "amount_rub": "15.55",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L1.door_1:edge:1"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L1.door_1:edge:2"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.3455",
+    "unit_price_rub": "45.0",
+    "amount_rub": "15.55",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L1.door_1:edge:3"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L1.door_2:edge:0"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.3455",
+    "unit_price_rub": "45.0",
+    "amount_rub": "15.55",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L1.door_2:edge:1"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L1.door_2:edge:2"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.3455",
+    "unit_price_rub": "45.0",
+    "amount_rub": "15.55",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L1.door_2:edge:3"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_1:edge:0"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.594",
+    "unit_price_rub": "45.0",
+    "amount_rub": "26.73",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_1:edge:1"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.17625",
+    "unit_price_rub": "45.0",
+    "amount_rub": "7.93",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_1:edge:2"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.594",
+    "unit_price_rub": "45.0",
+    "amount_rub": "26.73",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_1:edge:3"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.17625",
+    "unit_price_rub": "45.0",
+    "amount_rub": "7.93",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_2:edge:0"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.594",
+    "unit_price_rub": "45.0",
+    "amount_rub": "26.73",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_2:edge:1"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.17625",
+    "unit_price_rub": "45.0",
+    "amount_rub": "7.93",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_2:edge:2"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.594",
+    "unit_price_rub": "45.0",
+    "amount_rub": "26.73",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_2:edge:3"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.17625",
+    "unit_price_rub": "45.0",
+    "amount_rub": "7.93",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_3:edge:0"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.594",
+    "unit_price_rub": "45.0",
+    "amount_rub": "26.73",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_3:edge:1"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.17625",
+    "unit_price_rub": "45.0",
+    "amount_rub": "7.93",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_3:edge:2"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.594",
+    "unit_price_rub": "45.0",
+    "amount_rub": "26.73",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_3:edge:3"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.17625",
+    "unit_price_rub": "45.0",
+    "amount_rub": "7.93",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_4:edge:0"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.594",
+    "unit_price_rub": "45.0",
+    "amount_rub": "26.73",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_4:edge:1"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.17625",
+    "unit_price_rub": "45.0",
+    "amount_rub": "7.93",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_4:edge:2"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.594",
+    "unit_price_rub": "45.0",
+    "amount_rub": "26.73",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L3.drawer_front_4:edge:3"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.17625",
+    "unit_price_rub": "45.0",
+    "amount_rub": "7.93",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L4.door_1:edge:0"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.4955",
+    "unit_price_rub": "45.0",
+    "amount_rub": "22.30",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L4.door_1:edge:1"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L4.door_1:edge:2"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.4955",
+    "unit_price_rub": "45.0",
+    "amount_rub": "22.30",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L4.door_1:edge:3"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L4.door_2:edge:0"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.4955",
+    "unit_price_rub": "45.0",
+    "amount_rub": "22.30",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L4.door_2:edge:1"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L4.door_2:edge:2"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.4955",
+    "unit_price_rub": "45.0",
+    "amount_rub": "22.30",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "EVO 1*22",
+    "source_refs": [
+     "real.L4.door_2:edge:3"
+    ],
+    "price_item_id": 34,
+    "sku": null,
+    "internal_id": "CAT-00034",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00034",
+    "price_name": "EVO 1*22",
+    "price_category": "Кромка",
+    "brand": "",
+    "confirmation_status": "legacy",
+    "role": "edge",
+    "unit": "м",
+    "quantity": "0.714",
+    "unit_price_rub": "45.0",
+    "amount_rub": "32.13",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.044166+00:00",
+    "quantity_basis": "measured_contour_length",
+    "cost_class": "confirmed"
+   },
+   {
+    "source": "LAMARTY однотон",
+    "source_refs": [
+     "real.T1.side_l",
+     "real.T1.side_r",
+     "real.T1.bottom",
+     "real.T1.top",
+     "real.T1.shelf_1",
+     "real.T1.fridge_top",
+     "real.U1.side_l",
+     "real.U1.side_r",
+     "real.U1.bottom",
+     "real.U1.top",
+     "real.U2.side_l",
+     "real.U2.side_r",
+     "real.U2.bottom",
+     "real.U2.top",
+     "real.U3.side_l",
+     "real.U3.side_r",
+     "real.U3.bottom",
+     "real.U3.top",
+     "real.U3.shelf_1",
+     "real.U3.shelf_2",
+     "real.L1.side_l",
+     "real.L1.side_r",
+     "real.L1.bottom",
+     "real.L1.top",
+     "real.L1.shelf_1",
+     "real.L2.side_l",
+     "real.L2.side_r",
+     "real.L2.bottom",
+     "real.L2.top",
+     "real.L3.side_l",
+     "real.L3.side_r",
+     "real.L3.bottom",
+     "real.L3.top",
+     "real.L3.box_1_l",
+     "real.L3.box_1_r",
+     "real.L3.box_1_bottom",
+     "real.L3.box_1_back",
+     "real.L3.box_2_l",
+     "real.L3.box_2_r",
+     "real.L3.box_2_bottom",
+     "real.L3.box_2_back",
+     "real.L3.box_3_l",
+     "real.L3.box_3_r",
+     "real.L3.box_3_bottom",
+     "real.L3.box_3_back",
+     "real.L3.box_4_l",
+     "real.L3.box_4_r",
+     "real.L3.box_4_bottom",
+     "real.L3.box_4_back",
+     "real.L4.side_l",
+     "real.L4.side_r",
+     "real.L4.bottom",
+     "real.L4.top",
+     "real.L4.shelf_1"
+    ],
+    "price_item_id": 302,
+    "sku": null,
+    "internal_id": "CAT-00302",
+    "manufacturer_sku": null,
+    "supplier_sku": "",
+    "article": "CAT-00302",
+    "price_name": "LAMARTY однотон",
+    "price_category": "ЛДСП",
+    "brand": "LAMARTY",
+    "confirmation_status": "legacy",
+    "role": "ldsp",
+    "unit": "лист",
+    "quantity": "4",
+    "unit_price_rub": "5100.0",
+    "amount_rub": "20400.00",
+    "price_source": "price_catalog",
+    "price_date": null,
+    "price_updated_at": "2026-12-12T10:10:27.045671+00:00",
+    "quantity_basis": "geometric_sheet_nesting",
+    "sheet_format_mm": [
+     2800,
+     2070
+    ],
+    "characteristic_status": "verified",
+    "thickness_assumed_mm": null,
+    "cost_class": "confirmed"
+   }
+  ],
+  "selections": {
+   "ldsp": {
+    "compatibility": "verified",
+    "name": "LAMARTY однотон",
+    "article": "CAT-00302",
+    "unit_price": 5100.0,
+    "unit": "лист"
+   },
+   "edge": {
+    "compatibility": "missing",
+    "name": null,
+    "article": null,
+    "unit_price": null,
+    "unit": null
+   },
+   "facades": {
+    "compatibility": "missing",
+    "name": null,
+    "article": null,
+    "unit_price": null,
+    "unit": null
+   },
+   "hinges": {
+    "compatibility": "missing",
+    "name": null,
+    "article": null,
+    "unit_price": null,
+    "unit": null
+   },
+   "drawers": {
+    "compatibility": "missing",
+    "name": null,
+    "article": null,
+    "unit_price": null,
+    "unit": null
+   },
+   "handles": {
+    "compatibility": "missing",
+    "name": null,
+    "article": null,
+    "unit_price": null,
+    "unit": null
+   }
+  }
+ },
+ "comparison": {
+  "modules": {
+   "model": 8,
+   "source_visible_confirmed_note": "5 подтверждённых менеджером + T1/U3/L4 по полной визуализации"
+  },
+  "panels": {
+   "source_furniture_units": 168.0,
+   "source_body_ge16_units": 122.0,
+   "source_16mm_units": 97.0,
+   "source_19mm_units": 17.0,
+   "model_total": 82,
+   "model_16mm": {
+    "count": 54,
+    "area_m2": 18.8986
+   },
+   "model_19mm": {
+    "count": 12,
+    "area_m2": 2.79
+   }
+  },
+  "hardware": {
+   "source": {
+    "positions": 13,
+    "units": 174.0,
+    "items": [
+     {
+      "name": "80.G12.AL707 (профиль с 1-м закруглением)",
+      "quantity": 3.0,
+      "unit": "шт"
+     },
+     {
+      "name": "Дверная ручка правая",
+      "quantity": 2.0,
+      "unit": "шт"
+     },
+     {
+      "name": "Клипса на цоколь для Опоры мебельной пласмасовой",
+      "quantity": 12.0,
+      "unit": "шт"
+     },
+     {
+      "name": "ножка кухонная",
+      "quantity": 24.0,
+      "unit": "шт"
+     },
+     {
+      "name": "петля накладная",
+      "quantity": 15.0,
+      "unit": "шт"
+     },
+     {
+      "name": "Петля накладная d=35",
+      "quantity": 12.0,
+      "unit": "шт"
+     },
+     {
+      "name": "Подвеска CAMAR на саморезах универсальная 804.16.01.VI.00 белый",
+      "quantity": 12.0,
+      "unit": "шт"
+     },
+     {
+      "name": "Подъемный механизм AVENTOS HK-XS. 20K1501. Силовой механизм",
+      "quantity": 1.0,
+      "unit": "шт"
+     },
+     {
+      "name": "Подъемный механизм AVENTOS HK-XS. 20K4101. Крепление фасада для деревянных фасадов на саморезы",
+      "quantity": 1.0,
+      "unit": "шт"
+     },
+     {
+      "name": "Подъемный механизм AVENTOS HK-XS. 20K5101. Крепление корпуса на саморезы",
+      "quantity": 1.0,
+      "unit": "шт"
+     },
+     {
+      "name": "Розетка 2 (тройная)",
+      "quantity": 3.0,
+      "unit": "шт"
+     },
+     {
+      "name": "Сaмoрeз 3.5 х 15 мм",
+      "quantity": 24.0,
+      "unit": "шт"
+     },
+     {
+      "name": "Саморез 4х16",
+      "quantity": 64.0,
+      "unit": "шт"
+     }
+    ],
+    "source": "PRO100 elements.txt"
+   },
+   "model": [
+    {
+     "name": "Петля FIRMAX накладная с доводчиком",
+     "quantity": 15,
+     "unit": "шт",
+     "source": "elements.txt"
+    },
+    {
+     "name": "Петля FIRMAX накладная d=35 с доводчиком",
+     "quantity": 12,
+     "unit": "шт",
+     "source": "elements.txt"
+    },
+    {
+     "name": "Дверная ручка правая",
+     "quantity": 2,
+     "unit": "шт",
+     "source": "elements.txt"
+    },
+    {
+     "name": "Клипса на цоколь для опоры мебельной пластиковой",
+     "quantity": 12,
+     "unit": "шт",
+     "source": "elements.txt"
+    },
+    {
+     "name": "ножка кухонная",
+     "quantity": 24,
+     "unit": "шт",
+     "source": "elements.txt"
+    },
+    {
+     "name": "Подвеска CAMAR на саморезах универсальная 804.16.01.VI.00 белый",
+     "quantity": 12,
+     "unit": "шт",
+     "source": "elements.txt"
+    },
+    {
+     "name": "Подъемный механизм AVENTOS HK-XS: силовой механизм",
+     "quantity": 1,
+     "unit": "шт",
+     "source": "elements.txt"
+    },
+    {
+     "name": "Подъемный механизм AVENTOS HK-XS: крепление фасада",
+     "quantity": 1,
+     "unit": "шт",
+     "source": "elements.txt"
+    },
+    {
+     "name": "Подъемный механизм AVENTOS HK-XS: крепление корпуса",
+     "quantity": 1,
+     "unit": "шт",
+     "source": "elements.txt"
+    },
+    {
+     "name": "Розетка 2 (тройная)",
+     "quantity": 3,
+     "unit": "шт",
+     "source": "elements.txt"
+    },
+    {
+     "name": "Саморез 3,5×15",
+     "quantity": 24,
+     "unit": "шт",
+     "source": "elements.txt"
+    },
+    {
+     "name": "Саморез 4×16",
+     "quantity": 64,
+     "unit": "шт",
+     "source": "elements.txt"
+    },
+    {
+     "name": "GOLA профиль 80.G12.AL707 (3 м)",
+     "quantity": 3,
+     "unit": "шт",
+     "source": "elements.txt"
+    },
+    {
+     "name": "Ящик FIRMAX с тонкой металлической боковиной",
+     "quantity": 4,
+     "unit": "шт",
+     "source": "offer 29.06"
+    }
+   ]
+  },
+  "cutting": {
+   "model": {
+    "sheet_lines": [
+     {
+      "name": "LAMARTY однотон",
+      "sheets": "4",
+      "unit": "лист",
+      "article": "CAT-00302",
+      "price_item_id": 302
+     }
+    ]
+   },
+   "source_economics_nesting": {
+    "sheets": 8,
+    "by_material": {
+     "ЛДСП": 5,
+     "ХДФ": 2,
+     "МДФ": 1
+    },
+    "sheet_area_m2": 43.988,
+    "used_area_m2": 27.6099,
+    "waste_percent": 37.2,
+    "unplaced": [
+     {
+      "material": "МДФ",
+      "part": "МДФ",
+      "width_mm": 95,
+      "height_mm": 2820
+     }
+    ]
+   }
+  },
+  "cost": {
+   "source_historical": {
+    "cash_rub": 446200,
+    "noncash_rub": 491000,
+    "scope": "без столешницы, мойки, смесителя и техники"
+   },
+   "model_known_purchase": 21489.92,
+   "model_diagnostic_total": 82343.92,
+   "model_client_price": {
+    "available": false,
+    "status": "blocked",
+    "amount_cash": null,
+    "amount_noncash": null,
+    "diagnostic_amount_cash": 82343.92,
+    "diagnostic_amount_noncash": 89578.31,
+    "blocking_reasons": [
+     "закупка неполная или содержит допущения/неподтверждённые количества",
+     "procurement_missing_edge_dimensions_unverified",
+     "procurement_missing_no_exact_price_match",
+     "procurement_missing_no_compatible_tier_material",
+     "procurement_missing_material_identity_missing",
+     "procurement_incomplete",
+     "client_price_not_computed",
+     "spec_not_verified"
+    ],
+    "note": "Не цена клиенту: неполная закупка/допущения; сумма выше — только диагностика."
+   },
+   "model_missing_count": 258,
+   "model_missing_unique_groups": 18,
+   "note": "Историческая стоимость не является целью; сравнение полной цены некорректно, пока текущий прайс не покрывает фасады 19 мм, FIRMAX, кромку LAMARTY и часть фурнитуры."
+  }
+ },
+ "artifacts": {
+  "tree": "temp\\real_kitchen\\reconstruction_v4\\real_kitchen_tree.json",
+  "spec": "temp\\real_kitchen\\reconstruction_v4\\real_kitchen_spec.json",
+  "geometry": "temp\\real_kitchen\\reconstruction_v4\\real_kitchen_geometry.json",
+  "estimate": "temp\\real_kitchen\\reconstruction_v4\\real_kitchen_estimate.json",
+  "summary": "temp\\real_kitchen\\reconstruction_v4\\real_kitchen_summary.json"
+ }
+}

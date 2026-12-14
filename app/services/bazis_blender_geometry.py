@@ -285,6 +285,8 @@ def _material_payload(obj: dict, priced: dict | None) -> dict:
         "article": None,
         "price_item_id": None,
         "material_source": None,
+        "decor_code": None,
+        "thickness_status": None,
     }
     variant = obj.get("variant_material")
     if isinstance(variant, dict) and variant.get("name"):
@@ -293,6 +295,8 @@ def _material_payload(obj: dict, priced: dict | None) -> dict:
             "article": variant.get("article"),
             "price_item_id": variant.get("item_id"),
             "material_source": "variant_construction",
+            "decor_code": variant.get("decor_code"),
+            "thickness_status": variant.get("thickness_status"),
         })
         return payload
     if priced and (
@@ -303,6 +307,8 @@ def _material_payload(obj: dict, priced: dict | None) -> dict:
             "article": priced.get("price_article"),
             "price_item_id": priced.get("price_item_id"),
             "material_source": priced.get("material_source"),
+            "decor_code": priced.get("decor_code"),
+            "thickness_status": priced.get("thickness_status"),
         })
     return payload
 
@@ -539,6 +545,8 @@ def build_blender_geometry(
             "transform": transform,
             "material": material,
             "edges": edge_material_rows,
+            "decorative_context": bool(obj.get("decorative_context")),
+            "context_note": obj.get("context_note"),
             "color_rgb": _color(str(material.get("price_material")
                                     or material.get("cad_material") or "")),
         }

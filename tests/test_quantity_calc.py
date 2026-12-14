@@ -219,7 +219,7 @@ def test_evosoft_film_facade_is_recognized():
 def test_edge_norms_hybrid(monkeypatch):
     """Гибрид кромки: геометрия, но не ниже нормы на тип.
 
-    Норма выведена из расчётов Olga_project: шкаф для бумаг 5 шт —
+    Норма выведена из расчётов проектов дизайнера: шкаф для бумаг 5 шт —
     350 м 0,8 и 200 м 0,4 (70 и 40 м на корпус).
     """
     from app.services import quantity_calc as qc

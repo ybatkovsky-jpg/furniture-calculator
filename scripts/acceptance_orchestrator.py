@@ -12,8 +12,8 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = Path(r"C:\Users\Public\FurnitureCalculator\REAL-KITCHEN-02")
-GATEWAY = Path(r"C:\Users\Public\BazisGateway")
+BASE = Path(os.environ.get("BAZIS_ACCEPTANCE_DIR", r"C:\Users\Public\FurnitureCalculator\REAL-KITCHEN-02")).resolve()
+GATEWAY = Path(os.environ.get("BAZIS_GATEWAY_ROOT", r"C:\Users\Public\BazisGateway")).resolve()
 LIBRARY_ROOT = Path(os.environ.get("BAZIS_LIBRARY_ROOT", r"D:\BazisMebel"))
 INDEX = ROOT / "docs" / "bazis" / "B3D_INDEX.csv"
 if str(ROOT) not in sys.path:
@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
 from scripts.bazis_module_selector import PREFIX, SelectionError, kind, select_module  # noqa: E402
 from app.services.bazis_tree_import import tree_to_spec  # noqa: E402
 
-CONFIRMED = BASE / "experiment" / "CONFIRMED_STRUCTURE.json"
+CONFIRMED = Path(os.environ.get("BAZIS_CONFIRMED_STRUCTURE", str(BASE / "experiment" / "CONFIRMED_STRUCTURE.json"))).resolve()
 
 
 def _write_json(path: Path, data: dict) -> None:

@@ -18,8 +18,8 @@ def test_bom_parts_and_sizes():
     by_part = {line.part: line for line in bom.lines}
 
     assert by_part["Боковина"].quantity == 2
-    assert (by_part["Боковина"].width_mm, by_part["Боковина"].height_mm) == (564, 824)
-    assert by_part["Дно"].width_mm == 604
+    assert (by_part["Боковина"].width_mm, by_part["Боковина"].height_mm) == (560, 820)
+    assert by_part["Дно"].width_mm == 600
     assert by_part["Полка"].quantity == 1
     assert by_part["Задняя стенка"].material == "ХДФ"
     assert (by_part["Задняя стенка"].width_mm, by_part["Задняя стенка"].height_mm) == (600, 820)

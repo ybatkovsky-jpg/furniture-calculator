@@ -55,6 +55,31 @@ class Part:
     decor: str = ""
     # CORE-02: конкретный формат листа (например, "2750x1830").
     sheet_format: str = ""
+    # BAZ-06: готовый размер, заготовка, припуск и пропил — разные величины.
+    # Припуск по умолчанию 0: неподтверждённые производственные припуски
+    # не устанавливаются. `width_mm`/`height_mm` — размер заготовки (cutting).
+    finished_width_mm: int = 0
+    finished_height_mm: int = 0
+    cutting_width_mm: int = 0
+    cutting_height_mm: int = 0
+    allowance_mm: float = 0.0
+    kerf_mm: float = SAW_KERF_MM
+
+    def __post_init__(self) -> None:
+        if not self.finished_width_mm:
+            self.finished_width_mm = int(self.width_mm)
+        if not self.finished_height_mm:
+            self.finished_height_mm = int(self.height_mm)
+        if not self.cutting_width_mm:
+            self.cutting_width_mm = round(
+                self.finished_width_mm + self.allowance_mm
+            )
+        if not self.cutting_height_mm:
+            self.cutting_height_mm = round(
+                self.finished_height_mm + self.allowance_mm
+            )
+        self.width_mm = self.cutting_width_mm
+        self.height_mm = self.cutting_height_mm
 
     def as_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -161,9 +186,9 @@ def build_module_parts(
     if width <= 0 or height <= 0 or depth < 0:
         return []
 
-    w = width + SAW_KERF_MM
-    d = depth + SAW_KERF_MM if depth else 0
-    h = height + SAW_KERF_MM
+    w = width
+    d = depth if depth else 0
+    h = height
     parts: list[Part] = []
 
     # Стол/стойка: только столешница и боковины, без дна/полок/стенки.

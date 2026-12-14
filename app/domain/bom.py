@@ -31,6 +31,29 @@ class BOMLine:
     thickness_mm: float = LDSP_THICKNESS_MM
     source: str = "carcass"
     edge_m: float = 0.0
+    # BAZ-06: готовый размер и заготовка разделены; припуск по умолчанию 0.
+    finished_width_mm: int = 0
+    finished_height_mm: int = 0
+    cutting_width_mm: int = 0
+    cutting_height_mm: int = 0
+    allowance_mm: float = 0.0
+    kerf_mm: float = SAW_KERF_MM
+
+    def __post_init__(self) -> None:
+        if not self.finished_width_mm:
+            self.finished_width_mm = int(self.width_mm)
+        if not self.finished_height_mm:
+            self.finished_height_mm = int(self.height_mm)
+        if not self.cutting_width_mm:
+            self.cutting_width_mm = round(
+                self.finished_width_mm + self.allowance_mm
+            )
+        if not self.cutting_height_mm:
+            self.cutting_height_mm = round(
+                self.finished_height_mm + self.allowance_mm
+            )
+        self.width_mm = self.cutting_width_mm
+        self.height_mm = self.cutting_height_mm
 
 
 @dataclass
@@ -78,16 +101,16 @@ def build_module_bom(module: dict, module_id: str | None = None) -> ModuleBOM:
     back_inset = construction.get("back_mode") == "inset"
 
     if construction:
-        w = width - 2 * body_t if between_sides else width + SAW_KERF_MM
+        w = width - 2 * body_t if between_sides else width
         d = depth
         h = height
         shelf_w = max(1, int(w - 2)) if between_sides else w
         shelf_d = max(1, d - shelf_offset)
     else:
-        # Прежняя конструкция: габариты с пропилом.
-        w = width + SAW_KERF_MM
-        d = depth + SAW_KERF_MM
-        h = height + SAW_KERF_MM
+        # BAZ-06: без «габаритов с пропилом» — пропил живёт в раскрое.
+        w = width
+        d = depth
+        h = height
         shelf_w = w
         shelf_d = d
 

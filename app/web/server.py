@@ -72,6 +72,7 @@ from app.services.order_store import (
     save_order,
 )
 from app.services.price_book import load_price_book_sync, load_price_catalog_sync
+from app.services.pricing_policy import load_default_policy_sync
 from app.services.project_status_store import (
     PROJECT_STATUSES,
     get_project_status,
@@ -1064,6 +1065,7 @@ async def _analyze_image_path(
         [],
         zone_type=zone_type,
         price_book=load_price_book_sync(DB_PATH),
+        settings=load_default_policy_sync(),
     )
     quote = quote_from_result(result, reason="web", price_catalog=_price_catalog_snapshot())
     quote_id = uuid.uuid4().hex
@@ -1244,6 +1246,7 @@ async def approve_quote(
             approved_by=approved_by,
             options=payload.get("options"),
             discount=payload.get("discount") or 0,
+            policy=load_default_policy_sync(),
         )
     except ApprovalError as exc:
         return JSONResponse(exc.as_dict(), status_code=exc.status_code)
@@ -1627,6 +1630,7 @@ async def recalc(quote_id: str, request: Request, payload: dict = Body(default={
     result = calculate_full_cost(
         modules, materials, hardware, [], zone_type=data.get("zone"),
         price_book=load_price_book_sync(DB_PATH),
+        settings=load_default_policy_sync(),
     )
     breakdown = result.cost_breakdown
 
@@ -2285,6 +2289,7 @@ def _calculate_web_order(payload: dict[str, Any]):
         pickup=bool(payload.get("pickup")),
         delivery_override=payload.get("delivery_override"),
         measurement_fee=float(payload.get("measurement") or 2500),
+        policy=load_default_policy_sync(),
     )
 
 

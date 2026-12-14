@@ -170,12 +170,13 @@ def required_hinges(door_height_mm: float) -> int:
 
 
 def check_hinges(
-    *, doors: int, hinge_count: int, door_height_mm: float, door_weight_kg: float
+    *, doors: int, hinge_count: int, door_height_mm: float, door_weight_kg: float,
+    required_per_door: int | None = None,
 ) -> list[CompatibilityIssue]:
     issues: list[CompatibilityIssue] = []
     if doors <= 0:
         return issues
-    need = required_hinges(door_height_mm)
+    need = required_per_door or required_hinges(door_height_mm)
     need_total = need * doors
     if hinge_count < need_total:
         issues.append(

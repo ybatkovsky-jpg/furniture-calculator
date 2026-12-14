@@ -253,6 +253,7 @@ def build_variants(
     discount_percent: float = 0.0,
     catalog: dict[str, list[dict]] | None = None,
     price_book: dict[str, float] | None = None,
+    policy: Any | None = None,
 ) -> list[Variant]:
     """Посчитать варианты КП по одному и тому же составу.
 
@@ -287,6 +288,7 @@ def build_variants(
             zone_type=zone_type,
             options=options or None,
             price_book=price_book,
+            settings=policy,
         )
         breakdown = result.cost_breakdown
         cash = float(breakdown.final_cash)

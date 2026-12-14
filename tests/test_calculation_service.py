@@ -111,8 +111,8 @@ def test_recalculate_is_full_and_persisted():
         result = await service.recalculate(calculation, reason="initial")
 
         # Все 10 компонентов на месте: скидка больше не увидит «дыру».
-        # 28 521,5: фасады ящиков теперь входят в площадь фасадов (P1.7).
-        assert result.cost_breakdown.cost_price == 28521.5
+        # 28 504,0: точные размеры деталей (BAZ-06), без припуска +4 мм.
+        assert result.cost_breakdown.cost_price == 28504.0
         assert calculation.cost_price == result.cost_breakdown.cost_price
         assert calculation.final_price_cash == result.total_cash
         assert calculation.final_price_noncash == result.total_noncash

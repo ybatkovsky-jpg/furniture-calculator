@@ -73,6 +73,20 @@ HINGED_MODULE_TYPES = {
 
 # Толщина реза пилы (мм) — добавляется к каждому размеру детали
 SAW_KERF_MM = 4
+# Если глубина не прочитана (0), для оценки площади берётся типовая глубина
+# и это явно попадает в warnings. Это не производственный припуск.
+FALLBACK_DEPTH_MM = {
+    "lower_base": 560,
+    "upper_base": 320,
+    "penal": 560,
+    "wardrobe": 600,
+    "table": 600,
+    "desk": 600,
+    "counter": 600,
+    "shelf_unit": 400,
+    "corner": 560,
+    "column": 500,
+}
 
 # Коэффициенты запаса на раскрой
 WASTE_FACTOR_PLAIN   = 1.30   # однотонный ЛДСП (запас 30%)
@@ -473,10 +487,16 @@ def calculate_quantities(
                 "Глубина модуля не может быть отрицательной: "
                 f"тип {module.type!r}, Г = {module.depth} мм"
             )
-        # Размеры в мм (с припуском на пропил)
-        w_mm = module.width + SAW_KERF_MM
-        d_mm = module.depth + SAW_KERF_MM
-        h_mm = module.height + SAW_KERF_MM
+        # Размеры в мм. Пропил учитывается в раскрое (nesting), а не в детали.
+        w_mm = module.width
+        d_mm = module.depth
+        if d_mm == 0:
+            d_mm = FALLBACK_DEPTH_MM.get(module.type, 560)
+            q.warnings.append(
+                f"Глубина модуля не прочитана: для оценки принята {d_mm} мм "
+                f"(тип {module.type!r}) — проверьте"
+            )
+        h_mm = module.height
         w_m = w_mm / 1000
         d_m = d_mm / 1000
         h_m = h_mm / 1000

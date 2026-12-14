@@ -157,17 +157,17 @@ def test_empty_modules_zero_quantities():
 def test_kitchen_single_lower_core():
     """Один нижний модуль 600×560×820, EGGER U702 однотон, авто off.
 
-    ЛДСП: боковины 2×0.564×0.824 + дно/крыша 2×0.604×0.564 + полка 0.604×0.564
-         = 1.95144 м²; ХДФ 0.6×0.82=0.492; кромка всего периметра ×1.3.
+    ЛДСП: боковины 2×0.560×0.820 + дно/крыша 2×0.600×0.560 + полка 0.600×0.560
+         = 1.9264 м²; ХДФ 0.6×0.82=0.492; кромка всего периметра ×1.3.
     """
     q = _calc([_mk("lower_base", 600)], ["EGGER U702 ST9"], zone_type="kitchen")
     assert q.ldsp_brand == "EGGER"
-    assert q.ldsp_area_m2 == pytest.approx(1.95144, abs=1e-4)
-    assert q.ldsp_sheets == math.ceil(1.95144 * 1.30 / EGGER_SHEET_M2) == 1
+    assert q.ldsp_area_m2 == pytest.approx(1.9264, abs=1e-4)
+    assert q.ldsp_sheets == math.ceil(1.9264 * 1.30 / EGGER_SHEET_M2) == 1
     # ХДФ: ceil(0.492*1.3/3.416)=1 (мин. 1 лист)
     assert q.hdf_sheets == 1
-    # Кромка: visible 4.498 → 5; 04 = 20.02 − 4.498 → 16 (смотри probe)
-    assert q.edge_visible_m == pytest.approx(4.498, abs=1e-3)
+    # Кромка: visible 4.472 → 5; 04 = 20.02 − 4.472 → 16 (смотри probe)
+    assert q.edge_visible_m == pytest.approx(4.472, abs=1e-3)
     assert q.edge_08_m == 5 and q.edge_04_m == 16
     # Модуль без фасадов → петель/ручек нет
     assert q.hinges_count == 0 and q.handles_count == 0
@@ -186,10 +186,10 @@ def test_kitchen_single_lower_core():
 def test_drawer_only_module_has_no_default_shelf():
     """P2-10: ящичный корпус не оплачивает полку, которой в нём нет.
 
-    Без полки: боковины 2×0.564×0.824 + дно/крыша 2×0.604×0.564 = 1.610784 м².
+    Без полки: боковины 2×0.564×0.824 + дно/крыша 2×0.604×0.564 = 1.5904 м².
     """
     q = _calc([_mk("lower_base", 600, dr=3)], ["EGGER U702"], zone_type="kitchen")
-    assert q.ldsp_area_m2 == pytest.approx(1.610784, abs=1e-4)
+    assert q.ldsp_area_m2 == pytest.approx(1.5904, abs=1e-4)
 
 
 def test_emdiwey_alias_is_recognized():
@@ -277,14 +277,14 @@ def test_default_sheet_when_brand_unknown():
     """Без бренда в материалах — лист default 2800×2070 (5.796 м²)."""
     q = _calc([_mk("lower_base", 600)], [], zone_type="kitchen")
     assert q.ldsp_brand == ""
-    assert q.ldsp_sheets == math.ceil(1.95144 * 1.3 / DEFAULT_SHEET_M2) == 1
+    assert q.ldsp_sheets == math.ceil(1.9264 * 1.3 / DEFAULT_SHEET_M2) == 1
 
 
 def test_texture_material_label_and_waste():
     """Древесный декор → 'текстура'; запас тот же 1.30 (лист всё равно 1)."""
     q = _calc([_mk("lower_base", 600)], ["EGGER H3146 ST19 Дуб Лоренцо"], zone_type="kitchen")
     assert q.ldsp_material == "текстура"
-    assert q.ldsp_area_m2 == pytest.approx(1.95144)
+    assert q.ldsp_area_m2 == pytest.approx(1.9264)
     assert q.ldsp_sheets == 1
 
 
@@ -327,7 +327,7 @@ def test_penal_appliance_no_hinges():
 def test_unknown_facade_not_added_to_ldsp():
     """P1-17: facade_type=unknown не добавляется в ЛДСП (раньше +15%)."""
     q = _calc([_mk("lower_base", 600, fc=1)], ["EGGER U702"], zone_type="kitchen")
-    assert q.ldsp_area_m2 == pytest.approx(1.95144, abs=1e-4)
+    assert q.ldsp_area_m2 == pytest.approx(1.9264, abs=1e-4)
     assert q.facades_area_m2 > 0
     assert any("Тип фасада не выбран" in w for w in q.warnings)
 
@@ -414,8 +414,8 @@ def test_quantity_multiplier_scales_quantities():
     """q=3: площади/петли/опоры ×3; столешница учитывает 3 модуля (1.8+0.05×2)×1.1."""
     q = _calc([_mk("lower_base", 600, q=3)], ["EGGER U702"], zone_type="kitchen")
     # Подтверждено собственником: общих боковин нет, каждый корпус ×3.
-    assert q.ldsp_area_m2 == pytest.approx(3 * 1.95144, abs=1e-4)
-    assert q.ldsp_sheets == math.ceil(3 * 1.95144 * 1.3 / EGGER_SHEET_M2) == 2
+    assert q.ldsp_area_m2 == pytest.approx(3 * 1.9264, abs=1e-4)
+    assert q.ldsp_sheets == math.ceil(3 * 1.9264 * 1.3 / EGGER_SHEET_M2) == 2
     assert q.adjustable_feet == 12
     assert q.countertop_length_m == pytest.approx((1.8 + 2 * 0.05) * 1.1, abs=1e-4)
     assert q.gola_horizontal_m == 0  # P1-02: GOLA не добавляется автоматически
@@ -429,19 +429,19 @@ def test_each_carcass_has_own_sidewalls():
     """
     q = _calc([_mk("lower_base", 600) for _ in range(4)], ["EGGER U702"],
               zone_type="kitchen")
-    assert q.ldsp_area_m2 == pytest.approx(4 * 1.95144, abs=1e-4)
-    # листы: ceil(7.80576×1.3/5.0325)=3 (было 2 из-за «экономии»)
-    assert q.ldsp_sheets == 3
+    assert q.ldsp_area_m2 == pytest.approx(4 * 1.9264, abs=1e-4)
+    # листы: ceil(7.7056×1.3/5.0325)=2 (точные размеры без +4)
+    assert q.ldsp_sheets == 2
 
 
 def test_different_depths_are_summed_without_savings():
     """Модули разной глубины суммируются без «экономии» на боковинах.
 
-    Площади: 600×560: 1.95144 м²; 600×500: sides 2×0.504×0.824 + дно/крыша
-    2×0.604×0.504 + полка 0.604×0.504 = 1.74384 м²."""
+    Площади: 600×560: 1.9264 м²; 600×500: sides 2×0.504×0.824 + дно/крыша
+    2×0.604×0.504 + полка 0.604×0.504 = 1.72 м²."""
     mods = [_mk("lower_base", 600, d=560), _mk("lower_base", 600, d=500)]
     q = _calc(mods, ["EGGER U702"], zone_type="kitchen")
-    assert q.ldsp_area_m2 == pytest.approx(1.95144 + 1.74384, abs=1e-4)
+    assert q.ldsp_area_m2 == pytest.approx(1.9264 + 1.72, abs=1e-4)
 
 
 # ════════════════════════════════════════════════════════════════════

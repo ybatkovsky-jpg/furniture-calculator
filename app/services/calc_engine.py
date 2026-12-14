@@ -390,7 +390,9 @@ def calculate_full_cost(
     # Этап 4: конструктивная полнота (петли/ручки/ящики/стенка) и раскрой.
     from app.services.completeness import check_modules
 
-    result.completeness = check_modules(modules, selected_hardware or {})
+    hardware_for_check = dict(selected_hardware or {})
+    hardware_for_check.setdefault("hinge_count", int(quantities.hinges_count or 0))
+    result.completeness = check_modules(modules, hardware_for_check)
     for issue in result.completeness.get("issues", []):
         if issue.get("severity") != "blocking":
             continue

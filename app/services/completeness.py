@@ -17,6 +17,7 @@ from app.services.compatibility import (
     check_hinges,
     check_led,
 )
+from app.services.hardware_calc import hinges_per_door
 
 KNOWN_TYPES = {
     "lower_base",
@@ -157,17 +158,26 @@ def check_modules(
             )
 
         if doors > 0 and hinges_selected:
+            hinge_config = hardware.get("hinges") or {}
+            brand = str(
+                hinge_config.get("brand") if isinstance(hinge_config, dict) else ""
+            )
+            need_per_door = hinges_per_door(height, brand.upper() or "FIRMAX")
             hinge_count = int(hardware.get("hinge_count") or 0)
-            if hinge_count:
-                issues.extend(
-                    CompletenessIssue(issue.code, issue.severity, issue.message, index)
-                    for issue in check_hinges(
-                        doors=doors,
-                        hinge_count=hinge_count,
-                        door_height_mm=height,
-                        door_weight_kg=float(module.get("door_weight_kg") or 0),
-                    )
+            if not hinge_count:
+                # FIN-09: если количество не передано, проверяем минимум по
+                # высоте фасада, а не молча пропускаем совместимость.
+                hinge_count = need_per_door * doors
+            issues.extend(
+                CompletenessIssue(issue.code, issue.severity, issue.message, index)
+                for issue in check_hinges(
+                    doors=doors,
+                    hinge_count=hinge_count,
+                    door_height_mm=height,
+                    door_weight_kg=float(module.get("door_weight_kg") or 0),
+                    required_per_door=need_per_door,
                 )
+            )
         if drawers > 0 and drawers_selected:
             series = hardware.get("drawers") or {}
             if isinstance(series, list):
@@ -181,6 +191,16 @@ def check_modules(
                         load_kg=float(series.get("load_kg") or 0),
                         series_max_width_mm=float(series["max_width_mm"]),
                         series_max_load_kg=float(series["max_load_kg"]),
+                    )
+                )
+            else:
+                issues.append(
+                    CompletenessIssue(
+                        "drawer_series_data_missing",
+                        "needs_confirmation",
+                        "паспортная ширина/нагрузка системы ящиков не заданы — "
+                        "совместимость нельзя подтвердить",
+                        index,
                     )
                 )
 

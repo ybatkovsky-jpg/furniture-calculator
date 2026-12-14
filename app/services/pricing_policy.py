@@ -168,3 +168,38 @@ async def load_default_policy(session: AsyncSession) -> PricingPolicy:
     if row is None:
         return PricingPolicy.from_config()
     return PricingPolicy.from_calc_settings(row)
+
+
+def load_default_policy_sync() -> PricingPolicy:
+    """Синхронный аналог для Web/КП: единая политика из БД (FIN-08).
+
+    Если БД недоступна или профиля нет — fallback на config, но не третья
+    копия коэффициентов.
+    """
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import Session
+
+    from app.db.urls import sync_database_url
+    from app.models.settings import CalcSettings
+
+    try:
+        engine = create_engine(sync_database_url(settings.database_url), future=True)
+        with Session(engine) as session:
+            row = session.scalar(
+                select(CalcSettings)
+                .where(CalcSettings.is_active == 1)
+                .order_by(CalcSettings.is_default.desc(), CalcSettings.id)
+                .limit(1)
+            )
+        return (
+            PricingPolicy.from_calc_settings(row)
+            if row is not None
+            else PricingPolicy.from_config()
+        )
+    except Exception:
+        import logging
+
+        logging.getLogger(__name__).warning(
+            "Не удалось загрузить политику из БД, использован config", exc_info=True
+        )
+        return PricingPolicy.from_config()

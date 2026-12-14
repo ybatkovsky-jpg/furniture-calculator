@@ -92,6 +92,7 @@ def build_approval(
     discount: Any = 0,
     catalog: dict[str, list[dict]] | None = None,
     price_book: dict[str, float] | None = None,
+    policy: Any | None = None,
 ) -> dict[str, Any]:
     """Проверить смету и зафиксировать утверждение вместе с вариантами КП."""
     modules = data.get("modules") or []
@@ -117,6 +118,7 @@ def build_approval(
         discount_percent=normalized_discount,
         catalog=catalog,
         price_book=price_book,
+        policy=policy,
     )
     if not variants:
         raise ApprovalError(

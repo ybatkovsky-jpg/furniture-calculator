@@ -70,7 +70,9 @@ Blender).
 - строки содержат реальные `price_item_id`, `sku`, `internal_id`,
   `article`, имя позиции, `price_source`, `price_date`,
   `price_updated_at`, `confirmation_status`; `price_version` — SHA-256
-  снимка каталога;
+  снимка каталога. В рабочем прайсе `price_source`/`price_date` в основном
+  пусты, `updated_at` заполнен — он и сохраняется как версия обновления
+  позиции; отсутствующие даты не выдумываются;
 - фасад 16 мм не получает цену фасада 18 мм: в кухне «Премиум»/«VIP»
   15 фасадов остаются `material_incompatible`;
 - кромка 43 мм не заменяется 19-мм: 4 кромки `K04x43` остаются

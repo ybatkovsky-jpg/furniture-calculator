@@ -191,6 +191,13 @@ class CatalogEntry:
     manufacturer_sku: str
     confirmation_status: str
     metadata: dict[str, Any] = field(default_factory=dict)
+    price_source: str = ""
+    price_date: str = ""
+    updated_at: str = ""
+    unit_conversion: float | None = None
+    purchase_unit: str = ""
+    calculation_unit: str = ""
+    supplier_sku: str = ""
 
     @property
     def text(self) -> str:
@@ -235,6 +242,13 @@ class CatalogEntry:
             "article": self.article,
             "article_status": self.article_status,
             "confirmation_status": self.confirmation_status,
+            "price_source": self.price_source,
+            "price_date": self.price_date,
+            "updated_at": self.updated_at,
+            "unit_conversion": self.unit_conversion,
+            "purchase_unit": self.purchase_unit,
+            "calculation_unit": self.calculation_unit,
+            "supplier_sku": self.supplier_sku,
         }
 
 
@@ -289,6 +303,13 @@ def _make_entry(row: Any, role: str) -> CatalogEntry:
         manufacturer_sku=str(_field(row, "manufacturer_sku", "") or ""),
         confirmation_status=str(_field(row, "confirmation_status", "") or ""),
         metadata=metadata,
+        price_source=str(_field(row, "price_source", "") or ""),
+        price_date=str(_field(row, "price_date", "") or ""),
+        updated_at=str(_field(row, "updated_at", "") or ""),
+        unit_conversion=_number(_field(row, "unit_conversion")),
+        purchase_unit=str(_field(row, "purchase_unit", "") or ""),
+        calculation_unit=str(_field(row, "calculation_unit", "") or ""),
+        supplier_sku=str(_field(row, "supplier_sku", "") or ""),
     )
 
 
@@ -320,6 +341,13 @@ def load_catalog(db_path: str | Path | None = None) -> dict[str, list[dict]]:
             "confirmation_status",
             "metadata_json",
             "requires_manual_price",
+            "price_source",
+            "price_date",
+            "updated_at",
+            "unit_conversion",
+            "purchase_unit",
+            "calculation_unit",
+            "supplier_sku",
         ]
         select_columns = base_columns + [c for c in optional if c in columns]
         manual_filter = "and coalesce(requires_manual_price, 0) = 0" if "requires_manual_price" in columns else ""

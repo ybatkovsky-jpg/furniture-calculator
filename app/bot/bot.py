@@ -29,6 +29,7 @@ async def setup_bot_commands():
         ("help", "❓ Помощь"),
         ("price_list", "💰 Список цен"),
         ("reset", "🔄 Сброс состояния"),
+        ("order", "📦 Заказ из изделий"),
     ]
     
     from aiogram.types import BotCommand

@@ -33,6 +33,7 @@ def save_order(
     price_version: str = "",
     policy_version: str = "1.0",
     reason: str = "save",
+    meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Сохранить/обновить заказ и создать версию расчёта."""
     data = _load()
@@ -54,6 +55,7 @@ def save_order(
         "totals": totals,
         "price_version": price_version,
         "policy_version": policy_version,
+        "meta": meta or {},
         "versions": versions + [snapshot],
     }
     _save(data)

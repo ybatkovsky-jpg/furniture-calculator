@@ -49,10 +49,13 @@ from app.services.importing import (
 from app.services.kp_docx import build_kp_docx
 from app.services.kp_pdf import build_kp_pdf
 from app.services.order_calc import (
+    OrderProduct,
     apply_order_totals,
     calculate_order,
     product_from_result,
 )
+from app.services.order_export import kp_markdown, write_excel
+from app.services.order_store import list_versions, load_order, save_order
 from app.services.price_book import load_price_book_sync, load_price_catalog_sync
 from app.services.project_status_store import (
     PROJECT_STATUSES,
@@ -2175,3 +2178,124 @@ document.getElementById('reset').addEventListener('click', () => {
 </html>
 """
 
+
+
+# ── Заказ из нескольких изделий в основной Web-панели ─────────────────
+def _order_products(payload: dict[str, Any]) -> list[OrderProduct]:
+    products = []
+    for index, p in enumerate(payload.get("products") or [], start=1):
+        products.append(OrderProduct(
+            id=str(p.get("id") or f"P{index:02d}"),
+            name=str(p.get("name") or f"Изделие {index}"),
+            room=str(p.get("room") or ""),
+            material_cost=float(p.get("material") or 0),
+            edge_cost=float(p.get("edge") or 0),
+            facade_cost=float(p.get("facade") or 0),
+            hardware_cost=float(p.get("hardware") or 0),
+            countertop_cost=float(p.get("countertop") or 0),
+        ))
+    return products
+
+
+def _calculate_web_order(payload: dict[str, Any]):
+    products = _order_products(payload)
+    return calculate_order(
+        products,
+        trips=int(payload.get("trips") or 1),
+        pickup=bool(payload.get("pickup")),
+        delivery_override=payload.get("delivery_override"),
+        measurement_fee=float(payload.get("measurement") or 2500),
+    )
+
+
+@app.get("/order", response_class=HTMLResponse)
+def order_page() -> str:
+    return ORDER_HTML
+
+
+@app.get("/api/orders")
+def orders_list() -> dict:
+    from app.services.order_store import _load
+    data = _load().get("orders", {})
+    return {"orders": [{"id": k, "products": len(v.get("products", [])),
+                        "versions": len(v.get("versions", []))} for k, v in data.items()]}
+
+
+@app.get("/api/orders/{order_id}")
+def order_get(order_id: str) -> dict:
+    stored = load_order(order_id)
+    if not stored:
+        raise HTTPException(404, "Заказ не найден")
+    calc = _calculate_web_order(stored.get("meta", {}).get("payload", {"products": stored["products"]}))
+    return {"stored": stored, "totals": calc.as_dict(), "versions": list_versions(order_id)}
+
+
+@app.post("/api/orders/{order_id}")
+def order_save(order_id: str, payload: dict) -> dict:
+    if not payload.get("products"):
+        raise HTTPException(400, "В заказе нет изделий")
+    calc = _calculate_web_order(payload)
+    saved = save_order(
+        order_id, payload.get("products", []), totals=calc.as_dict(),
+        price_version=str(payload.get("price_version") or "current"),
+        policy_version=str(getattr(settings, "policy_version", "1.0") or "1.0"),
+        reason=str(payload.get("reason") or "web-order"),
+        meta={"payload": payload, "customer": payload.get("customer", {}),
+              "property": payload.get("property", {}), "rooms": payload.get("rooms", [])},
+    )
+    return {"saved": saved, "totals": calc.as_dict()}
+
+
+@app.get("/api/orders/{order_id}/versions")
+def order_versions(order_id: str) -> dict:
+    return {"versions": list_versions(order_id)}
+
+
+@app.get("/api/orders/{order_id}/kp")
+def order_kp(order_id: str) -> dict:
+    stored = load_order(order_id)
+    if not stored:
+        raise HTTPException(404, "Заказ не найден")
+    calc = _calculate_web_order(stored["meta"]["payload"])
+    return {"markdown": kp_markdown(calc)}
+
+
+@app.get("/api/orders/{order_id}/excel")
+def order_excel(order_id: str):
+    stored = load_order(order_id)
+    if not stored:
+        raise HTTPException(404, "Заказ не найден")
+    calc = _calculate_web_order(stored["meta"]["payload"])
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    path = write_excel(calc, OUT_DIR / f"order_{order_id}.xlsx")
+    return FileResponse(path, filename=f"order_{order_id}.xlsx")
+
+
+ORDER_HTML = """<!doctype html><html lang=ru><meta charset=utf-8>
+<title>Заказ — ПРО МЕБЕЛЬ</title>
+<style>body{font-family:Arial;margin:24px;max-width:1100px}input{width:100px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:5px}button{margin:3px}</style>
+<h2>Заказ из нескольких изделий</h2>
+<p><input id=oid placeholder="ID заказа" style="width:180px"> <input id=customer placeholder="Клиент"> <input id=property placeholder="Объект">
+<button onclick=save()>Сохранить заказ</button> <button onclick=loadOrders()>Мои заказы</button></p>
+<table><thead><tr><th>Название</th><th>Помещение</th><th>Материалы</th><th>Кромка</th><th>Фасад</th><th>Фурнитура</th><th>Столешница</th><th></th></tr></thead><tbody id=rows></tbody></table>
+<p><button onclick=add()>Добавить изделие</button>
+Рейсы <input id=trips type=number value=1> <label><input id=pickup type=checkbox> самовывоз</label>
+Доставка override <input id=delivery type=number></p>
+<pre id=out></pre><script>
+let P=[];
+function draw(){const b=document.querySelector('#rows');b.innerHTML='';P.forEach((p,i)=>{let tr=document.createElement('tr');
+tr.innerHTML=`<td><input id=n${i} value="${p.name||''}"></td><td><input id=r${i} value="${p.room||''}"></td>
+<td><input id=m${i} type=number value="${p.material||0}"></td><td><input id=e${i} type=number value="${p.edge||0}"></td>
+<td><input id=f${i} type=number value="${p.facade||0}"></td><td><input id=h${i} type=number value="${p.hardware||0}"></td>
+<td><input id=c${i} type=number value="${p.countertop||0}"></td><td><button onclick="del(${i})">×</button></td>`;b.appendChild(tr)})}
+function add(){P.push({name:'Тумба',room:'Кухня',material:0,edge:0,facade:0,hardware:0,countertop:0});draw()}
+function del(i){P.splice(i,1);draw()}
+function read(){P.forEach((p,i)=>{p.name=document.querySelector('#n'+i).value;p.room=document.querySelector('#r'+i).value;
+for(const [k,x] of [['material','m'],['edge','e'],['facade','f'],['hardware','h'],['countertop','c']])p[k]=Number(document.querySelector('#'+x+i).value||0)});
+return {products:P,customer:document.querySelector('#customer').value,property:document.querySelector('#property').value,
+trips:Number(document.querySelector('#trips').value||1),pickup:document.querySelector('#pickup').checked,
+delivery_override:document.querySelector('#delivery').value?Number(document.querySelector('#delivery').value):null}}
+async function save(){const id=document.querySelector('#oid').value||('order-'+Date.now());const r=await fetch('/api/orders/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(read())});document.querySelector('#out').textContent=JSON.stringify(await r.json(),null,2)}
+async function loadOrders(){const r=await fetch('/api/orders');document.querySelector('#out').textContent=JSON.stringify(await r.json(),null,2)}
+add();draw();
+</script></html>"""

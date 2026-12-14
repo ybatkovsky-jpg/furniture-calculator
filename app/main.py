@@ -19,6 +19,7 @@ from app.bot.handlers import (
     manual_input_router,
     materials_router,
     nav_router,
+    order_router,
     price_router,
     project_router,
     start_router,
@@ -84,6 +85,7 @@ async def main():
     dp.include_router(excel_router)
     dp.include_router(kp_router)
     dp.include_router(nav_router)
+    dp.include_router(order_router)
     logger.info("✓ Handlers подключены")
 
     # 3. Устанавливаем команды бота

@@ -1,0 +1,54 @@
+"""Заказной сценарий в основной Web-панели."""
+
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+from openpyxl import load_workbook
+
+from app.web.server import app
+
+
+def _payload() -> dict:
+    return {
+        "customer": {"id": "C1", "name": "Клиент"},
+        "property": {"id": "P1", "address": "Объект"},
+        "rooms": [{"id": "R1", "name": "Кухня"}],
+        "products": [
+            {"id": "P01", "name": "Тумба", "room": "Кухня", "material": 6650,
+             "edge": 519, "facade": 5130, "hardware": 1604, "countertop": 1105},
+            {"id": "P02", "name": "Шкаф", "room": "Спальня", "material": 6650,
+             "edge": 519, "facade": 5130, "hardware": 1604, "countertop": 1105},
+        ],
+        "trips": 1,
+    }
+
+
+def test_main_web_order_save_reopen_versions_excel(tmp_path: Path) -> None:
+    client = TestClient(app)
+    oid = "itg-order-1"
+    saved = client.post(f"/api/orders/{oid}", json=_payload())
+    assert saved.status_code == 200, saved.text
+    totals = saved.json()["totals"]
+    assert totals["products"][0]["name"] == "Тумба"
+    reopened = client.get(f"/api/orders/{oid}")
+    assert reopened.status_code == 200
+    assert reopened.json()["totals"]["final_cash"] == totals["final_cash"]
+    versions = client.get(f"/api/orders/{oid}/versions").json()["versions"]
+    assert versions and versions[-1]["policy_version"]
+    kp = client.get(f"/api/orders/{oid}/kp")
+    assert kp.status_code == 200 and "ИТОГО" in kp.json()["markdown"]
+    excel = client.get(f"/api/orders/{oid}/excel")
+    assert excel.status_code == 200
+    path = tmp_path / "order.xlsx"
+    path.write_bytes(excel.content)
+    wb = load_workbook(path, data_only=True)
+    assert wb.active.title == "Заказ"
+
+
+def test_main_web_orders_isolated() -> None:
+    client = TestClient(app)
+    client.post("/api/orders/iso-A", json=_payload())
+    payload = _payload(); payload["products"] = payload["products"][:1]
+    client.post("/api/orders/iso-B", json=payload)
+    assert len(client.get("/api/orders/iso-A").json()["totals"]["products"]) == 2
+    assert len(client.get("/api/orders/iso-B").json()["totals"]["products"]) == 1

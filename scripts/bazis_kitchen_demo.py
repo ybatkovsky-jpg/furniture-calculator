@@ -119,7 +119,13 @@ def hardware_from_modules() -> tuple[dict[str, int], dict[str, dict[str, int]]]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--tree", default="")
+    parser.add_argument("--database", type=Path, required=True,
+                        help="Изолированная копия прайса для диагностики")
+    parser.add_argument("--profit-rate", type=float, default=None,
+                        help="Явный альтернативный сценарий, не утверждённая политика")
     args = parser.parse_args()
+    if not args.database.is_file():
+        parser.error("--database: файл копии прайса не найден")
     if args.tree:
         tree = json.loads(Path(args.tree).read_text(encoding="utf-8"))
     else:
@@ -141,7 +147,7 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    db_path = Path(r"D:\БИЗНЕС\ПРО МЕБЕЛЬ\furniture-calculator\data\furniture.db")
+    db_path = args.database.resolve()
     rows = []
     for tier in ("base", "standard", "comfort"):
         row = tier_estimate(
@@ -150,9 +156,9 @@ def main() -> None:
             db_path=db_path,
             hardware_counts=hw,
             job_id="stage4-test-kitchen",
-            # Утверждённая политика собственника 24.11.2026: прибыль 35 %,
-            # монтаж 15 % от конечной цены. Ставки не меняем, применяем их.
-            profit_rate=0.35,
+            # Без явного сценария коэффициенты берутся из текущей конфигурации.
+            # Несовпадение с реестром политики помечается в диагностике.
+            profit_rate=args.profit_rate,
         )
         rows.append(row)
         print(
@@ -172,6 +178,7 @@ def main() -> None:
             "financial": row["financial"],
             "components": row["components"],
             "policy": row["policy"],
+            "diagnostic_only": True,
             "lines_total": row["lines_total"],
             "lines_match_subtotal": row["lines_match_subtotal"],
             "missing": row["missing"],

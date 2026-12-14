@@ -14,12 +14,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE = Path(r"C:\Users\Public\FurnitureCalculator\REAL-KITCHEN-02")
 GATEWAY = Path(r"C:\Users\Public\BazisGateway")
-LIB = {
-    "upper_base": GATEWAY / "output" / "upper_1130_ascii.b3d",
-    "lower_base": GATEWAY / "output" / "module_door.b3d",
-    "tall": GATEWAY / "output" / "module_tall.b3d",
-    "penal": GATEWAY / "output" / "module_tall.b3d",
-}
+LIBRARY_ROOT = Path(os.environ.get("BAZIS_LIBRARY_ROOT", r"D:\BazisMebel"))
+INDEX = ROOT / "docs" / "bazis" / "B3D_INDEX.csv"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from scripts.bazis_module_selector import PREFIX, SelectionError, kind, select_module  # noqa: E402
+
 CONFIRMED = BASE / "experiment" / "CONFIRMED_STRUCTURE.json"
 
 
@@ -117,16 +117,25 @@ def main() -> int:
         structure = _read_json(CONFIRMED)
         modules = []
         x = 0
-        for module in structure["modules"]:
-            path = LIB.get(module.get("type", ""))
-            if not path or not path.exists():
+        selections = []
+        for index, module in enumerate(structure["modules"]):
+            if kind(module.get("type", "")) not in PREFIX:
                 return finish("error", 1, error="unsupported_or_missing_module")
             y = 1500 if module.get("type") == "upper_base" else 0
             try:
                 expected = _expected_dimensions(module)
             except ValueError:
                 return finish("error", 1, error="invalid_confirmed_dimensions")
-            modules.append({"path": str(path), "x": x, "y": y, "z": 0,
+            try:
+                selected = select_module(module, expected, index=INDEX,
+                    manifest=GATEWAY / "reviewed_modules.json",
+                    roots={"library": LIBRARY_ROOT, "gateway": GATEWAY},
+                    staging=GATEWAY / "temp" / "job_inputs" / job / f"module_{index}.b3d")
+            except SelectionError as exc:
+                return finish("error", 1, error=exc.code, module_index=index,
+                              candidates=exc.candidates)
+            selections.append(selected)
+            modules.append({"path": selected["path"], "x": x, "y": y, "z": 0,
                             "expected_mm": expected})
             x += expected["width"]
         if not modules:
@@ -138,6 +147,7 @@ def main() -> int:
         if out.exists() or inbox.exists() or model.exists():
             return finish("error", 1, error="job_artifact_already_exists")
         _write_json(work / "CONFIRMED_STRUCTURE.json", structure)
+        _write_json(work / "SELECTED_MODULES.json", {"job_id": job, "modules": selections})
         payload = {"job_id": job, "operation": "build_tree", "modules": modules,
                    "save_to": str(model), "geometry_contract": 1}
         _write_json(inbox, payload)

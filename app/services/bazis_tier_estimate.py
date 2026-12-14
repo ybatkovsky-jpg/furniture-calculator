@@ -481,11 +481,14 @@ def tier_estimate(
     priced_spec, hardware_items, hardware_assignments = _hardware_spec(
         priced_spec, hardware_counts, selections
     )
+    drawer_entry = selections["drawers"].entry
     procurement = build_procurement(
         priced_spec,
         panel_items + hardware_items,
         [],
-        drawer_candidates=catalog.get("drawers", []),
+        drawer_candidates=(
+            [_catalog_item(drawer_entry, "drawers")] if drawer_entry is not None else []
+        ),
     )
     missing = _merge_missing(procurement.get("missing") or [], material_issues)
     procurement["missing"] = missing

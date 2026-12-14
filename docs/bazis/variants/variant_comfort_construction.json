@@ -1,0 +1,232 @@
+{
+ "schema_version": "bazis-variant-construction-1.0",
+ "tier": "comfort",
+ "facade": {
+  "name": "ФАСАДЫ АКРИЛОВЫЕ 18ММ ГЛЯНЕЦ МЕТАЛЛИК",
+  "article": "CAT-00345",
+  "thickness_mm": 18.0
+ },
+ "ldsp": {
+  "name": "EGGER ЛДСП",
+  "article": "CAT-00001",
+  "thickness_status": "cad_thickness_assumed"
+ },
+ "hinges": {
+  "article": "CAT-00124",
+  "name": "Петля Hettich накладная с доводчиком",
+  "quantity": 24,
+  "source_hinge_leaves": 24,
+  "rule": "<=900мм:2, <=1200мм:3, иначе 4 на створку",
+  "doors": [
+   {
+    "path": "model.1.1.2.1.0.0.1.1",
+    "name": "ШН Дверь лв",
+    "height_mm": 717.0,
+    "hinges_per_door": 2,
+    "hinge_article": "CAT-00124",
+    "hinge_name": "Петля Hettich накладная с доводчиком"
+   },
+   {
+    "path": "model.2.1.4.1.0.0.1.1",
+    "name": "ШН Дверь лв",
+    "height_mm": 537.0,
+    "hinges_per_door": 2,
+    "hinge_article": "CAT-00124",
+    "hinge_name": "Петля Hettich накладная с доводчиком"
+   },
+   {
+    "path": "model.3.1.4.1.0.0.1.1",
+    "name": "ШП Барная",
+    "height_mm": 357.0,
+    "hinges_per_door": 2,
+    "hinge_article": "CAT-00124",
+    "hinge_name": "Петля Hettich накладная с доводчиком"
+   },
+   {
+    "path": "model.3.1.5.1.0.0.1.1",
+    "name": "ШП Барная",
+    "height_mm": 397.0,
+    "hinges_per_door": 2,
+    "hinge_article": "CAT-00124",
+    "hinge_name": "Петля Hettich накладная с доводчиком"
+   },
+   {
+    "path": "model.3.1.6.1.0.0.1.1",
+    "name": "ШП Дверь лв",
+    "height_mm": 717.0,
+    "hinges_per_door": 2,
+    "hinge_article": "CAT-00124",
+    "hinge_name": "Петля Hettich накладная с доводчиком"
+   },
+   {
+    "path": "model.3.1.6.2.0.0.1.1",
+    "name": "ШП Дверь пр",
+    "height_mm": 717.0,
+    "hinges_per_door": 2,
+    "hinge_article": "CAT-00124",
+    "hinge_name": "Петля Hettich накладная с доводчиком"
+   },
+   {
+    "path": "model.4.1.4.1.0.0.1.1",
+    "name": "ШВ Барная",
+    "height_mm": 357.0,
+    "hinges_per_door": 2,
+    "hinge_article": "CAT-00124",
+    "hinge_name": "Петля Hettich накладная с доводчиком"
+   },
+   {
+    "path": "model.4.1.5.1.0.0.1.1",
+    "name": "ШВ Барная",
+    "height_mm": 357.0,
+    "hinges_per_door": 2,
+    "hinge_article": "CAT-00124",
+    "hinge_name": "Петля Hettich накладная с доводчиком"
+   },
+   {
+    "path": "model.4.1.5.2.0.0.1.1",
+    "name": "ШВ Барная",
+    "height_mm": 357.0,
+    "hinges_per_door": 2,
+    "hinge_article": "CAT-00124",
+    "hinge_name": "Петля Hettich накладная с доводчиком"
+   },
+   {
+    "path": "model.5.1.2.1.0.0.0.1.1",
+    "name": "ШВ Дверь лв",
+    "height_mm": 1077.0,
+    "hinges_per_door": 3,
+    "hinge_article": "CAT-00124",
+    "hinge_name": "Петля Hettich накладная с доводчиком"
+   },
+   {
+    "path": "model.5.1.2.1.0.1.1.1",
+    "name": "ШВ Дверь лв",
+    "height_mm": 1077.0,
+    "hinges_per_door": 3,
+    "hinge_article": "CAT-00124",
+    "hinge_name": "Петля Hettich накладная с доводчиком"
+   }
+  ]
+ },
+ "handles": {
+  "article": "CAT-00493",
+  "name": "Ручка торцевая",
+  "quantity": 11
+ },
+ "edges": [
+  {
+   "article": "CAT-00008",
+   "name": "EGGER 0,4*19",
+   "item_id": 8,
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "status": "compatible_article",
+   "length_m": 81.81200012763958,
+   "note": "артикул уровня CAT-00317 несовместим с 19×0.4 мм; выбран совместимый"
+  },
+  {
+   "article": "CAT-00317",
+   "name": "AGT SUPRAMAT 1*22",
+   "item_id": 317,
+   "width_mm": 43.0,
+   "thickness_mm": 0.4,
+   "status": "unresolved",
+   "length_m": 2.3999999999999995,
+   "note": "нет совместимой кромки 43×0.4 мм"
+  }
+ ],
+ "drawer_systems": [
+  {
+   "path": "model.2.1.3.7.1.1.0",
+   "name": "Короб ящика х500",
+   "nominal_width_mm": 500,
+   "height_mm": null,
+   "requested_tier_article": "CAT-00404",
+   "requested_tier_name": "Ящик стандартный для низких фасадов LEGRABOX",
+   "selected_article": null,
+   "selected_item_id": null,
+   "selection_status": "drawer_system_width_unverified",
+   "resizable": false,
+   "candidates": [
+    {
+     "id": 404,
+     "name": "Ящик стандартный для низких фасадов LEGRABOX",
+     "unit_price": "7230.0",
+     "width_mm": null
+    }
+   ]
+  }
+ ],
+ "facade_gaps": [
+  {
+   "first": "model.1.1.2.1.0.0.1.1",
+   "second": "model.2.1.3.7.1.1.1.1.1.1",
+   "gap_mm": 3.0,
+   "axis": "x"
+  },
+  {
+   "first": "model.1.1.2.1.0.0.1.1",
+   "second": "model.2.1.4.1.0.0.1.1",
+   "gap_mm": 3.0,
+   "axis": "x"
+  },
+  {
+   "first": "model.2.1.3.7.1.1.1.1.1.1",
+   "second": "model.3.1.6.1.0.0.1.1",
+   "gap_mm": 3.0,
+   "axis": "x"
+  },
+  {
+   "first": "model.2.1.4.1.0.0.1.1",
+   "second": "model.3.1.6.1.0.0.1.1",
+   "gap_mm": 3.0,
+   "axis": "x"
+  },
+  {
+   "first": "model.3.1.4.1.0.0.1.1",
+   "second": "model.3.1.5.1.0.0.1.1",
+   "gap_mm": 3.0,
+   "axis": "y"
+  },
+  {
+   "first": "model.3.1.6.1.0.0.1.1",
+   "second": "model.3.1.6.2.0.0.1.1",
+   "gap_mm": 3.0,
+   "axis": "x"
+  },
+  {
+   "first": "model.4.1.4.1.0.0.1.1",
+   "second": "model.4.1.5.1.0.0.1.1",
+   "gap_mm": 3.0,
+   "axis": "y"
+  },
+  {
+   "first": "model.4.1.4.1.0.0.1.1",
+   "second": "model.5.1.2.1.0.0.0.1.1",
+   "gap_mm": 3.0,
+   "axis": "x"
+  },
+  {
+   "first": "model.4.1.5.1.0.0.1.1",
+   "second": "model.4.1.5.2.0.0.1.1",
+   "gap_mm": 3.0,
+   "axis": "y"
+  },
+  {
+   "first": "model.4.1.5.1.0.0.1.1",
+   "second": "model.5.1.2.1.0.0.0.1.1",
+   "gap_mm": 3.0,
+   "axis": "x"
+  },
+  {
+   "first": "model.4.1.5.2.0.0.1.1",
+   "second": "model.5.1.2.1.0.0.0.1.1",
+   "gap_mm": 3.0,
+   "axis": "x"
+  }
+ ],
+ "issues": [
+  "model.1.1.3.1.0: кромка 43×0.4 мм не сопоставлена",
+  "model.2.1.5.1.0: кромка 43×0.4 мм не сопоставлена"
+ ]
+}

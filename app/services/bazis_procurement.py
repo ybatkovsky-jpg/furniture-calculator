@@ -186,17 +186,23 @@ def _drawer_width(item) -> Decimal | None:
             if value is not None:
                 return value
     import re
-    match = re.search(r'(?<!\d)(\d{3})(?!\d)\s*мм', str(item.get('name') or ''), re.IGNORECASE)
+    # «101 мм» в названии ящика — это высота, а не ширина. Берём число из
+    # названия только при явной подписи ширины.
+    match = re.search(
+        r'(?:ширин\w*|width)\s*[:=]?\s*(\d{3})',
+        str(item.get('name') or ''), re.IGNORECASE,
+    )
     return Decimal(match.group(1)) if match else None
 
 
-def select_drawer_system(system, candidates):
+def select_drawer_system(system, candidates, preferred=None):
     """Подобрать заводскую систему ящиков по номинальной ширине и высоте.
 
     Возвращает `(item, reason, candidates_preview)`. Готовый ящик нельзя
     растянуть как панель ЛДСП: при отсутствии подтверждённой ширины в прайсе
     система остаётся неподобранной, а не получает цену «похожего» размера.
     """
+    candidates = [preferred] if preferred is not None else list(candidates)
     width = _decimal(system.get('nominal_width_mm'))
     height = _decimal(system.get('height_mm'))
     if width is None:
@@ -394,8 +400,21 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
             raw = row['source'] if isinstance(row['source'], dict) else {}
             name = raw.get('name')
             if classification == 'drawer_system_candidate':
+                system_input = {
+                    **raw,
+                    'nominal_width_mm': (
+                        row.get('nominal_width_mm')
+                        if row.get('nominal_width_mm') is not None
+                        else raw.get('nominal_width_mm')
+                    ),
+                    'height_mm': (
+                        row.get('height_mm')
+                        if row.get('height_mm') is not None
+                        else raw.get('height_mm')
+                    ),
+                }
                 item, reason, candidates = select_drawer_system(
-                    raw, list(drawer_candidates or [])
+                    system_input, list(drawer_candidates or [])
                 )
                 if item is not None:
                     line(item, name, Decimal(1), [str(row.get('index'))],

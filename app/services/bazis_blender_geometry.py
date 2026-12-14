@@ -286,6 +286,15 @@ def _material_payload(obj: dict, priced: dict | None) -> dict:
         "price_item_id": None,
         "material_source": None,
     }
+    variant = obj.get("variant_material")
+    if isinstance(variant, dict) and variant.get("name"):
+        payload.update({
+            "price_material": variant.get("name"),
+            "article": variant.get("article"),
+            "price_item_id": variant.get("item_id"),
+            "material_source": "variant_construction",
+        })
+        return payload
     if priced and (
         priced.get("price_item_id") is not None or priced.get("material_source")
     ):

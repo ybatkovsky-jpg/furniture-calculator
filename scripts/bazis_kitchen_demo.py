@@ -3,9 +3,9 @@
 1. Собирает кухню из пяти проверенных 650-модулей (base, drawer, upper, tall,
    corner) через шлюз БАЗИС (`build_tree`), либо читает сохранённое дерево.
 2. Дерево → `tree_to_spec` (фактическая деталировка: панели, кромки).
-3. Комплекты фурнитуры считаются по структурным узлам (чашка петли = одна
-   петля, тело ручки = одна ручка); остальная фурнитура остаётся без
-   подтверждённого количества и цены.
+3. Комплекты фурнитуры считаются только по структурным узлам ТЕКУЩЕГО
+   дерева (чашка петли = одна петля, тело ручки = одна ручка); устаревшие
+   batch-файлы прошлых прогонов не используются.
 4. Три комплектации (base/standard/comfort) считаются существующим ядром:
    `build_procurement` → `Estimate` → `cost_calc.calculate_cost`.
 
@@ -29,9 +29,6 @@ WORK = Path(__file__).resolve().parents[1]
 if str(WORK) not in sys.path:
     sys.path.insert(0, str(WORK))
 OUT = WORK / "temp" / "kitchen"
-MODULE_BATCH = Path(
-    r"D:\БИЗНЕС\ПРО МЕБЕЛЬ\furniture-calculator\temp\stage2\batch_width_plus.json"
-)
 
 MODULE_FILES = {
     "base": "stage2_width_plus_base.b3d",
@@ -103,21 +100,6 @@ def hardware_counts(objects: list[dict]) -> tuple[dict[str, int], Counter]:
     return {"hinges": cups, "handles": handles}, Counter(names)
 
 
-def hardware_from_modules() -> tuple[dict[str, int], dict[str, dict[str, int]]]:
-    """Сумма комплектов по проверенным модулям (без дублей сборки)."""
-    data = json.loads(MODULE_BATCH.read_text(encoding="utf-8"))
-    totals = {"hinges": 0, "handles": 0}
-    detail: dict[str, dict[str, int]] = {}
-    for rec in data.get("batch") or []:
-        if rec.get("status") != "success":
-            continue
-        counts, _ = hardware_counts(rec.get("objects") or [])
-        detail[str(rec.get("id"))] = counts
-        for key in totals:
-            totals[key] += counts[key]
-    return totals, detail
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--tree", default="")
@@ -139,11 +121,9 @@ def main() -> None:
     from app.services.bazis_tree_import import tree_to_spec
 
     spec = tree_to_spec(tree)
-    if MODULE_BATCH.exists():
-        hw, detail = hardware_from_modules()
-    else:
-        hw, _ = hardware_counts(tree.get("objects") or [])
-        detail = {}
+    # Только текущее дерево: никаких batch_width_plus.json прошлых прогонов.
+    hw, _ = hardware_counts(tree.get("objects") or [])
+    detail: dict[str, dict[str, int]] = {}
     (OUT / "hardware.json").write_text(
         json.dumps({"counts": hw, "by_module": detail}, ensure_ascii=False, indent=1),
         encoding="utf-8",

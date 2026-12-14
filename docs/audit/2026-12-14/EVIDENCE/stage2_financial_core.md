@@ -1,4 +1,4 @@
-# Этап 2 — единое финансовое ядро (CORE-03, CORE-04, FIN-01)
+﻿# Этап 2 — единое финансовое ядро (CORE-03, CORE-04, FIN-01)
 
 **Базовая линия:** `43a98dfe9cd46cb62f575af9870e2612cc80764b`
 **Коммит исправления:** `ca7cf57`
@@ -38,7 +38,7 @@
 техдиректор (4 753 ₽) и исключён доход от клиентской доставки (10 000 ₽).
 Корректный результат по утверждённой формуле — **65 129,55 ₽**.
 
-Проверка: `EVIDENCE/stage2_finance_after.log`.
+Проверка: `EVIDENCE/stage2_finance_after.txt`.
 
 ## 3. Строки КП
 
@@ -72,7 +72,7 @@
 ИТОГО                       46 058,44   = final_cash
 ```
 
-Проверка: `EVIDENCE/stage2_core_after.log` (`KP rows total == final_cash`,
+Проверка: `EVIDENCE/stage2_core_after.txt` (`KP rows total == final_cash`,
 `DELTA=0.0`).
 
 ## 4. Тесты

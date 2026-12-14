@@ -28,18 +28,18 @@
 
 ## 2. Результаты пересчёта
 
-Снимки: `temp/kitchen/variants_v3/snapshots/snapshot_{tier}.json`
+Снимки: `temp/kitchen/variants_final/snapshots/snapshot_{tier}.json`
 (в Git не публикуются; ниже — контрольные суммы).
 
 | Комплектация | Фасад | LDSP-16 | snapshot_id | Закупка известная | Диагностический итог | Цена клиенту | missing |
 |---|---|---|---|---:|---:|---|---:|
-| Стандарт (`base`) | 16 мм `CAT-00067` | не выбран: у `ТОМЛЕСДРЕВ` не подтверждены толщина/формат | `34fe03f3…` | 25 435,88 | 94 873,88 | blocked | 84 |
-| Премиум (`standard`) | 18 мм `CAT-00346` | не выбран: у `LAMARTY` толщина 16/32 не разделена | `6152984f…` | 33 424,15 | 120 235,15 | blocked | 84 |
-| VIP (`comfort`) | 18 мм `CAT-00345` | `CAT-00001` EGGER 16 мм | `7e65ee10…` | 56 264,28 | 192 754,28 | blocked | 48 |
+| Стандарт (`base`) | 16 мм `CAT-00067` | не выбран: у `ТОМЛЕСДРЕВ` не подтверждены толщина/формат | `db144c51…` | 25 435,88 | 94 873,88 | blocked | 84 |
+| Премиум (`standard`) | 18 мм `CAT-00346` | не выбран: у `LAMARTY` толщина 16/32 не разделена | `b83bb62c…` | 33 424,15 | 120 235,15 | blocked | 84 |
+| VIP (`comfort`) | 18 мм `CAT-00345` | `CAT-00001` EGGER 16 мм | `22933bb6…` | 56 264,28 | 192 754,28 | blocked | 48 |
 
 Хеши прайса и политики одинаковы у трёх комплектаций
 (`cb181497…`, `1aad9b0f…`), конструкция/спецификация/визуализация —
-разные. Полные хеши — в JSON снимков и `variants_v3/variants_summary.json`.
+разные. Полные хеши — в JSON снимков и `variants_final/variants_summary.json`.
 
 Отличия от прежнего отчёта по Премиум/VIP объясняются исправлением
 двойного дефекта: кромка измерялась с переставленными шириной/толщиной
@@ -68,7 +68,7 @@ JSON повторного эксперимента содержит 700 мм п�
 python scripts/bazis_variant_export.py `
   --tree temp/kitchen/tree_elements.json `
   --db temp/kitchen/price_backfilled_policy1.db `
-  --out-dir temp/kitchen/variants_v3
+  --out-dir temp/kitchen/variants_final
 
 python scripts/bazis_kitchen_demo.py `
   --tree temp/kitchen/tree_elements.json `

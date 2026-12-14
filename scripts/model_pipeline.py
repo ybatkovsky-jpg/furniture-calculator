@@ -21,12 +21,15 @@ MODEL = Path(os.environ.get("MODEL_PATH", str(ROOT / "temp" / "confirmed_kitchen
 OUT = Path(r"C:\Users\Public\FurnitureCalculator\REAL-KITCHEN-02")
 
 
-def classify(material: str) -> str:
+def classify(material: str, name: str = "") -> str:
     low = material.casefold()
+    n = name.casefold()
     if "лдсп" in low or "ldsp" in low:
         return "LDSP"
     if "лдвп" in low or "хдф" in low or "hdf" in low:
         return "HDF"
+    if "цоколь" in n:
+        return "PLINTH"
     if "фасад" in low:
         return "FACADE"
     if "короб" in low or "мдф" in low or "mdf" in low:
@@ -45,7 +48,7 @@ def main() -> int:
         w = round(float(panel.get("w") or 0))
         h = round(float(panel.get("h") or 0))
         t = float(panel.get("t") or 0)
-        kind = classify(str(panel.get("material") or ""))
+        kind = classify(str(panel.get("material") or ""), str(panel.get("name") or ""))
         all_items.append({
             "id": index,
             "name": panel.get("name") or f"p{index}",
@@ -74,13 +77,14 @@ def main() -> int:
     counts = Counter(item["kind"] for item in all_items)
     sheets = Counter(layout.material for layout in nest.layouts)
     material_cost = sheets.get("ЛДСП", 0) * 6650 + sheets.get("ХДФ", 0) * 1500
-    edge_m = sum((x["w"] + 2 * x["h"]) / 1000 for x in all_items if x["kind"] == "LDSP")
+    edge_m = float(os.environ.get("EDGE_M", "0")) or sum((x["w"] + 2 * x["h"]) / 1000 for x in all_items if x["kind"] == "LDSP")
     facade_area = sum(x["w"] * x["h"] for x in all_items if x["kind"] == "FACADE") / 1_000_000
+    plinth_area = sum(x["w"] * x["h"] for x in all_items if x["kind"] == "PLINTH") / 1_000_000
     counter_area = sum(x["w"] * x["h"] for x in all_items if x["kind"] == "COUNTERTOP") / 1_000_000
     cost = calculate_cost(
         material_cost=material_cost,
         edge_cost=edge_m * 34,
-        facade_cost=facade_area * 9700,
+        facade_cost=facade_area * 9700 + plinth_area * 9700,
         countertop_cost=counter_area * 2834,
         hardware_cost=0,
     )
@@ -101,9 +105,10 @@ def main() -> int:
         "unplaced": nest.unplaced,
         "edge_m": round(edge_m, 2),
         "facade_m2": round(facade_area, 3),
+        "plinth_m2": round(plinth_area, 3),
         "countertop_m2": round(counter_area, 3),
         "cost_default_30": cost.final_cash,
-        "note": "Все 72 объекта распределены; хром/чёрный профиль не имеет цены, фурнитура модели не задана; стоимость неполная",
+        "note": "Все объекты распределены; фурнитура модели не задана; стоимость неполная",
     }
     (OUT / "MODEL_COST.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(payload, ensure_ascii=False, indent=2))

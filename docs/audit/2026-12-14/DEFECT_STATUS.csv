@@ -26,8 +26,8 @@ BAZ-06,P1,Размеры деталей BOM включают пропил как
 BAZ-07,P1,Сверловка и координаты отверстий отсутствуют в BOM/спецификации,IN_PROGRESS,9062a3e,,,реальная приёмка 2026-12-14: 600 raw ok; 650 bounds 700x858x1134; нет reviewed_modules; 48 missing цен; XML API undefined
 BAZ-08,P1,Интеграция БАЗИС не подключена к приложению: только offline-скрипты,OPEN,,,,
 BAZ-09,P1,Абсолютные пути и зависимость от конкретного ПК,IN_PROGRESS,9062a3e,,,реальная приёмка 2026-12-14: 600 raw ok; 650 bounds 700x858x1134; нет reviewed_modules; 48 missing цен; XML API undefined
-REC-02,P1,Нет независимой эталонной выборки для precision/recall/IoU,IN_PROGRESS,b01d79a,,,"пилот 16 объектов, 9 подтверждённых; нужно 30-50 и bbox-разметка"
-REC-04,P1,Grounding DINO/SAM2 не воспроизводимы: нет зависимостей и веса в репозитории,IN_PROGRESS,c3bbbbb,,,runtime-интеграция отклонена до benchmark/Docker; offline-only
+REC-02,P1,Нет независимой эталонной выборки для precision/recall/IoU,IN_PROGRESS,b01d79a,,,"пилот 16 объектов, 9 подтверждённых; 7 pending, нужно 30-50 и bbox"
+REC-04,P1,Grounding DINO/SAM2 не воспроизводимы: нет зависимостей и веса в репозитории,IN_PROGRESS,1bf1b6f,,,"CPU CV 12.4 cold/40.26 warm, VLM 143.6, calc 0.02; GPU N/A; Cyrillic path 500; runtime не интегрирован"
 STO-03,P1,"Таблицы заказов создаются ad-hoc, вне Alembic",VERIFIED,8165d0a,agent,2026-12-14T04:23:44+00:00,модели + Alembic d1f2a3b4c5d6; тест миграций
 STO-04,P1,При DATABASE_URL=Postgres заказы продолжают писаться в SQLite,VERIFIED,8165d0a,agent,2026-12-14T04:23:44+00:00,"sync URL PostgreSQL, db_path=None, нет SQLite fallback"
 STO-05,P1,Веб-расчёты (web_quotes) не имеют владельца: доступ по quote_id,VERIFIED,5f859f1,agent,2026-12-14T05:16:13+00:00,"legacy: dry-run/apply, аудит, без перезаписи; 5 расчётов ждут мэппинг"

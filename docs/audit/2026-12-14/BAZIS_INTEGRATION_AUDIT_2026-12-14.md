@@ -3,7 +3,7 @@
 **Дата:** 2026-12-14 · **Основа:** `reconstruction-engine-plan` `50e38e5`
 **Ветка интеграции:** `integration/bazis-order-pipeline`
 **Коммиты:** `06fe0fa` (перенос БАЗИС), `add76a8` (ядро, прайс, ящики,
-Blender).
+Blender), `53518d2` (отчёты и handoff), `e61baeb` (версии цен).
 
 **Основные ветки не объединены:** `reconstruction-engine-plan` остаётся на
 `50e38e5`, worktree `fc-bazis-acceptance` (`fix/bazis-reliability`) — на

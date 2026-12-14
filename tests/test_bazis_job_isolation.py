@@ -21,7 +21,7 @@ class TestBazisJobIsolation(unittest.TestCase):
         self.confirmed = self.root / "confirmed.json"
         self.lib = self.root / "lib.b3d"
         self.lib.write_text("fake library")
-        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base"}]}))
+        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base", "library_width_mm": 600, "height_mm": 720, "depth_mm": 560}]}))
         self.base.mkdir()
         (self.base / "MODEL_COST.json").write_text(json.dumps({"cost_default_30": 999999}))
         self.addCleanup(patch.stopall)
@@ -31,6 +31,7 @@ class TestBazisJobIsolation(unittest.TestCase):
         self.reply_id = None
         self.make_model = True
         self.mode = "success"
+        self.geometry_mode = "success"
         self.run = patch.object(orch.subprocess, "run", side_effect=self.fake_pipeline).start()
         # Emulate a gateway only after the inbox request is atomically published.
         patch.object(orch.time, "sleep", side_effect=self.fake_gateway).start()
@@ -43,8 +44,24 @@ class TestBazisJobIsolation(unittest.TestCase):
                 continue
             if self.make_model:
                 Path(job["save_to"]).write_text("mock b3d")
+            # Independent fixed fixture: the model stays 600 mm wide even
+            # if the request asks for 650 mm. Never echo expected dimensions.
+            records = [{"request_index": i, "bounds_mm": {
+                "min": [m["x"], m["y"], m["z"]],
+                "max": [m["x"] + 600, m["y"] + 720, m["z"] + 560]}}
+                for i, m in enumerate(job["modules"])]
+            if self.geometry_mode == "missing":
+                records = []
+            if self.geometry_mode == "bad_index":
+                records[0]["request_index"] = 99
+            if self.geometry_mode == "bad_bounds":
+                records[0]["bounds_mm"]["max"][0] = float("nan")
+            if self.geometry_mode == "legacy":
+                records = [{"id": "legacy"}]
             out.write_text(json.dumps({"status": self.job_status,
                                        "job_id": self.reply_id or job["job_id"],
+                                       "geometry_contract": 0 if self.geometry_mode == "legacy" else 1,
+                                       "modules": records,
                                        "panels": [{"w": 600, "h": 700}]}))
 
     def fake_pipeline(self, *args, **kwargs):
@@ -120,6 +137,48 @@ class TestBazisJobIsolation(unittest.TestCase):
         self.assertEqual((a["cost_30"], b["cost_30"]), (500, 500))
 
     def test_unsupported_module_is_not_silently_removed(self):
-        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base"}, {"type": "unknown"}]}))
+        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base", "library_width_mm": 600, "height_mm": 720, "depth_mm": 560}, {"type": "unknown"}]}))
         self.assert_failure("unsupported_or_missing_module")
+        self.run.assert_not_called()
+
+    def test_confirmed_650_cannot_be_priced_as_600(self):
+        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base",
+            "library_width_mm": 600, "confirmed_width_mm": 650, "height_mm": 720, "depth_mm": 560}]}))
+        self.assert_failure("module_dimension_mismatch")
+        self.run.assert_not_called()
+        request = json.loads(next((self.gateway / "inbox").glob("*.json")).read_text())
+        self.assertEqual(request["modules"][0]["expected_mm"]["width"], 650)
+
+    def test_depth_and_height_are_checked(self):
+        for key in ("depth_mm", "height_mm"):
+            with self.subTest(key=key):
+                module = {"type": "lower_base", "library_width_mm": 600, "height_mm": 720, "depth_mm": 560}
+                module[key] += 5
+                self.confirmed.write_text(json.dumps({"modules": [module]}))
+                self.assert_failure("module_dimension_mismatch")
+        self.run.assert_not_called()
+
+    def test_missing_dimensions_are_not_guessed(self):
+        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base", "library_width_mm": 600}]}))
+        self.assert_failure("invalid_confirmed_dimensions")
+        self.run.assert_not_called()
+
+    def test_missing_module_measurements_block_pricing(self):
+        self.geometry_mode = "missing"
+        self.assert_failure("geometry_unverified")
+        self.run.assert_not_called()
+
+    def test_wrong_module_index_blocks_pricing(self):
+        self.geometry_mode = "bad_index"
+        self.assert_failure("geometry_unverified")
+        self.run.assert_not_called()
+
+    def test_nonfinite_bounds_block_pricing(self):
+        self.geometry_mode = "bad_bounds"
+        self.assert_failure("geometry_unverified")
+        self.run.assert_not_called()
+
+    def test_old_gateway_without_geometry_contract_blocks_pricing(self):
+        self.geometry_mode = "legacy"
+        self.assert_failure("geometry_unverified")
         self.run.assert_not_called()

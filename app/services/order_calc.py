@@ -136,7 +136,7 @@ def calculate_order(
         accessories_cost=sum(p.accessories_cost for p in products),
         subcontractor_cost=sum(p.subcontractor_cost for p in products),
         fastener_cost=sum(p.fastener_cost for p in products),
-        measurement_fee=measurement_fee if measurement_override is None else measurement_override,
+        measurement_fee=0.0,
         delivery_fee=0.0,
         delivery_fee_client=0.0,
         profit_rate=profit_rate,
@@ -152,9 +152,9 @@ def calculate_order(
         {"name": "Замер объекта", "amount": measurement},
         {"name": "Доставка", "amount": delivery, "trips": trips, "pickup": pickup},
     ]
-    # Замер уже входит в aggregate один раз; доставка — отдельная строка.
-    final_cash = round(aggregate.total_base_cash + delivery, 2)
-    final_noncash = round(aggregate.furniture_cash * 1.10 + delivery, 2)
+    # Замер и доставка — отдельные общие строки, в агрегат изделий не входят.
+    final_cash = round(aggregate.total_base_cash + measurement + delivery, 2)
+    final_noncash = round(aggregate.furniture_cash * 1.10 + measurement + delivery, 2)
     return OrderTotals(
         products=products, aggregate=aggregate, measurement=measurement, delivery=delivery,
         trips=trips, pickup=pickup, shared=shared,

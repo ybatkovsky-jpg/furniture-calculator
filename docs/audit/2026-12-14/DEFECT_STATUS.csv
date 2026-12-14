@@ -1,23 +1,23 @@
 ﻿id,priority,title,status,commit,verified_by,verified_at,note
 CORE-01,P0,Совместный раскрой не влияет на закупочную стоимость материалов,OPEN,,,,
 CORE-02,P0,product_from_result теряет деталировку: OrderProduct.parts всегда пуст,OPEN,,,,
-CORE-03,P0,"Сумма строк КП/Excel не равна итогу при скидке, наценке или бонусе дизайнера",OPEN,,,,
-CORE-04,P0,Один и тот же заказ стоит по-разному: calculate_full_cost и OrderTotals расходятся на 1 613 ₽,OPEN,,,,
+CORE-03,P0,"Сумма строк КП/Excel не равна итогу при скидке, наценке или бонусе дизайнера",VERIFIED,bb323a8,agent,2026-12-14T03:42:18+00:00,order_lines: sum=final; скидка/бонус строками; tests/test_financial_core.py
+CORE-04,P0,Один и тот же заказ стоит по-разному: calculate_full_cost и OrderTotals расходятся на 1 613 ₽,VERIFIED,ca7cf57,agent,2026-12-14T03:42:18+00:00,full_cost == order_totals; apply_order_totals удалён; exp_finance delta 0
 BAZ-01,P0,Оркестратор БАЗИС принимает устаревший MODEL_COST.json от предыдущего задания,OPEN,,,,
 BAZ-02,P0,Подтверждённые размеры и неподдерживаемые модули теряются при передаче в БАЗИС,OPEN,,,,
 REC-01,P0,Неразмещённые при раскрое детали не блокируют выпуск КП,OPEN,,,,
-FIN-01,P0,Чистая прибыль и налоговая база завышены: в расходах только закупка,OPEN,,,,
+FIN-01,P0,Чистая прибыль и налоговая база завышены: в расходах только закупка,VERIFIED,ca7cf57,agent,2026-12-14T03:42:19+00:00,"tax_base=final-subtotal-delivery_internal-tech-salaries; 76 623 / 65 129,55"
 SEC-01,P0,Перезапись чужого заказа по order_id и смена владельца,VERIFIED,ee47e06,agent,2026-12-14T03:29:42+00:00,tests/test_order_access.py: 8 passed; X-Client-Id удалён; owner из сессии
 STO-01,P0,Импорт orders.json теряет историю версий и владельца и переименовывает источник,OPEN,,,,
 STO-02,P0,Конкурентная запись заказа теряет сохранения (UNIQUE constraint),OPEN,,,,
 SEC-03,P0,Действующий API-ключ в истории Git,IN_PROGRESS,,,,процедура SEC03_KEY_ROTATION.md подготовлена; нужна ротация и разрешение на историю
-CORE-05,P1,calculate_order молча игнорирует risk_reserve_rate и min_margin_rate политики,OPEN,,,,
-FIN-02,P1,При бонусе дизайнера проверка сходимости итога отключается,OPEN,,,,
+CORE-05,P1,calculate_order молча игнорирует risk_reserve_rate и min_margin_rate политики,VERIFIED,ca7cf57,agent,2026-12-14T03:42:19+00:00,policy.as_cost_kwargs: risk/min_margin; test_order_respects_policy
+FIN-02,P1,При бонусе дизайнера проверка сходимости итога отключается,VERIFIED,ca7cf57,agent,2026-12-14T03:42:19+00:00,bonus входит в формулу; test_bonus_does_not_disable_final_total_check
 FIN-03,P1,В заказном пути нет скидки/наценки/бонуса,OPEN,,,,
-FIN-04,P1,"В Excel стоимость изделия не включает стекло, подсветку, столешницу, комплектующие и крепёж",OPEN,,,,
-FIN-05,P1,"Три комплектации: скидка применяется пост-фактум, без проверки ниже себестоимости и строки скидки",OPEN,,,,
-FIN-06,P1,.env.example задаёт PROFIT_RATE=0.35 против утверждённой политики 1.0 (0.30),OPEN,,,,
-FIN-07,P1,Внутренние расходы доставки теряются в OrderTotals,OPEN,,,,
+FIN-04,P1,"В Excel стоимость изделия не включает стекло, подсветку, столешницу, комплектующие и крепёж",VERIFIED,bb323a8,agent,2026-12-14T03:42:19+00:00,product_total: все 10 компонентов; test_product_total_includes_all_ten_components
+FIN-05,P1,"Три комплектации: скидка применяется пост-фактум, без проверки ниже себестоимости и строки скидки",VERIFIED,bb323a8,agent,2026-12-14T03:42:19+00:00,скидка через calculate_cost; 90% блокирует вариант
+FIN-06,P1,.env.example задаёт PROFIT_RATE=0.35 против утверждённой политики 1.0 (0.30),FIXED,ca7cf57,,,".env.example PROFIT_RATE=0.30, 35% альтернатива"
+FIN-07,P1,Внутренние расходы доставки теряются в OrderTotals,VERIFIED,ca7cf57,agent,2026-12-14T03:42:20+00:00,delivery_internal в tax_base; test_internal_delivery_reduces_tax_base
 FIN-08,P1,"Варианты КП считаются по .env, а не по политике из БД/снимка",OPEN,,,,
 FIN-09,P1,Совместимость фурнитуры с геометрией в вариантах КП не проверяется,OPEN,,,,
 BAZ-03,P1,"model_pipeline считает стоимость по захардкоженным ценам, фурнитура = 0",OPEN,,,,
@@ -56,6 +56,6 @@ PERF-02,P2,Кэш распознавания не инвалидируется �
 GIT-02,P2,В рабочем дереве 78 МБ веса sam2_t.pt вне Git,OPEN,,,,
 BAZ-11,P2,"Реальный проект: деталь МДФ 95×2820 не размещается, но проект считается готовым",OPEN,,,,
 WEB-04,P2,«Мои заказы» показывает сырой JSON вместо списка,OPEN,,,,
-FIN-10,P2,"Налоговая база включает клиентскую доставку как доход, но не все расходы",OPEN,,,,
+FIN-10,P2,"Налоговая база включает клиентскую доставку как доход, но не все расходы",VERIFIED,ca7cf57,agent,2026-12-14T03:42:20+00:00,delivery_client в доходе; test_delivery_income...
 DOC-02,P3,"Термин «СЕБЕСТОИМОСТЬ» в Excel означает закупку, а не полную себестоимость",OPEN,,,,
 WEB-05,P3,Нет отображения версии/статуса КП в заказе,OPEN,,,,

@@ -1,0 +1,307 @@
+{
+  "method": "analyze_page",
+  "image": "kitchen_photo_300.png",
+  "modules": [
+    {
+      "type": "lower_base",
+      "width": 943,
+      "depth": 560,
+      "height": 716,
+      "quantity": 1,
+      "has_glass": false,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": null,
+      "shelves": 0,
+      "partitions": 0,
+      "is_corner": false,
+      "door_system": null,
+      "handle_mode": null,
+      "bbox": {
+        "x": 58,
+        "y": null,
+        "w": 11,
+        "h": null,
+        "source": "facade_bbox",
+        "complete": false
+      },
+      "page_id": "kitchen_photo_300",
+      "projection_id": "cluster-0",
+      "physical_object_id": null,
+      "element_kind": "carcass",
+      "parent_id": null,
+      "confidence": 0.7,
+      "template_key": "ref:single_cabinet",
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "assumptions": [
+        "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+        "bbox неполный: y/h не подтверждены",
+        "подобран модуль ref:single_cabinet (сходство 100%)",
+        "width_mm 943 вне диапазона 510…690"
+      ],
+      "source": "facade_bbox",
+      "needs_confirmation": true,
+      "notes": null
+    },
+    {
+      "type": "lower_base",
+      "width": 1000,
+      "depth": 560,
+      "height": 716,
+      "quantity": 1,
+      "has_glass": false,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": null,
+      "shelves": 0,
+      "partitions": 0,
+      "is_corner": false,
+      "door_system": null,
+      "handle_mode": null,
+      "bbox": {
+        "x": 83,
+        "y": null,
+        "w": 17,
+        "h": null,
+        "source": "facade_bbox",
+        "complete": false
+      },
+      "page_id": "kitchen_photo_300",
+      "projection_id": "cluster-0",
+      "physical_object_id": null,
+      "element_kind": "carcass",
+      "parent_id": null,
+      "confidence": 0.7,
+      "template_key": "ref:double_cabinet",
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "assumptions": [
+        "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+        "bbox неполный: y/h не подтверждены",
+        "подобран модуль ref:double_cabinet (сходство 100%)"
+      ],
+      "source": "facade_bbox",
+      "needs_confirmation": false,
+      "notes": "Ширина фасада была вне допустимого диапазона — скорректирована, проверьте размер"
+    },
+    {
+      "type": "upper_base",
+      "width": 1114,
+      "depth": 320,
+      "height": 596,
+      "quantity": 1,
+      "has_glass": true,
+      "facades": {
+        "count": 1,
+        "type": "glass"
+      },
+      "drawers": null,
+      "shelves": 0,
+      "partitions": 0,
+      "is_corner": false,
+      "door_system": null,
+      "handle_mode": null,
+      "bbox": {
+        "x": 58,
+        "y": null,
+        "w": 13,
+        "h": null,
+        "source": "facade_bbox",
+        "complete": false
+      },
+      "page_id": "kitchen_photo_300",
+      "projection_id": "cluster-0",
+      "physical_object_id": null,
+      "element_kind": "carcass",
+      "parent_id": null,
+      "confidence": 0.7,
+      "template_key": "ref:upper_cabinet",
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "assumptions": [
+        "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+        "bbox неполный: y/h не подтверждены",
+        "подобран модуль ref:upper_cabinet (сходство 95%)",
+        "width_mm 1114 вне диапазона 510…690",
+        "height_mm 596 вне диапазона 612…828"
+      ],
+      "source": "facade_bbox",
+      "needs_confirmation": true,
+      "notes": null
+    },
+    {
+      "type": "upper_base",
+      "width": 1000,
+      "depth": 320,
+      "height": 596,
+      "quantity": 1,
+      "has_glass": true,
+      "facades": {
+        "count": 1,
+        "type": "glass"
+      },
+      "drawers": null,
+      "shelves": 0,
+      "partitions": 0,
+      "is_corner": false,
+      "door_system": null,
+      "handle_mode": null,
+      "bbox": {
+        "x": 81,
+        "y": null,
+        "w": 15,
+        "h": null,
+        "source": "facade_bbox",
+        "complete": false
+      },
+      "page_id": "kitchen_photo_300",
+      "projection_id": "cluster-0",
+      "physical_object_id": null,
+      "element_kind": "carcass",
+      "parent_id": null,
+      "confidence": 0.7,
+      "template_key": "ref:upper_cabinet",
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "assumptions": [
+        "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+        "bbox неполный: y/h не подтверждены",
+        "подобран модуль ref:upper_cabinet (сходство 98%)",
+        "width_mm 1000 вне диапазона 510…690",
+        "height_mm 596 вне диапазона 612…828"
+      ],
+      "source": "facade_bbox",
+      "needs_confirmation": true,
+      "notes": "Ширина фасада была вне допустимого диапазона — скорректирована, проверьте размер"
+    },
+    {
+      "type": "penal",
+      "width": 1000,
+      "depth": 560,
+      "height": 2500,
+      "quantity": 1,
+      "has_glass": false,
+      "facades": {
+        "count": 1,
+        "type": "doors"
+      },
+      "drawers": null,
+      "shelves": 0,
+      "partitions": 0,
+      "is_corner": false,
+      "door_system": null,
+      "handle_mode": null,
+      "bbox": {
+        "x": 41,
+        "y": null,
+        "w": 15,
+        "h": null,
+        "source": "facade_bbox",
+        "complete": false
+      },
+      "page_id": "kitchen_photo_300",
+      "projection_id": "cluster-0",
+      "physical_object_id": null,
+      "element_kind": "carcass",
+      "parent_id": null,
+      "confidence": 0.7,
+      "template_key": "tpl:penal",
+      "construction": {
+        "top_mode": "between_sides",
+        "body_thickness": 16,
+        "shelf_offset": 20,
+        "facade_gap": 2,
+        "back_mode": "overlay",
+        "edge_sides": [
+          "front"
+        ]
+      },
+      "assumptions": [
+        "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+        "bbox неполный: y/h не подтверждены",
+        "четыре полки приняты",
+        "глубина 560 принята",
+        "внутреннее наполнение не подтверждено производством",
+        "подобран модуль tpl:penal (сходство 82%)",
+        "width_mm 1000 вне диапазона 510…690"
+      ],
+      "source": "facade_bbox",
+      "needs_confirmation": true,
+      "notes": null
+    }
+  ],
+  "zone": "Кухня",
+  "materials": [
+    "МДФ бежевый матовый",
+    "стекло",
+    "нержавеющая сталь"
+  ],
+  "confidence": "medium",
+  "meta": {
+    "total_width_mm": 2400,
+    "scale_ok": false,
+    "heights_mm": {},
+    "door_count": 5,
+    "zone_type": "Кухня",
+    "quality_score": 0.5,
+    "quality_flags": [
+      "покрытие 123% > 110% — модули из разных проекций",
+      "размерная цепочка не сходится на 543 мм",
+      "полный bbox у 0% модулей — координаты y/h не подтверждены"
+    ],
+    "critical": true,
+    "bbox_complete_share": 0.0,
+    "dimension_chain_gap_mm": 543.0,
+    "coverage": 1.226,
+    "doors_per_m": 2.08,
+    "projection": {
+      "clusters": 1,
+      "chosen": 0,
+      "widths_mm": [],
+      "reason": "одна проекция"
+    },
+    "image_flags": [],
+    "image_skew_deg": 0.0,
+    "from_cache": true
+  },
+  "analyze_drawing": {
+    "error": "'RecognitionResult' object has no attribute 'materials'"
+  }
+}

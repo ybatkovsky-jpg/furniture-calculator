@@ -16,7 +16,7 @@ FIN-02,P1,При бонусе дизайнера проверка сходимо
 FIN-03,P1,В заказном пути нет скидки/наценки/бонуса,OPEN,,,,
 FIN-04,P1,"В Excel стоимость изделия не включает стекло, подсветку, столешницу, комплектующие и крепёж",VERIFIED,bb323a8,agent,2026-12-14T03:42:19+00:00,product_total: все 10 компонентов; test_product_total_includes_all_ten_components
 FIN-05,P1,"Три комплектации: скидка применяется пост-фактум, без проверки ниже себестоимости и строки скидки",VERIFIED,bb323a8,agent,2026-12-14T03:42:19+00:00,скидка через calculate_cost; 90% блокирует вариант
-FIN-06,P1,.env.example задаёт PROFIT_RATE=0.35 против утверждённой политики 1.0 (0.30),FIXED,ca7cf57,,,".env.example PROFIT_RATE=0.30, 35% альтернатива"
+FIN-06,P1,.env.example задаёт PROFIT_RATE=0.35 против утверждённой политики 1.0 (0.30),VERIFIED,6d13d62,agent,2026-12-14T05:07:31+00:00,test_env_example_matches_approved_registry: .env.example проходит policy_compliance_issues
 FIN-07,P1,Внутренние расходы доставки теряются в OrderTotals,VERIFIED,ca7cf57,agent,2026-12-14T03:42:20+00:00,delivery_internal в tax_base; test_internal_delivery_reduces_tax_base
 FIN-08,P1,"Варианты КП считаются по .env, а не по политике из БД/снимка",VERIFIED,b24a770,agent,2026-12-14T04:47:53+00:00,независимая проверка + регрессионные тесты; полный прогон 1106 passed
 FIN-09,P1,Совместимость фурнитуры с геометрией в вариантах КП не проверяется,VERIFIED,b24a770,agent,2026-12-14T04:47:53+00:00,независимая проверка + регрессионные тесты; полный прогон 1106 passed

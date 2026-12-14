@@ -66,7 +66,8 @@ def select_tier(
         raise ValueError(f"неизвестная комплектация: {tier_key}")
     _, _, rules = TIER_BY_KEY[tier_key]
     requirements = Requirements(
-        corpus_thickness_mm=16.0, facade_thickness_mm=facade_thickness_mm
+        corpus_thickness_mm=16.0, facade_thickness_mm=facade_thickness_mm,
+        require_known_corpus_thickness=True,
     )
     return {
         role: select_entry(

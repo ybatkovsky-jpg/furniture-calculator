@@ -417,9 +417,9 @@ class Requirements:
     min_edge_width_mm: float = 16.0
     max_edge_thickness_mm: float = 2.5
     require_known_sheet_format: bool = False
-    # Корпусные детали считаются только по подтверждённой 16-мм плите.
-    # Позиция без толщины не должна «угадываться» как 16 или 32 мм.
-    require_known_corpus_thickness: bool = True
+    # Для БАЗИС-комплектаций корпус считается только по подтверждённой
+    # 16-мм плите; общий подбор КП сохраняет прежний режим «assumed».
+    require_known_corpus_thickness: bool = False
 
 
 @dataclass(frozen=True)

@@ -519,20 +519,30 @@ def tier_estimate(
         "hardware": 0.0,
         "countertop": 0.0,
     }
+    component_fields = tuple(components)
+    components_by_class = {
+        key: {field: 0.0 for field in component_fields}
+        for key in ("confirmed", "assumed_characteristic", "unverified_quantity")
+    }
     for line in procurement.get("lines") or []:
         amount = float(line.get("amount_rub") or 0)
         category = str(line.get("price_category") or "").casefold()
         role = str(line.get("role") or "")
         if role == "edge" or "кромк" in category:
-            components["edge"] += amount
+            bucket = "edge"
         elif role == "facades" or "фасад" in category or "эфтри" in category or "пвх" in category:
-            components["facade"] += amount
+            bucket = "facade"
         elif role == "countertop" or "столешниц" in category:
-            components["countertop"] += amount
+            bucket = "countertop"
         elif role in ("ldsp", "hdf") or "лдсп" in category or "хдф" in category or "дсп" in category:
-            components["material"] += amount
+            bucket = "material"
         else:
-            components["hardware"] += amount
+            bucket = "hardware"
+        components[bucket] += amount
+        cost_class = str(line.get("cost_class") or "confirmed")
+        components_by_class.setdefault(
+            cost_class, {field: 0.0 for field in component_fields}
+        )[bucket] += amount
 
     # Заказ из одного изделия через актуальное финансовое ядро: доставка
     # начисляется один раз за рейс, замер и работы — теми же функциями, что
@@ -565,7 +575,22 @@ def tier_estimate(
     known = float(procurement.get("known_purchase_cost_rub") or 0)
     lines_total = sum(float(line.get("amount_rub") or 0) for line in procurement.get("lines") or [])
     unverified = list(procurement.get("unverified_quantities") or [])
-    complete = not missing and not unverified and bool(procurement.get("complete"))
+    assumptions = list(procurement.get("assumptions") or [])
+    complete = (
+        not missing and not unverified and not assumptions
+        and bool(procurement.get("complete"))
+    )
+    client_ready = complete and estimate.can_approve and not policy_issues
+    client_blocking = []
+    if not complete:
+        client_blocking.append(
+            "закупка неполная или содержит допущения/неподтверждённые количества"
+        )
+    if policy_issues:
+        client_blocking.extend(policy_issues)
+    if not estimate.can_approve:
+        client_blocking.extend(issue.code for issue in estimate.blocking_issues)
+    client_blocking = list(dict.fromkeys(client_blocking))
     geometry_notes: list[str] = []
     facade = selections["facades"].entry
     if facade_thickness is not None and (
@@ -602,8 +627,20 @@ def tier_estimate(
         "procurement": procurement,
         "estimate": estimate,
         "components": components,
+        "components_confirmed": components_by_class["confirmed"],
+        "components_assumed": components_by_class["assumed_characteristic"],
+        "components_unverified_quantity": components_by_class["unverified_quantity"],
         "financial": {
             "purchase_known": breakdown.cost_price,
+            "purchase_confirmed": float(
+                procurement.get("confirmed_purchase_cost_rub") or 0
+            ),
+            "purchase_assumed": float(
+                procurement.get("assumed_characteristic_cost_rub") or 0
+            ),
+            "purchase_unverified_quantity": float(
+                procurement.get("unverified_quantity_cost_rub") or 0
+            ),
             "manufacturing": breakdown.manufacturing,
             "installation": breakdown.installation,
             "design": breakdown.design,
@@ -628,13 +665,27 @@ def tier_estimate(
         "diagnostic_only": True,
         "missing": missing,
         "unverified_quantities": unverified,
-        "assumptions": procurement.get("assumptions") or [],
+        "assumptions": assumptions,
         "assignments": panel_assignments + hardware_assignments,
         "lines_total": round(lines_total, 2),
         "lines_match_subtotal": abs(lines_total - known) <= 0.05,
         "complete": complete,
         "joint_nesting_scope": procurement.get("joint_nesting_scope"),
         "geometry_notes": geometry_notes,
+        "client_price": {
+            "available": client_ready,
+            "status": "available" if client_ready else "blocked",
+            "amount_cash": breakdown.final_cash if client_ready else None,
+            "amount_noncash": breakdown.final_noncash if client_ready else None,
+            "diagnostic_amount_cash": breakdown.final_cash,
+            "diagnostic_amount_noncash": breakdown.final_noncash,
+            "blocking_reasons": client_blocking,
+            "note": (
+                "Не цена клиенту: неполная закупка/допущения; "
+                "сумма выше — только диагностика."
+                if not client_ready else ""
+            ),
+        },
         "blocking": (
             "закупка неполная: итог не является полной стоимостью"
             if not complete else ""

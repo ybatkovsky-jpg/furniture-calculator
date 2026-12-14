@@ -1,0 +1,640 @@
+{
+ "tiers": {
+  "base": {
+   "total": 86,
+   "origins": {
+    "missing": 84,
+    "unverified_quantity": 2
+   }
+  },
+  "standard": {
+   "total": 101,
+   "origins": {
+    "missing": 63,
+    "unverified_quantity": 2,
+    "assumption": 36
+   }
+  },
+  "comfort": {
+   "total": 212,
+   "origins": {
+    "missing": 210,
+    "unverified_quantity": 2
+   }
+  }
+ },
+ "groups": [
+  {
+   "article": "CAT-00493",
+   "article_status": "internal_id",
+   "price_item_id": 493,
+   "price_name": "Ручка торцевая",
+   "source": "Ручка торцевая",
+   "reason": "structural_sets_unverified",
+   "category": "quantity_unverified",
+   "origin": "unverified_quantity",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 18150.0
+  },
+  {
+   "article": "CAT-00124",
+   "article_status": "internal_id",
+   "price_item_id": 124,
+   "price_name": "Петля Hettich накладная с доводчиком",
+   "source": "Петля Hettich накладная с доводчиком",
+   "reason": "structural_sets_unverified",
+   "category": "quantity_unverified",
+   "origin": "unverified_quantity",
+   "count": 1,
+   "tiers": [
+    "comfort"
+   ],
+   "amount_rub": 8568.0
+  },
+  {
+   "article": "CAT-00112",
+   "article_status": "internal_id",
+   "price_item_id": 112,
+   "price_name": "Петля Боярд EVO 155°",
+   "source": "Петля Боярд EVO 155°",
+   "reason": "structural_sets_unverified",
+   "category": "quantity_unverified",
+   "origin": "unverified_quantity",
+   "count": 1,
+   "tiers": [
+    "standard"
+   ],
+   "amount_rub": 7440.0
+  },
+  {
+   "article": "CAT-00109",
+   "article_status": "internal_id",
+   "price_item_id": 109,
+   "price_name": "Петля Боярд EVO 90°",
+   "source": "Петля Боярд EVO 90°",
+   "reason": "structural_sets_unverified",
+   "category": "quantity_unverified",
+   "origin": "unverified_quantity",
+   "count": 1,
+   "tiers": [
+    "base"
+   ],
+   "amount_rub": 3960.0
+  },
+  {
+   "article": "CAT-00302",
+   "article_status": "internal_id",
+   "price_item_id": 302,
+   "price_name": "LAMARTY однотон",
+   "source": "LAMARTY однотон",
+   "reason": "thickness_assumed_mm",
+   "category": "assumption",
+   "origin": "assumption",
+   "count": 36,
+   "tiers": [
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": "CAT-00304",
+   "article_status": "internal_id",
+   "price_item_id": 304,
+   "price_name": "ТОМЛЕСДРЕВ белый",
+   "source": "ТОМЛЕСДРЕВ белый",
+   "reason": "sheet_format_missing",
+   "category": "technology_operation",
+   "origin": "missing",
+   "count": 36,
+   "tiers": [
+    "base"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Короб ящика х500",
+   "reason": "drawer_system_geometry_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Кромка в ТОН / K04x43-S/ST",
+   "reason": "edge_dimensions_unverified",
+   "category": "material_incompatible",
+   "origin": "missing",
+   "count": 12,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Кромка КОРПУС лицевая / K04x19-S1",
+   "reason": "edge_dimensions_unverified",
+   "category": "material_incompatible",
+   "origin": "missing",
+   "count": 53,
+   "tiers": [
+    "comfort"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Кромка КОРПУС скрытая / K04x19-S2",
+   "reason": "edge_dimensions_unverified",
+   "category": "material_incompatible",
+   "origin": "missing",
+   "count": 34,
+   "tiers": [
+    "comfort"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Кромка ФАСАД / K04x19-S/F",
+   "reason": "edge_dimensions_unverified",
+   "category": "material_incompatible",
+   "origin": "missing",
+   "count": 60,
+   "tiers": [
+    "comfort"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "ШН Стенка",
+   "reason": "edge_list_unverified",
+   "category": "technology_operation",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "ШП Стенка корпус",
+   "reason": "edge_list_unverified",
+   "category": "technology_operation",
+   "origin": "missing",
+   "count": 6,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "ШВ Стенка",
+   "reason": "edge_list_unverified",
+   "category": "technology_operation",
+   "origin": "missing",
+   "count": 6,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Евровинт 7х50 х50",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Евровинт 7х50 / EK-7x50",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Евровинт 7х50",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Уголок х50",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Уголок / UCZMF",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Демпфер силиконовый / DS",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "ШВ Газлифты-А",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Газлифт лв / GLL",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Опора",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Газлифт лв, опора",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Газлифт лв, вращение",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Газлифт лв, подъем",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Газлифт лв, поворот",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Газлифт пр / GLR",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Газлифт пр, опора",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Газлифт пр, вращение",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Газлифт пр, подъем",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Газлифт пр, поворот",
+   "reason": "hardware_purchase_quantity_unverified",
+   "category": "quantity_unverified",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "ЛДВП 04мм / LDVP/04",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "origin": "missing",
+   "count": 9,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Фасад 16мм / F/16",
+   "reason": "no_compatible_tier_material",
+   "category": "material_incompatible",
+   "origin": "missing",
+   "count": 30,
+   "tiers": [
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Столешница 38мм / ST/38",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "origin": "missing",
+   "count": 6,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Профиль1",
+   "reason": "profile_candidate",
+   "category": "technology_operation",
+   "origin": "missing",
+   "count": 3,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  },
+  {
+   "article": null,
+   "article_status": "not_determined",
+   "price_item_id": null,
+   "price_name": null,
+   "source": "Панель",
+   "reason": "profile_candidate",
+   "category": "technology_operation",
+   "origin": "missing",
+   "count": 42,
+   "tiers": [
+    "base",
+    "comfort",
+    "standard"
+   ],
+   "amount_rub": 0.0
+  }
+ ]
+}

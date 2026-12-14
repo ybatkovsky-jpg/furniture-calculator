@@ -1,0 +1,1071 @@
+{
+ "target_db": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\kitchen\\price_backfilled.db",
+ "changes": [
+  {
+   "price_item_id": 1,
+   "name": "EGGER ЛДСП",
+   "article": "CAT-00001",
+   "field": "thickness_mm",
+   "new_value": 16.0,
+   "source_type": "previous_project_pro100",
+   "source_ref": "docs\\pro100_reports\\Виктория  Культура (Света) ванна\\details.txt, docs\\pro100_reports\\Виктория  Культура (Света) ванна\\materials.txt, docs\\pro100_reports\\Вордкласс каб.медика\\details.txt",
+   "detail": "толщина 16 мм в предыдущем проекте"
+  },
+  {
+   "price_item_id": 1,
+   "name": "EGGER ЛДСП",
+   "article": "CAT-00001",
+   "field": "sheet_width_mm",
+   "new_value": 2750,
+   "source_type": "confirmed_sheet_format_registry",
+   "source_ref": "app/domain/catalog.py::SHEET_FORMATS",
+   "detail": "подтверждённый формат бренда EGGER"
+  },
+  {
+   "price_item_id": 1,
+   "name": "EGGER ЛДСП",
+   "article": "CAT-00001",
+   "field": "sheet_height_mm",
+   "new_value": 1830,
+   "source_type": "confirmed_sheet_format_registry",
+   "source_ref": "app/domain/catalog.py::SHEET_FORMATS",
+   "detail": "подтверждённый формат бренда EGGER"
+  },
+  {
+   "price_item_id": 24,
+   "name": "EMDIWAY Titan 3108",
+   "article": "CAT-00024",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EMDIWAY (2800*1220 мм) Titan 3108"
+  },
+  {
+   "price_item_id": 24,
+   "name": "EMDIWAY Titan 3108",
+   "article": "CAT-00024",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EMDIWAY (2800*1220 мм) Titan 3108"
+  },
+  {
+   "price_item_id": 25,
+   "name": "EMDIWAY (однотонные матовые и глянцевые декоры)",
+   "article": "CAT-00025",
+   "field": "thickness_mm",
+   "new_value": 18.0,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EVOGLOSS 18мм  фантазийные декоры (8961р-9000р)"
+  },
+  {
+   "price_item_id": 28,
+   "name": "EGGER PERFECT SENSE",
+   "article": "CAT-00028",
+   "field": "thickness_mm",
+   "new_value": 16.0,
+   "source_type": "previous_project_pro100",
+   "source_ref": "docs\\pro100_reports\\Виктория  Культура (Света) ванна\\details.txt, docs\\pro100_reports\\Виктория  Культура (Света) ванна\\materials.txt, docs\\pro100_reports\\Вордкласс каб.медика\\details.txt",
+   "detail": "толщина 16 мм в предыдущем проекте"
+  },
+  {
+   "price_item_id": 28,
+   "name": "EGGER PERFECT SENSE",
+   "article": "CAT-00028",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EGGER PERFECT SENSE smart  2800*1220 мм"
+  },
+  {
+   "price_item_id": 28,
+   "name": "EGGER PERFECT SENSE",
+   "article": "CAT-00028",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EGGER PERFECT SENSE smart  2800*1220 мм"
+  },
+  {
+   "price_item_id": 67,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ ПРОСТАЯ ФРЕЗЕРОВКА (Т,М) (I ГРУППА) 10/16 мм",
+   "article": "CAT-00067",
+   "field": "thickness_mm",
+   "new_value": 16.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=67",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ ПРОСТАЯ ФРЕЗЕРОВКА (Т,М) (I ГРУППА) 10/16 мм"
+  },
+  {
+   "price_item_id": 68,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ ПРОСТАЯ ФРЕЗЕРОВКА (Т,М) (II ГРУППА) 10/16 мм",
+   "article": "CAT-00068",
+   "field": "thickness_mm",
+   "new_value": 16.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=68",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ ПРОСТАЯ ФРЕЗЕРОВКА (Т,М) (II ГРУППА) 10/16 мм"
+  },
+  {
+   "price_item_id": 69,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ СЛОЖНАЯ ФРЕЗЕРОВКА (К) (I ГРУППА) 10/16 мм",
+   "article": "CAT-00069",
+   "field": "thickness_mm",
+   "new_value": 16.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=69",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ СЛОЖНАЯ ФРЕЗЕРОВКА (К) (I ГРУППА) 10/16 мм"
+  },
+  {
+   "price_item_id": 70,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ СЛОЖНАЯ ФРЕЗЕРОВКА (К) (II ГРУППА) 10/16 мм",
+   "article": "CAT-00070",
+   "field": "thickness_mm",
+   "new_value": 16.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=70",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ СЛОЖНАЯ ФРЕЗЕРОВКА (К) (II ГРУППА) 10/16 мм"
+  },
+  {
+   "price_item_id": 71,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С,Д) (I ГРУППА) 10/16 мм",
+   "article": "CAT-00071",
+   "field": "thickness_mm",
+   "new_value": 16.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=71",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С,Д) (I ГРУППА) 10/16 мм"
+  },
+  {
+   "price_item_id": 72,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С,Д) (II ГРУППА) 10/16 мм",
+   "article": "CAT-00072",
+   "field": "thickness_mm",
+   "new_value": 16.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=72",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С,Д) (II ГРУППА) 10/16 мм"
+  },
+  {
+   "price_item_id": 73,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ ПРОСТАЯ ФРЕЗЕРОВКА (Т,М) (I ГРУППА) 18/19 мм",
+   "article": "CAT-00073",
+   "field": "thickness_mm",
+   "new_value": 19.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=73",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ ПРОСТАЯ ФРЕЗЕРОВКА (Т,М) (I ГРУППА) 18/19 мм"
+  },
+  {
+   "price_item_id": 74,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ ПРОСТАЯ ФРЕЗЕРОВКА (Т,М) (II ГРУППА) 18/19 мм",
+   "article": "CAT-00074",
+   "field": "thickness_mm",
+   "new_value": 19.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=74",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ ПРОСТАЯ ФРЕЗЕРОВКА (Т,М) (II ГРУППА) 18/19 мм"
+  },
+  {
+   "price_item_id": 75,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ СЛОЖНАЯ ФРЕЗЕРОВКА (К) (I ГРУППА) 18/19 мм",
+   "article": "CAT-00075",
+   "field": "thickness_mm",
+   "new_value": 19.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=75",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ СЛОЖНАЯ ФРЕЗЕРОВКА (К) (I ГРУППА) 18/19 мм"
+  },
+  {
+   "price_item_id": 76,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ СЛОЖНАЯ ФРЕЗЕРОВКА (К) (II ГРУППА) 18/19 мм",
+   "article": "CAT-00076",
+   "field": "thickness_mm",
+   "new_value": 19.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=76",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ СЛОЖНАЯ ФРЕЗЕРОВКА (К) (II ГРУППА) 18/19 мм"
+  },
+  {
+   "price_item_id": 77,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С,Д) (I ГРУППА) 18/19 мм",
+   "article": "CAT-00077",
+   "field": "thickness_mm",
+   "new_value": 19.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=77",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С,Д) (I ГРУППА) 18/19 мм"
+  },
+  {
+   "price_item_id": 78,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С,Д) (II ГРУППА) 18/19 мм",
+   "article": "CAT-00078",
+   "field": "thickness_mm",
+   "new_value": 19.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=78",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С,Д) (II ГРУППА) 18/19 мм"
+  },
+  {
+   "price_item_id": 79,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С26) (I ГРУППА) 18/19 мм",
+   "article": "CAT-00079",
+   "field": "thickness_mm",
+   "new_value": 19.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=79",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С26) (I ГРУППА) 18/19 мм"
+  },
+  {
+   "price_item_id": 80,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С26) (II ГРУППА) 18/19 мм",
+   "article": "CAT-00080",
+   "field": "thickness_mm",
+   "new_value": 19.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=80",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С26) (II ГРУППА) 18/19 мм"
+  },
+  {
+   "price_item_id": 81,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ БКЗ ФРЕЗЕРОВКИ (I ГРУППА) 22 мм",
+   "article": "CAT-00081",
+   "field": "thickness_mm",
+   "new_value": 22.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=81",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ БКЗ ФРЕЗЕРОВКИ (I ГРУППА) 22 мм"
+  },
+  {
+   "price_item_id": 82,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ БКЗ ФРЕЗЕРОВКИ (II ГРУППА) 22 мм",
+   "article": "CAT-00082",
+   "field": "thickness_mm",
+   "new_value": 22.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=82",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ БКЗ ФРЕЗЕРОВКИ (II ГРУППА) 22 мм"
+  },
+  {
+   "price_item_id": 83,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С28,C29) (I ГРУППА) 22 мм",
+   "article": "CAT-00083",
+   "field": "thickness_mm",
+   "new_value": 22.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=83",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С28,C29) (I ГРУППА) 22 мм"
+  },
+  {
+   "price_item_id": 84,
+   "name": "ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С28,C29) (II ГРУППА) 22 мм",
+   "article": "CAT-00084",
+   "field": "thickness_mm",
+   "new_value": 22.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=84",
+   "detail": "наименование: ФАСАДЫ ПВХ ЭФТРИ ПРЕМИУМ ФРЕЗЕРОВКА (С28,C29) (II ГРУППА) 22 мм"
+  },
+  {
+   "price_item_id": 299,
+   "name": "EGGER ЛМДФ",
+   "article": "CAT-00299",
+   "field": "thickness_mm",
+   "new_value": 16.0,
+   "source_type": "previous_project_pro100",
+   "source_ref": "docs\\pro100_reports\\Виктория  Культура (Света) ванна\\details.txt, docs\\pro100_reports\\Виктория  Культура (Света) ванна\\materials.txt, docs\\pro100_reports\\Вордкласс каб.медика\\details.txt",
+   "detail": "толщина 16 мм в предыдущем проекте"
+  },
+  {
+   "price_item_id": 299,
+   "name": "EGGER ЛМДФ",
+   "article": "CAT-00299",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EGGER PERFECT SENSE smart  2800*1220 мм"
+  },
+  {
+   "price_item_id": 299,
+   "name": "EGGER ЛМДФ",
+   "article": "CAT-00299",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EGGER PERFECT SENSE smart  2800*1220 мм"
+  },
+  {
+   "price_item_id": 300,
+   "name": "EXTRAVERT однотон",
+   "article": "CAT-00300",
+   "field": "sheet_width_mm",
+   "new_value": 2750,
+   "source_type": "confirmed_sheet_format_registry",
+   "source_ref": "app/domain/catalog.py::SHEET_FORMATS",
+   "detail": "подтверждённый формат бренда EXTRAVERT"
+  },
+  {
+   "price_item_id": 300,
+   "name": "EXTRAVERT однотон",
+   "article": "CAT-00300",
+   "field": "sheet_height_mm",
+   "new_value": 1830,
+   "source_type": "confirmed_sheet_format_registry",
+   "source_ref": "app/domain/catalog.py::SHEET_FORMATS",
+   "detail": "подтверждённый формат бренда EXTRAVERT"
+  },
+  {
+   "price_item_id": 301,
+   "name": "EXTRAVERT текстуры",
+   "article": "CAT-00301",
+   "field": "sheet_width_mm",
+   "new_value": 2750,
+   "source_type": "confirmed_sheet_format_registry",
+   "source_ref": "app/domain/catalog.py::SHEET_FORMATS",
+   "detail": "подтверждённый формат бренда EXTRAVERT"
+  },
+  {
+   "price_item_id": 301,
+   "name": "EXTRAVERT текстуры",
+   "article": "CAT-00301",
+   "field": "sheet_height_mm",
+   "new_value": 1830,
+   "source_type": "confirmed_sheet_format_registry",
+   "source_ref": "app/domain/catalog.py::SHEET_FORMATS",
+   "detail": "подтверждённый формат бренда EXTRAVERT"
+  },
+  {
+   "price_item_id": 302,
+   "name": "LAMARTY однотон",
+   "article": "CAT-00302",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "confirmed_sheet_format_registry",
+   "source_ref": "app/domain/catalog.py::SHEET_FORMATS",
+   "detail": "подтверждённый формат бренда LAMARTY"
+  },
+  {
+   "price_item_id": 302,
+   "name": "LAMARTY однотон",
+   "article": "CAT-00302",
+   "field": "sheet_height_mm",
+   "new_value": 2070,
+   "source_type": "confirmed_sheet_format_registry",
+   "source_ref": "app/domain/catalog.py::SHEET_FORMATS",
+   "detail": "подтверждённый формат бренда LAMARTY"
+  },
+  {
+   "price_item_id": 303,
+   "name": "LAMARTY текстуры",
+   "article": "CAT-00303",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "confirmed_sheet_format_registry",
+   "source_ref": "app/domain/catalog.py::SHEET_FORMATS",
+   "detail": "подтверждённый формат бренда LAMARTY"
+  },
+  {
+   "price_item_id": 303,
+   "name": "LAMARTY текстуры",
+   "article": "CAT-00303",
+   "field": "sheet_height_mm",
+   "new_value": 2070,
+   "source_type": "confirmed_sheet_format_registry",
+   "source_ref": "app/domain/catalog.py::SHEET_FORMATS",
+   "detail": "подтверждённый формат бренда LAMARTY"
+  },
+  {
+   "price_item_id": 306,
+   "name": "EVOGLOSS 18мм",
+   "article": "CAT-00306",
+   "field": "thickness_mm",
+   "new_value": 18.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=306",
+   "detail": "наименование: EVOGLOSS 18мм"
+  },
+  {
+   "price_item_id": 306,
+   "name": "EVOGLOSS 18мм",
+   "article": "CAT-00306",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EVOGLOSS 18мм  МАТ и ГЛЯНЕЦ (2800*1220мм)"
+  },
+  {
+   "price_item_id": 306,
+   "name": "EVOGLOSS 18мм",
+   "article": "CAT-00306",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EVOGLOSS 18мм  МАТ и ГЛЯНЕЦ (2800*1220мм)"
+  },
+  {
+   "price_item_id": 307,
+   "name": "EVOGLOSS 16мм",
+   "article": "CAT-00307",
+   "field": "thickness_mm",
+   "new_value": 16.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=307",
+   "detail": "наименование: EVOGLOSS 16мм"
+  },
+  {
+   "price_item_id": 308,
+   "name": "EVOSOFT 18мм",
+   "article": "CAT-00308",
+   "field": "thickness_mm",
+   "new_value": 18.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=308",
+   "detail": "наименование: EVOSOFT 18мм"
+  },
+  {
+   "price_item_id": 312,
+   "name": "ETERNO МДФ (SANSATION)",
+   "article": "CAT-00312",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: МДФ ETERNO СЕНС  (2800*1220 мм)"
+  },
+  {
+   "price_item_id": 312,
+   "name": "ETERNO МДФ (SANSATION)",
+   "article": "CAT-00312",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: МДФ ETERNO СЕНС  (2800*1220 мм)"
+  },
+  {
+   "price_item_id": 313,
+   "name": "МДФ ETERNO (MTT)",
+   "article": "CAT-00313",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: МДФ ETERNO СЕНС  (2800*1220 мм)"
+  },
+  {
+   "price_item_id": 313,
+   "name": "МДФ ETERNO (MTT)",
+   "article": "CAT-00313",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: МДФ ETERNO СЕНС  (2800*1220 мм)"
+  },
+  {
+   "price_item_id": 314,
+   "name": "МДФ ETERNO (WOOD|LOFT)",
+   "article": "CAT-00314",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: МДФ ETERNO СЕНС  (2800*1220 мм)"
+  },
+  {
+   "price_item_id": 314,
+   "name": "МДФ ETERNO (WOOD|LOFT)",
+   "article": "CAT-00314",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: МДФ ETERNO СЕНС  (2800*1220 мм)"
+  },
+  {
+   "price_item_id": 344,
+   "name": "ФАСАДЫ АКРИЛОВЫЕ 18ММ ГЛЯНЕЦ",
+   "article": "CAT-00344",
+   "field": "thickness_mm",
+   "new_value": 18.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=344",
+   "detail": "наименование: ФАСАДЫ АКРИЛОВЫЕ 18ММ ГЛЯНЕЦ"
+  },
+  {
+   "price_item_id": 345,
+   "name": "ФАСАДЫ АКРИЛОВЫЕ 18ММ ГЛЯНЕЦ МЕТАЛЛИК",
+   "article": "CAT-00345",
+   "field": "thickness_mm",
+   "new_value": 18.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=345",
+   "detail": "наименование: ФАСАДЫ АКРИЛОВЫЕ 18ММ ГЛЯНЕЦ МЕТАЛЛИК"
+  },
+  {
+   "price_item_id": 346,
+   "name": "ФАСАДЫ АКРИЛОВЫЕ 18ММ МАТОВЫЙ",
+   "article": "CAT-00346",
+   "field": "thickness_mm",
+   "new_value": 18.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=346",
+   "detail": "наименование: ФАСАДЫ АКРИЛОВЫЕ 18ММ МАТОВЫЙ"
+  },
+  {
+   "price_item_id": 347,
+   "name": "ФАСАДЫ АКРИЛОВЫЕ 18ММ МАТОВЫЙ МЕТАЛЛИК",
+   "article": "CAT-00347",
+   "field": "thickness_mm",
+   "new_value": 18.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=347",
+   "detail": "наименование: ФАСАДЫ АКРИЛОВЫЕ 18ММ МАТОВЫЙ МЕТАЛЛИК"
+  },
+  {
+   "price_item_id": 352,
+   "name": "МДФ КРАШЕННЫЙ (ГЛЯНЕЦ)",
+   "article": "CAT-00352",
+   "field": "thickness_mm",
+   "new_value": 18.0,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EVOGLOSS 18мм  МАТ и ГЛЯНЕЦ (2800*1220мм)"
+  },
+  {
+   "price_item_id": 352,
+   "name": "МДФ КРАШЕННЫЙ (ГЛЯНЕЦ)",
+   "article": "CAT-00352",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EVOGLOSS 18мм  МАТ и ГЛЯНЕЦ (2800*1220мм)"
+  },
+  {
+   "price_item_id": 352,
+   "name": "МДФ КРАШЕННЫЙ (ГЛЯНЕЦ)",
+   "article": "CAT-00352",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EVOGLOSS 18мм  МАТ и ГЛЯНЕЦ (2800*1220мм)"
+  },
+  {
+   "price_item_id": 353,
+   "name": "МДФ КРАШЕННЫЙ 2 СТОРОНЫ (ГЛЯНЕЦ)",
+   "article": "CAT-00353",
+   "field": "thickness_mm",
+   "new_value": 18.0,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EVOGLOSS 18мм  МАТ и ГЛЯНЕЦ (2800*1220мм)"
+  },
+  {
+   "price_item_id": 353,
+   "name": "МДФ КРАШЕННЫЙ 2 СТОРОНЫ (ГЛЯНЕЦ)",
+   "article": "CAT-00353",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EVOGLOSS 18мм  МАТ и ГЛЯНЕЦ (2800*1220мм)"
+  },
+  {
+   "price_item_id": 353,
+   "name": "МДФ КРАШЕННЫЙ 2 СТОРОНЫ (ГЛЯНЕЦ)",
+   "article": "CAT-00353",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EVOGLOSS 18мм  МАТ и ГЛЯНЕЦ (2800*1220мм)"
+  },
+  {
+   "price_item_id": 354,
+   "name": "МДФ КРАШЕННЫЙ + ФРЕЗЕРОВКА (ГЛЯНЕЦ)",
+   "article": "CAT-00354",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EVOGLOSS 18мм  МАТ и ГЛЯНЕЦ (2800*1220мм)"
+  },
+  {
+   "price_item_id": 354,
+   "name": "МДФ КРАШЕННЫЙ + ФРЕЗЕРОВКА (ГЛЯНЕЦ)",
+   "article": "CAT-00354",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EVOGLOSS 18мм  МАТ и ГЛЯНЕЦ (2800*1220мм)"
+  },
+  {
+   "price_item_id": 355,
+   "name": "МДФ КРАШЕННЫЙ + ФРЕЗЕРОВКА 2 СТОРОНЫ (ГЛЯНЕЦ)",
+   "article": "CAT-00355",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EVOGLOSS 18мм  МАТ и ГЛЯНЕЦ (2800*1220мм)"
+  },
+  {
+   "price_item_id": 355,
+   "name": "МДФ КРАШЕННЫЙ + ФРЕЗЕРОВКА 2 СТОРОНЫ (ГЛЯНЕЦ)",
+   "article": "CAT-00355",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EVOGLOSS 18мм  МАТ и ГЛЯНЕЦ (2800*1220мм)"
+  },
+  {
+   "price_item_id": 497,
+   "name": "EGGER 4100*600",
+   "article": "CAT-00497",
+   "field": "sheet_width_mm",
+   "new_value": 4100,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=497",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 497,
+   "name": "EGGER 4100*600",
+   "article": "CAT-00497",
+   "field": "sheet_height_mm",
+   "new_value": 600,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=497",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 498,
+   "name": "EGGER (БЕЗ ПАСТФОРМИНГА) 4100*650",
+   "article": "CAT-00498",
+   "field": "sheet_width_mm",
+   "new_value": 4100,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=498",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 498,
+   "name": "EGGER (БЕЗ ПАСТФОРМИНГА) 4100*650",
+   "article": "CAT-00498",
+   "field": "sheet_height_mm",
+   "new_value": 650,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=498",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 499,
+   "name": "FORMA&STYLE 3000*1200",
+   "article": "CAT-00499",
+   "field": "sheet_width_mm",
+   "new_value": 3000,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=499",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 499,
+   "name": "FORMA&STYLE 3000*1200",
+   "article": "CAT-00499",
+   "field": "sheet_height_mm",
+   "new_value": 1200,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=499",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 500,
+   "name": "FORMA&STYLE 3050*600",
+   "article": "CAT-00500",
+   "field": "sheet_width_mm",
+   "new_value": 3050,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=500",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 500,
+   "name": "FORMA&STYLE 3050*600",
+   "article": "CAT-00500",
+   "field": "sheet_height_mm",
+   "new_value": 600,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=500",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 501,
+   "name": "FORMA&STYLE 4100*600",
+   "article": "CAT-00501",
+   "field": "sheet_width_mm",
+   "new_value": 4100,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=501",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 501,
+   "name": "FORMA&STYLE 4100*600",
+   "article": "CAT-00501",
+   "field": "sheet_height_mm",
+   "new_value": 600,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=501",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 502,
+   "name": "ЛДСП SLOTEX 4200*600",
+   "article": "CAT-00502",
+   "field": "sheet_width_mm",
+   "new_value": 4200,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=502",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 502,
+   "name": "ЛДСП SLOTEX 4200*600",
+   "article": "CAT-00502",
+   "field": "sheet_height_mm",
+   "new_value": 600,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=502",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 503,
+   "name": "ЛДСП SLOTEX 3000*600",
+   "article": "CAT-00503",
+   "field": "sheet_width_mm",
+   "new_value": 3000,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=503",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 503,
+   "name": "ЛДСП SLOTEX 3000*600",
+   "article": "CAT-00503",
+   "field": "sheet_height_mm",
+   "new_value": 600,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=503",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 504,
+   "name": "ЛДСП SLOTEX 3000*1200",
+   "article": "CAT-00504",
+   "field": "sheet_width_mm",
+   "new_value": 3000,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=504",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 504,
+   "name": "ЛДСП SLOTEX 3000*1200",
+   "article": "CAT-00504",
+   "field": "sheet_height_mm",
+   "new_value": 1200,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=504",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 513,
+   "name": "ПЛАНКА УГЛОВАЯ (R3) EGGER/FORM",
+   "article": "CAT-00513",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EGGER PERFECT SENSE smart  2800*1220 мм"
+  },
+  {
+   "price_item_id": 513,
+   "name": "ПЛАНКА УГЛОВАЯ (R3) EGGER/FORM",
+   "article": "CAT-00513",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EGGER PERFECT SENSE smart  2800*1220 мм"
+  },
+  {
+   "price_item_id": 514,
+   "name": "ПЛАНКА ТОРЦЕВАЯ (R3) EGGER/FORM",
+   "article": "CAT-00514",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EGGER PERFECT SENSE smart  2800*1220 мм"
+  },
+  {
+   "price_item_id": 514,
+   "name": "ПЛАНКА ТОРЦЕВАЯ (R3) EGGER/FORM",
+   "article": "CAT-00514",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EGGER PERFECT SENSE smart  2800*1220 мм"
+  },
+  {
+   "price_item_id": 515,
+   "name": "ПЛАНКА ЩЕЛЕВА (R3) EGGER/FORM",
+   "article": "CAT-00515",
+   "field": "sheet_width_mm",
+   "new_value": 2800,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EGGER PERFECT SENSE smart  2800*1220 мм"
+  },
+  {
+   "price_item_id": 515,
+   "name": "ПЛАНКА ЩЕЛЕВА (R3) EGGER/FORM",
+   "article": "CAT-00515",
+   "field": "sheet_height_mm",
+   "new_value": 1220,
+   "source_type": "price_template",
+   "source_ref": "templates/Таблица для расчетов пустая.xlsx",
+   "detail": "шаблон прайса: EGGER PERFECT SENSE smart  2800*1220 мм"
+  },
+  {
+   "price_item_id": 516,
+   "name": "СТЕНОВАЯ ПАНЕЛЬ ЛДСП EGGER 640*4100*8",
+   "article": "CAT-00516",
+   "field": "thickness_mm",
+   "new_value": 8.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=516",
+   "detail": "третье число в наименовании (стеновая панель)"
+  },
+  {
+   "price_item_id": 516,
+   "name": "СТЕНОВАЯ ПАНЕЛЬ ЛДСП EGGER 640*4100*8",
+   "article": "CAT-00516",
+   "field": "sheet_width_mm",
+   "new_value": 4100,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=516",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 516,
+   "name": "СТЕНОВАЯ ПАНЕЛЬ ЛДСП EGGER 640*4100*8",
+   "article": "CAT-00516",
+   "field": "sheet_height_mm",
+   "new_value": 640,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=516",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 517,
+   "name": "СТЕНОВАЯ ПАНЕЛЬ ЛДСП SLOTEX 600*4200*8",
+   "article": "CAT-00517",
+   "field": "thickness_mm",
+   "new_value": 8.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=517",
+   "detail": "третье число в наименовании (стеновая панель)"
+  },
+  {
+   "price_item_id": 517,
+   "name": "СТЕНОВАЯ ПАНЕЛЬ ЛДСП SLOTEX 600*4200*8",
+   "article": "CAT-00517",
+   "field": "sheet_width_mm",
+   "new_value": 4200,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=517",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 517,
+   "name": "СТЕНОВАЯ ПАНЕЛЬ ЛДСП SLOTEX 600*4200*8",
+   "article": "CAT-00517",
+   "field": "sheet_height_mm",
+   "new_value": 600,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=517",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 518,
+   "name": "СТЕНОВАЯ ПАНЕЛЬ ЛДСП FORM/STYLE 655*4100*6",
+   "article": "CAT-00518",
+   "field": "thickness_mm",
+   "new_value": 6.0,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=518",
+   "detail": "третье число в наименовании (стеновая панель)"
+  },
+  {
+   "price_item_id": 518,
+   "name": "СТЕНОВАЯ ПАНЕЛЬ ЛДСП FORM/STYLE 655*4100*6",
+   "article": "CAT-00518",
+   "field": "sheet_width_mm",
+   "new_value": 4100,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=518",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 518,
+   "name": "СТЕНОВАЯ ПАНЕЛЬ ЛДСП FORM/STYLE 655*4100*6",
+   "article": "CAT-00518",
+   "field": "sheet_height_mm",
+   "new_value": 655,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=518",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 519,
+   "name": "HPL ETERNO 3050*660",
+   "article": "CAT-00519",
+   "field": "sheet_width_mm",
+   "new_value": 3050,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=519",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 519,
+   "name": "HPL ETERNO 3050*660",
+   "article": "CAT-00519",
+   "field": "sheet_height_mm",
+   "new_value": 660,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=519",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 520,
+   "name": "HPL ETERNO 3050*1320",
+   "article": "CAT-00520",
+   "field": "sheet_width_mm",
+   "new_value": 3050,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=520",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 520,
+   "name": "HPL ETERNO 3050*1320",
+   "article": "CAT-00520",
+   "field": "sheet_height_mm",
+   "new_value": 1320,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=520",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 521,
+   "name": "HPL SLOTEX 3050*650",
+   "article": "CAT-00521",
+   "field": "sheet_width_mm",
+   "new_value": 3050,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=521",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 521,
+   "name": "HPL SLOTEX 3050*650",
+   "article": "CAT-00521",
+   "field": "sheet_height_mm",
+   "new_value": 650,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=521",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 522,
+   "name": "HPL SLOTEX 3050*1320",
+   "article": "CAT-00522",
+   "field": "sheet_width_mm",
+   "new_value": 3050,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=522",
+   "detail": "размеры в наименовании"
+  },
+  {
+   "price_item_id": 522,
+   "name": "HPL SLOTEX 3050*1320",
+   "article": "CAT-00522",
+   "field": "sheet_height_mm",
+   "new_value": 1320,
+   "source_type": "price_item_name",
+   "source_ref": "price_items.id=522",
+   "detail": "размеры в наименовании"
+  }
+ ],
+ "conflicts": [],
+ "unresolved": [
+  {
+   "price_item_id": 302,
+   "name": "LAMARTY однотон",
+   "article": "CAT-00302",
+   "field": "thickness_mm",
+   "values": [
+    16.0,
+    32.0
+   ],
+   "source_refs": [
+    "Olga_project\\Дядя Саша\\бланк заказа тумба.xlsx",
+    "Olga_project\\Дядя Саша\\бланк заказа.xlsx"
+   ],
+   "reason": "предыдущие проекты содержат разные толщины бренда LAMARTY: 16 мм, 32 мм"
+  },
+  {
+   "price_item_id": 303,
+   "name": "LAMARTY текстуры",
+   "article": "CAT-00303",
+   "field": "thickness_mm",
+   "values": [
+    16.0,
+    32.0
+   ],
+   "source_refs": [
+    "Olga_project\\Дядя Саша\\бланк заказа тумба.xlsx",
+    "Olga_project\\Дядя Саша\\бланк заказа.xlsx"
+   ],
+   "reason": "предыдущие проекты содержат разные толщины бренда LAMARTY: 16 мм, 32 мм"
+  }
+ ],
+ "changed_fields": 102,
+ "changed_items": 59,
+ "by_field": {
+  "thickness_mm": 34,
+  "sheet_width_mm": 34,
+  "sheet_height_mm": 34
+ },
+ "by_source": {
+  "previous_project_pro100": 3,
+  "confirmed_sheet_format_registry": 10,
+  "price_template": 31,
+  "price_item_name": 58
+ }
+}

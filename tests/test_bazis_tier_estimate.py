@@ -250,3 +250,35 @@ def test_missing_sheet_thickness_is_an_explicit_assumption() -> None:
         and float(item["assumed_value"]) == 16
         for item in row["assumptions"]
     )
+
+
+def test_confirmed_and_assumed_purchase_are_separated() -> None:
+    catalog_without_thickness = catalog()
+    for item in catalog_without_thickness["ldsp"]:
+        item["thickness_mm"] = None
+    row = tier_estimate(spec(), tier_key="base",
+                        catalog=catalog_without_thickness,
+                        hardware_counts={"hinges": 2, "handles": 1})
+    financial = row["financial"]
+    assert abs(
+        financial["purchase_known"]
+        - financial["purchase_confirmed"]
+        - financial["purchase_assumed"]
+        - financial["purchase_unverified_quantity"]
+    ) <= 0.01
+    assert financial["purchase_assumed"] > 0
+    assert financial["purchase_unverified_quantity"] > 0
+    assert row["client_price"]["available"] is False
+    assert row["client_price"]["status"] == "blocked"
+    assert row["client_price"]["amount_cash"] is None
+    assert row["client_price"]["blocking_reasons"]
+    assert row["estimate"].can_approve is False
+
+
+def test_incomplete_procurement_never_has_client_amount() -> None:
+    row = tier_estimate(spec(), tier_key="base", catalog=catalog(),
+                        hardware_counts={"hinges": 2, "handles": 1})
+    assert row["client_price"]["amount_cash"] is None
+    assert row["client_price"]["amount_noncash"] is None
+    assert row["client_price"]["diagnostic_amount_cash"] > 0
+    assert row["complete"] is False

@@ -165,10 +165,13 @@ def main() -> None:
         rows.append(row)
         print(
             f"{row['name']}: purchase={row['financial']['purchase_known']:.2f} "
+            f"confirmed={row['financial']['purchase_confirmed']:.2f} "
+            f"assumed={row['financial']['purchase_assumed']:.2f} "
             f"manufacturing={row['financial']['manufacturing']:.2f} "
             f"installation={row['financial']['installation']:.2f} "
             f"profit={row['financial']['profit']:.2f} "
-            f"final={row['financial']['final_cash']:.2f} "
+            f"diagnostic_total={row['financial']['final_cash']:.2f} "
+            f"client_price={row['client_price']['status']} "
             f"missing={len(row['missing'])} complete={row['complete']}"
         )
 
@@ -179,6 +182,9 @@ def main() -> None:
             "selections": row["selections"],
             "financial": row["financial"],
             "components": row["components"],
+            "components_confirmed": row["components_confirmed"],
+            "components_assumed": row["components_assumed"],
+            "components_unverified_quantity": row["components_unverified_quantity"],
             "policy": row["policy"],
             "diagnostic_only": True,
             "lines_total": row["lines_total"],
@@ -189,6 +195,7 @@ def main() -> None:
             "assignments": row.get("assignments") or [],
             "joint_nesting_scope": row.get("joint_nesting_scope"),
             "complete": row["complete"],
+            "client_price": row["client_price"],
             "blocking": row["blocking"],
             "geometry_notes": row["geometry_notes"],
             "lines": (row["procurement"].get("lines") or []),

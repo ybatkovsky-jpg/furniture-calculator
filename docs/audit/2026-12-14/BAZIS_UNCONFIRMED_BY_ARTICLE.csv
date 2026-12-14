@@ -1,0 +1,38 @@
+﻿article,article_status,price_item_id,price_name,source,reason,category,origin,count,tiers,amount_rub
+CAT-00493,internal_id,493,Ручка торцевая,Ручка торцевая,structural_sets_unverified,quantity_unverified,unverified_quantity,3,"base, comfort, standard",18150.0
+CAT-00124,internal_id,124,Петля Hettich накладная с доводчиком,Петля Hettich накладная с доводчиком,structural_sets_unverified,quantity_unverified,unverified_quantity,1,comfort,8568.0
+CAT-00112,internal_id,112,Петля Боярд EVO 155°,Петля Боярд EVO 155°,structural_sets_unverified,quantity_unverified,unverified_quantity,1,standard,7440.0
+CAT-00109,internal_id,109,Петля Боярд EVO 90°,Петля Боярд EVO 90°,structural_sets_unverified,quantity_unverified,unverified_quantity,1,base,3960.0
+CAT-00302,internal_id,302,LAMARTY однотон,LAMARTY однотон,thickness_assumed_mm,assumption,assumption,36,standard,0.0
+CAT-00304,internal_id,304,ТОМЛЕСДРЕВ белый,ТОМЛЕСДРЕВ белый,sheet_format_missing,technology_operation,missing,36,base,0.0
+,not_determined,,,Короб ящика х500,drawer_system_geometry_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,Кромка в ТОН / K04x43-S/ST,edge_dimensions_unverified,material_incompatible,missing,12,"base, comfort, standard",0.0
+,not_determined,,,Кромка КОРПУС лицевая / K04x19-S1,edge_dimensions_unverified,material_incompatible,missing,53,comfort,0.0
+,not_determined,,,Кромка КОРПУС скрытая / K04x19-S2,edge_dimensions_unverified,material_incompatible,missing,34,comfort,0.0
+,not_determined,,,Кромка ФАСАД / K04x19-S/F,edge_dimensions_unverified,material_incompatible,missing,60,comfort,0.0
+,not_determined,,,ШН Стенка,edge_list_unverified,technology_operation,missing,3,"base, comfort, standard",0.0
+,not_determined,,,ШП Стенка корпус,edge_list_unverified,technology_operation,missing,6,"base, comfort, standard",0.0
+,not_determined,,,ШВ Стенка,edge_list_unverified,technology_operation,missing,6,"base, comfort, standard",0.0
+,not_determined,,,Евровинт 7х50 х50,hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,Евровинт 7х50 / EK-7x50,hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,Евровинт 7х50,hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,Уголок х50,hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,Уголок / UCZMF,hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,Демпфер силиконовый / DS,hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,ШВ Газлифты-А,hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,Газлифт лв / GLL,hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,Опора,hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,"Газлифт лв, опора",hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,"Газлифт лв, вращение",hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,"Газлифт лв, подъем",hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,"Газлифт лв, поворот",hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,Газлифт пр / GLR,hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,"Газлифт пр, опора",hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,"Газлифт пр, вращение",hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,"Газлифт пр, подъем",hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,"Газлифт пр, поворот",hardware_purchase_quantity_unverified,quantity_unverified,missing,3,"base, comfort, standard",0.0
+,not_determined,,,ЛДВП 04мм / LDVP/04,material_identity_missing,technology_operation,missing,9,"base, comfort, standard",0.0
+,not_determined,,,Фасад 16мм / F/16,no_compatible_tier_material,material_incompatible,missing,30,"comfort, standard",0.0
+,not_determined,,,Столешница 38мм / ST/38,no_exact_price_match,missing_price,missing,6,"base, comfort, standard",0.0
+,not_determined,,,Профиль1,profile_candidate,technology_operation,missing,3,"base, comfort, standard",0.0
+,not_determined,,,Панель,profile_candidate,technology_operation,missing,42,"base, comfort, standard",0.0

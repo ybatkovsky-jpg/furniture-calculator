@@ -299,13 +299,16 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
             elif thickness_assumed:
                 # У позиции прайса толщина не заполнена. Мы не переписываем
                 # характеристику позиции: фиксируем допущение отдельно.
-                assumptions.append({
+                assumption_row = {
                     'source': source, 'ref': ref, 'characteristic': 'thickness_mm',
                     'assumed_value': str(t),
                     'basis': 'толщина CAD-панели; в позиции прайса толщина не указана',
                     'price_item_id': item.get('id'),
-                })
+                    'reason': 'thickness_assumed_mm',
+                    'category': 'assumption',
+                }
                 if _unit(item['price_unit']) == 'м²':
+                    assumptions.append(assumption_row)
                     line(item, source, w * h * q / Decimal(1_000_000), [ref],
                          quantity_basis='rectangular_blank_area',
                          characteristic_status='assumed',
@@ -317,6 +320,7 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
                     elif _norm(item.get('grain_direction')) not in ('нет', 'none', 'без текстуры'):
                         issue(source, 'grain_convention_unverified', [ref])
                     else:
+                        assumptions.append(assumption_row)
                         groups[(item['id'], source, t)].append((item, ref, w, h, int(q), t))
             elif _unit(item['price_unit']) == 'м²':
                 line(item, source, w * h * q / Decimal(1_000_000), [ref],
@@ -447,10 +451,29 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
                  thickness_assumed_mm=(str(rows[0][5])
                                        if _decimal(item.get('thickness_mm')) is None else None))
 
-    return {'price_version': version, 'lines': lines, 'missing': missing,
-            'unverified_quantities': unverified,
-            'assumptions': assumptions,
-            'joint_nesting_scope': 'order',
-            'known_purchase_cost_rub': _amount(sum((Decimal(row['amount_rub']) for row in lines), Decimal(0))) if lines else None,
-            'complete': False, 'can_issue_kp': False,
-            'note': 'Частичная закупочная оценка; не полная себестоимость и не цена клиенту.'}
+    for row in lines:
+        if row.get('characteristic_status') == 'assumed':
+            row['cost_class'] = 'assumed_characteristic'
+        elif row.get('quantity_status') == 'unverified':
+            row['cost_class'] = 'unverified_quantity'
+        else:
+            row['cost_class'] = 'confirmed'
+    by_status = defaultdict(lambda: Decimal(0))
+    for row in lines:
+        by_status[row['cost_class']] += Decimal(row['amount_rub'])
+    total = sum(by_status.values(), Decimal(0))
+    return {
+        'price_version': version, 'lines': lines, 'missing': missing,
+        'unverified_quantities': unverified,
+        'assumptions': assumptions,
+        'joint_nesting_scope': 'order',
+        'known_purchase_cost_rub': _amount(total) if lines else None,
+        'confirmed_purchase_cost_rub': _amount(by_status['confirmed']),
+        'assumed_characteristic_cost_rub': _amount(by_status['assumed_characteristic']),
+        'unverified_quantity_cost_rub': _amount(by_status['unverified_quantity']),
+        'cost_breakdown_by_status': {
+            key: _amount(value) for key, value in by_status.items()
+        },
+        'complete': False, 'can_issue_kp': False,
+        'note': 'Частичная закупочная оценка; не полная себестоимость и не цена клиенту.',
+    }

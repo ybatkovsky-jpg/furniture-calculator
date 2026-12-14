@@ -112,3 +112,26 @@ def test_duplicate_paths_warn_without_dropping_nodes():
     spec = tree_to_spec({"objects": [panel(), panel()]})
     assert len(spec.products[0]["object_inventory"]) == 2
     assert any("повтор идентификатора" in warning for warning in spec.warnings)
+
+
+def test_facade_assembly_with_handle_label_is_not_hardware():
+    assembly = {"path": "model.1", "name": "ШН Фасад 16мм, 1Д-ФН лв, ручка верх"}
+    facade = panel(path="model.1.0", name="ШН Дверь лв", material="Фасад 16мм")
+    handle = {"path": "model.1.1", "name": "Ручка-скоба 96мм"}
+    spec = tree_to_spec({"objects": [assembly, facade, handle]})
+    product = spec.products[0]
+    assert len(product["panels"]) == 1
+    assert [row["name"] for row in product["extra_materials"]] == [handle["name"]]
+    assert product["object_inventory"][0]["classification"] == "facade_assembly_candidate"
+    assert product["object_inventory"][0]["source"] == assembly
+    assert not spec.complete
+
+
+def test_facade_word_does_not_hide_actual_hardware():
+    objects = [{"path": "model.1", "name": "Ручка для фасада"},
+               {"path": "model.1.0", "name": "Винт"},
+               {"path": "model.2", "name": "ШН Фасад, ручка верх"}]
+    spec = tree_to_spec({"objects": objects})
+    assert {row["name"] for row in spec.products[0]["extra_materials"]} == {
+        "Ручка для фасада", "ШН Фасад, ручка верх"
+    }

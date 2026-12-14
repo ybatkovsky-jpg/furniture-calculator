@@ -88,7 +88,8 @@ class TestBazisJobIsolation(unittest.TestCase):
             (out / "MODEL_COST.json").write_text(json.dumps({
                 "job_id": "other" if self.mode == "wrong_job" else env["MODEL_JOB_ID"],
                 "model": env["MODEL_PATH"], "model_file": env["MODEL_FILE"],
-                "objects": 1, "cost_default_30": 500, "sheets": 1}))
+                "objects": 1, "known_purchase_cost_rub": "500.00",
+                "complete": False, "can_issue_kp": False, "price_version": "test"}))
         return subprocess.CompletedProcess(args[0], 0, "", "")
 
     def execute(self):
@@ -146,7 +147,8 @@ class TestBazisJobIsolation(unittest.TestCase):
         self.assertNotEqual(a["model"], b["model"])
         self.assertNotEqual(a["cost_path"], b["cost_path"])
         self.assertEqual((a["status"], b["status"]), ("preliminary", "preliminary"))
-        self.assertEqual((a["cost_30"], b["cost_30"]), (500, 500))
+        self.assertEqual((a["known_purchase_cost_rub"], b["known_purchase_cost_rub"]), ("500.00", "500.00"))
+        self.assertNotIn("cost_30", a)
 
     def test_unsupported_module_is_not_silently_removed(self):
         self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base", "construction_id": "door", "facades": 1, "drawers": 0, "library_width_mm": 600, "height_mm": 720, "depth_mm": 560}, {"type": "unknown"}]}))

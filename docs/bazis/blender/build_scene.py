@@ -31,6 +31,12 @@ def _material(name: str, color: list[float]):
     return material
 
 
+def bazis_to_blender_mm(point):
+    """Right-handed conversion: BAZIS Y-up, +Z front -> Blender Z-up, -Y front."""
+    x, y, z = point
+    return (x, -z, y)
+
+
 def build(payload: dict) -> None:
     for obj in list(bpy.data.objects):
         bpy.data.objects.remove(obj, do_unlink=True)
@@ -41,6 +47,7 @@ def build(payload: dict) -> None:
     root = bpy.data.objects.new("BAZIS_ORDER", None)
     bpy.context.collection.objects.link(root)
     root.scale = (0.001, 0.001, 0.001)  # JSON в миллиметрах
+    root["coordinate_mapping"] = "X,-Z,Y"
 
     built = 0
     for panel in payload.get("panels", []):
@@ -51,7 +58,7 @@ def build(payload: dict) -> None:
             continue
         name = str(panel.get("id") or f"panel-{built}")
         geometry = bpy.data.meshes.new(name)
-        geometry.from_pydata([tuple(vertex) for vertex in vertices], [], [tuple(face) for face in faces])
+        geometry.from_pydata([bazis_to_blender_mm(vertex) for vertex in vertices], [], [tuple(face) for face in faces])
         geometry.update()
         obj = bpy.data.objects.new(name, geometry)
         bpy.context.collection.objects.link(obj)
@@ -82,7 +89,7 @@ def build(payload: dict) -> None:
         import mathutils
 
         corners = [
-            mathutils.Vector(panel["bounds_mm"][key])
+            mathutils.Vector(bazis_to_blender_mm(panel["bounds_mm"][key]))
             for panel in payload.get("panels", []) if panel.get("bounds_mm")
             for key in ("min", "max")
         ]

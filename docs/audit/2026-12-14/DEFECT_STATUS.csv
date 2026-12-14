@@ -1,15 +1,15 @@
 ﻿id,priority,title,status,commit,verified_by,verified_at,note
-CORE-01,P0,Совместный раскрой не влияет на закупочную стоимость материалов,VERIFIED,0f9a713,agent,2026-12-14T03:54:10+00:00,joint_nesting до calculate_cost; n=1/2/3 material 6980/6980/12580; test_joint_nesting_uses_sheets
-CORE-02,P0,product_from_result теряет деталировку: OrderProduct.parts всегда пуст,VERIFIED,0f9a713,agent,2026-12-14T03:54:10+00:00,"product_from_result: parts=6, sheet_prices, sheet_sizes, grain_locked; test_product_carries_parts"
-CORE-03,P0,"Сумма строк КП/Excel не равна итогу при скидке, наценке или бонусе дизайнера",VERIFIED,bb323a8,agent,2026-12-14T03:42:18+00:00,order_lines: sum=final; скидка/бонус строками; tests/test_financial_core.py
+CORE-01,P0,Совместный раскрой не влияет на закупочную стоимость материалов,IN_PROGRESS,9300eb9,agent,2026-12-14T03:54:10+00:00,"независимая проверка: смешанный заказ терял материал; исправлено, тест test_mixed_order_keeps_preliminary_product_cost"
+CORE-02,P0,product_from_result теряет деталировку: OrderProduct.parts всегда пуст,IN_PROGRESS,9300eb9,agent,2026-12-14T03:54:10+00:00,группировка по артикулу/декору/толщине/формату; тест different_materials
+CORE-03,P0,"Сумма строк КП/Excel не равна итогу при скидке, наценке или бонусе дизайнера",IN_PROGRESS,9300eb9,agent,2026-12-14T03:42:18+00:00,утверждение конкретной версии и Excel из снимка; тест approve_old_version
 CORE-04,P0,Один и тот же заказ стоит по-разному: calculate_full_cost и OrderTotals расходятся на 1 613 ₽,VERIFIED,ca7cf57,agent,2026-12-14T03:42:18+00:00,full_cost == order_totals; apply_order_totals удалён; exp_finance delta 0
 BAZ-01,P0,Оркестратор БАЗИС принимает устаревший MODEL_COST.json от предыдущего задания,OPEN,,,,
 BAZ-02,P0,Подтверждённые размеры и неподдерживаемые модули теряются при передаче в БАЗИС,OPEN,,,,
-REC-01,P0,Неразмещённые при раскрое детали не блокируют выпуск КП,VERIFIED,0f9a713,agent,2026-12-14T03:54:10+00:00,unplaced -> blocking; 16 деталей -> can_issue false/409; test_unplaced_part_blocks_kp
+REC-01,P0,Неразмещённые при раскрое детали не блокируют выпуск КП,IN_PROGRESS,9300eb9,agent,2026-12-14T03:54:10+00:00,unplaced совместного раскроя и below_cost блокируют КП; тесты
 FIN-01,P0,Чистая прибыль и налоговая база завышены: в расходах только закупка,VERIFIED,ca7cf57,agent,2026-12-14T03:42:19+00:00,"tax_base=final-subtotal-delivery_internal-tech-salaries; 76 623 / 65 129,55"
-SEC-01,P0,Перезапись чужого заказа по order_id и смена владельца,VERIFIED,ee47e06,agent,2026-12-14T03:29:42+00:00,tests/test_order_access.py: 8 passed; X-Client-Id удалён; owner из сессии
-STO-01,P0,Импорт orders.json теряет историю версий и владельца и переименовывает источник,VERIFIED,8165d0a,agent,2026-12-14T04:23:44+00:00,"3 заказа/2 версии, owner сохранён, исходник цел; tests/test_order_store_history.py"
-STO-02,P0,Конкурентная запись заказа теряет сохранения (UNIQUE constraint),VERIFIED,8165d0a,agent,2026-12-14T04:23:44+00:00,"10 потоков -> 10 версий, 0 ошибок; expected_version -> 409"
+SEC-01,P0,Перезапись чужого заказа по order_id и смена владельца,IN_PROGRESS,9300eb9,agent,2026-12-14T03:29:42+00:00,"owner внутри транзакции, конкурентное создание: 1 победитель"
+STO-01,P0,Импорт orders.json теряет историю версий и владельца и переименовывает источник,IN_PROGRESS,9300eb9,agent,2026-12-14T04:23:44+00:00,load_version/approve конкретного снимка; тест
+STO-02,P0,Конкурентная запись заказа теряет сохранения (UNIQUE constraint),IN_PROGRESS,9300eb9,agent,2026-12-14T04:23:44+00:00,expected_version обязателен для существующего заказа
 SEC-03,P0,Действующий API-ключ в истории Git,IN_PROGRESS,,,,процедура SEC03_KEY_ROTATION.md подготовлена; нужна ротация и разрешение на историю
 CORE-05,P1,calculate_order молча игнорирует risk_reserve_rate и min_margin_rate политики,VERIFIED,ca7cf57,agent,2026-12-14T03:42:19+00:00,policy.as_cost_kwargs: risk/min_margin; test_order_respects_policy
 FIN-02,P1,При бонусе дизайнера проверка сходимости итога отключается,VERIFIED,ca7cf57,agent,2026-12-14T03:42:19+00:00,bonus входит в формулу; test_bonus_does_not_disable_final_total_check

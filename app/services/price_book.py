@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain.estimate import PriceCatalog
 from app.models.price import PriceItem
+from app.services.price_source import resolve_db_path
 
 # key → (наборы синонимов, ожидаемая единица или None)
 PRICE_BOOK_RULES: dict[str, tuple[tuple[tuple[str, ...], ...], str | None]] = {
@@ -111,7 +112,7 @@ def load_price_book_sync(db_path: str | Path | None = None) -> dict[str, float]:
     import sqlite3
     from types import SimpleNamespace
 
-    path = Path(db_path) if db_path else Path(__file__).resolve().parents[2] / "data" / "furniture.db"
+    path = resolve_db_path(db_path)
     connection = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     connection.row_factory = sqlite3.Row
     try:
@@ -185,7 +186,7 @@ def load_price_catalog_sync(db_path: str | Path | None = None) -> PriceCatalog:
     import sqlite3
     from types import SimpleNamespace
 
-    path = Path(db_path) if db_path else Path(__file__).resolve().parents[2] / "data" / "furniture.db"
+    path = resolve_db_path(db_path)
     connection = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     connection.row_factory = sqlite3.Row
     try:

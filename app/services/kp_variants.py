@@ -1,79 +1,141 @@
-"""Варианты коммерческого предложения: стандарт / стандарт / комфорт.
+"""Варианты коммерческого предложения: стандарт / премиум / VIP.
 
 Один и тот же состав считается трижды — меняются материалы и фурнитура.
-Ступени заданы **по назначению позиции**, а не по цене: в прайсе есть стеновые
-панели и подъёмники, и «самая дорогая ЛДСП» оказывается панелью 600×4200×8.
+Ступени заданы **по назначению и атрибутам позиции**, а не по цене: в прайсе
+есть стеновые панели и подъёмники, и «самая дорогая ЛДСП» оказывается панелью
+600×4200×8.
 
-Расчёт каждого варианта идёт через `calculate_full_cost` — это полноценная
-смета, а не наценка на базовую.
+Что изменилось (пакет 2026-12-14)
+---------------------------------
+1. Прайс читается одним загрузчиком `variant_catalog.load_catalog` через
+   `price_source` — тот же путь к БД, что у сметы, и только на чтение.
+2. Выбор материала идёт по правилу ступени и проверкам совместимости
+   (единица, толщина, формат, декор, назначение). Цена не задаёт порядок
+   кандидатов; при неоднозначности решают атрибуты и ID, а не прайс-лист.
+3. В снимке варианта хранятся артикулы: SKU, внутренний код и ID позиции
+   прайса, статус подтверждения цены.
+4. Толщина фасада меняет геометрию (`app.domain.facade_geometry`): общая
+   глубина, ширина створки, пометки для технолога.
+
+Расчёт каждого варианта по-прежнему идёт через `calculate_full_cost` —
+второго калькулятора нет.
 """
 
 from __future__ import annotations
 
-import sqlite3
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from app.domain.facade_geometry import (
+    FACADE_BASE_THICKNESS_MM,
+    apply_facade_thickness,
+)
 from app.services.calc_engine import calculate_full_cost
 from app.services.cost_calc import DiscountInfo
 from app.services.price_book import load_price_book_sync
-
-DB_PATH = Path(__file__).resolve().parents[2] / "data" / "furniture.db"
-
-CATEGORIES = {
-    "ldsp": ("ЛДСП",),
-    "edge": ("Кромка",),
-    "facades": ("Фасады", "МДФ плиты", "МДФ", "ЭФТРИ ПВХ", "Алюминиевый фасад"),
-    "hinges": ("Петли",),
-    "drawers": ("Ящики",),
-    "handles": ("Ручки",),
-}
-
-# Что не может быть основным материалом варианта.
-EXCLUDE = (
-    "стеновая", "подъемник", "подъёмник", "сушка", "лоток", "поддон",
-    "профиль", "холодильник", "узкой алюм", "для стекла", "угловая", "петля-",
+from app.services.price_source import DEFAULT_DB_PATH, resolve_db_path
+from app.services.variant_catalog import (
+    ROLE_CATEGORIES,
+    Requirements,
+    Rule,
+    Selection,
+    load_catalog,
+    select_entry,
 )
 
-# Ступени: (название, описание, правила поиска по категориям).
-# Правило — кортеж подстрок; первое совпадение выигрывает, иначе берётся
-# медиана диапазона (для стандарта) или край (для базы/комфорта).
-TIERS: tuple[tuple[str, str, dict[str, tuple[str, ...]]], ...] = (
+# Совместимость: исторический путь к прайсу. Тесты и веб подменяют DB_PATH.
+DB_PATH = DEFAULT_DB_PATH
+
+CATEGORIES = ROLE_CATEGORIES
+
+# Ступени: (название, описание, правила по ролям комплектации).
+# `require` — обязательные подстроки, `prefer` — приоритет внутри правила,
+# `forbid` — что не может попасть в ступень (Push, внутренние ящики, и т. п.).
+TIERS: tuple[tuple[str, str, dict[str, Rule]], ...] = (
     (
         "Стандарт",
         "Практичное решение: надёжные материалы без переплаты",
         {
-            "ldsp": ("томлесдрев", "extravert"),
-            "facades": ("пвх", "ivego"),
-            "hinges": ("), "),
-            "drawers": ("старт",),
-            "handles": ("ручка торцевая",),
-            "edge": ("extravert", "evo"),
+            "ldsp": Rule(require=("томлесдрев",)),
+            "facades": Rule(
+                require=("пвх",),
+                prefer=("простая фрезеровка", "(i группа)", "i категория"),
+                forbid=("сложная", "премиум", "18/19"),
+            ),
+            "hinges": Rule(
+                require=("петля",),
+                prefer=("петля evo накладная", "боярд evo 90"),
+                forbid=("155", "ф/п", "узкой алюм", "холодильник"),
+            ),
+            "drawers": Rule(
+                require=("старт",),
+                prefer=("h=86", "низких фасадов"),
+                forbid=("push",),
+            ),
+            "handles": Rule(require=("ручк",), prefer=("торцевая",)),
+            "edge": Rule(
+                require=("extravert",),
+                prefer=("0,4*19", "0.4*19", "0,4*35", "0.4*35"),
+            ),
         },
     ),
     (
         "Премиум",
         "Оптимальный выбор: износостойкие фасады и доводчики",
         {
-            "ldsp": ("lamarty", "slotex 3000"),
-            "facades": ("акриловые 18мм матовый", "акрил"),
-            "hinges": ("боярд evo", "blum накладная", "блюм", "боярд"),
-            "drawers": ("avantech", "innotech"),
-            "handles": ("ручка торцевая",),
-            "edge": ("egger", "agt"),
+            "ldsp": Rule(require=("lamarty",), prefer=("однотон",)),
+            "facades": Rule(
+                require=("акрилов",),
+                prefer=("матовый",),
+                forbid=("металлик",),
+            ),
+            "hinges": Rule(
+                require=("петля",),
+                prefer=(
+                    "боярд evo 155",
+                    "hettich накладная",
+                    "blum накладная",
+                    "боярд evo 90",
+                ),
+                forbid=("узкой алюм", "холодильник"),
+            ),
+            "drawers": Rule(
+                require=("ящик",),
+                prefer=("avantech you", "innotech"),
+                forbid=("внутренний", "p20", "духовк"),
+            ),
+            "handles": Rule(require=("ручк",), prefer=("торцевая",)),
+            "edge": Rule(require=("egger",), prefer=("0,4*19", "0.4*19")),
         },
     ),
     (
         "VIP",
         "Премиум: акрил или эмаль, фурнитура Blum / LEGRABOX",
         {
-            "ldsp": ("egger", "lamarty"),
-            "facades": ("глянец металлик", "глянец", "акрил"),
-            "hinges": ("blum 155", "blum накладная", "hettich", "blum"),
-            "drawers": ("legrabox", "avantech you"),
-            "handles": ("ручка торцевая",),
-            "edge": ("supramat", "agt", "мдф"),
+            "ldsp": Rule(
+                require=("egger",),
+                forbid=("стеновая", "панель", "столешниц"),
+            ),
+            "facades": Rule(
+                require=("акрилов",),
+                prefer=("глянец металлик",),
+                forbid=("матовый",),
+            ),
+            "hinges": Rule(
+                require=("петля",),
+                prefer=("blum 155", "blum накладная", "hettich накладная"),
+                forbid=("холодильник", "узкой алюм"),
+            ),
+            "drawers": Rule(
+                require=("legrabox",),
+                forbid=("внутренний", "tip on", "духовк", "push"),
+            ),
+            "handles": Rule(require=("ручк",), prefer=("торцевая",)),
+            "edge": Rule(
+                prefer=("supramat", "agt 1*22", "agt"),
+                forbid=("eter",),
+            ),
         },
     ),
 )
@@ -102,6 +164,11 @@ class Variant:
     tier: str = ""
     can_issue_kp: bool = True
     missing_prices: list[str] = field(default_factory=list)
+    # Пакет 2026-12-14: артикулы, проверка совместимости, геометрия фасада.
+    articles: list[dict] = field(default_factory=list)
+    selection: dict[str, dict] = field(default_factory=dict)
+    geometry: list[dict] = field(default_factory=list)
+    facade_thickness_mm: float | None = None
 
     def as_dict(self) -> dict[str, Any]:
         """Сериализация для снимка утверждённого КП."""
@@ -117,6 +184,10 @@ class Variant:
             "warnings": list(self.warnings),
             "can_issue_kp": self.can_issue_kp,
             "missing_prices": list(self.missing_prices),
+            "articles": list(self.articles),
+            "selection": dict(self.selection),
+            "geometry": list(self.geometry),
+            "facade_thickness_mm": self.facade_thickness_mm,
         }
 
     @classmethod
@@ -133,116 +204,158 @@ class Variant:
             tier=str(data.get("tier") or ""),
             can_issue_kp=bool(data.get("can_issue_kp", True)),
             missing_prices=list(data.get("missing_prices") or []),
+            articles=list(data.get("articles") or []),
+            selection=dict(data.get("selection") or {}),
+            geometry=list(data.get("geometry") or []),
+            facade_thickness_mm=data.get("facade_thickness_mm"),
         )
 
 
-def _catalog() -> dict[str, list[dict]]:
-    """Активные позиции прайса по нужным категориям, по возрастанию цены."""
-    connection = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
-    connection.row_factory = sqlite3.Row
-    try:
-        catalog: dict[str, list[dict]] = {}
-        for key, categories in CATEGORIES.items():
-            placeholders = ",".join("?" for _ in categories)
-            rows = connection.execute(
-                f"select * from price_items where is_active=1 and unit_price is not null "
-                f"and category in ({placeholders}) order by unit_price asc",
-                categories,
-            ).fetchall()
-            items = [
-                dict(row)
-                for row in rows
-                if not any(word in (row["name"] or "").lower() for word in EXCLUDE)
-            ]
-            # Фасады в движке считаются за м² (`_calculate_facades_cost` берёт
-            # цену как цену квадратного метра). Позиции «за лист» и «за метр»
-            # сюда не годятся — иначе цена листа умножается на м².
-            if key == "facades":
-                items = [item for item in items if item["price_unit"] == "м²"]
-            catalog[key] = items
-        return catalog
-    finally:
-        connection.close()
-
-
-def _pick(items: list[dict], patterns: tuple[str, ...], share: float) -> dict | None:
-    """Позиция по правилу; если правила нет — по ценовой доле диапазона."""
-    if not items:
-        return None
-    for pattern in patterns:
-        if pattern == "), ":
-            # «самая дешёвая» — отдельное правило без текстового совпадения.
-            return items[0]
-        for item in items:
-            if pattern in (item["name"] or "").lower():
-                return item
-    index = min(len(items) - 1, max(0, round((len(items) - 1) * share)))
-    return items[index]
+def _catalog(db_path: str | Path | None = None) -> dict[str, list[dict]]:
+    """Активные позиции прайса по ролям через единый загрузчик."""
+    return load_catalog(db_path if db_path is not None else DB_PATH)
 
 
 def _materials_for(
-    catalog: dict[str, list[dict]], rules: dict[str, tuple[str, ...]], share: float
-) -> tuple[dict, dict, str]:
-    """Материалы, фурнитура и строка «что входит» для варианта."""
-    ldsp = _pick(catalog["ldsp"], rules["ldsp"], share)
-    edge = _pick(catalog["edge"], rules["edge"], share)
-    facade = _pick(catalog["facades"], rules["facades"], share)
-    hinges = _pick(catalog["hinges"], rules["hinges"], share)
-    drawers = _pick(catalog["drawers"], rules["drawers"], share)
-    handles = _pick(catalog.get("handles", []), rules.get("handles", ()), share)
+    catalog: dict[str, list[dict]],
+    rules: dict[str, Rule],
+    requirements: Requirements,
+) -> tuple[
+    dict[str, Any],
+    dict[str, Any],
+    str,
+    list[dict],
+    dict[str, Selection],
+    list[str],
+]:
+    """Подобрать комплектацию варианта и собрать проверяемый снимок."""
+    selections: dict[str, Selection] = {}
+    for role in ROLE_CATEGORIES:
+        rule = rules.get(role, Rule())
+        selections[role] = select_entry(catalog.get(role, []), role, rule, requirements)
+
+    def article(role: str) -> dict | None:
+        selection = selections[role]
+        return selection.article(role) if selection.entry is not None else None
 
     materials: dict[str, Any] = {}
-    if ldsp:
+    ldsp = selections["ldsp"].entry
+    if ldsp is not None:
         materials["ldsp"] = {
-            "id": ldsp["id"],
-            "name": ldsp["name"],
-            "price": ldsp["unit_price"],
-            "price_unit": ldsp["price_unit"],
-            "thickness_mm": ldsp["thickness_mm"],
-            "brand": ldsp["brand"],
+            "id": ldsp.id,
+            "name": ldsp.name,
+            "price": ldsp.price,
+            "price_unit": ldsp.unit,
+            "thickness_mm": ldsp.thickness_mm,
+            "brand": ldsp.brand,
+            "sku": ldsp.sku or None,
+            "internal_id": ldsp.internal_id or None,
+            "sheet_format_mm": list(ldsp.sheet_format_mm) if ldsp.sheet_format_mm else None,
         }
-    if edge:
+    edge = selections["edge"].entry
+    if edge is not None:
         materials["edge"] = {
-            "id": edge["id"],
-            "name": edge["name"],
-            "price": edge["unit_price"],
+            "id": edge.id,
+            "name": edge.name,
+            "price": edge.price,
+            "sku": edge.sku or None,
+            "internal_id": edge.internal_id or None,
+            "thickness_mm": edge.edge_size_mm[0],
+            "width_mm": edge.edge_size_mm[1],
         }
-    if facade:
+    facade = selections["facades"].entry
+    if facade is not None:
         materials["facades"] = {
-            "id": facade["id"],
-            "name": facade["name"],
-            "price": facade["unit_price"],
-            "price_unit": facade["price_unit"],
+            "id": facade.id,
+            "name": facade.name,
+            "price": facade.price,
+            "price_unit": facade.unit,
+            "thickness_mm": facade.thickness_mm,
+            "decor": facade.decor,
+            "sku": facade.sku or None,
+            "internal_id": facade.internal_id or None,
         }
 
     hardware: dict[str, Any] = {}
-    if hinges:
-        hardware["hinges"] = {
-            "id": hinges["id"],
-            "name": hinges["name"],
-            "price": hinges["unit_price"],
-        }
-    if drawers:
-        hardware["drawers"] = {
-            "id": drawers["id"],
-            "name": drawers["name"],
-            "price": drawers["unit_price"],
-        }
-    if handles:
-        hardware["handles"] = {
-            "id": handles["id"],
-            "name": handles["name"],
-            "price": handles["unit_price"],
-        }
+    for role, key in (("hinges", "hinges"), ("drawers", "drawers"), ("handles", "handles")):
+        entry = selections[role].entry
+        if entry is not None:
+            hardware[key] = {
+                "id": entry.id,
+                "name": entry.name,
+                "price": entry.price,
+                "brand": entry.brand or None,
+                "sku": entry.sku or None,
+                "internal_id": entry.internal_id or None,
+            }
 
     parts = [
-        f"Корпус: {ldsp['name']}" if ldsp else "",
-        f"Фасады: {facade['name']}" if facade else "",
-        f"Кромка: {edge['name']}" if edge else "",
-        f"Петли: {hinges['name']}" if hinges else "",
-        f"Ящики: {drawers['name']}" if drawers else "",
+        f"Корпус: {ldsp.name}" if ldsp else "",
+        f"Фасады: {facade.name}" if facade else "",
+        f"Кромка: {edge.name}" if edge else "",
+        f"Петли: {hardware['hinges']['name']}" if "hinges" in hardware else "",
+        f"Ящики: {hardware['drawers']['name']}" if "drawers" in hardware else "",
     ]
-    return materials, hardware, "; ".join(part for part in parts if part)
+    articles = [item for item in (article(role) for role in ROLE_CATEGORIES) if item]
+    warnings: list[str] = []
+    for role, selection in selections.items():
+        for warning in selection.warnings:
+            warnings.append(f"{role}: {warning}")
+        if selection.entry is None:
+            reason = (
+                "нет совместимой позиции"
+                if selection.compatibility == "mismatch"
+                else "подходящая позиция не найдена"
+            )
+            warnings.append(f"{role}: {reason}")
+    return (
+        materials,
+        hardware,
+        "; ".join(part for part in parts if part),
+        articles,
+        selections,
+        warnings,
+    )
+
+
+def _selection_snapshot(selections: dict[str, Selection]) -> dict[str, dict]:
+    snapshot: dict[str, dict] = {}
+    for role, selection in selections.items():
+        entry = selection.entry
+        snapshot[role] = {
+            "compatibility": selection.compatibility,
+            "matched_by": selection.matched_by,
+            "price_item_id": entry.id if entry else None,
+            "article": entry.article if entry else None,
+            "article_status": entry.article_status if entry else None,
+            "name": entry.name if entry else None,
+            "unit": entry.unit if entry else None,
+            "unit_price": entry.price if entry else None,
+            "thickness_mm": entry.thickness_mm if entry else None,
+            "sheet_format_mm": list(entry.sheet_format_mm)
+            if entry and entry.sheet_format_mm
+            else None,
+            "decor": entry.decor if entry else None,
+            "confirmation_status": entry.confirmation_status if entry else None,
+            "warnings": list(selection.warnings),
+            "rejected_count": len(selection.rejected),
+        }
+    return snapshot
+
+
+def _hinge_facade_note(facade_thickness: float | None, selections: dict[str, Selection]) -> list[str]:
+    """Проверка пары «толщина фасада ↔ петли» без выдуманных норм."""
+    if facade_thickness is None or selections["hinges"].entry is None:
+        return []
+    if abs(facade_thickness - FACADE_BASE_THICKNESS_MM) > 2:
+        return [
+            (
+                "петли: толщина фасада "
+                f"{facade_thickness:g} мм отличается от базовой "
+                f"{FACADE_BASE_THICKNESS_MM:g} мм — проверить накладку/ответную планку"
+            )
+        ]
+    return []
 
 
 def build_variants(
@@ -254,33 +367,51 @@ def build_variants(
     catalog: dict[str, list[dict]] | None = None,
     price_book: dict[str, float] | None = None,
     policy: Any | None = None,
+    db_path: str | Path | None = None,
+    corpus_thickness_mm: float = 16.0,
+    facade_mounting: str = "overlay",
 ) -> list[Variant]:
     """Посчитать варианты КП по одному и тому же составу.
 
     `catalog` можно передать готовым — тестам не нужна рабочая БД.
     """
-    catalog = catalog if catalog is not None else _catalog()
+    if catalog is None:
+        catalog = _catalog(db_path)
     if price_book is None:
         try:
             # ХДФ, крепёж, цоколь, LED, подъёмники, ручки, столешница: без этого
             # набора эти строки уходили в ноль и занижали смету.
-            price_book = load_price_book_sync(DB_PATH)
+            price_book = load_price_book_sync(
+                resolve_db_path(db_path) if db_path is not None else DB_PATH
+            )
         except Exception:  # noqa: BLE001 — без прайса считаем как раньше
             price_book = {}
     variants: list[Variant] = []
 
     for index, (name, description, rules) in enumerate(TIERS):
-        share = (0.0, 0.5, 1.0)[index]
-        materials, hardware, materials_text = _materials_for(catalog, rules, share)
+        requirements = Requirements(corpus_thickness_mm=corpus_thickness_mm)
+        materials, hardware, materials_text, articles, selections, selection_warnings = (
+            _materials_for(catalog, rules, requirements)
+        )
         if not materials.get("ldsp"):
             continue
+        facade_thickness = (
+            selections["facades"].entry.thickness_mm
+            if selections["facades"].entry is not None
+            else None
+        )
+        variant_modules, geometry = apply_facade_thickness(
+            modules,
+            facade_thickness,
+            mounting=facade_mounting,
+        )
         discount = (
             DiscountInfo(discount_type="percent", discount_value=discount_percent)
             if discount_percent > 0
             else None
         )
         result = calculate_full_cost(
-            modules,
+            variant_modules,
             materials,
             hardware,
             [],
@@ -293,6 +424,14 @@ def build_variants(
         breakdown = result.cost_breakdown
         cash = float(breakdown.final_cash)
         noncash = float(breakdown.final_noncash)
+        warnings = list(dict.fromkeys(
+            list(result.warnings or [])
+            + list(selection_warnings)
+            + _hinge_facade_note(facade_thickness, selections)
+        ))
+        can_issue = bool(result.can_issue_kp) and all(
+            selection.compatibility != "mismatch" for selection in selections.values()
+        )
         variants.append(
             Variant(
                 name=name,
@@ -301,12 +440,16 @@ def build_variants(
                 final_cash=cash,
                 final_noncash=noncash,
                 cost_price=float(breakdown.cost_price),
-                modules=modules,
-                warnings=list(result.warnings or []),
+                modules=variant_modules,
+                warnings=warnings,
                 id=VARIANT_IDS[index],
                 tier=VARIANT_TIERS[VARIANT_IDS[index]],
-                can_issue_kp=bool(result.can_issue_kp),
+                can_issue_kp=can_issue,
                 missing_prices=list(result.missing_prices or []),
+                articles=articles,
+                selection=_selection_snapshot(selections),
+                geometry=geometry,
+                facade_thickness_mm=facade_thickness,
             )
         )
     return variants

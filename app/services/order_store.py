@@ -43,6 +43,14 @@ class OrderConflictError(RuntimeError):
         self.current = current
 
 
+class OrderOwnershipError(RuntimeError):
+    """Попытка записи в заказ другого владельца (внутри транзакции)."""
+
+
+class MissingExpectedVersionError(RuntimeError):
+    """Изменение существующего заказа без expected_version запрещено."""
+
+
 _SCHEMA_LOCK = threading.Lock()
 _PREPARED_SCHEMAS: set[str] = set()
 
@@ -156,12 +164,14 @@ def save_order(
     owner: str = "local",
     database_path: Path | None = None,
     expected_version: int | None = None,
+    require_owner: str | None = None,
 ) -> dict[str, Any]:
     """Сохранить заказ и новую версию.
 
-    `expected_version` включает оптимистичную блокировку: если заказ уже
-    изменён другим пользователем, выбрасывается `OrderConflictError`, а не
-    происходит молчаливая перезапись.
+    * `require_owner` проверяется **внутри** транзакции: нельзя перезаписать
+      заказ другого менеджера даже при гонке (SEC-01);
+    * для существующего заказа `expected_version` обязателен (STO-02);
+    * при несовпадении версии выбрасывается `OrderConflictError`.
     """
     oid = order_id or uuid.uuid4().hex
     now = _now()
@@ -180,15 +190,24 @@ def save_order(
                     )
                     or 0
                 )
-                if expected_version is not None and current != expected_version:
-                    raise OrderConflictError(oid, expected_version, current)
+                if order is not None:
+                    if require_owner is not None and (order.owner or "local") != require_owner:
+                        raise OrderOwnershipError("Нет доступа к заказу")
+                    if expected_version is None:
+                        raise MissingExpectedVersionError(
+                            "Для изменения заказа нужен expected_version"
+                        )
+                    if current != expected_version:
+                        raise OrderConflictError(oid, expected_version, current)
+                if expected_version is not None and order is None and expected_version != 0:
+                    raise OrderConflictError(oid, expected_version, 0)
 
                 if order is None:
                     order = Order(
                         id=oid,
                         created_at=now,
                         updated_at=now,
-                        owner=owner or "local",
+                        owner=require_owner or owner or "local",
                     )
                     session.add(order)
                     session.flush()
@@ -213,7 +232,7 @@ def save_order(
                     "version": version_no,
                     "created_at": now,
                     "reason": reason,
-                    "products": products,
+                    "products": (totals or {}).get("products") or products,
                     "totals": totals,
                     "price_version": price_version,
                     "policy_version": policy_version,
@@ -260,6 +279,21 @@ def list_versions(
 ) -> list[dict[str, Any]]:
     order = load_order(order_id, database_path=database_path)
     return list(order.get("versions", [])) if order else []
+
+
+def load_version(
+    order_id: str, version_no: int, *, database_path: Path | None = None
+) -> dict[str, Any] | None:
+    """Конкретный сохранённый снимок версии (STO-01/CORE-03)."""
+    engine = _engine(database_path)
+    with Session(engine) as session:
+        row = session.scalar(
+            select(OrderVersion).where(
+                OrderVersion.order_id == order_id,
+                OrderVersion.version_no == int(version_no),
+            )
+        )
+        return _loads(row.snapshot, {}) if row else None
 
 
 def migrate_json(

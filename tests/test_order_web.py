@@ -59,11 +59,49 @@ def test_approved_kp_is_frozen() -> None:
     oid = "itg-frozen-1"
     client.post(f"/api/orders/{oid}", json=_payload())
     first = client.get(f"/api/orders/{oid}/kp").json()["markdown"]
-    approved = client.post(f"/api/orders/{oid}/approve", json={"approved_by": "manager"})
+    approved = client.post(f"/api/orders/{oid}/approve", json={"version": 1})
     assert approved.status_code == 200
     assert approved.json()["approval"]["kp"] == first
     changed = _payload(); changed["products"][0]["material"] += 1000
+    changed["expected_version"] = 1
     client.post(f"/api/orders/{oid}", json=changed)
     frozen = client.get(f"/api/orders/{oid}/kp").json()
     assert frozen["frozen"] is True
     assert frozen["markdown"] == first
+
+
+def test_approve_old_version_and_excel_use_saved_snapshot(monkeypatch, tmp_path: Path) -> None:
+    """STO-01/CORE-03: утверждается конкретная версия, документы — из неё."""
+    client = TestClient(app)
+    oid = "itg-frozen-old"
+    assert client.post(f"/api/orders/{oid}", json=_payload()).status_code == 200
+    first = client.get(f"/api/orders/{oid}/kp").json()["markdown"]
+
+    changed = _payload(); changed["products"][0]["material"] += 1000
+    changed["expected_version"] = 1
+    assert client.post(f"/api/orders/{oid}", json=changed).status_code == 200
+
+    # Утверждаем старую версию 1, хотя текущая — 2.
+    approved = client.post(f"/api/orders/{oid}/approve", json={"version": 1})
+    assert approved.status_code == 200, approved.text
+    approval = approved.json()["approval"]
+    assert approval["version_no"] == 1
+    assert approval["kp"] == first
+
+    frozen = client.get(f"/api/orders/{oid}/kp").json()
+    assert frozen["frozen"] is True and frozen["markdown"] == first
+
+    captured = {}
+
+    def fake_write(calc, path):
+        captured["final_cash"] = calc.final_cash
+        path.write_bytes(b"xlsx")
+        return path
+
+    monkeypatch.setattr("app.web.server.write_excel", fake_write)
+    assert client.get(f"/api/orders/{oid}/excel").status_code == 200
+    assert captured["final_cash"] == approval["totals"]["final_cash"]
+
+    # Нельзя утвердить несуществующую версию и нельзя без номера версии.
+    assert client.post(f"/api/orders/{oid}/approve", json={"version": 99}).status_code == 404
+    assert client.post(f"/api/orders/{oid}/approve", json={}).status_code == 400

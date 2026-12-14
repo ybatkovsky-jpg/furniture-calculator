@@ -90,11 +90,21 @@ def test_owner_is_preserved_on_default_save(tmp_path: Path) -> None:
     store.save_order("o-1", [{"id": "P1"}], totals={"final_cash": 1}, owner="alice",
                      database_path=db)
     store.save_order("o-1", [{"id": "P2"}], totals={"final_cash": 2},
-                     database_path=db)
+                     expected_version=1, database_path=db)
     order = store.load_order("o-1", database_path=db)
     assert order is not None
     assert order["owner"] == "alice"
     assert len(order["versions"]) == 2
+
+
+def test_missing_expected_version_rejected(tmp_path: Path) -> None:
+    """STO-02: изменение существующего заказа без expected_version запрещено."""
+    db = tmp_path / "orders.db"
+    store.save_order("o-1", [{"id": "P1"}], totals={"final_cash": 1},
+                     database_path=db)
+    with pytest.raises(store.MissingExpectedVersionError):
+        store.save_order("o-1", [{"id": "P2"}], totals={"final_cash": 2},
+                         database_path=db)
 
 
 def test_expected_version_conflict(tmp_path: Path) -> None:
@@ -111,17 +121,22 @@ def test_expected_version_conflict(tmp_path: Path) -> None:
     assert len(store.load_order("o-1", database_path=db)["versions"]) == 2
 
 
-def test_concurrent_saves_do_not_lose_versions(tmp_path: Path) -> None:
+def test_concurrent_create_only_one_owner_wins(tmp_path: Path) -> None:
+    """SEC-01: два менеджера не могут одновременно создать/перезаписать заказ."""
     db = tmp_path / "orders.db"
+    successes: list[str] = []
     errors: list[str] = []
 
     def worker(index: int) -> None:
         try:
-            store.save_order("same", [{"id": f"P{index}"}],
-                             totals={"final_cash": index}, owner=f"u{index}",
-                             database_path=db)
+            store.save_order(
+                "same", [{"id": f"P{index}"}],
+                totals={"final_cash": index}, owner=f"u{index}",
+                require_owner=f"u{index}", database_path=db,
+            )
+            successes.append(f"u{index}")
         except Exception as exc:  # noqa: BLE001
-            errors.append(f"{type(exc).__name__}: {exc}")
+            errors.append(type(exc).__name__)
 
     threads = [threading.Thread(target=worker, args=(index,)) for index in range(10)]
     for thread in threads:
@@ -129,11 +144,12 @@ def test_concurrent_saves_do_not_lose_versions(tmp_path: Path) -> None:
     for thread in threads:
         thread.join()
 
-    assert errors == []
+    assert len(successes) == 1, (successes, errors)
     order = store.load_order("same", database_path=db)
     assert order is not None
-    assert len(order["versions"]) == 10
-    assert sorted(row["version"] for row in order["versions"]) == list(range(1, 11))
+    assert len(order["versions"]) == 1
+    assert order["owner"] == successes[0]
+    assert all(error in {"OrderOwnershipError", "OrderConflictError"} for error in errors)
 
 
 def test_postgres_url_has_no_sqlite_fallback() -> None:

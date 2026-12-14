@@ -95,6 +95,7 @@ def test_owner_can_update_own_order() -> None:
     alice = login("token-alice")
     assert alice.post("/api/orders/sec01-own", json=payload()).status_code == 200
     changed = payload("Тумба 650")
+    changed["expected_version"] = 1
     assert alice.post("/api/orders/sec01-own", json=changed).status_code == 200
     stored = alice.get("/api/orders/sec01-own").json()["stored"]
     assert stored["products"][0]["name"] == "Тумба 650"
@@ -113,6 +114,6 @@ def test_tampered_session_cookie_is_rejected() -> None:
 def test_approval_records_authenticated_manager() -> None:
     alice = login("token-alice")
     assert alice.post("/api/orders/sec01-approve", json=payload()).status_code == 200
-    approved = alice.post("/api/orders/sec01-approve/approve", json={})
+    approved = alice.post("/api/orders/sec01-approve/approve", json={"version": 1})
     assert approved.status_code == 200, approved.text
     assert approved.json()["approval"]["approved_by"] == "alice"

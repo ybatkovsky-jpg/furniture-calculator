@@ -6,7 +6,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field, fields
 from typing import Any
 
 from app.domain.nesting import SAW_KERF_MM, nest_parts_guillotine
@@ -113,6 +113,9 @@ class JointNesting:
     used_area_m2: float
     waste_percent: float
     decor: str = ""
+    material_id: str = ""
+    sheet_format: str = ""
+    unplaced: int = 0
     remnant_area_m2: float = 0.0
     technological_waste_m2: float = 0.0
     sheet_area_m2: float = 0.0
@@ -134,18 +137,22 @@ class OrderTotals:
     final_cash: float
     final_noncash: float
     warnings: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
     can_issue_kp: bool = True
     blocking_reasons: list[str] = field(default_factory=list)
 
     def as_dict(self) -> dict[str, Any]:
+        product_fields = (
+            "id", "name", "room", "material_cost", "edge_cost", "facade_cost",
+            "hardware_cost", "glass_cost", "lighting_cost", "countertop_cost",
+            "accessories_cost", "subcontractor_cost", "fastener_cost",
+        )
         return {
-            "products": [{"id": p.id, "name": p.name, "room": p.room} for p in self.products],
-            "aggregate": {
-                "cost_price": self.aggregate.cost_price,
-                "subtotal": self.aggregate.subtotal,
-                "profit": self.aggregate.profit,
-                "total_base_cash": self.aggregate.total_base_cash,
-            },
+            "products": [
+                {name: getattr(product, name) for name in product_fields}
+                for product in self.products
+            ],
+            "aggregate": asdict(self.aggregate),
             "measurement": self.measurement,
             "delivery": self.delivery,
             "trips": self.trips,
@@ -156,7 +163,78 @@ class OrderTotals:
             "final_noncash": self.final_noncash,
             "can_issue_kp": self.can_issue_kp,
             "blocking_reasons": self.blocking_reasons,
+            "notes": self.notes,
         }
+
+
+def _lookup(
+    mapping: dict[str, Any],
+    material: str,
+    material_id: str,
+    decor: str,
+    sheet_format: str = "",
+) -> Any:
+    for key in (
+        material_id,
+        f"{material_id}|{sheet_format}" if material_id and sheet_format else "",
+        f"{material}|{decor}",
+        f"{material}|{sheet_format}" if sheet_format else "",
+        material,
+    ):
+        if key and key in mapping:
+            return mapping[key]
+    return None
+
+
+def order_totals_from_snapshot(data: dict[str, Any]) -> OrderTotals:
+    """Восстановить OrderTotals из неизменяемого снимка версии/утверждения.
+
+    CORE-03: Excel/PDF/DOCX/КП по утверждённому заказу строятся из этого
+    снимка, а не из текущего пересчёта.
+    """
+    aggregate_data = data.get("aggregate") or {}
+    aggregate_names = {item.name for item in fields(CostBreakdown)}
+    aggregate = CostBreakdown(
+        **{
+            key: value
+            for key, value in aggregate_data.items()
+            if key in aggregate_names
+        }
+    )
+    product_names = set(OrderProduct.__dataclass_fields__)
+    products = [
+        OrderProduct(
+            **{
+                key: value
+                for key, value in row.items()
+                if key in product_names and key != "parts"
+            }
+        )
+        for row in data.get("products") or []
+    ]
+    joint_names = set(JointNesting.__dataclass_fields__)
+    joints = [
+        JointNesting(
+            **{key: value for key, value in row.items() if key in joint_names}
+        )
+        for row in data.get("joint_nesting") or []
+    ]
+    return OrderTotals(
+        products=products,
+        aggregate=aggregate,
+        measurement=float(data.get("measurement") or 0),
+        delivery=float(data.get("delivery") or 0),
+        trips=int(data.get("trips") or 1),
+        pickup=bool(data.get("pickup")),
+        shared=list(data.get("shared") or []),
+        joint_nesting=joints,
+        final_cash=float(data.get("final_cash") or 0),
+        final_noncash=float(data.get("final_noncash") or 0),
+        warnings=list(data.get("warnings") or []),
+        notes=list(data.get("notes") or []),
+        can_issue_kp=bool(data.get("can_issue_kp", True)),
+        blocking_reasons=list(data.get("blocking_reasons") or []),
+    )
 
 
 def joint_nesting(
@@ -168,44 +246,61 @@ def joint_nesting(
 ) -> list[JointNesting]:
     """Совместный раскрой по всем изделиям до расчёта стоимости (CORE-01).
 
-    Группировка: группа листового материала (ЛДСП/ХДФ) + толщина. Фасады,
-    стекло и столешницы в листовой раскрой не входят. Технологические отходы
-    считаются оценкой по периметру реза (`SAW_KERF_MM`), полезный остаток —
-    как остаток листа за вычетом этой оценки.
+    CORE-02: группа — конкретный артикул (`material_id`), декор, толщина и
+    формат листа. Общее имя «ЛДСП» больше не объединяет разные материалы.
+    Фасады, стекло и столешницы в листовой раскрой не входят.
     """
-    groups: dict[tuple[str, float, str], list[Part]] = {}
+    import copy
+
+    groups: dict[tuple[str, str, str, float, str], list[Part]] = {}
     for product in products:
         for part in product.parts:
             group = material_group(part.material)
             if group not in {"ЛДСП", "ХДФ"}:
                 continue
+            material_id = str(getattr(part, "material_id", "") or "")
             decor = str(getattr(part, "decor", "") or "")
-            key = (group, float(part.thickness_mm), decor)
+            part_format = str(getattr(part, "sheet_format", "") or "")
+            sheet = _lookup(
+                sheet_sizes or {}, group, material_id, decor, part_format
+            )
+            if sheet is None:
+                sheet = (2800, 2070)
+            sheet_format = part_format or f"{int(sheet[0])}x{int(sheet[1])}"
+            key = (group, material_id, decor, float(part.thickness_mm), sheet_format)
             groups.setdefault(key, []).append(part)
+
     result: list[JointNesting] = []
     prices = sheet_prices or {}
-    for (material, thickness, decor), parts in groups.items():
+    for (material, material_id, decor, thickness, sheet_format), parts in groups.items():
+        sheet = _lookup(
+            sheet_sizes or {}, material, material_id, decor, sheet_format
+        ) or (2800, 2070)
+        # Уникальный ключ группы, чтобы nesting не смешал форматы одного ЛДСП.
+        nest_key = f"{material}|{material_id}|{decor}|{thickness}|{sheet_format}"
+        nest_parts: list[Part] = []
+        for part in parts:
+            clone = copy.copy(part)
+            clone.material_group = nest_key  # type: ignore[attr-defined]
+            nest_parts.append(clone)
         nest = nest_parts_guillotine(
-            parts, sheet_sizes=sheet_sizes, grain_locked=grain_locked
+            nest_parts,
+            sheet_sizes={nest_key: (int(sheet[0]), int(sheet[1]))},
+            grain_locked=grain_locked,
         )
         layout = [
-            {"sheet": sheet.sheet_index, "x": p.x_mm, "y": p.y_mm, "w": p.width_mm,
-             "h": p.height_mm, "part": p.name, "rotated": p.rotated}
-            for sheet in nest.layouts for p in sheet.parts
+            {"sheet": sheet_row.sheet_index, "x": p.x_mm, "y": p.y_mm,
+             "w": p.width_mm, "h": p.height_mm, "part": p.name,
+             "rotated": p.rotated}
+            for sheet_row in nest.layouts for p in sheet_row.parts
         ]
-        sheet = (sheet_sizes or {}).get(material, (2800, 2070))
         sheet_area = sheet[0] * sheet[1] / 1_000_000 * nest.sheets_count
         parts_area = round(
             sum(p.width_mm * p.height_mm * p.quantity for p in parts) / 1_000_000,
             4,
         )
-        # Оценка площади реза: периметр деталей × пропил. Это именно
-        # технологические отходы, а не «полезный остаток».
         kerf_area = round(
-            sum(
-                2 * (p.width_mm + p.height_mm) * p.quantity
-                for p in parts
-            )
+            sum(2 * (p.width_mm + p.height_mm) * p.quantity for p in parts)
             * SAW_KERF_MM
             / 1_000_000,
             4,
@@ -213,8 +308,11 @@ def joint_nesting(
         unused_area = max(0.0, sheet_area - nest.used_area_m2)
         technological_waste = min(unused_area, kerf_area)
         remnant = max(0.0, unused_area - technological_waste)
+        price = _lookup(prices, material, material_id, decor, sheet_format) or 0
         result.append(JointNesting(
             material=material, thickness_mm=thickness, decor=decor,
+            material_id=material_id, sheet_format=sheet_format,
+            unplaced=len(nest.unplaced),
             parts=sum(p.quantity for p in parts),
             sheets=nest.sheets_count, used_area_m2=nest.used_area_m2,
             waste_percent=nest.waste_percent,
@@ -222,17 +320,10 @@ def joint_nesting(
             technological_waste_m2=round(technological_waste, 4),
             sheet_area_m2=round(sheet_area, 4),
             parts_area_m2=parts_area,
-            sheets_cost=round(
-                nest.sheets_count
-                * float(
-                    prices.get(f"{material}|{decor}")
-                    or prices.get(material, 0)
-                    or 0
-                ),
-                2,
-            ),
+            sheets_cost=round(nest.sheets_count * float(price), 2),
             layout=layout,
         ))
+    return result
     return result
 
 
@@ -301,15 +392,33 @@ def calculate_order(
         sheet_prices=merged_prices,
     )
     warnings: list[str] = []
+    notes: list[str] = []
     joint_cost = round(sum(group.sheets_cost for group in joints), 2)
+    joint_products = [
+        product for product in products
+        if product.parts and product.sheet_prices
+    ]
+    joint_ids = {id(product) for product in joint_products}
+    fallback_products = [
+        product for product in products if id(product) not in joint_ids
+    ]
     can_price_joint = (
         len(products) > 1
-        and any(product.parts for product in products)
+        and bool(joint_products)
         and bool(joints)
         and all(group.sheets_cost > 0 for group in joints)
     )
     if can_price_joint:
-        material_cost = joint_cost
+        # CORE-01: изделия с деталировкой — по совместному раскрою; изделия
+        # без деталировки/цен — по своей предварительной стоимости, без потери.
+        material_cost = joint_cost + sum(
+            product.material_cost for product in fallback_products
+        )
+        if fallback_products:
+            notes.append(
+                "Смешанный заказ: изделия без деталировки взяты по предварительной "
+                "стоимости, с деталировкой — по совместному раскрою"
+            )
     else:
         material_cost = sum(product.material_cost for product in products)
         if len(products) > 1 and any(product.parts for product in products):
@@ -339,6 +448,15 @@ def calculate_order(
         {"name": "Доставка", "amount": delivery, "trips": trips, "pickup": pickup},
     ]
     blocking_reasons = list(warnings)
+    unplaced = sum(group.unplaced for group in joints)
+    if unplaced:
+        blocking_reasons.append(
+            f"Совместный раскрой: {unplaced} деталей не размещены — КП запрещено"
+        )
+    if aggregate.below_cost:
+        blocking_reasons.append(
+            "Цена ниже минимальной прибыльности: требуется согласование"
+        )
     for product in products:
         if not product.can_issue_kp:
             reasons = list(product.blocking_reasons) or [
@@ -352,6 +470,7 @@ def calculate_order(
         joint_nesting=joints,
         final_cash=aggregate.final_cash, final_noncash=aggregate.final_noncash,
         warnings=warnings,
+        notes=notes,
         can_issue_kp=not blocking_reasons,
         blocking_reasons=blocking_reasons,
     )
@@ -380,17 +499,31 @@ def product_from_result(result: Any, product_id: str = "P01", name: str = "Из�
             continue
         group = material_group(getattr(line, "name", ""))
         decor = str(getattr(line, "name", "") or "")
+        item_id = str(getattr(line, "price_item_id", "") or "")
         sheet_prices.setdefault(group, price)
         if decor:
             sheet_prices.setdefault(f"{group}|{decor}", price)
+        if item_id:
+            sheet_prices.setdefault(item_id, price)
 
     sheet_sizes: dict[str, tuple[int, int]] = {}
     nesting = getattr(result, "nesting", None)
     for layout in getattr(nesting, "layouts", []) or []:
         group = material_group(getattr(layout, "material", ""))
-        sheet_sizes.setdefault(
-            group, (int(layout.width_mm), int(layout.height_mm))
+        size = (int(layout.width_mm), int(layout.height_mm))
+        sheet_sizes.setdefault(group, size)
+        sheet_sizes.setdefault(f"{group}|{size[0]}x{size[1]}", size)
+
+    for part in parts:
+        group = material_group(part.material)
+        base_price = (
+            sheet_prices.get(f"{group}|{part.decor}")
+            or sheet_prices.get(group)
         )
+        if base_price and part.material_id and part.sheet_format:
+            sheet_prices.setdefault(
+                f"{part.material_id}|{part.sheet_format}", float(base_price)
+            )
 
     can_issue = bool(getattr(result, "can_issue_kp", True))
     reasons = list(getattr(result, "blocking_reasons", []) or [])

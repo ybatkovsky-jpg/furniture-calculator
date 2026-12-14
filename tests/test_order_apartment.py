@@ -82,6 +82,7 @@ def test_order_store_versions(tmp_path: Path) -> None:
                              price_version="price-1", policy_version="1.0", database_path=db)
     oid = saved["id"]
     store.save_order(oid, [{"id": "P1", "name": "Тумба 650"}], totals={"final_cash": 110},
-                     price_version="price-1", policy_version="1.0", reason="edit", database_path=db)
+                     price_version="price-1", policy_version="1.0", reason="edit",
+                     expected_version=1, database_path=db)
     assert store.load_order(oid, database_path=db)["totals"]["final_cash"] == 110
     assert len(store.list_versions(oid, database_path=db)) == 2

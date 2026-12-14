@@ -281,6 +281,9 @@ def calculate_full_cost(
     # CORE-01: декор/артикул и текстура попадают в физические детали, чтобы
     # совместный раскрой не смешивал разные декоры и не крутил текстуру.
     result.grain_locked = str(quantities.ldsp_material or "") == "текстура"
+    ldsp_sheet = SHEET_LDSP_BY_BRAND.get(
+        quantities.ldsp_brand, SHEET_LDSP_BY_BRAND["default"]
+    )
     ldsp_value = (selected_materials or {}).get("ldsp")
     ldsp_id = ""
     if isinstance(ldsp_value, dict):
@@ -292,9 +295,9 @@ def calculate_full_cost(
             if material_group(part.material) == "ЛДСП":
                 part.decor = str(ldsp_name or "")
                 part.material_id = ldsp_id
-    ldsp_sheet = SHEET_LDSP_BY_BRAND.get(
-        quantities.ldsp_brand, SHEET_LDSP_BY_BRAND["default"]
-    )
+                part.sheet_format = (
+                    f"{ldsp_sheet['width_mm']}x{ldsp_sheet['height_mm']}"
+                )
     result.nesting = nest_bom(
         result.bom,
         sheet_sizes={"ЛДСП": (ldsp_sheet["width_mm"], ldsp_sheet["height_mm"])},

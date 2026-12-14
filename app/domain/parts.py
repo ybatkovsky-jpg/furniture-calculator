@@ -53,6 +53,8 @@ class Part:
     # в одну группу совместного раскроя.
     material_id: str = ""
     decor: str = ""
+    # CORE-02: конкретный формат листа (например, "2750x1830").
+    sheet_format: str = ""
 
     def as_dict(self) -> dict[str, Any]:
         data = asdict(self)

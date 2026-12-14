@@ -50,6 +50,7 @@ from app.services.kp_pdf import build_kp_pdf
 from app.services.order_calc import (
     OrderProduct,
     calculate_order,
+    order_totals_from_snapshot,
 )
 from app.services.order_export import (
     kp_markdown,
@@ -57,13 +58,16 @@ from app.services.order_export import (
     write_excel,
 )
 from app.services.order_store import (
+    MissingExpectedVersionError,
     OrderConflictError,
+    OrderOwnershipError,
     approve_order,
     backup_database,
     get_approval,
     list_orders,
     list_versions,
     load_order,
+    load_version,
     migrate_json,
     save_order,
 )
@@ -2330,6 +2334,14 @@ def order_save(order_id: str, payload: dict, request: Request) -> dict:
                   "property": payload.get("property", {}), "rooms": payload.get("rooms", [])},
             owner=manager.id,
             expected_version=int(expected) if expected is not None else None,
+            require_owner=manager.id,
+        )
+    except OrderOwnershipError:
+        raise HTTPException(403, "Нет доступа к заказу") from None
+    except MissingExpectedVersionError:
+        return JSONResponse(
+            {"detail": "Для изменения заказа нужен expected_version"},
+            status_code=428,
         )
     except OrderConflictError as exc:
         return JSONResponse(
@@ -2359,7 +2371,17 @@ def order_approve(order_id: str, request: Request, payload: dict) -> dict:
         raise HTTPException(404, "Заказ не найден")
     _require_owner(request, stored)
     manager = require_manager(request)
-    calc = _calculate_web_order(stored["meta"]["payload"])
+    if payload.get("version") is None:
+        return JSONResponse(
+            {"detail": "Укажите сохранённую version для утверждения"},
+            status_code=400,
+        )
+    version_no = int(payload["version"])
+    version_snapshot = load_version(order_id, version_no)
+    if version_snapshot is None:
+        raise HTTPException(404, "Версия заказа не найдена")
+    totals = version_snapshot.get("totals") or {}
+    calc = order_totals_from_snapshot(totals)
     if not calc.can_issue_kp:
         return JSONResponse(
             {"detail": "КП заблокировано", "reasons": calc.blocking_reasons},
@@ -2372,15 +2394,14 @@ def order_approve(order_id: str, request: Request, payload: dict) -> dict:
         )
     snapshot = {
         "order_id": order_id,
-        "version_no": int(payload.get("version") or len(stored.get("versions") or [])),
+        "version_no": version_no,
         "totals": calc.as_dict(),
         "kp": kp_markdown(calc),
-        "price_version": stored.get("price_version"),
-        "policy_version": stored.get("policy_version"),
+        "price_version": version_snapshot.get("price_version"),
+        "policy_version": version_snapshot.get("policy_version"),
         "approved_by": manager.id,
     }
-    return {"approval": approve_order(order_id, snapshot["version_no"], snapshot,
-                                      snapshot["approved_by"])}
+    return {"approval": approve_order(order_id, version_no, snapshot, manager.id)}
 
 
 @app.get("/api/orders/{order_id}/approval")
@@ -2422,7 +2443,11 @@ def order_excel(order_id: str, request: Request):
     if not stored:
         raise HTTPException(404, "Заказ не найден")
     _require_owner(request, stored)
-    calc = _calculate_web_order(stored["meta"]["payload"])
+    approval = get_approval(order_id)
+    if approval and approval.get("totals"):
+        calc = order_totals_from_snapshot(approval["totals"])
+    else:
+        calc = _calculate_web_order(stored["meta"]["payload"])
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     path = write_excel(calc, OUT_DIR / f"order_{order_id}.xlsx")
     return FileResponse(path, filename=f"order_{order_id}.xlsx")

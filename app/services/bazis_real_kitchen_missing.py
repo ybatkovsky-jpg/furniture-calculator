@@ -21,6 +21,16 @@ def build_missing_rows(
     missing = estimate.get("missing") or []
     lines = (estimate.get("procurement") or {}).get("lines") or []
     priced = {str(line.get("source") or "") for line in lines}
+    priced_design: set[tuple[str, str]] = set()
+    for assignment in estimate.get("assignments") or []:
+        if not assignment.get("price_item_id"):
+            continue
+        role = str(assignment.get("role") or "")
+        design = str(
+            assignment.get("design_material") or assignment.get("source") or ""
+        )
+        if role and design:
+            priced_design.add((role, design))
     reasons_by_source: dict[str, set[str]] = defaultdict(set)
     for item in missing:
         reasons_by_source[str(item.get("source") or "")].add(
@@ -52,7 +62,7 @@ def build_missing_rows(
     profile_units = 0
     profile_rows = 0
     for (material, role, thickness), bucket in sorted(material_usage.items()):
-        if material in priced:
+        if material in priced or (role, material) in priced_design:
             continue
         folded = bucket["example"].casefold()
         if role == "unclassified" and (
@@ -111,18 +121,36 @@ def build_missing_rows(
             "row_ids": [],
         })
 
-    # Кромка отсутствует в PRO100 details.txt.
-    if any("edge_list_unverified" in reasons for reasons in reasons_by_source.values()):
+    # Кромка отсутствует в PRO100 details.txt; если она рассчитана
+    # геометрическим правилом, технолог всё равно должен подтвердить правило.
+    edge_lines = [line for line in lines if line.get("role") == "edge"]
+    has_edge_assignment = any(
+        str(item.get("kind") or "") == "edge"
+        for item in estimate.get("assignments") or []
+    )
+    if (
+        any("edge_list_unverified" in reasons for reasons in reasons_by_source.values())
+        or edge_lines or has_edge_assignment
+        or any(
+            detail_role(row) in ("ldsp", "facades")
+            for row in registry["rows"]
+        )
+    ):
+        edge_meters = sum(float(line.get("quantity") or 0) for line in edge_lines)
         rows.append({
             "item": "Кромка к деталям PRO100",
-            "kind": "технические характеристики + цена",
-            "quantity": "не выгружено из PRO100",
+            "kind": "техническая характеристика (подтверждение правила)",
+            "quantity": (
+                f"{edge_meters:.2f} м (расчёт по геометрии)"
+                if edge_meters else "не выгружено из PRO100"
+            ),
             "thickness_mm": "—",
             "used_in": "все 168 деталей реестра",
-            "who": "технолог + менеджер",
+            "who": "технолог",
             "missing": (
-                "марка/артикул кромки, толщина, ширина, стороны оклейки "
-                "и цена за метр"
+                "подтвердить правило оклейки: 0,8 мм по передней кромке + "
+                "0,4 мм по двум торцам корпуса, 1×22 мм по периметру фасада; "
+                "цены кромки взяты из прайса/сметы 29.06"
             ),
             "row_ids": [],
         })

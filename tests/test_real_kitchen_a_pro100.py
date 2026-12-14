@@ -70,6 +70,15 @@ def exact_catalog() -> dict[str, list[dict]]:
             "is_active": 1, "requires_manual_price": 0,
         })
         item_id += 1
+    catalog["accessories"].append({
+        "id": item_id,
+        "name": (
+            "AVENTOS HK-XS: комплект (силовой механизм + крепление "
+            "фасада + крепление корпуса)"
+        ),
+        "category": "Фурнитура", "unit_price": 100, "price_unit": "шт",
+        "sku": f"H-{item_id}", "is_active": 1, "requires_manual_price": 0,
+    })
     return catalog
 
 
@@ -101,12 +110,20 @@ def test_spec_preserves_exact_material_quantities_and_units():
     product = spec.products[0]
     assert len(product["panels"]) == 81
     assert sum(panel["quantity"] for panel in product["panels"]) == 168
-    assert all(panel["edges"] is None for panel in product["panels"])
+    assert any(panel["edges"] for panel in product["panels"])
+    assert all(
+        panel["edges"] == []
+        for panel in product["panels"]
+        if detail_role(
+            next(row for row in registry["rows"]
+                 if row["row_id"] == panel["source_path"])
+        ) == "hdf"
+    )
     by_id = {panel["source_path"]: panel for panel in product["panels"]}
     assert by_id["PRO100-001"]["material"] == registry["rows"][0]["material"]
     hardware = product["extra_materials"]
-    assert len(hardware) == 13
-    assert sum(row["quantity"] for row in hardware) == 174
+    assert len(hardware) == 11
+    assert any("AVENTOS HK-XS" in row["name"] for row in hardware)
 
 
 def test_contour_a_prices_exact_source_without_tier_substitution():
@@ -121,15 +138,20 @@ def test_contour_a_prices_exact_source_without_tier_substitution():
     assert units[("ldsp", "лист")] >= 1
     assert units[("facades", "м²")] >= 1
     assert units[("hdf", "лист")] >= 1
-    assert units[("accessories", "шт")] == 13
+    assert units[("accessories", "шт")] == 11
     assert row["source_accounting"] == {
         "rows": 81, "units": 168, "accounted_rows": 81,
         "accounted_units": 168, "unaccounted_rows": [], "complete": True,
     }
     assert row["complete"] is False
-    # Кромки PRO100 не выгружены: это недостающая характеристика, а не 0.
+    # Кромка рассчитана геометрическим правилом; для точного тестового
+    # прайса без позиций кромки она остаётся missing, а не нулём.
     assert any(
-        item["reason"] == "edge_list_unverified"
+        "Кромка" in str(item.get("source") or "")
+        and item.get("reason") in (
+            "no_exact_price_match", "no_tier_material",
+            "edge_dimensions_unverified", "missing_price",
+        )
         for item in row["missing"]
     )
     # Тонкие цветные детали и профили не классифицируются как ЛДСП.

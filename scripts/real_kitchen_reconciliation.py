@@ -17,21 +17,28 @@ from app.services.bazis_real_kitchen_a import (
     load_detail_registry,
     load_source_hardware,
 )
-from app.services.bazis_real_kitchen_missing import (
-    build_missing_rows,
-    render_markdown,
-)
 from app.services.bazis_real_kitchen_b import estimate_contour_b
 from app.services.bazis_real_kitchen_c import (
     estimate_contour_c,
     load_recognition,
+)
+from app.services.bazis_real_kitchen_classification import (
+    build_classification,
+    write_classification,
+)
+from app.services.bazis_real_kitchen_materials import (
+    build_material_identities,
+    load_project_catalog,
+)
+from app.services.bazis_real_kitchen_missing import (
+    build_missing_rows,
+    render_markdown,
 )
 from app.services.bazis_real_kitchen_reconciliation import (
     build_reconciliation,
     write_reconciliation,
 )
 from app.services.pricing_policy import load_policy_from_sqlite
-from app.services.variant_catalog import load_catalog
 
 
 def main() -> int:
@@ -44,9 +51,20 @@ def main() -> int:
     args = parser.parse_args()
     registry = load_detail_registry()
     hardware = load_source_hardware()
-    catalog = load_catalog(args.db)
+    catalog = load_project_catalog(args.db)
+    material_data = build_material_identities(catalog)
     policy = load_policy_from_sqlite(args.db)
-    estimate = estimate_contour_a(catalog, policy, registry=registry)
+    estimate = estimate_contour_a(
+        catalog, policy, registry=registry,
+        matches=material_data["matches"],
+    )
+    material_path = args.out_dir / "MATERIAL_IDENTITIES_2026-12-15.json"
+    material_path.write_text(
+        json.dumps(material_data, ensure_ascii=False, indent=1),
+        encoding="utf-8",
+    )
+    classification = build_classification()
+    classification_path = write_classification(classification, args.out_dir)
     reconciliation = build_reconciliation(registry)
     artifacts = write_reconciliation(reconciliation, args.out_dir)
 
@@ -151,7 +169,9 @@ def main() -> int:
         "artifacts": {**artifacts, "missing_md": str(markdown_path),
                       "missing_json": str(json_path),
                       "contour_a": str(a_path),
-                      "contours": str(contours_path)},
+                      "contours": str(contours_path),
+                      "material_identities": str(material_path),
+                      "classification": str(classification_path)},
     }, ensure_ascii=False, indent=1))
     return 0
 

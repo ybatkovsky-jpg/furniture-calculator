@@ -12,21 +12,21 @@
    "complete": true
   },
   "financial": {
-   "purchase_known": 0.0,
-   "purchase_confirmed": 0.0,
+   "purchase_known": 77017.35,
+   "purchase_confirmed": 77017.35,
    "purchase_assumed": 0.0,
    "purchase_unverified_quantity": 0.0,
-   "manufacturing": 0.0,
-   "installation": 617.0,
-   "design": 0.0,
-   "overhead": 0.0,
-   "subtotal": 3117.0,
-   "profit": 935.0,
-   "salaries": 61.0,
-   "furniture_cash": 4113.0,
+   "manufacturing": 61614.0,
+   "installation": 37297.0,
+   "design": 6161.0,
+   "overhead": 3851.0,
+   "subtotal": 188440.35,
+   "profit": 56532.0,
+   "salaries": 3675.0,
+   "furniture_cash": 248647.35,
    "delivery_client": 10000.0,
-   "final_cash": 14113.0,
-   "final_noncash": 14524.3,
+   "final_cash": 258647.35,
+   "final_noncash": 283512.09,
    "delivery_trips": 1,
    "delivery_charged_once": 10000.0,
    "measurement": 2500.0
@@ -36,18 +36,17 @@
    "status": "blocked",
    "amount_cash": null,
    "amount_noncash": null,
-   "diagnostic_amount_cash": 14113.0,
-   "diagnostic_amount_noncash": 14524.3,
+   "diagnostic_amount_cash": 258647.35,
+   "diagnostic_amount_noncash": 283512.09,
    "blocking_reasons": [
     "закупка неполная или содержит допущения/неподтверждённые количества",
     "procurement_missing_material_identity_missing",
     "procurement_missing_no_compatible_tier_material",
     "procurement_missing_no_exact_price_match",
-    "procurement_missing_edge_list_unverified",
-    "empty_estimate",
     "procurement_incomplete",
     "client_price_not_computed",
-    "spec_not_verified"
+    "spec_not_verified",
+    "sheet_format_too_small"
    ],
    "note": "Не цена клиенту: неполная закупка/допущения; сумма выше — только диагностика."
   }
@@ -102,19 +101,18 @@
    "lines_total": 29
   },
   "financial": {
-   "material_cost": 0.0,
+   "material_cost": 15300.0,
    "edge_cost": 2065.0,
    "facade_cost": 24368.4,
    "hardware_cost": 7020.0,
    "glass_cost": 3119.84,
    "countertop_cost": 0.0,
    "accessories_cost": 0.0,
-   "cost_price": 36573.240000000005,
-   "final_cash": 130236.24,
-   "final_noncash": 142259.86
+   "cost_price": 51873.240000000005,
+   "final_cash": 178814.24,
+   "final_noncash": 195695.66
   },
   "blocking_reasons": [
-   "ЛДСП (3 лист)",
    "ХДФ (задние стенки) (2 лист)",
    "Столешница (2.192 м)",
    "Конфирмат 7×50 (84 шт)",
@@ -125,7 +123,6 @@
    "модули распознавания требуют подтверждения технолога"
   ],
   "missing_prices": [
-   "ЛДСП (3 лист)",
    "ХДФ (задние стенки) (2 лист)",
    "Столешница (2.192 м)",
    "Конфирмат 7×50 (84 шт)",

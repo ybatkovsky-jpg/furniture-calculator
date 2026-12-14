@@ -294,6 +294,7 @@ def _assign_panels(
     spec: BazisSpec,
     selections: dict[str, Any],
     catalog: dict[str, list[dict]],
+    matches: list[dict] | None = None,
 ) -> tuple[BazisSpec, list[dict], list[dict], list[dict]]:
     """Подставить реальные позиции прайса, не подменяя характеристики.
 
@@ -308,6 +309,48 @@ def _assign_panels(
     items: dict[int, dict] = {}
     assignments: list[dict] = []
     issues: list[dict] = []
+    rows_by_id: dict[int, tuple[str, dict]] = {}
+    for catalog_role, rows in (catalog or {}).items():
+        for row in rows or []:
+            try:
+                item_id = int(row.get("id"))
+            except (TypeError, ValueError):
+                continue
+            rows_by_id.setdefault(item_id, (catalog_role, row))
+
+    def confirmed_match(source: str, role: str) -> tuple[dict | None, dict | None]:
+        """Подтверждённое PriceMatch соответствие source -> позиция прайса.
+
+        Сопоставление не обязано совпадать буквально: источник — название
+        PRO100/книги, цель — позиция действующего прайса. Роль фиксируется в
+        ``source_category``, чтобы один дизайнерский материал не смешивал
+        ЛДСП 16 мм и фасад 19 мм.
+        """
+        key = _norm(source)
+        if not key or not matches:
+            return None, None
+        for match in matches:
+            if (str(match.get("grade") or "") != "confirmed"
+                    or not match.get("confirmed_by")):
+                continue
+            if _norm(match.get("source_name")) != key:
+                continue
+            category = _norm(match.get("source_category"))
+            if category and not (
+                category == role
+                or category.startswith((role + ":", role + "/"))
+            ):
+                continue
+            try:
+                price_id = int(match.get("price_item_id"))
+            except (TypeError, ValueError):
+                continue
+            row_with_role = rows_by_id.get(price_id)
+            if row_with_role is None:
+                continue
+            _, row = row_with_role
+            return row, match
+        return None, None
 
     def frozen_row(role: str, item_id, article) -> dict | None:
         """Позиция из замороженного каталога по уже принятому решению."""
@@ -351,6 +394,7 @@ def _assign_panels(
             thickness = panel.get("thickness_mm")
             if role is None:
                 issue(original, "material_identity_missing", ref)
+                panel["price_unmapped"] = True
                 continue
             chosen: dict | None = None
             source_kind = ""
@@ -385,7 +429,38 @@ def _assign_panels(
                     )
             elif role in ("ldsp", "facades"):
                 exact = _find_exact(catalog, role, original)
-                if exact is not None and _row_compat_reason(exact, role, thickness) is None:
+                matched_row, match = confirmed_match(original, role)
+                if matched_row is not None:
+                    matched = _row_item(matched_row, role)
+                    if matched.get("price_unit") not in ("лист", "м²"):
+                        issue(
+                            original, "incompatible_price_unit", ref,
+                            selected_article=matched.get("article"),
+                            selected_unit=matched.get("price_unit"),
+                        )
+                    else:
+                        chosen = matched
+                        items[chosen["id"]] = chosen
+                        source_kind = "price_match"
+                        match = match or {}
+                        assignments_note = {
+                            "design_material": original,
+                            "constructive_material": chosen["name"],
+                            "design_thickness_mm": thickness,
+                            "price_thickness_mm": chosen.get("thickness_mm"),
+                            "match_note": match.get("note"),
+                            "match_source": "price_matches",
+                        }
+                        if (
+                            thickness is not None
+                            and chosen.get("thickness_mm") is not None
+                            and abs(float(chosen["thickness_mm"]) - float(thickness)) > 0.01
+                        ):
+                            assignments_note["characteristic_note"] = (
+                                "толщина PRO100 и прайса различается; "
+                                "соответствие подтверждено PriceMatch"
+                            )
+                elif exact is not None and _row_compat_reason(exact, role, thickness) is None:
                     chosen = _row_item(exact, role)
                     items[chosen["id"]] = chosen
                     source_kind = "cad_material_exact"
@@ -411,7 +486,29 @@ def _assign_panels(
                 # Столешница/ХДФ: только точное совпадение с прайсом и та же
                 # единица; иначе правило пересчёта не подтверждено.
                 exact = _find_exact(catalog, role, original)
-                if exact is None:
+                matched_row, match = confirmed_match(original, role)
+                if matched_row is not None:
+                    matched = _row_item(matched_row, role)
+                    if matched.get("price_unit") not in ("лист", "м²"):
+                        issue(
+                            original, "incompatible_price_unit", ref,
+                            selected_article=matched.get("article"),
+                            selected_unit=matched.get("price_unit"),
+                        )
+                    else:
+                        chosen = matched
+                        items[chosen["id"]] = chosen
+                        source_kind = "price_match"
+                        match = match or {}
+                        assignments_note = {
+                            "design_material": original,
+                            "constructive_material": chosen["name"],
+                            "design_thickness_mm": thickness,
+                            "price_thickness_mm": chosen.get("thickness_mm"),
+                            "match_note": match.get("note"),
+                            "match_source": "price_matches",
+                        }
+                elif exact is None:
                     issue(original, "price_exists_unmapped" if any(
                         _norm(original) in _norm(row.get("name"))
                         for row in catalog.get(role, [])
@@ -426,13 +523,18 @@ def _assign_panels(
                 panel["material_source"] = source_kind
                 panel["price_item_id"] = chosen["id"]
                 panel["price_article"] = chosen.get("article")
-                assignments.append({
+                assignment_row = {
                     "kind": "panel", "source": original, "role": role,
                     "source_ref": ref, "assignment": source_kind,
                     "price_item_id": chosen["id"], "article": chosen.get("article"),
                     "name": chosen["name"], "thickness_mm": chosen.get("thickness_mm"),
                     "unit": chosen.get("price_unit"),
-                })
+                }
+                if source_kind == "price_match":
+                    assignment_row.update(assignments_note)
+                assignments.append(assignment_row)
+            else:
+                panel["price_unmapped"] = True
 
             for edge in panel.get("edges") or []:
                 edge_name = str(edge.get("name") or "")
@@ -500,6 +602,51 @@ def _assign_panels(
                         "width_mm": variant_edge.get("width_mm"),
                         "thickness_mm": variant_edge.get("thickness_mm"),
                         "unit": item.get("price_unit"),
+                    })
+                    continue
+                matched_edge_row, edge_match = confirmed_match(edge_name, "edge")
+                if matched_edge_row is not None:
+                    item = _row_item(matched_edge_row, "edge")
+                    item_thickness = item.get("edge_thickness_mm")
+                    item_width = item.get("edge_width_mm")
+                    if item_thickness is None:
+                        item_thickness = item.get("thickness_mm")
+                    if (
+                        item.get("price_unit") != "м"
+                        or width is None or thickness_e is None
+                        or item_width is None or item_thickness is None
+                        or abs(float(width) - float(item_width)) > 0.01
+                        or abs(float(thickness_e) - float(item_thickness)) > 0.01
+                    ):
+                        issue(
+                            edge_name, "edge_dimensions_unverified", edge_ref,
+                            cad_width_mm=width, cad_thickness_mm=thickness_e,
+                            selected_material=item.get("name"),
+                            selected_width_mm=item_width,
+                            selected_thickness_mm=item_thickness,
+                            selected_article=item.get("article"),
+                        )
+                        continue
+                    items[item["id"]] = item
+                    edge["cad_material"] = edge_name
+                    edge["name"] = item["name"]
+                    edge["price_item_id"] = item["id"]
+                    edge["stock_width_mm"] = item_width
+                    if edge.get("width_mm") is None:
+                        edge["width_mm"] = width
+                    if edge.get("thickness_mm") is None:
+                        edge["thickness_mm"] = thickness_e
+                    edge["size_source"] = "price_match"
+                    assignments.append({
+                        "kind": "edge", "source": edge_name, "role": "edge",
+                        "source_ref": edge_ref, "assignment": "price_match",
+                        "price_item_id": item["id"],
+                        "article": item.get("article"),
+                        "name": item["name"], "width_mm": item_width,
+                        "thickness_mm": item_thickness,
+                        "unit": item.get("price_unit"),
+                        "match_note": (edge_match or {}).get("note"),
+                        "match_source": "price_matches",
                     })
                     continue
                 if entry is None:
@@ -623,6 +770,7 @@ def tier_estimate(
     selections: dict[str, Any] | None = None,
     policy: Any | None = None,
     extra_items: list[dict] | None = None,
+    matches: list[dict] | None = None,
 ) -> dict[str, Any]:
     """Закупка + каноническая смета + финансовые блоки одной комплектации."""
     catalog = catalog if catalog is not None else load_catalog(db_path)
@@ -635,7 +783,7 @@ def tier_estimate(
     hardware_counts = hardware_counts or {}
 
     priced_spec, panel_items, panel_assignments, material_issues = _assign_panels(
-        spec, selections, catalog
+        spec, selections, catalog, matches=matches
     )
     priced_spec, hardware_items, hardware_assignments = _hardware_spec(
         priced_spec, hardware_counts, selections
@@ -644,7 +792,7 @@ def tier_estimate(
     procurement = build_procurement(
         priced_spec,
         panel_items + hardware_items + list(extra_items or []),
-        [],
+        list(matches or []),
         drawer_candidates=(
             [_catalog_item(drawer_entry, "drawers")] if drawer_entry is not None else []
         ),

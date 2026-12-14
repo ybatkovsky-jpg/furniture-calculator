@@ -384,61 +384,70 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
             ref = str(panel.get('source_path') or panel.get('source_index')
                       or panel.get('name') or '')
             w, h, t, q = (_decimal(panel.get(k)) for k in ('length_mm', 'width_mm', 'thickness_mm', 'quantity'))
-            item, error = _price_ref(
-                source, {'лист', 'м²'}, items, matches,
-                preferred_id=panel.get('price_item_id'),
-            )
-            item_thickness = _decimal(item.get('thickness_mm')) if item else None
-            thickness_assumed = (
-                item is not None and item_thickness is None
-                and _unit(item['price_unit']) in ('лист', 'м²') and t is not None
-            )
-            if error:
-                issue(source, error, [ref])
-            elif (None in (w, h, t, q) or q != q.to_integral_value()
-                  or (item_thickness is not None and item_thickness != t)):
-                issue(source, 'panel_geometry_or_thickness_unverified', [ref])
-            elif thickness_assumed:
-                # У позиции прайса толщина не заполнена. Мы не переписываем
-                # характеристику позиции: фиксируем допущение отдельно.
-                assumption_row = {
-                    'source': source, 'ref': ref, 'characteristic': 'thickness_mm',
-                    'assumed_value': str(t),
-                    'basis': 'толщина CAD-панели; в позиции прайса толщина не указана',
-                    'price_item_id': item.get('id'),
-                    'reason': 'thickness_assumed_mm',
-                    'category': 'assumption',
-                }
-                if _unit(item['price_unit']) == 'м²':
-                    assumptions.append(assumption_row)
+            if not panel.get('price_unmapped'):
+                item, error = _price_ref(
+                    source, {'лист', 'м²'}, items, matches,
+                    preferred_id=panel.get('price_item_id'),
+                )
+                item_thickness = _decimal(item.get('thickness_mm')) if item else None
+                thickness_assumed = (
+                    item is not None and item_thickness is None
+                    and _unit(item['price_unit']) in ('лист', 'м²') and t is not None
+                )
+                matched_thickness_override = (
+                    panel.get('material_source') == 'price_match'
+                    and item_thickness is not None and t is not None
+                    and item_thickness != t
+                )
+                if error:
+                    issue(source, error, [ref])
+                elif (None in (w, h, t, q) or q != q.to_integral_value()
+                      or (item_thickness is not None and item_thickness != t
+                          and not matched_thickness_override)):
+                    issue(source, 'panel_geometry_or_thickness_unverified', [ref])
+                elif thickness_assumed:
+                    # У позиции прайса толщина не заполнена. Мы не переписываем
+                    # характеристику позиции: фиксируем допущение отдельно.
+                    assumption_row = {
+                        'source': source, 'ref': ref, 'characteristic': 'thickness_mm',
+                        'assumed_value': str(t),
+                        'basis': 'толщина CAD-панели; в позиции прайса толщина не указана',
+                        'price_item_id': item.get('id'),
+                        'reason': 'thickness_assumed_mm',
+                        'category': 'assumption',
+                    }
+                    if _unit(item['price_unit']) == 'м²':
+                        assumptions.append(assumption_row)
+                        line(item, source, w * h * q / Decimal(1_000_000), [ref],
+                             quantity_basis='rectangular_blank_area',
+                             characteristic_status='assumed',
+                             thickness_assumed_mm=str(t))
+                    else:
+                        sw, sh = (_decimal(item.get(k)) for k in ('sheet_width_mm', 'sheet_height_mm'))
+                        if (sw is None or sh is None or any(v != v.to_integral_value() for v in (sw, sh))):
+                            issue(source, 'sheet_format_missing', [ref])
+                        elif _norm(item.get('grain_direction')) not in ('нет', 'none', 'без текстуры'):
+                            issue(source, 'grain_convention_unverified', [ref])
+                        else:
+                            assumptions.append(assumption_row)
+                            groups[(item['id'], source, t)].append((item, ref, w, h, int(q), t))
+                elif _unit(item['price_unit']) == 'м²':
                     line(item, source, w * h * q / Decimal(1_000_000), [ref],
                          quantity_basis='rectangular_blank_area',
-                         characteristic_status='assumed',
-                         thickness_assumed_mm=str(t))
+                         design_thickness_mm=(str(t) if matched_thickness_override else None),
+                         price_thickness_mm=(str(item_thickness) if matched_thickness_override else None))
                 else:
+                    # Explicitly texture-free stock only: the current CAD export
+                    # does not yet establish its contour-axis/grain convention.
                     sw, sh = (_decimal(item.get(k)) for k in ('sheet_width_mm', 'sheet_height_mm'))
                     if (sw is None or sh is None or any(v != v.to_integral_value() for v in (sw, sh))):
                         issue(source, 'sheet_format_missing', [ref])
                     elif _norm(item.get('grain_direction')) not in ('нет', 'none', 'без текстуры'):
                         issue(source, 'grain_convention_unverified', [ref])
                     else:
-                        assumptions.append(assumption_row)
                         groups[(item['id'], source, t)].append((item, ref, w, h, int(q), t))
-            elif _unit(item['price_unit']) == 'м²':
-                line(item, source, w * h * q / Decimal(1_000_000), [ref],
-                     quantity_basis='rectangular_blank_area')
-            else:
-                # Explicitly texture-free stock only: the current CAD export
-                # does not yet establish its contour-axis/grain convention.
-                sw, sh = (_decimal(item.get(k)) for k in ('sheet_width_mm', 'sheet_height_mm'))
-                if (sw is None or sh is None or any(v != v.to_integral_value() for v in (sw, sh))):
-                    issue(source, 'sheet_format_missing', [ref])
-                elif _norm(item.get('grain_direction')) not in ('нет', 'none', 'без текстуры'):
-                    issue(source, 'grain_convention_unverified', [ref])
-                else:
-                    groups[(item['id'], source, t)].append((item, ref, w, h, int(q), t))
             edges = panel.get('edges')
-            if edges is None:
+            if edges is None and not panel.get('price_unmapped'):
                 issue(panel.get('name'), 'edge_list_unverified', [ref])
             for edge in edges or []:
                 source_e = edge.get('name')

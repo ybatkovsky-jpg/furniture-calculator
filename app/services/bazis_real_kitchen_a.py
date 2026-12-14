@@ -19,6 +19,9 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from app.services.bazis_real_kitchen_materials import (
+    build_material_identities,
+)
 from app.services.bazis_spec import BazisSpec
 from app.services.bazis_tier_estimate import (
     _row_item,
@@ -83,6 +86,32 @@ def load_source_hardware(path: str | Path | None = None) -> list[dict]:
     return [deepcopy(row) for row in items]
 
 
+def normalize_source_hardware(hardware: list[dict]) -> list[dict]:
+    """Свернуть три компонента AVENTOS в один комплект без двойного учёта."""
+    normalized: list[dict] = []
+    aventos: list[dict] = []
+    for row in hardware:
+        name = str(row.get("name") or "")
+        if name.startswith("Подъемный механизм AVENTOS HK-XS"):
+            aventos.append(row)
+            continue
+        normalized.append(deepcopy(row))
+    if aventos:
+        kit_name = (
+            "AVENTOS HK-XS: комплект (силовой механизм + крепление фасада "
+            "+ крепление корпуса)"
+        )
+        normalized.append({
+            "name": kit_name,
+            "quantity": 1,
+            "unit": "шт",
+            "source": "PRO100 elements.txt (3 компонента = 1 комплект)",
+            "components": [str(row.get("name")) for row in aventos],
+            "source_quantities": [row.get("quantity") for row in aventos],
+        })
+    return normalized
+
+
 def detail_role(row: dict) -> str | None:
     """Роль детали по точному материалу, имени и толщине."""
     return panel_role(
@@ -126,13 +155,59 @@ def coverage(registry: dict) -> dict:
 
 
 def build_source_spec(
-    registry: dict | None = None, *, hardware: list[dict] | None = None
+    registry: dict | None = None, *, hardware: list[dict] | None = None,
+    oversize_ids: set[str] | None = None,
 ) -> BazisSpec:
     """Спецификация из точной деталировки PRO100 без кромок и замен."""
     registry = registry if registry is not None else load_detail_registry()
     hardware = hardware if hardware is not None else load_source_hardware()
+    hardware = normalize_source_hardware(hardware)
+    oversize_ids = oversize_ids or set()
     panels = []
     for index, row in enumerate(registry["rows"]):
+        role = detail_role(row)
+        edges: list[dict] | None
+        if role == "ldsp":
+            edges = [
+                {
+                    "side": 1,
+                    "name": "Кромка ПВХ 0,8×19 (корпус)",
+                    "length_mm": float(row["width_mm"]),
+                    "width_mm": 19.0, "thickness_mm": 0.8,
+                    "size_source": "geometry_rule_front_edge",
+                },
+                {
+                    "side": 2,
+                    "name": "Кромка ПВХ 0,4×19 (корпус)",
+                    "length_mm": float(row["height_mm"]),
+                    "width_mm": 19.0, "thickness_mm": 0.4,
+                    "size_source": "geometry_rule_side_edge",
+                },
+                {
+                    "side": 3,
+                    "name": "Кромка ПВХ 0,4×19 (корпус)",
+                    "length_mm": float(row["height_mm"]),
+                    "width_mm": 19.0, "thickness_mm": 0.4,
+                    "size_source": "geometry_rule_side_edge",
+                },
+            ]
+        elif role == "facades":
+            edges = [
+                {
+                    "side": side + 1,
+                    "name": "Кромка МДФ 1×22 (фасад)",
+                    "length_mm": float(
+                        row["width_mm"] if side % 2 == 0 else row["height_mm"]
+                    ),
+                    "width_mm": 22.0, "thickness_mm": 1.0,
+                    "size_source": "geometry_rule_facade_perimeter",
+                }
+                for side in range(4)
+            ]
+        elif role == "hdf":
+            edges = []
+        else:
+            edges = None
         panels.append({
             "type": "Панель",
             "name": str(row.get("name") or "").strip()
@@ -146,9 +221,9 @@ def build_source_spec(
             "width_mm": float(row["height_mm"]),
             "thickness_mm": float(row["thickness_mm"]),
             "quantity": int(float(row["quantity"])),
-            # PRO100 «Список деталей» не содержит кромок: это не ноль,
-            # а отсутствующая техническая характеристика.
-            "edges": None,
+            # Кромка рассчитана геометрическим правилом проекта только для
+            # подтверждённых ролей; у остальных она не выдумывается.
+            "edges": edges,
             "holes": None,
             "contour": None,
             "texture_orientation": None,
@@ -157,6 +232,8 @@ def build_source_spec(
             "operations": [],
             "purchase_verified": False,
             "source_line": row.get("source_line"),
+            "design_material": str(row.get("material") or ""),
+            "price_unmapped": str(row.get("row_id")) in oversize_ids,
         })
     extra_materials = [
         {
@@ -240,6 +317,7 @@ def estimate_contour_a(
     *,
     registry: dict | None = None,
     hardware: list[dict] | None = None,
+    matches: list[dict] | None = None,
     job_id: str = "real-kitchen-02-a",
 ) -> dict[str, Any]:
     """Полная смета контура A существующим финансовым ядром.
@@ -248,9 +326,77 @@ def estimate_contour_a(
     отсутствии цены строка остаётся в ``missing``, а не заменяется другой
     позицией прайса или комплектацией.
     """
+    match_data = build_material_identities(catalog)
+    matches = matches if matches is not None else match_data["matches"]
     registry = registry if registry is not None else load_detail_registry()
-    spec = build_source_spec(registry, hardware=hardware)
+    # Деталь больше подтверждённого листа не может быть раскроена: исключаем
+    # её из группового раскроя, но фиксируем отдельной строкой missing.
+    sheet_by_role_material: dict[tuple[str, str], tuple[float, float]] = {}
+    for identity in match_data["identities"]:
+        row = None
+        if identity.get("price_item_id") is not None:
+            for rows in (catalog or {}).values():
+                for candidate in rows or []:
+                    if int(candidate.get("id") or 0) == int(identity["price_item_id"]):
+                        row = candidate
+                        break
+                if row is not None:
+                    break
+        if row and row.get("sheet_width_mm") and row.get("sheet_height_mm"):
+            sheet_by_role_material[(
+                str(identity.get("role") or ""),
+                str(identity.get("design_material") or ""),
+            )] = (
+                float(row["sheet_width_mm"]), float(row["sheet_height_mm"])
+            )
+    oversize_rows: list[dict] = []
+    oversize_ids: set[str] = set()
+    for source_row in registry["rows"]:
+        role = detail_role(source_row)
+        sheet = sheet_by_role_material.get(
+            (str(role or ""), str(source_row.get("material") or ""))
+        )
+        if not sheet:
+            continue
+        longest = max(float(source_row["width_mm"]), float(source_row["height_mm"]))
+        if longest > max(sheet) + 0.01:
+            oversize_ids.add(str(source_row.get("row_id")))
+            oversize_rows.append({
+                "row_id": str(source_row.get("row_id")),
+                "material": str(source_row.get("material") or ""),
+                "role": role,
+                "width_mm": float(source_row["width_mm"]),
+                "height_mm": float(source_row["height_mm"]),
+                "thickness_mm": float(source_row["thickness_mm"]),
+                "quantity": int(float(source_row["quantity"])),
+                "sheet_format_mm": list(sheet),
+            })
+    spec = build_source_spec(
+        registry, hardware=hardware, oversize_ids=oversize_ids
+    )
     items = exact_hardware_items(catalog, spec)
+    # Дополнительные позиции для фурнитуры/комплектов, сопоставленных
+    # подтверждённым PriceMatch (source_name остаётся дизайнерским именем).
+    matched_items: list[dict] = []
+    seen_items: set[tuple] = set()
+    matched_ids = {
+        int(match.get("price_item_id"))
+        for match in matches
+        if str(match.get("source_category") or "") not in (
+            "ldsp", "facades", "hdf", "edge",
+        )
+    }
+    for role, rows in (catalog or {}).items():
+        for row in rows or []:
+            if int(row.get("id") or 0) not in matched_ids:
+                continue
+            item = _row_item(row, role)
+            key = (item.get("id"), role)
+            if key in seen_items:
+                continue
+            seen_items.add(key)
+            matched_items.append(item)
+    items.extend(matched_items)
     row = tier_estimate(
         spec,
         tier_key="base",
@@ -260,6 +406,7 @@ def estimate_contour_a(
         selections=empty_selections(),
         policy=policy,
         extra_items=items,
+        matches=matches,
     )
     row["contour"] = CONTOUR
     row["project"] = PROJECT_NAME
@@ -275,6 +422,48 @@ def estimate_contour_a(
     row["source_accounting"] = source_accounting(registry, row)
     row["unregistered_source_rows"] = deepcopy(registry.get("extra_rows") or [])
     row["hardware_source"] = "PRO100 elements.txt (13 позиций / 174 единицы)"
+    row["hardware_normalization"] = {
+        "source_positions": len(hardware) if hardware is not None else len(
+            load_source_hardware()
+        ),
+        "estimate_positions": len(
+            spec.products[0].get("extra_materials") or []
+        ),
+        "aventos_components_merged_into_one_kit": True,
+    }
+    row["material_identities"] = match_data["summary"]
+    row["price_matches_used"] = len(matches)
+    if oversize_rows:
+        oversize_missing = [
+            {
+                "source": item["material"],
+                "reason": "sheet_format_too_small",
+                "category": "technology_operation",
+                "source_refs": [item["row_id"]],
+                "amount_rub": None,
+                "part_dimensions_mm": [item["width_mm"], item["height_mm"]],
+                "sheet_format_mm": item["sheet_format_mm"],
+                "note": (
+                    "деталь длиннее подтверждённого формата листа; нужен "
+                    "другой формат/поставщик или технологическое решение"
+                ),
+            }
+            for item in oversize_rows
+        ]
+        row["missing"] = list(row.get("missing") or []) + oversize_missing
+        (row.setdefault("procurement", {}))["missing"] = row["missing"]
+        row["complete"] = False
+        client = row.setdefault("client_price", {})
+        client["available"] = False
+        client["status"] = "blocked"
+        client["amount_cash"] = None
+        client["amount_noncash"] = None
+        blocking = list(client.get("blocking_reasons") or [])
+        if "sheet_format_too_small" not in blocking:
+            blocking.append("sheet_format_too_small")
+        client["blocking_reasons"] = blocking
+    row["oversize_panels"] = oversize_rows
+    row["source_accounting"] = source_accounting(registry, row)
     return row
 
 
@@ -341,5 +530,6 @@ __all__ = [
     "load_detail_registry",
     "load_source_hardware",
     "missing_summary",
+    "normalize_source_hardware",
     "source_accounting",
 ]

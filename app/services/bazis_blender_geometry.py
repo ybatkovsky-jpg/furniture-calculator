@@ -515,6 +515,11 @@ def build_blender_geometry(
                 "material_source": assignment.get("assignment"),
             })
         edge_material_rows = []
+        contour_lengths = [
+            float(side.get("len")) if isinstance(side, dict)
+            and isinstance(side.get("len"), (int, float)) else None
+            for side in (obj.get("contour") or [])
+        ]
         for butt in obj.get("butts") or []:
             if not isinstance(butt, dict):
                 continue
@@ -525,6 +530,12 @@ def build_blender_geometry(
                 continue
             edge_material_rows.append({
                 "side": butt.get("elem"),
+                "length_mm": (
+                    contour_lengths[butt.get("elem")]
+                    if isinstance(butt.get("elem"), int)
+                    and 0 <= butt.get("elem") < len(contour_lengths)
+                    else None
+                ),
                 "cad_material": str(butt.get("material") or "").replace("\r", " / ").strip(),
                 "price_material": annotation.get("name"),
                 "article": annotation.get("article"),

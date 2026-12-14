@@ -11,6 +11,7 @@ from app.services.bazis_order_pipeline import (
     article_crosswalk,
     build_snapshot,
     estimate_from_snapshot,
+    part_crosswalk,
     run_tier,
     verify_snapshot,
     write_snapshot,
@@ -148,6 +149,57 @@ def test_articles_match_between_cad_procurement_and_render_geometry():
     assert article_crosswalk(snapshot, estimate) == crosswalk
     roles = {row["role"] for row in crosswalk["rows"]}
     assert {"facades", "ldsp", "edge", "hinges", "handles"} <= roles
+
+
+def test_part_crosswalk_checks_identity_article_quantity_size_and_unit():
+    snapshot, estimate, crosswalk = run_tier(
+        tree(), "standard", catalog=_catalog(), policy=_policy(), job_id="t"
+    )
+    parts = crosswalk["parts"]
+    assert parts["total"] == parts["matched"]
+    assert parts["mismatched"] == 0
+    panel = next(row for row in parts["rows"] if row["part_id"] == "model.1")
+    assert panel["kind"] == "panel"
+    assert panel["cad"]["article"] == panel["bom"]["article"]
+    assert panel["cad"]["article"] == panel["procurement"]["article"]
+    assert panel["cad"]["article"] == panel["visualization"]["article"]
+    assert panel["cad"]["dimensions_mm"] == panel["bom"]["dimensions_mm"]
+    assert panel["cad"]["dimensions_mm"] == panel["visualization"]["dimensions_mm"]
+    assert panel["procurement"]["quantity_match"] is True
+    assert panel["procurement"]["unit"] == "м²"
+
+    bad_procurement = deepcopy(estimate)
+    line = next(
+        line for line in bad_procurement["procurement"]["lines"]
+        if "model.1" in (line.get("source_refs") or [])
+        and line.get("role") == "facades"
+    )
+    line["article"] = "WRONG"
+    line["quantity"] = "999"
+    line["unit"] = "шт"
+    issues = " ".join(
+        issue for row in part_crosswalk(snapshot, bad_procurement)["rows"]
+        if row["part_id"] == "model.1" for issue in row["issues"]
+    )
+    assert "артикул" in issues
+    assert "единица" in issues
+    assert "количество" in issues
+
+    bad_bom = deepcopy(snapshot)
+    bad_bom["spec"]["products"][0]["panels"][0]["length_mm"] += 10
+    bad_visual = deepcopy(snapshot)
+    bad_visual["visualization"]["geometry"]["panels"][0]["material"]["article"] = "WRONG"
+    first = bad_visual["visualization"]["geometry"]["panels"][0]["path"]
+    bom_issues = " ".join(
+        issue for row in part_crosswalk(bad_bom, estimate)["rows"]
+        if row["part_id"] == first for issue in row["issues"]
+    )
+    visual_issues = " ".join(
+        issue for row in part_crosswalk(bad_visual, estimate)["rows"]
+        if row["part_id"] == first for issue in row["issues"]
+    )
+    assert "размеры" in bom_issues
+    assert "артикул" in visual_issues
 
 
 def test_both_scripts_use_one_pipeline():

@@ -231,7 +231,7 @@ def test_unverified_hardware_quantity_is_priced_but_not_confirmed() -> None:
     assert row["complete"] is False
 
 
-def test_missing_sheet_thickness_is_an_explicit_assumption() -> None:
+def test_missing_sheet_thickness_blocks_16mm_carcass_pricing() -> None:
     catalog_without_thickness = catalog()
     for item in catalog_without_thickness["ldsp"]:
         item["thickness_mm"] = None
@@ -242,17 +242,18 @@ def test_missing_sheet_thickness_is_an_explicit_assumption() -> None:
         line for line in row["procurement"]["lines"]
         if line.get("role") == "ldsp"
     ]
-    assert ldsp_lines
-    assert ldsp_lines[0]["characteristic_status"] == "assumed"
-    assert float(ldsp_lines[0]["thickness_assumed_mm"]) == 16
+    # 16 и 32 мм нельзя смешивать: позиция без подтверждённой толщины не
+    # получает цену «по умолчанию 16 мм».
+    assert ldsp_lines == []
     assert any(
-        item["characteristic"] == "thickness_mm"
-        and float(item["assumed_value"]) == 16
-        for item in row["assumptions"]
+        item.get("category") == "material_incompatible"
+        and "ЛДСП" in str(item.get("source") or "")
+        for item in row["missing"]
     )
+    assert row["assumptions"] == []
 
 
-def test_confirmed_and_assumed_purchase_are_separated() -> None:
+def test_unconfirmed_characteristic_never_becomes_known_purchase() -> None:
     catalog_without_thickness = catalog()
     for item in catalog_without_thickness["ldsp"]:
         item["thickness_mm"] = None
@@ -266,7 +267,7 @@ def test_confirmed_and_assumed_purchase_are_separated() -> None:
         - financial["purchase_assumed"]
         - financial["purchase_unverified_quantity"]
     ) <= 0.01
-    assert financial["purchase_assumed"] > 0
+    assert financial["purchase_assumed"] == 0
     assert financial["purchase_unverified_quantity"] > 0
     assert row["client_price"]["available"] is False
     assert row["client_price"]["status"] == "blocked"

@@ -38,6 +38,7 @@ def _amount(value):
 # 5) technology_operation — технологическая операция/данные не выгружены.
 _MISSING_CATEGORY = {
     'no_exact_price_match': 'missing_price',
+    'frozen_variant_item_missing': 'price_not_mapped',
     'price_exists_unmapped': 'price_not_mapped',
     'ambiguous_price_item': 'price_not_mapped',
     'unit_conversion_required': 'price_not_mapped',
@@ -273,6 +274,8 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
         row = {'source': source, 'source_refs': refs, 'price_item_id': item['id'],
                'sku': item.get('sku'), 'internal_id': item.get('internal_id'),
                'manufacturer_sku': item.get('manufacturer_sku'), 'supplier_sku': item.get('supplier_sku'),
+               'article': item.get('article') or item.get('sku')
+               or item.get('internal_id') or f"ID-{item['id']}",
                'price_name': item['name'], 'price_category': item.get('category'),
                'brand': item.get('brand'), 'confirmation_status': item.get('confirmation_status'),
                'role': item.get('source_role'),

@@ -1,0 +1,48 @@
+{
+ "schema_version": "bazis-width-recheck-1.0",
+ "checked_at": "2026-12-14",
+ "local_only_b3d": true,
+ "question": "Повторный эксперимент базы: результат 700 мм. Это 650 + 50 или 600 + 50?",
+ "reported_result": {
+  "path": "docs/audit/2026-12-14/BAZIS_RESIZE_RECHECK_BASE_2026-12-14.json",
+  "job_id": "9d4f62e2ec0b49e2b1c7a6d4bd32d279",
+  "delta_mm": 50.0,
+  "after_reload_width_mm": 700.0,
+  "after_reload_bounds_mm": {
+   "min": [-1.1100614787570637e-13, -9.358715191698508e-12, 0.0],
+   "max": [700.0000000000001, 858.0000000000001, 600.0]
+  }
+ },
+ "source_of_recheck": {
+  "path": "C:/Users/Public/BazisAcceptanceGateway/output/stage2_width_plus_base.b3d",
+  "size_bytes": 237006,
+  "sha256": "b73252941a77386b2a850790f25e0d17b6ea93da25a614082201fa1b8bda6584",
+  "width_mm": 650.0,
+  "evidence": {
+   "job_id": "520a32d85888484a9d8ab64b1c6a3fa7",
+   "operation": "batch_resize",
+   "item": "base",
+   "source": "C:/Users/Public/BazisAcceptanceGateway/library/module_door_600.b3d",
+   "source_size_bytes": 235502,
+   "source_sha256": "86befc849e578976b4f6a6c4cd209ce2550217dac1937c81503241b05059d288",
+   "delta_mm": 50.0,
+   "after_reload_width_mm": 650.0,
+   "after_reload_bounds_mm": {
+    "min": [-2.442329108307251e-13, -9.379164112033322e-12, -1.1368683772161603e-13],
+    "max": [650.0000000000001, 858.0000000000001, 600.0000000000001]
+   }
+  }
+ },
+ "target": {
+  "width_mm": 700.0,
+  "delta_mm": 50.0,
+  "formula": "650 + 50 = 700"
+ },
+ "verdict": "correct",
+ "explanation": "Вход в повторный эксперимент — stage2_width_plus_base.b3d шириной 650 мм (получен из module_door_600.b3d 600 мм + 50 мм). Результат 700 мм = 650 + 50. Это не 600 + 50; исходник 600 мм к повторному эксперименту не подавался.",
+ "control_hashes": {
+  "recheck_job_script_sha256": "8a79c4b7c3837c5fa76bc195b33dbf0a2b0b20049f8a75f831c5d9c38c897781",
+  "source_batch_script_sha256": "cd7bbdc49fd1d2ae12fd898152e9a31e2df0b599519ca85f5ec9984ef2abf6a4",
+  "recheck_b3d_sha256": "11e140a28e82386dc23658678cf87b61bf09c2e5589c5f3d2356cf357d827698"
+ }
+}

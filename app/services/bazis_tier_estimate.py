@@ -38,6 +38,7 @@ from app.services.variant_catalog import (
     Requirements,
     Rule,
     load_catalog,
+    parse_edge_size,
     select_entry,
 )
 from app.services.variant_tiers import TIER_BY_KEY
@@ -122,6 +123,12 @@ def _row_item(row: dict, role: str) -> dict:
     """Позиция прайса из `load_catalog` (dict) в том же виде, что `CatalogEntry`."""
     sheet = row.get("sheet_format_mm")
     edge = row.get("edge_size_mm") or (None, None)
+    if role == "edge" and (edge[0] is None or edge[1] is None):
+        parsed_edge = parse_edge_size(str(row.get("name") or ""))
+        edge = (
+            edge[0] if edge[0] is not None else parsed_edge[0],
+            edge[1] if edge[1] is not None else parsed_edge[1],
+        )
     return {
         **row,
         "id": int(row.get("id") or 0),
@@ -140,6 +147,8 @@ def _row_item(row: dict, role: str) -> dict:
         "metadata_json": row.get("metadata_json") or row.get("metadata") or {},
         "price_source": row.get("price_source") or "price_catalog",
         "confirmation_status": row.get("confirmation_status") or "legacy",
+        "is_active": row.get("is_active", 1),
+        "requires_manual_price": row.get("requires_manual_price", 0),
         "article": row.get("article") or row.get("sku") or row.get("internal_id") or f"ID-{row.get('id')}",
         "edge_width_mm": edge[1] if len(edge) > 1 else row.get("edge_width_mm"),
         "edge_thickness_mm": edge[0] if edge else row.get("edge_thickness_mm"),
@@ -195,7 +204,7 @@ def _compat_reason(entry: CatalogEntry | None, role: str, thickness: float | Non
     if role in ("ldsp", "facades"):
         if thickness is None:
             return "cad_thickness_missing"
-        if thickness_entry is None and role == "facades":
+        if thickness_entry is None:
             return "selected_thickness_missing"
         if thickness_entry is not None and abs(float(thickness_entry) - float(thickness)) > 0.01:
             return "panel_thickness_incompatible"
@@ -214,7 +223,7 @@ def _row_compat_reason(row: dict, role: str, thickness: float | None) -> str | N
         edge = row.get("edge_size_mm") or (None, None)
         thickness_row = edge[0]
     if role in ("ldsp", "facades"):
-        if thickness_row is None and role == "facades":
+        if thickness_row is None:
             return "selected_thickness_missing"
         if thickness_row is not None and abs(float(thickness_row) - float(thickness)) > 0.01:
             return "panel_thickness_incompatible"
@@ -259,6 +268,20 @@ def _assign_panels(
     assignments: list[dict] = []
     issues: list[dict] = []
 
+    def frozen_row(role: str, item_id, article) -> dict | None:
+        """Позиция из замороженного каталога по уже принятому решению."""
+        for row in catalog.get(role, []):
+            if item_id is not None and int(row.get("id") or 0) == int(item_id):
+                return row
+        if article:
+            matches = [
+                row for row in catalog.get(role, [])
+                if str(row.get("article") or row.get("sku") or "") == str(article)
+            ]
+            if len(matches) == 1:
+                return matches[0]
+        return None
+
     def add(entry: CatalogEntry, role: str) -> dict:
         item = _catalog_item(entry, role)
         items[item["id"]] = item
@@ -287,7 +310,36 @@ def _assign_panels(
                 continue
             chosen: dict | None = None
             source_kind = ""
-            if role in ("ldsp", "facades"):
+            variant_material = panel.get("variant_material")
+            if (role in ("ldsp", "facades")
+                    and isinstance(variant_material, dict)
+                    and variant_material.get("item_id") is not None):
+                # Это решение уже зафиксировано конструкцией/снимком.
+                # Повторно select_entry здесь не вызывается.
+                row = frozen_row(
+                    role, variant_material.get("item_id"),
+                    variant_material.get("article"),
+                )
+                if row is not None and _row_compat_reason(
+                    row, role, thickness
+                ) is None:
+                    chosen = _row_item(row, role)
+                    items[chosen["id"]] = chosen
+                    source_kind = "frozen_variant"
+                else:
+                    issue(
+                        original,
+                        "frozen_variant_item_missing"
+                        if row is None else _row_compat_reason(row, role, thickness)
+                        or "panel_thickness_incompatible",
+                        ref,
+                        cad_thickness_mm=thickness,
+                        selected_article=variant_material.get("article"),
+                        selected_thickness_mm=(
+                            row.get("thickness_mm") if row else None
+                        ),
+                    )
+            elif role in ("ldsp", "facades"):
                 exact = _find_exact(catalog, role, original)
                 if exact is not None and _row_compat_reason(exact, role, thickness) is None:
                     chosen = _row_item(exact, role)
@@ -351,7 +403,7 @@ def _assign_panels(
                 if thickness_e is None:
                     thickness_e = nominal.get("thickness_mm")
                 if width is None or thickness_e is None:
-                    parsed_width, parsed_thickness = _edge_code(edge_name)
+                    parsed_thickness, parsed_width = _edge_code(edge_name)
                     width = width if width is not None else parsed_width
                     thickness_e = thickness_e if thickness_e is not None else parsed_thickness
                 measured_size = (
@@ -360,6 +412,52 @@ def _assign_panels(
                 )
                 edge_selection = selections.get("edge")
                 entry = edge_selection.entry if edge_selection else None
+                variant_edge = edge.get("variant_edge")
+                if isinstance(variant_edge, dict) and variant_edge.get("status"):
+                    status = variant_edge.get("status")
+                    if status not in ("tier_article", "compatible_article"):
+                        issue(
+                            edge_name, "edge_dimensions_unverified", edge_ref,
+                            cad_width_mm=width, cad_thickness_mm=thickness_e,
+                            selected_material=variant_edge.get("name"),
+                            selected_width_mm=variant_edge.get("width_mm"),
+                            selected_thickness_mm=variant_edge.get("thickness_mm"),
+                            selected_article=variant_edge.get("article"),
+                            note=variant_edge.get("note"),
+                        )
+                        continue
+                    row = frozen_row(
+                        "edge", variant_edge.get("item_id"),
+                        variant_edge.get("article"),
+                    )
+                    if row is None:
+                        issue(
+                            edge_name, "frozen_variant_item_missing", edge_ref,
+                            selected_article=variant_edge.get("article"),
+                        )
+                        continue
+                    item = _row_item(row, "edge")
+                    items[item["id"]] = item
+                    edge["cad_material"] = edge_name
+                    edge["name"] = item["name"]
+                    edge["price_item_id"] = item["id"]
+                    edge["stock_width_mm"] = variant_edge.get("width_mm")
+                    if edge.get("width_mm") is None:
+                        edge["width_mm"] = variant_edge.get("width_mm")
+                    if edge.get("thickness_mm") is None:
+                        edge["thickness_mm"] = variant_edge.get("thickness_mm")
+                    edge["size_source"] = "variant_construction"
+                    assignments.append({
+                        "kind": "edge", "source": edge_name, "role": "edge",
+                        "source_ref": edge_ref, "assignment": "frozen_variant",
+                        "price_item_id": item["id"],
+                        "article": item.get("article"),
+                        "name": item["name"],
+                        "width_mm": variant_edge.get("width_mm"),
+                        "thickness_mm": variant_edge.get("thickness_mm"),
+                        "unit": item.get("price_unit"),
+                    })
+                    continue
                 if entry is None:
                     issue(edge_name, "no_tier_material", edge_ref)
                     continue
@@ -467,13 +565,17 @@ def tier_estimate(
     job_id: str = "kitchen",
     discount_percent: float = 0.0,
     profit_rate: float | None = None,
+    selections: dict[str, Any] | None = None,
+    policy: Any | None = None,
 ) -> dict[str, Any]:
     """Закупка + каноническая смета + финансовые блоки одной комплектации."""
     catalog = catalog if catalog is not None else load_catalog(db_path)
     facade_thickness = _facade_thickness(spec)
-    selections = select_tier(
-        catalog, tier_key, facade_thickness_mm=facade_thickness
-    )
+    # Если выбор уже зафиксирован снимком — не подбираем материалы заново.
+    if selections is None:
+        selections = select_tier(
+            catalog, tier_key, facade_thickness_mm=facade_thickness
+        )
     hardware_counts = hardware_counts or {}
 
     priced_spec, panel_items, panel_assignments, material_issues = _assign_panels(
@@ -497,11 +599,12 @@ def tier_estimate(
     # Финансовая политика: сначала профиль из БД (только чтение), иначе
     # config.py. 35 % — не «рабочая» ставка, а явный альтернативный сценарий:
     # он помечается и блокирует утверждение.
-    policy = (
-        load_policy_from_sqlite(db_path)
-        if db_path is not None
-        else coerce_policy(None)
-    )
+    if policy is None:
+        policy = (
+            load_policy_from_sqlite(db_path)
+            if db_path is not None
+            else coerce_policy(None)
+        )
     if profit_rate is not None:
         policy = replace(policy, profit_rate=float(profit_rate))
     policy_issues = list(policy_compliance_issues(policy))

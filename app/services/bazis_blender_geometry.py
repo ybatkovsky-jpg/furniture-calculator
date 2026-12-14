@@ -508,6 +508,25 @@ def build_blender_geometry(
                 "price_item_id": assignment.get("price_item_id"),
                 "material_source": assignment.get("assignment"),
             })
+        edge_material_rows = []
+        for butt in obj.get("butts") or []:
+            if not isinstance(butt, dict):
+                continue
+            annotation = butt.get("variant_edge")
+            if not isinstance(annotation, dict):
+                continue
+            if annotation.get("status") not in ("tier_article", "compatible_article"):
+                continue
+            edge_material_rows.append({
+                "side": butt.get("elem"),
+                "cad_material": str(butt.get("material") or "").replace("\r", " / ").strip(),
+                "price_material": annotation.get("name"),
+                "article": annotation.get("article"),
+                "price_item_id": annotation.get("item_id"),
+                "material_source": "variant_construction",
+                "width_mm": annotation.get("width_mm"),
+                "thickness_mm": annotation.get("thickness_mm"),
+            })
         geometry = {
             "id": f"panel-{path or index}",
             "path": path,
@@ -519,6 +538,7 @@ def build_blender_geometry(
             "height_mm": height,
             "transform": transform,
             "material": material,
+            "edges": edge_material_rows,
             "color_rgb": _color(str(material.get("price_material")
                                     or material.get("cad_material") or "")),
         }
@@ -547,6 +567,22 @@ def build_blender_geometry(
             "name": name,
             "bounds_mm": bounds,
             "material": "metal",
+            "article": (
+                (obj.get("variant_hardware") or {}).get("article")
+                if isinstance(obj.get("variant_hardware"), dict) else None
+            ),
+            "price_material": (
+                (obj.get("variant_hardware") or {}).get("name")
+                if isinstance(obj.get("variant_hardware"), dict) else None
+            ),
+            "price_item_id": (
+                (obj.get("variant_hardware") or {}).get("item_id")
+                if isinstance(obj.get("variant_hardware"), dict) else None
+            ),
+            "material_source": (
+                "variant_construction"
+                if isinstance(obj.get("variant_hardware"), dict) else None
+            ),
         })
 
     return {

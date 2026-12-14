@@ -56,6 +56,9 @@ def _edges(item: dict, label: str, warnings: list[str]) -> list[dict] | None:
         edges.append({"side": elem, "name": butt.get("material"), "code": None,
                       "length_mm": length, "width_mm": width, "thickness_mm": thickness,
                       "nominal_from_code": inferred, "sign": butt.get("sign"),
+                      # Решение по артикулу, принятое один раз при сборке
+                      # вариантной конструкции. Повторно его не выбираем.
+                      "variant_edge": deepcopy(butt.get("variant_edge")),
                       "source": deepcopy(butt)})
     return edges
 
@@ -164,6 +167,7 @@ def tree_to_spec(tree: dict) -> BazisSpec:
                            "quantity": 1, "texture_orientation": orientation,
                            "edges": _edges(item, label, warnings), "holes": holes,
                            "contour": deepcopy(item.get("contour")), "extra_materials": [],
+                           "variant_material": deepcopy(item.get("variant_material")),
                            "operations": [], "purchase_verified": False})
         elif (re.match(r"^\s*(?:шн|шв|шп)\s+фасад\b", name, re.IGNORECASE)
               and (path in parent_paths if isinstance(path, str) else False)):

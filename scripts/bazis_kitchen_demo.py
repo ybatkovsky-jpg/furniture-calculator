@@ -6,8 +6,10 @@
 3. Комплекты фурнитуры считаются только по структурным узлам ТЕКУЩЕГО
    дерева (чашка петли = одна петля, тело ручки = одна ручка); устаревшие
    batch-файлы прошлых прогонов не используются.
-4. Три комплектации (base/standard/comfort) считаются существующим ядром:
-   `build_procurement` → `Estimate` → `cost_calc.calculate_cost`.
+4. Три комплектации (base/standard/comfort) считаются существующим ядром
+   из неизменяемых снимков: `build_procurement` → `Estimate` →
+   `cost_calc.calculate_cost`. У каждой комплектации своя перестроенная
+   геометрия и один зафиксированный выбор материалов.
 
 Новый калькулятор не создаётся: количества и цены приходят из уже
 существующих модулей.
@@ -37,7 +39,7 @@ MODULE_FILES = {
     "tall": "stage2_width_plus_tall.b3d",
     "corner": "stage2_width_plus_corner.b3d",
 }
-from app.services.bazis_kitchen_layout import MODULES as KITCHEN_MODULES
+from app.services.bazis_kitchen_layout import MODULES as KITCHEN_MODULES  # noqa: E402
 
 PLACEMENT = {
     module.key: (module.target_x_mm, module.target_y_mm, module.z_mm)
@@ -101,6 +103,10 @@ def hardware_counts(objects: list[dict]) -> tuple[dict[str, int], Counter]:
 
 
 def main() -> None:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError:
+        pass
     parser = argparse.ArgumentParser()
     parser.add_argument("--tree", default="")
     parser.add_argument("--database", type=Path, required=True,
@@ -115,34 +121,49 @@ def main() -> None:
     else:
         tree = build_kitchen()
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "tree.json").write_text(json.dumps(tree, ensure_ascii=False), encoding="utf-8")
 
-    from app.services.bazis_tier_estimate import tier_estimate
+    from app.services.bazis_order_pipeline import (
+        ensure_snapshot,
+        prepare_kitchen_tree,
+        run_tier,
+    )
     from app.services.bazis_tree_import import tree_to_spec
+    from app.services.pricing_policy import load_policy_from_sqlite
+    from app.services.variant_catalog import load_catalog
 
+    if args.profit_rate is not None:
+        parser.error(
+            "--profit-rate больше не используется: снимок фиксирует политику; "
+            "альтернативный сценарий задаётся отдельной утверждённой политикой"
+        )
+    # Та же компоновка, что и в bazis_variant_export.py, применяется один раз.
+    tree = prepare_kitchen_tree(tree)
+    (OUT / "tree.json").write_text(
+        json.dumps(tree, ensure_ascii=False), encoding="utf-8"
+    )
     spec = tree_to_spec(tree)
+
     # Только текущее дерево: никаких batch_width_plus.json прошлых прогонов.
     hw, _ = hardware_counts(tree.get("objects") or [])
-    detail: dict[str, dict[str, int]] = {}
     (OUT / "hardware.json").write_text(
-        json.dumps({"counts": hw, "by_module": detail}, ensure_ascii=False, indent=1),
+        json.dumps({"counts": hw, "by_module": {}}, ensure_ascii=False, indent=1),
         encoding="utf-8",
     )
 
     db_path = args.database.resolve()
+    catalog = load_catalog(db_path)
+    policy = load_policy_from_sqlite(db_path)
     rows = []
+    crosswalks: dict[str, dict] = {}
     for tier in ("base", "standard", "comfort"):
-        row = tier_estimate(
-            spec,
-            tier_key=tier,
-            db_path=db_path,
-            hardware_counts=hw,
+        snapshot, row, crosswalk = run_tier(
+            tree, tier, catalog=catalog, policy=policy,
             job_id="stage4-test-kitchen",
-            # Без явного сценария коэффициенты берутся из текущей конфигурации.
-            # Несовпадение с реестром политики помечается в диагностике.
-            profit_rate=args.profit_rate,
         )
+        ensure_snapshot(snapshot, OUT / "snapshots")
+        row["snapshot_id"] = snapshot["snapshot_id"]
         rows.append(row)
+        crosswalks[tier] = crosswalk
         print(
             f"{row['name']}: purchase={row['financial']['purchase_known']:.2f} "
             f"confirmed={row['financial']['purchase_confirmed']:.2f} "
@@ -152,13 +173,15 @@ def main() -> None:
             f"profit={row['financial']['profit']:.2f} "
             f"diagnostic_total={row['financial']['final_cash']:.2f} "
             f"client_price={row['client_price']['status']} "
-            f"missing={len(row['missing'])} complete={row['complete']}"
+            f"missing={len(row['missing'])} complete={row['complete']} "
+            f"articles_matched={crosswalk['fully_matched']}"
         )
 
     payload = [
         {
             "tier": row["tier"],
             "name": row["name"],
+            "snapshot_id": row["snapshot_id"],
             "selections": row["selections"],
             "financial": row["financial"],
             "components": row["components"],
@@ -186,6 +209,7 @@ def main() -> None:
             ],
             "estimate_issues": [issue.as_dict() for issue in row["estimate"].issues],
             "can_approve": row["estimate"].can_approve,
+            "articles": crosswalks[row["tier"]],
         }
         for row in rows
     ]
@@ -198,6 +222,7 @@ def main() -> None:
     summary = {
         "tree_objects": len(tree.get("objects") or []),
         "hardware": hw,
+        "snapshots": {row["tier"]: row["snapshot_id"] for row in payload},
         "spec_warnings": len(spec.warnings),
         "tiers": [
             {k: row[k] for k in ("tier", "name", "financial", "lines_total", "complete", "blocking")}

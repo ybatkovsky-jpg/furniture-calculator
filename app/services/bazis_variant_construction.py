@@ -23,7 +23,7 @@ import json
 from pathlib import Path
 
 from app.services.bazis_procurement import select_drawer_system
-from app.services.bazis_tier_estimate import panel_role, select_tier
+from app.services.bazis_tier_estimate import _edge_code, panel_role, select_tier
 from app.services.bazis_tree_import import tree_to_spec
 from app.services.variant_catalog import load_catalog
 
@@ -113,9 +113,9 @@ def _edge_choice(catalog: dict[str, list[dict]], tier_selection, width: float, t
                 f"{width:g}×{thickness:g} мм; выбран совместимый"
             ),
         )
-    return entry.name if entry else "—", entry.article if entry else None, (
-        entry.id if entry else None
-    ), "unresolved", (
+    # Несовместимый артикул не переносим даже как «предварительный»:
+    # иначе он попадёт в отчёт как выбранный, хотя цена не применялась.
+    return "—", None, None, "unresolved", (
         f"нет совместимой кромки {width:g}×{thickness:g} мм"
     )
 
@@ -207,10 +207,18 @@ def build_variant_tree(
     tree: dict,
     tier_key: str,
     catalog: dict[str, list[dict]] | None = None,
+    *,
+    selections: dict | None = None,
 ) -> tuple[dict, dict]:
     """Вернуть (вариантное дерево, метаданные конструкции)."""
     catalog = catalog if catalog is not None else load_catalog(None)
-    selections = select_tier(catalog, tier_key, facade_thickness_mm=None)
+    # Подбор материалов выполняется один раз. Если снимок уже содержит
+    # зафиксированный выбор, повторный независимый подбор запрещён.
+    selections = (
+        selections
+        if selections is not None
+        else select_tier(catalog, tier_key, facade_thickness_mm=None)
+    )
     variant = copy.deepcopy(tree)
     # Старые записи Model.forEachPanel больше не соответствуют изменённой
     # геометрии; дерево объектов содержит transform/contours/bounds.
@@ -227,6 +235,30 @@ def build_variant_tree(
     edge_totals: dict[tuple, dict] = {}
     door_rows: list[dict] = []
     hinge_total = 0
+    # Привязка фурнитуры к артикулу фиксируется в самом дереве, чтобы
+    # геометрия/рендер и закупка читали один и тот же выбор. Это делается
+    # отдельным проходом: у фурнитуры нет w/h/thickness, поэтому основной
+    # цикл панелей её пропускает.
+    for obj in variant.get("objects") or []:
+        folded_name = (
+            str(obj.get("name") or "").split("\r")[0].strip().casefold()
+        )
+        if (
+            obj.get("count")
+            or (obj.get("thickness") or 0) > 0
+            or not obj.get("bounds_mm")
+        ):
+            continue
+        if folded_name.endswith("чашка петли") and hinge_entry is not None:
+            obj["variant_hardware"] = {
+                "kind": "hinges", "article": hinge_entry.article,
+                "name": hinge_entry.name, "item_id": hinge_entry.id,
+            }
+        elif folded_name == "ручка-скоба 96мм" and handle_entry is not None:
+            obj["variant_hardware"] = {
+                "kind": "handles", "article": handle_entry.article,
+                "name": handle_entry.name, "item_id": handle_entry.id,
+            }
     for obj in variant.get("objects") or []:
         if obj.get("w") is None or obj.get("h") is None or obj.get("thickness") is None:
             continue
@@ -278,8 +310,42 @@ def build_variant_tree(
                 "hinge_name": hinge_entry.name if hinge_entry else None,
             })
 
-        # Кромки пересчитываются ниже по спецификации варианта: в дереве
-        # объектов они лежат в `butts`, а длины берутся из контура.
+        if role in ("ldsp", "facades") and obj.get("butts"):
+            for butt in obj.get("butts") or []:
+                if not isinstance(butt, dict):
+                    continue
+                edge_name = str(butt.get("material") or "")
+                width = butt.get("width")
+                thickness_e = butt.get("thickness")
+                if not (isinstance(width, (int, float)) and width > 0):
+                    width = None
+                if not (isinstance(thickness_e, (int, float)) and thickness_e > 0):
+                    thickness_e = None
+                parsed_thickness, parsed_width = _edge_code(edge_name)
+                if width is None:
+                    width = parsed_width
+                if thickness_e is None:
+                    thickness_e = parsed_thickness
+                if width is None or thickness_e is None:
+                    butt["variant_edge"] = {
+                        "article": None, "name": None, "item_id": None,
+                        "status": "unresolved",
+                        "note": "размер кромки не подтверждён",
+                    }
+                    continue
+                name, article, item_id, status, note = _edge_choice(
+                    catalog, edge_selection, float(width), float(thickness_e)
+                )
+                butt["variant_edge"] = {
+                    "article": article, "name": name, "item_id": item_id,
+                    "width_mm": float(width), "thickness_mm": float(thickness_e),
+                    "status": status, "note": note,
+                }
+                if status == "unresolved":
+                    issues.append(
+                        f"{obj.get('path')}: кромка {width:g}×{thickness_e:g} мм "
+                        "не сопоставлена"
+                    )
 
     variant_spec = tree_to_spec(variant)
     for panel in variant_spec.products[0].get("panels") or []:
@@ -292,9 +358,18 @@ def build_variant_tree(
                 thickness = thickness if thickness is not None else nominal.get("thickness_mm")
             if width is None or thickness is None:
                 continue
-            name, article, item_id, status, note = _edge_choice(
-                catalog, edge_selection, float(width), float(thickness)
-            )
+            annotation = edge.get("variant_edge") or {}
+            if annotation.get("status") and annotation.get("item_id") is not None:
+                name = annotation.get("name")
+                article = annotation.get("article")
+                item_id = annotation.get("item_id")
+                status = annotation.get("status")
+                note = annotation.get("note")
+            else:
+                name, article, item_id, status, note = _edge_choice(
+                    catalog, edge_selection, float(width), float(thickness)
+                )
+                status = status or "unresolved"
             length = float(edge.get("length_mm") or 0)
             key = (article, float(width), float(thickness), status)
             bucket = edge_totals.setdefault(key, {
@@ -303,7 +378,7 @@ def build_variant_tree(
                 "status": status, "length_m": 0.0, "note": note,
             })
             bucket["length_m"] += length / 1000.0
-            if status == "unresolved":
+            if status == "unresolved" and not annotation.get("status"):
                 issues.append(
                     f"{panel.get('source_path')}: кромка {width:g}×{thickness:g} мм "
                     "не сопоставлена"

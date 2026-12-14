@@ -417,6 +417,9 @@ class Requirements:
     min_edge_width_mm: float = 16.0
     max_edge_thickness_mm: float = 2.5
     require_known_sheet_format: bool = False
+    # Корпусные детали считаются только по подтверждённой 16-мм плите.
+    # Позиция без толщины не должна «угадываться» как 16 или 32 мм.
+    require_known_corpus_thickness: bool = True
 
 
 @dataclass(frozen=True)
@@ -462,6 +465,11 @@ def _incompatibilities(
                     f"толщина {entry.thickness_mm:g} мм вместо "
                     f"{requirements.corpus_thickness_mm:g} мм"
                 )
+        elif requirements.require_known_corpus_thickness:
+            hard.append(
+                "толщина корпусной плиты не задана: нельзя смешивать цены "
+                "16 и 32 мм"
+            )
         else:
             unknown.append("толщина листа не задана")
         if entry.sheet_format_mm is None:

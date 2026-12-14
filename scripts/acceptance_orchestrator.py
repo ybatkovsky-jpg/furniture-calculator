@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import subprocess
 import sys
@@ -35,6 +36,68 @@ def _read_json(path: Path) -> dict:
     return data
 
 
+
+# A one-millimetre tolerance is an initial geometry check, not a machining
+# tolerance. The technologist must accept the dimension convention separately.
+GEOMETRY_TOLERANCE_MM = 1.0
+
+
+def _positive_dimension(value: object) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError("dimension must be a number")
+    value = float(value)
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError("dimension must be finite and positive")
+    return value
+
+
+def _expected_dimensions(module: dict) -> dict:
+    # The manager's current UI stores its requested width in library_width_mm.
+    # This is NOT a measurement of the actual library file.
+    keys = {
+        "width": ("confirmed_width_mm", "width_mm", "library_width_mm"),
+        "height": ("confirmed_height_mm", "height_mm"),
+        "depth": ("confirmed_depth_mm", "depth_mm"),
+    }
+    return {
+        axis: _positive_dimension(next((module[key] for key in aliases if key in module), None))
+        for axis, aliases in keys.items()
+    }
+
+
+def _validate_geometry(modules: list[dict], data: dict) -> list[dict]:
+    if data.get("geometry_contract") != 1:
+        raise ValueError("geometry contract unavailable")
+    records = data.get("modules")
+    if not isinstance(records, list) or len(records) != len(modules):
+        raise ValueError("module count mismatch")
+    seen = set()
+    comparisons = []
+    for record in records:
+        index = record.get("request_index")
+        if type(index) is not int or index in seen or not 0 <= index < len(modules):
+            raise ValueError("module identity mismatch")
+        seen.add(index)
+        bounds = record.get("bounds_mm")
+        if not isinstance(bounds, dict):
+            raise ValueError("missing measured bounds")
+        lo, hi = bounds.get("min"), bounds.get("max")
+        if not isinstance(lo, list) or not isinstance(hi, list) or len(lo) != 3 or len(hi) != 3:
+            raise ValueError("invalid measured bounds")
+        for value in lo + hi:
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+                raise ValueError("non-finite measured bounds")
+        measured = dict(zip(("width", "height", "depth"),
+                            (_positive_dimension(b - a) for a, b in zip(lo, hi))))
+        expected = modules[index]["expected_mm"]
+        delta = {axis: round(measured[axis] - expected[axis], 6) for axis in expected}
+        comparisons.append({"request_index": index, "expected_mm": expected,
+                            "measured_mm": measured, "delta_mm": delta,
+                            "matches": all(abs(measured[axis] - expected[axis]) <= GEOMETRY_TOLERANCE_MM
+                                           for axis in expected)})
+    return comparisons
+
+
 def main() -> int:
     job = uuid.uuid4().hex
     work = (BASE / "jobs" / job).resolve()
@@ -59,12 +122,15 @@ def main() -> int:
             if not path or not path.exists():
                 return finish("error", 1, error="unsupported_or_missing_module")
             y = 1500 if module.get("type") == "upper_base" else 0
-            modules.append({"path": str(path), "x": x, "y": y, "z": 0})
-            x += int(module.get("library_width_mm") or 600)
+            try:
+                expected = _expected_dimensions(module)
+            except ValueError:
+                return finish("error", 1, error="invalid_confirmed_dimensions")
+            modules.append({"path": str(path), "x": x, "y": y, "z": 0,
+                            "expected_mm": expected})
+            x += expected["width"]
         if not modules:
             return finish("error", 1, error="no_modules")
-        # Do not silently drop unsupported modules. BAZ-02 (dimension validation)
-        # remains a separate acceptance task; no production readiness is claimed.
         for folder in (GATEWAY / "inbox", GATEWAY / "outbox", model.parent):
             folder.mkdir(parents=True, exist_ok=True)
         out = GATEWAY / "outbox" / f"{job}.json"
@@ -73,7 +139,7 @@ def main() -> int:
             return finish("error", 1, error="job_artifact_already_exists")
         _write_json(work / "CONFIRMED_STRUCTURE.json", structure)
         payload = {"job_id": job, "operation": "build_tree", "modules": modules,
-                   "save_to": str(model)}
+                   "save_to": str(model), "geometry_contract": 1}
         _write_json(inbox, payload)
         for _ in range(300):
             if out.exists():
@@ -92,15 +158,20 @@ def main() -> int:
             return finish("error", 1, error="invalid_gateway_output")
         if data.get("status") != "success":
             return finish("error", 1, error="gateway_failed")
-        # Legacy gateway contract: outbox is correlated by unique filename.
-        # Reject any explicitly mismatched ID. Require a live model artifact too.
-        if data.get("job_id") not in (None, job):
+        # The strict geometry contract requires an explicit matching job ID.
+        if data.get("job_id") != job:
             return finish("error", 1, error="gateway_job_mismatch")
         if not model.is_file() or model.stat().st_size == 0:
             return finish("error", 1, error="model_missing")
         if not isinstance(data.get("panels"), list) or not data["panels"]:
             return finish("error", 1, error="empty_model_tree")
         _write_json(tree, data)
+        try:
+            geometry = _validate_geometry(modules, data)
+        except (ValueError, TypeError, AttributeError) as exc:
+            return finish("error", 1, error="geometry_unverified", reason=str(exc))
+        if not all(row["matches"] for row in geometry):
+            return finish("error", 1, error="module_dimension_mismatch", geometry=geometry)
         env = os.environ.copy()
         env.update(MODEL_PATH=str(tree), MODEL_OUTPUT_DIR=str(work),
                    MODEL_JOB_ID=job, MODEL_FILE=str(model))
@@ -126,7 +197,7 @@ def main() -> int:
         return finish("preliminary", 0, modules=len(modules), objects=cost.get("objects"),
                       sheets=cost.get("sheets"), cost_30=cost.get("cost_default_30"),
                       missing=["полная технологическая спецификация не подтверждена"],
-                      model=str(model), cost_path=str(cost_path))
+                      model=str(model), cost_path=str(cost_path), geometry=geometry)
     except subprocess.TimeoutExpired:
         return finish("error", 1, error="pipeline_timeout")
     except (OSError, ValueError, KeyError, TypeError) as exc:

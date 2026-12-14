@@ -1,0 +1,125 @@
+"""BAZ-01: isolated orchestrator tests; no GUI, real DB or paid API."""
+import io
+import json
+import subprocess
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import acceptance_orchestrator as orch
+
+
+class TestBazisJobIsolation(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.base = self.root / "base"
+        self.gateway = self.root / "gateway"
+        self.confirmed = self.root / "confirmed.json"
+        self.lib = self.root / "lib.b3d"
+        self.lib.write_text("fake library")
+        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base"}]}))
+        self.base.mkdir()
+        (self.base / "MODEL_COST.json").write_text(json.dumps({"cost_default_30": 999999}))
+        self.addCleanup(patch.stopall)
+        patch.multiple(orch, BASE=self.base, GATEWAY=self.gateway,
+                       CONFIRMED=self.confirmed, LIB={"lower_base": self.lib}).start()
+        self.job_status = "success"
+        self.reply_id = None
+        self.make_model = True
+        self.mode = "success"
+        self.run = patch.object(orch.subprocess, "run", side_effect=self.fake_pipeline).start()
+        # Emulate a gateway only after the inbox request is atomically published.
+        patch.object(orch.time, "sleep", side_effect=self.fake_gateway).start()
+
+    def fake_gateway(self, _):
+        for path in (self.gateway / "inbox").glob("*.json"):
+            job = json.loads(path.read_text(encoding="utf-8"))
+            out = self.gateway / "outbox" / path.name
+            if out.exists():
+                continue
+            if self.make_model:
+                Path(job["save_to"]).write_text("mock b3d")
+            out.write_text(json.dumps({"status": self.job_status,
+                                       "job_id": self.reply_id or job["job_id"],
+                                       "panels": [{"w": 600, "h": 700}]}))
+
+    def fake_pipeline(self, *args, **kwargs):
+        env = kwargs["env"]
+        out = Path(env["MODEL_OUTPUT_DIR"])
+        if self.mode == "timeout":
+            raise subprocess.TimeoutExpired(args[0], 300)
+        if self.mode == "failed":
+            return subprocess.CompletedProcess(args[0], 1, "", "failure")
+        if self.mode != "missing":
+            (out / "MODEL_SPEC.csv").write_text("name\npanel\n")
+            (out / "MODEL_COST.json").write_text(json.dumps({
+                "job_id": "other" if self.mode == "wrong_job" else env["MODEL_JOB_ID"],
+                "model": env["MODEL_PATH"], "model_file": env["MODEL_FILE"],
+                "objects": 1, "cost_default_30": 500, "sheets": 1}))
+        return subprocess.CompletedProcess(args[0], 0, "", "")
+
+    def execute(self):
+        stdout = io.StringIO()
+        with redirect_stdout(stdout):
+            code = orch.main()
+        data = json.loads(stdout.getvalue())
+        self.assertEqual(json.loads(Path(data["result_path"]).read_text(encoding="utf-8")), data)
+        self.assertFalse(data["can_issue_kp"])
+        return code, data
+
+    def assert_failure(self, error):
+        code, result = self.execute()
+        self.assertEqual(code, 1)
+        self.assertEqual(result["status"], "error")
+        self.assertEqual(result["error"], error)
+        self.assertNotIn("cost_30", result)
+        self.assertEqual(json.loads((self.base / "MODEL_COST.json").read_text())["cost_default_30"], 999999)
+
+    def test_failed_process_never_uses_stale_price(self):
+        self.mode = "failed"
+        self.assert_failure("pipeline_failed")
+
+    def test_success_without_artifacts_is_failure(self):
+        self.mode = "missing"
+        self.assert_failure("pipeline_artifacts_missing")
+
+    def test_foreign_pipeline_job_is_rejected(self):
+        self.mode = "wrong_job"
+        self.assert_failure("pipeline_job_mismatch")
+
+    def test_gateway_failure_stops_pipeline(self):
+        self.job_status = "error"
+        self.assert_failure("gateway_failed")
+        self.run.assert_not_called()
+
+    def test_foreign_gateway_job_is_rejected(self):
+        self.reply_id = "other"
+        self.assert_failure("gateway_job_mismatch")
+        self.run.assert_not_called()
+
+    def test_missing_model_is_failure(self):
+        self.make_model = False
+        self.assert_failure("model_missing")
+
+    def test_timeout_does_not_return_price(self):
+        self.mode = "timeout"
+        self.assert_failure("pipeline_timeout")
+
+    def test_jobs_do_not_share_artifacts(self):
+        code_a, a = self.execute()
+        code_b, b = self.execute()
+        self.assertEqual((code_a, code_b), (0, 0))
+        self.assertNotEqual(a["job_id"], b["job_id"])
+        self.assertNotEqual(a["model"], b["model"])
+        self.assertNotEqual(a["cost_path"], b["cost_path"])
+        self.assertEqual((a["status"], b["status"]), ("preliminary", "preliminary"))
+        self.assertEqual((a["cost_30"], b["cost_30"]), (500, 500))
+
+    def test_unsupported_module_is_not_silently_removed(self):
+        self.confirmed.write_text(json.dumps({"modules": [{"type": "lower_base"}, {"type": "unknown"}]}))
+        self.assert_failure("unsupported_or_missing_module")
+        self.run.assert_not_called()

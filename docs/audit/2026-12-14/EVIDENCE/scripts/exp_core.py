@@ -12,7 +12,6 @@ from app.services.calc_engine import calculate_full_cost
 from app.services.cost_calc import DiscountInfo
 from app.services.order_calc import (
     OrderProduct,
-    apply_order_totals,
     calculate_order,
     joint_nesting,
     product_from_result,
@@ -78,12 +77,11 @@ print(f"order: measurement={order.measurement} delivery={order.delivery} "
       f"aggregate.cost_price={order.aggregate.cost_price} aggregate.subtotal={order.aggregate.subtotal} "
       f"aggregate.final_cash={order.aggregate.final_cash} final_cash={order.final_cash}")
 print(f"joint_nesting groups={len(order.joint_nesting)}")
-res2 = apply_order_totals(res, order)
-b2 = res2.cost_breakdown
-print(f"after apply_order_totals: cost_price={b2.cost_price} subtotal={b2.subtotal} "
-      f"installation={b2.installation} profit={b2.profit} final_cash={b2.final_cash} "
-      f"final_noncash={b2.final_noncash}")
-print(f"DELTA final_cash (order - original): {round(b2.final_cash - b.final_cash, 2)}")
+print(f"order aggregate: cost_price={order.aggregate.cost_price} "
+      f"subtotal={order.aggregate.subtotal} installation={order.aggregate.installation} "
+      f"profit={order.aggregate.profit} final_cash={order.aggregate.final_cash} "
+      f"final_noncash={order.aggregate.final_noncash}")
+print(f"DELTA final_cash (order - direct): {round(order.final_cash - b.final_cash, 2)}")
 
 print()
 print("=" * 70)
@@ -127,7 +125,6 @@ print(f"total_base={b3.total_base_cash} discount={b3.discount_amount} "
       f"furniture_cash={b3.furniture_cash} final_cash={b3.final_cash}")
 p3 = product_from_result(res3)
 o3 = calculate_order([p3], discount=disc)
-apply_order_totals(res3, o3)
 rows = order_lines(o3)
 total_rows = [r for r in rows if r["name"] == "ИТОГО"][0]["amount"]
 print(f"KP rows total={total_rows} final_cash={o3.final_cash} "

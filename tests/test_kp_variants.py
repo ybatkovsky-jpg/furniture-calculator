@@ -101,6 +101,20 @@ def test_discount_lowers_every_variant() -> None:
         assert abs(after.final_cash - expected) < 1
 
 
+def test_high_discount_blocks_variant_below_cost() -> None:
+    """FIN-05: скидка проходит через расчёт и below_cost блокирует вариант."""
+    variants = build_variants(
+        MODULES, zone_type="Кухня", catalog=catalog(), discount_percent=90
+    )
+    assert variants
+    assert any(
+        "ниже полных затрат" in warning
+        for variant in variants
+        for warning in variant.warnings
+    )
+    assert all(not variant.can_issue_kp for variant in variants)
+
+
 def test_variants_differ_by_materials() -> None:
     variants = build_variants(MODULES, zone_type="Кухня", catalog=catalog())
     assert len({variant.materials_text for variant in variants}) == len(variants)

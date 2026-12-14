@@ -39,8 +39,23 @@ def product_total(product: Any) -> float:
 def order_lines(order: OrderTotals) -> list[dict[str, Any]]:
     """Строки КП/Excel: сумма строк == final_cash, скидки и бонус видны."""
     b = order.aggregate
-    rows: list[dict[str, Any]] = [
-        {"name": "Материалы и комплектующие", "amount": round(b.cost_price, 2)},
+    rows: list[dict[str, Any]] = []
+    for label, field in (
+        ("ЛДСП/ХДФ", "material_cost"),
+        ("Кромка", "edge_cost"),
+        ("Фасады", "facade_cost"),
+        ("Фурнитура", "hardware_cost"),
+        ("Стекло", "glass_cost"),
+        ("Подсветка", "lighting_cost"),
+        ("Столешница", "countertop_cost"),
+        ("Комплектующие", "accessories_cost"),
+        ("Подрядчики", "subcontractor_cost"),
+        ("Крепёж", "fastener_cost"),
+    ):
+        amount = round(float(getattr(b, field) or 0), 2)
+        if amount:
+            rows.append({"name": label, "amount": amount})
+    rows.extend([
         {"name": "Изготовление", "amount": round(b.manufacturing, 2)},
         {"name": "Монтаж", "amount": round(b.installation, 2)},
         {"name": "Замер объекта", "amount": round(b.measurement, 2)},
@@ -55,7 +70,7 @@ def order_lines(order: OrderTotals) -> list[dict[str, Any]]:
             "name": "Зарплаты",
             "amount": round(b.manager_salary + b.designer_salary, 2),
         },
-    ]
+    ])
     if b.discount_amount > 0:
         rows.append({"name": "Скидка", "amount": -round(b.discount_amount, 2)})
     elif b.discount_amount < 0:

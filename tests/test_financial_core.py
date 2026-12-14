@@ -8,8 +8,8 @@ from app.domain.estimate import build_estimate
 from app.services.calc_engine import calculate_full_cost
 from app.services.calculation_persist import quote_from_result
 from app.services.cost_calc import DiscountInfo, calculate_cost
-from app.services.order_calc import calculate_order, product_from_result
-from app.services.order_export import order_lines
+from app.services.order_calc import OrderProduct, calculate_order, product_from_result
+from app.services.order_export import order_lines, product_total
 from app.services.pricing_policy import PricingPolicy
 
 MODULES = [
@@ -102,6 +102,17 @@ def test_order_lines_sum_equals_final_without_discount() -> None:
     assert sum(row["amount"] for row in rows[:-1]) == pytest.approx(
         order.final_cash, abs=0.01
     )
+
+
+def test_product_total_includes_all_ten_components() -> None:
+    """FIN-04: Excel-строка изделия — все 10 компонентов, а не 4."""
+    product = OrderProduct(
+        id="P1", name="Тумба",
+        material_cost=1000, edge_cost=100, facade_cost=500,
+        hardware_cost=200, glass_cost=300, lighting_cost=50,
+        countertop_cost=400, accessories_cost=60, fastener_cost=70,
+    )
+    assert product_total(product) == 2680
 
 
 def test_tax_uses_full_cost_tech_director_and_delivery_income() -> None:

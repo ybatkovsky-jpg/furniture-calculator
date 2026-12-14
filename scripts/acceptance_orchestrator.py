@@ -19,6 +19,7 @@ INDEX = ROOT / "docs" / "bazis" / "B3D_INDEX.csv"
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from scripts.bazis_module_selector import PREFIX, SelectionError, kind, select_module  # noqa: E402
+from app.services.bazis_tree_import import tree_to_spec  # noqa: E402
 
 CONFIRMED = BASE / "experiment" / "CONFIRMED_STRUCTURE.json"
 
@@ -182,6 +183,9 @@ def main() -> int:
             return finish("error", 1, error="geometry_unverified", reason=str(exc))
         if not all(row["matches"] for row in geometry):
             return finish("error", 1, error="module_dimension_mismatch", geometry=geometry)
+        spec = tree_to_spec(data)
+        spec_path = work / "BAZIS_SPEC.json"
+        _write_json(spec_path, {**spec.as_dict(), "job_id": job, "model_file": str(model)})
         env = os.environ.copy()
         env.update(MODEL_PATH=str(tree), MODEL_OUTPUT_DIR=str(work),
                    MODEL_JOB_ID=job, MODEL_FILE=str(model))
@@ -207,7 +211,9 @@ def main() -> int:
         return finish("preliminary", 0, modules=len(modules), objects=cost.get("objects"),
                       sheets=cost.get("sheets"), cost_30=cost.get("cost_default_30"),
                       missing=["полная технологическая спецификация не подтверждена"],
-                      model=str(model), cost_path=str(cost_path), geometry=geometry)
+                      model=str(model), cost_path=str(cost_path), geometry=geometry,
+                      specification_path=str(spec_path), specification_complete=spec.complete,
+                      specification_warning_count=len(spec.warnings))
     except subprocess.TimeoutExpired:
         return finish("error", 1, error="pipeline_timeout")
     except (OSError, ValueError, KeyError, TypeError) as exc:

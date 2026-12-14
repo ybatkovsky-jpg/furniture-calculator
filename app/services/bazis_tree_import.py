@@ -68,6 +68,15 @@ def tree_to_spec(tree: dict) -> BazisSpec:
     if not isinstance(objects, list):
         warnings.append("нет исходного дерева объектов")
         objects = []
+    # A facade assembly can contain "ручка" in its name but is not
+    # itself a handle or a procurement unit. Keep its actual children.
+    parent_paths = set()
+    for item in objects:
+        if isinstance(item, dict) and isinstance(item.get("path"), str):
+            path = item["path"]
+            while "." in path:
+                path = path.rsplit(".", 1)[0]
+                parent_paths.add(path)
     paths = set()
     for index, item in enumerate(objects):
         if not isinstance(item, dict):
@@ -117,6 +126,11 @@ def tree_to_spec(tree: dict) -> BazisSpec:
                            "edges": _edges(item, label, warnings), "holes": holes,
                            "contour": deepcopy(item.get("contour")), "extra_materials": [],
                            "operations": [], "purchase_verified": False})
+        elif (re.match(r"^\s*(?:шн|шв|шп)\s+фасад\b", name, re.IGNORECASE)
+              and (path in parent_paths if isinstance(path, str) else False)):
+            classification = "facade_assembly_candidate"
+            # Retained as structural evidence; never infer its material,
+            # hardware quantity or purchase cost from the assembly label.
         elif any(word in name.casefold() for word in HARDWARE):
             classification = "hardware_candidate"
             hardware[name] += 1

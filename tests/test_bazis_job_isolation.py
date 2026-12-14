@@ -194,3 +194,15 @@ class TestBazisJobIsolation(unittest.TestCase):
         self.geometry_mode = "legacy"
         self.assert_failure("geometry_unverified")
         self.run.assert_not_called()
+
+    def test_job_exports_partial_tree_specification(self):
+        code, result = self.execute()
+        self.assertEqual(code, 0)
+        self.assertFalse(result["specification_complete"])
+        path = Path(result["specification_path"])
+        self.assertEqual(path.parent, Path(result["result_path"]).parent)
+        spec = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(spec["job_id"], result["job_id"])
+        self.assertEqual(spec["model_file"], result["model"])
+        self.assertFalse(spec["complete"])
+        self.assertIn("нет исходного дерева объектов", spec["warnings"])

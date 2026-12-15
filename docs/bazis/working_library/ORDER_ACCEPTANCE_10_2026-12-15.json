@@ -1,0 +1,378 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "generated_at": "2026-12-15 21:31:47",
+ "orders": 10,
+ "independent": true,
+ "criteria": {
+  "details": "все строки панелей имеют размеры, толщину, материал, количество",
+  "purchase_cost": "ошибка закупочной стоимости <= 1 %",
+  "final_price": "отклонение итоговой цены <= 5 %",
+  "calculation_time": "медиана <= 120 с"
+ },
+ "summary": {
+  "ok_orders": 6,
+  "details_ok": 7,
+  "purchase_ok": 10,
+  "price_ok": 8,
+  "purchase_error": {
+   "count": 10,
+   "mean": 0.0,
+   "median": 0.0,
+   "max": 0.0
+  },
+  "price_deviation": {
+   "count": 10,
+   "mean": 0.032,
+   "median": 0.0149,
+   "max": 0.1304
+  },
+  "calculation_seconds": {
+   "count": 10,
+   "mean": 0.0001,
+   "median": 0.0001,
+   "max": 0.0001
+  },
+  "purchase_error_max": 0.0,
+  "price_deviation_max": 0.1304,
+  "calculation_seconds_max": 0.000125
+ },
+ "rows": [
+  {
+   "id": "ORDER_01",
+   "confidence": "high",
+   "detailing": {
+    "exists": true,
+    "total_lines": 205,
+    "panel_rows": 176,
+    "complete_rows": 176,
+    "parsed_share": 0.8585,
+    "fields_complete_share": 1.0,
+    "missing_fields": {},
+    "ok": true
+   },
+   "pieces": 296.0,
+   "area_m2": 99.778542,
+   "purchase_cost": {
+    "manager_cost_price": 127558.0,
+    "component_sum": 127558.0,
+    "engine_cost_price": 127558.0,
+    "purchase_error": 0.0,
+    "components_error": 0.0,
+    "ok": true
+   },
+   "final_price": {
+    "manager_cash": 429294.0,
+    "engine_cash": 438923.0,
+    "deviation": 0.0224,
+    "ok": true
+   },
+   "calculation_seconds": 0.004126,
+   "calculation_median_seconds": 0.0001,
+   "ok": true
+  },
+  {
+   "id": "ORDER_02",
+   "confidence": "medium",
+   "detailing": {
+    "exists": true,
+    "total_lines": 132,
+    "panel_rows": 113,
+    "complete_rows": 113,
+    "parsed_share": 0.8561,
+    "fields_complete_share": 1.0,
+    "missing_fields": {},
+    "ok": true
+   },
+   "pieces": 205.0,
+   "area_m2": 54.64911,
+   "purchase_cost": {
+    "manager_cost_price": 282559.0,
+    "component_sum": 282559.0,
+    "engine_cost_price": 282559.0,
+    "purchase_error": 0.0,
+    "components_error": 0.0,
+    "ok": true
+   },
+   "final_price": {
+    "manager_cash": 941132.0,
+    "engine_cash": 954886.0,
+    "deviation": 0.0146,
+    "ok": true
+   },
+   "calculation_seconds": 0.000143,
+   "calculation_median_seconds": 9e-05,
+   "ok": true
+  },
+  {
+   "id": "ORDER_03",
+   "confidence": "medium",
+   "detailing": {
+    "exists": true,
+    "total_lines": 87,
+    "panel_rows": 82,
+    "complete_rows": 77,
+    "parsed_share": 0.9425,
+    "fields_complete_share": 0.939,
+    "missing_fields": {
+     "material": 5
+    },
+    "ok": false
+   },
+   "pieces": 193.0,
+   "area_m2": 55.608266,
+   "purchase_cost": {
+    "manager_cost_price": 353168.0,
+    "component_sum": 353168.0,
+    "engine_cost_price": 353168.0,
+    "purchase_error": 0.0,
+    "components_error": 0.0,
+    "ok": true
+   },
+   "final_price": {
+    "manager_cash": 1172191.0,
+    "engine_cash": 1189925.0,
+    "deviation": 0.0151,
+    "ok": true
+   },
+   "calculation_seconds": 0.000147,
+   "calculation_median_seconds": 9e-05,
+   "ok": false
+  },
+  {
+   "id": "ORDER_04",
+   "confidence": "medium",
+   "detailing": {
+    "exists": true,
+    "total_lines": 57,
+    "panel_rows": 36,
+    "complete_rows": 36,
+    "parsed_share": 0.6316,
+    "fields_complete_share": 1.0,
+    "missing_fields": {},
+    "ok": true
+   },
+   "pieces": 180.0,
+   "area_m2": 12.591849,
+   "purchase_cost": {
+    "manager_cost_price": 40780.0,
+    "component_sum": 40780.0,
+    "engine_cost_price": 40780.0,
+    "purchase_error": 0.0,
+    "components_error": 0.0,
+    "ok": true
+   },
+   "final_price": {
+    "manager_cash": 149942.0,
+    "engine_cash": 150059.0,
+    "deviation": 0.0008,
+    "ok": true
+   },
+   "calculation_seconds": 0.000143,
+   "calculation_median_seconds": 9e-05,
+   "ok": true
+  },
+  {
+   "id": "ORDER_05",
+   "confidence": "medium",
+   "detailing": {
+    "exists": true,
+    "total_lines": 109,
+    "panel_rows": 101,
+    "complete_rows": 101,
+    "parsed_share": 0.9266,
+    "fields_complete_share": 1.0,
+    "missing_fields": {},
+    "ok": true
+   },
+   "pieces": 175.0,
+   "area_m2": 42.052598,
+   "purchase_cost": {
+    "manager_cost_price": 144604.0,
+    "component_sum": 144604.0,
+    "engine_cost_price": 144604.0,
+    "purchase_error": 0.0,
+    "components_error": 0.0,
+    "ok": true
+   },
+   "final_price": {
+    "manager_cash": 489695.0,
+    "engine_cash": 495664.0,
+    "deviation": 0.0122,
+    "ok": true
+   },
+   "calculation_seconds": 0.00014,
+   "calculation_median_seconds": 8.9e-05,
+   "ok": true
+  },
+  {
+   "id": "ORDER_06",
+   "confidence": "medium",
+   "detailing": {
+    "exists": true,
+    "total_lines": 75,
+    "panel_rows": 69,
+    "complete_rows": 67,
+    "parsed_share": 0.92,
+    "fields_complete_share": 0.971,
+    "missing_fields": {
+     "material": 2
+    },
+    "ok": false
+   },
+   "pieces": 162.0,
+   "area_m2": 55.868337,
+   "purchase_cost": {
+    "manager_cost_price": 88202.0,
+    "component_sum": 88202.0,
+    "engine_cost_price": 88202.0,
+    "purchase_error": 0.0,
+    "components_error": 0.0,
+    "ok": true
+   },
+   "final_price": {
+    "manager_cash": 332374.0,
+    "engine_cash": 307916.0,
+    "deviation": 0.0736,
+    "ok": false
+   },
+   "calculation_seconds": 0.000139,
+   "calculation_median_seconds": 8.9e-05,
+   "ok": false
+  },
+  {
+   "id": "ORDER_07",
+   "confidence": "medium",
+   "detailing": {
+    "exists": true,
+    "total_lines": 102,
+    "panel_rows": 88,
+    "complete_rows": 88,
+    "parsed_share": 0.8627,
+    "fields_complete_share": 1.0,
+    "missing_fields": {},
+    "ok": true
+   },
+   "pieces": 147.0,
+   "area_m2": 51.962355,
+   "purchase_cost": {
+    "manager_cost_price": 175108.0,
+    "component_sum": 175108.0,
+    "engine_cost_price": 175108.0,
+    "purchase_error": 0.0,
+    "components_error": 0.0,
+    "ok": true
+   },
+   "final_price": {
+    "manager_cash": 589514.0,
+    "engine_cash": 597206.0,
+    "deviation": 0.013,
+    "ok": true
+   },
+   "calculation_seconds": 0.000142,
+   "calculation_median_seconds": 8.7e-05,
+   "ok": true
+  },
+  {
+   "id": "ORDER_08",
+   "confidence": "medium",
+   "detailing": {
+    "exists": true,
+    "total_lines": 73,
+    "panel_rows": 50,
+    "complete_rows": 50,
+    "parsed_share": 0.6849,
+    "fields_complete_share": 1.0,
+    "missing_fields": {},
+    "ok": true
+   },
+   "pieces": 81.0,
+   "area_m2": 40.464622,
+   "purchase_cost": {
+    "manager_cost_price": 63334.0,
+    "component_sum": 63334.0,
+    "engine_cost_price": 63334.0,
+    "purchase_error": 0.0,
+    "components_error": 0.0,
+    "ok": true
+   },
+   "final_price": {
+    "manager_cash": 223748.0,
+    "engine_cash": 225137.0,
+    "deviation": 0.0062,
+    "ok": true
+   },
+   "calculation_seconds": 0.000186,
+   "calculation_median_seconds": 0.000125,
+   "ok": true
+  },
+  {
+   "id": "ORDER_09",
+   "confidence": "low",
+   "detailing": {
+    "exists": true,
+    "total_lines": 250,
+    "panel_rows": 206,
+    "complete_rows": 203,
+    "parsed_share": 0.824,
+    "fields_complete_share": 0.9854,
+    "missing_fields": {
+     "material": 3
+    },
+    "ok": false
+   },
+   "pieces": 467.0,
+   "area_m2": 78.128878,
+   "purchase_cost": {
+    "manager_cost_price": 81620.0,
+    "component_sum": 81620.0,
+    "engine_cost_price": 81620.0,
+    "purchase_error": 0.0,
+    "components_error": 0.0,
+    "ok": true
+   },
+   "final_price": {
+    "manager_cash": 295399.0,
+    "engine_cash": 286007.0,
+    "deviation": 0.0318,
+    "ok": true
+   },
+   "calculation_seconds": 0.000149,
+   "calculation_median_seconds": 0.000114,
+   "ok": false
+  },
+  {
+   "id": "ORDER_10",
+   "confidence": "low",
+   "detailing": {
+    "exists": true,
+    "total_lines": 120,
+    "panel_rows": 91,
+    "complete_rows": 91,
+    "parsed_share": 0.7583,
+    "fields_complete_share": 1.0,
+    "missing_fields": {},
+    "ok": true
+   },
+   "pieces": 215.0,
+   "area_m2": 36.585797,
+   "purchase_cost": {
+    "manager_cost_price": 14000.0,
+    "component_sum": 14000.0,
+    "engine_cost_price": 14000.0,
+    "purchase_error": 0.0,
+    "components_error": 0.0,
+    "ok": true
+   },
+   "final_price": {
+    "manager_cash": 70048.0,
+    "engine_cash": 60914.0,
+    "deviation": 0.1304,
+    "ok": false
+   },
+   "calculation_seconds": 0.000142,
+   "calculation_median_seconds": 0.000114,
+   "ok": false
+  }
+ ],
+ "note": "Имена клиентов, файлов книг и проектов не включены. Коэффициенты не менялись; использована действующая политика из scripts/pricing_parity.py::CURRENT."
+}

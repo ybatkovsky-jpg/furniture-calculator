@@ -1963,10 +1963,9 @@ async def _analyze_experimental_image_path(
             domain=domain,
         )
         raw = result["result"]
-        if mode == "hybrid":
-            raw = await asyncio.to_thread(
-                refine_prediction, raw, image_path
-            )
+    raw = await asyncio.to_thread(
+        refine_prediction, raw, image_path
+    )
     modules = to_legacy_modules(raw)
     validation = validate_modules(
         modules,

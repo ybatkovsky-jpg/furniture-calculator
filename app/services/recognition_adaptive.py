@@ -83,6 +83,92 @@ def learn_palette(array: np.ndarray) -> dict[str, Any] | None:
     }
 
 
+def _clip_bbox(
+    bbox: list[float], module_bbox: list[float]
+) -> list[float] | None:
+    x0 = max(float(bbox[0]), float(module_bbox[0]))
+    y0 = max(float(bbox[1]), float(module_bbox[1]))
+    x1 = min(
+        float(bbox[0]) + float(bbox[2]),
+        float(module_bbox[0]) + float(module_bbox[2]),
+    )
+    y1 = min(
+        float(bbox[1]) + float(bbox[3]),
+        float(module_bbox[1]) + float(module_bbox[3]),
+    )
+    if x1 <= x0 or y1 <= y0:
+        return None
+    return [x0, y0, x1 - x0, y1 - y0]
+
+
+def postprocess_complex_prediction(
+    prediction: dict[str, Any],
+) -> dict[str, Any]:
+    """Поправить типичные ошибки VLM на многоракурсных реальных листах.
+
+    1. `other` (кровать, перегородка, панель) не является корпусным
+       модулем и не должен попадать в расчёт мебели.
+    2. Дочерние боксы обрезаются по корпусу: VLM часто захватывает
+       размерные линии за пределами фасада.
+    3. Если один door-бокс занимает почти весь корпус, это обычно
+       пара створок, слитая в один бокс; делим её пополам и помечаем
+       `split_from_single_bbox` для проверки менеджером.
+    """
+    modules = []
+    for module in prediction.get("modules") or []:
+        if not isinstance(module, dict):
+            continue
+        if str(module.get("class") or "").casefold() == "other":
+            continue
+        module_bbox = module.get("bbox_pct") or [0, 0, 0, 0]
+        merged = dict(module)
+        for field in ("doors", "drawers"):
+            children = []
+            for child in module.get(field) or []:
+                if not isinstance(child, dict):
+                    continue
+                clipped = _clip_bbox(
+                    child.get("bbox_pct") or [0, 0, 0, 0],
+                    module_bbox,
+                )
+                if clipped is None:
+                    continue
+                children.append({**child, "bbox_pct": clipped})
+            if (
+                field == "doors"
+                and len(children) == 1
+                and float(children[0]["bbox_pct"][2])
+                > float(module_bbox[2]) * 0.55
+                and float(children[0]["bbox_pct"][3])
+                > float(module_bbox[3]) * 0.50
+            ):
+                bbox = children[0]["bbox_pct"]
+                half = float(bbox[2]) / 2.0
+                children = [
+                    {
+                        **children[0],
+                        "bbox_pct": [bbox[0], bbox[1], half, bbox[3]],
+                        "split_from_single_bbox": True,
+                    },
+                    {
+                        **children[0],
+                        "bbox_pct": [
+                            float(bbox[0]) + half,
+                            bbox[1], half, bbox[3],
+                        ],
+                        "split_from_single_bbox": True,
+                    },
+                ]
+            if field == "doors":
+                merged["doors"] = children
+            else:
+                merged["drawers"] = children
+        modules.append(merged)
+    result = dict(prediction)
+    result["modules"] = modules
+    return result
+
+
 def _candidate_colors(
     context: dict[str, Any],
     *,
@@ -405,12 +491,12 @@ def refine_prediction(
         array = np.asarray(image)
     context = learn_palette(array)
     if context is None:
-        skipped = dict(prediction)
-        skipped["recognizer"] = {
+        processed = postprocess_complex_prediction(prediction)
+        processed["recognizer"] = {
             **(prediction.get("recognizer") or {}),
-            "geometry_refiner": "skipped_palette_complexity",
+            "geometry_refiner": "complex_postprocess",
         }
-        return skipped
+        return processed
     modules = []
     top_decor: list[dict[str, Any]] = []
     for module in prediction.get("modules") or []:

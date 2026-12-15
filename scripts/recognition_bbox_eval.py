@@ -18,6 +18,7 @@ from app.services.recognition_annotation import (
     load_annotation,
     load_tasks,
 )
+from app.services.recognition_hybrid import refine_prediction
 from app.services.recognition_metrics import (
     _predicted_objects,
     match_boxes,
@@ -61,7 +62,10 @@ def main() -> int:
             continue
         with Image.open(ROOT / str(task["image"]).replace("\\", "/")) as image:
             width, height = image.size
-        predicted = _predicted_objects(record["prediction"], width, height)
+        prediction = refine_prediction(
+            record["prediction"], ROOT / str(task["image"]).replace("\\", "/")
+        )
+        predicted = _predicted_objects(prediction, width, height)
         scope = task.get("scope_bbox_px")
         if scope:
             predicted = [

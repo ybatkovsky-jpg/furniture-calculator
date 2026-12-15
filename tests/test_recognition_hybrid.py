@@ -8,6 +8,9 @@ from pathlib import Path
 from PIL import Image
 
 from app.services.recognition_hybrid import refine_prediction
+from app.services.recognition_adaptive import (
+    postprocess_complex_prediction,
+)
 from app.services.recognition_metrics import aggregate_scores, score_page
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,7 +62,7 @@ def test_hybrid_refiner_reaches_target_on_controlled_drawings():
     assert aggregate["objects"]["classes"]["decor"]["f1"] >= 0.95
 
 
-def test_hybrid_refiner_is_skipped_on_real_scan_without_cad_palette():
+def test_hybrid_refiner_postprocesses_complex_real_scan():
     manifest = _manifest()
     item = next(
         item for item in manifest["items"] if item["kind"] == "real_page"
@@ -78,7 +81,7 @@ def test_hybrid_refiner_is_skipped_on_real_scan_without_cad_palette():
     )
     assert (
         refined["recognizer"]["geometry_refiner"]
-        == "skipped_palette_complexity"
+        == "complex_postprocess"
     )
 
 
@@ -90,3 +93,32 @@ def test_adaptive_refiner_has_no_hardcoded_benchmark_palette() -> None:
     assert "232, 226, 214" not in source
     assert "205, 195, 178" not in source
     assert "60, 130, 170" not in source
+
+
+def test_complex_postprocess_drops_other_clips_and_splits_wide_door() -> None:
+    prediction = {
+        "modules": [
+            {
+                "class": "other",
+                "bbox_pct": [1, 1, 10, 10],
+                "doors": [],
+            },
+            {
+                "class": "wardrobe",
+                "bbox_pct": [10, 10, 40, 80],
+                "doors": [
+                    {"bbox_pct": [8, 8, 44, 84]},
+                ],
+            },
+        ],
+        "decor": [],
+    }
+    result = postprocess_complex_prediction(prediction)
+    assert [module["class"] for module in result["modules"]] == [
+        "wardrobe"
+    ]
+    doors = result["modules"][0]["doors"]
+    assert len(doors) == 2
+    assert all(door["split_from_single_bbox"] for door in doors)
+    assert doors[0]["bbox_pct"][2] == doors[1]["bbox_pct"][2]
+    assert sum(door["bbox_pct"][2] for door in doors) == 40

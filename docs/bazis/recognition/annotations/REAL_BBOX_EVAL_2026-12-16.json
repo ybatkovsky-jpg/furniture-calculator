@@ -11,10 +11,10 @@
      "fn": 0
     },
     "door": {
-     "f1": 0.0,
-     "tp": 0,
-     "fp": 1,
-     "fn": 2
+     "f1": 1.0,
+     "tp": 2,
+     "fp": 0,
+     "fn": 0
     },
     "drawer": {
      "f1": 0.0,
@@ -53,13 +53,13 @@
     "module": {
      "f1": 0.0,
      "tp": 0,
-     "fp": 1,
+     "fp": 0,
      "fn": 0
     },
     "door": {
      "f1": 0.0,
      "tp": 0,
-     "fp": 3,
+     "fp": 0,
      "fn": 0
     },
     "drawer": {
@@ -99,7 +99,7 @@
     "module": {
      "f1": 0.0,
      "tp": 0,
-     "fp": 1,
+     "fp": 0,
      "fn": 0
     },
     "door": {
@@ -120,23 +120,23 @@
  "classes": {
   "module": {
    "tp": 3,
-   "fp": 2,
+   "fp": 0,
    "fn": 0,
    "pages": 3,
    "gt": 3,
-   "precision": 0.6,
+   "precision": 1.0,
    "recall": 1.0,
-   "f1": 0.75
+   "f1": 1.0
   },
   "door": {
-   "tp": 0,
-   "fp": 4,
-   "fn": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
    "pages": 1,
    "gt": 2,
-   "precision": 0.0,
-   "recall": 0.0,
-   "f1": null
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
   },
   "drawer": {
    "tp": 6,
@@ -149,5 +149,5 @@
    "f1": 1.0
   }
  },
- "macro_f1": 0.875
+ "macro_f1": 1.0
 }

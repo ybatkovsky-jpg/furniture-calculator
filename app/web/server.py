@@ -18,7 +18,7 @@ import shutil
 import sqlite3
 import uuid
 from contextlib import asynccontextmanager
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from time import monotonic
 from typing import Any
@@ -37,6 +37,12 @@ from app.domain.module_schema import (
     module_spec_from_dict,
 )
 from app.domain.recognition_validation import validate_modules
+from app.services.bazis_working_library import (
+    append_journal,
+    load_library,
+    record_approval,
+    save_library,
+)
 from app.services.calc_engine import calculate_full_cost
 from app.services.calculation_persist import quote_from_result
 from app.services.image_analyzer import GeminiImageAnalyzer
@@ -642,6 +648,72 @@ async def real_kitchen_b3d() -> FileResponse:
         media_type="application/octet-stream",
         filename="REAL_KITCHEN_02_B_ACTUAL.b3d",
     )
+
+
+@app.get("/api/working-library")
+async def working_library_list() -> JSONResponse:
+    """Опубликованная рабочая библиотека конструкций с версиями и журналом."""
+    return JSONResponse(load_library())
+
+
+@app.post("/api/working-library/approve")
+async def working_library_approve(
+    request: Request,
+    payload: dict = Body(...),  # noqa: B008
+) -> JSONResponse:
+    """Подтверждение версии только авторизованной ролью manager/technologist."""
+    manager = require_manager(request)
+    requested_role = str(payload.get("role") or manager.role)
+    if requested_role not in {"manager", "technologist"}:
+        raise HTTPException(400, "role должен быть manager или technologist")
+    if manager.role != requested_role:
+        raise HTTPException(
+            403,
+            "Подтверждение доступно только пользователю с соответствующей ролью",
+        )
+    construction_id = str(payload.get("construction_id") or "")
+    if not construction_id:
+        raise HTTPException(400, "Нужен construction_id")
+    try:
+        version = int(payload.get("version"))
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(400, "Нужна целая версия конструкции") from exc
+    evidence = str(payload.get("evidence") or "").strip()
+    b3d_sha = str(payload.get("b3d_sha256") or "").strip()
+    if not evidence or not b3d_sha:
+        raise HTTPException(400, "Нужны evidence и b3d_sha256")
+    library = load_library()
+    identity = {
+        "id": manager.id,
+        "role": manager.role,
+        "authorized": True,
+        "at": datetime.now(UTC).isoformat(),
+    }
+    try:
+        record = record_approval(
+            library, construction_id,
+            version=version, role=requested_role, identity=identity,
+            evidence=evidence, b3d_sha256=b3d_sha,
+        )
+    except KeyError as exc:
+        raise HTTPException(404, "Конструкция не найдена") from exc
+    except PermissionError as exc:
+        raise HTTPException(403, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    append_journal(
+        library, action="approval_recorded",
+        construction_id=str(record.get("id")), version=version,
+        actor=identity, details={"role": requested_role, "at": identity["at"]},
+    )
+    save_library(library)
+    return JSONResponse({
+        "construction_id": record.get("id"),
+        "version": record.get("version"),
+        "status": record.get("status"),
+        "approval_status": record.get("approval_status"),
+        "approvals": record.get("approvals"),
+    })
 
 
 @app.get("/real-kitchen-02/b", response_class=HTMLResponse)

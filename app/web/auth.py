@@ -88,6 +88,9 @@ def identity_for_token(token: str) -> ManagerIdentity | None:
     supplied = (token or "").strip()
     if not supplied:
         return None
+    for identity, expected in settings.technologist_tokens.items():
+        if hmac.compare_digest(supplied, expected):
+            return ManagerIdentity(identity, role="technologist")
     for identity, expected in settings.manager_tokens.items():
         if hmac.compare_digest(supplied, expected):
             return ManagerIdentity(identity)
@@ -108,6 +111,8 @@ def resolve_manager(request: Request) -> ManagerIdentity | None:
     if cookie:
         identity = verify_session(cookie)
         if identity:
+            if identity in settings.technologist_tokens:
+                return ManagerIdentity(identity, role="technologist")
             known = settings.manager_tokens
             if not known or identity in known:
                 return ManagerIdentity(identity)

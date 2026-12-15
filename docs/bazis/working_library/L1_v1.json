@@ -1,0 +1,768 @@
+{
+ "id": "REAL-KITCHEN-02:L1",
+ "real_module_id": "L1",
+ "version": 1,
+ "title": "L1 — нижняя база 700×820×560, 2 двери, 1 полка",
+ "functional_type": "lower_base",
+ "dimensions_mm": {
+  "width": 700,
+  "height": 820,
+  "depth": 560
+ },
+ "measured_mm": {
+  "width": 700,
+  "height": 820.0,
+  "depth": 560.0,
+  "model_bounds": {
+   "min": [
+    0,
+    2.645691825342577e-14,
+    -2.842170943040401e-14
+   ],
+   "max": [
+    700,
+    820,
+    579.0000000000086
+   ]
+  }
+ },
+ "b3d_file": "b3d/L1_v1.b3d",
+ "b3d_sha256": "ce939de9606b2d8524aad129e65d476a68d6f9b2c1b81e0f919d6cf2e0fbecf4",
+ "source_construction": {
+  "name": "ШН720х550х700-СП8-2Д-1П",
+  "operation": "проверенный resize глубины +10 мм (550→560), снята столешница, плита/корпус Lamarty 16, двери F/19 19 мм"
+ },
+ "source_deviations": [
+  "Библиотечная конструкция имеет две верхние планки и цоколь; в PRO100 L1 — сплошная крыша без цоколя. Цоколь оставлен частью библиотечной базы, столешница удалена как контекст.",
+  "Задняя стенка библиотеки ЛДВП 4 мм; в PRO100 — ХДФ 3 мм. Разница 1 мм зафиксирована, соединение/паз не менялись.",
+  "Фурнитура библиотеки: петля PS0, ручка-скоба 96 (RS/96), ножки NPH100/NPH100K. Для закупки ручка заменена на BH.04.096.PC; петли PS0 — библиотечный аналог, не FIRMAX."
+ ],
+ "elements": {
+  "panels": [
+   {
+    "name": "ШН Бок лв",
+    "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+    "width_mm": 560,
+    "height_mm": 704.0000000000001,
+    "thickness_mm": 16
+   },
+   {
+    "name": "ШН Бок пр",
+    "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+    "width_mm": 560,
+    "height_mm": 704.0000000000001,
+    "thickness_mm": 16
+   },
+   {
+    "name": "ШН Дно накл",
+    "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+    "width_mm": 699.9999999999999,
+    "height_mm": 560,
+    "thickness_mm": 16
+   },
+   {
+    "name": "ШН Планка",
+    "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+    "width_mm": 667.9999999999997,
+    "height_mm": 80.00000000000017,
+    "thickness_mm": 16
+   },
+   {
+    "name": "ШН Планка",
+    "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+    "width_mm": 667.9999999999997,
+    "height_mm": 80.00000000000017,
+    "thickness_mm": 16
+   },
+   {
+    "name": "ШН Стенка",
+    "material": "ЛДВП 04мм\rLDVP/04",
+    "width_mm": 681.9999999999999,
+    "height_mm": 709.9999999999999,
+    "thickness_mm": 4
+   },
+   {
+    "name": "ШН Полка",
+    "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+    "width_mm": 665.9999999999998,
+    "height_mm": 520,
+    "thickness_mm": 16
+   },
+   {
+    "name": "ШН Дверь лв",
+    "material": "Фасад 19мм\rF/19",
+    "width_mm": 346.9999999999927,
+    "height_mm": 717.0000000000003,
+    "thickness_mm": 19
+   },
+   {
+    "name": "ШН Дверь пр",
+    "material": "Фасад 19мм\rF/19",
+    "width_mm": 346.9999999999927,
+    "height_mm": 717.0000000000003,
+    "thickness_mm": 19
+   },
+   {
+    "name": "ШН Цоколь",
+    "material": "Фасад 16мм\rF/16",
+    "width_mm": 699.9999999999999,
+    "height_mm": 100.00000000000007,
+    "thickness_mm": 16
+   }
+  ],
+  "features": {
+   "doors": 2,
+   "shelves": 1,
+   "glass_shelves": 0,
+   "glass_panels": 0,
+   "profiles_108": 0,
+   "backs": 1,
+   "hinge_sets": 4,
+   "glass_holders": 0
+  }
+ },
+ "purchase_spec": {
+  "module_id": "L1",
+  "lines": [
+   {
+    "kind": "sheet",
+    "article": "F/16",
+    "name": "Фасад 16мм",
+    "unit": "лист",
+    "quantity": 1.0,
+    "unit_price": 5465.6,
+    "catalog_unit_price_per_m2": 1600.0,
+    "amount_rub": 5465.6,
+    "component": "facade",
+    "price_source": "2023MKG.xlsx",
+    "sheet_format_mm": [
+     2800,
+     1220
+    ],
+    "sheets": 1,
+    "used_area_m2": 0.07,
+    "waste_percent": 97.9,
+    "cost_basis": "число листов фактического раскроя × площадь листа × цена м²",
+    "parts": [
+     {
+      "name": "ШН Цоколь",
+      "width_mm": 699.9999999999999,
+      "height_mm": 100.00000000000007
+     }
+    ]
+   },
+   {
+    "kind": "sheet",
+    "article": "F/19",
+    "name": "Фасад 19мм",
+    "unit": "лист",
+    "quantity": 1.0,
+    "unit_price": 6490.4,
+    "catalog_unit_price_per_m2": 1900.0,
+    "amount_rub": 6490.4,
+    "component": "facade",
+    "price_source": "2023MKG.xlsx",
+    "sheet_format_mm": [
+     2800,
+     1220
+    ],
+    "sheets": 1,
+    "used_area_m2": 0.4976,
+    "waste_percent": 85.4,
+    "cost_basis": "число листов фактического раскроя × площадь листа × цена м²",
+    "parts": [
+     {
+      "name": "ШН Дверь лв",
+      "width_mm": 346.9999999999927,
+      "height_mm": 717.0000000000003
+     },
+     {
+      "name": "ШН Дверь пр",
+      "width_mm": 346.9999999999927,
+      "height_mm": 717.0000000000003
+     }
+    ]
+   },
+   {
+    "kind": "sheet",
+    "article": "LDVP/04",
+    "name": "ЛДВП 04мм",
+    "unit": "лист",
+    "quantity": 1.0,
+    "unit_price": 1738.8,
+    "catalog_unit_price_per_m2": 300.0,
+    "amount_rub": 1738.8,
+    "component": "material",
+    "price_source": "2023MKG.xlsx",
+    "sheet_format_mm": [
+     2800,
+     2070
+    ],
+    "sheets": 1,
+    "used_area_m2": 0.4842,
+    "waste_percent": 91.6,
+    "cost_basis": "число листов фактического раскроя × площадь листа × цена м²",
+    "parts": [
+     {
+      "name": "ШН Стенка",
+      "width_mm": 681.9999999999999,
+      "height_mm": 709.9999999999999
+     }
+    ]
+   },
+   {
+    "kind": "sheet",
+    "article": "Lamarty/16s",
+    "name": "ЛДСП Lamarty 16мм, салон",
+    "unit": "лист",
+    "quantity": 1.0,
+    "unit_price": 3019.5,
+    "catalog_unit_price_per_m2": 600.0,
+    "amount_rub": 3019.5,
+    "component": "material",
+    "price_source": "2023MKG.xlsx",
+    "sheet_format_mm": [
+     2750,
+     1830
+    ],
+    "sheets": 1,
+    "used_area_m2": 1.6337,
+    "waste_percent": 67.5,
+    "cost_basis": "число листов фактического раскроя × площадь листа × цена м²",
+    "parts": [
+     {
+      "name": "ШН Бок лв",
+      "width_mm": 560.0,
+      "height_mm": 704.0000000000001
+     },
+     {
+      "name": "ШН Бок пр",
+      "width_mm": 560.0,
+      "height_mm": 704.0000000000001
+     },
+     {
+      "name": "ШН Дно накл",
+      "width_mm": 699.9999999999999,
+      "height_mm": 560.0
+     },
+     {
+      "name": "ШН Планка",
+      "width_mm": 667.9999999999997,
+      "height_mm": 80.00000000000017
+     },
+     {
+      "name": "ШН Планка",
+      "width_mm": 667.9999999999997,
+      "height_mm": 80.00000000000017
+     },
+     {
+      "name": "ШН Полка",
+      "width_mm": 665.9999999999998,
+      "height_mm": 520.0
+     }
+    ]
+   },
+   {
+    "kind": "edge",
+    "article": "K04x19-S/F",
+    "name": "Кромка ФАСАД",
+    "unit": "м",
+    "quantity": 5.856,
+    "unit_price": 14.0,
+    "amount_rub": 81.98,
+    "component": "edge",
+    "price_source": "2023MKG.xlsx",
+    "cost_basis": "длина кромки по Butts/ElemIndex фактического B3D"
+   },
+   {
+    "kind": "edge",
+    "article": "K04x19-S1",
+    "name": "Кромка КОРПУС лицевая",
+    "unit": "м",
+    "quantity": 4.11,
+    "unit_price": 4.0,
+    "amount_rub": 16.44,
+    "component": "edge",
+    "price_source": "2023MKG.xlsx",
+    "cost_basis": "длина кромки по Butts/ElemIndex фактического B3D"
+   },
+   {
+    "kind": "edge",
+    "article": "K04x19-S2",
+    "name": "Кромка КОРПУС скрытая",
+    "unit": "м",
+    "quantity": 4.934,
+    "unit_price": 4.0,
+    "amount_rub": 19.74,
+    "component": "edge",
+    "price_source": "2023MKG.xlsx",
+    "cost_basis": "длина кромки по Butts/ElemIndex фактического B3D"
+   },
+   {
+    "kind": "hardware",
+    "article": "EK-7x50",
+    "name": "Евровинт 7х50",
+    "unit": "шт",
+    "quantity": 8,
+    "unit_price": 2.0,
+    "amount_rub": 16.0,
+    "component": "hardware",
+    "price_source": "2023MKG.xlsx",
+    "library_component": "Евровинт 7х50 EK-7x50",
+    "cost_basis": "фабричные узлы фактического B3D"
+   },
+   {
+    "kind": "hardware",
+    "article": "Gv-2x20",
+    "name": "Гвоздь 2х20",
+    "unit": "шт",
+    "quantity": 5,
+    "unit_price": 0.001,
+    "amount_rub": 0.01,
+    "component": "hardware",
+    "price_source": "2023MKG.xlsx",
+    "library_component": "Гвоздь 2х20 Gv-2x20",
+    "cost_basis": "фабричные узлы фактического B3D"
+   },
+   {
+    "kind": "hardware",
+    "article": "S-4x25",
+    "name": "Шуруп 4х25",
+    "unit": "шт",
+    "quantity": 6,
+    "unit_price": 0.2,
+    "amount_rub": 1.2,
+    "component": "hardware",
+    "price_source": "2023MKG.xlsx",
+    "library_component": "Шуруп 4х25 S-4x25",
+    "cost_basis": "фабричные узлы фактического B3D"
+   },
+   {
+    "kind": "hardware",
+    "article": "FZS",
+    "name": "Фиксатор задней стенки",
+    "unit": "шт",
+    "quantity": 9,
+    "unit_price": 3.1,
+    "amount_rub": 27.9,
+    "component": "hardware",
+    "price_source": "2023MKG.xlsx",
+    "library_component": "Фиксатор задней стенки FZS",
+    "cost_basis": "фабричные узлы фактического B3D"
+   },
+   {
+    "kind": "hardware",
+    "article": "NPH100K",
+    "name": "Ножка пластик Н100 с клипсой",
+    "unit": "шт",
+    "quantity": 2,
+    "unit_price": 5.0,
+    "amount_rub": 10.0,
+    "component": "hardware",
+    "price_source": "2023MKG.xlsx",
+    "library_component": "Ножка пластик Н100 с клипсой NPH100K",
+    "cost_basis": "фабричные узлы фактического B3D"
+   },
+   {
+    "kind": "hardware",
+    "article": "NPH100",
+    "name": "Ножка пластик Н100",
+    "unit": "шт",
+    "quantity": 2,
+    "unit_price": 5.0,
+    "amount_rub": 10.0,
+    "component": "hardware",
+    "price_source": "2023MKG.xlsx",
+    "library_component": "Ножка пластик Н100 NPH100",
+    "cost_basis": "фабричные узлы фактического B3D"
+   },
+   {
+    "kind": "hardware",
+    "article": "PL-D5x9",
+    "name": "Полкодержатель ЛДСП",
+    "unit": "шт",
+    "quantity": 4,
+    "unit_price": 0.36,
+    "amount_rub": 1.44,
+    "component": "hardware",
+    "price_source": "2023MKG.xlsx",
+    "library_component": "Полкодержатель ЛДСП PL-D5x9",
+    "cost_basis": "фабричные узлы фактического B3D"
+   },
+   {
+    "kind": "hardware",
+    "article": "BH.04.096.PC",
+    "name": "BH.04.096.PC Ручка-скоба 96мм, хром",
+    "unit": "шт",
+    "quantity": 2,
+    "unit_price": 104.83,
+    "amount_rub": 209.66,
+    "component": "hardware",
+    "price_source": "2023F.xlsx",
+    "library_component": "Ручка-скоба 96мм RS/96",
+    "cost_basis": "фабричные узлы фактического B3D",
+    "library_article": "RS/96",
+    "substitution": true
+   },
+   {
+    "kind": "hardware",
+    "article": "DS",
+    "name": "Демпфер силиконовый",
+    "unit": "шт",
+    "quantity": 4,
+    "unit_price": 1.0,
+    "amount_rub": 4.0,
+    "component": "hardware",
+    "price_source": "2023MKG.xlsx",
+    "library_component": "Демпфер силиконовый DS",
+    "cost_basis": "фабричные узлы фактического B3D"
+   },
+   {
+    "kind": "hardware",
+    "article": "PS0",
+    "name": "Петля накладная",
+    "unit": "шт",
+    "quantity": 4,
+    "unit_price": 10.0,
+    "amount_rub": 40.0,
+    "component": "hardware",
+    "price_source": "2023MKG.xlsx",
+    "library_component": "Петля накладная, чашка петли",
+    "cost_basis": "фабричные узлы фактического B3D"
+   }
+  ],
+  "nesting": {
+   "F/16": {
+    "sheet_format_mm": [
+     2800,
+     1220
+    ],
+    "sheets": 1,
+    "waste_percent": 97.9,
+    "layouts": [
+     {
+      "sheet_index": 1,
+      "width_mm": 2800,
+      "height_mm": 1220,
+      "used_area_m2": 0.0707,
+      "parts": [
+       {
+        "name": "ШН Цоколь",
+        "x_mm": 0,
+        "y_mm": 0,
+        "width_mm": 700,
+        "height_mm": 101,
+        "rotated": false
+       }
+      ]
+     }
+    ]
+   },
+   "F/19": {
+    "sheet_format_mm": [
+     2800,
+     1220
+    ],
+    "sheets": 1,
+    "waste_percent": 85.4,
+    "layouts": [
+     {
+      "sheet_index": 1,
+      "width_mm": 2800,
+      "height_mm": 1220,
+      "used_area_m2": 0.4983,
+      "parts": [
+       {
+        "name": "ШН Дверь лв",
+        "x_mm": 0,
+        "y_mm": 0,
+        "width_mm": 347,
+        "height_mm": 718,
+        "rotated": false
+       },
+       {
+        "name": "ШН Дверь пр",
+        "x_mm": 351,
+        "y_mm": 0,
+        "width_mm": 347,
+        "height_mm": 718,
+        "rotated": false
+       }
+      ]
+     }
+    ]
+   },
+   "LDVP/04": {
+    "sheet_format_mm": [
+     2800,
+     2070
+    ],
+    "sheets": 1,
+    "waste_percent": 91.6,
+    "layouts": [
+     {
+      "sheet_index": 1,
+      "width_mm": 2800,
+      "height_mm": 2070,
+      "used_area_m2": 0.4842,
+      "parts": [
+       {
+        "name": "ШН Стенка",
+        "x_mm": 0,
+        "y_mm": 0,
+        "width_mm": 682,
+        "height_mm": 710,
+        "rotated": false
+       }
+      ]
+     }
+    ]
+   },
+   "Lamarty/16s": {
+    "sheet_format_mm": [
+     2750,
+     1830
+    ],
+    "sheets": 1,
+    "waste_percent": 67.5,
+    "layouts": [
+     {
+      "sheet_index": 1,
+      "width_mm": 2750,
+      "height_mm": 1830,
+      "used_area_m2": 1.6361,
+      "parts": [
+       {
+        "name": "ШН Бок лв",
+        "x_mm": 0,
+        "y_mm": 0,
+        "width_mm": 560,
+        "height_mm": 705,
+        "rotated": false
+       },
+       {
+        "name": "ШН Бок пр",
+        "x_mm": 0,
+        "y_mm": 709,
+        "width_mm": 560,
+        "height_mm": 705,
+        "rotated": false
+       },
+       {
+        "name": "ШН Дно накл",
+        "x_mm": 564,
+        "y_mm": 0,
+        "width_mm": 700,
+        "height_mm": 560,
+        "rotated": false
+       },
+       {
+        "name": "ШН Полка",
+        "x_mm": 564,
+        "y_mm": 564,
+        "width_mm": 666,
+        "height_mm": 520,
+        "rotated": false
+       },
+       {
+        "name": "ШН Планка",
+        "x_mm": 564,
+        "y_mm": 1088,
+        "width_mm": 668,
+        "height_mm": 81,
+        "rotated": false
+       },
+       {
+        "name": "ШН Планка",
+        "x_mm": 564,
+        "y_mm": 1173,
+        "width_mm": 668,
+        "height_mm": 81,
+        "rotated": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "components": {
+   "material": 4758.3,
+   "edge": 118.16,
+   "facade": 11956.0,
+   "hardware": 320.21,
+   "countertop": 0.0
+  },
+  "purchase_total_rub": 17152.67,
+  "unmapped_hardware": [],
+  "unmapped_panels": [],
+  "complete": true,
+  "price_sources": [
+   "2023MKG.xlsx",
+   "2023F.xlsx"
+  ],
+  "note": "Крой/кромка/фурнитура получены из фактического B3D; процентные запасы листов не применялись.",
+  "financial": {
+   "purchase_total": 17152.67,
+   "manufacturing": 13722.0,
+   "installation": 8786.0,
+   "design": 1372.0,
+   "overhead": 858.0,
+   "subtotal": 44390.67,
+   "profit": 13317.0,
+   "furniture_cash": 58573.67,
+   "final_cash": 68573.67,
+   "final_noncash": 74431.04,
+   "policy_version": "1.0",
+   "policy_source": "config"
+  }
+ },
+ "financial": {
+  "purchase_total": 17152.67,
+  "manufacturing": 13722.0,
+  "installation": 8786.0,
+  "design": 1372.0,
+  "overhead": 858.0,
+  "subtotal": 44390.67,
+  "profit": 13317.0,
+  "furniture_cash": 58573.67,
+  "final_cash": 68573.67,
+  "final_noncash": 74431.04,
+  "policy_version": "1.0",
+  "policy_source": "config"
+ },
+ "verification": {
+  "status": "passed",
+  "checks": [
+   {
+    "name": "dimensions",
+    "ok": true,
+    "detail": {
+     "target": {
+      "width": 700,
+      "height": 820,
+      "depth": 560
+     },
+     "actual": {
+      "width": 700,
+      "height": 820.0,
+      "depth": 560.0,
+      "model_bounds": {
+       "min": [
+        0,
+        2.645691825342577e-14,
+        -2.842170943040401e-14
+       ],
+       "max": [
+        700,
+        820,
+        579.0000000000086
+       ]
+      }
+     }
+    }
+   },
+   {
+    "name": "required_elements",
+    "ok": true,
+    "detail": {
+     "expected": {
+      "doors": 2,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "backs": 1,
+      "hinge_sets": 4
+     },
+     "actual": {
+      "doors": 2,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "glass_panels": 0,
+      "profiles_108": 0,
+      "backs": 1,
+      "hinge_sets": 4,
+      "glass_holders": 0
+     }
+    }
+   },
+   {
+    "name": "purchase_spec_complete",
+    "ok": true,
+    "detail": {
+     "lines": 17,
+     "unmapped_hardware": []
+    }
+   },
+   {
+    "name": "joint_nesting",
+    "ok": true,
+    "detail": {
+     "F/16": {
+      "sheets": 1,
+      "waste_percent": 97.9
+     },
+     "F/19": {
+      "sheets": 1,
+      "waste_percent": 85.4
+     },
+     "LDVP/04": {
+      "sheets": 1,
+      "waste_percent": 91.6
+     },
+     "Lamarty/16s": {
+      "sheets": 1,
+      "waste_percent": 67.5
+     }
+    }
+   },
+   {
+    "name": "cost_reproducible",
+    "ok": true,
+    "detail": {
+     "purchase_total": 17152.67,
+     "final_cash": 68573.67
+    }
+   }
+  ]
+ },
+ "status": "technologically_verified",
+ "approval_status": "pending",
+ "approvals": {},
+ "journal": [
+  {
+   "action": "construction_created",
+   "actor": {
+    "type": "automation",
+    "id": "working-library-builder"
+   },
+   "at": "2026-12-15T02:17:13.456771+00:00",
+   "details": {
+    "source": "ШН720х550х700-СП8-2Д-1П",
+    "b3d_sha256": "ce939de9606b2d8524aad129e65d476a68d6f9b2c1b81e0f919d6cf2e0fbecf4",
+    "source_deviations": [
+     "Библиотечная конструкция имеет две верхние планки и цоколь; в PRO100 L1 — сплошная крыша без цоколя. Цоколь оставлен частью библиотечной базы, столешница удалена как контекст.",
+     "Задняя стенка библиотеки ЛДВП 4 мм; в PRO100 — ХДФ 3 мм. Разница 1 мм зафиксирована, соединение/паз не менялись.",
+     "Фурнитура библиотеки: петля PS0, ручка-скоба 96 (RS/96), ножки NPH100/NPH100K. Для закупки ручка заменена на BH.04.096.PC; петли PS0 — библиотечный аналог, не FIRMAX."
+    ]
+   }
+  },
+  {
+   "action": "verification",
+   "actor": {
+    "type": "automation",
+    "id": "working-library-builder"
+   },
+   "at": "2026-12-15T02:17:13.456771+00:00",
+   "details": {
+    "status": "technologically_verified",
+    "checks": [
+     "dimensions",
+     "required_elements",
+     "purchase_spec_complete",
+     "joint_nesting",
+     "cost_reproducible"
+    ]
+   }
+  }
+ ],
+ "version_hash": "4e11f71c7403a17e5cc72789d2f661fedb877e0c2a256b5d6e765fef79b31199"
+}

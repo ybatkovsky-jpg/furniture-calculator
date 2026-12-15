@@ -1,0 +1,42 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "scanned_b3d": [
+  {
+   "file": "docs\\bazis\\parametric\\models\\cabinet_600x720x500_s2_f2.b3d",
+   "sha256": "3a3a2e2c3c675b129c304c9ed6033dd3056152b9b10e220247ef1e38dfdf1e3f"
+  },
+  {
+   "file": "docs\\bazis\\parametric\\models\\cabinet_800x720x500_s3_f2.b3d",
+   "sha256": "08cb537231423437fd4e135a39f215438c7b52378006055cd512e61fd274d53e"
+  },
+  {
+   "file": "docs\\bazis\\parametric\\models\\cabinet_800x820x550_s2_f1.b3d",
+   "sha256": "7f566c04c70ca7e27c70633b046758a47ba98551c14cf37c7cdc660070e2611a"
+  },
+  {
+   "file": "docs\\bazis\\parametric\\models\\cabinet_900x720x500_s4_f3.b3d",
+   "sha256": "efd47c96531be9057bc04560aa91320369897cf90175f9189594813a83fb2e5c"
+  },
+  {
+   "file": "docs\\bazis\\parametric\\models\\cabinet_900x900x600_s5_f4.b3d",
+   "sha256": "d169796db5d5bbf05e1c5f4390c6a1694c6e5ca19bb6bd38a531cca305d8499d"
+  },
+  {
+   "file": "docs\\bazis\\real_kitchen_02\\b3d\\REAL_KITCHEN_02_B_ACTUAL.b3d",
+   "sha256": "282ea323419698ae1a9f588f78a99554a5cc97b5ec4bb7288b78eeb8c52d30c8"
+  },
+  {
+   "file": "docs\\bazis\\working_library\\b3d\\L1_v1.b3d",
+   "sha256": "ce939de9606b2d8524aad129e65d476a68d6f9b2c1b81e0f919d6cf2e0fbecf4"
+  },
+  {
+   "file": "docs\\bazis\\working_library\\b3d\\U1_v1.b3d",
+   "sha256": "af9eb448d190faaee0a11760b3021ba9dd90963d67b2ffb3a54b3bf573a59fba"
+  }
+ ],
+ "findings": [],
+ "clean": true,
+ "method": "печатные строки CP1251, проверка имён/путей/email/телефонов в опубликованных B3D под docs/bazis",
+ "note": "История Git не переписывалась. Служебные библиотечные строки материалов не являются ПДн.",
+ "at": "2026-12-15T02:12:17.042263+00:00"
+}

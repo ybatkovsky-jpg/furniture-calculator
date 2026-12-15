@@ -88,6 +88,24 @@ class Settings(BaseSettings):
         token = (self.web_manager_token or "").strip()
         return {"manager": token} if token else {}
 
+    @property
+    def technologist_tokens(self) -> dict[str, str]:
+        """Реестр технологов: {identity: token}; пусто — технолога нет."""
+        raw = (self.web_technologists or "").strip()
+        if not raw:
+            return {}
+        try:
+            data = json.loads(raw)
+        except (TypeError, json.JSONDecodeError):
+            return {}
+        if not isinstance(data, dict):
+            return {}
+        return {
+            str(identity).strip(): str(token).strip()
+            for identity, token in data.items()
+            if str(identity).strip() and str(token).strip()
+        }
+
     def is_admin(self, user_id: int | str) -> bool:
         """Проверить, является ли пользователь администратором.
 
@@ -274,6 +292,12 @@ class Settings(BaseSettings):
         default="",
         validation_alias=AliasChoices("WEB_MANAGERS"),
         description="JSON-словарь token-id -> token для веб-менеджеров",
+    )
+    # Технологи подтверждают конструкции библиотеки отдельным токеном.
+    web_technologists: str = Field(
+        default="",
+        validation_alias=AliasChoices("WEB_TECHNOLOGISTS"),
+        description="JSON-словарь identity -> token для технологов",
     )
     # SEC-01: секрет подписи сессионной cookie. Пусто — выводится из токена.
     web_session_secret: str = Field(

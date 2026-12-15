@@ -825,3 +825,77 @@ def test_real_kitchen_b_acceptance_page_and_model() -> None:
     model = client.get("/api/real-kitchen-02/b3d")
     assert model.status_code == 200
     assert len(model.content) > 100_000
+
+
+def test_technologist_token_gets_technologist_role(monkeypatch) -> None:
+    from app.config import settings
+    from app.web.auth import identity_for_token
+
+    monkeypatch.setattr(settings, "web_managers", '{"manager-1":"m-token"}')
+    monkeypatch.setattr(settings, "web_technologists", '{"tech-1":"t-token"}')
+    manager = identity_for_token("m-token")
+    technologist = identity_for_token("t-token")
+    assert manager is not None and manager.role == "manager"
+    assert technologist is not None and technologist.role == "technologist"
+    assert identity_for_token("t-token").id == "tech-1"
+
+
+def test_working_library_approval_endpoint_records_version_and_actor(
+    monkeypatch, tmp_path,
+) -> None:
+    import copy
+    import json
+
+    from app.services.bazis_working_library import load_library
+    from app.web import server
+
+    library = copy.deepcopy(load_library())
+    record = next(
+        item for item in library["constructions"]
+        if item["real_module_id"] == "L1"
+    )
+    path = tmp_path / "library.json"
+    path.write_text(json.dumps(library, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(
+        server, "load_library",
+        lambda: json.loads(path.read_text(encoding="utf-8")),
+    )
+    monkeypatch.setattr(
+        server, "save_library",
+        lambda data: path.write_text(
+            json.dumps(data, ensure_ascii=False), encoding="utf-8"
+        ),
+    )
+    response = client.post("/api/working-library/approve", json={
+        "construction_id": record["id"],
+        "version": 1,
+        "role": "manager",
+        "evidence": "принят менеджером по спецификации",
+        "b3d_sha256": record["b3d_sha256"],
+    })
+    assert response.status_code == 200
+    assert response.json()["approvals"]["manager"]["user_id"] == "local"
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    saved_record = next(
+        item for item in saved["constructions"]
+        if item["id"] == record["id"]
+    )
+    assert saved_record["approvals"]["manager"]["version"] == 1
+    assert saved_record["approval_status"] == "pending"
+    assert any(
+        entry.get("action") == "approval_recorded"
+        for entry in saved["journal"]
+    )
+
+
+def test_working_library_api_lists_verified_constructions() -> None:
+    response = client.get("/api/working-library")
+    assert response.status_code == 200
+    data = response.json()
+    by_id = {
+        item["real_module_id"]: item for item in data["constructions"]
+    }
+    assert by_id["L1"]["status"] == "technologically_verified"
+    assert by_id["U1"]["status"] == "technologically_verified"
+    assert by_id["L1"]["approvals"] == {}
+    assert by_id["L1"]["version"] == 1

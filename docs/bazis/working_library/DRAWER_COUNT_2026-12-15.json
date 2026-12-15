@@ -1,0 +1,21 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "source": {
+  "details_txt_cp1251_sha256": "ce9592c843ea6f6a426c750261a155433350fbc2a05b20261a6f3c835bc8400f",
+  "elements_txt_sha256": "25e4bcf87704d581f869a76018f43c7e47b859240ced92588ddc51bfa1934d06",
+  "offer_docx_sha256": "92294cae03ee97c1df523b84a6d298cff0cef3cf29d90022eddff64e789615d3"
+ },
+ "details_tandem": {
+  "Tandem_бок_фрезеровка": 8,
+  "Tandem_дно": 4,
+  "Tandem_Зад": 8
+ },
+ "drawer_fronts_mdf_597x357x19": 4,
+ "drawers_from_bottoms": 4,
+ "drawers_from_sides": 4,
+ "drawers_from_backs": 4,
+ "elements_txt_has_drawer_quantity": false,
+ "offer_29_06_mentions_firmax_drawers_without_count": true,
+ "conclusion": "Фактически 4 ящика: 4 дна, 8 боковин (по 2 на ящик), 8 задних панелей (по 2 на ящик) и 4 фасада 597×357×19. В первичных документах нет основания для 3 ящиков.",
+ "at": "2026-12-15T02:12:16.688966+00:00"
+}

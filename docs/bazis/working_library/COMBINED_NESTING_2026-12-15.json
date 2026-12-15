@@ -1,0 +1,335 @@
+{
+ "articles": {
+  "F/16": {
+   "article": "F/16",
+   "name": "Фасад 16мм",
+   "unit": "лист",
+   "quantity": 1.0,
+   "unit_price": 5465.6,
+   "amount_rub": 5465.6,
+   "sheets": 1,
+   "waste_percent": 97.9,
+   "sheet_format_mm": [
+    2800,
+    1220
+   ],
+   "layouts": [
+    {
+     "sheet_index": 1,
+     "width_mm": 2800,
+     "height_mm": 1220,
+     "used_area_m2": 0.0707,
+     "parts": [
+      {
+       "name": "ШН Цоколь",
+       "x_mm": 0,
+       "y_mm": 0,
+       "width_mm": 700,
+       "height_mm": 101,
+       "rotated": false
+      }
+     ]
+    }
+   ]
+  },
+  "F/18": {
+   "article": "F/18",
+   "name": "Фасад 18мм",
+   "unit": "лист",
+   "quantity": 1.0,
+   "unit_price": 6148.8,
+   "amount_rub": 6148.8,
+   "sheets": 1,
+   "waste_percent": 85.6,
+   "sheet_format_mm": [
+    2800,
+    1220
+   ],
+   "layouts": [
+    {
+     "sheet_index": 1,
+     "width_mm": 2800,
+     "height_mm": 1220,
+     "used_area_m2": 0.4913,
+     "parts": [
+      {
+       "name": "Витрина лв",
+       "x_mm": 0,
+       "y_mm": 0,
+       "width_mm": 691,
+       "height_mm": 711,
+       "rotated": false
+      }
+     ]
+    }
+   ]
+  },
+  "F/19": {
+   "article": "F/19",
+   "name": "Фасад 19мм",
+   "unit": "лист",
+   "quantity": 1.0,
+   "unit_price": 6490.4,
+   "amount_rub": 6490.4,
+   "sheets": 1,
+   "waste_percent": 85.4,
+   "sheet_format_mm": [
+    2800,
+    1220
+   ],
+   "layouts": [
+    {
+     "sheet_index": 1,
+     "width_mm": 2800,
+     "height_mm": 1220,
+     "used_area_m2": 0.4983,
+     "parts": [
+      {
+       "name": "ШН Дверь лв",
+       "x_mm": 0,
+       "y_mm": 0,
+       "width_mm": 347,
+       "height_mm": 718,
+       "rotated": false
+      },
+      {
+       "name": "ШН Дверь пр",
+       "x_mm": 351,
+       "y_mm": 0,
+       "width_mm": 347,
+       "height_mm": 718,
+       "rotated": false
+      }
+     ]
+    }
+   ]
+  },
+  "Gls/04": {
+   "article": "Gls/04",
+   "name": "Стекло 04мм",
+   "unit": "м²",
+   "quantity": 0.3237,
+   "unit_price": 630.0,
+   "amount_rub": 203.93,
+   "sheets": 1,
+   "waste_percent": 95.1,
+   "sheet_format_mm": [
+    2000,
+    3300
+   ],
+   "layouts": [
+    {
+     "sheet_index": 1,
+     "width_mm": 2000,
+     "height_mm": 3300,
+     "used_area_m2": 0.3242,
+     "parts": [
+      {
+       "name": "Стекло",
+       "x_mm": 0,
+       "y_mm": 0,
+       "width_mm": 560,
+       "height_mm": 579,
+       "rotated": false
+      }
+     ]
+    }
+   ]
+  },
+  "Gls/05": {
+   "article": "Gls/05",
+   "name": "Стекло 05мм",
+   "unit": "м²",
+   "quantity": 0.6413,
+   "unit_price": 740.0,
+   "amount_rub": 474.56,
+   "sheets": 1,
+   "waste_percent": 90.3,
+   "sheet_format_mm": [
+    2000,
+    3300
+   ],
+   "layouts": [
+    {
+     "sheet_index": 1,
+     "width_mm": 2000,
+     "height_mm": 3300,
+     "used_area_m2": 0.6433,
+     "parts": [
+      {
+       "name": "ШВ Полка-стекло",
+       "x_mm": 0,
+       "y_mm": 0,
+       "width_mm": 668,
+       "height_mm": 321,
+       "rotated": false
+      },
+      {
+       "name": "ШВ Полка-стекло",
+       "x_mm": 672,
+       "y_mm": 0,
+       "width_mm": 668,
+       "height_mm": 321,
+       "rotated": false
+      },
+      {
+       "name": "ШВ Полка-стекло",
+       "x_mm": 0,
+       "y_mm": 325,
+       "width_mm": 668,
+       "height_mm": 321,
+       "rotated": false
+      }
+     ]
+    }
+   ]
+  },
+  "LDVP/04": {
+   "article": "LDVP/04",
+   "name": "ЛДВП 04мм",
+   "unit": "лист",
+   "quantity": 1.0,
+   "unit_price": 1738.8,
+   "amount_rub": 1738.8,
+   "sheets": 1,
+   "waste_percent": 83.4,
+   "sheet_format_mm": [
+    2800,
+    2070
+   ],
+   "layouts": [
+    {
+     "sheet_index": 1,
+     "width_mm": 2800,
+     "height_mm": 2070,
+     "used_area_m2": 0.963,
+     "parts": [
+      {
+       "name": "ШН Стенка",
+       "x_mm": 0,
+       "y_mm": 0,
+       "width_mm": 682,
+       "height_mm": 710,
+       "rotated": false
+      },
+      {
+       "name": "ШВ Стенка",
+       "x_mm": 0,
+       "y_mm": 714,
+       "width_mm": 682,
+       "height_mm": 702,
+       "rotated": false
+      }
+     ]
+    }
+   ]
+  },
+  "Lamarty/16s": {
+   "article": "Lamarty/16s",
+   "name": "ЛДСП Lamarty 16мм, салон",
+   "unit": "лист",
+   "quantity": 1.0,
+   "unit_price": 3019.5,
+   "amount_rub": 3019.5,
+   "sheets": 1,
+   "waste_percent": 48.5,
+   "sheet_format_mm": [
+    2750,
+    1830
+   ],
+   "layouts": [
+    {
+     "sheet_index": 1,
+     "width_mm": 2750,
+     "height_mm": 1830,
+     "used_area_m2": 2.5924,
+     "parts": [
+      {
+       "name": "ШН Бок лв",
+       "x_mm": 0,
+       "y_mm": 0,
+       "width_mm": 560,
+       "height_mm": 705,
+       "rotated": false
+      },
+      {
+       "name": "ШН Бок пр",
+       "x_mm": 0,
+       "y_mm": 709,
+       "width_mm": 560,
+       "height_mm": 705,
+       "rotated": false
+      },
+      {
+       "name": "ШН Дно накл",
+       "x_mm": 564,
+       "y_mm": 0,
+       "width_mm": 700,
+       "height_mm": 560,
+       "rotated": false
+      },
+      {
+       "name": "ШН Полка",
+       "x_mm": 564,
+       "y_mm": 564,
+       "width_mm": 666,
+       "height_mm": 520,
+       "rotated": false
+      },
+      {
+       "name": "ШВ Бок лв",
+       "x_mm": 564,
+       "y_mm": 1088,
+       "width_mm": 351,
+       "height_mm": 720,
+       "rotated": false
+      },
+      {
+       "name": "ШВ Бок пр",
+       "x_mm": 1268,
+       "y_mm": 0,
+       "width_mm": 350,
+       "height_mm": 720,
+       "rotated": false
+      },
+      {
+       "name": "ШВ Стяжка",
+       "x_mm": 1268,
+       "y_mm": 724,
+       "width_mm": 350,
+       "height_mm": 668,
+       "rotated": true
+      },
+      {
+       "name": "ШВ Стяжка",
+       "x_mm": 919,
+       "y_mm": 1088,
+       "width_mm": 326,
+       "height_mm": 668,
+       "rotated": true
+      },
+      {
+       "name": "ШН Планка",
+       "x_mm": 1622,
+       "y_mm": 0,
+       "width_mm": 668,
+       "height_mm": 81,
+       "rotated": false
+      },
+      {
+       "name": "ШН Планка",
+       "x_mm": 1622,
+       "y_mm": 85,
+       "width_mm": 668,
+       "height_mm": 81,
+       "rotated": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "sheets_total": 7,
+ "purchase_total_rub": 23541.59,
+ "note": "Совместный раскрой L1+U1 по общим артикулам; без процентов запаса."
+}

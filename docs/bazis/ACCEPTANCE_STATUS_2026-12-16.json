@@ -1,0 +1,64 @@
+{
+ "generated_for": "integration/bazis-order-pipeline",
+ "recognition": {
+  "controlled_hybrid_macro_f1": 0.967,
+  "controlled_target_0_90": true,
+  "real_pages_total": 10,
+  "real_pages_with_bbox_labels": 0,
+  "real_bbox_target_confirmed": false,
+  "reason": "На 10 реальных страницах нет bbox-разметки объектов; F1 на контрольных листах нельзя переносить на реальные альбомы без независимой разметки."
+ },
+ "purchase": [
+  {
+   "project_id": "REAL-01",
+   "missing_confirmed": 9,
+   "missing_alternative": 0,
+   "client_price_available": false,
+   "purchase_alternative": 4755.27
+  },
+  {
+   "project_id": "REAL-02",
+   "missing_confirmed": 5,
+   "missing_alternative": 0,
+   "client_price_available": false,
+   "purchase_alternative": 290.48
+  },
+  {
+   "project_id": "REAL-03",
+   "missing_confirmed": 5,
+   "missing_alternative": 0,
+   "client_price_available": false,
+   "purchase_alternative": 196.98
+  }
+ ],
+ "cost": [
+  {
+   "project_id": "REAL-01",
+   "diagnostic_delta": -209771.34,
+   "relative": -0.7424,
+   "within_5_percent": false
+  },
+  {
+   "project_id": "REAL-02",
+   "diagnostic_delta": -287247.26,
+   "relative": -0.8133,
+   "within_5_percent": false
+  },
+  {
+   "project_id": "REAL-03",
+   "diagnostic_delta": 22363.7,
+   "relative": 0.5484,
+   "within_5_percent": false
+  }
+ ],
+ "first_kp": {
+  "images_match": true,
+  "prices_match": true
+ },
+ "overall_complete": false,
+ "blocking": [
+  "реальный bbox-эталон и подтверждённый F1 на реальных листах",
+  "подтверждённые цены поставщика для 5–9 missing-позиций (альтернативные цены не разблокируют КП)",
+  "сопоставимый состав/исходные конструкции для отклонения ≤5 %"
+ ]
+}

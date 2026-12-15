@@ -85,7 +85,7 @@ def _detect_shelves(
         xe = [row[2] for row in band]
         center = (min(ys) + max(ys)) / 2
         # В B3D/эталонах полка имеет видимую полосу 6 px.
-        top = max(my, my + int(round(center - 3)))
+        top = max(my, my + round(center - 3))
         height = max(4, max(ys) - min(ys) + 1 + 4)
         x = mx + min(xs)
         width = max(xe) - min(xs) + 1
@@ -233,7 +233,7 @@ def refine_prediction(
         if not bbox:
             modules.append(dict(module))
             continue
-        mx, my, mw, mh = (int(round(value)) for value in bbox)
+        mx, my, mw, mh = (round(value) for value in bbox)
         module_box = (mx, my, max(1, mw), max(1, mh))
         shelves = _detect_shelves(array, module_box)
         niches_components = _detect_color_components(

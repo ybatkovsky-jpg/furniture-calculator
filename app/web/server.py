@@ -2025,9 +2025,9 @@ async def _analyze_experimental_image_path(
 async def analyze(
     request: Request,
     file: UploadFile = File(...),  # noqa: B008
-    mode: str = Form(""),  # noqa: B008
-    domain: str = Form("drawing"),  # noqa: B008
-) -> JSONResponse:  # noqa: B008
+    mode: str = Form(""),
+    domain: str = Form("drawing"),
+) -> JSONResponse:
     """Принять изображение, распознать состав и посчитать смету (старый путь)."""
     _check_recognition_rate(request)
     suffix = Path(file.filename or "upload.jpg").suffix.lower() or ".jpg"

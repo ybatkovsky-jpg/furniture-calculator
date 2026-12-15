@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -331,7 +330,7 @@ def run_two_pass(
             crop_root / f"{path.stem}_module_{index}.jpg"
         )
         try:
-            crop_file, crop_box, size = _crop_module(
+            crop_file, crop_box, _size = _crop_module(
                 path, page_bbox, crop_path
             )
         except Exception as exc:  # noqa: BLE001 — отказ фрагмента не теряем
@@ -393,4 +392,4 @@ def prompt_version() -> str:
     return version(MODULE_PROMPT + build_prompt("render"))
 
 
-__all__ = ["run_two_pass", "prompt_version"]
+__all__ = ["prompt_version", "run_two_pass"]

@@ -1,0 +1,51 @@
+{
+ "note": "Контроль воспроизводимости: один и тот же состав (REAL-03: U3×2, L3, T1) и одни и те же материалы/tier=base для трёх ID. Это не сравнение с тремя исходными сметами; суммы остаются диагностическими из-за missing-позиций.",
+ "composition": {
+  "modules": [
+   {
+    "module_id": "M1",
+    "construction": "U3"
+   },
+   {
+    "module_id": "M2",
+    "construction": "U3"
+   },
+   {
+    "module_id": "M3",
+    "construction": "L3"
+   },
+   {
+    "module_id": "M4",
+    "construction": "T1"
+   }
+  ]
+ },
+ "selections_equal": true,
+ "control_rows": [
+  {
+   "label": "CONTROL-01",
+   "purchase_known": 63143.7,
+   "diagnostic_cash": 214598.7,
+   "diagnostic_noncash": 235058.57,
+   "missing": 5,
+   "client_price_available": false
+  },
+  {
+   "label": "CONTROL-02",
+   "purchase_known": 63143.7,
+   "diagnostic_cash": 214598.7,
+   "diagnostic_noncash": 235058.57,
+   "missing": 5,
+   "client_price_available": false
+  },
+  {
+   "label": "CONTROL-03",
+   "purchase_known": 63143.7,
+   "diagnostic_cash": 214598.7,
+   "diagnostic_noncash": 235058.57,
+   "missing": 5,
+   "client_price_available": false
+  }
+ ],
+ "identical": true
+}

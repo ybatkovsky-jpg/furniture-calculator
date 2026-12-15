@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from app.services.recognition_counts import cabinet_counts
+
 MANIFEST = (
     ROOT / "docs/bazis/recognition/benchmark"
     / "BENCHMARK_30_2026-12-15.json"
@@ -38,22 +40,7 @@ CLASS_FIELD = {
 
 
 def _prediction_counts(prediction: dict[str, Any]) -> dict[str, int]:
-    counts = {key: 0 for key in CLASS_FIELD}
-    for module in prediction.get("modules") or []:
-        # Перегородка/кровать/стеновая панель — не корпусной модуль.
-        # Класс other не должен раздувать счётчик мебели.
-        if str(module.get("class") or "").casefold() == "other":
-            continue
-        counts["modules"] += 1
-        for key in ("doors", "drawers", "shelves", "niches"):
-            counts[key] += int(
-                sum(
-                    child.get("count", 1)
-                    for child in module.get(key) or []
-                    if isinstance(child, dict)
-                )
-            )
-    return counts
+    return cabinet_counts(prediction)
 
 
 def _count_f1(
@@ -114,6 +101,14 @@ def main() -> int:
                 "id": item["id"],
                 "counts": page_rows,
             })
+    classes = {
+        key: _count_f1(values)
+        for key, values in pairs.items()
+    }
+    defined = [
+        row["f1"] for row in classes.values()
+        if row.get("f1") is not None
+    ]
     report = {
         "note": (
             "Счётный F1 по доступным эталонам 10 реальных страниц. "
@@ -122,10 +117,14 @@ def main() -> int:
             "Модули класса other (кровать/перегородка/стеновая панель) "
             "не считаются корпусной мебелью."
         ),
-        "classes": {
-            key: _count_f1(values)
-            for key, values in pairs.items()
-        },
+        "classes": classes,
+        "defined_classes": [
+            key for key, row in classes.items()
+            if row.get("f1") is not None
+        ],
+        "macro_f1_defined": (
+            round(sum(defined) / len(defined), 4) if defined else None
+        ),
         "pages": pages,
     }
     OUT.write_text(

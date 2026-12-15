@@ -1,0 +1,225 @@
+{
+ "note": "Расхождения счётного F1 на реальных страницах. Страница не является bbox-разметкой; отчёт нужен для проверки эталона технологом, а не для подгонки модели.",
+ "pages": [
+  {
+   "id": "album-page-0001",
+   "mismatches": {
+    "doors": {
+     "pred": 1,
+     "truth": 2,
+     "delta": -1
+    }
+   },
+   "pred_modules": [
+    {
+     "class": "wardrobe",
+     "purpose": "Шкаф в прихожей с открытой секцией и закрытой фасадом частью",
+     "doors": 1,
+     "drawers": 0
+    }
+   ],
+   "legacy_v2": {
+    "facades": 3,
+    "drawer_indices": [
+     1
+    ],
+    "total_width_mm": 1650
+   },
+   "needs_review": "проверить классификацию двери/ящики и полноту эталона по изображению"
+  },
+  {
+   "id": "album-page-0002",
+   "mismatches": {
+    "doors": {
+     "pred": 10,
+     "truth": 15,
+     "delta": -5
+    }
+   },
+   "pred_modules": [
+    {
+     "class": "tall_cabinet",
+     "purpose": "Корпус встроенного холодильника",
+     "doors": 1,
+     "drawers": 0
+    },
+    {
+     "class": "wall_cabinet",
+     "purpose": "Верхний шкаф, левая секция",
+     "doors": 2,
+     "drawers": 0
+    },
+    {
+     "class": "wall_cabinet",
+     "purpose": "Верхний шкаф, средняя секция",
+     "doors": 2,
+     "drawers": 0
+    },
+    {
+     "class": "wall_cabinet",
+     "purpose": "Верхние шкафы правой секции",
+     "doors": 2,
+     "drawers": 0
+    },
+    {
+     "class": "base_cabinet",
+     "purpose": "Нижние шкафы, левая и средняя секции",
+     "doors": 2,
+     "drawers": 1
+    },
+    {
+     "class": "appliance_housing",
+     "purpose": "Нижняя секция с духовым шкафом",
+     "doors": 0,
+     "drawers": 0
+    },
+    {
+     "class": "base_cabinet",
+     "purpose": "Нижняя секция с посудомоечной машиной",
+     "doors": 0,
+     "drawers": 0
+    },
+    {
+     "class": "tall_cabinet",
+     "purpose": "Пенал для скрытия труб",
+     "doors": 1,
+     "drawers": 0
+    }
+   ],
+   "legacy_v2": {
+    "facades": 21,
+    "drawer_indices": [],
+    "total_width_mm": 4860
+   },
+   "needs_review": "проверить классификацию двери/ящики и полноту эталона по изображению"
+  },
+  {
+   "id": "album-page-0004",
+   "mismatches": {
+    "doors": {
+     "pred": 0,
+     "truth": 2,
+     "delta": -2
+    }
+   },
+   "pred_modules": [
+    {
+     "class": "other",
+     "purpose": "Декоративная стеновая панель с профилями подсветки",
+     "doors": 0,
+     "drawers": 0
+    },
+    {
+     "class": "base_cabinet",
+     "purpose": "Подвесная тумба под TV с двумя ящиками Push",
+     "doors": 0,
+     "drawers": 2
+    }
+   ],
+   "legacy_v2": {
+    "facades": 2,
+    "drawer_indices": [
+     1,
+     2
+    ],
+    "total_width_mm": 1830
+   },
+   "needs_review": "проверить классификацию двери/ящики и полноту эталона по изображению"
+  },
+  {
+   "id": "album-page-0007",
+   "mismatches": {
+    "doors": {
+     "pred": 2,
+     "truth": 3,
+     "delta": -1
+    }
+   },
+   "pred_modules": [
+    {
+     "class": "wardrobe",
+     "purpose": "Шкаф с интегрированной прикроватной зоной",
+     "doors": 2,
+     "drawers": 2
+    },
+    {
+     "class": "nightstand",
+     "purpose": "Прикроватная тумба, интегрированная в шкаф",
+     "doors": 0,
+     "drawers": 1
+    },
+    {
+     "class": "other",
+     "purpose": "Мягкая стеновая панель",
+     "doors": 0,
+     "drawers": 0
+    }
+   ],
+   "legacy_v2": {
+    "facades": 2,
+    "drawer_indices": [
+     1,
+     2
+    ],
+    "total_width_mm": 1600
+   },
+   "needs_review": "проверить классификацию двери/ящики и полноту эталона по изображению"
+  },
+  {
+   "id": "album-page-0010",
+   "mismatches": {
+    "doors": {
+     "pred": 5,
+     "truth": 3,
+     "delta": 2
+    }
+   },
+   "pred_modules": [
+    {
+     "class": "tall_cabinet",
+     "purpose": "Шкаф над инсталляцией",
+     "doors": 5,
+     "drawers": 0
+    }
+   ],
+   "legacy_v2": {
+    "facades": 4,
+    "drawer_indices": [],
+    "total_width_mm": 1260
+   },
+   "needs_review": "проверить классификацию двери/ящики и полноту эталона по изображению"
+  },
+  {
+   "id": "album-page-0011",
+   "mismatches": {
+    "doors": {
+     "pred": 4,
+     "truth": 3,
+     "delta": 1
+    }
+   },
+   "pred_modules": [
+    {
+     "class": "tall_cabinet",
+     "purpose": "Шкаф для хранения с нишей под стиральную и сушильную машины",
+     "doors": 2,
+     "drawers": 0
+    },
+    {
+     "class": "wardrobe",
+     "purpose": "Шкаф для хранения с полками и секциями",
+     "doors": 2,
+     "drawers": 0
+    }
+   ],
+   "legacy_v2": {
+    "facades": 2,
+    "drawer_indices": [
+     2
+    ],
+    "total_width_mm": 2581
+   },
+   "needs_review": "проверить классификацию двери/ящики и полноту эталона по изображению"
+  }
+ ]
+}

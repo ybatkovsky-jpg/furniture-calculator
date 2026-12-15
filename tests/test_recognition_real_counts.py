@@ -16,8 +16,10 @@ def test_real_page_count_f1_reports_available_classes_honestly():
     classes = report["classes"]
     assert classes["doors"]["pages"] == 9
     assert classes["doors"]["f1"] == 0.76
-    assert classes["modules"]["f1"] == 0.8
+    assert classes["modules"]["f1"] == 1.0
     assert classes["drawers"]["f1"] == 1.0
+    assert report["defined_classes"] == ["doors", "modules", "drawers"]
+    assert report["macro_f1_defined"] == 0.92
     assert classes["shelves"]["f1"] is None
     assert classes["niches"]["f1"] is None
     assert "не bbox-F1" in report["note"]

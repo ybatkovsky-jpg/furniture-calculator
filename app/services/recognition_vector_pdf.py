@@ -121,8 +121,37 @@ def extract_vector_page(
         page = document[page_index]
         drawings = page.get_drawings()
         lines: list[dict[str, Any]] = []
+        rectangles: list[dict[str, Any]] = []
         curves = 0
         for drawing in drawings:
+            has_rectangle = any(
+                item[0] == "re" for item in drawing.get("items") or []
+            )
+            drawing_rect = drawing.get("rect")
+            if drawing_rect is not None:
+                width_pt = max(0.0, float(drawing_rect.width))
+                height_pt = max(0.0, float(drawing_rect.height))
+                if width_pt > 0.5 and height_pt > 0.5:
+                    rectangles.append({
+                        "bbox": [
+                            round(float(drawing_rect.x0), 2),
+                            round(float(drawing_rect.y0), 2),
+                            round(float(drawing_rect.x1), 2),
+                            round(float(drawing_rect.y1), 2),
+                        ],
+                        "width_pt": round(width_pt, 2),
+                        "height_pt": round(height_pt, 2),
+                        "area_pt2": round(width_pt * height_pt, 2),
+                        "kind": (
+                            "filled_rect" if drawing.get("fill") is not None
+                            else "outline_rect"
+                        ),
+                        "has_rectangle_item": has_rectangle,
+                        "fill": list(drawing.get("fill") or []),
+                        "stroke": list(drawing.get("color") or []),
+                        "stroke_width": drawing.get("width"),
+                        "item_count": len(drawing.get("items") or []),
+                    })
             for item in drawing.get("items") or []:
                 kind = item[0]
                 if kind == "l":
@@ -172,6 +201,12 @@ def extract_vector_page(
             "page_size_pt": [round(page.rect.width, 2), round(page.rect.height, 2)],
             "drawing_paths": len(drawings),
             "line_count": len(lines),
+            "rectangle_count": len(rectangles),
+            "rectangles": sorted(
+                rectangles,
+                key=lambda item: item["area_pt2"],
+                reverse=True,
+            )[:500],
             "horizontal_lines": sum(
                 1 for line in lines if line["orientation"] == "horizontal"
             ),

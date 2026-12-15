@@ -25,6 +25,7 @@ def main() -> int:
         rows.append({
             "page_number": page_index + 1,
             "line_count": data["line_count"],
+            "rectangle_count": data["rectangle_count"],
             "horizontal_lines": data["horizontal_lines"],
             "vertical_lines": data["vertical_lines"],
             "curves": data["curves"],

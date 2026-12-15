@@ -5,8 +5,6 @@ from __future__ import annotations
 import html
 from pathlib import Path
 
-MODULE_ORDER = ("L1", "L2", "L3", "L4", "U1", "U2", "U3", "T1")
-
 _BODY_COLOR = {
     "base": "#d8c7a4",
     "standard": "#c69a68",
@@ -42,13 +40,15 @@ def render_order_svg(
     tier_name: str,
     output_path: Path,
     *,
+    module_order: list[str] | tuple[str, ...] | None = None,
+    project_name: str = "REAL-KITCHEN-02",
     purchase_known: float | None = None,
     final_cash: float | None = None,
 ) -> str:
     """Нарисовать фронтальный вид восьми модулей; вернуть SVG-строку."""
     modules = []
     cursor = 0.0
-    for module_id in MODULE_ORDER:
+    for module_id in (module_order or list(trees.keys())):
         panels = [
             panel for panel in (trees.get(module_id, {}).get("panels") or [])
             if panel.get("bounds") and panel.get("w") and panel.get("h")
@@ -84,7 +84,7 @@ def render_order_svg(
         '<rect width="100%" height="100%" fill="#fafaf8"/>',
         (f'<text x="{margin}" y="30" font-family="Arial, sans-serif" '
         f'font-size="20" font-weight="700" fill="#202020">'
-        f'REAL-KITCHEN-02 · {html.escape(tier_name)}</text>'),
+        f'{html.escape(project_name)} · {html.escape(tier_name)}</text>'),
     ]
     legend_y = 54
     legend = [
@@ -153,4 +153,4 @@ def render_order_svg(
     return svg
 
 
-__all__ = ["MODULE_ORDER", "render_order_svg"]
+__all__ = ["render_order_svg"]

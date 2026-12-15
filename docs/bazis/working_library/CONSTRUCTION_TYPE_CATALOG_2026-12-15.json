@@ -1,0 +1,873 @@
+{
+ "schema_version": 1,
+ "source": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\library.json",
+ "constructions": [
+  {
+   "id": "L1",
+   "record_id": "REAL-KITCHEN-02:L1",
+   "type": "lower_base",
+   "title": "L1 — нижняя база 700×820×560, 2 двери, 1 полка",
+   "dimensions_mm": {
+    "width_mm": 700.0,
+    "height_mm": 820.0,
+    "depth_mm": 560.0
+   },
+   "features": {
+    "doors": 2,
+    "drawers": 0,
+    "drawer_box_panels": 0,
+    "partitions": 0,
+    "shelves": 1,
+    "glass_shelves": 0,
+    "glass_panels": 0,
+    "profiles_108": 0,
+    "backs": 1,
+    "hinge_sets": 4,
+    "glass_holders": 0
+   },
+   "b3d_file": "b3d/L1_v6.b3d",
+   "b3d_sha256": "8b40ddd46120d6cc9bb676300cca0094e967606ca7e7d478b6b8a99e76c2a3f4",
+   "version": 4,
+   "approval_status": "pending",
+   "adaptation_history_mm": {
+    "width_mm": 0.0,
+    "height_mm": 0.0,
+    "depth_mm": 10.0
+   }
+  },
+  {
+   "id": "L2",
+   "record_id": "REAL-KITCHEN-02:L2",
+   "type": "lower_oven",
+   "title": "L2 — база под духовку 800×820×560, без дверей",
+   "dimensions_mm": {
+    "width_mm": 800.0,
+    "height_mm": 820.0,
+    "depth_mm": 560.0
+   },
+   "features": {
+    "doors": 0,
+    "drawers": 0,
+    "drawer_box_panels": 0,
+    "partitions": 0,
+    "shelves": 1,
+    "glass_shelves": 0,
+    "glass_panels": 0,
+    "profiles_108": 0,
+    "backs": 1,
+    "hinge_sets": 0,
+    "glass_holders": 0
+   },
+   "b3d_file": "b3d/L2_v6.b3d",
+   "b3d_sha256": "64688413c63f49f9acbfc8af5f72cb612de1e8d96502f1661c9fcf8bc7ba0ec2",
+   "version": 4,
+   "approval_status": "pending",
+   "adaptation_history_mm": {
+    "width_mm": 0.0,
+    "height_mm": 0.0,
+    "depth_mm": 10.0
+   }
+  },
+  {
+   "id": "L3",
+   "record_id": "REAL-KITCHEN-02:L3",
+   "type": "lower_drawers",
+   "title": "L3 — база с 4 ящиками 600×820×560",
+   "dimensions_mm": {
+    "width_mm": 600.0,
+    "height_mm": 820.0,
+    "depth_mm": 560.0
+   },
+   "features": {
+    "doors": 0,
+    "drawers": 4,
+    "drawer_box_panels": 16,
+    "partitions": 0,
+    "shelves": 0,
+    "glass_shelves": 0,
+    "glass_panels": 0,
+    "profiles_108": 0,
+    "backs": 1,
+    "hinge_sets": 0,
+    "glass_holders": 0
+   },
+   "b3d_file": "b3d/L3_v6.b3d",
+   "b3d_sha256": "cc3245047b532c514433b2a90724953b475660bacc278f85ce38833c492491b5",
+   "version": 4,
+   "approval_status": "pending",
+   "adaptation_history_mm": {
+    "width_mm": 0.0,
+    "height_mm": 0.0,
+    "depth_mm": 10.0
+   }
+  },
+  {
+   "id": "L4",
+   "record_id": "REAL-KITCHEN-02:L4",
+   "type": "lower_sink",
+   "title": "L4 — база под мойку 1000×820×560, 2 двери",
+   "dimensions_mm": {
+    "width_mm": 1000.0,
+    "height_mm": 820.0,
+    "depth_mm": 560.0
+   },
+   "features": {
+    "doors": 2,
+    "drawers": 0,
+    "drawer_box_panels": 0,
+    "partitions": 0,
+    "shelves": 0,
+    "glass_shelves": 0,
+    "glass_panels": 0,
+    "profiles_108": 0,
+    "backs": 0,
+    "hinge_sets": 4,
+    "glass_holders": 0
+   },
+   "b3d_file": "b3d/L4_v6.b3d",
+   "b3d_sha256": "efcc08a76b76f71e2a0326071e64206742b461822b256bef7fd301e1aebec469",
+   "version": 4,
+   "approval_status": "pending",
+   "adaptation_history_mm": {
+    "width_mm": 200.0,
+    "height_mm": 0.0,
+    "depth_mm": 10.0
+   }
+  },
+  {
+   "id": "U1",
+   "record_id": "REAL-KITCHEN-02:U1",
+   "type": "upper_glass",
+   "title": "U1 — стеклянная витрина 700×720×350, 1 дверь, 3 полки",
+   "dimensions_mm": {
+    "width_mm": 700.0,
+    "height_mm": 720.0,
+    "depth_mm": 350.0
+   },
+   "features": {
+    "doors": 1,
+    "drawers": 0,
+    "drawer_box_panels": 0,
+    "partitions": 0,
+    "shelves": 0,
+    "glass_shelves": 3,
+    "glass_panels": 4,
+    "profiles_108": 4,
+    "backs": 1,
+    "hinge_sets": 2,
+    "glass_holders": 12
+   },
+   "b3d_file": "b3d/U1_v6.b3d",
+   "b3d_sha256": "d792c9c4653a087f7a4dc90effb6d61a598c43b6b070667b78da8b1921fb65fd",
+   "version": 4,
+   "approval_status": "pending",
+   "adaptation_history_mm": {
+    "width_mm": 0.0,
+    "height_mm": 0.0,
+    "depth_mm": 50.0
+   }
+  },
+  {
+   "id": "U2",
+   "record_id": "REAL-KITCHEN-02:U2",
+   "type": "upper_glass",
+   "title": "U2 — стеклянная витрина 900×720×350, 1 дверь, 3 полки",
+   "dimensions_mm": {
+    "width_mm": 900.0,
+    "height_mm": 720.0,
+    "depth_mm": 350.0
+   },
+   "features": {
+    "doors": 1,
+    "drawers": 0,
+    "drawer_box_panels": 0,
+    "partitions": 0,
+    "shelves": 0,
+    "glass_shelves": 3,
+    "glass_panels": 4,
+    "profiles_108": 4,
+    "backs": 1,
+    "hinge_sets": 2,
+    "glass_holders": 12
+   },
+   "b3d_file": "b3d/U2_v6.b3d",
+   "b3d_sha256": "1a3b5bb6019c50391b39bc9ecca9b3f3893b1868334cfc5cc85e895763ab4f40",
+   "version": 4,
+   "approval_status": "pending",
+   "adaptation_history_mm": {
+    "width_mm": 0.0,
+    "height_mm": 0.0,
+    "depth_mm": 50.0
+   }
+  },
+  {
+   "id": "U3",
+   "record_id": "REAL-KITCHEN-02:U3",
+   "type": "upper",
+   "title": "U3 — верхний шкаф 1100×720×350, 3 двери",
+   "dimensions_mm": {
+    "width_mm": 1100.0,
+    "height_mm": 720.0,
+    "depth_mm": 350.0
+   },
+   "features": {
+    "doors": 3,
+    "drawers": 0,
+    "drawer_box_panels": 0,
+    "partitions": 1,
+    "shelves": 1,
+    "glass_shelves": 0,
+    "glass_panels": 0,
+    "profiles_108": 0,
+    "backs": 1,
+    "hinge_sets": 6,
+    "glass_holders": 0
+   },
+   "b3d_file": "b3d/U3_v6.b3d",
+   "b3d_sha256": "7289ea16f409d8e20d11ddb0aa2750e5d355462ac535b96bb039005e82788774",
+   "version": 4,
+   "approval_status": "pending",
+   "adaptation_history_mm": {
+    "width_mm": 200.0,
+    "height_mm": 0.0,
+    "depth_mm": 50.0
+   }
+  },
+  {
+   "id": "T1",
+   "record_id": "REAL-KITCHEN-02:T1",
+   "type": "tall_fridge",
+   "title": "T1 — высокий блок холодильника 700×2470×600, 1 дверь",
+   "dimensions_mm": {
+    "width_mm": 700.0,
+    "height_mm": 2470.0,
+    "depth_mm": 600.0
+   },
+   "features": {
+    "doors": 1,
+    "drawers": 0,
+    "drawer_box_panels": 0,
+    "partitions": 0,
+    "shelves": 5,
+    "glass_shelves": 0,
+    "glass_panels": 0,
+    "profiles_108": 0,
+    "backs": 1,
+    "hinge_sets": 5,
+    "glass_holders": 0
+   },
+   "b3d_file": "b3d/T1_v6.b3d",
+   "b3d_sha256": "251cd3f5321e618333ee4d77b1e5202781e31181aae913728b3937799ac34018",
+   "version": 4,
+   "approval_status": "pending",
+   "adaptation_history_mm": {
+    "width_mm": 0.0,
+    "height_mm": 70.0,
+    "depth_mm": 50.0
+   }
+  }
+ ],
+ "types": {
+  "lower_base": {
+   "type": "lower_base",
+   "constructions": [
+    "L1"
+   ],
+   "observed_dimensions_mm": {
+    "width_mm": [
+     700.0
+    ],
+    "height_mm": [
+     820.0
+    ],
+    "depth_mm": [
+     560.0
+    ]
+   },
+   "observed_features": {
+    "doors": [
+     2
+    ],
+    "drawers": [
+     0
+    ],
+    "drawer_box_panels": [
+     0
+    ],
+    "partitions": [
+     0
+    ],
+    "shelves": [
+     1
+    ],
+    "glass_shelves": [
+     0
+    ],
+    "glass_panels": [
+     0
+    ],
+    "profiles_108": [
+     0
+    ],
+    "backs": [
+     1
+    ],
+    "hinge_sets": [
+     4
+    ],
+    "glass_holders": [
+     0
+    ]
+   },
+   "adaptation_history_mm": {
+    "width_mm": 0.0,
+    "height_mm": 0.0,
+    "depth_mm": 10.0
+   },
+   "allowed_dimensions_mm": {
+    "width_mm": {
+     "min": 700.0,
+     "max": 700.0,
+     "observed_min": 700.0,
+     "observed_max": 700.0,
+     "adaptation_limit_mm": 0.0
+    },
+    "height_mm": {
+     "min": 820.0,
+     "max": 820.0,
+     "observed_min": 820.0,
+     "observed_max": 820.0,
+     "adaptation_limit_mm": 0.0
+    },
+    "depth_mm": {
+     "min": 550.0,
+     "max": 570.0,
+     "observed_min": 560.0,
+     "observed_max": 560.0,
+     "adaptation_limit_mm": 10.0
+    }
+   },
+   "allowed_operations": [
+    "resize_depth",
+    "change_material",
+    "change_finish"
+   ]
+  },
+  "lower_oven": {
+   "type": "lower_oven",
+   "constructions": [
+    "L2"
+   ],
+   "observed_dimensions_mm": {
+    "width_mm": [
+     800.0
+    ],
+    "height_mm": [
+     820.0
+    ],
+    "depth_mm": [
+     560.0
+    ]
+   },
+   "observed_features": {
+    "doors": [
+     0
+    ],
+    "drawers": [
+     0
+    ],
+    "drawer_box_panels": [
+     0
+    ],
+    "partitions": [
+     0
+    ],
+    "shelves": [
+     1
+    ],
+    "glass_shelves": [
+     0
+    ],
+    "glass_panels": [
+     0
+    ],
+    "profiles_108": [
+     0
+    ],
+    "backs": [
+     1
+    ],
+    "hinge_sets": [
+     0
+    ],
+    "glass_holders": [
+     0
+    ]
+   },
+   "adaptation_history_mm": {
+    "width_mm": 0.0,
+    "height_mm": 0.0,
+    "depth_mm": 10.0
+   },
+   "allowed_dimensions_mm": {
+    "width_mm": {
+     "min": 800.0,
+     "max": 800.0,
+     "observed_min": 800.0,
+     "observed_max": 800.0,
+     "adaptation_limit_mm": 0.0
+    },
+    "height_mm": {
+     "min": 820.0,
+     "max": 820.0,
+     "observed_min": 820.0,
+     "observed_max": 820.0,
+     "adaptation_limit_mm": 0.0
+    },
+    "depth_mm": {
+     "min": 550.0,
+     "max": 570.0,
+     "observed_min": 560.0,
+     "observed_max": 560.0,
+     "adaptation_limit_mm": 10.0
+    }
+   },
+   "allowed_operations": [
+    "resize_depth",
+    "change_material",
+    "change_finish"
+   ]
+  },
+  "lower_drawers": {
+   "type": "lower_drawers",
+   "constructions": [
+    "L3"
+   ],
+   "observed_dimensions_mm": {
+    "width_mm": [
+     600.0
+    ],
+    "height_mm": [
+     820.0
+    ],
+    "depth_mm": [
+     560.0
+    ]
+   },
+   "observed_features": {
+    "doors": [
+     0
+    ],
+    "drawers": [
+     4
+    ],
+    "drawer_box_panels": [
+     16
+    ],
+    "partitions": [
+     0
+    ],
+    "shelves": [
+     0
+    ],
+    "glass_shelves": [
+     0
+    ],
+    "glass_panels": [
+     0
+    ],
+    "profiles_108": [
+     0
+    ],
+    "backs": [
+     1
+    ],
+    "hinge_sets": [
+     0
+    ],
+    "glass_holders": [
+     0
+    ]
+   },
+   "adaptation_history_mm": {
+    "width_mm": 0.0,
+    "height_mm": 0.0,
+    "depth_mm": 10.0
+   },
+   "allowed_dimensions_mm": {
+    "width_mm": {
+     "min": 600.0,
+     "max": 600.0,
+     "observed_min": 600.0,
+     "observed_max": 600.0,
+     "adaptation_limit_mm": 0.0
+    },
+    "height_mm": {
+     "min": 820.0,
+     "max": 820.0,
+     "observed_min": 820.0,
+     "observed_max": 820.0,
+     "adaptation_limit_mm": 0.0
+    },
+    "depth_mm": {
+     "min": 550.0,
+     "max": 570.0,
+     "observed_min": 560.0,
+     "observed_max": 560.0,
+     "adaptation_limit_mm": 10.0
+    }
+   },
+   "allowed_operations": [
+    "resize_depth",
+    "change_material",
+    "change_finish"
+   ]
+  },
+  "lower_sink": {
+   "type": "lower_sink",
+   "constructions": [
+    "L4"
+   ],
+   "observed_dimensions_mm": {
+    "width_mm": [
+     1000.0
+    ],
+    "height_mm": [
+     820.0
+    ],
+    "depth_mm": [
+     560.0
+    ]
+   },
+   "observed_features": {
+    "doors": [
+     2
+    ],
+    "drawers": [
+     0
+    ],
+    "drawer_box_panels": [
+     0
+    ],
+    "partitions": [
+     0
+    ],
+    "shelves": [
+     0
+    ],
+    "glass_shelves": [
+     0
+    ],
+    "glass_panels": [
+     0
+    ],
+    "profiles_108": [
+     0
+    ],
+    "backs": [
+     0
+    ],
+    "hinge_sets": [
+     4
+    ],
+    "glass_holders": [
+     0
+    ]
+   },
+   "adaptation_history_mm": {
+    "width_mm": 200.0,
+    "height_mm": 0.0,
+    "depth_mm": 10.0
+   },
+   "allowed_dimensions_mm": {
+    "width_mm": {
+     "min": 800.0,
+     "max": 1200.0,
+     "observed_min": 1000.0,
+     "observed_max": 1000.0,
+     "adaptation_limit_mm": 200.0
+    },
+    "height_mm": {
+     "min": 820.0,
+     "max": 820.0,
+     "observed_min": 820.0,
+     "observed_max": 820.0,
+     "adaptation_limit_mm": 0.0
+    },
+    "depth_mm": {
+     "min": 550.0,
+     "max": 570.0,
+     "observed_min": 560.0,
+     "observed_max": 560.0,
+     "adaptation_limit_mm": 10.0
+    }
+   },
+   "allowed_operations": [
+    "resize_width",
+    "resize_depth",
+    "change_material",
+    "change_finish"
+   ]
+  },
+  "upper_glass": {
+   "type": "upper_glass",
+   "constructions": [
+    "U1",
+    "U2"
+   ],
+   "observed_dimensions_mm": {
+    "width_mm": [
+     700.0,
+     900.0
+    ],
+    "height_mm": [
+     720.0
+    ],
+    "depth_mm": [
+     350.0
+    ]
+   },
+   "observed_features": {
+    "doors": [
+     1
+    ],
+    "drawers": [
+     0
+    ],
+    "drawer_box_panels": [
+     0
+    ],
+    "partitions": [
+     0
+    ],
+    "shelves": [
+     0
+    ],
+    "glass_shelves": [
+     3
+    ],
+    "glass_panels": [
+     4
+    ],
+    "profiles_108": [
+     4
+    ],
+    "backs": [
+     1
+    ],
+    "hinge_sets": [
+     2
+    ],
+    "glass_holders": [
+     12
+    ]
+   },
+   "adaptation_history_mm": {
+    "width_mm": 0.0,
+    "height_mm": 0.0,
+    "depth_mm": 50.0
+   },
+   "allowed_dimensions_mm": {
+    "width_mm": {
+     "min": 700.0,
+     "max": 900.0,
+     "observed_min": 700.0,
+     "observed_max": 900.0,
+     "adaptation_limit_mm": 0.0
+    },
+    "height_mm": {
+     "min": 720.0,
+     "max": 720.0,
+     "observed_min": 720.0,
+     "observed_max": 720.0,
+     "adaptation_limit_mm": 0.0
+    },
+    "depth_mm": {
+     "min": 300.0,
+     "max": 400.0,
+     "observed_min": 350.0,
+     "observed_max": 350.0,
+     "adaptation_limit_mm": 50.0
+    }
+   },
+   "allowed_operations": [
+    "resize_depth",
+    "change_material",
+    "change_finish"
+   ]
+  },
+  "upper": {
+   "type": "upper",
+   "constructions": [
+    "U3"
+   ],
+   "observed_dimensions_mm": {
+    "width_mm": [
+     1100.0
+    ],
+    "height_mm": [
+     720.0
+    ],
+    "depth_mm": [
+     350.0
+    ]
+   },
+   "observed_features": {
+    "doors": [
+     3
+    ],
+    "drawers": [
+     0
+    ],
+    "drawer_box_panels": [
+     0
+    ],
+    "partitions": [
+     1
+    ],
+    "shelves": [
+     1
+    ],
+    "glass_shelves": [
+     0
+    ],
+    "glass_panels": [
+     0
+    ],
+    "profiles_108": [
+     0
+    ],
+    "backs": [
+     1
+    ],
+    "hinge_sets": [
+     6
+    ],
+    "glass_holders": [
+     0
+    ]
+   },
+   "adaptation_history_mm": {
+    "width_mm": 200.0,
+    "height_mm": 0.0,
+    "depth_mm": 50.0
+   },
+   "allowed_dimensions_mm": {
+    "width_mm": {
+     "min": 900.0,
+     "max": 1300.0,
+     "observed_min": 1100.0,
+     "observed_max": 1100.0,
+     "adaptation_limit_mm": 200.0
+    },
+    "height_mm": {
+     "min": 720.0,
+     "max": 720.0,
+     "observed_min": 720.0,
+     "observed_max": 720.0,
+     "adaptation_limit_mm": 0.0
+    },
+    "depth_mm": {
+     "min": 300.0,
+     "max": 400.0,
+     "observed_min": 350.0,
+     "observed_max": 350.0,
+     "adaptation_limit_mm": 50.0
+    }
+   },
+   "allowed_operations": [
+    "resize_width",
+    "resize_depth",
+    "change_material",
+    "change_finish"
+   ]
+  },
+  "tall_fridge": {
+   "type": "tall_fridge",
+   "constructions": [
+    "T1"
+   ],
+   "observed_dimensions_mm": {
+    "width_mm": [
+     700.0
+    ],
+    "height_mm": [
+     2470.0
+    ],
+    "depth_mm": [
+     600.0
+    ]
+   },
+   "observed_features": {
+    "doors": [
+     1
+    ],
+    "drawers": [
+     0
+    ],
+    "drawer_box_panels": [
+     0
+    ],
+    "partitions": [
+     0
+    ],
+    "shelves": [
+     5
+    ],
+    "glass_shelves": [
+     0
+    ],
+    "glass_panels": [
+     0
+    ],
+    "profiles_108": [
+     0
+    ],
+    "backs": [
+     1
+    ],
+    "hinge_sets": [
+     5
+    ],
+    "glass_holders": [
+     0
+    ]
+   },
+   "adaptation_history_mm": {
+    "width_mm": 0.0,
+    "height_mm": 70.0,
+    "depth_mm": 50.0
+   },
+   "allowed_dimensions_mm": {
+    "width_mm": {
+     "min": 700.0,
+     "max": 700.0,
+     "observed_min": 700.0,
+     "observed_max": 700.0,
+     "adaptation_limit_mm": 0.0
+    },
+    "height_mm": {
+     "min": 2400.0,
+     "max": 2540.0,
+     "observed_min": 2470.0,
+     "observed_max": 2470.0,
+     "adaptation_limit_mm": 70.0
+    },
+    "depth_mm": {
+     "min": 550.0,
+     "max": 650.0,
+     "observed_min": 600.0,
+     "observed_max": 600.0,
+     "adaptation_limit_mm": 50.0
+    }
+   },
+   "allowed_operations": [
+    "resize_height",
+    "resize_depth",
+    "change_material",
+    "change_finish"
+   ]
+  }
+ },
+ "note": "Каталог выводится из library.json. Диапазоны адаптации — наблюдённые размеры плюс история source_construction."
+}

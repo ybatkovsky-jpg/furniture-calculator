@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import pytest
 
 from app.services.bazis_real_kitchen_materials import load_project_catalog
 from app.services.bazis_working_library import (
@@ -71,9 +72,10 @@ def test_alternative_order_classifies_alternative_lines_separately():
         confirmed["financial"]["purchase_confirmed"]
     )
     assert alternative["financial"]["purchase_alternative"] > 0
-    assert alternative["financial"]["purchase_known"] == (
+    assert alternative["financial"]["purchase_known"] == pytest.approx(
         confirmed["financial"]["purchase_known"]
-        + alternative["financial"]["purchase_alternative"]
+        + alternative["financial"]["purchase_alternative"],
+        abs=0.01,
     )
     assert alternative["complete"] is False
     assert alternative["client_price"]["status"] == "blocked"

@@ -342,7 +342,9 @@ def _record(
     policy,
     at: str,
 ) -> dict:
-    spec = library_tree_to_spec(tree, module_id)
+    spec = library_tree_to_spec(
+        tree, module_id, project_name="REAL-KITCHEN-02"
+    )
     row = evaluate_library_spec(
         spec, catalog=catalog, policy=policy, tier_key="base",
         matches=library_price_matches(), job_id=f"working-library-{module_id}",
@@ -682,6 +684,7 @@ def main() -> int:
         )
         alternative_spec = library_tree_to_spec(
             raw["items"][module_id], module_id,
+            project_name="REAL-KITCHEN-02",
         )
         alternative = evaluate_library_spec(
             alternative_spec,
@@ -734,6 +737,7 @@ def main() -> int:
         config = combined_library_spec(
             module_trees, catalog, policy, tier_key=tier_key,
             job_id=f"working-library-order-all8-{tier_key}",
+            project_name="REAL-KITCHEN-02",
         )
         configurations[tier_key] = config
         (LIBRARY_DIR / f"ORDER_{tier_key.upper()}_2026-12-15.json").write_text(
@@ -750,6 +754,7 @@ def main() -> int:
                 + library_alternative_matches()
             ),
             job_id=f"working-library-order-all8-{tier_key}-alternative",
+            project_name="REAL-KITCHEN-02",
         )
         alternative_config["alternative"] = {
             "status": "alternative_reference_not_confirmed",

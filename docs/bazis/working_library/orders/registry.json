@@ -1,0 +1,95 @@
+{
+ "schema_version": 1,
+ "orders": {
+  "REAL-KITCHEN-02": {
+   "order_id": "REAL-KITCHEN-02",
+   "versions": [
+    4
+   ],
+   "snapshots": [
+    {
+     "order_id": "REAL-KITCHEN-02",
+     "order_version": 4,
+     "snapshot_id": "3cc2482f46dbfeaef9786b50735aa9cbd93dcef88318c2cfaff3527dd448c508",
+     "snapshot_short": "3cc2482f46db",
+     "snapshot_file": "ORDER_BASE_SNAPSHOT_3cc2482f46db.json",
+     "tier": "base",
+     "tier_name": "Стандарт",
+     "kind": "confirmed",
+     "complete": false,
+     "visualization_file": "ORDER_BASE_VISUAL_3cc2482f46db.svg",
+     "source_manifest": "ORDER_CONFIGURATIONS_2026-12-15.json"
+    },
+    {
+     "order_id": "REAL-KITCHEN-02",
+     "order_version": 4,
+     "snapshot_id": "722e140bf1b418f6e3b86a301cc15faee073a9e7ea13c0e629fa299c80ce9180",
+     "snapshot_short": "722e140bf1b4",
+     "snapshot_file": "ORDER_COMFORT_SNAPSHOT_722e140bf1b4.json",
+     "tier": "comfort",
+     "tier_name": "VIP",
+     "kind": "confirmed",
+     "complete": false,
+     "visualization_file": "ORDER_COMFORT_VISUAL_722e140bf1b4.svg",
+     "source_manifest": "ORDER_CONFIGURATIONS_2026-12-15.json"
+    },
+    {
+     "order_id": "REAL-KITCHEN-02",
+     "order_version": 4,
+     "snapshot_id": "d4a766c3fc57bea228dd0afa4b7235a12f4850c5e12f10a1b178273b77311c10",
+     "snapshot_short": "d4a766c3fc57",
+     "snapshot_file": "ORDER_STANDARD_SNAPSHOT_d4a766c3fc57.json",
+     "tier": "standard",
+     "tier_name": "Премиум",
+     "kind": "confirmed",
+     "complete": false,
+     "visualization_file": "ORDER_STANDARD_VISUAL_d4a766c3fc57.svg",
+     "source_manifest": "ORDER_CONFIGURATIONS_2026-12-15.json"
+    }
+   ],
+   "latest_version": 4
+  }
+ },
+ "snapshots": [
+  {
+   "order_id": "REAL-KITCHEN-02",
+   "order_version": 4,
+   "snapshot_id": "3cc2482f46dbfeaef9786b50735aa9cbd93dcef88318c2cfaff3527dd448c508",
+   "snapshot_short": "3cc2482f46db",
+   "snapshot_file": "ORDER_BASE_SNAPSHOT_3cc2482f46db.json",
+   "tier": "base",
+   "tier_name": "Стандарт",
+   "kind": "confirmed",
+   "complete": false,
+   "visualization_file": "ORDER_BASE_VISUAL_3cc2482f46db.svg",
+   "source_manifest": "ORDER_CONFIGURATIONS_2026-12-15.json"
+  },
+  {
+   "order_id": "REAL-KITCHEN-02",
+   "order_version": 4,
+   "snapshot_id": "722e140bf1b418f6e3b86a301cc15faee073a9e7ea13c0e629fa299c80ce9180",
+   "snapshot_short": "722e140bf1b4",
+   "snapshot_file": "ORDER_COMFORT_SNAPSHOT_722e140bf1b4.json",
+   "tier": "comfort",
+   "tier_name": "VIP",
+   "kind": "confirmed",
+   "complete": false,
+   "visualization_file": "ORDER_COMFORT_VISUAL_722e140bf1b4.svg",
+   "source_manifest": "ORDER_CONFIGURATIONS_2026-12-15.json"
+  },
+  {
+   "order_id": "REAL-KITCHEN-02",
+   "order_version": 4,
+   "snapshot_id": "d4a766c3fc57bea228dd0afa4b7235a12f4850c5e12f10a1b178273b77311c10",
+   "snapshot_short": "d4a766c3fc57",
+   "snapshot_file": "ORDER_STANDARD_SNAPSHOT_d4a766c3fc57.json",
+   "tier": "standard",
+   "tier_name": "Премиум",
+   "kind": "confirmed",
+   "complete": false,
+   "visualization_file": "ORDER_STANDARD_VISUAL_d4a766c3fc57.svg",
+   "source_manifest": "ORDER_CONFIGURATIONS_2026-12-15.json"
+  }
+ ],
+ "note": "Снимки обнаружены по ORDER_CONFIGURATIONS_*.json; каждый снимок привязан к order_id и snapshot_id."
+}

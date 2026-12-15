@@ -22,6 +22,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from time import monotonic
 from typing import Any
+from urllib.parse import quote
 
 from fastapi import Body, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
@@ -38,8 +39,12 @@ from app.domain.module_schema import (
 )
 from app.domain.recognition_validation import validate_modules
 from app.services.bazis_order_acceptance import (
+    acceptance_files,
     acceptance_payload,
-    order_visual_path,
+)
+from app.services.bazis_order_registry import (
+    load_registry,
+    resolve_snapshot,
 )
 from app.services.bazis_working_library_db import (
     approve_library_version,
@@ -661,60 +666,123 @@ async def working_library_list() -> JSONResponse:
 
 
 WORKING_LIBRARY_DIR = Path("docs") / "bazis" / "working_library"
-ACCEPTANCE_ASSETS = {
-    "preview": (
-        WORKING_LIBRARY_DIR / "kitchen_v4" / "REAL_KITCHEN_02_v4_preview.png",
-        "image/png",
-        "REAL_KITCHEN_02_v4_preview.png",
-    ),
-    "b3d": (
-        WORKING_LIBRARY_DIR / "kitchen_v4" / "REAL_KITCHEN_02_v4.b3d",
-        "application/octet-stream",
-        "REAL_KITCHEN_02_v4.b3d",
-    ),
-    "blend": (
-        WORKING_LIBRARY_DIR / "kitchen_v4" / "REAL_KITCHEN_02_v4.blend",
-        "application/octet-stream",
-        "REAL_KITCHEN_02_v4.blend",
-    ),
-    "u3-pdf": (
-        WORKING_LIBRARY_DIR / "U3_PARTITION_ACCEPTANCE_2026-12-15.pdf",
-        "application/pdf",
-        "U3_PARTITION_ACCEPTANCE_2026-12-15.pdf",
-    ),
+ACCEPTANCE_MEDIA = {
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".pdf": "application/pdf",
+    ".b3d": "application/octet-stream",
+    ".blend": "application/octet-stream",
+    ".json": "application/json",
 }
 
 
-@app.get("/api/working-library/acceptance")
-async def working_library_acceptance(tier: str = "base") -> JSONResponse:
-    """Итоговая приёмка заказа: геометрия, раскрой, закупка и блокеры."""
+def _acceptance_entry(
+    order_id: str | None,
+    snapshot_id: str | None,
+    tier: str | None,
+) -> dict[str, Any]:
     try:
-        return JSONResponse(acceptance_payload(tier))
+        return resolve_snapshot(
+            load_registry(),
+            order_id=order_id,
+            snapshot_id=snapshot_id,
+            tier=tier,
+        )
+    except KeyError as exc:
+        raise HTTPException(
+            404, "Заказ или версия расчётного снимка не найдены"
+        ) from exc
+
+
+def _acceptance_file(
+    entry: dict[str, Any], name: str
+) -> FileResponse:
+    files = acceptance_files(entry)
+    path = files.get(name)
+    if path is None or not path.is_file():
+        raise HTTPException(404, "Файл приёмки не найден")
+    return FileResponse(
+        path,
+        media_type=ACCEPTANCE_MEDIA.get(
+            path.suffix.lower(), "application/octet-stream"
+        ),
+        filename=path.name,
+    )
+
+
+def _acceptance_payload_from_entry(
+    order_id: str | None,
+    snapshot_id: str | None,
+    tier: str | None,
+) -> dict[str, Any]:
+    entry = _acceptance_entry(order_id, snapshot_id, tier)
+    try:
+        return acceptance_payload(
+            order_id=str(entry["order_id"]),
+            snapshot_id=str(entry["snapshot_id"]),
+        )
     except FileNotFoundError as exc:
         raise HTTPException(404, "Артефакты приёмки ещё не собраны") from exc
 
 
+@app.get("/api/orders/{order_id}/snapshots")
+async def order_snapshots(order_id: str) -> JSONResponse:
+    registry = load_registry()
+    order = (registry.get("orders") or {}).get(order_id)
+    if not order:
+        raise HTTPException(404, "Заказ не найден")
+    return JSONResponse(order)
+
+
+@app.get("/api/orders/{order_id}/snapshots/{snapshot_id}/acceptance")
+async def order_snapshot_acceptance(
+    order_id: str, snapshot_id: str
+) -> JSONResponse:
+    return JSONResponse(
+        _acceptance_payload_from_entry(order_id, snapshot_id, None)
+    )
+
+
+@app.get(
+    "/api/orders/{order_id}/snapshots/{snapshot_id}/acceptance/asset/{name}"
+)
+async def order_snapshot_acceptance_asset(
+    order_id: str, snapshot_id: str, name: str
+) -> FileResponse:
+    entry = _acceptance_entry(order_id, snapshot_id, None)
+    return _acceptance_file(entry, name)
+
+
+@app.get("/api/orders/{order_id}/snapshots/{snapshot_id}/acceptance/visual")
+async def order_snapshot_acceptance_visual(
+    order_id: str, snapshot_id: str
+) -> FileResponse:
+    entry = _acceptance_entry(order_id, snapshot_id, None)
+    return _acceptance_file(entry, "order_svg")
+
+
+@app.get("/api/working-library/acceptance")
+async def working_library_acceptance(
+    order_id: str | None = None,
+    snapshot_id: str | None = None,
+    tier: str | None = "base",
+) -> JSONResponse:
+    """Совместимый вход: без явного снимка берётся первый заказ/ступень."""
+    return JSONResponse(
+        _acceptance_payload_from_entry(order_id, snapshot_id, tier)
+    )
+
+
 @app.get("/api/working-library/acceptance/visual/{tier}")
 async def working_library_acceptance_visual(tier: str) -> FileResponse:
-    if tier not in {"base", "standard", "comfort"}:
-        raise HTTPException(404, "Комплектация не найдена")
-    path = order_visual_path(tier)
-    if path is None:
-        raise HTTPException(404, "Визуализация заказа не найдена")
-    return FileResponse(
-        path, media_type="image/svg+xml", filename=path.name
-    )
+    entry = _acceptance_entry(None, None, tier)
+    return _acceptance_file(entry, "order_svg")
 
 
 @app.get("/api/working-library/acceptance/asset/{name}")
 async def working_library_acceptance_asset(name: str) -> FileResponse:
-    asset = ACCEPTANCE_ASSETS.get(name)
-    if asset is None:
-        raise HTTPException(404, "Файл приёмки не найден")
-    path, media_type, filename = asset
-    if not path.is_file():
-        raise HTTPException(404, "Файл приёмки не найден")
-    return FileResponse(path, media_type=media_type, filename=filename)
+    entry = _acceptance_entry(None, None, "base")
+    return _acceptance_file(entry, name)
 
 
 _ACCEPTANCE_CSS = """
@@ -761,21 +829,26 @@ def _acceptance_page_html(data: dict[str, Any]) -> str:
             return "—"
         return f"{float(value):,.2f}".replace(",", " ")
 
-    tier = str(data.get("tier") or "base")
+    order_id = str(data.get("order_id") or data.get("project") or "")
+    snapshot_id = str(data.get("snapshot_id") or "")
+    assets = set(data.get("geometry", {}).get("available_assets") or [])
+    base_asset = (
+        f"/api/orders/{quote(order_id, safe='')}/snapshots/"
+        f"{quote(snapshot_id, safe='')}/acceptance/asset/"
+    )
     geo = data.get("geometry") or {}
     detailing = data.get("detailing") or {}
     cutting = data.get("cutting") or {}
     procurement = data.get("procurement") or {}
-    alternative_scenario = data.get("alternative_scenario") or {}
     cost = data.get("cost") or {}
     profit = data.get("profit") or {}
-    visual = data.get("visualization") or {}
     issues = data.get("blocking_issues") or []
     tiers = "".join(
-        f'<a class="{"active" if item["tier"] == tier else ""}" '
-        f'href="/working-library/acceptance?tier={e(item["tier"])}">'
-        f'{e(item["name"])}</a>'
-        for item in data.get("tiers") or []
+        f'<a class="{"active" if item.get("snapshot_id") == snapshot_id else ""}" '
+        f'href="/orders/{quote(order_id, safe="")}/snapshots/'
+        f'{quote(str(item.get("snapshot_id") or ""), safe="")}/acceptance">'
+        f'{e(str(item.get("tier_name") or item.get("tier") or ""))}</a>'
+        for item in data.get("order_snapshots") or []
     )
     module_rows = "".join(
         f"<tr><td>{e(str(item.get('name')))}</td>"
@@ -844,17 +917,29 @@ def _acceptance_page_html(data: dict[str, Any]) -> str:
         for key, value in (cost.get("components") or {}).items()
     )
     visual_svg = ""
-    if visual.get("order_svg"):
+    if "order_svg" in assets:
         visual_svg = (
             f'<figure><figcaption>Визуализация заказа '
             f'{e(str(data.get("tier_name")))} (SVG)</figcaption>'
-            f'<img src="{e(str(visual["order_svg"]))}" alt="Заказ"></figure>'
+            f'<img src="{e(base_asset + "order_svg")}" alt="Заказ"></figure>'
         )
+    file_links = []
+    for asset_name, label in (
+        ("b3d", "B3D"),
+        ("blend", "Blender"),
+        ("snapshot", "JSON снимка"),
+    ):
+        if asset_name in assets:
+            file_links.append(
+                f'<a href="{e(base_asset + asset_name)}">{label}</a>'
+            )
+    file_links_html = " · ".join(file_links) or "Файлов для скачивания нет."
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
-<title>Итоговая приёмка REAL-KITCHEN-02</title><style>{_ACCEPTANCE_CSS}</style>
+<title>Итоговая приёмка {e(order_id)}</title><style>{_ACCEPTANCE_CSS}</style>
 </head><body>
-<h1>Итоговая приёмка заказа REAL-KITCHEN-02</h1>
-<div class="muted">Версия 4 · комплектация {e(str(data.get("tier_name")))} ·
+<h1>Итоговая приёмка заказа {e(order_id)}</h1>
+<div class="muted">Версия {e(str(data.get("order_version")))} · снимок
+{e(snapshot_id[:12])} · комплектация {e(str(data.get("tier_name")))} ·
 production_verified=false · статус {e(str(data.get("status")))}</div>
 <div class="tiers">{tiers}</div>
 <div class="banner"><b>Заказ не подтверждён.</b> Открытых блокирующих
@@ -867,9 +952,7 @@ production_verified=false · статус {e(str(data.get("status")))}</div>
 <div class="kpi">Модулей<b>{len(geo.get("modules") or [])}</b></div>
 <div class="kpi">B3D SHA-256<b class="muted">{e(str((geo.get("b3d") or {}).get("sha256")))}</b></div>
 </div>
-<p><a href="/api/working-library/acceptance/asset/b3d">Скачать единый B3D</a> ·
-<a href="/api/working-library/acceptance/asset/blend">Скачать Blender</a> ·
-<a href="/api/working-library/acceptance/asset/u3-pdf">Чертёж U3 PDF</a></p>
+<p>{file_links_html}</p>
 <table><thead><tr><th>Модуль</th><th>Панелей</th><th>Min</th><th>Max</th></tr></thead>
 <tbody>{module_rows}</tbody></table>
 <details><summary>Фактические координаты модулей</summary>
@@ -903,11 +986,7 @@ production_verified=false · статус {e(str(data.get("status")))}</div>
 </div>
 <p class="muted">Строк закупки: {e(str(procurement.get("lines_total")))}.
 Альтернативные строки не входят в подтверждённую сумму.</p>
-<p class="muted">Альтернативный сценарий (не подтверждён): известно
-{money(alternative_scenario.get("purchase_known"))} ₽, из них
-альтернативные {money(alternative_scenario.get("purchase_alternative"))} ₽;
-подтверждено {money(alternative_scenario.get("purchase_confirmed"))} ₽.
-Complete={e(str(alternative_scenario.get("complete")))}.</p>
+<p class="muted">Тип снимка: {e(str(data.get("snapshot_kind")))}.</p>
 <details open><summary>Строки закупки</summary>
 <div class="scroll"><table><thead><tr><th>Артикул</th><th>Источник</th>
 <th>Позиция прайса</th><th>Кол-во</th><th>Сумма, ₽</th><th>Класс</th></tr></thead>
@@ -938,27 +1017,36 @@ Complete={e(str(alternative_scenario.get("complete")))}.</p>
 </div></div>
 
 <div class="card" id="visualization"><h2>Визуализация</h2>
-<figure><figcaption>Фактическая сборка восьми модулей (Blender preview)
-</figcaption><img src="{e(str(visual.get("preview")))}" alt="Кухня"></figure>
+{f'<figure><figcaption>Фактическая сборка (Blender preview)</figcaption><img src="{e(base_asset + "preview")}" alt="Заказ"></figure>' if "preview" in assets else ""}
 {visual_svg}
-<p class="muted">Файлы: <a href="{e(str(visual.get("b3d")))}">B3D</a> ·
-<a href="{e(str(visual.get("blend")))}">Blender</a> ·
-<a href="{e(str(visual.get("u3_pdf")))}">чертёж U3</a>.</p></div>
+<p class="muted">Файлы: {file_links_html}</p></div>
 
 <div class="card" id="blocking"><h2>Блокирующие замечания</h2>
 {issue_rows or "<p>Блокирующих замечаний нет.</p>"}</div>
-<p class="muted">Данные — ORDER_{e(tier.upper())}_2026-12-15.json,
-манифест сборки кухни и рабочая библиотека. Рабочая БД и финансовая
-политика не изменялись.</p>
+<p class="muted">Данные — {e(str(data.get("snapshot_file")))},
+манифест фактической сборки и рабочая библиотека. Рабочая БД и
+финансовая политика не изменялись.</p>
 </body></html>"""
 
 
+@app.get(
+    "/orders/{order_id}/snapshots/{snapshot_id}/acceptance",
+    response_class=HTMLResponse,
+)
+async def order_snapshot_acceptance_page(
+    order_id: str, snapshot_id: str
+) -> HTMLResponse:
+    payload = _acceptance_payload_from_entry(order_id, snapshot_id, None)
+    return HTMLResponse(_acceptance_page_html(payload))
+
+
 @app.get("/working-library/acceptance", response_class=HTMLResponse)
-async def working_library_acceptance_page(tier: str = "base") -> HTMLResponse:
-    try:
-        payload = acceptance_payload(tier)
-    except FileNotFoundError as exc:
-        raise HTTPException(404, "Артефакты приёмки ещё не собраны") from exc
+async def working_library_acceptance_page(
+    order_id: str | None = None,
+    snapshot_id: str | None = None,
+    tier: str | None = "base",
+) -> HTMLResponse:
+    payload = _acceptance_payload_from_entry(order_id, snapshot_id, tier)
     return HTMLResponse(_acceptance_page_html(payload))
 
 

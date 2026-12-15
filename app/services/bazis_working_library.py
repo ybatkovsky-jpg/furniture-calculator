@@ -1,4 +1,4 @@
-"""Адаптер рабочей библиотеки REAL-KITCHEN-02 к действующему прайсу.
+"""Адаптер рабочей библиотеки конструкций к действующему прайсу.
 
 Геометрия и состав берутся из повторно загруженного B3D. Цены и количества
 считает существующий конвейер: PriceMatch → ``bazis_procurement`` →
@@ -136,88 +136,47 @@ PROFILE_SOURCES = {
     "MODUS профиль-ручка KB93 врезной, без подсветки\rKB93": "KB93",
     "Профиль 108 стеклодержатель\rPPG108G": "PPG108G",
 }
-HARDWARE_RULES: dict[str, dict[str, tuple[str, str, str]]] = {
-    "L1": {
-        "Петля накладная, чашка петли": ("Петля накладная\rPS0", "шт", "b3d_hinge_cup"),
-        "Ручка-скоба 96мм RS/96": ("Ручка-скоба 96мм\rRS/96", "шт", "b3d_handle"),
-        "Ножка пластик Н100 с клипсой NPH100K": ("Ножка пластик Н100 с клипсой\rNPH100K", "шт", "b3d_leg"),
-        "Ножка пластик Н100 NPH100": ("Ножка пластик Н100\rNPH100", "шт", "b3d_leg"),
-        "Евровинт 7х50 EK-7x50": ("Евровинт 7х50\rEK-7x50", "шт", "b3d_euro_screw"),
-        "Фиксатор задней стенки FZS": ("Фиксатор задней стенки\rFZS", "шт", "b3d_back_clip"),
-        "Шуруп 4х25 S-4x25": ("Шуруп 4х25\rS-4x25", "шт", "b3d_screw"),
-        "Гвоздь 2х20 Gv-2x20": ("Гвоздь 2х20\rGv-2x20", "шт", "b3d_nail"),
-        "Полкодержатель ЛДСП PL-D5x9": ("Полкодержатель ЛДСП\rPL-D5x9", "шт", "b3d_shelf_holder"),
-        "Демпфер силиконовый DS": ("Демпфер силиконовый\rDS", "шт", "b3d_damper"),
-    },
-    "U1": {
-        "Петля накладная, чашка петли": ("Петля накладная\rPS0", "шт", "b3d_hinge_cup"),
-        "Навес регулируемый лв NRL": ("Навес регулируемый лв\rNRL", "шт", "b3d_wall_hanger"),
-        "Навес регулируемый пр NRR": ("Навес регулируемый пр\rNRR", "шт", "b3d_wall_hanger"),
-        "Евровинт 7х50 EK-7x50": ("Евровинт 7х50\rEK-7x50", "шт", "b3d_euro_screw"),
-        "Фиксатор задней стенки FZS": ("Фиксатор задней стенки\rFZS", "шт", "b3d_back_clip"),
-        "Полкодержатель стекло PG-D5x9": ("Полкодержатель стекло\rPG-D5x9", "шт", "b3d_glass_holder"),
-        "Демпфер силиконовый DS": ("Демпфер силиконовый\rDS", "шт", "b3d_damper"),
-    },
-    "L2": {
-        "Ножка пластик Н100 с клипсой NPH100K": ("Ножка пластик Н100 с клипсой\rNPH100K", "шт", "b3d_leg"),
-        "Ножка пластик Н100 NPH100": ("Ножка пластик Н100\rNPH100", "шт", "b3d_leg"),
-        "Евровинт 7х50 EK-7x50": ("Евровинт 7х50\rEK-7x50", "шт", "b3d_euro_screw"),
-        "Фиксатор задней стенки FZS": ("Фиксатор задней стенки\rFZS", "шт", "b3d_back_clip"),
-        "Шуруп 4х25 S-4x25": ("Шуруп 4х25\rS-4x25", "шт", "b3d_screw"),
-        "Гвоздь 2х20 Gv-2x20": ("Гвоздь 2х20\rGv-2x20", "шт", "b3d_nail"),
-        "Полкодержатель ЛДСП PL-D5x9": ("Полкодержатель ЛДСП\rPL-D5x9", "шт", "b3d_shelf_holder"),
-        "Демпфер силиконовый DS": ("Демпфер силиконовый\rDS", "шт", "b3d_damper"),
-        "Ручка-скоба 96мм RS/96": ("Ручка-скоба 96мм\rRS/96", "шт", "b3d_handle"),
-    },
-    "L3": {
-        "Ножка пластик Н100 с клипсой NPH100K": ("Ножка пластик Н100 с клипсой\rNPH100K", "шт", "b3d_leg"),
-        "Ножка пластик Н100 NPH100": ("Ножка пластик Н100\rNPH100", "шт", "b3d_leg"),
-        "Евровинт 7х50 EK-7x50": ("Евровинт 7х50\rEK-7x50", "шт", "b3d_euro_screw"),
-        "Фиксатор задней стенки FZS": ("Фиксатор задней стенки\rFZS", "шт", "b3d_back_clip"),
-        "Шуруп 4х25 S-4x25": ("Шуруп 4х25\rS-4x25", "шт", "b3d_screw"),
-        "Гвоздь 2х20 Gv-2x20": ("Гвоздь 2х20\rGv-2x20", "шт", "b3d_nail"),
-        "Демпфер силиконовый DS": ("Демпфер силиконовый\rDS", "шт", "b3d_damper"),
-        "Ручка-скоба 96мм RS/96": ("Ручка-скоба 96мм\rRS/96", "шт", "b3d_handle"),
-    },
-    "L4": {
-        "Ножка пластик Н100 с клипсой NPH100K": ("Ножка пластик Н100 с клипсой\rNPH100K", "шт", "b3d_leg"),
-        "Ножка пластик Н100 NPH100": ("Ножка пластик Н100\rNPH100", "шт", "b3d_leg"),
-        "Евровинт 7х50 EK-7x50": ("Евровинт 7х50\rEK-7x50", "шт", "b3d_euro_screw"),
-        "Демпфер силиконовый DS": ("Демпфер силиконовый\rDS", "шт", "b3d_damper"),
-        "Ручка-скоба 96мм RS/96": ("Ручка-скоба 96мм\rRS/96", "шт", "b3d_handle"),
-        "Петля накладная, чашка петли": ("Петля накладная\rPS0", "шт", "b3d_hinge_cup"),
-        "Уголок UCZMF": ("Уголок\rUCZMF", "шт", "b3d_angle"),
-    },
-    "U2": {
-        "Петля накладная, чашка петли": ("Петля накладная\rPS0", "шт", "b3d_hinge_cup"),
-        "Навес регулируемый лв NRL": ("Навес регулируемый лв\rNRL", "шт", "b3d_wall_hanger"),
-        "Навес регулируемый пр NRR": ("Навес регулируемый пр\rNRR", "шт", "b3d_wall_hanger"),
-        "Евровинт 7х50 EK-7x50": ("Евровинт 7х50\rEK-7x50", "шт", "b3d_euro_screw"),
-        "Фиксатор задней стенки FZS": ("Фиксатор задней стенки\rFZS", "шт", "b3d_back_clip"),
-        "Полкодержатель стекло PG-D5x9": ("Полкодержатель стекло\rPG-D5x9", "шт", "b3d_glass_holder"),
-        "Демпфер силиконовый DS": ("Демпфер силиконовый\rDS", "шт", "b3d_damper"),
-        "Ручка-скоба 96мм RS/96": ("Ручка-скоба 96мм\rRS/96", "шт", "b3d_handle"),
-    },
-    "U3": {
-        "Петля накладная, чашка петли": ("Петля накладная\rPS0", "шт", "b3d_hinge_cup"),
-        "Навес регулируемый лв NRL": ("Навес регулируемый лв\rNRL", "шт", "b3d_wall_hanger"),
-        "Навес регулируемый пр NRR": ("Навес регулируемый пр\rNRR", "шт", "b3d_wall_hanger"),
-        "Евровинт 7х50 EK-7x50": ("Евровинт 7х50\rEK-7x50", "шт", "b3d_euro_screw"),
-        "Фиксатор задней стенки FZS": ("Фиксатор задней стенки\rFZS", "шт", "b3d_back_clip"),
-        "Полкодержатель ЛДСП PL-D5x9": ("Полкодержатель ЛДСП\rPL-D5x9", "шт", "b3d_shelf_holder"),
-        "Демпфер силиконовый DS": ("Демпфер силиконовый\rDS", "шт", "b3d_damper"),
-        "Ручка-скоба 96мм RS/96": ("Ручка-скоба 96мм\rRS/96", "шт", "b3d_handle"),
-    },
-    "T1": {
-        "Петля накладная, чашка петли": ("Петля накладная\rPS0", "шт", "b3d_hinge_cup"),
-        "Евровинт 7х50 EK-7x50": ("Евровинт 7х50\rEK-7x50", "шт", "b3d_euro_screw"),
-        "Фиксатор задней стенки FZS": ("Фиксатор задней стенки\rFZS", "шт", "b3d_back_clip"),
-        "Полкодержатель ЛДСП PL-D5x9": ("Полкодержатель ЛДСП\rPL-D5x9", "шт", "b3d_shelf_holder"),
-        "Демпфер силиконовый DS": ("Демпфер силиконовый\rDS", "шт", "b3d_damper"),
-        "Ручка-скоба 96мм RS/96": ("Ручка-скоба 96мм\rRS/96", "шт", "b3d_handle"),
-        "Ножка пластик Н100 с клипсой NPH100K": ("Ножка пластик Н100 с клипсой\rNPH100K", "шт", "b3d_leg"),
-        "Ножка пластик Н100 NPH100": ("Ножка пластик Н100\rNPH100", "шт", "b3d_leg"),
-    },
+HARDWARE_LEAF_RULES: dict[str, tuple[str, str, str]] = {
+    "Петля накладная, чашка петли": (
+        "Петля накладная\rPS0", "шт", "b3d_hinge_cup"
+    ),
+    "Ручка-скоба 96мм RS/96": (
+        "Ручка-скоба 96мм\rRS/96", "шт", "b3d_handle"
+    ),
+    "Ножка пластик Н100 с клипсой NPH100K": (
+        "Ножка пластик Н100 с клипсой\rNPH100K", "шт", "b3d_leg"
+    ),
+    "Ножка пластик Н100 NPH100": (
+        "Ножка пластик Н100\rNPH100", "шт", "b3d_leg"
+    ),
+    "Евровинт 7х50 EK-7x50": (
+        "Евровинт 7х50\rEK-7x50", "шт", "b3d_euro_screw"
+    ),
+    "Фиксатор задней стенки FZS": (
+        "Фиксатор задней стенки\rFZS", "шт", "b3d_back_clip"
+    ),
+    "Шуруп 4х25 S-4x25": (
+        "Шуруп 4х25\rS-4x25", "шт", "b3d_screw"
+    ),
+    "Гвоздь 2х20 Gv-2x20": (
+        "Гвоздь 2х20\rGv-2x20", "шт", "b3d_nail"
+    ),
+    "Полкодержатель ЛДСП PL-D5x9": (
+        "Полкодержатель ЛДСП\rPL-D5x9", "шт", "b3d_shelf_holder"
+    ),
+    "Демпфер силиконовый DS": (
+        "Демпфер силиконовый\rDS", "шт", "b3d_damper"
+    ),
+    "Навес регулируемый лв NRL": (
+        "Навес регулируемый лв\rNRL", "шт", "b3d_wall_hanger"
+    ),
+    "Навес регулируемый пр NRR": (
+        "Навес регулируемый пр\rNRR", "шт", "b3d_wall_hanger"
+    ),
+    "Полкодержатель стекло PG-D5x9": (
+        "Полкодержатель стекло\rPG-D5x9", "шт", "b3d_glass_holder"
+    ),
+    "Уголок UCZMF": ("Уголок\rUCZMF", "шт", "b3d_angle"),
 }
 IGNORED_HARDWARE = {
     "Линия стыка", "Габаритная рамка", "3x2", "5", "5x34", "8",
@@ -403,7 +362,7 @@ def library_alternative_matches() -> list[dict]:
             "source_name": row["source_name"], "source_category": "hardware",
             "source_unit": row["unit"], "price_item_id": row["id"],
             "grade": "confirmed",
-            "confirmed_by": "alternative_evidence:REAL-KITCHEN-02",
+            "confirmed_by": "alternative_evidence:library",
             "note": row["evidence"], "spec_basis": "alternative_material",
             "match_kind": "alternative",
         }
@@ -466,7 +425,7 @@ def library_price_matches(tier_key: str = "base") -> list[dict]:
             })
         matches.append({
             **row, "grade": "confirmed",
-            "confirmed_by": "commercial_price:REAL-KITCHEN-02",
+            "confirmed_by": "commercial_price:library",
             "spec_basis": (
                 "alternative_substitution"
                 if "замена" in row["note"]
@@ -506,9 +465,7 @@ def _hardware_rows(
 ) -> list[dict]:
     counts = Counter(_norm(item.get("name")) for item in leaves)
     rows = []
-    for leaf_name, (source_name, unit, basis) in HARDWARE_RULES.get(
-        module_id, {}
-    ).items():
+    for leaf_name, (source_name, unit, basis) in HARDWARE_LEAF_RULES.items():
         quantity = counts.get(leaf_name, 0)
         if not quantity:
             continue
@@ -528,7 +485,13 @@ def _hardware_rows(
     return rows
 
 
-def library_tree_to_spec(tree: dict, module_id: str) -> BazisSpec:
+def library_tree_to_spec(
+    tree: dict,
+    module_id: str,
+    *,
+    project_name: str = "library",
+    construction_id: str | None = None,
+) -> BazisSpec:
     """Преобразовать фактическое дерево B3D в существующий BazisSpec."""
     panels = []
     extra_materials = []
@@ -601,25 +564,46 @@ def library_tree_to_spec(tree: dict, module_id: str) -> BazisSpec:
             "cad_source": module_id,
         })
     extra_materials.extend(_hardware_rows(module_id, tree.get("leaves") or []))
-    if module_id == "L3":
+    side_panels = [
+        panel for panel in (tree.get("panels") or [])
+        if "короб ящика" in str(panel.get("name") or "").casefold()
+        and "боковина" in str(panel.get("name") or "").casefold()
+    ]
+    drawer_boxes = len(side_panels) // 2
+    leaf_names = [
+        _norm(item.get("name")).casefold()
+        for item in (tree.get("leaves") or [])
+    ]
+    has_purchased_system = any(
+        any(token in name for token in (
+            "tandem", "tandembox", "legrabox", "movento",
+        ))
+        and "отверстие" not in name
+        and "креп" not in name
+        for name in leaf_names
+    )
+    if drawer_boxes and not has_purchased_system:
         extra_materials.append({
             "name": "Направляющие скрытого монтажа Tandem доводчик 500",
             "code": "TANDEM500",
-            "quantity": 4,
+            "quantity": drawer_boxes,
             "unit": "шт",
             "price": None,
             "object_count": 0,
             "purchase_verified": True,
             "quantity_verified": True,
             "quantity_status": "verified",
-            "quantity_basis": "four_drawer_boxes_one_tandem_set_each",
-            "cad_source": "L3",
-            "note": "Расчётное количество: 4 короба × 1 комплект Tandem 500; "
-                    "фрезеровка/сверловка под направляющие не смоделирована.",
+            "quantity_basis": "drawer_box_count_one_tandem_set_each",
+            "cad_source": module_id,
+            "note": (
+                f"Расчётное количество: {drawer_boxes} короб(ов) × "
+                "1 комплект Tandem 500. Отверстия и зазоры проверяются "
+                "по фактической геометрии B3D."
+            ),
         })
     product = {
-        "name": f"{module_id} — библиотечная конструкция",
-        "article": module_id,
+        "name": f"{project_name} {module_id} — библиотечная конструкция",
+        "article": construction_id or module_id,
         "position": None,
         "quantity": 1,
         "panels": panels,
@@ -630,8 +614,8 @@ def library_tree_to_spec(tree: dict, module_id: str) -> BazisSpec:
     }
     return BazisSpec(
         project={
-            "name": f"REAL-KITCHEN-02 {module_id}",
-            "number": f"REAL-KITCHEN-02:{module_id}",
+            "name": f"{project_name} {module_id}",
+            "number": f"{project_name}:{module_id}",
             "version": "working-library-v1",
             "source_format": "bazis_b3d_tree",
         },
@@ -672,16 +656,20 @@ def combined_library_spec(
     tier_key: str = "base",
     job_id: str = "working-library-order",
     matches: list[dict] | None = None,
+    project_name: str = "library",
+    project_number: str | None = None,
 ) -> dict:
     """Единая спецификация заказа из всех модулей: общий раскрой и счёт."""
     products = []
     for module_id, tree in trees.items():
-        spec = library_tree_to_spec(tree, module_id)
+        spec = library_tree_to_spec(
+            tree, module_id, project_name=project_name
+        )
         products.extend(deepcopy(spec.products))
     combined = BazisSpec(
         project={
-            "name": "REAL-KITCHEN-02 — рабочая библиотека",
-            "number": "REAL-KITCHEN-02:LIBRARY",
+            "name": f"{project_name} — рабочая библиотека",
+            "number": project_number or f"{project_name}:LIBRARY",
             "version": "working-library-v1",
             "source_format": "bazis_b3d_tree",
         },

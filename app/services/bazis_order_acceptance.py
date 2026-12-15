@@ -1,7 +1,8 @@
-"""Сводка итоговой приёмки заказа REAL-KITCHEN-02 для Web-интерфейса.
+"""Сводка итоговой приёмки по конкретному заказу и версии снимка.
 
-Только читает уже посчитанные артефакты (ORDER_*, манифест сборки,
-рабочую библиотеку). Новых цен и коэффициентов здесь нет.
+Новых цен и коэффициентов здесь нет: сервис читает выбранный
+``ORDER_*_SNAPSHOT_*.json``, манифест фактической сборки B3D и
+опубликованную библиотеку. Заказ и версия снимка задаются явно.
 """
 
 from __future__ import annotations
@@ -10,63 +11,79 @@ import json
 from pathlib import Path
 from typing import Any
 
-from app.services.bazis_working_library import (
-    LIBRARY_DIR,
-    load_library,
+from app.services.bazis_order_registry import (
+    find_geometry_manifest,
+    load_registry,
+    resolve_snapshot,
+    snapshot_path,
 )
-
-TIERS = ("base", "standard", "comfort")
-TIER_LABELS = {
-    "base": "Стандарт",
-    "standard": "Премиум",
-    "comfort": "VIP",
-}
+from app.services.bazis_working_library import LIBRARY_DIR, load_library
 
 
 def _load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _order_configurations() -> dict[str, dict]:
-    path = LIBRARY_DIR / "ORDER_CONFIGURATIONS_2026-12-15.json"
-    if not path.is_file():
-        return {}
-    data = _load(path)
-    return {
-        str(item.get("tier")): item
-        for item in data.get("configurations") or []
+def _relative(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(LIBRARY_DIR.resolve()))
+    except ValueError:
+        return str(path)
+
+
+def acceptance_files(entry: dict[str, Any]) -> dict[str, Path]:
+    """Файлы, доступные для скачивания у выбранного снимка."""
+    files: dict[str, Path] = {
+        "snapshot": snapshot_path(entry),
     }
-
-
-def order_visual_path(tier: str) -> Path | None:
-    config = _order_configurations().get(tier) or {}
-    name = config.get("visualization_file")
-    if not name:
-        return None
-    path = LIBRARY_DIR / str(name)
-    return path if path.is_file() else None
-
-
-def _assembly() -> dict:
-    path = (
-        LIBRARY_DIR / "kitchen_v4"
-        / "KITCHEN_V4_ASSEMBLY_2026-12-15.json"
+    visualization = entry.get("visualization_file")
+    if visualization:
+        path = LIBRARY_DIR / str(visualization)
+        if path.is_file():
+            files["order_svg"] = path
+    found = find_geometry_manifest(
+        str(entry.get("order_id")),
+        int(entry.get("order_version") or 0) or None,
     )
-    return _load(path) if path.is_file() else {}
+    if found:
+        _manifest_path, manifest = found
+        b3d = (manifest.get("b3d") or {}).get("file")
+        if b3d:
+            path = LIBRARY_DIR / str(b3d)
+            if path.is_file():
+                files["b3d"] = path
+                folder = path.parent
+                for pattern, key in (
+                    ("*.blend", "blend"),
+                    ("*preview*.png", "preview"),
+                ):
+                    match = next(iter(sorted(folder.glob(pattern))), None)
+                    if match is not None:
+                        files[key] = match
+    return files
 
 
 def _blocking_issues(
-    order: dict, tier: str, assembly: dict
+    entry: dict[str, Any], config: dict[str, Any], files: dict[str, Path]
 ) -> list[dict[str, Any]]:
     issues: list[dict[str, Any]] = []
-    missing = order.get("missing") or []
-    assumptions = order.get("assumptions") or []
-    unverified = order.get("unverified_quantities") or []
-    lines = order.get("procurement", {}).get("lines") or []
+    procurement = config.get("procurement") or {}
+    missing = procurement.get("missing") or []
+    assumptions = (
+        procurement.get("assumptions") or config.get("assumptions") or []
+    )
+    unverified = (
+        procurement.get("unverified_quantities")
+        or config.get("unverified_quantities")
+        or []
+    )
+    lines = procurement.get("lines") or []
     alternative = [
-        line for line in lines if line.get("alternative_price")
+        line for line in lines
+        if line.get("alternative_price")
+        or line.get("cost_class") == "alternative"
     ]
-    if not order.get("complete"):
+    if not config.get("complete"):
         issues.append({
             "code": "purchase_incomplete",
             "severity": "blocking",
@@ -76,7 +93,7 @@ def _blocking_issues(
                 f"неподтверждённых количеств={len(unverified)}."
             ),
         })
-    for item in missing[:9]:
+    for item in missing[:20]:
         issues.append({
             "code": "purchase_missing_source",
             "severity": "blocking",
@@ -97,55 +114,53 @@ def _blocking_issues(
                 "входят в purchase_confirmed и не могут закрыть заказ."
             ),
         })
-    for item in assumptions[:5]:
+    for item in assumptions[:8]:
+        if isinstance(item, dict):
+            message = str(
+                item.get("basis")
+                or item.get("reason")
+                or item.get("characteristic")
+                or item
+            )
+        else:
+            message = str(item)
         issues.append({
             "code": "purchase_assumption",
             "severity": "blocking",
-            "message": str(item.get("basis") or item.get("reason") or item),
+            "message": message,
         })
-    for item in unverified[:5]:
+    for item in unverified[:8]:
         issues.append({
             "code": "quantity_unverified",
             "severity": "blocking",
             "message": (
                 "Количество не подтверждено: "
-                f"{item.get('source')} ({item.get('reason')})"
+                f"{item.get('source') if isinstance(item, dict) else item}"
             ),
         })
     library = load_library()
-    approvals = [
-        record for record in library.get("constructions") or []
+    constructions = library.get("constructions") or []
+    approved = [
+        record for record in constructions
         if record.get("approval_status") == "approved"
     ]
-    if len(approvals) < 8:
+    if len(approved) < len(constructions):
         issues.append({
             "code": "technologist_acceptance_pending",
             "severity": "blocking",
             "message": (
                 "Фактическая подпись технолога не проставлена: "
-                f"утверждено конструкций {len(approvals)} из 8; "
-                "production_verified=false."
+                f"утверждено конструкций {len(approved)} из "
+                f"{len(constructions)}; production_verified=false."
             ),
         })
-    u3 = LIBRARY_DIR / "U3_PARTITION_ACCEPTANCE_2026-12-15.json"
-    if u3.is_file():
-        u3_data = _load(u3)
-        if not u3_data.get("production_verified"):
-            issues.append({
-                "code": "u3_partition_acceptance_pending",
-                "severity": "blocking",
-                "message": (
-                    "Чертёж U3 с шестью петлями и планками передан "
-                    "технологу; подпись не проставлена."
-                ),
-            })
-    if not assembly.get("b3d"):
+    if "b3d" not in files:
         issues.append({
-            "code": "single_b3d_missing",
+            "code": "geometry_manifest_missing",
             "severity": "blocking",
-            "message": "Единая сборка кухни B3D не найдена.",
+            "message": "Единая сборка B3D для заказа и версии не найдена.",
         })
-    client_price = order.get("client_price") or {}
+    client_price = config.get("client_price") or {}
     if not client_price.get("available"):
         issues.append({
             "code": "client_price_blocked",
@@ -158,70 +173,82 @@ def _blocking_issues(
     return issues
 
 
-def acceptance_payload(tier: str = "base") -> dict[str, Any]:
-    tier = tier if tier in TIERS else "base"
-    order_path = (
-        LIBRARY_DIR
-        / f"ORDER_{tier.upper()}_2026-12-15.json"
+def acceptance_payload(
+    *,
+    order_id: str | None = None,
+    snapshot_id: str | None = None,
+    tier: str | None = None,
+) -> dict[str, Any]:
+    registry = load_registry()
+    if not order_id:
+        orders = registry.get("orders") or {}
+        if not orders:
+            raise FileNotFoundError("реестр заказов пуст")
+        order_id = next(iter(orders))
+    entry = resolve_snapshot(
+        registry,
+        order_id=order_id,
+        snapshot_id=snapshot_id,
+        tier=tier,
     )
-    if not order_path.is_file():
-        raise FileNotFoundError(order_path)
-    order = _load(order_path)
-    assembly = _assembly()
-    procurement = order.get("procurement") or {}
-    financial = order.get("financial") or {}
-    lines = procurement.get("lines") or []
-    products = (order.get("specification") or {}).get("products") or []
+    snapshot_file = snapshot_path(entry)
+    snapshot = _load(snapshot_file)
+    config = snapshot.get("configuration") or {}
+    financial = config.get("financial") or {}
+    procurement = config.get("procurement") or {}
+    products = (config.get("specification") or {}).get("products") or []
     panel_rows = [
         panel for product in products for panel in product.get("panels") or []
     ]
     nesting = procurement.get("nesting") or []
-    visual = order_visual_path(tier)
-    config = _order_configurations().get(tier) or {}
-    issues = _blocking_issues(order, tier, assembly)
-    alternative_path = (
-        LIBRARY_DIR
-        / f"ORDER_{tier.upper()}_ALTERNATIVE_2026-12-15.json"
+    lines = procurement.get("lines") or []
+    files = acceptance_files(entry)
+    issues = _blocking_issues(entry, config, files)
+    geometry_found = find_geometry_manifest(
+        str(entry["order_id"]),
+        int(entry.get("order_version") or 0) or None,
     )
-    alternative = _load(alternative_path) if alternative_path.is_file() else {}
-    alternative_financial = alternative.get("financial") or {}
-    alternative_scenario = {
-        "available": bool(alternative),
-        "purchase_known": alternative_financial.get("purchase_known"),
-        "purchase_confirmed": alternative_financial.get("purchase_confirmed"),
-        "purchase_alternative": alternative_financial.get(
-            "purchase_alternative"
-        ),
-        "missing_count": len(alternative.get("missing") or []),
-        "complete": alternative.get("complete"),
-        "note": alternative.get("alternative", {}).get("note") if isinstance(
-            alternative.get("alternative"), dict
-        ) else None,
-    }
+    geometry_manifest = geometry_found[1] if geometry_found else {}
+    order_snapshots = [
+        {
+            "snapshot_id": item.get("snapshot_id"),
+            "snapshot_short": item.get("snapshot_short"),
+            "tier": item.get("tier"),
+            "tier_name": item.get("tier_name"),
+            "kind": item.get("kind"),
+            "complete": item.get("complete"),
+            "order_version": item.get("order_version"),
+        }
+        for item in (registry.get("orders") or {}).get(
+            str(entry["order_id"]), {}
+        ).get("snapshots", [])
+    ]
     return {
-        "project": "REAL-KITCHEN-02",
-        "version": 4,
-        "tier": tier,
-        "tier_name": TIER_LABELS.get(tier, tier),
+        "project": entry["order_id"],
+        "order_id": entry["order_id"],
+        "version": entry["order_version"],
+        "order_version": entry["order_version"],
+        "snapshot_id": entry["snapshot_id"],
+        "snapshot_short": entry["snapshot_short"],
+        "snapshot_file": entry["snapshot_file"],
+        "snapshot_kind": entry["kind"],
+        "tier": entry["tier"],
+        "tier_name": entry["tier_name"],
         "status": "blocked" if issues else "ready_for_acceptance",
         "production_verified": False,
         "geometry": {
-            "total_panels": assembly.get("total_panels"),
-            "b3d": assembly.get("b3d"),
-            "modules": assembly.get("modules") or [],
-            "positions": assembly.get("positions") or {},
-            "preview": "kitchen_v4/REAL_KITCHEN_02_v4_preview.png",
-            "blend": "kitchen_v4/REAL_KITCHEN_02_v4.blend",
-            "u3_drawing_pdf": "U3_PARTITION_ACCEPTANCE_2026-12-15.pdf",
-            "u3_drawing_svg": "U3_PARTITION_ACCEPTANCE_2026-12-15.svg",
+            "total_panels": geometry_manifest.get("total_panels"),
+            "b3d": geometry_manifest.get("b3d"),
+            "modules": geometry_manifest.get("modules") or [],
+            "positions": geometry_manifest.get("positions") or {},
+            "available_assets": sorted(files.keys()),
         },
         "detailing": {
             "panel_count": len(panel_rows),
             "product_count": len(products),
             "products": [
                 {
-                    "module": product.get("article")
-                    or product.get("name"),
+                    "module": product.get("article") or product.get("name"),
                     "name": product.get("name"),
                     "panels": len(product.get("panels") or []),
                 }
@@ -254,12 +281,24 @@ def acceptance_payload(tier: str = "base") -> dict[str, Any]:
             ],
         },
         "procurement": {
-            "purchase_known": financial.get("purchase_known"),
-            "purchase_confirmed": financial.get("purchase_confirmed"),
-            "purchase_alternative": financial.get("purchase_alternative"),
-            "purchase_assumed": financial.get("purchase_assumed"),
+            "purchase_known": financial.get(
+                "purchase_known", procurement.get("known_purchase_cost_rub")
+            ),
+            "purchase_confirmed": financial.get(
+                "purchase_confirmed",
+                procurement.get("confirmed_purchase_cost_rub"),
+            ),
+            "purchase_alternative": financial.get(
+                "purchase_alternative",
+                procurement.get("alternative_purchase_cost_rub"),
+            ),
+            "purchase_assumed": financial.get(
+                "purchase_assumed",
+                procurement.get("assumed_characteristic_cost_rub"),
+            ),
             "purchase_unverified_quantity": financial.get(
-                "purchase_unverified_quantity"
+                "purchase_unverified_quantity",
+                procurement.get("unverified_quantity_cost_rub"),
             ),
             "lines_total": len(lines),
             "lines": [
@@ -280,10 +319,12 @@ def acceptance_payload(tier: str = "base") -> dict[str, Any]:
             "unverified_quantities": procurement.get(
                 "unverified_quantities"
             ) or [],
-            "assumptions": procurement.get("assumptions") or [],
+            "assumptions": procurement.get("assumptions")
+            or config.get("assumptions")
+            or [],
         },
         "cost": {
-            "components": order.get("components") or {},
+            "components": config.get("components") or {},
             "manufacturing": financial.get("manufacturing"),
             "installation": financial.get("installation"),
             "design": financial.get("design"),
@@ -300,22 +341,23 @@ def acceptance_payload(tier: str = "base") -> dict[str, Any]:
             "final_noncash": financial.get("final_noncash"),
         },
         "visualization": {
-            "order_svg": (
-                f"/api/working-library/acceptance/visual/{tier}"
-                if visual else None
-            ),
-            "order_svg_file": visual.name if visual else None,
-            "preview": "/api/working-library/acceptance/asset/preview",
-            "b3d": "/api/working-library/acceptance/asset/b3d",
-            "blend": "/api/working-library/acceptance/asset/blend",
-            "u3_pdf": "/api/working-library/acceptance/asset/u3-pdf",
-            "snapshot_file": config.get("snapshot_file"),
+            "order_svg_file": _relative(files["order_svg"])
+            if "order_svg" in files else None,
+            "preview_file": _relative(files["preview"])
+            if "preview" in files else None,
+            "b3d_file": _relative(files["b3d"])
+            if "b3d" in files else None,
+            "blend_file": _relative(files["blend"])
+            if "blend" in files else None,
+            "snapshot_file": _relative(files["snapshot"])
+            if "snapshot" in files else None,
+            "available_assets": sorted(files.keys()),
         },
         "blocking_issues": issues,
         "blocking_count": len(issues),
-        "alternative_scenario": alternative_scenario,
-        "tiers": [
-            {"tier": key, "name": TIER_LABELS[key]}
-            for key in TIERS
-        ],
+        "order_snapshots": order_snapshots,
+        "note": (
+            "Приёмка привязана к order_id и snapshot_id. Данные — "
+            f"{entry['snapshot_file']}; рабочая БД и политика не менялись."
+        ),
     }

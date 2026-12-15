@@ -62,6 +62,38 @@ def test_type_catalog_finds_exact_and_flags_unallowed_resize():
     assert any("width_mm" in reason for reason in blocked[0]["delays"])
 
 
+def test_strict_feature_matching_checks_doors_and_glass():
+    catalog = build_type_catalog()
+    wrong_doors = find_candidates(catalog, {
+        "type": "upper_glass", "width": 700, "height": 720, "depth": 350,
+        "facades": {"count": 2, "type": "glass"},
+    }, strict_features=True)
+    assert wrong_doors[0]["status"] == "blocked"
+    assert wrong_doors[0]["feature_match"] is False
+    assert any("дверей" in reason for reason in wrong_doors[0]["delays"])
+
+    correct = find_candidates(catalog, {
+        "type": "upper_glass", "width": 700, "height": 720, "depth": 350,
+        "facades": {"count": 1, "type": "glass"},
+    }, strict_features=True)
+    assert correct[0]["status"] == "exact"
+    assert correct[0]["feature_match"] is True
+
+    drawers = find_candidates(catalog, {
+        "type": "lower_drawers", "width": 600, "height": 820, "depth": 560,
+        "facades": {"count": 0}, "drawers": {"count": 4},
+    }, strict_features=True)
+    assert drawers[0]["construction_id"] == "L3"
+    assert drawers[0]["status"] == "exact"
+
+    wrong_drawers = find_candidates(catalog, {
+        "type": "lower_drawers", "width": 600, "height": 820, "depth": 560,
+        "drawers": {"count": 2},
+    }, strict_features=True)
+    assert wrong_drawers[0]["status"] == "blocked"
+    assert any("ящиков" in reason for reason in wrong_drawers[0]["delays"])
+
+
 def test_tandem_purchase_rule_depends_on_geometry_not_module_id():
     raw = json.loads(
         (LIBRARY_DIR / "raw" / "final_all_modules.json").read_text(

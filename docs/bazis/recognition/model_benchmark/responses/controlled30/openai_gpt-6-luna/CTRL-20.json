@@ -1,0 +1,419 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "CTRL-20",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 25.199,
+ "usage": {
+  "total_tokens": 5782,
+  "prompt_tokens": 3023,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 2759,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1397
+  },
+  "cost": 0.182519598612
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 1800,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1800,
+    "source": "dimension_line",
+    "confidence": 0.99
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "wall_cabinet",
+    "purpose": "Открытый навесной шкаф с полками и вертикальными перегородками",
+    "bbox_pct": [
+     33.1,
+     47.3,
+     13.1,
+     19.6
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       33.6,
+       52.1,
+       12.2,
+       0.4
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       33.6,
+       56.8,
+       12.2,
+       0.4
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       33.6,
+       61.6,
+       12.2,
+       0.4
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       34.8,
+       47.5,
+       0.2,
+       18.9
+      ]
+     },
+     {
+      "bbox_pct": [
+       38.0,
+       47.5,
+       0.2,
+       18.9
+      ]
+     },
+     {
+      "bbox_pct": [
+       41.2,
+       47.5,
+       0.2,
+       18.9
+      ]
+     },
+     {
+      "bbox_pct": [
+       44.3,
+       47.5,
+       0.2,
+       18.9
+      ]
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.88,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "wall_cabinet",
+    "purpose": "Навесной шкаф с распашными фасадами",
+    "bbox_pct": [
+     46.4,
+     47.3,
+     20.5,
+     19.6
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       46.5,
+       47.5,
+       6.7,
+       18.9
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       53.3,
+       47.5,
+       3.4,
+       18.9
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       56.6,
+       47.5,
+       3.3,
+       18.9
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       59.9,
+       47.5,
+       6.7,
+       18.9
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.84,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M3",
+    "class": "appliance_housing",
+    "purpose": "Нижний шкаф для встроенного духового шкафа",
+    "bbox_pct": [
+     33.1,
+     69.0,
+     15.1,
+     22.4
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [
+     {
+      "class": "oven",
+      "bbox_pct": [
+       35.1,
+       73.0,
+       11.1,
+       8.1
+      ]
+     }
+    ],
+    "confidence": 0.79,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials",
+     "door_configuration"
+    ]
+   },
+   {
+    "id": "M4",
+    "class": "base_cabinet",
+    "purpose": "Нижний шкаф с четырьмя выдвижными ящиками",
+    "bbox_pct": [
+     48.2,
+     69.0,
+     11.2,
+     22.4
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       48.4,
+       69.3,
+       10.8,
+       5.2
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       48.4,
+       74.7,
+       10.8,
+       5.2
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       48.4,
+       80.2,
+       10.8,
+       5.2
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       48.4,
+       85.6,
+       10.8,
+       5.2
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials"
+    ]
+   }
+  ],
+  "equipment": [
+   {
+    "class": "oven",
+    "bbox_pct": [
+     35.1,
+     73.0,
+     11.1,
+     8.1
+    ],
+    "module_id": "M3"
+   }
+  ],
+  "decor": [],
+  "materials": [],
+  "notes": "На чертеже читается общая ширина 1800 мм для верхнего ряда. Высота, глубина и размеры отдельных корпусов не указаны. Материалы и декоры не обозначены.",
+  "confidence": 0.85
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 3,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75
+    },
+    "drawer": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "shelf": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.8571
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 1,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6667
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 5,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 15,
+    "fp": 2,
+    "fn": 8,
+    "precision": 0.8824,
+    "recall": 0.6522,
+    "f1": 0.75
+   },
+   "macro_f1": 0.6105,
+   "false_objects": 2
+  },
+  "predicted_counts": {
+   "modules": 4,
+   "doors": 4,
+   "drawers": 4,
+   "shelves": 3,
+   "niches": 0,
+   "equipment": 2,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 1,
+   "niches": 1
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": true,
+   "drawers": true,
+   "shelves": false,
+   "niches": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-20.png"
+}

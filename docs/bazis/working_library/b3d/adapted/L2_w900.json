@@ -1,0 +1,45 @@
+{
+ "source": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\L2_v6.b3d",
+ "output": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\adapted\\L2_w900.b3d",
+ "requested": {
+  "width": 900.0,
+  "depth": null
+ },
+ "result": {
+  "status": "success",
+  "before": {
+   "width": 800,
+   "depth": 560,
+   "height": 820,
+   "panels": 8
+  },
+  "actions": {
+   "dx": 100,
+   "dz": 0
+  },
+  "fasteners": {
+   "total": 8,
+   "moved": 4
+  },
+  "after": {
+   "width": 900,
+   "depth": 560,
+   "height": 820,
+   "panels": 8,
+   "changedPanels": 7,
+   "badHoles": 0,
+   "bounds": {
+    "min": [
+     0,
+     2.645691825342577e-14,
+     -2.842170943040401e-14
+    ],
+    "max": [
+     900,
+     820,
+     560
+    ]
+   }
+  }
+ }
+}

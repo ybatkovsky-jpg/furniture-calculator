@@ -1,0 +1,36 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "album-page-0002",
+ "kind": "real_page",
+ "ok": false,
+ "status": 200,
+ "seconds": 50.098,
+ "usage": {
+  "total_tokens": 7581,
+  "prompt_tokens": 3081,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 3078
+   },
+   "cached_tokens": 0
+  },
+  "completion_tokens": 4500,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2098
+  },
+  "cost": 0.277621230354
+ },
+ "prediction": null,
+ "score": {
+  "objects": null,
+  "count_errors": {},
+  "count_exact": {},
+  "width_relative_error": null,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0002.jpg"
+}

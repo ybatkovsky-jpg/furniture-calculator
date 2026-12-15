@@ -1,0 +1,180 @@
+{
+ "model": "z-ai/glm-4.6v",
+ "item_id": "album-page-0007",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 35.756,
+ "usage": {
+  "total_tokens": 4290,
+  "prompt_tokens": 3336,
+  "prompt_tokens_details": {
+   "cached_tokens": 1188
+  },
+  "completion_tokens": 954,
+  "completion_tokens_details": {
+   "reasoning_tokens": 372
+  },
+  "cost": 0.169561553616
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Спальня",
+  "total_width_mm": 1600,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1600,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "height",
+    "value_mm": 2400,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "depth",
+    "value_mm": 600,
+    "source": "dimension_line",
+    "confidence": 0.8
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "tall_cabinet",
+    "purpose": "шкаф",
+    "bbox_pct": [
+     20,
+     120,
+     15,
+     35
+    ],
+    "width_mm": 1600,
+    "height_mm": 2400,
+    "depth_mm": 600,
+    "doors": [
+     {
+      "bbox_pct": [
+       20,
+       120,
+       15,
+       35
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 2
+     }
+    ],
+    "drawers": [
+     {
+      "bbox_pct": [
+       20,
+       120,
+       15,
+       35
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [
+     {
+      "bbox_pct": [
+       20,
+       120,
+       15,
+       35
+      ],
+      "glass": false
+     }
+    ],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "materials",
+     "shelves_count",
+     "drawers_count"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "nightstand",
+    "purpose": "прикроватная тумба",
+    "bbox_pct": [
+     20,
+     120,
+     15,
+     35
+    ],
+    "width_mm": 500,
+    "height_mm": 450,
+    "depth_mm": 500,
+    "drawers": [
+     {
+      "bbox_pct": [
+       20,
+       120,
+       15,
+       35
+      ],
+      "count": 1
+     }
+    ],
+    "confidence": 0.8,
+    "unconfirmed": [
+     "materials",
+     "shelves"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "decorative_panel",
+    "bbox_pct": [
+     20,
+     120,
+     15,
+     35
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "Platinum grey Matt, пластика EMDIWAY",
+   "Угловое облицовывание ХДФ",
+   "Ткань для мягких панелей"
+  ],
+  "notes": "Необходимо уточнить количество полок и ящиков в шкафу, а также точные размеры мягкой панели",
+  "confidence": 0.8
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 2,
+   "drawers": 2,
+   "shelves": 1,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 1,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": false,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0007.jpg"
+}

@@ -1,0 +1,493 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "CTRL-19",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 43.834,
+ "usage": {
+  "total_tokens": 3426,
+  "prompt_tokens": 2221,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1205,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "text_tokens": 1205
+  },
+  "cost": 0.089490819964
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "другое",
+  "total_width_mm": 2300,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 2300,
+    "source": "dimension_line",
+    "confidence": 1
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "wall_cabinet",
+    "purpose": "Верхний секционный шкаф слева",
+    "bbox_pct": [
+     28.45,
+     47.25,
+     16.86,
+     19.7
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       28.97,
+       52.15,
+       15.88,
+       0.28
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       28.97,
+       56.93,
+       15.88,
+       0.28
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       28.97,
+       61.66,
+       15.88,
+       0.28
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       30.57,
+       47.55,
+       0.26,
+       18.99
+      ]
+     },
+     {
+      "bbox_pct": [
+       34.7,
+       47.55,
+       0.26,
+       18.99
+      ]
+     },
+     {
+      "bbox_pct": [
+       38.8,
+       47.55,
+       0.26,
+       18.99
+      ]
+     },
+     {
+      "bbox_pct": [
+       42.97,
+       47.55,
+       0.26,
+       18.99
+      ]
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.82,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "shelves",
+     "materials"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "wall_cabinet",
+    "purpose": "Верхний секционный шкаф справа",
+    "bbox_pct": [
+     45.31,
+     47.25,
+     13.16,
+     19.7
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       45.83,
+       52.15,
+       12.11,
+       0.28
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       45.83,
+       56.93,
+       12.11,
+       0.28
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       45.83,
+       61.66,
+       12.11,
+       0.28
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       47.01,
+       47.55,
+       0.26,
+       18.99
+      ]
+     },
+     {
+      "bbox_pct": [
+       50.2,
+       47.55,
+       0.26,
+       18.99
+      ]
+     },
+     {
+      "bbox_pct": [
+       53.32,
+       47.55,
+       0.26,
+       18.99
+      ]
+     },
+     {
+      "bbox_pct": [
+       56.51,
+       47.55,
+       0.26,
+       18.99
+      ]
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.82,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "shelves",
+     "materials"
+    ]
+   },
+   {
+    "id": "M3",
+    "class": "base_cabinet",
+    "purpose": "Нижний двухдверный шкаф",
+    "bbox_pct": [
+     28.45,
+     69.03,
+     13.15,
+     22.35
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       28.72,
+       69.41,
+       6.22,
+       21.59
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       35.03,
+       69.41,
+       6.23,
+       21.59
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.94,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "opening",
+     "materials"
+    ]
+   },
+   {
+    "id": "M4",
+    "class": "dresser",
+    "purpose": "Нижний корпус с четырьмя ящиками",
+    "bbox_pct": [
+     41.6,
+     69.03,
+     11.2,
+     22.35
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       41.86,
+       69.41,
+       10.74,
+       5.02
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       41.86,
+       74.8,
+       10.74,
+       5.11
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       41.86,
+       80.3,
+       10.74,
+       5.02
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       41.86,
+       85.8,
+       10.74,
+       5.2
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.96,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M5",
+    "class": "tall_cabinet",
+    "purpose": "Высокий шкаф со вставкой в фасаде",
+    "bbox_pct": [
+     58.46,
+     24.05,
+     13.16,
+     67.33
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       58.72,
+       24.43,
+       12.63,
+       66.57
+      ],
+      "opening": "hinged",
+      "glass": true,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.86,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "opening",
+     "glass",
+     "materials"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "decorative_panel",
+    "bbox_pct": [
+     59.96,
+     28.03,
+     10.16,
+     33.03
+    ],
+    "module_id": "M5"
+   }
+  ],
+  "materials": [],
+  "notes": "Главная размерная линия 2300 относится ко всей композиции по ширине. Индивидуальные размеры корпусов и глубины не указаны. Верхние секционные корпуса показаны сеткой горизонтальных и вертикальных линий; трактовка как полок и перегородок предварительная. Тип открывания дверей и материал вставки высокого шкафа требуют подтверждения. Назначение помещения и материалы не обозначены.",
+  "confidence": 0.86
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.75
+    },
+    "drawer": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "shelf": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 8,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 18,
+    "fp": 1,
+    "fn": 11,
+    "precision": 0.9474,
+    "recall": 0.6207,
+    "f1": 0.75
+   },
+   "macro_f1": 0.5357,
+   "false_objects": 1
+  },
+  "predicted_counts": {
+   "modules": 5,
+   "doors": 3,
+   "drawers": 4,
+   "shelves": 6,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 2,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-19.png"
+}

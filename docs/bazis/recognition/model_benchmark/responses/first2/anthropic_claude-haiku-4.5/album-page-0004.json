@@ -1,0 +1,240 @@
+{
+ "model": "anthropic/claude-haiku-4.5",
+ "item_id": "album-page-0004",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 52.17,
+ "usage": {
+  "total_tokens": 5011,
+  "prompt_tokens": 3704,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1307,
+  "cost": 1.11120119526
+ },
+ "prediction": {
+  "response": {
+   "sheet_type": "technical_drawing",
+   "zone_type": "Гостиная",
+   "total_width_mm": 1830,
+   "width_source": "dimension_line",
+   "dimension_chains": [
+    {
+     "axis": "width",
+     "value_mm": 1830,
+     "source": "dimension_line",
+     "confidence": 0.95
+    },
+    {
+     "axis": "height",
+     "value_mm": 2168,
+     "source": "dimension_line",
+     "confidence": 0.95
+    },
+    {
+     "axis": "depth",
+     "value_mm": 500,
+     "source": "dimension_line",
+     "confidence": 0.9
+    }
+   ],
+   "modules": [
+    {
+     "id": "M1",
+     "class": "wall_cabinet",
+     "purpose": "Мебельная панель с подсветкой и TV тумба в гостиной",
+     "bbox_pct": [
+      5,
+      8,
+      90,
+      92
+     ],
+     "width_mm": 1830,
+     "height_mm": 2168,
+     "depth_mm": 500,
+     "doors": [
+      {
+       "bbox_pct": [
+        8,
+        25,
+        35,
+        50
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        45,
+        25,
+        35,
+        50
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        8,
+        60,
+        72,
+        25
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 2
+      }
+     ],
+     "drawers": [],
+     "shelves": [
+      {
+       "bbox_pct": [
+        8,
+        55,
+        72,
+        2
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        8,
+        75,
+        72,
+        2
+       ],
+       "glass": false
+      }
+     ],
+     "niches": [
+      {
+       "bbox_pct": [
+        8,
+        60,
+        35,
+        25
+       ]
+      },
+      {
+       "bbox_pct": [
+        45,
+        60,
+        35,
+        25
+       ]
+      }
+     ],
+     "partitions": [
+      {
+       "bbox_pct": [
+        40,
+        25,
+        2,
+        50
+       ]
+      }
+     ],
+     "materials": [
+      "Egger H1379 ST36 Дуб Орлеанский коричневый",
+      "Egger U727 ST9 Серый камень",
+      "Молдинг металлический для мебели панели",
+      "Профиль для светодиодной ленты"
+     ],
+     "equipment": [
+      {
+       "class": "other",
+       "bbox_pct": [
+        35,
+        45,
+        30,
+        15
+       ]
+      }
+     ],
+     "confidence": 0.88,
+     "unconfirmed": []
+    }
+   ],
+   "equipment": [
+    {
+     "class": "other",
+     "bbox_pct": [
+      35,
+      45,
+      30,
+      15
+     ],
+     "module_id": "M1"
+    }
+   ],
+   "decor": [
+    {
+     "class": "profile",
+     "bbox_pct": [
+      5,
+      8,
+      90,
+      2
+     ],
+     "module_id": "M1"
+    },
+    {
+     "class": "handle",
+     "bbox_pct": [
+      40,
+      35,
+      2,
+      8
+     ],
+     "module_id": "M1"
+    },
+    {
+     "class": "handle",
+     "bbox_pct": [
+      77,
+      35,
+      2,
+      8
+     ],
+     "module_id": "M1"
+    }
+   ],
+   "materials": [
+    "Egger H1379 ST36 Дуб Орлеанский коричневый — основной материал панели",
+    "Egger U727 ST9 Серый камень — фасад TV тумба",
+    "Молдинг металлический для мебели панели",
+    "Профиль для светодиодной ленты"
+   ],
+   "notes": "Лист содержит фронтальный вид, боковой вид и разрезы. Основные размеры взяты с фронтального вида. Глубина 500 мм указана на боковом виде. TV тумба встроена в нижнюю часть панели. Кабель-канал предусмотрен для скрытой прокладки кабелей. Выноски указывают на использование Rysk Push для открывания дверей без ручек. Светодиодная подсветка предусмотрена в верхней части и в нишах.",
+   "confidence": 0.87
+  }
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "doors": 2
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": null,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0004.jpg"
+}

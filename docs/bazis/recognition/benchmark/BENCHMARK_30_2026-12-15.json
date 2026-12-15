@@ -1,0 +1,8782 @@
+{
+ "version": "2026-12-15",
+ "description": "Независимый набор: 10 реальных страниц с эталоном аудита и 20 контрольных технических листов, построенных по размерам и составу библиотечных B3D. Ответы VLM и кэш не использовались.",
+ "total": 30,
+ "real_pages": 10,
+ "controlled_pages": 20,
+ "classes": [
+  "module",
+  "door",
+  "drawer",
+  "shelf",
+  "niche",
+  "equipment",
+  "decor"
+ ],
+ "generated_at": "2026-12-15T14:21:26.958547+00:00",
+ "items": [
+  {
+   "id": "album-page-0001",
+   "kind": "real_page",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0001.jpg",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "labels": {
+    "width_mm": 1650,
+    "doors": 2,
+    "drawers": null,
+    "modules": null,
+    "shelves": null,
+    "niches": null,
+    "materials": null,
+    "objects": []
+   }
+  },
+  {
+   "id": "album-page-0002",
+   "kind": "real_page",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0002.jpg",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "labels": {
+    "width_mm": 4860,
+    "doors": 15,
+    "drawers": null,
+    "modules": null,
+    "shelves": null,
+    "niches": null,
+    "materials": null,
+    "objects": []
+   }
+  },
+  {
+   "id": "album-page-0003",
+   "kind": "real_page",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0003.jpg",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0003, визуальная проверка 2026-12-15",
+   "labels": {
+    "width_mm": 1750,
+    "doors": 6,
+    "drawers": 6,
+    "modules": 2,
+    "shelves": null,
+    "niches": 0,
+    "materials": 2,
+    "objects": []
+   }
+  },
+  {
+   "id": "album-page-0004",
+   "kind": "real_page",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0004.jpg",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "labels": {
+    "width_mm": 1830,
+    "doors": 2,
+    "drawers": null,
+    "modules": null,
+    "shelves": null,
+    "niches": null,
+    "materials": null,
+    "objects": []
+   }
+  },
+  {
+   "id": "album-page-0005",
+   "kind": "real_page",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0005.jpg",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0005, визуальная проверка 2026-12-15",
+   "labels": {
+    "width_mm": 3080,
+    "doors": 0,
+    "drawers": 0,
+    "modules": 0,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 2,
+    "objects": []
+   }
+  },
+  {
+   "id": "album-page-0006",
+   "kind": "real_page",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0006.jpg",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0006, визуальная проверка 2026-12-15",
+   "labels": {
+    "width_mm": 3200,
+    "doors": 0,
+    "drawers": 4,
+    "modules": 1,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 2,
+    "objects": []
+   }
+  },
+  {
+   "id": "album-page-0007",
+   "kind": "real_page",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0007.jpg",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0007, визуальная проверка 2026-12-15",
+   "labels": {
+    "width_mm": 1600,
+    "doors": 3,
+    "drawers": null,
+    "modules": 3,
+    "shelves": null,
+    "niches": 0,
+    "materials": 4,
+    "objects": []
+   }
+  },
+  {
+   "id": "album-page-0008",
+   "kind": "real_page",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0008.jpg",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "labels": {
+    "width_mm": 2200,
+    "doors": 0,
+    "drawers": 0,
+    "modules": 0,
+    "shelves": 0,
+    "niches": 0,
+    "materials": null,
+    "objects": []
+   }
+  },
+  {
+   "id": "album-page-0010",
+   "kind": "real_page",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0010.jpg",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0010, визуальная проверка 2026-12-15",
+   "labels": {
+    "width_mm": 1260,
+    "doors": 3,
+    "drawers": 0,
+    "modules": 1,
+    "shelves": null,
+    "niches": 0,
+    "materials": 1,
+    "objects": []
+   }
+  },
+  {
+   "id": "album-page-0011",
+   "kind": "real_page",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0011.jpg",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "labels": {
+    "width_mm": 1581,
+    "doors": 3,
+    "drawers": null,
+    "modules": null,
+    "shelves": null,
+    "niches": null,
+    "materials": null,
+    "objects": []
+   }
+  },
+  {
+   "id": "CTRL-01",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-01.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 700.0,
+    "doors": 3,
+    "drawers": 0,
+    "modules": 2,
+    "shelves": 3,
+    "hidden_shelves": 1,
+    "niches": 0,
+    "equipment": 0,
+    "decor": 4,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       695.0,
+       759.0,
+       210.0,
+       246.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       700.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       801.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       695.0,
+       519.0,
+       210.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       700.0,
+       523.0,
+       200.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       703.0,
+       572.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       703.0,
+       624.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       703.0,
+       676.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       722.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       773.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       823.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       874.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L1",
+      "width_mm": 700.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         695.0,
+         759.0,
+         210.0,
+         246.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         700.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         801.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       }
+      ]
+     },
+     {
+      "module_id": "U1",
+      "width_mm": 700.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         695.0,
+         519.0,
+         210.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         700.0,
+         523.0,
+         200.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         703.0,
+         572.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         703.0,
+         624.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         703.0,
+         676.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         722.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         773.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         823.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         874.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-02",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-02.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 1100.0,
+    "doors": 3,
+    "drawers": 0,
+    "modules": 2,
+    "shelves": 1,
+    "hidden_shelves": 1,
+    "niches": 1,
+    "equipment": 1,
+    "decor": 1,
+    "materials": [
+     "glass",
+     "hdf",
+     "ldsp"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       635.0,
+       759.0,
+       240.0,
+       246.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "niche",
+      "bbox": [
+       647.0,
+       773.0,
+       216.0,
+       218.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       667.0,
+       803.0,
+       176.0,
+       88.0
+      ],
+      "equipment_type": "oven"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       643.0,
+       879.0,
+       224.0,
+       6
+      ],
+      "glass": false
+     },
+     {
+      "class": "module",
+      "bbox": [
+       635.0,
+       519.0,
+       330.0,
+       216.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       640.0,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       747.33,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       854.67,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       798.0,
+       523.0,
+       4,
+       208.0
+      ],
+      "decor_type": "partition"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L2",
+      "width_mm": 800.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 1,
+      "hidden_shelves": 0,
+      "niches": 1,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         635.0,
+         759.0,
+         240.0,
+         246.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "niche",
+        "bbox": [
+         647.0,
+         773.0,
+         216.0,
+         218.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         667.0,
+         803.0,
+         176.0,
+         88.0
+        ],
+        "equipment_type": "oven"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         643.0,
+         879.0,
+         224.0,
+         6
+        ],
+        "glass": false
+       }
+      ]
+     },
+     {
+      "module_id": "U3",
+      "width_mm": 1100.0,
+      "height_mm": 720.0,
+      "doors": 3,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 1,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         635.0,
+         519.0,
+         330.0,
+         216.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         640.0,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         747.33,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         854.67,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         798.0,
+         523.0,
+         4,
+         208.0
+        ],
+        "decor_type": "partition"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-03",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-03.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 900.0,
+    "doors": 1,
+    "drawers": 4,
+    "modules": 2,
+    "shelves": 3,
+    "hidden_shelves": 0,
+    "niches": 0,
+    "equipment": 0,
+    "decor": 4,
+    "materials": [
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       665.0,
+       759.0,
+       180.0,
+       246.0
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       669.0,
+       763.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       669.0,
+       822.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       669.0,
+       882.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       669.0,
+       941.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       665.0,
+       519.0,
+       270.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       670.0,
+       523.0,
+       260.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       673.0,
+       572.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       673.0,
+       624.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       673.0,
+       676.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       699.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       765.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       830.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       896.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L3",
+      "width_mm": 600.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 4,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         665.0,
+         759.0,
+         180.0,
+         246.0
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         669.0,
+         763.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         669.0,
+         822.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         669.0,
+         882.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         669.0,
+         941.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       }
+      ]
+     },
+     {
+      "module_id": "U2",
+      "width_mm": 900.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         665.0,
+         519.0,
+         270.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         670.0,
+         523.0,
+         260.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         673.0,
+         572.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         673.0,
+         624.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         673.0,
+         676.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         699.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         765.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         830.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         896.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-04",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-04.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 1700.0,
+    "doors": 3,
+    "drawers": 0,
+    "modules": 2,
+    "shelves": 0,
+    "hidden_shelves": 5,
+    "niches": 0,
+    "equipment": 2,
+    "decor": 0,
+    "materials": [
+     "facade",
+     "hdf",
+     "ldsp"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       545.0,
+       759.0,
+       300.0,
+       246.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       550.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       696.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       609.0,
+       773.0,
+       172.0,
+       140.0
+      ],
+      "equipment_type": "sink"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       845.0,
+       264.0,
+       210.0,
+       741.0
+      ],
+      "module_type": "tall_fridge"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       850.0,
+       268.0,
+       200.0,
+       733.0
+      ],
+      "module_type": "tall_fridge"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       869.0,
+       308.0,
+       162.0,
+       363.15
+      ],
+      "equipment_type": "fridge"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L4",
+      "width_mm": 1000.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         545.0,
+         759.0,
+         300.0,
+         246.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         550.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         696.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         609.0,
+         773.0,
+         172.0,
+         140.0
+        ],
+        "equipment_type": "sink"
+       }
+      ]
+     },
+     {
+      "module_id": "T1",
+      "width_mm": 700.0,
+      "height_mm": 2470.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 5,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 5,
+      "niches": 0,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         845.0,
+         264.0,
+         210.0,
+         741.0
+        ],
+        "module_type": "tall_fridge"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         850.0,
+         268.0,
+         200.0,
+         733.0
+        ],
+        "module_type": "tall_fridge"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         869.0,
+         308.0,
+         162.0,
+         363.15
+        ],
+        "equipment_type": "fridge"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-05",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-05.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 1300.0,
+    "doors": 3,
+    "drawers": 4,
+    "modules": 3,
+    "shelves": 3,
+    "hidden_shelves": 1,
+    "niches": 0,
+    "equipment": 0,
+    "decor": 4,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       605.0,
+       759.0,
+       210.0,
+       246.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       610.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       711.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       815.0,
+       759.0,
+       180.0,
+       246.0
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       819.0,
+       763.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       819.0,
+       822.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       819.0,
+       882.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       819.0,
+       941.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       605.0,
+       519.0,
+       210.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       610.0,
+       523.0,
+       200.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       613.0,
+       572.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       613.0,
+       624.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       613.0,
+       676.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       632.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       683.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       733.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       784.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L1",
+      "width_mm": 700.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         605.0,
+         759.0,
+         210.0,
+         246.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         610.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         711.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       }
+      ]
+     },
+     {
+      "module_id": "L3",
+      "width_mm": 600.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 4,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         815.0,
+         759.0,
+         180.0,
+         246.0
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         819.0,
+         763.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         819.0,
+         822.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         819.0,
+         882.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         819.0,
+         941.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       }
+      ]
+     },
+     {
+      "module_id": "U1",
+      "width_mm": 700.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         605.0,
+         519.0,
+         210.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         610.0,
+         523.0,
+         200.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         613.0,
+         572.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         613.0,
+         624.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         613.0,
+         676.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         632.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         683.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         733.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         784.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-06",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-06.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 1800.0,
+    "doors": 3,
+    "drawers": 0,
+    "modules": 3,
+    "shelves": 4,
+    "hidden_shelves": 0,
+    "niches": 1,
+    "equipment": 2,
+    "decor": 4,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       530.0,
+       759.0,
+       240.0,
+       246.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "niche",
+      "bbox": [
+       542.0,
+       773.0,
+       216.0,
+       218.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       562.0,
+       803.0,
+       176.0,
+       88.0
+      ],
+      "equipment_type": "oven"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       538.0,
+       879.0,
+       224.0,
+       6
+      ],
+      "glass": false
+     },
+     {
+      "class": "module",
+      "bbox": [
+       770.0,
+       759.0,
+       300.0,
+       246.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       775.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       921.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       834.0,
+       773.0,
+       172.0,
+       140.0
+      ],
+      "equipment_type": "sink"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       530.0,
+       519.0,
+       270.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       535.0,
+       523.0,
+       260.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       538.0,
+       572.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       538.0,
+       624.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       538.0,
+       676.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       564.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       630.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       695.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       761.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L2",
+      "width_mm": 800.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 1,
+      "hidden_shelves": 0,
+      "niches": 1,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         530.0,
+         759.0,
+         240.0,
+         246.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "niche",
+        "bbox": [
+         542.0,
+         773.0,
+         216.0,
+         218.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         562.0,
+         803.0,
+         176.0,
+         88.0
+        ],
+        "equipment_type": "oven"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         538.0,
+         879.0,
+         224.0,
+         6
+        ],
+        "glass": false
+       }
+      ]
+     },
+     {
+      "module_id": "L4",
+      "width_mm": 1000.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         770.0,
+         759.0,
+         300.0,
+         246.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         775.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         921.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         834.0,
+         773.0,
+         172.0,
+         140.0
+        ],
+        "equipment_type": "sink"
+       }
+      ]
+     },
+     {
+      "module_id": "U2",
+      "width_mm": 900.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         530.0,
+         519.0,
+         270.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         535.0,
+         523.0,
+         260.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         538.0,
+         572.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         538.0,
+         624.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         538.0,
+         676.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         564.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         630.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         695.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         761.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-07",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-07.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 1600.0,
+    "doors": 5,
+    "drawers": 4,
+    "modules": 3,
+    "shelves": 0,
+    "hidden_shelves": 1,
+    "niches": 0,
+    "equipment": 1,
+    "decor": 1,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       560.0,
+       759.0,
+       180.0,
+       246.0
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       564.0,
+       763.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       564.0,
+       822.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       564.0,
+       882.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       564.0,
+       941.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       740.0,
+       759.0,
+       300.0,
+       246.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       745.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       891.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       804.0,
+       773.0,
+       172.0,
+       140.0
+      ],
+      "equipment_type": "sink"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       560.0,
+       519.0,
+       330.0,
+       216.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       565.0,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       672.33,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       779.67,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       723.0,
+       523.0,
+       4,
+       208.0
+      ],
+      "decor_type": "partition"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L3",
+      "width_mm": 600.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 4,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         560.0,
+         759.0,
+         180.0,
+         246.0
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         564.0,
+         763.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         564.0,
+         822.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         564.0,
+         882.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         564.0,
+         941.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       }
+      ]
+     },
+     {
+      "module_id": "L4",
+      "width_mm": 1000.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         740.0,
+         759.0,
+         300.0,
+         246.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         745.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         891.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         804.0,
+         773.0,
+         172.0,
+         140.0
+        ],
+        "equipment_type": "sink"
+       }
+      ]
+     },
+     {
+      "module_id": "U3",
+      "width_mm": 1100.0,
+      "height_mm": 720.0,
+      "doors": 3,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 1,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         560.0,
+         519.0,
+         330.0,
+         216.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         565.0,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         672.33,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         779.67,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         723.0,
+         523.0,
+         4,
+         208.0
+        ],
+        "decor_type": "partition"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-08",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-08.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 2500.0,
+    "doors": 5,
+    "drawers": 0,
+    "modules": 4,
+    "shelves": 4,
+    "hidden_shelves": 1,
+    "niches": 1,
+    "equipment": 2,
+    "decor": 4,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       425.0,
+       759.0,
+       210.0,
+       246.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       430.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       531.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       635.0,
+       759.0,
+       240.0,
+       246.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "niche",
+      "bbox": [
+       647.0,
+       773.0,
+       216.0,
+       218.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       667.0,
+       803.0,
+       176.0,
+       88.0
+      ],
+      "equipment_type": "oven"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       643.0,
+       879.0,
+       224.0,
+       6
+      ],
+      "glass": false
+     },
+     {
+      "class": "module",
+      "bbox": [
+       875.0,
+       759.0,
+       300.0,
+       246.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       880.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       1026.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       939.0,
+       773.0,
+       172.0,
+       140.0
+      ],
+      "equipment_type": "sink"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       425.0,
+       519.0,
+       210.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       430.0,
+       523.0,
+       200.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       433.0,
+       572.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       433.0,
+       624.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       433.0,
+       676.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       452.68,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       503.18,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       553.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       604.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L1",
+      "width_mm": 700.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         425.0,
+         759.0,
+         210.0,
+         246.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         430.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         531.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       }
+      ]
+     },
+     {
+      "module_id": "L2",
+      "width_mm": 800.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 1,
+      "hidden_shelves": 0,
+      "niches": 1,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         635.0,
+         759.0,
+         240.0,
+         246.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "niche",
+        "bbox": [
+         647.0,
+         773.0,
+         216.0,
+         218.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         667.0,
+         803.0,
+         176.0,
+         88.0
+        ],
+        "equipment_type": "oven"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         643.0,
+         879.0,
+         224.0,
+         6
+        ],
+        "glass": false
+       }
+      ]
+     },
+     {
+      "module_id": "L4",
+      "width_mm": 1000.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         875.0,
+         759.0,
+         300.0,
+         246.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         880.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         1026.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         939.0,
+         773.0,
+         172.0,
+         140.0
+        ],
+        "equipment_type": "sink"
+       }
+      ]
+     },
+     {
+      "module_id": "U1",
+      "width_mm": 700.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         425.0,
+         519.0,
+         210.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         430.0,
+         523.0,
+         200.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         433.0,
+         572.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         433.0,
+         624.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         433.0,
+         676.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         452.68,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         503.18,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         553.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         604.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-09",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-09.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 2000.0,
+    "doors": 4,
+    "drawers": 4,
+    "modules": 4,
+    "shelves": 3,
+    "hidden_shelves": 6,
+    "niches": 0,
+    "equipment": 1,
+    "decor": 4,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       500.0,
+       759.0,
+       210.0,
+       246.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       505.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       606.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       710.0,
+       759.0,
+       180.0,
+       246.0
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       714.0,
+       763.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       714.0,
+       822.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       714.0,
+       882.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       714.0,
+       941.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       500.0,
+       519.0,
+       270.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       505.0,
+       523.0,
+       260.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       508.0,
+       572.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       508.0,
+       624.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       508.0,
+       676.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       534.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       600.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       665.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       731.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       890.0,
+       264.0,
+       210.0,
+       741.0
+      ],
+      "module_type": "tall_fridge"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       895.0,
+       268.0,
+       200.0,
+       733.0
+      ],
+      "module_type": "tall_fridge"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       914.0,
+       308.0,
+       162.0,
+       363.15
+      ],
+      "equipment_type": "fridge"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L1",
+      "width_mm": 700.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         500.0,
+         759.0,
+         210.0,
+         246.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         505.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         606.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       }
+      ]
+     },
+     {
+      "module_id": "L3",
+      "width_mm": 600.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 4,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         710.0,
+         759.0,
+         180.0,
+         246.0
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         714.0,
+         763.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         714.0,
+         822.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         714.0,
+         882.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         714.0,
+         941.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       }
+      ]
+     },
+     {
+      "module_id": "U2",
+      "width_mm": 900.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         500.0,
+         519.0,
+         270.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         505.0,
+         523.0,
+         260.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         508.0,
+         572.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         508.0,
+         624.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         508.0,
+         676.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         534.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         600.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         665.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         731.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     },
+     {
+      "module_id": "T1",
+      "width_mm": 700.0,
+      "height_mm": 2470.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 5,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 5,
+      "niches": 0,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         890.0,
+         264.0,
+         210.0,
+         741.0
+        ],
+        "module_type": "tall_fridge"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         895.0,
+         268.0,
+         200.0,
+         733.0
+        ],
+        "module_type": "tall_fridge"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         914.0,
+         308.0,
+         162.0,
+         363.15
+        ],
+        "equipment_type": "fridge"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-10",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-10.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 1800.0,
+    "doors": 4,
+    "drawers": 4,
+    "modules": 4,
+    "shelves": 4,
+    "hidden_shelves": 1,
+    "niches": 1,
+    "equipment": 1,
+    "decor": 5,
+    "materials": [
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       530.0,
+       759.0,
+       240.0,
+       246.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "niche",
+      "bbox": [
+       542.0,
+       773.0,
+       216.0,
+       218.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       562.0,
+       803.0,
+       176.0,
+       88.0
+      ],
+      "equipment_type": "oven"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       538.0,
+       879.0,
+       224.0,
+       6
+      ],
+      "glass": false
+     },
+     {
+      "class": "module",
+      "bbox": [
+       770.0,
+       759.0,
+       180.0,
+       246.0
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       774.0,
+       763.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       774.0,
+       822.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       774.0,
+       882.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       774.0,
+       941.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       530.0,
+       519.0,
+       210.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       535.0,
+       523.0,
+       200.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       538.0,
+       572.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       538.0,
+       624.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       538.0,
+       676.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       557.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       608.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       658.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       709.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       740.0,
+       519.0,
+       330.0,
+       216.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       745.0,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       852.33,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       959.67,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       903.0,
+       523.0,
+       4,
+       208.0
+      ],
+      "decor_type": "partition"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L2",
+      "width_mm": 800.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 1,
+      "hidden_shelves": 0,
+      "niches": 1,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         530.0,
+         759.0,
+         240.0,
+         246.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "niche",
+        "bbox": [
+         542.0,
+         773.0,
+         216.0,
+         218.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         562.0,
+         803.0,
+         176.0,
+         88.0
+        ],
+        "equipment_type": "oven"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         538.0,
+         879.0,
+         224.0,
+         6
+        ],
+        "glass": false
+       }
+      ]
+     },
+     {
+      "module_id": "L3",
+      "width_mm": 600.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 4,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         770.0,
+         759.0,
+         180.0,
+         246.0
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         774.0,
+         763.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         774.0,
+         822.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         774.0,
+         882.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         774.0,
+         941.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       }
+      ]
+     },
+     {
+      "module_id": "U1",
+      "width_mm": 700.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         530.0,
+         519.0,
+         210.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         535.0,
+         523.0,
+         200.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         538.0,
+         572.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         538.0,
+         624.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         538.0,
+         676.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         557.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         608.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         658.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         709.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     },
+     {
+      "module_id": "U3",
+      "width_mm": 1100.0,
+      "height_mm": 720.0,
+      "doors": 3,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 1,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         740.0,
+         519.0,
+         330.0,
+         216.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         745.0,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         852.33,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         959.67,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         903.0,
+         523.0,
+         4,
+         208.0
+        ],
+        "decor_type": "partition"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-11",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-11.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 1600.0,
+    "doors": 4,
+    "drawers": 0,
+    "modules": 3,
+    "shelves": 6,
+    "hidden_shelves": 1,
+    "niches": 0,
+    "equipment": 0,
+    "decor": 8,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       560.0,
+       759.0,
+       210.0,
+       246.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       565.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       666.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       560.0,
+       519.0,
+       210.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       565.0,
+       523.0,
+       200.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       568.0,
+       572.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       568.0,
+       624.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       568.0,
+       676.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       587.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       638.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       688.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       739.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       770.0,
+       519.0,
+       270.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       775.0,
+       523.0,
+       260.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       778.0,
+       572.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       778.0,
+       624.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       778.0,
+       676.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       804.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       870.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       935.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       1001.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L1",
+      "width_mm": 700.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         560.0,
+         759.0,
+         210.0,
+         246.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         565.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         666.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       }
+      ]
+     },
+     {
+      "module_id": "U1",
+      "width_mm": 700.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         560.0,
+         519.0,
+         210.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         565.0,
+         523.0,
+         200.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         568.0,
+         572.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         568.0,
+         624.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         568.0,
+         676.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         587.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         638.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         688.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         739.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     },
+     {
+      "module_id": "U2",
+      "width_mm": 900.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         770.0,
+         519.0,
+         270.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         775.0,
+         523.0,
+         260.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         778.0,
+         572.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         778.0,
+         624.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         778.0,
+         676.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         804.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         870.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         935.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         1001.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-12",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-12.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 1100.0,
+    "doors": 3,
+    "drawers": 0,
+    "modules": 2,
+    "shelves": 1,
+    "hidden_shelves": 1,
+    "niches": 1,
+    "equipment": 1,
+    "decor": 1,
+    "materials": [
+     "glass",
+     "hdf",
+     "ldsp"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       635.0,
+       759.0,
+       240.0,
+       246.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "niche",
+      "bbox": [
+       647.0,
+       773.0,
+       216.0,
+       218.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       667.0,
+       803.0,
+       176.0,
+       88.0
+      ],
+      "equipment_type": "oven"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       643.0,
+       879.0,
+       224.0,
+       6
+      ],
+      "glass": false
+     },
+     {
+      "class": "module",
+      "bbox": [
+       635.0,
+       519.0,
+       330.0,
+       216.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       640.0,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       747.33,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       854.67,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       798.0,
+       523.0,
+       4,
+       208.0
+      ],
+      "decor_type": "partition"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L2",
+      "width_mm": 800.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 1,
+      "hidden_shelves": 0,
+      "niches": 1,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         635.0,
+         759.0,
+         240.0,
+         246.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "niche",
+        "bbox": [
+         647.0,
+         773.0,
+         216.0,
+         218.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         667.0,
+         803.0,
+         176.0,
+         88.0
+        ],
+        "equipment_type": "oven"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         643.0,
+         879.0,
+         224.0,
+         6
+        ],
+        "glass": false
+       }
+      ]
+     },
+     {
+      "module_id": "U3",
+      "width_mm": 1100.0,
+      "height_mm": 720.0,
+      "doors": 3,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 1,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         635.0,
+         519.0,
+         330.0,
+         216.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         640.0,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         747.33,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         854.67,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         798.0,
+         523.0,
+         4,
+         208.0
+        ],
+        "decor_type": "partition"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-13",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-13.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 1600.0,
+    "doors": 2,
+    "drawers": 4,
+    "modules": 3,
+    "shelves": 3,
+    "hidden_shelves": 5,
+    "niches": 0,
+    "equipment": 1,
+    "decor": 4,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       560.0,
+       759.0,
+       180.0,
+       246.0
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       564.0,
+       763.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       564.0,
+       822.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       564.0,
+       882.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       564.0,
+       941.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       560.0,
+       519.0,
+       270.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       565.0,
+       523.0,
+       260.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       568.0,
+       572.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       568.0,
+       624.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       568.0,
+       676.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       594.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       660.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       725.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       791.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       830.0,
+       264.0,
+       210.0,
+       741.0
+      ],
+      "module_type": "tall_fridge"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       835.0,
+       268.0,
+       200.0,
+       733.0
+      ],
+      "module_type": "tall_fridge"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       854.0,
+       308.0,
+       162.0,
+       363.15
+      ],
+      "equipment_type": "fridge"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L3",
+      "width_mm": 600.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 4,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         560.0,
+         759.0,
+         180.0,
+         246.0
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         564.0,
+         763.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         564.0,
+         822.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         564.0,
+         882.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         564.0,
+         941.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       }
+      ]
+     },
+     {
+      "module_id": "U2",
+      "width_mm": 900.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         560.0,
+         519.0,
+         270.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         565.0,
+         523.0,
+         260.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         568.0,
+         572.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         568.0,
+         624.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         568.0,
+         676.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         594.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         660.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         725.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         791.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     },
+     {
+      "module_id": "T1",
+      "width_mm": 700.0,
+      "height_mm": 2470.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 5,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 5,
+      "niches": 0,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         830.0,
+         264.0,
+         210.0,
+         741.0
+        ],
+        "module_type": "tall_fridge"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         835.0,
+         268.0,
+         200.0,
+         733.0
+        ],
+        "module_type": "tall_fridge"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         854.0,
+         308.0,
+         162.0,
+         363.15
+        ],
+        "equipment_type": "fridge"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-14",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-14.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 1700.0,
+    "doors": 4,
+    "drawers": 0,
+    "modules": 3,
+    "shelves": 3,
+    "hidden_shelves": 5,
+    "niches": 0,
+    "equipment": 2,
+    "decor": 4,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       545.0,
+       759.0,
+       300.0,
+       246.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       550.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       696.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       609.0,
+       773.0,
+       172.0,
+       140.0
+      ],
+      "equipment_type": "sink"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       545.0,
+       519.0,
+       210.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       550.0,
+       523.0,
+       200.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       553.0,
+       572.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       553.0,
+       624.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       553.0,
+       676.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       572.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       623.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       673.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       724.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       845.0,
+       264.0,
+       210.0,
+       741.0
+      ],
+      "module_type": "tall_fridge"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       850.0,
+       268.0,
+       200.0,
+       733.0
+      ],
+      "module_type": "tall_fridge"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       869.0,
+       308.0,
+       162.0,
+       363.15
+      ],
+      "equipment_type": "fridge"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L4",
+      "width_mm": 1000.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         545.0,
+         759.0,
+         300.0,
+         246.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         550.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         696.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         609.0,
+         773.0,
+         172.0,
+         140.0
+        ],
+        "equipment_type": "sink"
+       }
+      ]
+     },
+     {
+      "module_id": "U1",
+      "width_mm": 700.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         545.0,
+         519.0,
+         210.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         550.0,
+         523.0,
+         200.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         553.0,
+         572.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         553.0,
+         624.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         553.0,
+         676.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         572.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         623.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         673.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         724.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     },
+     {
+      "module_id": "T1",
+      "width_mm": 700.0,
+      "height_mm": 2470.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 5,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 5,
+      "niches": 0,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         845.0,
+         264.0,
+         210.0,
+         741.0
+        ],
+        "module_type": "tall_fridge"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         850.0,
+         268.0,
+         200.0,
+         733.0
+        ],
+        "module_type": "tall_fridge"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         869.0,
+         308.0,
+         162.0,
+         363.15
+        ],
+        "equipment_type": "fridge"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-15",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-15.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 1600.0,
+    "doors": 4,
+    "drawers": 4,
+    "modules": 4,
+    "shelves": 6,
+    "hidden_shelves": 1,
+    "niches": 0,
+    "equipment": 0,
+    "decor": 8,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       560.0,
+       759.0,
+       210.0,
+       246.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       565.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       666.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       770.0,
+       759.0,
+       180.0,
+       246.0
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       774.0,
+       763.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       774.0,
+       822.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       774.0,
+       882.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       774.0,
+       941.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       560.0,
+       519.0,
+       210.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       565.0,
+       523.0,
+       200.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       568.0,
+       572.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       568.0,
+       624.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       568.0,
+       676.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       587.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       638.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       688.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       739.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       770.0,
+       519.0,
+       270.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       775.0,
+       523.0,
+       260.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       778.0,
+       572.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       778.0,
+       624.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       778.0,
+       676.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       804.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       870.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       935.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       1001.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L1",
+      "width_mm": 700.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         560.0,
+         759.0,
+         210.0,
+         246.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         565.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         666.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       }
+      ]
+     },
+     {
+      "module_id": "L3",
+      "width_mm": 600.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 4,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         770.0,
+         759.0,
+         180.0,
+         246.0
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         774.0,
+         763.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         774.0,
+         822.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         774.0,
+         882.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         774.0,
+         941.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       }
+      ]
+     },
+     {
+      "module_id": "U1",
+      "width_mm": 700.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         560.0,
+         519.0,
+         210.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         565.0,
+         523.0,
+         200.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         568.0,
+         572.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         568.0,
+         624.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         568.0,
+         676.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         587.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         638.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         688.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         739.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     },
+     {
+      "module_id": "U2",
+      "width_mm": 900.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         770.0,
+         519.0,
+         270.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         775.0,
+         523.0,
+         260.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         778.0,
+         572.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         778.0,
+         624.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         778.0,
+         676.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         804.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         870.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         935.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         1001.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-16",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-16.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 2400.0,
+    "doors": 3,
+    "drawers": 4,
+    "modules": 4,
+    "shelves": 4,
+    "hidden_shelves": 0,
+    "niches": 1,
+    "equipment": 2,
+    "decor": 4,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       440.0,
+       759.0,
+       240.0,
+       246.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "niche",
+      "bbox": [
+       452.0,
+       773.0,
+       216.0,
+       218.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       472.0,
+       803.0,
+       176.0,
+       88.0
+      ],
+      "equipment_type": "oven"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       448.0,
+       879.0,
+       224.0,
+       6
+      ],
+      "glass": false
+     },
+     {
+      "class": "module",
+      "bbox": [
+       680.0,
+       759.0,
+       300.0,
+       246.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       685.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       831.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       744.0,
+       773.0,
+       172.0,
+       140.0
+      ],
+      "equipment_type": "sink"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       980.0,
+       759.0,
+       180.0,
+       246.0
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       984.0,
+       763.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       984.0,
+       822.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       984.0,
+       882.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       984.0,
+       941.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       440.0,
+       519.0,
+       270.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       445.0,
+       523.0,
+       260.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       448.0,
+       572.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       448.0,
+       624.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       448.0,
+       676.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       474.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       540.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       605.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       671.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L2",
+      "width_mm": 800.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 1,
+      "hidden_shelves": 0,
+      "niches": 1,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         440.0,
+         759.0,
+         240.0,
+         246.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "niche",
+        "bbox": [
+         452.0,
+         773.0,
+         216.0,
+         218.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         472.0,
+         803.0,
+         176.0,
+         88.0
+        ],
+        "equipment_type": "oven"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         448.0,
+         879.0,
+         224.0,
+         6
+        ],
+        "glass": false
+       }
+      ]
+     },
+     {
+      "module_id": "L4",
+      "width_mm": 1000.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         680.0,
+         759.0,
+         300.0,
+         246.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         685.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         831.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         744.0,
+         773.0,
+         172.0,
+         140.0
+        ],
+        "equipment_type": "sink"
+       }
+      ]
+     },
+     {
+      "module_id": "L3",
+      "width_mm": 600.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 4,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         980.0,
+         759.0,
+         180.0,
+         246.0
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         984.0,
+         763.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         984.0,
+         822.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         984.0,
+         882.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         984.0,
+         941.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       }
+      ]
+     },
+     {
+      "module_id": "U2",
+      "width_mm": 900.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         440.0,
+         519.0,
+         270.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         445.0,
+         523.0,
+         260.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         448.0,
+         572.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         448.0,
+         624.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         448.0,
+         676.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         474.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         540.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         605.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         671.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-17",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-17.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 1600.0,
+    "doors": 5,
+    "drawers": 4,
+    "modules": 3,
+    "shelves": 0,
+    "hidden_shelves": 1,
+    "niches": 0,
+    "equipment": 1,
+    "decor": 1,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       560.0,
+       759.0,
+       180.0,
+       246.0
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       564.0,
+       763.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       564.0,
+       822.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       564.0,
+       882.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       564.0,
+       941.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       740.0,
+       759.0,
+       300.0,
+       246.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       745.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       891.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       804.0,
+       773.0,
+       172.0,
+       140.0
+      ],
+      "equipment_type": "sink"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       560.0,
+       519.0,
+       330.0,
+       216.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       565.0,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       672.33,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       779.67,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       723.0,
+       523.0,
+       4,
+       208.0
+      ],
+      "decor_type": "partition"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L3",
+      "width_mm": 600.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 4,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         560.0,
+         759.0,
+         180.0,
+         246.0
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         564.0,
+         763.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         564.0,
+         822.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         564.0,
+         882.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         564.0,
+         941.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       }
+      ]
+     },
+     {
+      "module_id": "L4",
+      "width_mm": 1000.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         740.0,
+         759.0,
+         300.0,
+         246.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         745.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         891.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         804.0,
+         773.0,
+         172.0,
+         140.0
+        ],
+        "equipment_type": "sink"
+       }
+      ]
+     },
+     {
+      "module_id": "U3",
+      "width_mm": 1100.0,
+      "height_mm": 720.0,
+      "doors": 3,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 1,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         560.0,
+         519.0,
+         330.0,
+         216.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         565.0,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         672.33,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         779.67,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         723.0,
+         523.0,
+         4,
+         208.0
+        ],
+        "decor_type": "partition"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-18",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-18.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 2500.0,
+    "doors": 5,
+    "drawers": 0,
+    "modules": 4,
+    "shelves": 4,
+    "hidden_shelves": 1,
+    "niches": 1,
+    "equipment": 2,
+    "decor": 4,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       425.0,
+       759.0,
+       210.0,
+       246.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       430.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       531.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       635.0,
+       759.0,
+       240.0,
+       246.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "niche",
+      "bbox": [
+       647.0,
+       773.0,
+       216.0,
+       218.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       667.0,
+       803.0,
+       176.0,
+       88.0
+      ],
+      "equipment_type": "oven"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       643.0,
+       879.0,
+       224.0,
+       6
+      ],
+      "glass": false
+     },
+     {
+      "class": "module",
+      "bbox": [
+       875.0,
+       759.0,
+       300.0,
+       246.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       880.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       1026.0,
+       763.0,
+       144.0,
+       238.0
+      ],
+      "module_type": "lower_sink"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       939.0,
+       773.0,
+       172.0,
+       140.0
+      ],
+      "equipment_type": "sink"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       425.0,
+       519.0,
+       210.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       430.0,
+       523.0,
+       200.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       433.0,
+       572.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       433.0,
+       624.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       433.0,
+       676.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       452.68,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       503.18,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       553.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       604.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L1",
+      "width_mm": 700.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         425.0,
+         759.0,
+         210.0,
+         246.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         430.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         531.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       }
+      ]
+     },
+     {
+      "module_id": "L2",
+      "width_mm": 800.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 1,
+      "hidden_shelves": 0,
+      "niches": 1,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         635.0,
+         759.0,
+         240.0,
+         246.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "niche",
+        "bbox": [
+         647.0,
+         773.0,
+         216.0,
+         218.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         667.0,
+         803.0,
+         176.0,
+         88.0
+        ],
+        "equipment_type": "oven"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         643.0,
+         879.0,
+         224.0,
+         6
+        ],
+        "glass": false
+       }
+      ]
+     },
+     {
+      "module_id": "L4",
+      "width_mm": 1000.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         875.0,
+         759.0,
+         300.0,
+         246.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         880.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         1026.0,
+         763.0,
+         144.0,
+         238.0
+        ],
+        "module_type": "lower_sink"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         939.0,
+         773.0,
+         172.0,
+         140.0
+        ],
+        "equipment_type": "sink"
+       }
+      ]
+     },
+     {
+      "module_id": "U1",
+      "width_mm": 700.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         425.0,
+         519.0,
+         210.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         430.0,
+         523.0,
+         200.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         433.0,
+         572.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         433.0,
+         624.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         433.0,
+         676.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         452.68,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         503.18,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         553.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         604.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-19",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-19.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 2300.0,
+    "doors": 5,
+    "drawers": 4,
+    "modules": 5,
+    "shelves": 6,
+    "hidden_shelves": 6,
+    "niches": 0,
+    "equipment": 1,
+    "decor": 8,
+    "materials": [
+     "facade",
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       455.0,
+       759.0,
+       210.0,
+       246.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       460.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       561.0,
+       763.0,
+       99.0,
+       238.0
+      ],
+      "module_type": "lower_base"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       665.0,
+       759.0,
+       180.0,
+       246.0
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       669.0,
+       763.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       669.0,
+       822.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       669.0,
+       882.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       669.0,
+       941.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       455.0,
+       519.0,
+       270.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       460.0,
+       523.0,
+       260.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       463.0,
+       572.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       463.0,
+       624.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       463.0,
+       676.0,
+       254.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       489.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       555.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       620.73,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       686.23,
+       523.0,
+       4.05,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       725.0,
+       519.0,
+       210.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       730.0,
+       523.0,
+       200.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       733.0,
+       572.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       733.0,
+       624.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       733.0,
+       676.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       752.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       803.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       853.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       904.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       935.0,
+       264.0,
+       210.0,
+       741.0
+      ],
+      "module_type": "tall_fridge"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       940.0,
+       268.0,
+       200.0,
+       733.0
+      ],
+      "module_type": "tall_fridge"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       959.0,
+       308.0,
+       162.0,
+       363.15
+      ],
+      "equipment_type": "fridge"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L1",
+      "width_mm": 700.0,
+      "height_mm": 820.0,
+      "doors": 2,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         455.0,
+         759.0,
+         210.0,
+         246.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         460.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         561.0,
+         763.0,
+         99.0,
+         238.0
+        ],
+        "module_type": "lower_base"
+       }
+      ]
+     },
+     {
+      "module_id": "L3",
+      "width_mm": 600.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 4,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         665.0,
+         759.0,
+         180.0,
+         246.0
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         669.0,
+         763.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         669.0,
+         822.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         669.0,
+         882.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         669.0,
+         941.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       }
+      ]
+     },
+     {
+      "module_id": "U2",
+      "width_mm": 900.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         455.0,
+         519.0,
+         270.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         460.0,
+         523.0,
+         260.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         463.0,
+         572.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         463.0,
+         624.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         463.0,
+         676.0,
+         254.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         489.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         555.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         620.73,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         686.23,
+         523.0,
+         4.05,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     },
+     {
+      "module_id": "U1",
+      "width_mm": 700.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         725.0,
+         519.0,
+         210.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         730.0,
+         523.0,
+         200.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         733.0,
+         572.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         733.0,
+         624.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         733.0,
+         676.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         752.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         803.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         853.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         904.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     },
+     {
+      "module_id": "T1",
+      "width_mm": 700.0,
+      "height_mm": 2470.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 5,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 5,
+      "niches": 0,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         935.0,
+         264.0,
+         210.0,
+         741.0
+        ],
+        "module_type": "tall_fridge"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         940.0,
+         268.0,
+         200.0,
+         733.0
+        ],
+        "module_type": "tall_fridge"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         959.0,
+         308.0,
+         162.0,
+         363.15
+        ],
+        "equipment_type": "fridge"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "CTRL-20",
+   "kind": "controlled_b3d_page",
+   "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-20.png",
+   "label_status": "b3d_ground_truth",
+   "source": "docs/bazis/working_library/library.json",
+   "labels": {
+    "width_mm": 1800.0,
+    "doors": 4,
+    "drawers": 4,
+    "modules": 4,
+    "shelves": 4,
+    "hidden_shelves": 1,
+    "niches": 1,
+    "equipment": 1,
+    "decor": 5,
+    "materials": [
+     "glass",
+     "hdf",
+     "ldsp",
+     "profile"
+    ],
+    "objects": [
+     {
+      "class": "module",
+      "bbox": [
+       530.0,
+       759.0,
+       240.0,
+       246.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "niche",
+      "bbox": [
+       542.0,
+       773.0,
+       216.0,
+       218.0
+      ],
+      "module_type": "lower_oven"
+     },
+     {
+      "class": "equipment",
+      "bbox": [
+       562.0,
+       803.0,
+       176.0,
+       88.0
+      ],
+      "equipment_type": "oven"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       538.0,
+       879.0,
+       224.0,
+       6
+      ],
+      "glass": false
+     },
+     {
+      "class": "module",
+      "bbox": [
+       770.0,
+       759.0,
+       180.0,
+       246.0
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       774.0,
+       763.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       774.0,
+       822.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       774.0,
+       882.0,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "drawer",
+      "bbox": [
+       774.0,
+       941.5,
+       172.0,
+       56.5
+      ],
+      "module_type": "lower_drawers"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       530.0,
+       519.0,
+       210.0,
+       216.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       535.0,
+       523.0,
+       200.0,
+       208.0
+      ],
+      "module_type": "upper_glass"
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       538.0,
+       572.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       538.0,
+       624.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "shelf",
+      "bbox": [
+       538.0,
+       676.0,
+       194.0,
+       6
+      ],
+      "glass": true
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       557.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       608.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       658.67,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       709.17,
+       523.0,
+       3.15,
+       208.0
+      ],
+      "decor_type": "profile"
+     },
+     {
+      "class": "module",
+      "bbox": [
+       740.0,
+       519.0,
+       330.0,
+       216.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       745.0,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       852.33,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "door",
+      "bbox": [
+       959.67,
+       523.0,
+       105.33,
+       208.0
+      ],
+      "module_type": "upper"
+     },
+     {
+      "class": "decor",
+      "bbox": [
+       903.0,
+       523.0,
+       4,
+       208.0
+      ],
+      "decor_type": "partition"
+     }
+    ],
+    "module_details": [
+     {
+      "module_id": "L2",
+      "width_mm": 800.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 1,
+      "hidden_shelves": 0,
+      "niches": 1,
+      "equipment": 1,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         530.0,
+         759.0,
+         240.0,
+         246.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "niche",
+        "bbox": [
+         542.0,
+         773.0,
+         216.0,
+         218.0
+        ],
+        "module_type": "lower_oven"
+       },
+       {
+        "class": "equipment",
+        "bbox": [
+         562.0,
+         803.0,
+         176.0,
+         88.0
+        ],
+        "equipment_type": "oven"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         538.0,
+         879.0,
+         224.0,
+         6
+        ],
+        "glass": false
+       }
+      ]
+     },
+     {
+      "module_id": "L3",
+      "width_mm": 600.0,
+      "height_mm": 820.0,
+      "doors": 0,
+      "drawers": 4,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 0,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         770.0,
+         759.0,
+         180.0,
+         246.0
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         774.0,
+         763.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         774.0,
+         822.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         774.0,
+         882.0,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       },
+       {
+        "class": "drawer",
+        "bbox": [
+         774.0,
+         941.5,
+         172.0,
+         56.5
+        ],
+        "module_type": "lower_drawers"
+       }
+      ]
+     },
+     {
+      "module_id": "U1",
+      "width_mm": 700.0,
+      "height_mm": 720.0,
+      "doors": 1,
+      "drawers": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "visible_shelves": 3,
+      "hidden_shelves": 0,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 4,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         530.0,
+         519.0,
+         210.0,
+         216.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         535.0,
+         523.0,
+         200.0,
+         208.0
+        ],
+        "module_type": "upper_glass"
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         538.0,
+         572.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         538.0,
+         624.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "shelf",
+        "bbox": [
+         538.0,
+         676.0,
+         194.0,
+         6
+        ],
+        "glass": true
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         557.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         608.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         658.67,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         709.17,
+         523.0,
+         3.15,
+         208.0
+        ],
+        "decor_type": "profile"
+       }
+      ]
+     },
+     {
+      "module_id": "U3",
+      "width_mm": 1100.0,
+      "height_mm": 720.0,
+      "doors": 3,
+      "drawers": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "visible_shelves": 0,
+      "hidden_shelves": 1,
+      "niches": 0,
+      "equipment": 0,
+      "decor": 1,
+      "objects": [
+       {
+        "class": "module",
+        "bbox": [
+         740.0,
+         519.0,
+         330.0,
+         216.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         745.0,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         852.33,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "door",
+        "bbox": [
+         959.67,
+         523.0,
+         105.33,
+         208.0
+        ],
+        "module_type": "upper"
+       },
+       {
+        "class": "decor",
+        "bbox": [
+         903.0,
+         523.0,
+         4,
+         208.0
+        ],
+        "decor_type": "partition"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

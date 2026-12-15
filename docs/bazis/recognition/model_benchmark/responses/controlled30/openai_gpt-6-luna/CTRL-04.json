@@ -1,0 +1,253 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "CTRL-04",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 49.215,
+ "usage": {
+  "total_tokens": 4855,
+  "prompt_tokens": 3023,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1832,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1104,
+   "text_tokens": 728
+  },
+  "cost": 0.132217640022
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Ванная",
+  "total_width_mm": 1700,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1700,
+    "source": "dimension_line",
+    "confidence": 0.99
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "base_cabinet",
+    "purpose": "Тумба под раковину",
+    "bbox_pct": [
+     34.05,
+     68.64,
+     18.82,
+     22.32
+    ],
+    "width_mm": 1000,
+    "height_mm": 820,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       34.31,
+       68.93,
+       9.11,
+       21.66
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       43.49,
+       68.93,
+       9.05,
+       21.66
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [
+     {
+      "class": "sink",
+      "bbox_pct": [
+       38.1,
+       69.87,
+       10.74,
+       12.81
+      ]
+     }
+    ],
+    "confidence": 0.79,
+    "unconfirmed": [
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "tall_cabinet",
+    "purpose": "Высокий шкаф с остеклённым фасадом",
+    "bbox_pct": [
+     52.8,
+     23.82,
+     13.15,
+     67.14
+    ],
+    "width_mm": 700,
+    "height_mm": 2470,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       53.13,
+       24.29,
+       12.5,
+       66.2
+      ],
+      "opening": "hinged",
+      "glass": true,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.72,
+    "unconfirmed": [
+     "depth",
+     "shelves",
+     "materials",
+     "door opening"
+    ]
+   }
+  ],
+  "equipment": [
+   {
+    "class": "sink",
+    "bbox_pct": [
+     38.1,
+     69.87,
+     10.74,
+     12.81
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "decor": [],
+  "materials": [],
+  "notes": "Размер 1700 мм указан размерной линией для общей ширины композиции. Ширина и высота отдельных корпусов оценены пропорционально чертежу; глубина не показана. Серый элемент на фасаде высокого шкафа принят за стекло.",
+  "confidence": 0.76
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "drawer": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "shelf": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 1,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 6,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.8571,
+    "recall": 0.8571,
+    "f1": 0.8571
+   },
+   "macro_f1": 0.3571,
+   "false_objects": 1
+  },
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 3,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 2,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": true,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-04.png"
+}

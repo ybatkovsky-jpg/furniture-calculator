@@ -1,0 +1,352 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "CTRL-13",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 41.274,
+ "usage": {
+  "total_tokens": 6212,
+  "prompt_tokens": 3023,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 3020
+   },
+   "cached_tokens": 0
+  },
+  "completion_tokens": 3189,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2050
+  },
+  "cost": 0.205852761712
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Спальня",
+  "total_width_mm": 1600,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1600,
+    "source": "dimension_line",
+    "confidence": 0.99
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "shelf_unit",
+    "purpose": "Открытый стеллаж с ячейками",
+    "bbox_pct": [
+     35.03,
+     47.16,
+     16.93,
+     19.66
+    ],
+    "width_mm": 900,
+    "height_mm": 720,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       35.48,
+       52.08,
+       15.95,
+       0.38
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       35.48,
+       56.9,
+       15.95,
+       0.38
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       35.48,
+       61.63,
+       15.95,
+       0.38
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       37.24,
+       47.45,
+       0.26,
+       18.99
+      ]
+     },
+     {
+      "bbox_pct": [
+       41.28,
+       47.45,
+       0.33,
+       18.99
+      ]
+     },
+     {
+      "bbox_pct": [
+       45.31,
+       47.45,
+       0.33,
+       18.99
+      ]
+     },
+     {
+      "bbox_pct": [
+       49.41,
+       47.45,
+       0.33,
+       18.99
+      ]
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.84,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "dresser",
+    "purpose": "Комод с четырьмя выдвижными ящиками",
+    "bbox_pct": [
+     35.03,
+     68.81,
+     11.26,
+     22.5
+    ],
+    "width_mm": 600,
+    "height_mm": 820,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       35.16,
+       69.0,
+       11.07,
+       5.29
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       35.16,
+       74.48,
+       11.07,
+       5.39
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       35.16,
+       79.96,
+       11.07,
+       5.29
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       35.16,
+       85.35,
+       11.07,
+       5.39
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.93,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M3",
+    "class": "wardrobe",
+    "purpose": "Высокий шкаф с зеркальной вставкой на фасаде",
+    "bbox_pct": [
+     51.89,
+     23.91,
+     13.22,
+     67.39
+    ],
+    "width_mm": 700,
+    "height_mm": 2470,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       52.15,
+       24.29,
+       12.63,
+       66.63
+      ],
+      "opening": "hinged",
+      "glass": true,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.77,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "тип открывания",
+     "materials"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "decorative_panel",
+    "bbox_pct": [
+     53.39,
+     27.98,
+     10.16,
+     33.02
+    ],
+    "module_id": "M3"
+   }
+  ],
+  "materials": [],
+  "notes": "На листе показаны три отдельных изделия во фронтальном виде: стеллаж, комод и высокий шкаф. Размер 1600 мм указан размерной линией. Ширина и высота отдельных изделий оценены по масштабу чертежа; глубина не показана. Серая вставка на фасаде шкафа трактована как зеркало.",
+  "confidence": 0.83
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6667
+    },
+    "drawer": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "shelf": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 11,
+    "fp": 1,
+    "fn": 6,
+    "precision": 0.9167,
+    "recall": 0.6471,
+    "f1": 0.7586
+   },
+   "macro_f1": 0.5238,
+   "false_objects": 1
+  },
+  "predicted_counts": {
+   "modules": 3,
+   "doors": 1,
+   "drawers": 4,
+   "shelves": 3,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 1,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-13.png"
+}

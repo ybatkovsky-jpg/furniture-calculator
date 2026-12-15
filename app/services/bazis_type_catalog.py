@@ -32,6 +32,86 @@ TYPE_ALIASES = {
 DIMENSION_KEYS = ("width_mm", "height_mm", "depth_mm")
 
 
+def requested_features(module: dict[str, Any]) -> dict[str, Any]:
+    """Что менеджер/распознавание просит по фасадам и наполнению."""
+    facades = module.get("facades")
+    facades = facades if isinstance(facades, dict) else {}
+    drawers = module.get("drawers")
+    drawers = drawers if isinstance(drawers, dict) else {}
+    result: dict[str, Any] = {}
+    if "count" in facades:
+        try:
+            result["doors"] = int(facades.get("count") or 0)
+        except (TypeError, ValueError):
+            pass
+    if facades.get("type"):
+        result["facade_type"] = str(facades["type"])
+    if "count" in drawers:
+        try:
+            result["drawers"] = int(drawers.get("count") or 0)
+        except (TypeError, ValueError):
+            pass
+    for source, target in (
+        ("shelves", "shelves"),
+        ("niches", "niches"),
+        ("partitions", "partitions"),
+    ):
+        if module.get(source) is not None:
+            try:
+                result[target] = int(module[source])
+            except (TypeError, ValueError):
+                pass
+    if module.get("has_glass") or module.get("glass") is True:
+        result["glass"] = True
+    return result
+
+
+def feature_mismatches(
+    requested: dict[str, Any], features: dict[str, Any]
+) -> list[str]:
+    mismatches: list[str] = []
+    if "doors" in requested:
+        actual = int(features.get("doors") or 0)
+        if requested["doors"] != actual:
+            mismatches.append(
+                f"дверей: просили {requested['doors']}, у конструкции {actual}"
+            )
+    if "drawers" in requested:
+        actual = int(features.get("drawers") or 0)
+        if requested["drawers"] != actual:
+            mismatches.append(
+                f"ящиков: просили {requested['drawers']}, "
+                f"у конструкции {actual}"
+            )
+    if "shelves" in requested:
+        actual = int(features.get("shelves") or 0) + int(
+            features.get("glass_shelves") or 0
+        )
+        if requested["shelves"] != actual:
+            mismatches.append(
+                f"полок: просили {requested['shelves']}, "
+                f"у конструкции {actual}"
+            )
+    if "partitions" in requested:
+        actual = int(features.get("partitions") or 0)
+        if requested["partitions"] != actual:
+            mismatches.append(
+                f"перегородок: просили {requested['partitions']}, "
+                f"у конструкции {actual}"
+            )
+    if requested.get("glass"):
+        actual = int(features.get("glass_panels") or 0) + int(
+            features.get("glass_shelves") or 0
+        )
+        if actual <= 0:
+            mismatches.append("просили стекло, у конструкции стекла нет")
+    if requested.get("facade_type") == "glass" and not (
+        int(features.get("glass_panels") or 0) > 0
+    ):
+        mismatches.append("просили стеклянные фасады, у конструкции их нет")
+    return mismatches
+
+
 def _num(value: Any) -> float | None:
     try:
         number = float(value)
@@ -218,6 +298,7 @@ def find_candidates(
     module: dict[str, Any],
     *,
     limit: int = 3,
+    strict_features: bool = False,
 ) -> list[dict[str, Any]]:
     """Подобрать конструкции того же типа и оценить допустимость адаптации."""
     type_key = normalize_type(module.get("type"))
@@ -232,6 +313,7 @@ def find_candidates(
     by_id = {
         row["id"]: row for row in catalog.get("constructions") or []
     }
+    requested = requested_features(module)
     allowed = entry.get("allowed_dimensions_mm") or {}
     candidates = []
     for construction_id in entry["constructions"]:
@@ -258,6 +340,10 @@ def find_candidates(
                     f"{key}: {desired:g} вне диапазона "
                     f"{bounds['min']:g}…{bounds['max']:g}"
                 )
+        features = construction.get("features") or {}
+        mismatches = feature_mismatches(requested, features)
+        if strict_features:
+            reasons.extend(mismatches)
         candidates.append({
             "construction_id": construction_id,
             "type": type_key,
@@ -271,6 +357,9 @@ def find_candidates(
             "b3d_file": construction.get("b3d_file"),
             "features": construction.get("features"),
             "adaptation_history_mm": construction.get("adaptation_history_mm"),
+            "requested_features": requested,
+            "feature_mismatches": mismatches,
+            "feature_match": not mismatches,
         })
     candidates.sort(key=lambda row: (row["score"], row["construction_id"]))
     return candidates[: max(1, int(limit))]

@@ -1,0 +1,363 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "CTRL-06",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 29.34,
+ "usage": {
+  "total_tokens": 5789,
+  "prompt_tokens": 3023,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 2766,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1582
+  },
+  "cost": 0.182899440802
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 1800,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1800,
+    "source": "dimension_line",
+    "confidence": 0.99
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "shelf_unit",
+    "purpose": "Открытый навесной стеллаж",
+    "bbox_pct": [
+     33.14,
+     47.08,
+     16.93,
+     19.53
+    ],
+    "width_mm": 900,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       33.59,
+       52.08,
+       15.95,
+       0.28
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       33.59,
+       56.79,
+       15.95,
+       0.28
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       33.59,
+       61.51,
+       15.95,
+       0.28
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       35.29,
+       47.36,
+       0.39,
+       18.87
+      ]
+     },
+     {
+      "bbox_pct": [
+       39.39,
+       47.36,
+       0.39,
+       18.87
+      ]
+     },
+     {
+      "bbox_pct": [
+       43.43,
+       47.36,
+       0.39,
+       18.87
+      ]
+     },
+     {
+      "bbox_pct": [
+       47.53,
+       47.36,
+       0.39,
+       18.87
+      ]
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "appliance_housing",
+    "purpose": "Нижний корпус со встроенной духовкой и нижним фасадом",
+    "bbox_pct": [
+     33.14,
+     68.77,
+     15.04,
+     22.36
+    ],
+    "width_mm": 800,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       33.92,
+       81.04,
+       13.48,
+       8.77
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [
+     {
+      "class": "oven",
+      "bbox_pct": [
+       35.16,
+       72.74,
+       11.07,
+       8.02
+      ]
+     }
+    ],
+    "confidence": 0.87,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M3",
+    "class": "base_cabinet",
+    "purpose": "Нижний шкаф под мойку с двумя распашными фасадами",
+    "bbox_pct": [
+     48.18,
+     68.77,
+     18.75,
+     22.36
+    ],
+    "width_mm": 1000,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       48.37,
+       69.15,
+       9.11,
+       21.6
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       57.49,
+       69.15,
+       9.05,
+       21.6
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [
+     {
+      "class": "sink",
+      "bbox_pct": [
+       52.08,
+       69.99,
+       10.81,
+       12.74
+      ]
+     }
+    ],
+    "confidence": 0.83,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials"
+    ]
+   }
+  ],
+  "equipment": [
+   {
+    "class": "oven",
+    "bbox_pct": [
+     35.16,
+     72.74,
+     11.07,
+     8.02
+    ],
+    "module_id": "M2"
+   },
+   {
+    "class": "sink",
+    "bbox_pct": [
+     52.08,
+     69.99,
+     10.81,
+     12.74
+    ],
+    "module_id": "M3"
+   }
+  ],
+  "decor": [],
+  "materials": [],
+  "notes": "Размер 1800 относится к общей ширине нижней композиции. Ширины отдельных корпусов и стеллажа оценены по пропорциям чертежа; высота, глубина и материалы не указаны.",
+  "confidence": 0.87
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 2,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.6667,
+     "recall": 0.6667,
+     "f1": 0.6667
+    },
+    "drawer": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "shelf": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.8571
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 2,
+     "fp": 2,
+     "fn": 0,
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6667
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 10,
+    "fp": 3,
+    "fn": 7,
+    "precision": 0.7692,
+    "recall": 0.5882,
+    "f1": 0.6667
+   },
+   "macro_f1": 0.4558,
+   "false_objects": 3
+  },
+  "predicted_counts": {
+   "modules": 3,
+   "doors": 3,
+   "drawers": 0,
+   "shelves": 3,
+   "niches": 0,
+   "equipment": 4,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 1,
+   "niches": 1
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": true,
+   "drawers": true,
+   "shelves": false,
+   "niches": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-06.png"
+}

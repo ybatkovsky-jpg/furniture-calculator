@@ -1,0 +1,234 @@
+{
+ "model": "anthropic/claude-haiku-4.5",
+ "item_id": "album-page-0006",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 22.094,
+ "usage": {
+  "total_tokens": 4993,
+  "prompt_tokens": 3704,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1289,
+  "cost": 1.10143382466
+ },
+ "prediction": {
+  "response": {
+   "sheet_type": "technical_drawing",
+   "zone_type": "Гостиная",
+   "total_width_mm": 3200,
+   "width_source": "dimension_line",
+   "dimension_chains": [
+    {
+     "axis": "width",
+     "value_mm": 3200,
+     "source": "dimension_line",
+     "confidence": 1.0
+    },
+    {
+     "axis": "height",
+     "value_mm": 1000,
+     "source": "dimension_line",
+     "confidence": 1.0
+    },
+    {
+     "axis": "depth",
+     "value_mm": 250,
+     "source": "dimension_line",
+     "confidence": 1.0
+    }
+   ],
+   "modules": [
+    {
+     "id": "M1",
+     "class": "cabinet_body",
+     "purpose": "Тумба под TV со встроенной подсветкой",
+     "bbox_pct": [
+      10,
+      25,
+      80,
+      50
+     ],
+     "width_mm": 3200,
+     "height_mm": 1000,
+     "depth_mm": 250,
+     "doors": [
+      {
+       "bbox_pct": [
+        15,
+        35,
+        18,
+        35
+       ],
+       "opening": "sliding",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        35,
+        35,
+        18,
+        35
+       ],
+       "opening": "sliding",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        55,
+        35,
+        18,
+        35
+       ],
+       "opening": "sliding",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        75,
+        35,
+        18,
+        35
+       ],
+       "opening": "sliding",
+       "glass": false,
+       "count": 1
+      }
+     ],
+     "drawers": [],
+     "shelves": [
+      {
+       "bbox_pct": [
+        15,
+        50,
+        78,
+        3
+       ],
+       "glass": false
+      }
+     ],
+     "niches": [],
+     "partitions": [
+      {
+       "bbox_pct": [
+        33,
+        35,
+        2,
+        35
+       ],
+       "purpose": "вертикальная перегородка"
+      },
+      {
+       "bbox_pct": [
+        53,
+        35,
+        2,
+        35
+       ],
+       "purpose": "вертикальная перегородка"
+      },
+      {
+       "bbox_pct": [
+        73,
+        35,
+        2,
+        35
+       ],
+       "purpose": "вертикальная перегородка"
+      }
+     ],
+     "materials": [
+      "H3146 ST19 Дуб Лоренцо бежево-серый",
+      "Platinum grey Matt, плита EMDIWAY",
+      "Встроенная подсветка"
+     ],
+     "equipment": [
+      {
+       "class": "other",
+       "bbox_pct": [
+        45,
+        15,
+        10,
+        8
+       ],
+       "purpose": "Кабель-канал для подсветки"
+      }
+     ],
+     "confidence": 0.95,
+     "unconfirmed": []
+    }
+   ],
+   "equipment": [
+    {
+     "class": "other",
+     "bbox_pct": [
+      45,
+      15,
+      10,
+      8
+     ],
+     "module_id": "M1",
+     "purpose": "Кабель-канал подсветки"
+    }
+   ],
+   "decor": [
+    {
+     "class": "handle",
+     "bbox_pct": [
+      45,
+      50,
+      2,
+      3
+     ],
+     "module_id": "M1",
+     "purpose": "Ручка Push"
+    }
+   ],
+   "materials": [
+    "H3146 ST19 Дуб Лоренцо бежево-серый — столешница и фасады",
+    "Platinum grey Matt, плита EMDIWAY — фасад TV тумбы",
+    "Встроенная фронтальная подсветка",
+    "Зеркало с радиусом R 500 мм"
+   ],
+   "notes": "Лист содержит фронтальный вид, боковой вид, вид сверху и изометрию одного изделия. Основные размеры взяты с фронтального вида и вида сверху. Зеркало на фасаде показано в левой части (вид спереди). Четыре раздвижные двери по 800 мм каждая (всего 3200 мм). Встроенная подсветка расположена в верхней части корпуса. Ручка Push предусмотрена для раздвижных дверей.",
+   "confidence": 0.95
+  }
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 4,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": true,
+   "drawers": false,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": null,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0006.jpg"
+}

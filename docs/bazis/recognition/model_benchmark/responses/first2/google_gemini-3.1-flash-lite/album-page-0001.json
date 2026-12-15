@@ -1,0 +1,187 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "item_id": "album-page-0001",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 24.709,
+ "usage": {
+  "total_tokens": 3070,
+  "prompt_tokens": 2313,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 757,
+  "cost": 0.185987015175
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Прихожая",
+  "total_width_mm": 1650,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1650,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 2380,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "depth",
+    "value_mm": 600,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "wardrobe",
+    "purpose": "Шкаф в прихожей",
+    "bbox_pct": [
+     245,
+     128,
+     381,
+     747
+    ],
+    "width_mm": 1650,
+    "height_mm": 2380,
+    "depth_mm": 600,
+    "doors": [
+     {
+      "bbox_pct": [
+       246,
+       172,
+       176,
+       420
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       424,
+       172,
+       353,
+       420
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [
+     {
+      "bbox_pct": [
+       246,
+       592,
+       176,
+       75
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       246,
+       667,
+       176,
+       156
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [
+     {
+      "bbox_pct": [
+       424,
+       617,
+       353,
+       23
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [
+     {
+      "bbox_pct": [
+       424,
+       255,
+       353,
+       362
+      ]
+     }
+    ],
+    "partitions": [
+     {
+      "bbox_pct": [
+       418,
+       172,
+       6,
+       575
+      ]
+     }
+    ],
+    "materials": [
+     "NCS S 7020 R90B",
+     "Egger H1379 ST36 Дуб Орлеанский коричневый",
+     "ХДФ"
+    ],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "handle",
+    "bbox_pct": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "NCS S 7020 R90B",
+   "Egger H1379 ST36 Дуб Орлеанский коричневый",
+   "ХДФ"
+  ],
+  "notes": "Фасады и ящики с открыванием Push",
+  "confidence": 0.95
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 2,
+   "drawers": 2,
+   "shelves": 1,
+   "niches": 1,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "doors": 0
+  },
+  "count_exact": {
+   "doors": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0001.jpg"
+}

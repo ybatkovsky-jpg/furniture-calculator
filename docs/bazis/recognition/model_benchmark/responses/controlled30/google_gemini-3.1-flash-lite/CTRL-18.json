@@ -1,0 +1,395 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "item_id": "CTRL-18",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 38.284,
+ "usage": {
+  "total_tokens": 3731,
+  "prompt_tokens": 2301,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1430,
+  "cost": 0.295218776385
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 2500,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 2500,
+    "source": "text",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "wall_cabinet",
+    "purpose": "Навесная полка/витрина",
+    "bbox_pct": [
+     263,
+     436,
+     118,
+     222
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       270,
+       483,
+       105,
+       5
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       270,
+       567,
+       105,
+       5
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       287,
+       442,
+       5,
+       210
+      ]
+     },
+     {
+      "bbox_pct": [
+       310,
+       442,
+       5,
+       210
+      ]
+     },
+     {
+      "bbox_pct": [
+       333,
+       442,
+       5,
+       210
+      ]
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "width_mm",
+     "height_mm",
+     "depth_mm",
+     "materials"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "base_cabinet",
+    "purpose": "Тумба нижняя левая с распашными фасадами",
+    "bbox_pct": [
+     263,
+     685,
+     134,
+     215
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       269,
+       691,
+       58,
+       203
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       331,
+       691,
+       58,
+       203
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "width_mm",
+     "height_mm",
+     "depth_mm",
+     "materials"
+    ]
+   },
+   {
+    "id": "M3",
+    "class": "appliance_housing",
+    "purpose": "Тумба под духовку",
+    "bbox_pct": [
+     403,
+     685,
+     135,
+     215
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       409,
+       807,
+       123,
+       87
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [
+     {
+      "class": "oven",
+      "bbox_pct": [
+       421,
+       712,
+       99,
+       87
+      ]
+     }
+    ],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "width_mm",
+     "height_mm",
+     "depth_mm",
+     "materials"
+    ]
+   },
+   {
+    "id": "M4",
+    "class": "base_cabinet",
+    "purpose": "Тумба нижняя правая с мойкой",
+    "bbox_pct": [
+     544,
+     685,
+     134,
+     215
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       550,
+       807,
+       58,
+       87
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       612,
+       807,
+       58,
+       87
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [
+     {
+      "class": "sink",
+      "bbox_pct": [
+       585,
+       706,
+       73,
+       76
+      ]
+     }
+    ],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "width_mm",
+     "height_mm",
+     "depth_mm",
+     "materials"
+    ]
+   }
+  ],
+  "equipment": [
+   {
+    "class": "oven",
+    "bbox_pct": [
+     421,
+     712,
+     99,
+     87
+    ],
+    "module_id": "M3"
+   },
+   {
+    "class": "sink",
+    "bbox_pct": [
+     585,
+     706,
+     73,
+     76
+    ],
+    "module_id": "M4"
+   }
+  ],
+  "decor": [],
+  "materials": [],
+  "notes": "Глубина и высоты модулей не указаны на чертеже. Общая ширина композиции 2500 мм.",
+  "confidence": 0.95
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 2,
+     "fp": 3,
+     "fn": 3,
+     "precision": 0.4,
+     "recall": 0.4,
+     "f1": 0.4
+    },
+    "drawer": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "shelf": {
+     "tp": 1,
+     "fp": 1,
+     "fn": 3,
+     "precision": 0.5,
+     "recall": 0.25,
+     "f1": 0.3333
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 1,
+     "fp": 3,
+     "fn": 1,
+     "precision": 0.25,
+     "recall": 0.5,
+     "f1": 0.3333
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 8,
+    "fp": 7,
+    "fn": 12,
+    "precision": 0.5333,
+    "recall": 0.4,
+    "f1": 0.4571
+   },
+   "macro_f1": 0.2952,
+   "false_objects": 7
+  },
+  "predicted_counts": {
+   "modules": 4,
+   "doors": 5,
+   "drawers": 0,
+   "shelves": 2,
+   "niches": 0,
+   "equipment": 4,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 2,
+   "niches": 1
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": true,
+   "drawers": true,
+   "shelves": false,
+   "niches": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-18.png"
+}

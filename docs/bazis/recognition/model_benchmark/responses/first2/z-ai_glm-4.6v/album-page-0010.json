@@ -1,0 +1,126 @@
+{
+ "model": "z-ai/glm-4.6v",
+ "item_id": "album-page-0010",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 86.313,
+ "usage": {
+  "total_tokens": 4058,
+  "prompt_tokens": 3336,
+  "prompt_tokens_details": {
+   "cached_tokens": 64
+  },
+  "completion_tokens": 722,
+  "completion_tokens_details": {
+   "reasoning_tokens": 351
+  },
+  "cost": 0.177397155364
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Ванная",
+  "total_width_mm": 1228,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1228,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "height",
+    "value_mm": 2483,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "depth",
+    "value_mm": 350,
+    "source": "dimension_line",
+    "confidence": 0.9
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "tall_cabinet",
+    "purpose": "шкаф над инсталляцией",
+    "bbox_pct": [
+     21,
+     120,
+     12,
+     35
+    ],
+    "width_mm": 1228,
+    "height_mm": 2483,
+    "depth_mm": 350,
+    "doors": [
+     {
+      "bbox_pct": [
+       21,
+       120,
+       12,
+       17
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "niches": [
+     {
+      "bbox_pct": [
+       21,
+       137,
+       12,
+       17
+      ]
+     }
+    ],
+    "materials": [
+     "U211 ST9 Мигдалевый бежевый"
+    ],
+    "confidence": 0.9,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "U211 ST9 Мигдалевый бежевый"
+  ],
+  "notes": "Нет встроенной техники, только ниша для инсталляции",
+  "confidence": 0.9
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 1,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 1,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 2,
+   "drawers": 0,
+   "niches": 1
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "niches": false
+  },
+  "width_relative_error": 0.0254,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0010.jpg"
+}

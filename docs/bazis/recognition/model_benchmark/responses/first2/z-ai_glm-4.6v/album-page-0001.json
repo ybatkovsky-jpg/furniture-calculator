@@ -1,0 +1,158 @@
+{
+ "model": "z-ai/glm-4.6v",
+ "item_id": "album-page-0001",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 17.213,
+ "usage": {
+  "total_tokens": 4210,
+  "prompt_tokens": 3336,
+  "prompt_tokens_details": {
+   "cached_tokens": 64
+  },
+  "completion_tokens": 874,
+  "completion_tokens_details": {
+   "reasoning_tokens": 359
+  },
+  "cost": 0.192243558676
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Прихожая",
+  "total_width_mm": 1650,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1650,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "height",
+    "value_mm": 2380,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "depth",
+    "value_mm": 550,
+    "source": "dimension_line",
+    "confidence": 0.9
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "tall_cabinet",
+    "purpose": "шкаф в прихожей",
+    "bbox_pct": [
+     23,
+     140,
+     20,
+     30
+    ],
+    "width_mm": 1650,
+    "height_mm": 2380,
+    "depth_mm": 550,
+    "doors": [
+     {
+      "bbox_pct": [
+       23,
+       140,
+       20,
+       15
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       23,
+       155,
+       20,
+       15
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [
+     {
+      "bbox_pct": [
+       23,
+       170,
+       20,
+       10
+      ],
+      "count": 2
+     }
+    ],
+    "shelves": [
+     {
+      "bbox_pct": [
+       23,
+       180,
+       20,
+       10
+      ],
+      "glass": false
+     }
+    ],
+    "materials": [
+     "Egger H1379 ST36 Дуб Ореховый коричневый",
+     "NCS S 7020 R90B",
+     "ХДФ"
+    ],
+    "confidence": 0.9,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "handle",
+    "bbox_pct": [
+     23,
+     140,
+     20,
+     30
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "Egger H1379 ST36 Дуб Ореховый коричневый",
+   "NCS S 7020 R90B",
+   "ХДФ"
+  ],
+  "notes": "Шкаф имеет две двери, два ящика и несколько полок. Материалы указаны в спецификации.",
+  "confidence": 0.9
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 2,
+   "drawers": 2,
+   "shelves": 1,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "doors": 0
+  },
+  "count_exact": {
+   "doors": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0001.jpg"
+}

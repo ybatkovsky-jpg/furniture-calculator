@@ -1,0 +1,308 @@
+{
+ "model": "anthropic/claude-haiku-4.5",
+ "item_id": "album-page-0003",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 20.479,
+ "usage": {
+  "total_tokens": 4715,
+  "prompt_tokens": 3083,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "input_tokens": 3083,
+  "completion_tokens": 1632,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cost": 1.22016164062
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Гостиная",
+  "total_width_mm": 1750,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1750,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 851,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "depth",
+    "value_mm": 530,
+    "source": "dimension_line",
+    "confidence": 0.95
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "cabinet_body",
+    "purpose": "Остров-Сторона А-В (фронтальный вид)",
+    "bbox_pct": [
+     50,
+     45,
+     45,
+     50
+    ],
+    "width_mm": 1750,
+    "height_mm": 851,
+    "depth_mm": 530,
+    "doors": [
+     {
+      "bbox_pct": [
+       52,
+       50,
+       10,
+       35
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       63,
+       50,
+       10,
+       35
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       74,
+       50,
+       10,
+       35
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       85,
+       50,
+       10,
+       35
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       52,
+       60,
+       43,
+       2
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       52,
+       70,
+       43,
+       2
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       52,
+       50,
+       1,
+       35
+      ],
+      "description": "вертикальная перегородка"
+     },
+     {
+      "bbox_pct": [
+       63,
+       50,
+       1,
+       35
+      ],
+      "description": "вертикальная перегородка"
+     },
+     {
+      "bbox_pct": [
+       74,
+       50,
+       1,
+       35
+      ],
+      "description": "вертикальная перегородка"
+     }
+    ],
+    "materials": [
+     "Egger U727 ST9 Серый камень (фасады, стовые)",
+     "H1379 ST36 Дуб Ориентированный коричневый (столешница)"
+    ],
+    "equipment": [],
+    "confidence": 0.92,
+    "unconfirmed": []
+   },
+   {
+    "id": "M2",
+    "class": "cabinet_body",
+    "purpose": "Вид сверху - линейная база столешницы пронизная",
+    "bbox_pct": [
+     10,
+     25,
+     35,
+     15
+    ],
+    "width_mm": 1750,
+    "height_mm": null,
+    "depth_mm": 530,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       12,
+       28,
+       8,
+       4
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       21,
+       28,
+       8,
+       4
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       30,
+       28,
+       8,
+       4
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       12,
+       25,
+       1,
+       15
+      ],
+      "description": "вертикальная перегородка"
+     },
+     {
+      "bbox_pct": [
+       21,
+       25,
+       1,
+       15
+      ],
+      "description": "вертикальная перегородка"
+     },
+     {
+      "bbox_pct": [
+       30,
+       25,
+       1,
+       15
+      ],
+      "description": "вертикальная перегородка"
+     }
+    ],
+    "materials": [
+     "Egger U727 ST9 Серый камень",
+     "H1379 ST36 Дуб Ориентированный коричневый"
+    ],
+    "equipment": [],
+    "confidence": 0.85,
+    "unconfirmed": [
+     "height"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "profile",
+    "bbox_pct": [
+     50,
+     82,
+     45,
+     2
+    ],
+    "module_id": "M1",
+    "description": "Профиль Gola-U для нижней базы"
+   }
+  ],
+  "materials": [
+   "Egger U727 ST9 Серый камень - фасады, стовые",
+   "H1379 ST36 Дуб Ориентированный коричневый - столешница",
+   "Столешница ламинированно-пронизная",
+   "Цоколь - чёрный"
+  ],
+  "notes": "Лист содержит фронтальный вид (Сторона А-В), боковые виды (Сторона А, Сторона Б, Сторона В, Сторона Г), вид сверху и разрез профиля Gola-U. Все размеры взяты с размерных линий. Глубина 530 мм подтверждена боковым видом. Конструкция представляет собой остров с четырьмя дверцами фасада и внутренними полками. Материалы и артикулы указаны в условных обозначениях.",
+  "confidence": 0.9
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 4,
+   "drawers": 3,
+   "shelves": 2,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 2,
+   "drawers": 3,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": false,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0003.jpg"
+}

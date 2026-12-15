@@ -1,0 +1,500 @@
+{
+ "model": "anthropic/claude-haiku-4.5",
+ "item_id": "album-page-0002",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 26.608,
+ "usage": {
+  "total_tokens": 6445,
+  "prompt_tokens": 3704,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 2741,
+  "cost": 1.88933505306
+ },
+ "prediction": {
+  "parameter": {
+   "sheet_type": "technical_drawing",
+   "zone_type": "Кухня",
+   "total_width_mm": 4860,
+   "width_source": "dimension_line",
+   "dimension_chains": [
+    {
+     "axis": "width",
+     "value_mm": 4860,
+     "source": "dimension_line",
+     "confidence": 0.95
+    },
+    {
+     "axis": "height",
+     "value_mm": 2400,
+     "source": "dimension_line",
+     "confidence": 0.95
+    },
+    {
+     "axis": "depth",
+     "value_mm": 600,
+     "source": "dimension_line",
+     "confidence": 0.9
+    }
+   ],
+   "modules": [
+    {
+     "id": "M1",
+     "class": "base_cabinet",
+     "purpose": "Нижний шкаф с ящиками и дверцами",
+     "bbox_pct": [
+      0,
+      60,
+      35,
+      40
+     ],
+     "width_mm": 1500,
+     "height_mm": 850,
+     "depth_mm": 600,
+     "doors": [
+      {
+       "bbox_pct": [
+        5,
+        65,
+        15,
+        30
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      }
+     ],
+     "drawers": [
+      {
+       "bbox_pct": [
+        5,
+        60,
+        15,
+        8
+       ],
+       "count": 1
+      }
+     ],
+     "shelves": [],
+     "niches": [],
+     "partitions": [],
+     "materials": [
+      "Egger U727 ST9 Серый камень",
+      "ЛДСП цвет белый"
+     ],
+     "equipment": [],
+     "confidence": 0.85,
+     "unconfirmed": []
+    },
+    {
+     "id": "M2",
+     "class": "base_cabinet",
+     "purpose": "Нижний шкаф под встроенную технику",
+     "bbox_pct": [
+      35,
+      60,
+      25,
+      40
+     ],
+     "width_mm": 1200,
+     "height_mm": 850,
+     "depth_mm": 600,
+     "doors": [
+      {
+       "bbox_pct": [
+        37,
+        65,
+        10,
+        30
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      }
+     ],
+     "drawers": [],
+     "shelves": [],
+     "niches": [],
+     "partitions": [],
+     "materials": [
+      "Egger U702 ST9 Кремовый серый"
+     ],
+     "equipment": [
+      {
+       "class": "oven",
+       "bbox_pct": [
+        40,
+        70,
+        8,
+        20
+       ]
+      }
+     ],
+     "confidence": 0.8,
+     "unconfirmed": []
+    },
+    {
+     "id": "M3",
+     "class": "base_cabinet",
+     "purpose": "Нижний шкаф с мойкой",
+     "bbox_pct": [
+      60,
+      60,
+      20,
+      40
+     ],
+     "width_mm": 1000,
+     "height_mm": 850,
+     "depth_mm": 600,
+     "doors": [
+      {
+       "bbox_pct": [
+        62,
+        65,
+        16,
+        30
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 2
+      }
+     ],
+     "drawers": [],
+     "shelves": [],
+     "niches": [],
+     "partitions": [],
+     "materials": [
+      "Egger U702 ST9 Кремовый серый"
+     ],
+     "equipment": [
+      {
+       "class": "sink",
+       "bbox_pct": [
+        65,
+        68,
+        10,
+        12
+       ]
+      }
+     ],
+     "confidence": 0.85,
+     "unconfirmed": []
+    },
+    {
+     "id": "M4",
+     "class": "base_cabinet",
+     "purpose": "Нижний шкаф с ящиками",
+     "bbox_pct": [
+      80,
+      60,
+      20,
+      40
+     ],
+     "width_mm": 1000,
+     "height_mm": 850,
+     "depth_mm": 600,
+     "doors": [],
+     "drawers": [
+      {
+       "bbox_pct": [
+        82,
+        62,
+        16,
+        8
+       ],
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        82,
+        72,
+        16,
+        8
+       ],
+       "count": 1
+      }
+     ],
+     "shelves": [],
+     "niches": [],
+     "partitions": [],
+     "materials": [
+      "Egger U702 ST9 Кремовый серый"
+     ],
+     "equipment": [],
+     "confidence": 0.8,
+     "unconfirmed": []
+    },
+    {
+     "id": "M5",
+     "class": "wall_cabinet",
+     "purpose": "Верхний шкаф с дверцами",
+     "bbox_pct": [
+      0,
+      20,
+      40,
+      35
+     ],
+     "width_mm": 2000,
+     "height_mm": 720,
+     "depth_mm": 350,
+     "doors": [
+      {
+       "bbox_pct": [
+        5,
+        25,
+        18,
+        30
+       ],
+       "opening": "hinged",
+       "glass": true,
+       "count": 2
+      }
+     ],
+     "drawers": [],
+     "shelves": [
+      {
+       "bbox_pct": [
+        5,
+        40,
+        35,
+        2
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        5,
+        55,
+        35,
+        2
+       ],
+       "glass": false
+      }
+     ],
+     "niches": [],
+     "partitions": [],
+     "materials": [
+      "Egger U727 ST9 Серый камень",
+      "Стекло"
+     ],
+     "equipment": [],
+     "confidence": 0.8,
+     "unconfirmed": [
+      "glass_type"
+     ]
+    },
+    {
+     "id": "M6",
+     "class": "wall_cabinet",
+     "purpose": "Верхний шкаф открытый",
+     "bbox_pct": [
+      40,
+      20,
+      20,
+      35
+     ],
+     "width_mm": 1000,
+     "height_mm": 720,
+     "depth_mm": 350,
+     "doors": [],
+     "drawers": [],
+     "shelves": [
+      {
+       "bbox_pct": [
+        42,
+        30,
+        18,
+        2
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        42,
+        45,
+        18,
+        2
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        42,
+        50,
+        18,
+        2
+       ],
+       "glass": false
+      }
+     ],
+     "niches": [],
+     "partitions": [],
+     "materials": [
+      "Egger U702 ST9 Кремовый серый"
+     ],
+     "equipment": [],
+     "confidence": 0.75,
+     "unconfirmed": [
+      "exact_shelf_count"
+     ]
+    },
+    {
+     "id": "M7",
+     "class": "wall_cabinet",
+     "purpose": "Верхний шкаф с дверцами",
+     "bbox_pct": [
+      60,
+      20,
+      40,
+      35
+     ],
+     "width_mm": 2000,
+     "height_mm": 720,
+     "depth_mm": 350,
+     "doors": [
+      {
+       "bbox_pct": [
+        62,
+        25,
+        36,
+        30
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 3
+      }
+     ],
+     "drawers": [],
+     "shelves": [
+      {
+       "bbox_pct": [
+        62,
+        40,
+        36,
+        2
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        62,
+        55,
+        36,
+        2
+       ],
+       "glass": false
+      }
+     ],
+     "niches": [],
+     "partitions": [],
+     "materials": [
+      "Egger U702 ST9 Кремовый серый"
+     ],
+     "equipment": [],
+     "confidence": 0.85,
+     "unconfirmed": []
+    }
+   ],
+   "equipment": [
+    {
+     "class": "oven",
+     "bbox_pct": [
+      40,
+      70,
+      8,
+      20
+     ],
+     "module_id": "M2"
+    },
+    {
+     "class": "sink",
+     "bbox_pct": [
+      65,
+      68,
+      10,
+      12
+     ],
+     "module_id": "M3"
+    }
+   ],
+   "decor": [
+    {
+     "class": "handle",
+     "bbox_pct": [
+      20,
+      75,
+      1,
+      3
+     ],
+     "module_id": "M1"
+    },
+    {
+     "class": "handle",
+     "bbox_pct": [
+      45,
+      75,
+      1,
+      3
+     ],
+     "module_id": "M2"
+    },
+    {
+     "class": "handle",
+     "bbox_pct": [
+      70,
+      75,
+      1,
+      3
+     ],
+     "module_id": "M3"
+    },
+    {
+     "class": "handle",
+     "bbox_pct": [
+      90,
+      75,
+      1,
+      3
+     ],
+     "module_id": "M4"
+    }
+   ],
+   "materials": [
+    "Egger U727 ST9 Серый камень",
+    "Egger U702 ST9 Кремовый серый",
+    "ЛДСП цвет белый",
+    "Кварц-агломерат О798 Ceramica_Элегантная каменность",
+    "Стекло"
+   ],
+   "notes": "Кухонный гарнитур L-образной конфигурации. На чертеже представлены фронтальный вид, вид сверху, вид сбоку и изометрическая проекция. Встроенная техника: духовой шкаф и мойка. Глубина модулей нижних шкафов 600 мм, верхних — 350 мм. Столешница из кварц-агломерата. Все размеры в миллиметрах. Договор МИД-13/2026 от 12.03.2026.",
+   "confidence": 0.85
+  }
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "doors": 15
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": null,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0002.jpg"
+}

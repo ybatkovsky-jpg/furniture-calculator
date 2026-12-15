@@ -1,0 +1,123 @@
+{
+ "model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "item_id": "album-page-0006",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 42.912,
+ "usage": {
+  "total_tokens": 3420,
+  "prompt_tokens": 2902,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": null
+  },
+  "completion_tokens": 518,
+  "completion_tokens_details": null,
+  "cost": 0.1124593345616
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Спальня",
+  "total_width_mm": 3200,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 3200,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 185,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "depth",
+    "value_mm": 250,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "cabinet_body",
+    "purpose": "Тумба под TV с зеркалом и подсветкой",
+    "bbox_pct": [
+     0,
+     0,
+     100,
+     100
+    ],
+    "width_mm": 3200,
+    "height_mm": 185,
+    "depth_mm": 250,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый",
+     "Platinum grey Matt, плита EMDIWAY"
+    ],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "decorative_panel",
+    "bbox_pct": [
+     0,
+     0,
+     100,
+     100
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "H3146 ST19 Дуб Лоренцо бежево-серый",
+   "Platinum grey Matt, плита EMDIWAY"
+  ],
+  "notes": "Зеркало с фронтальной подсветкой, кабель-канал и ящики Push требуют уточнения при заказе.",
+  "confidence": 0.9
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 4,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": true,
+   "drawers": false,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0006.jpg"
+}

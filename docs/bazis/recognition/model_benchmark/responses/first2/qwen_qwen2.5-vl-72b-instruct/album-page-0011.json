@@ -1,0 +1,210 @@
+{
+ "model": "qwen/qwen2.5-vl-72b-instruct",
+ "item_id": "album-page-0011",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 41.71,
+ "usage": {
+  "total_tokens": 4251,
+  "prompt_tokens": 3421,
+  "prompt_tokens_details": {
+   "cached_tokens": 1216,
+   "created_cache_tokens": 2176,
+   "multimodal_tokens": {
+    "image": 2145
+   }
+  },
+  "completion_tokens": 830,
+  "completion_tokens_details": null,
+  "cost": 0.334304537736
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Ванная",
+  "total_width_mm": 1581,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1581,
+    "source": "dimension_line",
+    "confidence": 1
+   },
+   {
+    "axis": "height",
+    "value_mm": 2490,
+    "source": "dimension_line",
+    "confidence": 1
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "tall_cabinet",
+    "purpose": "хранение",
+    "bbox_pct": [
+     25,
+     25,
+     50,
+     75
+    ],
+    "width_mm": 670,
+    "height_mm": 2490,
+    "depth_mm": 666,
+    "doors": [
+     {
+      "bbox_pct": [
+       30,
+       30,
+       40,
+       40
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       30,
+       50,
+       40,
+       60
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       30,
+       40,
+       40,
+       50
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый"
+    ],
+    "equipment": [
+     {
+      "class": "washing_machine",
+      "bbox_pct": [
+       35,
+       35,
+       45,
+       45
+      ]
+     }
+    ],
+    "confidence": 0.9,
+    "unconfirmed": []
+   },
+   {
+    "id": "M2",
+    "class": "tall_cabinet",
+    "purpose": "хранение",
+    "bbox_pct": [
+     55,
+     25,
+     75,
+     75
+    ],
+    "width_mm": 911,
+    "height_mm": 2490,
+    "depth_mm": 666,
+    "doors": [
+     {
+      "bbox_pct": [
+       60,
+       30,
+       70,
+       40
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       60,
+       50,
+       70,
+       60
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       60,
+       40,
+       70,
+       50
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый"
+    ],
+    "equipment": [
+     {
+      "class": "washing_machine",
+      "bbox_pct": [
+       65,
+       35,
+       75,
+       45
+      ]
+     }
+    ],
+    "confidence": 0.9,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "H3146 ST19 Дуб Лоренцо бежево-серый"
+  ],
+  "notes": "",
+  "confidence": 0.9
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 4,
+   "drawers": 0,
+   "shelves": 2,
+   "niches": 0,
+   "equipment": 2,
+   "decor": 0
+  },
+  "count_errors": {
+   "doors": 1
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0011.jpg"
+}

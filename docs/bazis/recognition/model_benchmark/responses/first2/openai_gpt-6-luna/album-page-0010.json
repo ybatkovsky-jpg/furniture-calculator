@@ -1,0 +1,170 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "album-page-0010",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 42.899,
+ "usage": {
+  "total_tokens": 5897,
+  "prompt_tokens": 3081,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 2816,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2136,
+   "text_tokens": 680
+  },
+  "cost": 0.186242052074
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "другое",
+  "total_width_mm": 1260,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1260,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "height",
+    "value_mm": 2493,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "depth",
+    "value_mm": 350,
+    "source": "dimension_line",
+    "confidence": 0.97
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "tall_cabinet",
+    "purpose": "Шкаф над инсталляцией",
+    "bbox_pct": [
+     22.9,
+     11.8,
+     10.6,
+     30.4
+    ],
+    "width_mm": 1260,
+    "height_mm": 2493,
+    "depth_mm": 350,
+    "doors": [
+     {
+      "bbox_pct": [
+       23.4,
+       14.1,
+       3.4,
+       13.1
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       27.0,
+       14.1,
+       3.6,
+       13.1
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       30.5,
+       14.1,
+       2.5,
+       13.1
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       23.4,
+       27.3,
+       7.1,
+       13.5
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       30.5,
+       27.3,
+       2.5,
+       13.5
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "U211 ST9 Миндаль бежевый"
+    ],
+    "equipment": [],
+    "confidence": 0.84,
+    "unconfirmed": [
+     "внутреннее наполнение",
+     "материал корпуса"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "U211 ST9 Миндаль бежевый"
+  ],
+  "notes": "Ширина 1260 мм и глубина 350 мм указаны на основных видах; на виде сверху также читается размер 1264 мм. Внутренние полки и наполнение не показаны.",
+  "confidence": 0.87
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 5,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 2,
+   "drawers": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0010.jpg"
+}

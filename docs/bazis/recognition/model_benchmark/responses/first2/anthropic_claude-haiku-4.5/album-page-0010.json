@@ -1,0 +1,218 @@
+{
+ "model": "anthropic/claude-haiku-4.5",
+ "item_id": "album-page-0010",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 34.287,
+ "usage": {
+  "total_tokens": 4831,
+  "prompt_tokens": 3704,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1127,
+  "cost": 1.01352748926
+ },
+ "prediction": {
+  "response": {
+   "sheet_type": "technical_drawing",
+   "zone_type": "Ванная",
+   "total_width_mm": 1300,
+   "width_source": "dimension_line",
+   "dimension_chains": [
+    {
+     "axis": "width",
+     "value_mm": 1300,
+     "source": "dimension_line",
+     "confidence": 0.95
+    },
+    {
+     "axis": "height",
+     "value_mm": 2400,
+     "source": "dimension_line",
+     "confidence": 0.95
+    },
+    {
+     "axis": "depth",
+     "value_mm": 300,
+     "source": "dimension_line",
+     "confidence": 0.9
+    }
+   ],
+   "modules": [
+    {
+     "id": "M1",
+     "class": "tall_cabinet",
+     "purpose": "Шкаф над инсталляцией в ванной",
+     "bbox_pct": [
+      10,
+      15,
+      80,
+      85
+     ],
+     "width_mm": 1300,
+     "height_mm": 2400,
+     "depth_mm": 300,
+     "doors": [
+      {
+       "bbox_pct": [
+        12,
+        20,
+        38,
+        40
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        52,
+        20,
+        38,
+        40
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        12,
+        62,
+        38,
+        35
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        52,
+        62,
+        38,
+        35
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      }
+     ],
+     "drawers": [],
+     "shelves": [
+      {
+       "bbox_pct": [
+        12,
+        58,
+        78,
+        2
+       ],
+       "glass": false
+      }
+     ],
+     "niches": [],
+     "partitions": [
+      {
+       "bbox_pct": [
+        48,
+        20,
+        2,
+        77
+       ],
+       "description": "вертикальная перегородка"
+      }
+     ],
+     "materials": [
+      "U211 ST9 Мандала беленый"
+     ],
+     "equipment": [
+      {
+       "class": "other",
+       "bbox_pct": [
+        35,
+        75,
+        30,
+        15
+       ],
+       "description": "инсталляция/выход"
+      }
+     ],
+     "confidence": 0.92,
+     "unconfirmed": []
+    }
+   ],
+   "equipment": [
+    {
+     "class": "other",
+     "bbox_pct": [
+      35,
+      75,
+      30,
+      15
+     ],
+     "description": "инсталляция для унитаза",
+     "module_id": "M1"
+    }
+   ],
+   "decor": [
+    {
+     "class": "handle",
+     "bbox_pct": [
+      48,
+      35,
+      2,
+      3
+     ],
+     "module_id": "M1"
+    },
+    {
+     "class": "handle",
+     "bbox_pct": [
+      48,
+      78,
+      2,
+      3
+     ],
+     "module_id": "M1"
+    }
+   ],
+   "materials": [
+    "U211 ST9 Мандала беленый"
+   ],
+   "notes": "Шкаф предназначен для установки над инсталляцией в ванной комнате. На фронтальном виде видны 4 дверцы (2х2 компоновка) с горизонтальной перегородкой на уровне ~2100 мм. Боковой вид показывает глубину 300 мм. Размеры даны в миллиметрах. Материал фасадов: U211 ST9 Мандала беленый. На чертеже представлены виды сверху, спереди (два варианта), сбоку и изометрия.",
+   "confidence": 0.92
+  }
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 3,
+   "drawers": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": false,
+   "drawers": true,
+   "niches": true
+  },
+  "width_relative_error": null,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0010.jpg"
+}

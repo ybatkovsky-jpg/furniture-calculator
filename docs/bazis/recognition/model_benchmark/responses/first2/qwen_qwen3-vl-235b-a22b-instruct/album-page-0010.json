@@ -1,0 +1,140 @@
+{
+ "model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "item_id": "album-page-0010",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 34.773,
+ "usage": {
+  "total_tokens": 3437,
+  "prompt_tokens": 2902,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": null
+  },
+  "completion_tokens": 535,
+  "completion_tokens_details": null,
+  "cost": 0.114082888608
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Ванная",
+  "total_width_mm": 1260,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1260,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 2493,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "depth",
+    "value_mm": 350,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "tall_cabinet",
+    "purpose": "шкаф над инсталляцией",
+    "bbox_pct": [
+     20,
+     15,
+     45,
+     85
+    ],
+    "width_mm": 1260,
+    "height_mm": 2493,
+    "depth_mm": 350,
+    "doors": [
+     {
+      "bbox_pct": [
+       22,
+       20,
+       40,
+       40
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       22,
+       60,
+       40,
+       40
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [
+     {
+      "bbox_pct": [
+       22,
+       40,
+       40,
+       20
+      ]
+     }
+    ],
+    "partitions": [],
+    "materials": [
+     "U211 ST9 Миндаль бежевый"
+    ],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "U211 ST9 Миндаль бежевый"
+  ],
+  "notes": "Шкаф предназначен для установки над инсталляцией. Размеры даны в миллиметрах. Обмеры выполнены ручным способом.",
+  "confidence": 0.95
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 2,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 1,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 1,
+   "drawers": 0,
+   "niches": 1
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "niches": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0010.jpg"
+}

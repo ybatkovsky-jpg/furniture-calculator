@@ -1,0 +1,114 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "item_id": "album-page-0008",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 5.401,
+ "usage": {
+  "total_tokens": 2801,
+  "prompt_tokens": 2313,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "cached_tokens": 2313
+  },
+  "completion_tokens": 488,
+  "cost": 0.0857168164905
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Детская",
+  "total_width_mm": 2200,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 2200,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 1800,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "depth",
+    "value_mm": 1100,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "other",
+    "purpose": "Кровать в детской",
+    "bbox_pct": [
+     36,
+     47,
+     28,
+     48
+    ],
+    "width_mm": 2200,
+    "height_mm": 1800,
+    "depth_mm": 1100,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Ice grey Gloss, плита EMDIWAY",
+     "Велюр сине-серый"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "Ice grey Gloss, плита EMDIWAY",
+   "Краска в цвет Ice grey Gloss, плита EMDIWAY",
+   "Ламелии, ступени",
+   "Велюр для мягких панелей сине-серый"
+  ],
+  "notes": "Технический чертеж кровати в детской с несколькими проекциями (Вид-1, Вид-2, Вид-3, Вид-4, Вид - сверху).",
+  "confidence": 0.95
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": true,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0008.jpg"
+}

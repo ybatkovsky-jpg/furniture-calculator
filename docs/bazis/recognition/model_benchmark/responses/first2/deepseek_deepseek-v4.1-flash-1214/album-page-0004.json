@@ -1,0 +1,238 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "item_id": "album-page-0004",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 35.643,
+ "usage": {
+  "total_tokens": 10483,
+  "prompt_tokens": 2249,
+  "prompt_tokens_details": {
+   "cached_tokens": 1024
+  },
+  "completion_tokens": 8234,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6979
+  },
+  "cost": 0.612082501830228
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Гостиная",
+  "total_width_mm": null,
+  "width_source": "unknown",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1830,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "width",
+    "value_mm": 895,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "height",
+    "value_mm": 2480,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "height",
+    "value_mm": 300,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "depth",
+    "value_mm": 350,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "depth",
+    "value_mm": 16,
+    "source": "dimension_line",
+    "confidence": 0.85
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "base_cabinet",
+    "purpose": "TV тумба напольная с двумя push-ящиками и скруглёнными фасадами",
+    "bbox_pct": [
+     33.5,
+     26.0,
+     18.5,
+     8.0
+    ],
+    "width_mm": 1830,
+    "height_mm": 300,
+    "depth_mm": 350,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       35.0,
+       27.0,
+       7.8,
+       5.5
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       42.8,
+       27.0,
+       7.8,
+       5.5
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Egger U727 ST9 Серый камень (фасады)",
+     "Egger H1379 ST36 Дуб Орлеанский коричневый горизонт (столешница/корпус)"
+    ],
+    "equipment": [
+     {
+      "class": "other",
+      "bbox_pct": [
+       43.0,
+       26.6,
+       2.0,
+       1.8
+      ]
+     }
+    ],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "shelves",
+     "niches",
+     "drawer_mechanism"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "other",
+    "purpose": "Декоративная мебельная панель с LED-подсветкой и металлическим молдингом",
+    "bbox_pct": [
+     16.5,
+     10.5,
+     10.5,
+     40.5
+    ],
+    "width_mm": 895,
+    "height_mm": 2480,
+    "depth_mm": 16,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Egger H1379 ST36 Дуб Орлеанский коричневый",
+     "Молдинг металлический черный матовый",
+     "Профиль для светодиодной ленты 3000К"
+    ],
+    "equipment": [],
+    "confidence": 0.85,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [
+   {
+    "class": "other",
+    "bbox_pct": [
+     43.0,
+     26.6,
+     2.0,
+     1.8
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "decor": [
+   {
+    "class": "profile",
+    "bbox_pct": [
+     18.2,
+     11.5,
+     0.6,
+     28.0
+    ],
+    "module_id": "M2"
+   },
+   {
+    "class": "profile",
+    "bbox_pct": [
+     19.1,
+     11.5,
+     0.6,
+     28.0
+    ],
+    "module_id": "M2"
+   },
+   {
+    "class": "trim",
+    "bbox_pct": [
+     20.5,
+     11.5,
+     0.6,
+     32.0
+    ],
+    "module_id": "M2"
+   },
+   {
+    "class": "profile",
+    "bbox_pct": [
+     22.5,
+     11.5,
+     0.6,
+     18.0
+    ],
+    "module_id": "M2"
+   }
+  ],
+  "materials": [
+   "Egger H1379 ST36 Дуб Орлеанский коричневый",
+   "Egger U727 ST9 Серый камень",
+   "Молдинг металлический черный матовый",
+   "Профиль для светодиодной ленты 3000К",
+   "Столешница H1379 ST36 Дуб Орлеанский коричневый горизонт"
+  ],
+  "notes": "На листе два изделия: мебельная панель 895×2480×16 мм и TV тумба 1830×300×350 мм; общий габарит композиции не задан. TV тумба имеет два push-ящика по 780 мм и скругления фасада R50 по краям; розетки/кабель-канал уточняются на месте. Глубина тумбы 350 мм подтверждена видом сбоку, толщина панели 16 мм — верхним видом. Внутренние полки и механизмы ящиков не показаны.",
+  "confidence": 0.86
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 0,
+   "drawers": 2,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 2,
+   "decor": 4
+  },
+  "count_errors": {
+   "doors": 2
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": null,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0004.jpg"
+}

@@ -1,0 +1,170 @@
+{
+ "model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "item_id": "album-page-0008",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 47.127,
+ "usage": {
+  "total_tokens": 3578,
+  "prompt_tokens": 2902,
+  "prompt_tokens_details": {
+   "cached_tokens": 1264,
+   "cache_write_tokens": null
+  },
+  "completion_tokens": 676,
+  "completion_tokens_details": null,
+  "cost": 0.1152028804368
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Детская",
+  "total_width_mm": 2200,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 2200,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 1800,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "depth",
+    "value_mm": 1136,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "cabinet_body",
+    "purpose": "кровать с ящиками и полками",
+    "bbox_pct": [
+     0,
+     0,
+     100,
+     100
+    ],
+    "width_mm": 2200,
+    "height_mm": 1800,
+    "depth_mm": 1136,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       10,
+       30,
+       90,
+       10
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       10,
+       40,
+       90,
+       10
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       10,
+       50,
+       90,
+       10
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [
+     {
+      "bbox_pct": [
+       10,
+       60,
+       90,
+       5
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       10,
+       65,
+       90,
+       5
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       10,
+       20,
+       90,
+       5
+      ]
+     }
+    ],
+    "materials": [
+     "Ice grey Gloss, плита EMDIWAY",
+     "Велюр сине-серый",
+     "Мягк. панели Велюр сине-серый"
+    ],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "Ice grey Gloss, плита EMDIWAY",
+   "Велюр сине-серый",
+   "Мягк. панели Велюр сине-серый"
+  ],
+  "notes": "Все размеры даны в миллиметрах. Обмеры выполнены ручным способом с помощью рулеток. Шкафы для встроенной техники не предусмотрены.",
+  "confidence": 0.95
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 3,
+   "shelves": 2,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 3,
+   "shelves": 2,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": true,
+   "drawers": false,
+   "shelves": false,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0008.jpg"
+}

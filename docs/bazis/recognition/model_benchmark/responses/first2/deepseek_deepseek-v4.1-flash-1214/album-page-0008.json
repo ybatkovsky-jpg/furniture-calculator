@@ -1,0 +1,131 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "item_id": "album-page-0008",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 31.203,
+ "usage": {
+  "total_tokens": 8151,
+  "prompt_tokens": 2249,
+  "prompt_tokens_details": {
+   "cached_tokens": 1024
+  },
+  "completion_tokens": 5902,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5336
+  },
+  "cost": 0.445047441409428
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Детская",
+  "total_width_mm": 2200,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 2200,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "height",
+    "value_mm": 1800,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "depth",
+    "value_mm": 1136,
+    "source": "dimension_line",
+    "confidence": 0.9
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "other",
+    "purpose": "Детская кровать с мягкими панелями, ламелями и встроенными ступенями",
+    "bbox_pct": [
+     6.5,
+     13.5,
+     19,
+     22.5
+    ],
+    "width_mm": 2200,
+    "height_mm": 1800,
+    "depth_mm": 1136,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Ice grey Gloss, плита EMDIWAY",
+     "Велор сине-серый",
+     "Ламели в цвет каркаса",
+     "Краска в цвет Ice grey Gloss, плита EMDIWAY"
+    ],
+    "equipment": [],
+    "confidence": 0.85,
+    "unconfirmed": [
+     "внутреннее наполнение (полки/ящики)",
+     "точная конструкция крепления ступеней"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "decorative_panel",
+    "bbox_pct": [
+     8,
+     15.5,
+     16.5,
+     2
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "Ice grey Gloss, плита EMDIWAY",
+   "Велор сине-серый",
+   "Ламели в цвет каркаса",
+   "Краска в цвет Ice grey Gloss, плита EMDIWAY"
+  ],
+  "notes": "На листе несколько видов одной кровати: Вид-1 и Вид-3 — фронтальные проекции 2200×1800, Вид-2 и Вид-4 — боковые/торцевые 1136×1800, Вид сверху подтверждает габарит 2200×1136. За основной модуль принят Вид-1. Размеры читаются: ширина 2200 мм (цепочка 100+2000+100), высота 1800 мм, глубина 1136 мм. Встроенной техники, дверей и ящиков на листе не показано. Мягкие панели показаны как декоративный элемент.",
+  "confidence": 0.85
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": true,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0008.jpg"
+}

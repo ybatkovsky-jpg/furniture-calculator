@@ -1,0 +1,139 @@
+{
+ "model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "item_id": "CTRL-17",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 62.619,
+ "usage": {
+  "total_tokens": 2980,
+  "prompt_tokens": 2854,
+  "prompt_tokens_details": {
+   "cached_tokens": 1264,
+   "cache_write_tokens": null
+  },
+  "completion_tokens": 126,
+  "completion_tokens_details": null,
+  "cost": 0.06163427901279999
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 1600,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1600,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [],
+  "equipment": [],
+  "decor": [],
+  "materials": [],
+  "notes": "",
+  "confidence": 0.0
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "door": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 5,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "drawer": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "shelf": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 14,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "macro_f1": 0.0,
+   "false_objects": 0
+  },
+  "predicted_counts": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 3,
+   "doors": 5,
+   "drawers": 4,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": false,
+   "drawers": false,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-17.png"
+}

@@ -1,0 +1,12 @@
+{
+ "source": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\L1_v6.b3d",
+ "output": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\adapted\\L1_blocked_test.b3d",
+ "requested": {
+  "width": 900.0,
+  "depth": null
+ },
+ "result": {
+  "status": "error",
+  "error": "Error: адаптация закрытого/ящичного корпуса не поддерживается"
+ }
+}

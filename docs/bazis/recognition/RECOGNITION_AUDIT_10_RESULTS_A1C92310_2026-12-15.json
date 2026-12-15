@@ -1,0 +1,423 @@
+{
+ "generated_at": "2026-12-16 00:00:28",
+ "labels": "docs\\bazis\\recognition\\RECOGNITION_AUDIT_10_2026-12-15.json",
+ "recognition_source": "docs\\bazis\\recognition\\RECOGNITION_RUN_10_A1C92310_2026-12-15.json",
+ "prompt_version_run": "a1c92310",
+ "prompt_version_current": "a1c92310",
+ "fallback_applied": false,
+ "pages": 10,
+ "metrics": {
+  "width": {
+   "measured": 8,
+   "exact": 8,
+   "exact_rate": 1.0,
+   "mean_abs_error": 0.0,
+   "max_abs_error": 0.0,
+   "mean_relative_error": 0.0
+  },
+  "doors": {
+   "measured": 10,
+   "exact": 4,
+   "exact_rate": 0.4,
+   "mean_abs_error": 1.7,
+   "max_abs_error": 4
+  },
+  "drawers": {
+   "measured": 5,
+   "exact": 5,
+   "exact_rate": 1.0,
+   "mean_abs_error": 0.0,
+   "max_abs_error": 0
+  },
+  "modules": {
+   "measured": 6,
+   "exact": 4,
+   "exact_rate": 0.6667,
+   "mean_abs_error": 0.6667,
+   "max_abs_error": 3
+  },
+  "shelves": {
+   "measured": 3,
+   "exact": 3,
+   "exact_rate": 1.0,
+   "mean_abs_error": 0.0,
+   "max_abs_error": 0
+  },
+  "niches": {
+   "measured": 6,
+   "exact": 6,
+   "exact_rate": 1.0,
+   "mean_abs_error": 0.0,
+   "max_abs_error": 0
+  },
+  "materials": {
+   "measured": 5,
+   "exact": 3,
+   "exact_rate": 0.6,
+   "mean_abs_error": 0.4,
+   "max_abs_error": 1
+  }
+ },
+ "zone": {
+  "measured": 8,
+  "exact": 8,
+  "exact_rate": 1.0
+ },
+ "schema_audit": {
+  "run_modules_have_niches": true,
+  "run_modules_have_uncertain_fields": true,
+  "recognized_module_has_niches": true,
+  "recognized_module_has_uncertain_fields": true,
+  "recognized_module_has_shelves": true,
+  "prompt_mentions_shelves": true,
+  "prompt_mentions_niches": true,
+  "materials_scope": "page-global list, not per module",
+  "shelves_default_in_parser": "module_data.get('shelves', 0)"
+ },
+ "rows": [
+  {
+   "page": "0001",
+   "id": "album-page-0001",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "truth": {
+    "zone": "прихожая",
+    "total_width_mm": 1650,
+    "doors": 2,
+    "drawers": null,
+    "modules": null,
+    "shelves": null,
+    "niches": null,
+    "materials": null
+   },
+   "predicted": {
+    "zone": "Прихожая",
+    "total_width_mm": 1650,
+    "doors": 2,
+    "drawers": 0,
+    "modules": 2,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 3
+   },
+   "errors": {
+    "width": 0.0,
+    "doors": 0
+   },
+   "width_error": 0.0,
+   "zone_match": true
+  },
+  {
+   "page": "0002",
+   "id": "album-page-0002",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "truth": {
+    "zone": "угловая кухня",
+    "total_width_mm": 4860,
+    "doors": 15,
+    "drawers": null,
+    "modules": null,
+    "shelves": null,
+    "niches": null,
+    "materials": null
+   },
+   "predicted": {
+    "zone": "Кухня",
+    "total_width_mm": 4860,
+    "doors": 12,
+    "drawers": 0,
+    "modules": 11,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 5
+   },
+   "errors": {
+    "width": 0.0,
+    "doors": 3
+   },
+   "width_error": 0.0,
+   "zone_match": true
+  },
+  {
+   "page": "0003",
+   "id": "album-page-0003",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0003, визуальная проверка 2026-12-15",
+   "truth": {
+    "zone": "кухня",
+    "total_width_mm": 1750,
+    "doors": 6,
+    "drawers": 6,
+    "modules": 2,
+    "shelves": null,
+    "niches": 0,
+    "materials": 2
+   },
+   "predicted": {
+    "zone": "Кухня",
+    "total_width_mm": 1750,
+    "doors": 6,
+    "drawers": 6,
+    "modules": 2,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 2
+   },
+   "errors": {
+    "width": 0.0,
+    "doors": 0,
+    "drawers": 0,
+    "modules": 0,
+    "niches": 0,
+    "materials": 0
+   },
+   "width_error": 0.0,
+   "zone_match": true
+  },
+  {
+   "page": "0004",
+   "id": "album-page-0004",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "truth": {
+    "zone": "гостиная",
+    "total_width_mm": 1830,
+    "doors": 2,
+    "drawers": null,
+    "modules": null,
+    "shelves": null,
+    "niches": null,
+    "materials": null
+   },
+   "predicted": {
+    "zone": "Гостиная",
+    "total_width_mm": 1830,
+    "doors": 1,
+    "drawers": 0,
+    "modules": 1,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 3
+   },
+   "errors": {
+    "width": 0.0,
+    "doors": 1
+   },
+   "width_error": 0.0,
+   "zone_match": true
+  },
+  {
+   "page": "0005",
+   "id": "album-page-0005",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0005, визуальная проверка 2026-12-15",
+   "truth": {
+    "zone": "гостиная",
+    "total_width_mm": 3080,
+    "doors": 0,
+    "drawers": 0,
+    "modules": 0,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 2,
+    "note": "раздвижная дверь/перегородка, не корпусная мебель"
+   },
+   "predicted": {
+    "zone": "Гостиная",
+    "total_width_mm": 3080,
+    "doors": 3,
+    "drawers": 0,
+    "modules": 3,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 3
+   },
+   "errors": {
+    "width": 0.0,
+    "doors": 3,
+    "drawers": 0,
+    "modules": 3,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 1
+   },
+   "width_error": 0.0,
+   "zone_match": true
+  },
+  {
+   "page": "0006",
+   "id": "album-page-0006",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0006, визуальная проверка 2026-12-15",
+   "truth": {
+    "zone": "спальня",
+    "total_width_mm": 3200,
+    "depth_mm": 250,
+    "doors": 0,
+    "drawers": 4,
+    "modules": 1,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 2
+   },
+   "predicted": {
+    "zone": "Спальня",
+    "total_width_mm": 3200,
+    "doors": 4,
+    "drawers": 4,
+    "modules": 1,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 2
+   },
+   "errors": {
+    "width": 0.0,
+    "doors": 4,
+    "drawers": 0,
+    "modules": 0,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 0
+   },
+   "width_error": 0.0,
+   "zone_match": true
+  },
+  {
+   "page": "0007",
+   "id": "album-page-0007",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0007, визуальная проверка 2026-12-15",
+   "truth": {
+    "zone": "спальня",
+    "total_width_mm": 1600,
+    "doors": 3,
+    "drawers": null,
+    "modules": 3,
+    "shelves": null,
+    "niches": 0,
+    "materials": 4
+   },
+   "predicted": {
+    "zone": "Спальня",
+    "total_width_mm": 1600,
+    "doors": 3,
+    "drawers": 0,
+    "modules": 3,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 4
+   },
+   "errors": {
+    "width": 0.0,
+    "doors": 0,
+    "modules": 0,
+    "niches": 0,
+    "materials": 0
+   },
+   "width_error": 0.0,
+   "zone_match": true
+  },
+  {
+   "page": "0008",
+   "id": "album-page-0008",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "truth": {
+    "zone": "детская",
+    "total_width_mm": 2200,
+    "doors": 0,
+    "drawers": 0,
+    "modules": 0,
+    "shelves": 0,
+    "niches": 0,
+    "materials": null
+   },
+   "predicted": {
+    "zone": "Детская",
+    "total_width_mm": 2200,
+    "doors": 0,
+    "drawers": 0,
+    "modules": 0,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 3
+   },
+   "errors": {
+    "width": 0.0,
+    "doors": 0,
+    "drawers": 0,
+    "modules": 0,
+    "shelves": 0,
+    "niches": 0
+   },
+   "width_error": 0.0,
+   "zone_match": true
+  },
+  {
+   "page": "0010",
+   "id": "album-page-0010",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0010, визуальная проверка 2026-12-15",
+   "truth": {
+    "zone": "ванная",
+    "total_width_mm": 1260,
+    "height_mm": 2493,
+    "depth_mm": 350,
+    "doors": 3,
+    "drawers": 0,
+    "modules": 1,
+    "shelves": null,
+    "niches": 0,
+    "materials": 1
+   },
+   "predicted": {
+    "zone": null,
+    "total_width_mm": 0,
+    "doors": 0,
+    "drawers": 0,
+    "modules": 0,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 0
+   },
+   "errors": {
+    "doors": 3,
+    "drawers": 0,
+    "modules": 1,
+    "niches": 0,
+    "materials": 1
+   }
+  },
+  {
+   "page": "0011",
+   "id": "album-page-0011",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "truth": {
+    "zone": "ванная",
+    "total_width_mm": 1581,
+    "doors": 3,
+    "drawers": null,
+    "modules": null,
+    "shelves": null,
+    "niches": null,
+    "materials": null
+   },
+   "predicted": {
+    "zone": null,
+    "total_width_mm": 0,
+    "doors": 0,
+    "drawers": 0,
+    "modules": 0,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 0
+   },
+   "errors": {
+    "doors": 3
+   }
+  }
+ ],
+ "note": "Пять страниц подтверждены брифом собственника; пять — agent_reviewed по исходным чертежам, ожидают технолога. Пустые поля эталона в метрики не входят."
+}

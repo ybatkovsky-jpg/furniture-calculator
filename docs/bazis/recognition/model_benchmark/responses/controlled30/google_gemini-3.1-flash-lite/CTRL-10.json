@@ -1,0 +1,407 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "item_id": "CTRL-10",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 15.397,
+ "usage": {
+  "total_tokens": 3896,
+  "prompt_tokens": 2301,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1595,
+  "cost": 0.322079045535
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "другое",
+  "total_width_mm": 1800,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1800,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "wall_cabinet",
+    "purpose": "Верхний шкаф со стеклом/полками",
+    "bbox_pct": [
+     330,
+     471,
+     169,
+     196
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       336,
+       521,
+       157,
+       10
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       336,
+       574,
+       157,
+       10
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       374,
+       478,
+       10,
+       182
+      ]
+     },
+     {
+      "bbox_pct": [
+       415,
+       478,
+       10,
+       182
+      ]
+     },
+     {
+      "bbox_pct": [
+       456,
+       478,
+       10,
+       182
+      ]
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.8,
+    "unconfirmed": [
+     "width_mm",
+     "height_mm",
+     "depth_mm",
+     "materials"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "wall_cabinet",
+    "purpose": "Верхний глухой шкаф",
+    "bbox_pct": [
+     501,
+     471,
+     168,
+     196
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       507,
+       478,
+       51,
+       182
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       561,
+       478,
+       51,
+       182
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       615,
+       478,
+       51,
+       182
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.8,
+    "unconfirmed": [
+     "width_mm",
+     "height_mm",
+     "depth_mm",
+     "materials"
+    ]
+   },
+   {
+    "id": "M3",
+    "class": "appliance_housing",
+    "purpose": "Шкаф под встроенную технику",
+    "bbox_pct": [
+     330,
+     687,
+     169,
+     210
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [
+     {
+      "class": "oven",
+      "bbox_pct": [
+       351,
+       725,
+       127,
+       85
+      ],
+      "module_id": "M3"
+     }
+    ],
+    "confidence": 0.8,
+    "unconfirmed": [
+     "width_mm",
+     "height_mm",
+     "depth_mm",
+     "materials"
+    ]
+   },
+   {
+    "id": "M4",
+    "class": "dresser",
+    "purpose": "Тумба с ящиками",
+    "bbox_pct": [
+     501,
+     687,
+     92,
+     210
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       507,
+       693,
+       80,
+       31
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       507,
+       727,
+       80,
+       31
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       507,
+       762,
+       80,
+       31
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       507,
+       796,
+       80,
+       31
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       507,
+       830,
+       80,
+       31
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       507,
+       864,
+       80,
+       27
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.8,
+    "unconfirmed": [
+     "width_mm",
+     "height_mm",
+     "depth_mm",
+     "materials"
+    ]
+   }
+  ],
+  "equipment": [
+   {
+    "class": "oven",
+    "bbox_pct": [
+     351,
+     725,
+     127,
+     85
+    ],
+    "module_id": "M3"
+   }
+  ],
+  "decor": [],
+  "materials": [],
+  "notes": "Высота, глубина модулей и габариты отдельных элементов не указаны на чертеже. Общая ширина по размерной линии 1800 мм.",
+  "confidence": 0.85
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 1,
+     "fp": 2,
+     "fn": 3,
+     "precision": 0.3333,
+     "recall": 0.25,
+     "f1": 0.2857
+    },
+    "drawer": {
+     "tp": 0,
+     "fp": 6,
+     "fn": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "shelf": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 1,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6667
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 5,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 6,
+    "fp": 11,
+    "fn": 17,
+    "precision": 0.3529,
+    "recall": 0.2609,
+    "f1": 0.3
+   },
+   "macro_f1": 0.2789,
+   "false_objects": 11
+  },
+  "predicted_counts": {
+   "modules": 4,
+   "doors": 3,
+   "drawers": 6,
+   "shelves": 2,
+   "niches": 0,
+   "equipment": 2,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 1,
+   "drawers": 2,
+   "shelves": 2,
+   "niches": 1
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": false,
+   "shelves": false,
+   "niches": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-10.png"
+}

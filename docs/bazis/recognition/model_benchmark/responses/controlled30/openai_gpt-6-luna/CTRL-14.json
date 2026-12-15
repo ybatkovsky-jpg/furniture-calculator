@@ -1,0 +1,344 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "CTRL-14",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 25.164,
+ "usage": {
+  "total_tokens": 5882,
+  "prompt_tokens": 3023,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 2859,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1749
+  },
+  "cost": 0.187945915612
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Ванная",
+  "total_width_mm": 1700,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1700,
+    "source": "dimension_line",
+    "confidence": 0.99
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "shelf_unit",
+    "purpose": "Настенный открытый стеллаж",
+    "bbox_pct": [
+     34.05,
+     46.99,
+     13.15,
+     19.49
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       34.5,
+       51.8,
+       12.2,
+       0.35
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       34.5,
+       56.5,
+       12.2,
+       0.35
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       34.5,
+       61.2,
+       12.2,
+       0.35
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       35.8,
+       47.3,
+       0.3,
+       18.2
+      ]
+     },
+     {
+      "bbox_pct": [
+       39.0,
+       47.3,
+       0.3,
+       18.2
+      ]
+     },
+     {
+      "bbox_pct": [
+       42.1,
+       47.3,
+       0.3,
+       18.2
+      ]
+     },
+     {
+      "bbox_pct": [
+       45.3,
+       47.3,
+       0.3,
+       18.2
+      ]
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "base_cabinet",
+    "purpose": "Тумба под раковину",
+    "bbox_pct": [
+     34.05,
+     68.64,
+     18.82,
+     22.22
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       34.4,
+       69.0,
+       9.0,
+       21.6
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       43.5,
+       69.0,
+       9.0,
+       21.6
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [
+     {
+      "class": "sink",
+      "bbox_pct": [
+       38.1,
+       69.9,
+       10.7,
+       12.8
+      ]
+     }
+    ],
+    "confidence": 0.84,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M3",
+    "class": "tall_cabinet",
+    "purpose": "Высокий шкаф с зеркальным фасадом",
+    "bbox_pct": [
+     52.8,
+     23.92,
+     13.15,
+     67.04
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       53.15,
+       24.2,
+       12.5,
+       66.3
+      ],
+      "opening": "hinged",
+      "glass": true,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.67,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "door_opening",
+     "mirror_material"
+    ]
+   }
+  ],
+  "equipment": [
+   {
+    "class": "sink",
+    "bbox_pct": [
+     38.1,
+     69.9,
+     10.7,
+     12.8
+    ],
+    "module_id": "M2"
+   }
+  ],
+  "decor": [],
+  "materials": [],
+  "notes": "На листе указан только общий размер по ширине 1700 мм. Размеры отдельных корпусов, высоты и глубины не указаны. Серую форму на тумбе интерпретировал как раковину, серую вставку высокого шкафа — как зеркальную часть фасада; эти трактовки требуют подтверждения.",
+  "confidence": 0.81
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.8571
+    },
+    "drawer": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "shelf": {
+     "tp": 0,
+     "fp": 3,
+     "fn": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 1,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 7,
+    "fp": 4,
+    "fn": 9,
+    "precision": 0.6364,
+    "recall": 0.4375,
+    "f1": 0.5185
+   },
+   "macro_f1": 0.3367,
+   "false_objects": 4
+  },
+  "predicted_counts": {
+   "modules": 3,
+   "doors": 3,
+   "drawers": 0,
+   "shelves": 3,
+   "niches": 0,
+   "equipment": 2,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 1,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-14.png"
+}

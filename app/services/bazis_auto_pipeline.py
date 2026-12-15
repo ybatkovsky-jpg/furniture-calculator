@@ -148,6 +148,7 @@ def plan_order(
     *,
     catalog: dict[str, Any] | None = None,
     options_limit: int = 3,
+    strict_features: bool = False,
 ) -> dict[str, Any]:
     """Подобрать конструкции для каждого подтверждённого модуля."""
     order_id = str(order.get("order_id") or "").strip()
@@ -163,7 +164,8 @@ def plan_order(
         module_id = str(module.get("id") or f"M{index}")
         type_key = str(module.get("type") or "")
         candidates = find_candidates(
-            type_catalog, module, limit=options_limit
+            type_catalog, module, limit=options_limit,
+            strict_features=strict_features,
         )
         exact = [row for row in candidates if row["status"] == "exact"]
         adaptable = [
@@ -212,6 +214,14 @@ def plan_order(
             ),
             "message": message,
             "options": options,
+            "requested_features": (
+                candidates[0].get("requested_features")
+                if candidates else None
+            ),
+            "feature_mismatches": (
+                selected.get("feature_mismatches")
+                if selected else []
+            ),
         })
     ready = bool(rows) and all(row["selected"] for row in rows)
     return {
@@ -226,7 +236,8 @@ def plan_order(
         "note": (
             "Собираются только точные библиотечные конструкции. "
             "Адаптация размеров вне опубликованной записи блокируется "
-            "до решения технолога."
+            "до решения технолога. При strict_features проверяются "
+            "двери, ящики, полки, перегородки и стекло."
         ),
     }
 

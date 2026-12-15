@@ -1,0 +1,236 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "item_id": "album-page-0003",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 46.686,
+ "usage": {
+  "total_tokens": 13558,
+  "prompt_tokens": 2249,
+  "prompt_tokens_details": {
+   "cached_tokens": 1024
+  },
+  "completion_tokens": 11309,
+  "completion_tokens_details": {
+   "reasoning_tokens": 10121
+  },
+  "cost": 0.832336708860228
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 1750,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1750,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "width",
+    "value_mm": 1481,
+    "source": "dimension_line",
+    "confidence": 0.85
+   },
+   {
+    "axis": "height",
+    "value_mm": 916,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "height",
+    "value_mm": 900,
+    "source": "dimension_line",
+    "confidence": 0.8
+   },
+   {
+    "axis": "depth",
+    "value_mm": 895,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "depth",
+    "value_mm": 400,
+    "source": "dimension_line",
+    "confidence": 0.8
+   },
+   {
+    "axis": "height",
+    "value_mm": 100,
+    "source": "dimension_line",
+    "confidence": 0.8
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "other",
+    "purpose": "столешница острова",
+    "bbox_pct": [
+     8.1,
+     12.9,
+     18.2,
+     12.5
+    ],
+    "width_mm": 1750,
+    "height_mm": null,
+    "depth_mm": 895,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H1379 ST36 Дуб Орлеанский коричневый"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "thickness"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "kitchen_island",
+    "purpose": "основной блок острова: блок ящиков и боковая панель",
+    "bbox_pct": [
+     30.5,
+     15.5,
+     13.5,
+     11.2
+    ],
+    "width_mm": 1481,
+    "height_mm": 900,
+    "depth_mm": 400,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       30.7,
+       15.8,
+       1.8,
+       4.7
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       32.6,
+       15.8,
+       4.1,
+       4.7
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       36.8,
+       15.8,
+       4.1,
+       4.7
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       30.7,
+       20.7,
+       1.8,
+       4.7
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       32.6,
+       20.7,
+       4.1,
+       4.7
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       36.8,
+       20.7,
+       4.1,
+       4.7
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Egger U727 ST9 Серый камень",
+     "профиль Gola-U",
+     "цоколь чёрный"
+    ],
+    "equipment": [],
+    "confidence": 0.8,
+    "unconfirmed": [
+     "drawer_heights",
+     "internal_partitions",
+     "false_front_layout"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "handle",
+    "bbox_pct": [
+     30.7,
+     25.4,
+     9.9,
+     0.6
+    ],
+    "module_id": "M2"
+   }
+  ],
+  "materials": [
+   "Egger U727 ST9 Серый камень — фасады, стоевые",
+   "H1379 ST36 Дуб Орлеанский коричневый — столешница",
+   "Столешница схематично-прозрачная",
+   "Цоколь — чёрный",
+   "Профиль Gola-U"
+  ],
+  "notes": "Главный вид — столешница (1750×895, R50) и фронт «Сторона А» с блоком из 6 ящиков (3 колонки × 2 ряда; ширины 200/450/450). Глубина корпуса 400 мм принята по торцевым видам «Сторона В/Г»; глубина столешницы 895 мм. Общая высота 916 мм, высота корпуса принята 900 мм с цоколем 100 мм. Толщина столешницы на листе читается неоднозначно (16/20 мм) — требует подтверждения. Обратная сторона «Сторона Б» — 6 фальш-панелей, не открывающиеся. Встроенной техники и мойки нет. Виды на листе не суммировались.",
+  "confidence": 0.82
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 0,
+   "drawers": 6,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 6,
+   "drawers": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0003.jpg"
+}

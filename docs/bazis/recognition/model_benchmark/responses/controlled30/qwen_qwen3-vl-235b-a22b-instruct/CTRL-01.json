@@ -1,0 +1,16 @@
+{
+ "model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "item_id": "CTRL-01",
+ "kind": "controlled_b3d_page",
+ "ok": false,
+ "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='routerai.ru', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)')))\"))",
+ "seconds": null,
+ "usage": {},
+ "score": {
+  "objects": null,
+  "count_errors": {},
+  "count_exact": {},
+  "width_relative_error": null,
+  "material_f1": null
+ }
+}

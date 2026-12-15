@@ -1,0 +1,269 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "item_id": "album-page-0011",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 8.314,
+ "usage": {
+  "total_tokens": 3496,
+  "prompt_tokens": 2313,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1183,
+  "cost": 0.255335346435
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Ванная",
+  "total_width_mm": 1581,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1581,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "width",
+    "value_mm": 670,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "width",
+    "value_mm": 911,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "width",
+    "value_mm": 685,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "width",
+    "value_mm": 905,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 2490,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "tall_cabinet",
+    "purpose": "Шкаф со стиральной машиной",
+    "bbox_pct": [
+     292,
+     79,
+     148,
+     477
+    ],
+    "width_mm": 685,
+    "height_mm": 2490,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       292,
+       127,
+       148,
+       117
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       292,
+       252,
+       148,
+       303
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [
+     {
+      "bbox_pct": [
+       292,
+       246,
+       148,
+       126
+      ]
+     }
+    ],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый"
+    ],
+    "equipment": [
+     {
+      "class": "washing_machine",
+      "bbox_pct": [
+       295,
+       277,
+       142,
+       114
+      ]
+     },
+     {
+      "class": "washing_machine",
+      "bbox_pct": [
+       295,
+       363,
+       142,
+       114
+      ]
+     }
+    ],
+    "confidence": 0.95,
+    "unconfirmed": [
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "tall_cabinet",
+    "purpose": "Шкаф для хранения",
+    "bbox_pct": [
+     447,
+     79,
+     196,
+     477
+    ],
+    "width_mm": 905,
+    "height_mm": 2490,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       447,
+       127,
+       98,
+       117
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       545,
+       127,
+       98,
+       117
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       447,
+       252,
+       98,
+       225
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       545,
+       252,
+       98,
+       225
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый"
+    ],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": [
+     "depth",
+     "materials"
+    ]
+   }
+  ],
+  "equipment": [
+   {
+    "class": "washing_machine",
+    "bbox_pct": [
+     295,
+     277,
+     142,
+     114
+    ],
+    "module_id": "M1"
+   },
+   {
+    "class": "washing_machine",
+    "bbox_pct": [
+     295,
+     363,
+     142,
+     114
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "decor": [],
+  "materials": [
+   "H3146 ST19 Дуб Лоренцо бежево-серый",
+   "Условное обозначение ХДФ"
+  ],
+  "notes": "Глубина модулей не указана на чертеже. Назначение техники — стиральные машины.",
+  "confidence": 0.95
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 6,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 1,
+   "equipment": 4,
+   "decor": 0
+  },
+  "count_errors": {
+   "doors": 3
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0011.jpg"
+}

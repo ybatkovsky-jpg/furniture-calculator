@@ -1,0 +1,210 @@
+{
+ "model": "anthropic/claude-haiku-4.5",
+ "item_id": "album-page-0008",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 63.179,
+ "usage": {
+  "total_tokens": 4820,
+  "prompt_tokens": 3704,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1116,
+  "cost": 1.00755854056
+ },
+ "prediction": {
+  "response": {
+   "sheet_type": "technical_drawing",
+   "zone_type": "Детская",
+   "total_width_mm": 2000,
+   "width_source": "dimension_line",
+   "dimension_chains": [
+    {
+     "axis": "width",
+     "value_mm": 2000,
+     "source": "dimension_line",
+     "confidence": 1.0
+    },
+    {
+     "axis": "height",
+     "value_mm": 1900,
+     "source": "dimension_line",
+     "confidence": 1.0
+    },
+    {
+     "axis": "depth",
+     "value_mm": 600,
+     "source": "dimension_line",
+     "confidence": 1.0
+    }
+   ],
+   "modules": [
+    {
+     "id": "M1",
+     "class": "base_cabinet",
+     "purpose": "Кровать в детской с ящиками",
+     "bbox_pct": [
+      5,
+      10,
+      90,
+      85
+     ],
+     "width_mm": 2000,
+     "height_mm": 1900,
+     "depth_mm": 600,
+     "doors": [
+      {
+       "bbox_pct": [
+        8,
+        35,
+        35,
+        45
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        57,
+        35,
+        35,
+        45
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      }
+     ],
+     "drawers": [
+      {
+       "bbox_pct": [
+        8,
+        15,
+        35,
+        18
+       ],
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        57,
+        15,
+        35,
+        18
+       ],
+       "count": 1
+      }
+     ],
+     "shelves": [
+      {
+       "bbox_pct": [
+        8,
+        82,
+        35,
+        5
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        57,
+        82,
+        35,
+        5
+       ],
+       "glass": false
+      }
+     ],
+     "niches": [],
+     "partitions": [
+      {
+       "bbox_pct": [
+        45,
+        10,
+        10,
+        75
+       ]
+      }
+     ],
+     "materials": [
+      "Ice grey Gloss, пленка EMSIHAY",
+      "Каркас орехи",
+      "Краска в цвет Ice grey Gloss, пленка EMSIHAY",
+      "Ламинат, ступени",
+      "Верхо для мягких панелей синее-серый"
+     ],
+     "equipment": [],
+     "confidence": 0.95,
+     "unconfirmed": []
+    }
+   ],
+   "equipment": [],
+   "decor": [
+    {
+     "class": "handle",
+     "bbox_pct": [
+      20,
+      58,
+      2,
+      3
+     ],
+     "module_id": "M1"
+    },
+    {
+     "class": "handle",
+     "bbox_pct": [
+      70,
+      58,
+      2,
+      3
+     ],
+     "module_id": "M1"
+    }
+   ],
+   "materials": [
+    "Ice grey Gloss, пленка EMSIHAY",
+    "Каркас орехи",
+    "Краска в цвет Ice grey Gloss, пленка EMSIHAY",
+    "Ламинат, ступени",
+    "Верхо для мягких панелей синее-серый"
+   ],
+   "notes": "Чертёж содержит 4 вида (фронтальный, боковой, разрез и изометрию) одного изделия — кровати в детской с выдвижными ящиками и дверцами. Основные размеры: ширина 2000 мм, высота 1900 мм, глубина 600 мм. На боковом виде видна конструкция с ламинатом и мягкой панелью. Материалы и отделка указаны в условных обозначениях и спецификации.",
+   "confidence": 0.95
+  }
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": true,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": null,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0008.jpg"
+}

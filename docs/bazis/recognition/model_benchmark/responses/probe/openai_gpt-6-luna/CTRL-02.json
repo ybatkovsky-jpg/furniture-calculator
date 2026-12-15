@@ -1,0 +1,309 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "CTRL-02",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 43.295,
+ "usage": {
+  "total_tokens": 5012,
+  "prompt_tokens": 3023,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1989,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1028,
+   "text_tokens": 961
+  },
+  "cost": 0.140736957712
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 1100,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1100,
+    "source": "dimension_line",
+    "confidence": 0.99
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "wall_cabinet",
+    "purpose": "Навесной шкаф",
+    "bbox_pct": [
+     39.7,
+     47.1,
+     20.6,
+     19.5
+    ],
+    "width_mm": 1100,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       40.0,
+       47.5,
+       6.6,
+       9.4
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       46.7,
+       47.5,
+       3.2,
+       9.4
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       50.1,
+       47.5,
+       3.1,
+       9.4
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       53.4,
+       47.5,
+       6.6,
+       9.4
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       40.0,
+       56.9,
+       6.6,
+       9.4
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       46.7,
+       56.9,
+       3.2,
+       9.4
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       50.1,
+       56.9,
+       3.1,
+       9.4
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       53.4,
+       56.9,
+       6.6,
+       9.4
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.76,
+    "unconfirmed": [
+     "height",
+     "depth",
+     "opening",
+     "materials"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "appliance_housing",
+    "purpose": "Корпус для встроенного духового шкафа",
+    "bbox_pct": [
+     39.7,
+     68.8,
+     15.0,
+     22.4
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [
+     {
+      "class": "oven",
+      "bbox_pct": [
+       41.7,
+       72.7,
+       11.1,
+       8.0
+      ]
+     }
+    ],
+    "confidence": 0.85,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials"
+    ]
+   }
+  ],
+  "equipment": [
+   {
+    "class": "oven",
+    "bbox_pct": [
+     41.7,
+     72.7,
+     11.1,
+     8.0
+    ],
+    "module_id": "M2"
+   }
+  ],
+  "decor": [],
+  "materials": [],
+  "notes": "Размер 1100 относится к навесному шкафу. Габариты корпуса под духовой шкаф на чертеже не указаны. Разделение навесного шкафа на фасады и внутренние полки требует подтверждения.",
+  "confidence": 0.79
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "door": {
+     "tp": 0,
+     "fp": 8,
+     "fn": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "drawer": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "shelf": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 1,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6667
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 1,
+    "fp": 11,
+    "fn": 7,
+    "precision": 0.0833,
+    "recall": 0.125,
+    "f1": 0.1
+   },
+   "macro_f1": 0.0952,
+   "false_objects": 11
+  },
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 8,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 2,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 5,
+   "drawers": 0,
+   "shelves": 2,
+   "niches": 1
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "shelves": false,
+   "niches": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-02.png"
+}

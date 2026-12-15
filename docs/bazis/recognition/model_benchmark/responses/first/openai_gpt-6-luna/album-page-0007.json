@@ -1,0 +1,250 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "album-page-0007",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 51.98,
+ "usage": {
+  "total_tokens": 7049,
+  "prompt_tokens": 3081,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 3968,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2743
+  },
+  "cost": 0.248753223914
+ },
+ "prediction": {
+  "sheet_type": "design_album",
+  "zone_type": "Спальня",
+  "total_width_mm": 1600,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1600,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "width",
+    "value_mm": 1140,
+    "source": "dimension_line",
+    "confidence": 0.85
+   },
+   {
+    "axis": "height",
+    "value_mm": 2390,
+    "source": "dimension_line",
+    "confidence": 0.85
+   },
+   {
+    "axis": "depth",
+    "value_mm": 550,
+    "source": "dimension_line",
+    "confidence": 0.8
+   },
+   {
+    "axis": "width",
+    "value_mm": 500,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "height",
+    "value_mm": 235,
+    "source": "dimension_line",
+    "confidence": 0.7
+   },
+   {
+    "axis": "depth",
+    "value_mm": 450,
+    "source": "dimension_line",
+    "confidence": 0.85
+   },
+   {
+    "axis": "width",
+    "value_mm": 800,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "height",
+    "value_mm": 2330,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "depth",
+    "value_mm": 40,
+    "source": "dimension_line",
+    "confidence": 0.85
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "sliding_wardrobe",
+    "purpose": "Шкаф с раздвижными фасадами",
+    "bbox_pct": [
+     24.5,
+     12.2,
+     21.4,
+     24.3
+    ],
+    "width_mm": 1140,
+    "height_mm": 2390,
+    "depth_mm": 550,
+    "doors": [
+     {
+      "bbox_pct": [
+       24.5,
+       13.8,
+       10.7,
+       21.8
+      ],
+      "opening": "sliding",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       35.2,
+       13.8,
+       10.7,
+       21.8
+      ],
+      "opening": "sliding",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Platinum grey Matt, плита EGGER"
+    ],
+    "equipment": [],
+    "confidence": 0.82,
+    "unconfirmed": [
+     "shelves",
+     "internal_partitions"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "nightstand",
+    "purpose": "Прикроватная тумба",
+    "bbox_pct": [
+     41.5,
+     49.4,
+     4.8,
+     2.9
+    ],
+    "width_mm": 500,
+    "height_mm": 235,
+    "depth_mm": 450,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       41.5,
+       50.1,
+       4.8,
+       1.1
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       41.5,
+       51.2,
+       4.8,
+       1.1
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый"
+    ],
+    "equipment": [],
+    "confidence": 0.7,
+    "unconfirmed": [
+     "точное число тумб в комплекте"
+    ]
+   },
+   {
+    "id": "M3",
+    "class": "other",
+    "purpose": "Мягкая стеновая панель",
+    "bbox_pct": [
+     21.2,
+     44.3,
+     6.0,
+     25.2
+    ],
+    "width_mm": 800,
+    "height_mm": 2330,
+    "depth_mm": 40,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Ткань для мягких панелей"
+    ],
+    "equipment": [],
+    "confidence": 0.86,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "H3146 ST19 Дуб Лоренцо бежево-серый",
+   "Platinum grey Matt, плита EGGER",
+   "Условное обозначение ХДФ",
+   "Ткань для мягких панелей"
+  ],
+  "notes": "Общая ширина шкафа с интегрированной прикроватной тумбой указана 1600 мм. На листе показаны фасад, наполнение, боковые виды и изометрия; их состав не объединялся. Количество тумб в комплекте требует подтверждения.",
+  "confidence": 0.79
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 3,
+   "doors": 2,
+   "drawers": 2,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 1,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0007.jpg"
+}

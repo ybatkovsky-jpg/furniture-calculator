@@ -1,0 +1,816 @@
+{
+ "stage": "first2",
+ "domain": "drawing",
+ "prompt_version": "b0f04965",
+ "pages": 10,
+ "models": [
+  {
+   "model": "qwen/qwen3-vl-235b-a22b-instruct",
+   "pages": 10,
+   "ok": 10,
+   "seconds": 472.126,
+   "mean_seconds": 47.213,
+   "cost": 1.142487,
+   "metrics": {
+    "objects": {
+     "pages": 0,
+     "classes": {
+      "module": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "door": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "drawer": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "shelf": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "niche": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "equipment": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "decor": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      }
+     },
+     "macro_f1": 0.0,
+     "false_objects": 0
+    },
+    "counts": {
+     "modules": {
+      "measured": 6,
+      "exact": 2,
+      "exact_rate": 0.3333,
+      "mae": 0.6667
+     },
+     "doors": {
+      "measured": 10,
+      "exact": 5,
+      "exact_rate": 0.5,
+      "mae": 2.1
+     },
+     "drawers": {
+      "measured": 5,
+      "exact": 2,
+      "exact_rate": 0.4,
+      "mae": 2.4
+     },
+     "shelves": {
+      "measured": 3,
+      "exact": 2,
+      "exact_rate": 0.6667,
+      "mae": 0.6667
+     },
+     "niches": {
+      "measured": 6,
+      "exact": 4,
+      "exact_rate": 0.6667,
+      "mae": 0.6667
+     }
+    },
+    "width": {
+     "measured": 10,
+     "mae_relative": 0.04438,
+     "max_relative": 0.42758
+    },
+    "materials": {
+     "measured": 0,
+     "mean_f1": null
+    }
+   }
+  },
+  {
+   "model": "openai/gpt-6-luna",
+   "pages": 10,
+   "ok": 9,
+   "seconds": 507.521,
+   "mean_seconds": 50.752,
+   "cost": 1.37041,
+   "metrics": {
+    "objects": {
+     "pages": 0,
+     "classes": {
+      "module": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "door": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "drawer": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "shelf": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "niche": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "equipment": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "decor": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      }
+     },
+     "macro_f1": 0.0,
+     "false_objects": 0
+    },
+    "counts": {
+     "modules": {
+      "measured": 5,
+      "exact": 2,
+      "exact_rate": 0.4,
+      "mae": 0.8
+     },
+     "doors": {
+      "measured": 9,
+      "exact": 2,
+      "exact_rate": 0.2222,
+      "mae": 1.6667
+     },
+     "drawers": {
+      "measured": 4,
+      "exact": 4,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     },
+     "shelves": {
+      "measured": 3,
+      "exact": 3,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     },
+     "niches": {
+      "measured": 5,
+      "exact": 5,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     }
+    },
+    "width": {
+     "measured": 8,
+     "mae_relative": 0.00203,
+     "max_relative": 0.01623
+    },
+    "materials": {
+     "measured": 0,
+     "mean_f1": null
+    }
+   }
+  },
+  {
+   "model": "google/gemini-3.1-flash-lite",
+   "pages": 10,
+   "ok": 10,
+   "seconds": 160.619,
+   "mean_seconds": 16.062,
+   "cost": 1.527356,
+   "metrics": {
+    "objects": {
+     "pages": 0,
+     "classes": {
+      "module": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "door": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "drawer": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "shelf": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "niche": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "equipment": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "decor": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      }
+     },
+     "macro_f1": 0.0,
+     "false_objects": 0
+    },
+    "counts": {
+     "modules": {
+      "measured": 6,
+      "exact": 1,
+      "exact_rate": 0.1667,
+      "mae": 0.8333
+     },
+     "doors": {
+      "measured": 10,
+      "exact": 3,
+      "exact_rate": 0.3,
+      "mae": 2.3
+     },
+     "drawers": {
+      "measured": 5,
+      "exact": 5,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     },
+     "shelves": {
+      "measured": 3,
+      "exact": 3,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     },
+     "niches": {
+      "measured": 6,
+      "exact": 4,
+      "exact_rate": 0.6667,
+      "mae": 0.3333
+     }
+    },
+    "width": {
+     "measured": 9,
+     "mae_relative": 0.0018,
+     "max_relative": 0.01623
+    },
+    "materials": {
+     "measured": 0,
+     "mean_f1": null
+    }
+   }
+  },
+  {
+   "model": "z-ai/glm-4.6v",
+   "pages": 10,
+   "ok": 9,
+   "seconds": 384.571,
+   "mean_seconds": 38.457,
+   "cost": 2.059331,
+   "metrics": {
+    "objects": {
+     "pages": 0,
+     "classes": {
+      "module": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "door": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "drawer": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "shelf": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "niche": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "equipment": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "decor": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      }
+     },
+     "macro_f1": 0.0,
+     "false_objects": 0
+    },
+    "counts": {
+     "modules": {
+      "measured": 6,
+      "exact": 2,
+      "exact_rate": 0.3333,
+      "mae": 0.6667
+     },
+     "doors": {
+      "measured": 9,
+      "exact": 3,
+      "exact_rate": 0.3333,
+      "mae": 1.0
+     },
+     "drawers": {
+      "measured": 5,
+      "exact": 4,
+      "exact_rate": 0.8,
+      "mae": 1.0
+     },
+     "shelves": {
+      "measured": 3,
+      "exact": 3,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     },
+     "niches": {
+      "measured": 6,
+      "exact": 4,
+      "exact_rate": 0.6667,
+      "mae": 0.3333
+     }
+    },
+    "width": {
+     "measured": 9,
+     "mae_relative": 0.12317,
+     "max_relative": 0.63934
+    },
+    "materials": {
+     "measured": 0,
+     "mean_f1": null
+    }
+   }
+  },
+  {
+   "model": "qwen/qwen2.5-vl-72b-instruct",
+   "pages": 10,
+   "ok": 7,
+   "seconds": 373.738,
+   "mean_seconds": 37.374,
+   "cost": 2.308485,
+   "metrics": {
+    "objects": {
+     "pages": 0,
+     "classes": {
+      "module": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "door": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "drawer": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "shelf": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "niche": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "equipment": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "decor": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      }
+     },
+     "macro_f1": 0.0,
+     "false_objects": 0
+    },
+    "counts": {
+     "modules": {
+      "measured": 4,
+      "exact": 2,
+      "exact_rate": 0.5,
+      "mae": 0.75
+     },
+     "doors": {
+      "measured": 7,
+      "exact": 3,
+      "exact_rate": 0.4286,
+      "mae": 2.7143
+     },
+     "drawers": {
+      "measured": 3,
+      "exact": 2,
+      "exact_rate": 0.6667,
+      "mae": 0.6667
+     },
+     "shelves": {
+      "measured": 1,
+      "exact": 1,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     },
+     "niches": {
+      "measured": 4,
+      "exact": 4,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     }
+    },
+    "width": {
+     "measured": 7,
+     "mae_relative": 0.05424,
+     "max_relative": 0.37654
+    },
+    "materials": {
+     "measured": 0,
+     "mean_f1": null
+    }
+   }
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "pages": 10,
+   "ok": 5,
+   "seconds": 639.836,
+   "mean_seconds": 63.984,
+   "cost": 7.565039,
+   "metrics": {
+    "objects": {
+     "pages": 0,
+     "classes": {
+      "module": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "door": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "drawer": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "shelf": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "niche": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "equipment": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "decor": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      }
+     },
+     "macro_f1": 0.0,
+     "false_objects": 0
+    },
+    "counts": {
+     "modules": {
+      "measured": 4,
+      "exact": 1,
+      "exact_rate": 0.25,
+      "mae": 0.75
+     },
+     "doors": {
+      "measured": 5,
+      "exact": 2,
+      "exact_rate": 0.4,
+      "mae": 2.2
+     },
+     "drawers": {
+      "measured": 4,
+      "exact": 4,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     },
+     "shelves": {
+      "measured": 3,
+      "exact": 2,
+      "exact_rate": 0.6667,
+      "mae": 0.3333
+     },
+     "niches": {
+      "measured": 4,
+      "exact": 4,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     }
+    },
+    "width": {
+     "measured": 4,
+     "mae_relative": 0.0,
+     "max_relative": 0.0
+    },
+    "materials": {
+     "measured": 0,
+     "mean_f1": null
+    }
+   }
+  },
+  {
+   "model": "anthropic/claude-haiku-4.5",
+   "pages": 10,
+   "ok": 9,
+   "seconds": 285.304,
+   "mean_seconds": 28.53,
+   "cost": 10.48104,
+   "metrics": {
+    "objects": {
+     "pages": 0,
+     "classes": {
+      "module": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "door": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "drawer": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "shelf": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "niche": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "equipment": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "decor": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      }
+     },
+     "macro_f1": 0.0,
+     "false_objects": 0
+    },
+    "counts": {
+     "modules": {
+      "measured": 5,
+      "exact": 1,
+      "exact_rate": 0.2,
+      "mae": 1.4
+     },
+     "doors": {
+      "measured": 9,
+      "exact": 2,
+      "exact_rate": 0.2222,
+      "mae": 3.7778
+     },
+     "drawers": {
+      "measured": 4,
+      "exact": 2,
+      "exact_rate": 0.5,
+      "mae": 2.5
+     },
+     "shelves": {
+      "measured": 2,
+      "exact": 2,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     },
+     "niches": {
+      "measured": 5,
+      "exact": 5,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     }
+    },
+    "width": {
+     "measured": 0,
+     "mae_relative": null,
+     "max_relative": null
+    },
+    "materials": {
+     "measured": 0,
+     "mean_f1": null
+    }
+   }
+  }
+ ],
+ "ranking": [
+  "qwen/qwen3-vl-235b-a22b-instruct",
+  "openai/gpt-6-luna",
+  "google/gemini-3.1-flash-lite",
+  "z-ai/glm-4.6v",
+  "qwen/qwen2.5-vl-72b-instruct",
+  "deepseek/deepseek-v4.1-flash-1214",
+  "anthropic/claude-haiku-4.5"
+ ],
+ "note": "Оценка объектов: IoU>=0.5 и совпадение класса. Стоимость берётся из usage.cost RouterAI; единица — валюта прайса RouterAI."
+}

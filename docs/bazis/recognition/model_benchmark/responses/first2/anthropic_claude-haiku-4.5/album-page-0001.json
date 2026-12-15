@@ -1,0 +1,208 @@
+{
+ "model": "anthropic/claude-haiku-4.5",
+ "item_id": "album-page-0001",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 18.864,
+ "usage": {
+  "total_tokens": 4867,
+  "prompt_tokens": 3704,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1163,
+  "cost": 1.03306223046
+ },
+ "prediction": {
+  "parameter": {
+   "sheet_type": "technical_drawing",
+   "zone_type": "Прихожая",
+   "total_width_mm": 1650,
+   "width_source": "dimension_line",
+   "dimension_chains": [
+    {
+     "axis": "width",
+     "value_mm": 1650,
+     "source": "dimension_line",
+     "confidence": 1.0
+    },
+    {
+     "axis": "height",
+     "value_mm": 2880,
+     "source": "dimension_line",
+     "confidence": 1.0
+    },
+    {
+     "axis": "depth",
+     "value_mm": 600,
+     "source": "dimension_line",
+     "confidence": 1.0
+    }
+   ],
+   "modules": [
+    {
+     "id": "M1",
+     "class": "sliding_wardrobe",
+     "purpose": "Шкаф в прихожей с раздвижными дверями",
+     "bbox_pct": [
+      10,
+      8,
+      90,
+      92
+     ],
+     "width_mm": 1650,
+     "height_mm": 2880,
+     "depth_mm": 600,
+     "doors": [
+      {
+       "bbox_pct": [
+        12,
+        15,
+        43,
+        75
+       ],
+       "opening": "sliding",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        55,
+        15,
+        43,
+        75
+       ],
+       "opening": "sliding",
+       "glass": false,
+       "count": 1
+      }
+     ],
+     "drawers": [
+      {
+       "bbox_pct": [
+        12,
+        82,
+        86,
+        8
+       ],
+       "count": 1
+      }
+     ],
+     "shelves": [
+      {
+       "bbox_pct": [
+        12,
+        28,
+        86,
+        2
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        12,
+        42,
+        86,
+        2
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        12,
+        56,
+        86,
+        2
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        12,
+        70,
+        86,
+        2
+       ],
+       "glass": false
+      }
+     ],
+     "niches": [],
+     "partitions": [
+      {
+       "bbox_pct": [
+        54,
+        15,
+        2,
+        75
+       ]
+      }
+     ],
+     "materials": [
+      "Эргер Н1379 ST36 Дуб Орлеанский коричневый",
+      "NCS S 7020 R90B",
+      "Условное обозначение ХДФ"
+     ],
+     "equipment": [],
+     "confidence": 0.95,
+     "unconfirmed": []
+    }
+   ],
+   "equipment": [],
+   "decor": [
+    {
+     "class": "handle",
+     "bbox_pct": [
+      30,
+      45,
+      2,
+      8
+     ],
+     "module_id": "M1"
+    },
+    {
+     "class": "handle",
+     "bbox_pct": [
+      70,
+      45,
+      2,
+      8
+     ],
+     "module_id": "M1"
+    }
+   ],
+   "materials": [
+    "Эргер Н1379 ST36 Дуб Орлеанский коричневый",
+    "NCS S 7020 R90B",
+    "Условное обозначение ХДФ",
+    "Подсветка полок"
+   ],
+   "notes": "Фасады открываются Push. Ящики открываются Push. ХДФ подобран максимально близко по цвету к фасаду. Место работ пылесоса высота не менее 225мм. Все размеры даны в миллиметрах. Обмеры выполнены ручным способом с помощью рулетки (лазерная рулетка). Перед заказом мебели требуется вывод пронивидителя корпусной мебели на замер. Шкафы для встроенной техники изготовить согласно технической документации. Выводы согласовывать с подрядной организацией. Электику согласовывать с подрядной организацией.",
+   "confidence": 0.95
+  }
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "doors": 2
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": null,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0001.jpg"
+}

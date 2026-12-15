@@ -1,0 +1,221 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "item_id": "album-page-0007",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 7.924,
+ "usage": {
+  "total_tokens": 3331,
+  "prompt_tokens": 2313,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1018,
+  "cost": 0.228475077285
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Спальня",
+  "total_width_mm": 1600,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1600,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 2493,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "depth",
+    "value_mm": 580,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "wardrobe",
+    "purpose": "Шкаф с интегрированной прикроватной тумбой",
+    "bbox_pct": [
+     198,
+     88,
+     401,
+     511
+    ],
+    "width_mm": 1600,
+    "height_mm": 2493,
+    "depth_mm": 580,
+    "doors": [
+     {
+      "bbox_pct": [
+       210,
+       102,
+       381,
+       212
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       210,
+       314,
+       381,
+       403
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       210,
+       404,
+       381,
+       497
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [
+     {
+      "bbox_pct": [
+       307,
+       215,
+       381,
+       314
+      ],
+      "count": 2
+     }
+    ],
+    "shelves": [],
+    "niches": [
+     {
+      "bbox_pct": [
+       307,
+       215,
+       381,
+       314
+      ]
+     }
+    ],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый",
+     "Platinum grey Matt, плита EMDIWAY",
+     "ХДФ"
+    ],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": []
+   },
+   {
+    "id": "M2",
+    "class": "nightstand",
+    "purpose": "Прикроватная тумба отдельная",
+    "bbox_pct": [
+     357,
+     465,
+     175,
+     126
+    ],
+    "width_mm": 500,
+    "height_mm": 235,
+    "depth_mm": 450,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       357,
+       465,
+       175,
+       126
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый",
+     "Platinum grey Matt, плита EMDIWAY"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "decorative_panel",
+    "bbox_pct": [
+     573,
+     86,
+     173,
+     510
+    ],
+    "module_id": "M1"
+   },
+   {
+    "class": "profile",
+    "bbox_pct": [
+     357,
+     517,
+     36,
+     45
+    ],
+    "module_id": "M2"
+   }
+  ],
+  "materials": [
+   "H3146 ST19 Дуб Лоренцо бежево-серый",
+   "Platinum grey Matt, плита EMDIWAY",
+   "Условное обозначение ХДФ",
+   "Ткань для мяг.панелей"
+  ],
+  "notes": "Шкаф с интегрированной прикроватной тумбой и мягкими стеновыми панелями, а также отдельная прикроватная тумба.",
+  "confidence": 0.95
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 3,
+   "drawers": 3,
+   "shelves": 0,
+   "niches": 1,
+   "equipment": 0,
+   "decor": 2
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 0,
+   "niches": 1
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": true,
+   "niches": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0007.jpg"
+}

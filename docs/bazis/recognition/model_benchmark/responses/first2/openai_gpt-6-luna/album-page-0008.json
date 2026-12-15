@@ -1,0 +1,124 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "album-page-0008",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 20.04,
+ "usage": {
+  "total_tokens": 2735,
+  "prompt_tokens": 2024,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 2024
+  },
+  "completion_tokens": 711,
+  "completion_tokens_details": {
+   "reasoning_tokens": 260,
+   "text_tokens": 451
+  },
+  "cost": 0.0407776869916
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Детская",
+  "total_width_mm": 2200,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 2200,
+    "source": "dimension_line",
+    "confidence": 1
+   },
+   {
+    "axis": "width",
+    "value_mm": 2000,
+    "source": "dimension_line",
+    "confidence": 1
+   },
+   {
+    "axis": "depth",
+    "value_mm": 1136,
+    "source": "dimension_line",
+    "confidence": 1
+   },
+   {
+    "axis": "height",
+    "value_mm": 1800,
+    "source": "dimension_line",
+    "confidence": 1
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "other",
+    "purpose": "Кровать с мягкими панелями и ламельным основанием",
+    "bbox_pct": [
+     6.5,
+     13.5,
+     64,
+     47
+    ],
+    "width_mm": 2200,
+    "height_mm": 1800,
+    "depth_mm": 1136,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Ice grey Gloss, плита EMDIWAY",
+     "Велюр сине-серый",
+     "Ламели в цвет каркаса"
+    ],
+    "equipment": [],
+    "confidence": 0.92,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "Ice grey Gloss, плита EMDIWAY",
+   "Краска в цвет Ice grey Gloss, плита EMDIWAY",
+   "Велюр для мягких панелей сине-серый",
+   "Ламели и ступени в цвет каркаса"
+  ],
+  "notes": "Показаны несколько видов одной кровати; состав учтён по главному чертежу, виды между собой не суммированы. Размер основания по плану 2200 × 1136 мм; указанный внутренний размер длины — 2000 мм. Высота 1800 мм указана на чертеже.",
+  "confidence": 0.92
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": true,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0008.jpg"
+}

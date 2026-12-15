@@ -1,0 +1,151 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "album-page-0003",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 45.544,
+ "usage": {
+  "total_tokens": 6023,
+  "prompt_tokens": 3081,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 3078
+   },
+   "cached_tokens": 0
+  },
+  "completion_tokens": 2942,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2331
+  },
+  "cost": 0.193079211494
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 1750,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1750,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "height",
+    "value_mm": 916,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "depth",
+    "value_mm": 895,
+    "source": "dimension_line",
+    "confidence": 0.98
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "kitchen_island",
+    "purpose": "Кухонный остров, вид со стороны А",
+    "bbox_pct": [
+     31.6,
+     13.0,
+     14.2,
+     11.3
+    ],
+    "width_mm": 1750,
+    "height_mm": 916,
+    "depth_mm": 895,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       33.5,
+       16.0,
+       8.7,
+       2.3
+      ],
+      "count": 3
+     },
+     {
+      "bbox_pct": [
+       33.5,
+       18.4,
+       8.7,
+       3.0
+      ],
+      "count": 3
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Столешница H1379 ST36 Дуб Орлеанский коричневый",
+     "Фасады U727 ST9 Серый камень",
+     "Цоколь чёрный"
+    ],
+    "equipment": [],
+    "confidence": 0.84,
+    "unconfirmed": [
+     "internal_layout",
+     "shelves"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "profile",
+    "bbox_pct": [
+     33.5,
+     22.5,
+     8.7,
+     0.5
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "H1379 ST36 Дуб Орлеанский коричневый — столешница",
+   "U727 ST9 Серый камень — фасады",
+   "Чёрный цоколь"
+  ],
+  "notes": "Состав фасадов указан по фронтальному виду со стороны А; фасады противоположной стороны не добавлены. Внутреннее устройство корпуса на листе не показано.",
+  "confidence": 0.84
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 6,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 6,
+   "drawers": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": false,
+   "drawers": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0003.jpg"
+}

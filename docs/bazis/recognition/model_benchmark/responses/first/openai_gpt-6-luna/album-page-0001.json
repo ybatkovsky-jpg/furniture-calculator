@@ -1,0 +1,213 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "album-page-0001",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 46.137,
+ "usage": {
+  "total_tokens": 6385,
+  "prompt_tokens": 3081,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 3078
+   },
+   "cached_tokens": 0
+  },
+  "completion_tokens": 3304,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2391
+  },
+  "cost": 0.212722479034
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Прихожая",
+  "total_width_mm": 1650,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1650,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "height",
+    "value_mm": 2380,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "depth",
+    "value_mm": 600,
+    "source": "dimension_line",
+    "confidence": 0.94
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "wardrobe",
+    "purpose": "Шкаф в прихожей Г-образной конфигурации",
+    "bbox_pct": [
+     24.1,
+     14.6,
+     13.4,
+     30.8
+    ],
+    "width_mm": 1650,
+    "height_mm": 2380,
+    "depth_mm": 600,
+    "doors": [
+     {
+      "bbox_pct": [
+       28.5,
+       15.3,
+       4.4,
+       28.2
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       32.9,
+       15.3,
+       4.5,
+       28.2
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [
+     {
+      "bbox_pct": [
+       54.8,
+       34.4,
+       3.6,
+       3.0
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       54.8,
+       37.4,
+       3.6,
+       2.6
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [
+     {
+      "bbox_pct": [
+       54.7,
+       21.2,
+       8.8,
+       0.6
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       54.7,
+       24.0,
+       8.8,
+       0.6
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [
+     {
+      "bbox_pct": [
+       24.5,
+       16.7,
+       3.9,
+       15.8
+      ]
+     },
+     {
+      "bbox_pct": [
+       24.5,
+       35.2,
+       3.9,
+       5.0
+      ]
+     }
+    ],
+    "partitions": [
+     {
+      "bbox_pct": [
+       54.7,
+       34.0,
+       8.8,
+       0.5
+      ]
+     }
+    ],
+    "materials": [
+     "Egger H1379 ST36 Дуб Орлеанский коричневый",
+     "NCS S 7020 R90B",
+     "ХДФ"
+    ],
+    "equipment": [],
+    "confidence": 0.86,
+    "unconfirmed": [
+     "точная конструкция фасадов и направление открывания",
+     "точное соответствие внутренних элементов фасадному виду"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "handle",
+    "bbox_pct": [
+     24.8,
+     18.3,
+     2.8,
+     12.0
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "Egger H1379 ST36 Дуб Орлеанский коричневый",
+   "NCS S 7020 R90B",
+   "ХДФ"
+  ],
+  "notes": "Размеры 1650 × 2380 мм указаны на чертеже; глубина 600 мм прочитана по виду сверху и виду сбоку. Фасады Push. Конструкция Г-образная; точное количество и направление открывания фасадов требуют подтверждения. Внутреннее наполнение отражено по отдельному виду.",
+  "confidence": 0.86
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 2,
+   "drawers": 2,
+   "shelves": 2,
+   "niches": 2,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "doors": 0
+  },
+  "count_exact": {
+   "doors": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0001.jpg"
+}

@@ -1,0 +1,182 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "item_id": "album-page-0006",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 21.618,
+ "usage": {
+  "total_tokens": 3096,
+  "prompt_tokens": 2313,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "cached_tokens": 2313
+  },
+  "completion_tokens": 783,
+  "cost": 0.1337397219405
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Спальня",
+  "total_width_mm": 3200,
+  "width_source": "stated_in_text",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 3200,
+    "source": "text",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 250,
+    "source": "text",
+    "confidence": 1.0
+   },
+   {
+    "axis": "width",
+    "value_mm": 1000,
+    "source": "text",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 1000,
+    "source": "text",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "dresser",
+    "purpose": "Тумба под TV",
+    "bbox_pct": [
+     267,
+     344,
+     461,
+     622
+    ],
+    "width_mm": 3200,
+    "height_mm": 250,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       287,
+       439,
+       421,
+       15
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       447,
+       439,
+       421,
+       15
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       607,
+       439,
+       421,
+       15
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       768,
+       439,
+       421,
+       15
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый",
+     "Platinum grey Matt, плита EMDIWAY"
+    ],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": [
+     "depth"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "other",
+    "purpose": "Зеркало с фронтальной подсветкой",
+    "bbox_pct": [
+     40,
+     206,
+     226,
+     273
+    ],
+    "width_mm": 1000,
+    "height_mm": 1000,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": [
+     "depth"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "H3146 ST19 Дуб Лоренцо бежево-серый",
+   "Platinum grey Matt, плита EMDIWAY"
+  ],
+  "notes": "Глубина тумбы не указана на чертеже. Наличие кабель-канала.",
+  "confidence": 0.95
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 0,
+   "drawers": 4,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": true,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0006.jpg"
+}

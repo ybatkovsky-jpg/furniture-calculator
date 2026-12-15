@@ -1,0 +1,186 @@
+{
+ "model": "z-ai/glm-4.6v",
+ "item_id": "album-page-0003",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 20.02,
+ "usage": {
+  "total_tokens": 4551,
+  "prompt_tokens": 3336,
+  "prompt_tokens_details": {
+   "cached_tokens": 64
+  },
+  "completion_tokens": 1215,
+  "completion_tokens_details": {
+   "reasoning_tokens": 666
+  },
+  "cost": 0.225550292422
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 1750,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1750,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "height",
+    "value_mm": 895,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "depth",
+    "value_mm": 895,
+    "source": "dimension_line",
+    "confidence": 0.9
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "kitchen_island",
+    "purpose": "кухонный остров",
+    "bbox_pct": [
+     10,
+     10,
+     90,
+     80
+    ],
+    "width_mm": 1750,
+    "height_mm": 895,
+    "depth_mm": 895,
+    "doors": [
+     {
+      "bbox_pct": [
+       10,
+       15,
+       11,
+       70
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       21,
+       15,
+       25,
+       70
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       46,
+       15,
+       20,
+       70
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox": [
+       66,
+       15,
+       20,
+       70
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox": [
+       86,
+       15,
+       11,
+       70
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [
+     {
+      "bbox_pct": [
+       36,
+       75,
+       40,
+       10
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [
+     {
+      "bbox_pct": [
+       10,
+       50,
+       90,
+       10
+      ],
+      "glass": false
+     }
+    ],
+    "materials": [
+     "Egger UT27 ST9 Серый камень",
+     "H1379 ST36 Дуб",
+     "Столешница"
+    ],
+    "confidence": 0.9,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "Egger UT27 ST9 Серый камень",
+   "H1379 ST36 Дуб",
+   "Столешница"
+  ],
+  "notes": "",
+  "confidence": 0.9
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 5,
+   "drawers": 1,
+   "shelves": 1,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 1,
+   "drawers": 5,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": false,
+   "drawers": false,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0003.jpg"
+}

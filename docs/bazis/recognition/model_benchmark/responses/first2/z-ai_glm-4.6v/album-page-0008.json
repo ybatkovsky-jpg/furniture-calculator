@@ -1,0 +1,107 @@
+{
+ "model": "z-ai/glm-4.6v",
+ "item_id": "album-page-0008",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 15.952,
+ "usage": {
+  "total_tokens": 4117,
+  "prompt_tokens": 3336,
+  "prompt_tokens_details": {
+   "cached_tokens": 64
+  },
+  "completion_tokens": 781,
+  "completion_tokens_details": {
+   "reasoning_tokens": 466
+  },
+  "cost": 0.183159904018
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Детская",
+  "total_width_mm": 2200,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 2200,
+    "source": "dimension_line",
+    "confidence": 1
+   },
+   {
+    "axis": "height",
+    "value_mm": 1800,
+    "source": "dimension_line",
+    "confidence": 1
+   },
+   {
+    "axis": "depth",
+    "value_mm": 1136,
+    "source": "dimension_line",
+    "confidence": 1
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "other",
+    "purpose": "кровать в детской",
+    "bbox_pct": [
+     10,
+     10,
+     90,
+     90
+    ],
+    "width_mm": 2200,
+    "height_mm": 1800,
+    "depth_mm": 1136,
+    "materials": [
+     "Ice grey Gloss, плита EMDIWAY",
+     "Вероп синий-серый"
+    ],
+    "confidence": 0.9,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "Ice grey Gloss, плита EMDIWAY",
+   "Вероп синий-серый"
+  ],
+  "notes": "Технический чертеж кровати в детской комнате с указанием всех размеров и материалов",
+  "confidence": 0.9
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": true,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0008.jpg"
+}

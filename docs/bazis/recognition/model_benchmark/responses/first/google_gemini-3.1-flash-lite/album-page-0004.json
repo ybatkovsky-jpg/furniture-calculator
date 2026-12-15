@@ -1,0 +1,205 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "item_id": "album-page-0004",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 7.237,
+ "usage": {
+  "total_tokens": 3275,
+  "prompt_tokens": 2313,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 962,
+  "cost": 0.219358864725
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Гостиная",
+  "total_width_mm": null,
+  "width_source": "unknown",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 895,
+    "source": "text",
+    "confidence": 0.95
+   },
+   {
+    "axis": "height",
+    "value_mm": 2493,
+    "source": "text",
+    "confidence": 0.95
+   },
+   {
+    "axis": "width",
+    "value_mm": 1830,
+    "source": "text",
+    "confidence": 0.95
+   },
+   {
+    "axis": "height",
+    "value_mm": 300,
+    "source": "text",
+    "confidence": 0.95
+   },
+   {
+    "axis": "depth",
+    "value_mm": 350,
+    "source": "text",
+    "confidence": 0.95
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "shelf_unit",
+    "purpose": "Мебельная панель с подсветкой",
+    "bbox_pct": [
+     68,
+     237,
+     269,
+     303
+    ],
+    "width_mm": 895,
+    "height_mm": 2493,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Egger H1379 ST36 Дуб Орлеанский коричневый"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "depth_mm"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "dresser",
+    "purpose": "Тумба под TV",
+    "bbox_pct": [
+     693,
+     44,
+     298,
+     261
+    ],
+    "width_mm": 1830,
+    "height_mm": 300,
+    "depth_mm": 350,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       722,
+       175,
+       412,
+       114
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       722,
+       298,
+       412,
+       114
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Столешница H1379 ST36 Дуб Орлеанский коричневый",
+     "Фасады U727 ST9 Серый камень"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "profile",
+    "bbox_pct": [
+     146,
+     59,
+     1,
+     98
+    ],
+    "module_id": "M1"
+   },
+   {
+    "class": "profile",
+    "bbox_pct": [
+     158,
+     59,
+     1,
+     98
+    ],
+    "module_id": "M1"
+   },
+   {
+    "class": "profile",
+    "bbox_pct": [
+     178,
+     59,
+     1,
+     98
+    ],
+    "module_id": "M1"
+   },
+   {
+    "class": "profile",
+    "bbox_pct": [
+     190,
+     59,
+     1,
+     98
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "Egger H1379 ST36 Дуб Орлеанский коричневый",
+   "Egger U727 ST9 Серый камень",
+   "Молдинг металлический черный матовый",
+   "Профиль со светодиодной лентой 3000K"
+  ],
+  "notes": "Чертеж содержит два изделия: мебельную панель с подсветкой и ТВ-тумбу.",
+  "confidence": 0.95
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 0,
+   "drawers": 2,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 4
+  },
+  "count_errors": {
+   "doors": 2
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": null,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0004.jpg"
+}

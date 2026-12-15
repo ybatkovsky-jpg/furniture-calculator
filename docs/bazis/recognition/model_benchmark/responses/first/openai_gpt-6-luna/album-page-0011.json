@@ -1,0 +1,307 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "album-page-0011",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 64.885,
+ "usage": {
+  "total_tokens": 7565,
+  "prompt_tokens": 3081,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 3078
+   },
+   "cached_tokens": 0
+  },
+  "completion_tokens": 4484,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2975
+  },
+  "cost": 0.276753019634
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Ванная",
+  "total_width_mm": 1581,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1581,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "width",
+    "value_mm": 670,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "width",
+    "value_mm": 911,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "width",
+    "value_mm": 685,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "width",
+    "value_mm": 905,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "height",
+    "value_mm": 2490,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "depth",
+    "value_mm": 660,
+    "source": "dimension_line",
+    "confidence": 0.94
+   },
+   {
+    "axis": "depth",
+    "value_mm": 266,
+    "source": "dimension_line",
+    "confidence": 0.92
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "appliance_housing",
+    "purpose": "Секция для стиральной и сушильной машин",
+    "bbox_pct": [
+     27.3,
+     12.3,
+     6.6,
+     34.0
+    ],
+    "width_mm": 685,
+    "height_mm": 2490,
+    "depth_mm": 660,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый"
+    ],
+    "equipment": [
+     {
+      "class": "washing_machine",
+      "bbox_pct": [
+       28.0,
+       23.2,
+       5.3,
+       8.3
+      ]
+     },
+     {
+      "class": "other",
+      "bbox_pct": [
+       28.0,
+       34.8,
+       5.3,
+       8.3
+      ]
+     }
+    ],
+    "confidence": 0.84,
+    "unconfirmed": [
+     "назначение второго прибора"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "tall_cabinet",
+    "purpose": "Высокий шкаф хранения",
+    "bbox_pct": [
+     38.7,
+     12.3,
+     8.7,
+     34.0
+    ],
+    "width_mm": 905,
+    "height_mm": 2490,
+    "depth_mm": 266,
+    "doors": [
+     {
+      "bbox_pct": [
+       38.9,
+       14.2,
+       4.2,
+       8.2
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       43.1,
+       14.2,
+       4.1,
+       8.2
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       38.9,
+       22.5,
+       4.2,
+       22.3
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       43.1,
+       22.5,
+       4.1,
+       22.3
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       60.7,
+       17.5,
+       8.5,
+       0.6
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       60.7,
+       21.9,
+       8.5,
+       0.6
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       60.7,
+       26.3,
+       8.5,
+       0.6
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       60.7,
+       30.6,
+       8.5,
+       0.6
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       60.7,
+       35.1,
+       8.5,
+       0.6
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       60.7,
+       40.3,
+       8.5,
+       0.6
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый",
+     "ХДФ"
+    ],
+    "equipment": [],
+    "confidence": 0.88,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [
+   {
+    "class": "washing_machine",
+    "bbox_pct": [
+     28.0,
+     23.2,
+     5.3,
+     8.3
+    ],
+    "module_id": "M1"
+   },
+   {
+    "class": "other",
+    "bbox_pct": [
+     28.0,
+     34.8,
+     5.3,
+     8.3
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "decor": [],
+  "materials": [
+   "H3146 ST19 Дуб Лоренцо бежево-серый",
+   "ХДФ"
+  ],
+  "notes": "Изделие показано в нескольких видах; модули выделены по двум участкам фронтального вида. Полки M2 нанесены по схеме наполнения. Второй круглый прибор в секции M1 похож на сушильную машину, но тип на листе не подписан.",
+  "confidence": 0.85
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 4,
+   "drawers": 0,
+   "shelves": 6,
+   "niches": 0,
+   "equipment": 4,
+   "decor": 0
+  },
+  "count_errors": {
+   "doors": 1
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0011.jpg"
+}

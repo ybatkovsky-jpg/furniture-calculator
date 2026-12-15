@@ -1,0 +1,166 @@
+{
+ "model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "item_id": "album-page-0003",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 60.658,
+ "usage": {
+  "total_tokens": 3630,
+  "prompt_tokens": 2902,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": null
+  },
+  "completion_tokens": 728,
+  "completion_tokens_details": null,
+  "cost": 0.1325150021936
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 1750,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1750,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 895,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "depth",
+    "value_mm": 600,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "kitchen_island",
+    "purpose": "островная кухня с рабочей зоной и хранением",
+    "bbox_pct": [
+     0,
+     0,
+     100,
+     100
+    ],
+    "width_mm": 1750,
+    "height_mm": 895,
+    "depth_mm": 600,
+    "doors": [
+     {
+      "bbox_pct": [
+       10,
+       10,
+       90,
+       40
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 3
+     },
+     {
+      "bbox_pct": [
+       10,
+       50,
+       90,
+       80
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 3
+     }
+    ],
+    "drawers": [
+     {
+      "bbox_pct": [
+       10,
+       40,
+       90,
+       50
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H1379 ST36 Дуб Орлеанский коричневый",
+     "Egger U727 ST9 Серый камень",
+     "Цоколь - черный"
+    ],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "handle",
+    "bbox_pct": [
+     10,
+     10,
+     90,
+     40
+    ],
+    "module_id": "M1"
+   },
+   {
+    "class": "handle",
+    "bbox_pct": [
+     10,
+     50,
+     90,
+     80
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "H1379 ST36 Дуб Орлеанский коричневый",
+   "Egger U727 ST9 Серый камень",
+   "Цоколь - черный"
+  ],
+  "notes": "Профиль Gola-U для нижней базы указан в схеме монтажа, но не имеет привязки к конкретному модулю. Шкафы для встроенной техники требуют уточнения по технической документации.",
+  "confidence": 0.9
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 6,
+   "drawers": 1,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 2
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 5,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": true,
+   "drawers": false,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0003.jpg"
+}

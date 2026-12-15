@@ -1,0 +1,208 @@
+{
+ "model": "anthropic/claude-haiku-4.5",
+ "item_id": "album-page-0011",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 31.756,
+ "usage": {
+  "total_tokens": 4774,
+  "prompt_tokens": 3704,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1070,
+  "cost": 0.98259748236
+ },
+ "prediction": {
+  "response": {
+   "sheet_type": "technical_drawing",
+   "zone_type": "Ванная",
+   "total_width_mm": 905,
+   "width_source": "dimension_line",
+   "dimension_chains": [
+    {
+     "axis": "width",
+     "value_mm": 905,
+     "source": "dimension_line",
+     "confidence": 1.0
+    },
+    {
+     "axis": "height",
+     "value_mm": 2082,
+     "source": "dimension_line",
+     "confidence": 1.0
+    },
+    {
+     "axis": "depth",
+     "value_mm": 600,
+     "source": "dimension_line",
+     "confidence": 0.95
+    }
+   ],
+   "modules": [
+    {
+     "id": "M1",
+     "class": "tall_cabinet",
+     "purpose": "Шкаф для ванной с встроенной стиральной машиной",
+     "bbox_pct": [
+      35,
+      8,
+      65,
+      92
+     ],
+     "width_mm": 905,
+     "height_mm": 2082,
+     "depth_mm": 600,
+     "doors": [
+      {
+       "bbox_pct": [
+        38,
+        12,
+        28,
+        35
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        68,
+        12,
+        28,
+        35
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        38,
+        50,
+        28,
+        40
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        68,
+        50,
+        28,
+        40
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      }
+     ],
+     "drawers": [],
+     "shelves": [
+      {
+       "bbox_pct": [
+        38,
+        48,
+        58,
+        2
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        38,
+        90,
+        58,
+        2
+       ],
+       "glass": false
+      }
+     ],
+     "niches": [
+      {
+       "bbox_pct": [
+        38,
+        35,
+        58,
+        15
+       ]
+      }
+     ],
+     "partitions": [
+      {
+       "bbox_pct": [
+        63,
+        12,
+        2,
+        78
+       ]
+      }
+     ],
+     "materials": [
+      "H3146 ST19 ДУБ Лоренск беж-серый",
+      "Условное обозначение ХДБ"
+     ],
+     "equipment": [
+      {
+       "class": "washing_machine",
+       "bbox_pct": [
+        38,
+        35,
+        28,
+        15
+       ]
+      }
+     ],
+     "confidence": 0.92,
+     "unconfirmed": []
+    }
+   ],
+   "equipment": [
+    {
+     "class": "washing_machine",
+     "bbox_pct": [
+      38,
+      35,
+      28,
+      15
+     ],
+     "module_id": "M1"
+    }
+   ],
+   "decor": [],
+   "materials": [
+    "H3146 ST19 ДУБ Лоренск беж-серый",
+    "Условное обозначение ХДБ"
+   ],
+   "notes": "Фронтальный вид показывает шкаф с двумя парами дверей и нишей для встроенной стиральной машины. Боковой вид подтверждает глубину 600 мм. На виде сверху видна L-образная конфигурация. Размеры взяты с основных размерных линий. Встроенная стиральная машина учтена как пространственное ограничение (equipment), а не как мебельная деталь.",
+   "confidence": 0.92
+  }
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "doors": 3
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": null,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0011.jpg"
+}

@@ -1,0 +1,306 @@
+{
+ "model": "anthropic/claude-haiku-4.5",
+ "item_id": "album-page-0007",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 20.436,
+ "usage": {
+  "total_tokens": 5387,
+  "prompt_tokens": 3704,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1683,
+  "cost": 1.31523071446
+ },
+ "prediction": {
+  "response": {
+   "sheet_type": "technical_drawing",
+   "zone_type": "Спальня",
+   "total_width_mm": 1800,
+   "width_source": "dimension_line",
+   "dimension_chains": [
+    {
+     "axis": "width",
+     "value_mm": 1800,
+     "source": "dimension_line",
+     "confidence": 0.95
+    },
+    {
+     "axis": "height",
+     "value_mm": 2200,
+     "source": "dimension_line",
+     "confidence": 0.95
+    },
+    {
+     "axis": "depth",
+     "value_mm": 600,
+     "source": "dimension_line",
+     "confidence": 0.9
+    }
+   ],
+   "modules": [
+    {
+     "id": "M1",
+     "class": "sliding_wardrobe",
+     "purpose": "Шкаф-купе с прикроватными тумбами",
+     "bbox_pct": [
+      5,
+      15,
+      90,
+      80
+     ],
+     "width_mm": 1800,
+     "height_mm": 2200,
+     "depth_mm": 600,
+     "doors": [
+      {
+       "bbox_pct": [
+        15,
+        25,
+        35,
+        70
+       ],
+       "opening": "sliding",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        50,
+        25,
+        35,
+        70
+       ],
+       "opening": "sliding",
+       "glass": false,
+       "count": 1
+      }
+     ],
+     "drawers": [
+      {
+       "bbox_pct": [
+        15,
+        80,
+        35,
+        12
+       ],
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        50,
+        80,
+        35,
+        12
+       ],
+       "count": 1
+      }
+     ],
+     "shelves": [
+      {
+       "bbox_pct": [
+        15,
+        35,
+        35,
+        2
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        15,
+        50,
+        35,
+        2
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        50,
+        35,
+        35,
+        2
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        50,
+        50,
+        35,
+        2
+       ],
+       "glass": false
+      }
+     ],
+     "niches": [],
+     "partitions": [
+      {
+       "bbox_pct": [
+        45,
+        25,
+        2,
+        70
+       ]
+      }
+     ],
+     "materials": [
+      "ЛДСП ST9 ДБ Лоредо беж-серая",
+      "Палитум grey Matt, линия ELAMOUAY",
+      "Уголовое обозначение ХДР",
+      "Ткань для мягких панелей"
+     ],
+     "equipment": [],
+     "confidence": 0.85,
+     "unconfirmed": [
+      "exact_shelf_count",
+      "partition_configuration",
+      "soft_panel_materials"
+     ]
+    },
+    {
+     "id": "M2",
+     "class": "nightstand",
+     "purpose": "Прикроватная тумба левая",
+     "bbox_pct": [
+      5,
+      60,
+      12,
+      25
+     ],
+     "width_mm": 400,
+     "height_mm": 600,
+     "depth_mm": 500,
+     "doors": [
+      {
+       "bbox_pct": [
+        5,
+        65,
+        12,
+        15
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      }
+     ],
+     "drawers": [],
+     "shelves": [],
+     "niches": [],
+     "partitions": [],
+     "materials": [
+      "ЛДСП ST9 ДБ Лоредо беж-серая"
+     ],
+     "equipment": [],
+     "confidence": 0.8,
+     "unconfirmed": [
+      "depth",
+      "internal_structure"
+     ]
+    },
+    {
+     "id": "M3",
+     "class": "nightstand",
+     "purpose": "Прикроватная тумба правая",
+     "bbox_pct": [
+      83,
+      60,
+      12,
+      25
+     ],
+     "width_mm": 400,
+     "height_mm": 600,
+     "depth_mm": 500,
+     "doors": [
+      {
+       "bbox_pct": [
+        83,
+        65,
+        12,
+        15
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      }
+     ],
+     "drawers": [],
+     "shelves": [],
+     "niches": [],
+     "partitions": [],
+     "materials": [
+      "ЛДСП ST9 ДБ Лоредо беж-серая"
+     ],
+     "equipment": [],
+     "confidence": 0.8,
+     "unconfirmed": [
+      "depth",
+      "internal_structure"
+     ]
+    }
+   ],
+   "equipment": [],
+   "decor": [
+    {
+     "class": "soft_panel",
+     "bbox_pct": [
+      35,
+      15,
+      30,
+      8
+     ],
+     "module_id": "M1"
+    },
+    {
+     "class": "soft_panel",
+     "bbox_pct": [
+      35,
+      8,
+      30,
+      8
+     ],
+     "module_id": "M1"
+    }
+   ],
+   "materials": [
+    "ЛДСП ST9 ДБ Лоредо беж-серая",
+    "Палитум grey Matt, линия ELAMOUAY",
+    "Уголовое обозначение ХДР",
+    "Ткань для мягких панелей"
+   ],
+   "notes": "Чертёж показывает шкаф-купе со встроенными прикроватными тумбами. Мягкие панели установлены в верхней части корпуса. Глубина определена по боковому виду. Внутренняя конфигурация полок и перегородок видна на фронтальном виде. Прикроватные тумбы имеют одну дверь каждая. Размеры даны в миллиметрах.",
+   "confidence": 0.85
+  }
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 3,
+   "doors": 3,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": false,
+   "niches": true
+  },
+  "width_relative_error": null,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0007.jpg"
+}

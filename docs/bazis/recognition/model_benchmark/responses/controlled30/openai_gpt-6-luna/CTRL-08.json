@@ -1,0 +1,395 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "CTRL-08",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 28.847,
+ "usage": {
+  "total_tokens": 5800,
+  "prompt_tokens": 3023,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 2777,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1395
+  },
+  "cost": 0.183496335672
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 2500,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 2500,
+    "source": "dimension_line",
+    "confidence": 1
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "base_cabinet",
+    "purpose": "Левая тумба с двумя дверями",
+    "bbox_pct": [
+     26.56,
+     69.03,
+     13.15,
+     22.44
+    ],
+    "width_mm": 700,
+    "height_mm": 820,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       26.89,
+       69.41,
+       6.25,
+       21.68
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       33.14,
+       69.41,
+       6.25,
+       21.68
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.78,
+    "unconfirmed": [
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "appliance_housing",
+    "purpose": "Корпус для встроенного духового шкафа",
+    "bbox_pct": [
+     39.71,
+     69.03,
+     14.97,
+     22.44
+    ],
+    "width_mm": 800,
+    "height_mm": 820,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [
+     {
+      "class": "oven",
+      "bbox_pct": [
+       41.67,
+       73.11,
+       11.07,
+       8.05
+      ]
+     }
+    ],
+    "confidence": 0.84,
+    "unconfirmed": [
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M3",
+    "class": "base_cabinet",
+    "purpose": "Правая тумба с мойкой",
+    "bbox_pct": [
+     54.69,
+     69.03,
+     18.75,
+     22.44
+    ],
+    "width_mm": 1000,
+    "height_mm": 820,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       54.95,
+       69.41,
+       9.38,
+       21.68
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       64.32,
+       69.41,
+       9.11,
+       21.68
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [
+     {
+      "class": "sink",
+      "bbox_pct": [
+       58.72,
+       70.36,
+       10.81,
+       12.69
+      ]
+     }
+    ],
+    "confidence": 0.65,
+    "unconfirmed": [
+     "depth",
+     "materials",
+     "sink interpretation"
+    ]
+   },
+   {
+    "id": "M4",
+    "class": "wall_cabinet",
+    "purpose": "Навесной открытый шкаф с полками и вертикальными перегородками",
+    "bbox_pct": [
+     26.56,
+     47.25,
+     13.15,
+     19.6
+    ],
+    "width_mm": 700,
+    "height_mm": 720,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       27.02,
+       52.18,
+       12.24,
+       0.28
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       27.02,
+       56.91,
+       12.24,
+       0.28
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       27.02,
+       61.65,
+       12.24,
+       0.28
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       28.32,
+       47.54,
+       0.26,
+       19.03
+      ]
+     },
+     {
+      "bbox_pct": [
+       31.51,
+       47.54,
+       0.26,
+       19.03
+      ]
+     },
+     {
+      "bbox_pct": [
+       34.64,
+       47.54,
+       0.26,
+       19.03
+      ]
+     },
+     {
+      "bbox_pct": [
+       37.76,
+       47.54,
+       0.26,
+       19.03
+      ]
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.78,
+    "unconfirmed": [
+     "depth",
+     "materials"
+    ]
+   }
+  ],
+  "equipment": [
+   {
+    "class": "oven",
+    "bbox_pct": [
+     41.67,
+     73.11,
+     11.07,
+     8.05
+    ],
+    "module_id": "M2"
+   },
+   {
+    "class": "sink",
+    "bbox_pct": [
+     58.72,
+     70.36,
+     10.81,
+     12.69
+    ],
+    "module_id": "M3"
+   }
+  ],
+  "decor": [],
+  "materials": [],
+  "notes": "Ширина нижнего мебельного ряда указана размерной линией. Ширина и высота отдельных корпусов оценены пропорционально фронтальному виду; глубина и материалы на листе не указаны. Голубой элемент на правой тумбе интерпретирован как мойка, требуется подтверждение.",
+  "confidence": 0.76
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.8889
+    },
+    "drawer": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "shelf": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.8571
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 2,
+     "fp": 2,
+     "fn": 0,
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6667
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 13,
+    "fp": 2,
+    "fn": 7,
+    "precision": 0.8667,
+    "recall": 0.65,
+    "f1": 0.7429
+   },
+   "macro_f1": 0.4875,
+   "false_objects": 2
+  },
+  "predicted_counts": {
+   "modules": 4,
+   "doors": 4,
+   "drawers": 0,
+   "shelves": 3,
+   "niches": 0,
+   "equipment": 4,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 1,
+   "drawers": 0,
+   "shelves": 1,
+   "niches": 1
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "shelves": false,
+   "niches": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-08.png"
+}

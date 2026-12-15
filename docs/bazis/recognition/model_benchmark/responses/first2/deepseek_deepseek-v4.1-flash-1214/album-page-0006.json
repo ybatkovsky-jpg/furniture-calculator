@@ -1,0 +1,208 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "item_id": "album-page-0006",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 83.29,
+ "usage": {
+  "total_tokens": 13755,
+  "prompt_tokens": 2249,
+  "prompt_tokens_details": {
+   "cached_tokens": 1024
+  },
+  "completion_tokens": 11506,
+  "completion_tokens_details": {
+   "reasoning_tokens": 10525
+  },
+  "cost": 0.846447303587028
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Спальня",
+  "total_width_mm": 3200,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 3200,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "height",
+    "value_mm": 185,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "depth",
+    "value_mm": 250,
+    "source": "dimension_line",
+    "confidence": 0.95
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "cabinet_body",
+    "purpose": "Тумба под TV с ящиками Push и нижней полкой",
+    "bbox_pct": [
+     24.0,
+     38.0,
+     38.5,
+     11.5
+    ],
+    "width_mm": 3200,
+    "height_mm": 185,
+    "depth_mm": 250,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       24.0,
+       38.9,
+       9.6,
+       5.7
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       33.6,
+       38.9,
+       9.6,
+       5.7
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       43.2,
+       38.9,
+       9.6,
+       5.7
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       52.8,
+       38.9,
+       9.6,
+       5.7
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [
+     {
+      "bbox_pct": [
+       38.4,
+       47.8,
+       24.1,
+       1.2
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый",
+     "Platinum grey Matt, плита EMDIWAY"
+    ],
+    "equipment": [],
+    "confidence": 0.82,
+    "unconfirmed": [
+     "drawer/door division",
+     "lower shelf depth",
+     "socket cutout",
+     "total height with lower shelf"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "other",
+    "purpose": "Зеркало с фронтальной подсветкой",
+    "bbox_pct": [
+     6.5,
+     23.0,
+     13.5,
+     18.0
+    ],
+    "width_mm": 1000,
+    "height_mm": 1000,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Зеркало",
+     "Фронтальная подсветка"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "depth",
+     "mounting",
+     "lighting details"
+    ]
+   }
+  ],
+  "equipment": [
+   {
+    "class": "other",
+    "bbox_pct": [
+     47.8,
+     41.0,
+     3.5,
+     3.0
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "decor": [],
+  "materials": [
+   "H3146 ST19 Дуб Лоренцо бежево-серый",
+   "Platinum grey Matt, плита EMDIWAY",
+   "Зеркало",
+   "Фронтальная подсветка"
+  ],
+  "notes": "Основная тумба 3200×185×250 мм (Ш×В×Г), фасад 153 мм между панелями 16 мм. Нижняя полка/столешница 2000×16 мм, вынос 1200 мм от левого края; общий размер с полкой по размерной цепочке 220 мм. Ящики Push — 4 секции по 800 мм; в средней зоне предусмотреть место под розетки. Зеркало Ø1000 мм с фронтальной подсветкой — отдельное изделие. Глубина нижней полки не указана. Ручки отсутствуют (push).",
+  "confidence": 0.82
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 0,
+   "drawers": 4,
+   "shelves": 1,
+   "niches": 0,
+   "equipment": 1,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 1,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": true,
+   "drawers": true,
+   "shelves": false,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0006.jpg"
+}

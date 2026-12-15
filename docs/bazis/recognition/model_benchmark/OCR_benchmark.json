@@ -1,0 +1,308 @@
+{
+ "rows": [
+  {
+   "item_id": "album-page-0001",
+   "kind": "real_page",
+   "expected_width_mm": 1650,
+   "ocr_width_mm": 1650,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 34.349,
+   "candidates": 13
+  },
+  {
+   "item_id": "album-page-0002",
+   "kind": "real_page",
+   "expected_width_mm": 4860,
+   "ocr_width_mm": 4860,
+   "confidence": -0.196,
+   "relative_error": 0.0,
+   "seconds": 37.688,
+   "candidates": 27
+  },
+  {
+   "item_id": "album-page-0003",
+   "kind": "real_page",
+   "expected_width_mm": 1750,
+   "ocr_width_mm": 1100,
+   "confidence": -0.336,
+   "relative_error": 0.37143,
+   "seconds": 31.079,
+   "candidates": 18
+  },
+  {
+   "item_id": "album-page-0004",
+   "kind": "real_page",
+   "expected_width_mm": 1830,
+   "ocr_width_mm": 1830,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 26.405,
+   "candidates": 11
+  },
+  {
+   "item_id": "album-page-0005",
+   "kind": "real_page",
+   "expected_width_mm": 3080,
+   "ocr_width_mm": null,
+   "confidence": 0.0,
+   "relative_error": null,
+   "seconds": 26.431,
+   "candidates": 0
+  },
+  {
+   "item_id": "album-page-0006",
+   "kind": "real_page",
+   "expected_width_mm": 3200,
+   "ocr_width_mm": 3200,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 24.613,
+   "candidates": 11
+  },
+  {
+   "item_id": "album-page-0007",
+   "kind": "real_page",
+   "expected_width_mm": 1600,
+   "ocr_width_mm": 1140,
+   "confidence": -0.055,
+   "relative_error": 0.2875,
+   "seconds": 27.317,
+   "candidates": 19
+  },
+  {
+   "item_id": "album-page-0008",
+   "kind": "real_page",
+   "expected_width_mm": 2200,
+   "ocr_width_mm": 2200,
+   "confidence": 0.686,
+   "relative_error": 0.0,
+   "seconds": 25.886,
+   "candidates": 10
+  },
+  {
+   "item_id": "album-page-0010",
+   "kind": "real_page",
+   "expected_width_mm": 1260,
+   "ocr_width_mm": 1260,
+   "confidence": 0.545,
+   "relative_error": 0.0,
+   "seconds": 23.328,
+   "candidates": 11
+  },
+  {
+   "item_id": "album-page-0011",
+   "kind": "real_page",
+   "expected_width_mm": 1581,
+   "ocr_width_mm": 5123,
+   "confidence": 0.95,
+   "relative_error": 2.24035,
+   "seconds": 34.397,
+   "candidates": 11
+  },
+  {
+   "item_id": "CTRL-01",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 700.0,
+   "ocr_width_mm": 700,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 2.772,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-02",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 1100.0,
+   "ocr_width_mm": 1100,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 2.75,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-03",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 900.0,
+   "ocr_width_mm": 900,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 2.71,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-04",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 1700.0,
+   "ocr_width_mm": 1700,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 2.869,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-05",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 1300.0,
+   "ocr_width_mm": 1300,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 3.05,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-06",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 1800.0,
+   "ocr_width_mm": 1800,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 3.034,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-07",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 1600.0,
+   "ocr_width_mm": 1600,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 3.07,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-08",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 2500.0,
+   "ocr_width_mm": 2500,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 3.386,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-09",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 2000.0,
+   "ocr_width_mm": 2000,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 3.099,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-10",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 1800.0,
+   "ocr_width_mm": 1800,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 2.923,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-11",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 1600.0,
+   "ocr_width_mm": 1600,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 3.228,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-12",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 1100.0,
+   "ocr_width_mm": 1100,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 2.985,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-13",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 1600.0,
+   "ocr_width_mm": 1600,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 3.7,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-14",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 1700.0,
+   "ocr_width_mm": 1700,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 3.522,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-15",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 1600.0,
+   "ocr_width_mm": 1600,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 3.245,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-16",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 2400.0,
+   "ocr_width_mm": 2400,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 3.183,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-17",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 1600.0,
+   "ocr_width_mm": 1600,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 2.953,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-18",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 2500.0,
+   "ocr_width_mm": 2500,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 3.167,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-19",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 2300.0,
+   "ocr_width_mm": 2300,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 3.428,
+   "candidates": 1
+  },
+  {
+   "item_id": "CTRL-20",
+   "kind": "controlled_b3d_page",
+   "expected_width_mm": 1800.0,
+   "ocr_width_mm": 1800,
+   "confidence": 0.95,
+   "relative_error": 0.0,
+   "seconds": 2.976,
+   "candidates": 1
+  }
+ ],
+ "measured": 29,
+ "exact_within_2pct": 26,
+ "mean_relative_error": 0.09998,
+ "median_seconds": 3.245
+}

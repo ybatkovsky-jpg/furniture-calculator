@@ -1,0 +1,120 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "album-page-0008",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 16.199,
+ "usage": {
+  "total_tokens": 4464,
+  "prompt_tokens": 3081,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1383,
+  "completion_tokens_details": {
+   "reasoning_tokens": 898
+  },
+  "cost": 0.108482929464
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Детская",
+  "total_width_mm": 2200,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 2200,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "height",
+    "value_mm": 1800,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "depth",
+    "value_mm": 1136,
+    "source": "dimension_line",
+    "confidence": 0.97
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "other",
+    "purpose": "Детская кровать с мягким изголовьем",
+    "bbox_pct": [
+     6.8,
+     14.6,
+     19.1,
+     23.4
+    ],
+    "width_mm": 2200,
+    "height_mm": 1800,
+    "depth_mm": 1136,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Плита EMDIWAY, Ice Grey Gloss",
+     "Велюр сине-серый",
+     "Ламели в цвет каркаса",
+     "Ступени в цвет каркаса"
+    ],
+    "equipment": [],
+    "confidence": 0.91,
+    "unconfirmed": [
+     "конструкция внутренних узлов"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "Плита EMDIWAY, Ice Grey Gloss",
+   "Велюр сине-серый",
+   "Ламели в цвет каркаса",
+   "Ступени в цвет каркаса"
+  ],
+  "notes": "Габариты взяты с размерных линий. В состав включён один корпус кровати; прочие виды на листе относятся к тому же изделию.",
+  "confidence": 0.92
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": true,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0008.jpg"
+}

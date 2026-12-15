@@ -1,0 +1,328 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "item_id": "album-page-0002",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 23.294,
+ "usage": {
+  "total_tokens": 3784,
+  "prompt_tokens": 2313,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "cached_tokens": 2313
+  },
+  "completion_tokens": 1471,
+  "cost": 0.2457389048205
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 4860,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 4860,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 2493,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "tall_cabinet",
+    "purpose": "пенал для скрытия труб",
+    "bbox_pct": [
+     308,
+     172,
+     8,
+     725
+    ],
+    "width_mm": 250,
+    "height_mm": 1830,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       308,
+       172,
+       8,
+       725
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Egger U727 ST9 Серый камень 18мм"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "depth"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "base_cabinet",
+    "purpose": "нижняя база под мойку и технику",
+    "bbox_pct": [
+     168,
+     381,
+     148,
+     480
+    ],
+    "width_mm": 3030,
+    "height_mm": 895,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       168,
+       381,
+       30,
+       480
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       198,
+       381,
+       30,
+       480
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       228,
+       381,
+       60,
+       480
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       288,
+       381,
+       30,
+       480
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [
+     {
+      "bbox_pct": [
+       318,
+       381,
+       30,
+       480
+      ],
+      "count": 2
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Egger U702 ST9 Кашемир серый",
+     "Q798 Ceramica Элегантная калакатта 18мм"
+    ],
+    "equipment": [
+     {
+      "class": "sink",
+      "bbox_pct": [
+       200,
+       350,
+       40,
+       30
+      ]
+     },
+     {
+      "class": "dishwasher",
+      "bbox_pct": [
+       288,
+       381,
+       30,
+       480
+      ]
+     }
+    ],
+    "confidence": 0.95,
+    "unconfirmed": [
+     "depth"
+    ]
+   },
+   {
+    "id": "M3",
+    "class": "wall_cabinet",
+    "purpose": "верхние базы",
+    "bbox_pct": [
+     168,
+     172,
+     148,
+     204
+    ],
+    "width_mm": 3030,
+    "height_mm": 1100,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       168,
+       172,
+       30,
+       204
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       198,
+       172,
+       30,
+       204
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       228,
+       172,
+       60,
+       204
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       288,
+       172,
+       30,
+       204
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Egger U702 ST9 Кашемир серый"
+    ],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": [
+     "depth"
+    ]
+   }
+  ],
+  "equipment": [
+   {
+    "class": "sink",
+    "bbox_pct": [
+     200,
+     350,
+     40,
+     30
+    ],
+    "module_id": "M2"
+   },
+   {
+    "class": "dishwasher",
+    "bbox_pct": [
+     288,
+     381,
+     30,
+     480
+    ],
+    "module_id": "M2"
+   }
+  ],
+  "decor": [
+   {
+    "class": "profile",
+    "bbox_pct": [
+     168,
+     375,
+     148,
+     5
+    ],
+    "module_id": "M2"
+   },
+   {
+    "class": "profile",
+    "bbox_pct": [
+     168,
+     368,
+     148,
+     4
+    ],
+    "module_id": "M3"
+   }
+  ],
+  "materials": [
+   "Egger U727 ST9 Серый камень 18мм",
+   "Egger U702 ST9 Кашемир серый 18мм",
+   "Q798 Ceramica Элегантная калакатта 15мм"
+  ],
+  "notes": "Размеры глубин корпусов на фронтальном виде отсутствуют, требуют уточнения по спецификации.",
+  "confidence": 0.95
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 3,
+   "doors": 9,
+   "drawers": 2,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 4,
+   "decor": 2
+  },
+  "count_errors": {
+   "doors": 6
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0002.jpg"
+}

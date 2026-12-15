@@ -1,0 +1,243 @@
+{
+ "model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "item_id": "album-page-0007",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 83.819,
+ "usage": {
+  "total_tokens": 4021,
+  "prompt_tokens": 2902,
+  "prompt_tokens_details": {
+   "cached_tokens": 1264,
+   "cache_write_tokens": null
+  },
+  "completion_tokens": 1119,
+  "completion_tokens_details": null,
+  "cost": 0.1575107888224
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Спальня",
+  "total_width_mm": 1600,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1600,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 2300,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "depth",
+    "value_mm": 550,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "cabinet_body",
+    "purpose": "Шкаф с прикроватной тумбой и мягкой панелью",
+    "bbox_pct": [
+     0,
+     0,
+     100,
+     100
+    ],
+    "width_mm": 1600,
+    "height_mm": 2300,
+    "depth_mm": 550,
+    "doors": [
+     {
+      "bbox_pct": [
+       10,
+       10,
+       30,
+       80
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       40,
+       10,
+       60,
+       80
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       70,
+       10,
+       90,
+       80
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       10,
+       30,
+       30,
+       10
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       40,
+       30,
+       60,
+       10
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       70,
+       30,
+       90,
+       10
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [
+     {
+      "bbox_pct": [
+       10,
+       50,
+       30,
+       20
+      ]
+     },
+     {
+      "bbox_pct": [
+       40,
+       50,
+       60,
+       20
+      ]
+     },
+     {
+      "bbox_pct": [
+       70,
+       50,
+       90,
+       20
+      ]
+     }
+    ],
+    "partitions": [
+     {
+      "bbox_pct": [
+       60,
+       10,
+       70,
+       80
+      ]
+     },
+     "materials**: ["
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "materials",
+     "shelves",
+     "niches"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "base_cabinet",
+    "purpose": "Прикроватная тумба",
+    "bbox_pct": [
+     0,
+     0,
+     100,
+     100
+    ],
+    "width_mm": 500,
+    "height_mm": 500,
+    "depth_mm": 450,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       10,
+       10,
+       30,
+       80
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый"
+    ],
+    "equipment": [],
+    "confidence": 0.8,
+    "unconfirmed": [
+     "depth",
+     "materials"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "H3146 ST19 Дуб Лоренцо бежево-серый",
+   "Platinum grey Matt, плита EMDIWAY"
+  ],
+  "notes": "Размеры даны в миллиметрах. Обмеры выполнены ручным способом с помощью рулеток (лазерная+обычная). Перед заказом мебели требуется выезд производителя корпусной мебели на замер. Шкафы для встроенной техники изготовить опираясь на техническую документацию. Выводы согласовывать с подрядной организацией. Электрику согласовывать с подрядной организацией. Перед заказом мебели РЕКОМЕНДУЕТСЯ посмотреть, как выглядит предлагаемый материал в реальности.",
+  "confidence": 0.85
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 3,
+   "drawers": 1,
+   "shelves": 3,
+   "niches": 3,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 0,
+   "niches": 3
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": true,
+   "niches": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0007.jpg"
+}

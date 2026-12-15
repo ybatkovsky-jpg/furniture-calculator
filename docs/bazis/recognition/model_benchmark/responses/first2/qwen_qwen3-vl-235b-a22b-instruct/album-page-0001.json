@@ -1,0 +1,155 @@
+{
+ "model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "item_id": "album-page-0001",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 38.297,
+ "usage": {
+  "total_tokens": 3564,
+  "prompt_tokens": 2902,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": null
+  },
+  "completion_tokens": 662,
+  "completion_tokens_details": null,
+  "cost": 0.1262117923664
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Прихожая",
+  "total_width_mm": 1650,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1650,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 2493,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "depth",
+    "value_mm": 550,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "tall_cabinet",
+    "purpose": "Шкаф в прихожей",
+    "bbox_pct": [
+     0,
+     0,
+     100,
+     100
+    ],
+    "width_mm": 1650,
+    "height_mm": 2493,
+    "depth_mm": 550,
+    "doors": [
+     {
+      "bbox_pct": [
+       10,
+       10,
+       90,
+       90
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 2
+     }
+    ],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       20,
+       30,
+       70,
+       40
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [
+     {
+      "bbox_pct": [
+       15,
+       20,
+       80,
+       50
+      ]
+     }
+    ],
+    "partitions": [
+     {
+      "bbox_pct": [
+       25,
+       25,
+       65,
+       45
+      ]
+     }
+    ],
+    "materials": [
+     "Egger H1379 ST36 Дуб Орлеанский коричневый",
+     "NCS S 7020 R90B"
+    ],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "handle",
+    "bbox_pct": [
+     5,
+     5,
+     95,
+     95
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "Egger H1379 ST36 Дуб Орлеанский коричневый",
+   "NCS S 7020 R90B"
+  ],
+  "notes": "Место под робот пылесос высота не менее 225мм. Фасады Push. Ящики Push. ХДФ подобрать максимально близкий по цвету к фасаду.",
+  "confidence": 0.9
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 2,
+   "drawers": 0,
+   "shelves": 1,
+   "niches": 1,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "doors": 0
+  },
+  "count_exact": {
+   "doors": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0001.jpg"
+}

@@ -1,0 +1,134 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "item_id": "album-page-0005",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 18.24,
+ "usage": {
+  "total_tokens": 2885,
+  "prompt_tokens": 2313,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 572,
+  "cost": 0.155870955825
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Гостиная",
+  "total_width_mm": 3030,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 3030,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 2388,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "sliding_wardrobe",
+    "purpose": "Раздвижная дверь в гостиной",
+    "bbox_pct": [
+     113,
+     85,
+     345,
+     680
+    ],
+    "width_mm": 3030,
+    "height_mm": 2388,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       113,
+       85,
+       345,
+       680
+      ],
+      "opening": "sliding",
+      "glass": true,
+      "count": 4
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Профиль металлический черный-сатиновый",
+     "Стекло матовое коричневое"
+    ],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": [
+     "depth",
+     "shelves",
+     "niches",
+     "partitions"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "profile",
+    "bbox_pct": [
+     113,
+     85,
+     345,
+     40
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "Профиль металлический черный-сатиновый",
+   "Стекло матовое коричневое"
+  ],
+  "notes": "Раздвижная перегородка (дверь) в гостиной с четырьмя секциями. Глубина не указана на чертеже.",
+  "confidence": 0.95
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 4,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 4,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": false,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.01623,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0005.jpg"
+}

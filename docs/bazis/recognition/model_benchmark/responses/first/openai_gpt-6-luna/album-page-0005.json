@@ -1,0 +1,157 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "album-page-0005",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 27.79,
+ "usage": {
+  "total_tokens": 5196,
+  "prompt_tokens": 3081,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 2115,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1450
+  },
+  "cost": 0.148203569904
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Гостиная",
+  "total_width_mm": 3030,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 3030,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "height",
+    "value_mm": 2388,
+    "source": "dimension_line",
+    "confidence": 0.99
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "other",
+    "purpose": "Раздвижная стеклянная перегородка в гостиной",
+    "bbox_pct": [
+     12.4,
+     8.6,
+     31.9,
+     65.9
+    ],
+    "width_mm": 3030,
+    "height_mm": 2388,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       12.4,
+       25.4,
+       10.7,
+       48.8
+      ],
+      "opening": "sliding",
+      "glass": true,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       23.0,
+       17.1,
+       10.7,
+       49.5
+      ],
+      "opening": "sliding",
+      "glass": true,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       33.7,
+       9.1,
+       10.3,
+       46.5
+      ],
+      "opening": "sliding",
+      "glass": true,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Матовое коричневое стекло",
+     "Металлический профиль, черный сатиновый"
+    ],
+    "equipment": [],
+    "confidence": 0.91,
+    "unconfirmed": [
+     "depth",
+     "точный тип и расположение раздвижной фурнитуры"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "profile",
+    "bbox_pct": [
+     12.4,
+     8.6,
+     31.9,
+     65.9
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "Матовое коричневое стекло",
+   "Металлический профиль, черный сатиновый",
+   "Металлический профиль в потолке для монтажа перегородки"
+  ],
+  "notes": "На чертеже указана статичная створка; схема не позволяет однозначно определить, какая из створок является неподвижной. В списке дверей все три панели обозначены как раздвижные из-за ограниченного набора значений opening. Глубина не указана.",
+  "confidence": 0.91
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 3,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 3,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": false,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.01623,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0005.jpg"
+}

@@ -1,0 +1,155 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "item_id": "album-page-0005",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 22.8,
+ "usage": {
+  "total_tokens": 7550,
+  "prompt_tokens": 2249,
+  "prompt_tokens_details": {
+   "cached_tokens": 1024
+  },
+  "completion_tokens": 5301,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4686
+  },
+  "cost": 0.401999383385028
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Гостиная",
+  "total_width_mm": 3080,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 3080,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "height",
+    "value_mm": 2388,
+    "source": "dimension_line",
+    "confidence": 0.95
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "other",
+    "purpose": "раздвижная перегородка (дверь) в гостиной, 3 створки, одна статичная",
+    "bbox_pct": [
+     11,
+     8,
+     34,
+     70
+    ],
+    "width_mm": 3080,
+    "height_mm": 2388,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       12,
+       11,
+       12,
+       63
+      ],
+      "opening": "sliding",
+      "glass": true,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       24,
+       11,
+       11,
+       63
+      ],
+      "opening": "sliding",
+      "glass": true,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       35,
+       10,
+       9,
+       62
+      ],
+      "opening": "sliding",
+      "glass": true,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "черный сатиновый металлический профиль",
+     "матовое коричневое стекло",
+     "потолочный металлический профиль для монтажа перегородки"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "depth"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "handle",
+    "bbox_pct": [
+     26,
+     40,
+     4,
+     2
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "черный сатиновый металлический профиль",
+   "матовое коричневое стекло"
+  ],
+  "notes": "Глубина не указана. Одна створка статичная (по выноске 'Статичная створка'). Количество горизонтальных делений стекла — по 2 на створку (3 сегмента). Размеры 3080×2388 мм сняты с размерных линий. Интерьерный рендер справа не учитывать как отдельные модули.",
+  "confidence": 0.9
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 3,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 3,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": false,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0005.jpg"
+}

@@ -1,0 +1,176 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "item_id": "album-page-0003",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 6.957,
+ "usage": {
+  "total_tokens": 3081,
+  "prompt_tokens": 2313,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 768,
+  "cost": 0.187777699785
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 1750,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1750,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "depth",
+    "value_mm": 895,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 916,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "kitchen_island",
+    "purpose": "Кухонный остров",
+    "bbox_pct": [
+     300,
+     110,
+     370,
+     150
+    ],
+    "width_mm": 1750,
+    "height_mm": 916,
+    "depth_mm": 895,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       315,
+       140,
+       75,
+       45
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       395,
+       140,
+       125,
+       45
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       525,
+       140,
+       125,
+       45
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       315,
+       190,
+       75,
+       45
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       395,
+       190,
+       125,
+       45
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       525,
+       190,
+       125,
+       45
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Egger U277 ST9 Серый камень",
+     "H1379 ST36 Дуб Орлеанский коричневый"
+    ],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "profile",
+    "bbox_pct": [
+     440,
+     240,
+     150,
+     10
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "Egger U277 ST9 Серый камень",
+   "H1379 ST36 Дуб Орлеанский коричневый"
+  ],
+  "notes": "Размеры и материалы взяты из спецификации на чертеже",
+  "confidence": 0.95
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 6,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 6,
+   "drawers": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": false,
+   "drawers": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0003.jpg"
+}

@@ -1,0 +1,232 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "album-page-0006",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 82.818,
+ "usage": {
+  "total_tokens": 5957,
+  "prompt_tokens": 3081,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 3081
+  },
+  "completion_tokens": 2876,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1794,
+   "text_tokens": 1082
+  },
+  "cost": 0.1594045734554
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Спальня",
+  "total_width_mm": 3200,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 3200,
+    "source": "dimension_line",
+    "confidence": 1
+   },
+   {
+    "axis": "width",
+    "value_mm": 800,
+    "source": "dimension_line",
+    "confidence": 1
+   },
+   {
+    "axis": "width",
+    "value_mm": 2000,
+    "source": "dimension_line",
+    "confidence": 1
+   },
+   {
+    "axis": "height",
+    "value_mm": 185,
+    "source": "dimension_line",
+    "confidence": 1
+   },
+   {
+    "axis": "depth",
+    "value_mm": 250,
+    "source": "dimension_line",
+    "confidence": 1
+   },
+   {
+    "axis": "width",
+    "value_mm": 1000,
+    "source": "dimension_line",
+    "confidence": 1
+   },
+   {
+    "axis": "height",
+    "value_mm": 1000,
+    "source": "dimension_line",
+    "confidence": 1
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "base_cabinet",
+    "purpose": "Подвесная тумба под ТВ с четырьмя ящиками Push",
+    "bbox_pct": [
+     23.9,
+     38.4,
+     38.2,
+     3.7
+    ],
+    "width_mm": 3200,
+    "height_mm": 185,
+    "depth_mm": 250,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       24.0,
+       39.2,
+       9.5,
+       2.9
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       33.5,
+       39.2,
+       9.5,
+       2.9
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       43.0,
+       39.2,
+       9.5,
+       2.9
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       52.5,
+       39.2,
+       9.5,
+       2.9
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Фасады: Platinum grey Matt, плита EMIDWAY",
+     "Столешница: H3146 ST19 Дуб Лоренцо бежево-серый"
+    ],
+    "equipment": [],
+    "confidence": 0.94,
+    "unconfirmed": [
+     "внутреннее устройство ящиков",
+     "материал корпуса"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "shelf_unit",
+    "purpose": "Нижняя полка под ТВ-тумбой",
+    "bbox_pct": [
+     38.3,
+     45.9,
+     23.8,
+     2.1
+    ],
+    "width_mm": 2000,
+    "height_mm": 16,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый"
+    ],
+    "equipment": [],
+    "confidence": 0.86,
+    "unconfirmed": [
+     "depth"
+    ]
+   },
+   {
+    "id": "M3",
+    "class": "other",
+    "purpose": "Круглое зеркало с фронтальной подсветкой",
+    "bbox_pct": [
+     7.5,
+     24.9,
+     12.1,
+     17.1
+    ],
+    "width_mm": 1000,
+    "height_mm": 1000,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "depth",
+     "материал"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "H3146 ST19 Дуб Лоренцо бежево-серый",
+   "Platinum grey Matt, плита EMIDWAY"
+  ],
+  "notes": "Кабель-канал подобрать на месте. Предусмотреть место под розетки. Глубина нижней полки на чертеже не указана.",
+  "confidence": 0.92
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 3,
+   "doors": 0,
+   "drawers": 4,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 2,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": true,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0006.jpg"
+}

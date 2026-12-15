@@ -1,0 +1,31 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "item_id": "album-page-0011",
+ "kind": "real_page",
+ "ok": false,
+ "status": 200,
+ "seconds": 88.532,
+ "usage": {
+  "total_tokens": 14249,
+  "prompt_tokens": 2249,
+  "prompt_tokens_details": {
+   "cached_tokens": 1024
+  },
+  "completion_tokens": 12000,
+  "completion_tokens_details": {
+   "reasoning_tokens": 12000
+  },
+  "cost": 0.881831231480628
+ },
+ "prediction": null,
+ "score": {
+  "objects": null,
+  "count_errors": {},
+  "count_exact": {},
+  "width_relative_error": null,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0011.jpg"
+}

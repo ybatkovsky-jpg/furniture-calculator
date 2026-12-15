@@ -1,0 +1,180 @@
+{
+ "model": "z-ai/glm-4.6v",
+ "item_id": "album-page-0011",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 21.456,
+ "usage": {
+  "total_tokens": 4784,
+  "prompt_tokens": 3336,
+  "prompt_tokens_details": {
+   "cached_tokens": 1188
+  },
+  "completion_tokens": 1448,
+  "completion_tokens_details": {
+   "reasoning_tokens": 951
+  },
+  "cost": 0.21781236438
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Гардеробная",
+  "total_width_mm": 905,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 905,
+    "source": "dimension_line",
+    "confidence": 1
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "tall_cabinet",
+    "purpose": "Гардеробный шкаф",
+    "bbox_pct": [
+     10,
+     10,
+     90,
+     90
+    ],
+    "width_mm": 905,
+    "height_mm": 2490,
+    "depth_mm": 670,
+    "doors": [
+     {
+      "bbox_pct": [
+       25,
+       10,
+       45,
+       90
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       45,
+       10,
+       45,
+       90
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       25,
+       20,
+       90,
+       10
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       25,
+       30,
+       90,
+       10
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       25,
+       40,
+       90,
+       10
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       25,
+       50,
+       90,
+       10
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       25,
+       60,
+       90,
+       10
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       25,
+       70,
+       90,
+       10
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       25,
+       80,
+       90,
+       10
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "depth"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "H3146 ST19 Дуб Лоренцо бежево-серый"
+  ],
+  "notes": "",
+  "confidence": 0.9
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 2,
+   "drawers": 0,
+   "shelves": 7,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "doors": 1
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": 0.42758,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0011.jpg"
+}

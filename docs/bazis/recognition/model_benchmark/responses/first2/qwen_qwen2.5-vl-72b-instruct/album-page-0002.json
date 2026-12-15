@@ -1,0 +1,254 @@
+{
+ "model": "qwen/qwen2.5-vl-72b-instruct",
+ "item_id": "album-page-0002",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 78.406,
+ "usage": {
+  "total_tokens": 4748,
+  "prompt_tokens": 3421,
+  "prompt_tokens_details": {
+   "cached_tokens": 1216,
+   "created_cache_tokens": 2176,
+   "multimodal_tokens": {
+    "image": 2145
+   }
+  },
+  "completion_tokens": 1327,
+  "completion_tokens_details": null,
+  "cost": 0.388242128716
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 3030,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 3030,
+    "source": "dimension_line",
+    "confidence": 1
+   },
+   {
+    "axis": "height",
+    "value_mm": 2493,
+    "source": "dimension_line",
+    "confidence": 1
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "base_cabinet",
+    "purpose": "нижний модуль",
+    "bbox_pct": [
+     0,
+     75,
+     50,
+     25
+    ],
+    "width_mm": 1646,
+    "height_mm": 895,
+    "depth_mm": 600,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       0,
+       0,
+       100,
+       10
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Egger U727 ST9 Серый камень 18мм",
+     "Egger U702 ST9 Кашемир серый 18мм",
+     "ЛДСП цвет белый - 16мм",
+     "Цоколь - чёрный",
+     "Кварц.агломерат Q798 Ceramica Элегантная калакатта - 15мм"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": []
+   },
+   {
+    "id": "M2",
+    "class": "wall_cabinet",
+    "purpose": "верхний модуль",
+    "bbox_pct": [
+     0,
+     0,
+     50,
+     30
+    ],
+    "width_mm": 1646,
+    "height_mm": 1608,
+    "depth_mm": 378,
+    "doors": [
+     {
+      "bbox_pct": [
+       0,
+       0,
+       50,
+       100
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 2
+     }
+    ],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       0,
+       50,
+       100,
+       1
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Egger U727 ST9 Серый камень 18мм",
+     "Egger U702 ST9 Кашемир серый 18мм",
+     "ЛДСП цвет белый - 16мм"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": []
+   },
+   {
+    "id": "M3",
+    "class": "base_cabinet",
+    "purpose": "нижний модуль",
+    "bbox_pct": [
+     50,
+     75,
+     50,
+     25
+    ],
+    "width_mm": 1384,
+    "height_mm": 895,
+    "depth_mm": 600,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       0,
+       0,
+       100,
+       10
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Egger U727 ST9 Серый камень 18мм",
+     "Egger U702 ST9 Кашемир серый 18мм",
+     "ЛДСП цвет белый - 16мм",
+     "Цоколь - чёрный",
+     "Кварц.агломерат Q798 Ceramica Элегантная калакатта - 15мм"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": []
+   },
+   {
+    "id": "M4",
+    "class": "wall_cabinet",
+    "purpose": "верхний модуль",
+    "bbox_pct": [
+     50,
+     0,
+     50,
+     30
+    ],
+    "width_mm": 1384,
+    "height_mm": 1608,
+    "depth_mm": 378,
+    "doors": [
+     {
+      "bbox_pct": [
+       0,
+       0,
+       50,
+       100
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 2
+     }
+    ],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       0,
+       50,
+       100,
+       1
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Egger U727 ST9 Серый камень 18мм",
+     "Egger U702 ST9 Кашемир серый 18мм",
+     "ЛДСП цвет белый - 16мм"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "Egger U727 ST9 Серый камень 18мм",
+   "Egger U702 ST9 Кашемир серый 18мм",
+   "ЛДСП цвет белый - 16мм",
+   "Цоколь - чёрный",
+   "Кварц.агломерат Q798 Ceramica Элегантная калакатта - 15мм"
+  ],
+  "notes": "",
+  "confidence": 0.9
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 4,
+   "doors": 4,
+   "drawers": 2,
+   "shelves": 2,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "doors": 11
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": 0.37654,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0002.jpg"
+}

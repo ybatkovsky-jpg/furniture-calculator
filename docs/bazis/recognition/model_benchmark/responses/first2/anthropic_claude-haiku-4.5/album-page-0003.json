@@ -1,0 +1,214 @@
+{
+ "model": "anthropic/claude-haiku-4.5",
+ "item_id": "album-page-0003",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 15.91,
+ "usage": {
+  "total_tokens": 4856,
+  "prompt_tokens": 3704,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1152,
+  "cost": 1.02709328176
+ },
+ "prediction": {
+  "response": {
+   "sheet_type": "technical_drawing",
+   "zone_type": "Кухня",
+   "total_width_mm": 1750,
+   "width_source": "dimension_line",
+   "dimension_chains": [
+    {
+     "axis": "width",
+     "value_mm": 1750,
+     "source": "dimension_line",
+     "confidence": 1.0
+    },
+    {
+     "axis": "height",
+     "value_mm": 851,
+     "source": "dimension_line",
+     "confidence": 1.0
+    },
+    {
+     "axis": "depth",
+     "value_mm": 600,
+     "source": "dimension_line",
+     "confidence": 0.95
+    }
+   ],
+   "modules": [
+    {
+     "id": "M1",
+     "class": "kitchen_island",
+     "purpose": "Кухонный остров с фасадами и ящиками",
+     "bbox_pct": [
+      35,
+      25,
+      65,
+      75
+     ],
+     "width_mm": 1750,
+     "height_mm": 851,
+     "depth_mm": 600,
+     "doors": [
+      {
+       "bbox_pct": [
+        38,
+        35,
+        20,
+        40
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        60,
+        35,
+        20,
+        40
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        82,
+        35,
+        15,
+        40
+       ],
+       "opening": "hinged",
+       "glass": false,
+       "count": 1
+      }
+     ],
+     "drawers": [
+      {
+       "bbox_pct": [
+        38,
+        78,
+        20,
+        15
+       ],
+       "count": 1
+      },
+      {
+       "bbox_pct": [
+        60,
+        78,
+        20,
+        15
+       ],
+       "count": 1
+      }
+     ],
+     "shelves": [
+      {
+       "bbox_pct": [
+        38,
+        50,
+        20,
+        2
+       ],
+       "glass": false
+      },
+      {
+       "bbox_pct": [
+        60,
+        50,
+        20,
+        2
+       ],
+       "glass": false
+      }
+     ],
+     "niches": [],
+     "partitions": [
+      {
+       "bbox_pct": [
+        55,
+        35,
+        2,
+        40
+       ]
+      },
+      {
+       "bbox_pct": [
+        77,
+        35,
+        2,
+        40
+       ]
+      }
+     ],
+     "materials": [
+      "Edger U727 ST9 Серый камень",
+      "H1379 ST36 Дуб Ореховый коричневый",
+      "Столешница ламинированная"
+     ],
+     "equipment": [],
+     "confidence": 0.92,
+     "unconfirmed": []
+    }
+   ],
+   "equipment": [],
+   "decor": [
+    {
+     "class": "profile",
+     "bbox_pct": [
+      35,
+      78,
+      65,
+      3
+     ],
+     "module_id": "M1"
+    }
+   ],
+   "materials": [
+    "Edger U727 ST9 Серый камень - фасады, стовые",
+    "H1379 ST36 Дуб Ореховый коричневый - столешница",
+    "Столешница ламинированно-продольная",
+    "Цоколь - чёрный"
+   ],
+   "notes": "Чертёж кухонного острова 'Остров' с фронтальным видом (Сторона А-В), боковыми видами (Сторона А, Сторона Б, Сторона В, Сторона Г) и 3D-визуализацией. Размеры даны в миллиметрах. Глубина 600 мм определена по боковому виду. Конструкция включает три фасада с дверями, два ящика и внутренние полки. Цоколь чёрный. Профиль Gola-U для мягкого закрытия. Все размеры подтверждены размерными линиями.",
+   "confidence": 0.93
+  }
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 2,
+   "doors": 6,
+   "drawers": 6,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": false,
+   "drawers": false,
+   "niches": true
+  },
+  "width_relative_error": null,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0003.jpg"
+}

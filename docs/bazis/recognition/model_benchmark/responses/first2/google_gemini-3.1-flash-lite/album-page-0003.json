@@ -1,0 +1,131 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "item_id": "album-page-0003",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 21.368,
+ "usage": {
+  "total_tokens": 2842,
+  "prompt_tokens": 2313,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "cached_tokens": 2313
+  },
+  "completion_tokens": 529,
+  "cost": 0.0923911864005
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 1750,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1750,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 916,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "depth",
+    "value_mm": 895,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "kitchen_island",
+    "purpose": "Остров",
+    "bbox_pct": [
+     300,
+     50,
+     400,
+     300
+    ],
+    "width_mm": 1750,
+    "height_mm": 916,
+    "depth_mm": 895,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       320,
+       110,
+       80,
+       200
+      ],
+      "count": 6
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Egger U727 ST9 Серый камень",
+     "H1379 ST36 Дуб Орлеанский коричневый"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "profile",
+    "bbox_pct": [
+     500,
+     500,
+     150,
+     150
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "Egger U727 ST9 Серый камень",
+   "H1379 ST36 Дуб Орлеанский коричневый"
+  ],
+  "notes": "Остров с выраженными фасадами, ящиками и столешницей с вылетом.",
+  "confidence": 0.95
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 6,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 1,
+   "doors": 6,
+   "drawers": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": false,
+   "doors": false,
+   "drawers": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0003.jpg"
+}

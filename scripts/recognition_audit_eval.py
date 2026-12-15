@@ -104,7 +104,11 @@ def _run_meta(path: Path) -> dict[str, Any]:
                 parts = candidates[0].stem.split("_")
                 if len(parts) >= 2:
                     version = parts[1]
-    return {"prompt_version": version, "source": str(path.relative_to(ROOT))}
+    try:
+        source = str(path.resolve().relative_to(ROOT.resolve()))
+    except ValueError:
+        source = str(path)
+    return {"prompt_version": version, "source": source}
 
 
 def _predicted(row: dict) -> dict[str, Any]:
@@ -384,16 +388,20 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", default=str(DEFAULT_RUN))
     parser.add_argument("--apply-fallback", action="store_true")
+    parser.add_argument("--out-json", default="")
+    parser.add_argument("--out-md", default="")
     args = parser.parse_args()
-    report = evaluate(Path(args.run), apply_fallback=args.apply_fallback)
-    out_json = OUT_JSON
-    out_md = OUT_MD
+    report = evaluate(
+        Path(args.run).resolve(), apply_fallback=args.apply_fallback
+    )
+    out_json = Path(args.out_json) if args.out_json else OUT_JSON
+    out_md = Path(args.out_md) if args.out_md else OUT_MD
     if args.apply_fallback:
-        out_json = OUT_JSON.with_name(
-            OUT_JSON.name.replace("_RESULTS_", "_RESULTS_FALLBACK_")
+        out_json = out_json.with_name(
+            out_json.name.replace("_RESULTS_", "_RESULTS_FALLBACK_")
         )
-        out_md = OUT_MD.with_name(
-            OUT_MD.name.replace("_RESULTS_", "_RESULTS_FALLBACK_")
+        out_md = out_md.with_name(
+            out_md.name.replace("_RESULTS_", "_RESULTS_FALLBACK_")
         )
     out_json.write_text(
         json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8"

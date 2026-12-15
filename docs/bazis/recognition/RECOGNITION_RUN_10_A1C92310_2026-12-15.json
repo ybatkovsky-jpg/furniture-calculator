@@ -1,0 +1,2038 @@
+{
+ "generated_at": "2026-12-15T13:51:43.993843+00:00",
+ "prompt_version": "a1c92310",
+ "pages": 10,
+ "rows": [
+  {
+   "page": "0001",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0001.jpg",
+   "sha256": "edba604d14e91953ef1d205d85916952f912b8c232693617a7a9e8552a2df991",
+   "seconds": 77.769,
+   "zone": "Прихожая",
+   "confidence": "high",
+   "materials": [
+    "EGGER H1379 ST36 Дуб Орлеанский коричневый",
+    "NCS S 7020 R90B",
+    "ХДФ в цвет фасада"
+   ],
+   "total_width_mm": 1650,
+   "door_count": 2,
+   "drawer_count": null,
+   "meta": {
+    "total_width_mm": 1650,
+    "scale_ok": false,
+    "heights_mm": {
+     "penal": 2380
+    },
+    "door_count": 2,
+    "zone_type": "Прихожая",
+    "quality_score": 0.5,
+    "quality_flags": [
+     "покрытие 50% < 95% — состав неполный",
+     "неопределённые параметры у 2 модулей — подтвердить менеджеру",
+     "размерная цепочка не сходится на 826 мм"
+    ],
+    "critical": true,
+    "bbox_complete_share": 1.0,
+    "dimension_chain_gap_mm": 826.0,
+    "coverage": 0.499,
+    "doors_per_m": 1.21,
+    "image_flags": [],
+    "image_skew_deg": 0.0,
+    "uncertain_modules": [
+     {
+      "index": 0,
+      "type": "penal",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 1,
+      "type": "penal",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     }
+    ],
+    "manager_questions": [
+     "Модуль 1 (penal): подтвердите depth, materials, niches, shelves",
+     "Модуль 2 (penal): подтвердите depth, materials, niches, shelves"
+    ]
+   },
+   "modules": [
+    {
+     "type": "penal",
+     "width": 412,
+     "depth": 400,
+     "height": 2380,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 25,
+      "y": 16,
+      "w": 5,
+      "h": 28,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0001",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 1.0,
+     "template_key": "tpl:penal",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "четыре полки приняты",
+      "глубина 560 принята",
+      "внутреннее наполнение не подтверждено производством",
+      "подобран модуль tpl:penal (сходство 85%)",
+      "width_mm 412 вне диапазона 510…690",
+      "depth_mm 400 вне диапазона 476…644"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    },
+    {
+     "type": "penal",
+     "width": 412,
+     "depth": 400,
+     "height": 2380,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 30,
+      "y": 16,
+      "w": 5,
+      "h": 28,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0001",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 1.0,
+     "template_key": "tpl:penal",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "четыре полки приняты",
+      "глубина 560 принята",
+      "внутреннее наполнение не подтверждено производством",
+      "подобран модуль tpl:penal (сходство 85%)",
+      "width_mm 412 вне диапазона 510…690",
+      "depth_mm 400 вне диапазона 476…644"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    }
+   ]
+  },
+  {
+   "page": "0002",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0002.jpg",
+   "sha256": "2cc17ec4b1cc2900841fd255ef5664345319ae597946c2bb848dc4bfcfb90934",
+   "seconds": 110.551,
+   "zone": "Кухня",
+   "confidence": "medium",
+   "materials": [
+    "EGGER U727 ST9 Серый камень 18мм",
+    "EGGER U702 ST9 Кашемир серый 18мм",
+    "ЛДСП белый 16мм",
+    "Кварц агломерат Q798 Ceramica Элегантная калакатта 15мм",
+    "Цоколь чёрный"
+   ],
+   "total_width_mm": 4860,
+   "door_count": 12,
+   "drawer_count": null,
+   "meta": {
+    "total_width_mm": 4860,
+    "scale_ok": false,
+    "heights_mm": {
+     "lower": 785,
+     "penal": 2493
+    },
+    "door_count": 12,
+    "zone_type": "Кухня",
+    "quality_score": 1.0,
+    "quality_flags": [
+     "неопределённые параметры у 11 модулей — подтвердить менеджеру",
+     "размерная цепочка не сходится на 1179 мм"
+    ],
+    "critical": false,
+    "bbox_complete_share": 1.0,
+    "dimension_chain_gap_mm": 1179.0,
+    "coverage": 0.772,
+    "doors_per_m": 2.47,
+    "image_flags": [],
+    "image_skew_deg": 0.0,
+    "uncertain_modules": [
+     {
+      "index": 0,
+      "type": "lower_base",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 1,
+      "type": "lower_base",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 2,
+      "type": "lower_base",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 3,
+      "type": "lower_base",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 4,
+      "type": "lower_base",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 5,
+      "type": "upper_base",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 6,
+      "type": "upper_base",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 7,
+      "type": "upper_base",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 8,
+      "type": "upper_base",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 9,
+      "type": "upper_base",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 10,
+      "type": "penal",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     }
+    ],
+    "manager_questions": [
+     "Модуль 1 (lower_base): подтвердите depth, materials, niches, shelves",
+     "Модуль 2 (lower_base): подтвердите depth, materials, niches, shelves",
+     "Модуль 3 (lower_base): подтвердите depth, materials, niches, shelves",
+     "Модуль 4 (lower_base): подтвердите depth, materials, niches, shelves",
+     "Модуль 5 (lower_base): подтвердите depth, materials, niches, shelves",
+     "Модуль 6 (upper_base): подтвердите depth, materials, niches, shelves",
+     "Модуль 7 (upper_base): подтвердите depth, materials, niches, shelves",
+     "Модуль 8 (upper_base): подтвердите depth, materials, niches, shelves",
+     "Модуль 9 (upper_base): подтвердите depth, materials, niches, shelves",
+     "Модуль 10 (upper_base): подтвердите depth, materials, niches, shelves",
+     "Модуль 11 (penal): подтвердите depth, materials, niches, shelves"
+    ]
+   },
+   "modules": [
+    {
+     "type": "lower_base",
+     "width": 722,
+     "depth": 560,
+     "height": 785,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 31.7,
+      "y": 29.2,
+      "w": 4.1,
+      "h": 7.0,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0002",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "ref:single_cabinet",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "подобран модуль ref:single_cabinet (сходство 100%)",
+      "width_mm 722 вне диапазона 510…690"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": "ряд шире 1200 мм разделён на корпуса — подтвердите, если это один широкий корпус"
+    },
+    {
+     "type": "lower_base",
+     "width": 722,
+     "depth": 560,
+     "height": 785,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 36.9,
+      "y": 29.2,
+      "w": 4.1,
+      "h": 7.0,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0002",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "ref:single_cabinet",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "подобран модуль ref:single_cabinet (сходство 100%)",
+      "width_mm 722 вне диапазона 510…690"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": "ряд шире 1200 мм разделён на корпуса — подтвердите, если это один широкий корпус"
+    },
+    {
+     "type": "lower_base",
+     "width": 722,
+     "depth": 560,
+     "height": 785,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 41.1,
+      "y": 29.2,
+      "w": 4.1,
+      "h": 7.0,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0002",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "ref:single_cabinet",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "подобран модуль ref:single_cabinet (сходство 100%)",
+      "width_mm 722 вне диапазона 510…690"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    },
+    {
+     "type": "lower_base",
+     "width": 458,
+     "depth": 560,
+     "height": 785,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 45.1,
+      "y": 29.2,
+      "w": 2.6,
+      "h": 7.0,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0002",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "ref:single_cabinet",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "подобран модуль ref:single_cabinet (сходство 100%)",
+      "width_mm 458 вне диапазона 510…690"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    },
+    {
+     "type": "lower_base",
+     "width": 722,
+     "depth": 560,
+     "height": 785,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 48.0,
+      "y": 29.2,
+      "w": 4.1,
+      "h": 7.0,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0002",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "ref:single_cabinet",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "подобран модуль ref:single_cabinet (сходство 100%)",
+      "width_mm 722 вне диапазона 510…690"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    },
+    {
+     "type": "upper_base",
+     "width": 722,
+     "depth": 320,
+     "height": 596,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 36.9,
+      "y": 12.2,
+      "w": 4.1,
+      "h": 10.6,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0002",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "ref:upper_cabinet",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "подобран модуль ref:upper_cabinet (сходство 100%)",
+      "width_mm 722 вне диапазона 510…690",
+      "height_mm 596 вне диапазона 612…828"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": "ряд шире 1200 мм разделён на корпуса — подтвердите, если это один широкий корпус"
+    },
+    {
+     "type": "upper_base",
+     "width": 722,
+     "depth": 320,
+     "height": 596,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 41.1,
+      "y": 12.2,
+      "w": 4.1,
+      "h": 10.6,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0002",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "ref:upper_cabinet",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "подобран модуль ref:upper_cabinet (сходство 100%)",
+      "width_mm 722 вне диапазона 510…690",
+      "height_mm 596 вне диапазона 612…828"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    },
+    {
+     "type": "upper_base",
+     "width": 757,
+     "depth": 320,
+     "height": 596,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 45.1,
+      "y": 12.2,
+      "w": 4.3,
+      "h": 10.6,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0002",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "ref:upper_cabinet",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "подобран модуль ref:upper_cabinet (сходство 100%)",
+      "width_mm 757 вне диапазона 510…690",
+      "height_mm 596 вне диапазона 612…828"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    },
+    {
+     "type": "upper_base",
+     "width": 828,
+     "depth": 320,
+     "height": 596,
+     "quantity": 1,
+     "has_glass": true,
+     "facades": {
+      "count": 2,
+      "type": "glass"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 49.6,
+      "y": 12.2,
+      "w": 4.8,
+      "h": 10.6,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0002",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "ref:extra_upper_wide",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "подобран модуль ref:extra_upper_wide (сходство 100%)",
+      "height_mm 596 вне диапазона 612…828"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    },
+    {
+     "type": "upper_base",
+     "width": 722,
+     "depth": 320,
+     "height": 596,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 56.3,
+      "y": 12.2,
+      "w": 4.1,
+      "h": 10.6,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0002",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "ref:upper_cabinet",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "подобран модуль ref:upper_cabinet (сходство 100%)",
+      "width_mm 722 вне диапазона 510…690",
+      "height_mm 596 вне диапазона 612…828"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    },
+    {
+     "type": "penal",
+     "width": 335,
+     "depth": 560,
+     "height": 2493,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 62.3,
+      "y": 12.1,
+      "w": 1.9,
+      "h": 24.2,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0002",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "tpl:penal",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "четыре полки приняты",
+      "глубина 560 принята",
+      "внутреннее наполнение не подтверждено производством",
+      "подобран модуль tpl:penal (сходство 86%)",
+      "width_mm 335 вне диапазона 510…690"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    }
+   ]
+  },
+  {
+   "page": "0003",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0003.jpg",
+   "sha256": "b83b20b95604b62a5c9fd64928fd28e92efd46a2ede4ddad3ffbf8e7a4b2c1c2",
+   "seconds": 102.802,
+   "zone": "Кухня",
+   "confidence": "medium",
+   "materials": [
+    "EGGER H1379 ST36 Дуб Орлеанский коричневый (столешница)",
+    "EGGER U727 ST9 Серый камень (фасады, стойки)"
+   ],
+   "total_width_mm": 1750,
+   "door_count": 6,
+   "drawer_count": null,
+   "meta": {
+    "total_width_mm": 1750,
+    "scale_ok": true,
+    "heights_mm": {
+     "lower": 900
+    },
+    "door_count": 6,
+    "zone_type": "Кухня",
+    "quality_score": 1.0,
+    "quality_flags": [
+     "неопределённые параметры у 2 модулей — подтвердить менеджеру",
+     "полный bbox у 0% модулей — координаты y/h не подтверждены",
+     "текущий ответ пуст — взят предыдущий кэш; подтвердить менеджеру"
+    ],
+    "critical": false,
+    "bbox_complete_share": 0.0,
+    "dimension_chain_gap_mm": 2.0,
+    "coverage": 0.999,
+    "doors_per_m": 3.43,
+    "image_flags": [],
+    "image_skew_deg": 0.0,
+    "uncertain_modules": [
+     {
+      "index": 0,
+      "type": "lower_base",
+      "uncertain_fields": [
+       "depth",
+       "facade_kind",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 1,
+      "type": "lower_base",
+      "uncertain_fields": [
+       "depth",
+       "facade_kind",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     }
+    ],
+    "manager_questions": [
+     "Модуль 1 (lower_base): подтвердите depth, facade_kind, materials, niches, shelves",
+     "Модуль 2 (lower_base): подтвердите depth, facade_kind, materials, niches, shelves"
+    ],
+    "from_cache_previous_prompt": true,
+    "previous_cache_file": "b83b20b95604b62a_43f7bae1.json"
+   },
+   "modules": [
+    {
+     "type": "lower_base",
+     "width": 1288,
+     "depth": 560,
+     "height": 900,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 4,
+      "type": "doors"
+     },
+     "drawers": {
+      "count": 4
+     },
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": null,
+     "page_id": null,
+     "projection_id": null,
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": null,
+     "template_key": null,
+     "construction": null,
+     "assumptions": [],
+     "source": "vlm",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "facade_kind",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    },
+    {
+     "type": "lower_base",
+     "width": 460,
+     "depth": 560,
+     "height": 900,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 2,
+      "type": "doors"
+     },
+     "drawers": {
+      "count": 2
+     },
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": null,
+     "page_id": null,
+     "projection_id": null,
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": null,
+     "template_key": null,
+     "construction": null,
+     "assumptions": [],
+     "source": "vlm",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "facade_kind",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    }
+   ]
+  },
+  {
+   "page": "0004",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0004.jpg",
+   "sha256": "be6f6cbb0c2b6283c6baed5bdbee135974317824fb0a544a993345a67ee2f8ab",
+   "seconds": 47.082,
+   "zone": "Гостиная",
+   "confidence": "high",
+   "materials": [
+    "EGGER H1379 ST36 Дуб Орлеанский коричневый",
+    "EGGER U727 ST9 Серый камень",
+    "Молдинг металлический чёрный матовый"
+   ],
+   "total_width_mm": 1830,
+   "door_count": 1,
+   "drawer_count": null,
+   "meta": {
+    "total_width_mm": 1830,
+    "scale_ok": false,
+    "heights_mm": {
+     "lower": 300
+    },
+    "door_count": 1,
+    "zone_type": "Гостиная",
+    "quality_score": 0.5,
+    "quality_flags": [
+     "покрытие 50% < 95% — состав неполный",
+     "неопределённые параметры у 1 модулей — подтвердить менеджеру",
+     "размерная цепочка не сходится на 915 мм"
+    ],
+    "critical": true,
+    "bbox_complete_share": 1.0,
+    "dimension_chain_gap_mm": 915.0,
+    "coverage": 0.5,
+    "doors_per_m": 0.55,
+    "image_flags": [],
+    "image_skew_deg": 0.0,
+    "uncertain_modules": [
+     {
+      "index": 0,
+      "type": "lower_base",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     }
+    ],
+    "manager_questions": [
+     "Модуль 1 (lower_base): подтвердите depth, materials, niches, shelves"
+    ]
+   },
+   "modules": [
+    {
+     "type": "lower_base",
+     "width": 915,
+     "depth": 500,
+     "height": 300,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 18,
+      "y": 19,
+      "w": 4,
+      "h": 3,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0004",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 1.0,
+     "template_key": "ref:single_cabinet",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "подобран модуль ref:single_cabinet (сходство 95%)",
+      "width_mm 915 вне диапазона 510…690",
+      "height_mm 300 вне диапазона 612…828"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    }
+   ]
+  },
+  {
+   "page": "0005",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0005.jpg",
+   "sha256": "860cef08906e6844ba830ca22a0af9352f8075d23809143125fbfbc3ffcbe74d",
+   "seconds": 40.019,
+   "zone": "Гостиная",
+   "confidence": "high",
+   "materials": [
+    "Стекло матовое коричневое (подбор с клиентом)",
+    "Профиль металлический чёрный-сатиновый",
+    "Металлический профиль в потолке для монтажа перегородки"
+   ],
+   "total_width_mm": 3080,
+   "door_count": 3,
+   "drawer_count": null,
+   "meta": {
+    "total_width_mm": 3080,
+    "scale_ok": true,
+    "heights_mm": {},
+    "door_count": 3,
+    "zone_type": "Гостиная",
+    "quality_score": 1.0,
+    "quality_flags": [
+     "неопределённые параметры у 3 модулей — подтвердить менеджеру"
+    ],
+    "critical": false,
+    "bbox_complete_share": 1.0,
+    "dimension_chain_gap_mm": 1.0,
+    "coverage": 1.0,
+    "doors_per_m": 0.97,
+    "image_flags": [],
+    "image_skew_deg": 0.0,
+    "uncertain_modules": [
+     {
+      "index": 0,
+      "type": "penal",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 1,
+      "type": "penal",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 2,
+      "type": "penal",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     }
+    ],
+    "manager_questions": [
+     "Модуль 1 (penal): подтвердите depth, materials, niches, shelves",
+     "Модуль 2 (penal): подтвердите depth, materials, niches, shelves",
+     "Модуль 3 (penal): подтвердите depth, materials, niches, shelves"
+    ]
+   },
+   "modules": [
+    {
+     "type": "penal",
+     "width": 1027,
+     "depth": 500,
+     "height": 2500,
+     "quantity": 1,
+     "has_glass": true,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 13,
+      "y": 14,
+      "w": 11,
+      "h": 52,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0005",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 1.0,
+     "template_key": "tpl:penal",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "четыре полки приняты",
+      "глубина 560 принята",
+      "внутреннее наполнение не подтверждено производством",
+      "подобран модуль tpl:penal (сходство 81%)",
+      "width_mm 1027 вне диапазона 510…690"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    },
+    {
+     "type": "penal",
+     "width": 1027,
+     "depth": 500,
+     "height": 2500,
+     "quantity": 1,
+     "has_glass": true,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 24,
+      "y": 14,
+      "w": 11,
+      "h": 52,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0005",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 1.0,
+     "template_key": "tpl:penal",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "четыре полки приняты",
+      "глубина 560 принята",
+      "внутреннее наполнение не подтверждено производством",
+      "подобран модуль tpl:penal (сходство 81%)",
+      "width_mm 1027 вне диапазона 510…690"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    },
+    {
+     "type": "penal",
+     "width": 1027,
+     "depth": 500,
+     "height": 2500,
+     "quantity": 1,
+     "has_glass": true,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 35,
+      "y": 14,
+      "w": 11,
+      "h": 52,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0005",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 1.0,
+     "template_key": "tpl:penal",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "четыре полки приняты",
+      "глубина 560 принята",
+      "внутреннее наполнение не подтверждено производством",
+      "подобран модуль tpl:penal (сходство 81%)",
+      "width_mm 1027 вне диапазона 510…690"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    }
+   ]
+  },
+  {
+   "page": "0006",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0006.jpg",
+   "sha256": "a770f1726aaa2632bf6e73ef99ffb127a2291c101cf6de849a51249b99d36c3c",
+   "seconds": 38.551,
+   "zone": "Спальня",
+   "confidence": "high",
+   "materials": [
+    "H3146 ST19 Дуб Лоренцо бежево-серый",
+    "Platinum grey Matt, плита EMDIWAY"
+   ],
+   "total_width_mm": 3200,
+   "door_count": 4,
+   "drawer_count": null,
+   "meta": {
+    "total_width_mm": 3200,
+    "scale_ok": true,
+    "heights_mm": {
+     "lower": 185
+    },
+    "door_count": 4,
+    "zone_type": "Спальня",
+    "quality_score": 1.0,
+    "quality_flags": [
+     "неопределённые параметры у 1 модулей — подтвердить менеджеру",
+     "полный bbox у 0% модулей — координаты y/h не подтверждены",
+     "текущий ответ пуст — взят предыдущий кэш; подтвердить менеджеру"
+    ],
+    "critical": false,
+    "bbox_complete_share": 0.0,
+    "dimension_chain_gap_mm": 0.0,
+    "coverage": 1.0,
+    "doors_per_m": 1.25,
+    "image_flags": [],
+    "image_skew_deg": 0.0,
+    "uncertain_modules": [
+     {
+      "index": 0,
+      "type": "lower_base",
+      "uncertain_fields": [
+       "depth",
+       "facade_kind",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     }
+    ],
+    "manager_questions": [
+     "Модуль 1 (lower_base): подтвердите depth, facade_kind, materials, niches, shelves"
+    ],
+    "from_cache_previous_prompt": true,
+    "previous_cache_file": "a770f1726aaa2632_43f7bae1.json"
+   },
+   "modules": [
+    {
+     "type": "lower_base",
+     "width": 3200,
+     "depth": 600,
+     "height": 716,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 4,
+      "type": "doors"
+     },
+     "drawers": {
+      "count": 4
+     },
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": null,
+     "page_id": null,
+     "projection_id": null,
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": null,
+     "template_key": null,
+     "construction": null,
+     "assumptions": [],
+     "source": "vlm",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "facade_kind",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    }
+   ]
+  },
+  {
+   "page": "0007",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0007.jpg",
+   "sha256": "775dbbf5e23f428ffe914ca42033446718c0528c67ed7fede57b829c7849c7c1",
+   "seconds": 88.576,
+   "zone": "Спальня",
+   "confidence": "medium",
+   "materials": [
+    "H3146 ST19 Дуб Лоренцо бежево-серый",
+    "Platinum grey Matt плита EMDWAY",
+    "ХДФ",
+    "Ткань для мягких панелей"
+   ],
+   "total_width_mm": 1600,
+   "door_count": 3,
+   "drawer_count": null,
+   "meta": {
+    "total_width_mm": 1600,
+    "scale_ok": false,
+    "heights_mm": {
+     "penal": 2403
+    },
+    "door_count": 3,
+    "zone_type": "Спальня",
+    "quality_score": 0.5,
+    "quality_flags": [
+     "покрытие 62% < 95% — состав неполный",
+     "неопределённые параметры у 3 модулей — подтвердить менеджеру",
+     "размерная цепочка не сходится на 600 мм"
+    ],
+    "critical": true,
+    "bbox_complete_share": 1.0,
+    "dimension_chain_gap_mm": 600.0,
+    "coverage": 0.625,
+    "doors_per_m": 1.88,
+    "image_flags": [],
+    "image_skew_deg": 0.0,
+    "uncertain_modules": [
+     {
+      "index": 0,
+      "type": "penal",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 1,
+      "type": "penal",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     },
+     {
+      "index": 2,
+      "type": "penal",
+      "uncertain_fields": [
+       "depth",
+       "materials",
+       "niches",
+       "shelves"
+      ]
+     }
+    ],
+    "manager_questions": [
+     "Модуль 1 (penal): подтвердите depth, materials, niches, shelves",
+     "Модуль 2 (penal): подтвердите depth, materials, niches, shelves",
+     "Модуль 3 (penal): подтвердите depth, materials, niches, shelves"
+    ]
+   },
+   "modules": [
+    {
+     "type": "penal",
+     "width": 300,
+     "depth": 600,
+     "height": 2403,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 22,
+      "y": 15,
+      "w": 3,
+      "h": 10,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0007",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "tpl:penal",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "четыре полки приняты",
+      "глубина 560 принята",
+      "внутреннее наполнение не подтверждено производством",
+      "подобран модуль tpl:penal (сходство 85%)",
+      "width_mm 300 вне диапазона 510…690"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    },
+    {
+     "type": "penal",
+     "width": 400,
+     "depth": 600,
+     "height": 2403,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 25,
+      "y": 15,
+      "w": 4,
+      "h": 15,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0007",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "tpl:penal",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "четыре полки приняты",
+      "глубина 560 принята",
+      "внутреннее наполнение не подтверждено производством",
+      "подобран модуль tpl:penal (сходство 87%)",
+      "width_mm 400 вне диапазона 510…690"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    },
+    {
+     "type": "penal",
+     "width": 300,
+     "depth": 600,
+     "height": 2403,
+     "quantity": 1,
+     "has_glass": false,
+     "facades": {
+      "count": 1,
+      "type": "doors"
+     },
+     "drawers": null,
+     "shelves": 0,
+     "partitions": 0,
+     "niches": null,
+     "materials": [],
+     "depth_source": "unknown",
+     "is_corner": false,
+     "door_system": null,
+     "handle_mode": null,
+     "bbox": {
+      "x": 29,
+      "y": 15,
+      "w": 3,
+      "h": 15,
+      "source": "facade_bbox",
+      "complete": true
+     },
+     "page_id": "Альбом чертежей Рокоссовского-59-79_page-0007",
+     "projection_id": "cluster-0",
+     "physical_object_id": null,
+     "element_kind": "carcass",
+     "parent_id": null,
+     "confidence": 0.7,
+     "template_key": "tpl:penal",
+     "construction": {
+      "top_mode": "between_sides",
+      "body_thickness": 16,
+      "shelf_offset": 20,
+      "facade_gap": 2,
+      "back_mode": "overlay",
+      "edge_sides": [
+       "front"
+      ]
+     },
+     "assumptions": [
+      "конструкция выбрана по шаблону; внутренние параметры требуют подтверждения",
+      "четыре полки приняты",
+      "глубина 560 принята",
+      "внутреннее наполнение не подтверждено производством",
+      "подобран модуль tpl:penal (сходство 85%)",
+      "width_mm 300 вне диапазона 510…690"
+     ],
+     "source": "facade_bbox",
+     "needs_confirmation": true,
+     "uncertain_fields": [
+      "depth",
+      "materials",
+      "niches",
+      "shelves"
+     ],
+     "notes": null
+    }
+   ]
+  },
+  {
+   "page": "0008",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0008.jpg",
+   "sha256": "37ad2de372c553fd733b22afbbe555a08c9504273df05339a19cb8e5ff3b571b",
+   "seconds": 9.255,
+   "zone": "Детская",
+   "confidence": "low",
+   "materials": [
+    "Ice grey Gloss, плита EMDIWAY",
+    "Велюр сине-серый (мягкие панели)",
+    "Краска в цвет Ice grey Gloss"
+   ],
+   "total_width_mm": 2200,
+   "door_count": 0,
+   "drawer_count": null,
+   "meta": {
+    "total_width_mm": 2200,
+    "scale_ok": false,
+    "heights_mm": {},
+    "door_count": 0,
+    "zone_type": "Детская",
+    "quality_score": 0.5,
+    "quality_flags": [
+     "корпусных модулей не найдено: либо это не мебель, либо лист не распознан — проверьте"
+    ],
+    "critical": true,
+    "bbox_complete_share": 0.0,
+    "dimension_chain_gap_mm": null,
+    "coverage": null,
+    "doors_per_m": null,
+    "image_flags": [],
+    "image_skew_deg": 0.0,
+    "uncertain_modules": [],
+    "manager_questions": []
+   },
+   "modules": []
+  },
+  {
+   "page": "0010",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0010.jpg",
+   "sha256": "7011c3a8ea48615f884f5a454e9d268894f4a9c6c57870b8c242cef500362331",
+   "seconds": 83.667,
+   "zone": null,
+   "confidence": "low",
+   "materials": [],
+   "total_width_mm": 0,
+   "door_count": 0,
+   "drawer_count": null,
+   "meta": {
+    "total_width_mm": 0,
+    "scale_ok": false,
+    "heights_mm": {},
+    "door_count": 0,
+    "zone_type": "",
+    "quality_score": 0.5,
+    "quality_flags": [
+     "корпусных модулей не найдено: либо это не мебель, либо лист не распознан — проверьте"
+    ],
+    "critical": true,
+    "bbox_complete_share": 0.0,
+    "dimension_chain_gap_mm": null,
+    "coverage": null,
+    "doors_per_m": null,
+    "image_flags": [],
+    "image_skew_deg": 0.0,
+    "uncertain_modules": [],
+    "manager_questions": []
+   },
+   "modules": []
+  },
+  {
+   "page": "0011",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0011.jpg",
+   "sha256": "6b63a6277ba6f2d2d99875d94a66a5462a52bc1b0dc148b3606b6a89a4418768",
+   "seconds": 9.099,
+   "zone": null,
+   "confidence": "low",
+   "materials": [],
+   "total_width_mm": 0,
+   "door_count": 0,
+   "drawer_count": null,
+   "meta": {
+    "total_width_mm": 0,
+    "scale_ok": false,
+    "heights_mm": {},
+    "door_count": 0,
+    "zone_type": "",
+    "quality_score": 0.5,
+    "quality_flags": [
+     "корпусных модулей не найдено: либо это не мебель, либо лист не распознан — проверьте"
+    ],
+    "critical": true,
+    "bbox_complete_share": 0.0,
+    "dimension_chain_gap_mm": null,
+    "coverage": null,
+    "doors_per_m": null,
+    "image_flags": [],
+    "image_skew_deg": 0.0,
+    "uncertain_modules": [],
+    "manager_questions": []
+   },
+   "modules": []
+  }
+ ]
+}

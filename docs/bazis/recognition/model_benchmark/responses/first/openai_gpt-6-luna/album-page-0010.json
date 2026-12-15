@@ -1,0 +1,241 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "album-page-0010",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 28.835,
+ "usage": {
+  "total_tokens": 6684,
+  "prompt_tokens": 3081,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 3078,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 3078
+   },
+   "cached_tokens": 0
+  },
+  "completion_tokens": 3603,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2561
+  },
+  "cost": 0.237298268727
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Ванная",
+  "total_width_mm": 1260,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1260,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "width",
+    "value_mm": 1228,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "width",
+    "value_mm": 886,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "width",
+    "value_mm": 342,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "height",
+    "value_mm": 2493,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "height",
+    "value_mm": 1180,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "height",
+    "value_mm": 1200,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "height",
+    "value_mm": 113,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "depth",
+    "value_mm": 350,
+    "source": "dimension_line",
+    "confidence": 0.96
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "cabinet_body",
+    "purpose": "Шкаф над инсталляцией",
+    "bbox_pct": [
+     23.2,
+     12.0,
+     10.1,
+     29.9
+    ],
+    "width_mm": 1260,
+    "height_mm": 2493,
+    "depth_mm": 350,
+    "doors": [
+     {
+      "bbox_pct": [
+       23.4,
+       14.2,
+       3.5,
+       13.1
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       27.0,
+       14.2,
+       3.5,
+       13.1
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       30.5,
+       14.2,
+       2.6,
+       13.1
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       23.4,
+       27.4,
+       7.0,
+       13.5
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       30.5,
+       27.4,
+       2.6,
+       13.5
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "U211 ST9 Миндаль бежевый"
+    ],
+    "equipment": [
+     {
+      "class": "other",
+      "bbox_pct": [
+       37.2,
+       14.6,
+       6.8,
+       12.3
+      ]
+     }
+    ],
+    "confidence": 0.88,
+    "unconfirmed": [
+     "shelves",
+     "niches",
+     "internal_structure"
+    ]
+   }
+  ],
+  "equipment": [
+   {
+    "class": "other",
+    "bbox_pct": [
+     37.2,
+     14.6,
+     6.8,
+     12.3
+    ],
+    "module_id": "M1"
+   },
+   {
+    "class": "other",
+    "bbox_pct": [
+     72.3,
+     34.8,
+     6.5,
+     10.5
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "decor": [],
+  "materials": [
+   "U211 ST9 Миндаль бежевый"
+  ],
+  "notes": "На листе показаны несколько видов одного шкафа. Размеры глубины прочитаны по виду сбоку. В конструкции видны пять фасадных участков; внутреннее устройство и наличие полок не подтверждены. На видах показаны инсталляция и подвесной унитаз.",
+  "confidence": 0.88
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 5,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 3,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 2,
+   "drawers": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0010.jpg"
+}

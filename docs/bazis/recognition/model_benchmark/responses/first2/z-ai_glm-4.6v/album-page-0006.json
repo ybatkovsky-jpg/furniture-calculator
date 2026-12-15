@@ -1,0 +1,206 @@
+{
+ "model": "z-ai/glm-4.6v",
+ "item_id": "album-page-0006",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 99.136,
+ "usage": {
+  "total_tokens": 5180,
+  "prompt_tokens": 3336,
+  "prompt_tokens_details": {
+   "cached_tokens": 1188
+  },
+  "completion_tokens": 1844,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1186
+  },
+  "cost": 0.256491151956
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Спальня",
+  "total_width_mm": 3200,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 3200,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "height",
+    "value_mm": 185,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "height",
+    "value_mm": 220,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "depth",
+    "value_mm": 250,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "width",
+    "value_mm": 1000,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "height",
+    "value_mm": 1000,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "width",
+    "value_mm": 1200,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "width",
+    "value_mm": 2000,
+    "source": "dimension_line",
+    "confidence": 0.9
+   },
+   {
+    "axis": "width",
+    "value_mm": 800,
+    "source": "dimension_line",
+    "confidence": 0.9
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "base_cabinet",
+    "purpose": "Тумба под TV",
+    "bbox_pct": [
+     10,
+     30,
+     90,
+     60
+    ],
+    "width_mm": 3200,
+    "height_mm": 220,
+    "depth_mm": 250,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       25,
+       50,
+       20,
+       10
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       45,
+       50,
+       20,
+       10
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       65,
+       50,
+       20,
+       10
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       85,
+       50,
+       20,
+       10
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [
+     {
+      "bbox_pct": [
+       30,
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый",
+     "Platinum grey Matt, плита EMDIWAY"
+    ],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [],
+  "decor": [
+   {
+    "class": "decorative_panel",
+    "bbox_pct": [
+     10,
+     30,
+     20,
+     30
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "H3146 ST19 Дуб Лоренцо бежево-серый",
+   "Platinum grey Matt, плита EMDIWAY"
+  ],
+  "notes": "",
+  "confidence": 0.9
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 1,
+   "doors": 0,
+   "drawers": 4,
+   "shelves": 0,
+   "niches": 1,
+   "equipment": 0,
+   "decor": 1
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 1
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": true,
+   "drawers": true,
+   "shelves": true,
+   "niches": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0006.jpg"
+}

@@ -1,0 +1,74 @@
+{
+ "model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "item_id": "album-page-0002",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 15.999,
+ "usage": {
+  "total_tokens": 3105,
+  "prompt_tokens": 2902,
+  "prompt_tokens_details": {
+   "cached_tokens": 1264,
+   "cache_write_tokens": null
+  },
+  "completion_tokens": 203,
+  "completion_tokens_details": null,
+  "cost": 0.0700298766752
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 4860,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 4860,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "height",
+    "value_mm": 2465,
+    "source": "dimension_line",
+    "confidence": 1.0
+   },
+   {
+    "axis": "depth",
+    "value_mm": 600,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [],
+  "equipment": [],
+  "decor": [],
+  "materials": [],
+  "notes": "",
+  "confidence": 0.0
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 0,
+   "doors": 0,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "doors": 15
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0002.jpg"
+}

@@ -1,0 +1,283 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "album-page-0011",
+ "kind": "real_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 37.836,
+ "usage": {
+  "total_tokens": 3340,
+  "prompt_tokens": 2024,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 2024
+  },
+  "completion_tokens": 1316,
+  "completion_tokens_details": {
+   "reasoning_tokens": 360,
+   "text_tokens": 956
+  },
+  "cost": 0.0736069048416
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Ванная",
+  "total_width_mm": 1581,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1581,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "width",
+    "value_mm": 685,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "width",
+    "value_mm": 905,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "height",
+    "value_mm": 2490,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "depth",
+    "value_mm": 670,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "depth",
+    "value_mm": 266,
+    "source": "dimension_line",
+    "confidence": 0.95
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "tall_cabinet",
+    "purpose": "Шкаф для хранения с нишей под стиральную и сушильную машины",
+    "bbox_pct": [
+     27.3,
+     12.3,
+     6.6,
+     33.7
+    ],
+    "width_mm": 685,
+    "height_mm": 2490,
+    "depth_mm": 670,
+    "doors": [
+     {
+      "bbox_pct": [
+       27.5,
+       14.1,
+       6.1,
+       8.3
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       27.5,
+       22.5,
+       6.1,
+       23.1
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [
+     {
+      "bbox_pct": [
+       27.6,
+       22.5,
+       5.9,
+       6.6
+      ]
+     },
+     {
+      "bbox_pct": [
+       27.6,
+       35.7,
+       5.9,
+       6.7
+      ]
+     }
+    ],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый",
+     "ХДФ"
+    ],
+    "equipment": [],
+    "confidence": 0.85,
+    "unconfirmed": [
+     "shelves",
+     "depth"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "wardrobe",
+    "purpose": "Шкаф для хранения с полками и секциями",
+    "bbox_pct": [
+     38.5,
+     12.3,
+     8.8,
+     33.7
+    ],
+    "width_mm": 905,
+    "height_mm": 2490,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       38.7,
+       14.1,
+       4.4,
+       31.5
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       43.1,
+       14.1,
+       4.1,
+       31.5
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       60.8,
+       17.7,
+       4.0,
+       0.5
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       60.8,
+       22.1,
+       4.0,
+       0.5
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       60.8,
+       26.6,
+       4.0,
+       0.5
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       60.8,
+       31.1,
+       4.0,
+       0.5
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       60.8,
+       35.5,
+       4.0,
+       0.5
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       60.8,
+       40.0,
+       4.0,
+       0.5
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       66.6,
+       14.1,
+       0.2,
+       30.5
+      ]
+     }
+    ],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый",
+     "ХДФ"
+    ],
+    "equipment": [],
+    "confidence": 0.85,
+    "unconfirmed": [
+     "depth"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "H3146 ST19 Дуб Лоренцо бежево-серый",
+   "ХДФ"
+  ],
+  "notes": "Чертёж показывает несколько видов одного комплекта; состав модулей определён по фронтальным видам шириной 685 и 905 мм. Глубина второго шкафа не указана. В первом шкафу показаны две круглые проекции техники; класс и габариты оборудования не подписаны. Материал ХДФ указан в условных обозначениях.",
+  "confidence": 0.84
+ },
+ "score": {
+  "objects": null,
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 4,
+   "drawers": 0,
+   "shelves": 6,
+   "niches": 2,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "doors": 1
+  },
+  "count_exact": {
+   "doors": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": null
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0011.jpg"
+}

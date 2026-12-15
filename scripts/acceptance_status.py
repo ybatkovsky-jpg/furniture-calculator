@@ -30,7 +30,6 @@ def main() -> int:
         ),
         "real_pages_total": 10,
         "real_pages_with_bbox_labels": 0,
-        "real_bbox_target_confirmed": False,
         "real_count_f1": _load(
             "docs/bazis/recognition/model_benchmark"
             "/REAL_COUNT_F1_2026-12-16.json"
@@ -42,6 +41,11 @@ def main() -> int:
             "(двери/модули/ящики); двери 0,760, полки/ниши без "
             "положительных эталонов, bbox-разметки нет."
         ),
+        "real_bbox_pilot": _load(
+            "docs/bazis/recognition/annotations"
+            "/REAL_BBOX_EVAL_2026-12-16.json"
+        ),
+        "real_bbox_target_confirmed": False,
         "reason": (
             "На 10 реальных страницах нет bbox-разметки объектов; "
             "F1 на контрольных листах нельзя переносить на реальные "

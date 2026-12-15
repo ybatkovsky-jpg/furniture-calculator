@@ -11,6 +11,12 @@
     "module",
     "door",
     "drawer"
+   ],
+   "scope_bbox_px": [
+    1207,
+    535,
+    653,
+    866
    ]
   },
   {
@@ -24,7 +30,8 @@
     "module",
     "door",
     "drawer"
-   ]
+   ],
+   "scope_bbox_px": null
   },
   {
    "id": "album-page-0003",
@@ -37,7 +44,8 @@
     "module",
     "door",
     "drawer"
-   ]
+   ],
+   "scope_bbox_px": null
   },
   {
    "id": "album-page-0004",
@@ -50,6 +58,12 @@
     "module",
     "door",
     "drawer"
+   ],
+   "scope_bbox_px": [
+    1685,
+    965,
+    865,
+    155
    ]
   },
   {
@@ -63,7 +77,8 @@
     "module",
     "door",
     "drawer"
-   ]
+   ],
+   "scope_bbox_px": null
   },
   {
    "id": "album-page-0006",
@@ -76,6 +91,12 @@
     "module",
     "door",
     "drawer"
+   ],
+   "scope_bbox_px": [
+    1170,
+    1355,
+    1945,
+    125
    ]
   },
   {
@@ -89,7 +110,8 @@
     "module",
     "door",
     "drawer"
-   ]
+   ],
+   "scope_bbox_px": null
   },
   {
    "id": "album-page-0008",
@@ -102,7 +124,8 @@
     "module",
     "door",
     "drawer"
-   ]
+   ],
+   "scope_bbox_px": null
   },
   {
    "id": "album-page-0010",
@@ -115,7 +138,8 @@
     "module",
     "door",
     "drawer"
-   ]
+   ],
+   "scope_bbox_px": null
   },
   {
    "id": "album-page-0011",
@@ -128,7 +152,8 @@
     "module",
     "door",
     "drawer"
-   ]
+   ],
+   "scope_bbox_px": null
   },
   {
    "id": "album-page-0009",
@@ -141,7 +166,8 @@
     "module",
     "door",
     "drawer"
-   ]
+   ],
+   "scope_bbox_px": null
   },
   {
    "id": "album-page-0012",
@@ -154,7 +180,8 @@
     "module",
     "door",
     "drawer"
-   ]
+   ],
+   "scope_bbox_px": null
   }
  ]
 }

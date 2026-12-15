@@ -28,6 +28,11 @@ REAL_SPLIT = {
     "album-page-0009": "test",
     "album-page-0012": "test",
 }
+SCOPE_REGIONS = {
+    "album-page-0001": [1207, 535, 653, 866],
+    "album-page-0004": [1685, 965, 865, 155],
+    "album-page-0006": [1170, 1355, 1945, 125],
+}
 
 
 def main() -> int:
@@ -68,6 +73,7 @@ def main() -> int:
                 "kind": "real_page_bbox",
                 "scope": "front_elevation",
                 "classes": ["module", "door", "drawer"],
+                "scope_bbox_px": SCOPE_REGIONS.get(item["id"]),
             })
     for page_id in ("album-page-0009", "album-page-0012"):
         if page_id in by_id:
@@ -91,6 +97,7 @@ def main() -> int:
             "kind": "real_page_bbox",
             "scope": "front_elevation",
             "classes": ["module", "door", "drawer"],
+            "scope_bbox_px": SCOPE_REGIONS.get(page_id),
         })
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     TASKS.write_text(

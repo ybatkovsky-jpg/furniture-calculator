@@ -1,7 +1,7 @@
 {
  "generated_for": "integration/bazis-order-pipeline",
  "recognition": {
-  "controlled_hybrid_macro_f1": 0.967,
+  "controlled_hybrid_macro_f1": 0.9408,
   "controlled_target_0_90": true,
   "real_pages_total": 10,
   "real_pages_with_bbox_labels": 0,

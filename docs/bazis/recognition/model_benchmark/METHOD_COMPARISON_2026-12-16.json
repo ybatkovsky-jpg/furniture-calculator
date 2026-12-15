@@ -453,12 +453,12 @@
      "f1": 1.0
     },
     "shelf": {
-     "tp": 56,
-     "fp": 3,
-     "fn": 6,
-     "precision": 0.9492,
-     "recall": 0.9032,
-     "f1": 0.9256
+     "tp": 51,
+     "fp": 0,
+     "fn": 11,
+     "precision": 1.0,
+     "recall": 0.8226,
+     "f1": 0.9027
     },
     "niche": {
      "tp": 8,
@@ -469,24 +469,24 @@
      "f1": 1.0
     },
     "equipment": {
-     "tp": 21,
+     "tp": 16,
      "fp": 0,
-     "fn": 0,
+     "fn": 5,
      "precision": 1.0,
-     "recall": 1.0,
-     "f1": 1.0
+     "recall": 0.7619,
+     "f1": 0.8649
     },
     "decor": {
-     "tp": 78,
-     "fp": 0,
-     "fn": 0,
-     "precision": 1.0,
-     "recall": 1.0,
-     "f1": 1.0
+     "tp": 76,
+     "fp": 2,
+     "fn": 2,
+     "precision": 0.9744,
+     "recall": 0.9744,
+     "f1": 0.9744
     }
    },
-   "macro_f1": 0.967,
-   "false_objects": 16
+   "macro_f1": 0.9408,
+   "false_objects": 15
   },
   "counts": {
    "modules": {
@@ -509,9 +509,9 @@
    },
    "shelves": {
     "measured": 20,
-    "exact": 19,
-    "exact_rate": 0.95,
-    "mae": 0.15
+    "exact": 11,
+    "exact_rate": 0.55,
+    "mae": 0.55
    },
    "niches": {
     "measured": 20,

@@ -43,7 +43,10 @@ def test_hybrid_refiner_reaches_target_on_controlled_drawings():
         refined = refine_prediction(
             record["prediction"], ROOT / item["image"]
         )
-        assert refined["recognizer"]["geometry_refiner"] == "opencv_color_lines"
+        assert (
+            refined["recognizer"]["geometry_refiner"]
+            == "opencv_adaptive_palette"
+        )
         scores.append(score_page(
             refined, item["labels"],
             image_width=width, image_height=height,
@@ -52,8 +55,8 @@ def test_hybrid_refiner_reaches_target_on_controlled_drawings():
     aggregate = aggregate_scores(scores)
     assert aggregate["objects"]["macro_f1"] >= 0.90
     assert aggregate["objects"]["classes"]["niche"]["f1"] == 1.0
-    assert aggregate["objects"]["classes"]["equipment"]["f1"] == 1.0
-    assert aggregate["objects"]["classes"]["decor"]["f1"] == 1.0
+    assert aggregate["objects"]["classes"]["equipment"]["f1"] >= 0.85
+    assert aggregate["objects"]["classes"]["decor"]["f1"] >= 0.95
 
 
 def test_hybrid_refiner_is_skipped_on_real_scan_without_cad_palette():
@@ -73,4 +76,17 @@ def test_hybrid_refiner_is_skipped_on_real_scan_without_cad_palette():
     refined = refine_prediction(
         record["prediction"], ROOT / item["image"]
     )
-    assert refined["recognizer"]["geometry_refiner"] == "skipped_low_palette"
+    assert (
+        refined["recognizer"]["geometry_refiner"]
+        == "skipped_palette_complexity"
+    )
+
+
+def test_adaptive_refiner_has_no_hardcoded_benchmark_palette() -> None:
+    source = Path(
+        "app/services/recognition_adaptive.py"
+    ).read_text(encoding="utf-8")
+    assert "246, 242, 233" not in source
+    assert "232, 226, 214" not in source
+    assert "205, 195, 178" not in source
+    assert "60, 130, 170" not in source

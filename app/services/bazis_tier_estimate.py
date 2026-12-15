@@ -886,7 +886,10 @@ def tier_estimate(
     component_fields = tuple(components)
     components_by_class = {
         key: {field: 0.0 for field in component_fields}
-        for key in ("confirmed", "assumed_characteristic", "unverified_quantity")
+        for key in (
+            "confirmed", "assumed_characteristic", "unverified_quantity",
+            "alternative",
+        )
     }
     for line in procurement.get("lines") or []:
         amount = float(line.get("amount_rub") or 0)
@@ -994,6 +997,7 @@ def tier_estimate(
         "components_confirmed": components_by_class["confirmed"],
         "components_assumed": components_by_class["assumed_characteristic"],
         "components_unverified_quantity": components_by_class["unverified_quantity"],
+        "components_alternative": components_by_class["alternative"],
         "financial": {
             "purchase_known": breakdown.cost_price,
             "purchase_confirmed": float(
@@ -1004,6 +1008,9 @@ def tier_estimate(
             ),
             "purchase_unverified_quantity": float(
                 procurement.get("unverified_quantity_cost_rub") or 0
+            ),
+            "purchase_alternative": float(
+                procurement.get("alternative_purchase_cost_rub") or 0
             ),
             "manufacturing": breakdown.manufacturing,
             "installation": breakdown.installation,

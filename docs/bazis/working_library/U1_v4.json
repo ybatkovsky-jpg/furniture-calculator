@@ -1309,6 +1309,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1335,6 +1336,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1361,6 +1363,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1387,6 +1390,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1413,6 +1417,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1439,6 +1444,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1465,6 +1471,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1491,6 +1498,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1517,6 +1525,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1543,6 +1552,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1569,6 +1579,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1595,6 +1606,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1621,6 +1633,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1647,6 +1660,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1673,6 +1687,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1699,6 +1714,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -1725,6 +1741,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:48:33.016735",
+    "alternative_price": false,
     "quantity_basis": "rectangular_blank_area",
     "characteristic_status": "assumed",
     "thickness_assumed_mm": "4.0",
@@ -1753,6 +1770,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:48:33.016735",
+    "alternative_price": false,
     "quantity_basis": "rectangular_blank_area",
     "characteristic_status": "assumed",
     "thickness_assumed_mm": "5.0",
@@ -1781,6 +1799,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:48:33.016735",
+    "alternative_price": false,
     "quantity_basis": "rectangular_blank_area",
     "characteristic_status": "assumed",
     "thickness_assumed_mm": "5.0",
@@ -1809,6 +1828,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:48:33.016735",
+    "alternative_price": false,
     "quantity_basis": "rectangular_blank_area",
     "characteristic_status": "assumed",
     "thickness_assumed_mm": "5.0",
@@ -1835,6 +1855,7 @@
     "price_source": "",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.995352",
+    "alternative_price": false,
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
     "cost_class": "confirmed"
@@ -1860,6 +1881,7 @@
     "price_source": "",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:40:19",
+    "alternative_price": false,
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
     "cost_class": "confirmed"
@@ -1885,6 +1907,7 @@
     "price_source": "",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:40:19",
+    "alternative_price": false,
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
     "cost_class": "confirmed"
@@ -1910,6 +1933,7 @@
     "price_source": "",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:40:19",
+    "alternative_price": false,
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
     "cost_class": "confirmed"
@@ -1940,6 +1964,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-12-12T10:10:27.045671+00:00",
+    "alternative_price": false,
     "quantity_basis": "geometric_sheet_nesting",
     "sheet_format_mm": [
      2800,
@@ -1973,6 +1998,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.830114",
+    "alternative_price": false,
     "quantity_basis": "geometric_sheet_nesting",
     "sheet_format_mm": [
      2800,
@@ -2006,6 +2032,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.831656",
+    "alternative_price": false,
     "quantity_basis": "geometric_sheet_nesting",
     "sheet_format_mm": [
      2800,
@@ -2219,10 +2246,12 @@
   "confirmed_purchase_cost_rub": "14041.60",
   "assumed_characteristic_cost_rub": "2151.80",
   "unverified_quantity_cost_rub": "0.00",
+  "alternative_purchase_cost_rub": "0.00",
   "cost_breakdown_by_status": {
    "confirmed": "14041.60",
    "assumed_characteristic": "2151.80",
-   "unverified_quantity": "0.00"
+   "unverified_quantity": "0.00",
+   "alternative": "0.00"
   },
   "complete": false,
   "can_issue_kp": false,
@@ -2254,6 +2283,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2280,6 +2310,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2306,6 +2337,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2332,6 +2364,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2358,6 +2391,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2384,6 +2418,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2410,6 +2445,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2436,6 +2472,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2462,6 +2499,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2488,6 +2526,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2514,6 +2553,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2540,6 +2580,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2566,6 +2607,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2592,6 +2634,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2618,6 +2661,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2644,6 +2688,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.808830",
+    "alternative_price": false,
     "quantity_basis": "measured_contour_length",
     "cost_class": "confirmed"
    },
@@ -2670,6 +2715,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:48:33.016735",
+    "alternative_price": false,
     "quantity_basis": "rectangular_blank_area",
     "characteristic_status": "assumed",
     "thickness_assumed_mm": "4.0",
@@ -2698,6 +2744,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:48:33.016735",
+    "alternative_price": false,
     "quantity_basis": "rectangular_blank_area",
     "characteristic_status": "assumed",
     "thickness_assumed_mm": "5.0",
@@ -2726,6 +2773,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:48:33.016735",
+    "alternative_price": false,
     "quantity_basis": "rectangular_blank_area",
     "characteristic_status": "assumed",
     "thickness_assumed_mm": "5.0",
@@ -2754,6 +2802,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:48:33.016735",
+    "alternative_price": false,
     "quantity_basis": "rectangular_blank_area",
     "characteristic_status": "assumed",
     "thickness_assumed_mm": "5.0",
@@ -2780,6 +2829,7 @@
     "price_source": "",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.995352",
+    "alternative_price": false,
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
     "cost_class": "confirmed"
@@ -2805,6 +2855,7 @@
     "price_source": "",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:40:19",
+    "alternative_price": false,
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
     "cost_class": "confirmed"
@@ -2830,6 +2881,7 @@
     "price_source": "",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:40:19",
+    "alternative_price": false,
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
     "cost_class": "confirmed"
@@ -2855,6 +2907,7 @@
     "price_source": "",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:40:19",
+    "alternative_price": false,
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
     "cost_class": "confirmed"
@@ -2885,6 +2938,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-12-12T10:10:27.045671+00:00",
+    "alternative_price": false,
     "quantity_basis": "geometric_sheet_nesting",
     "sheet_format_mm": [
      2800,
@@ -2918,6 +2972,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.830114",
+    "alternative_price": false,
     "quantity_basis": "geometric_sheet_nesting",
     "sheet_format_mm": [
      2800,
@@ -2951,6 +3006,7 @@
     "price_source": "price_catalog",
     "price_date": null,
     "price_updated_at": "2026-11-15 10:47:54.831656",
+    "alternative_price": false,
     "quantity_basis": "geometric_sheet_nesting",
     "sheet_format_mm": [
      2800,
@@ -3164,10 +3220,12 @@
   "confirmed_purchase_cost_rub": "14041.60",
   "assumed_characteristic_cost_rub": "2151.80",
   "unverified_quantity_cost_rub": "0.00",
+  "alternative_purchase_cost_rub": "0.00",
   "cost_breakdown_by_status": {
    "confirmed": "14041.60",
    "assumed_characteristic": "2151.80",
-   "unverified_quantity": "0.00"
+   "unverified_quantity": "0.00",
+   "alternative": "0.00"
   },
   "complete": false,
   "can_issue_kp": false,
@@ -3178,6 +3236,7 @@
   "purchase_confirmed": 14041.6,
   "purchase_assumed": 2151.8,
   "purchase_unverified_quantity": 0.0,
+  "purchase_alternative": 0.0,
   "manufacturing": 12955.0,
   "installation": 8329.0,
   "design": 1296.0,
@@ -4007,7 +4066,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T11:15:54.537002+00:00",
+   "at": "2026-12-15T11:17:23.934779+00:00",
    "details": {
     "source": "ШВ720х300х700-СП8-2Д-1П",
     "b3d_sha256": "d792c9c4653a087f7a4dc90effb6d61a598c43b6b070667b78da8b1921fb65fd",
@@ -4020,7 +4079,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T11:15:54.537002+00:00",
+   "at": "2026-12-15T11:17:23.934779+00:00",
    "details": {
     "status": "passed",
     "checks": [
@@ -4043,8 +4102,8 @@
    }
   }
  ],
- "spec_sha256": "5add973ead4f817a7f2b61cdc90b13f56a577f12bd1e0229e85a97875b811ae4",
- "version_hash": "b0ac98eb00cbf72a8881aa434b8e9699d90003a01d3b0719892202b605c9542f",
+ "spec_sha256": "d9abf07de7b842f82c30e5b85fe83485b4995292f46fe05800bf79f86c894745",
+ "version_hash": "e90fd6caa68e473e6b89979c91068d0bd993001c5d495129c93498bbf1a55ec0",
  "alternative_materials": {
   "status": "alternative_reference_not_confirmed",
   "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -4178,9 +4237,10 @@
     "price_source": "архивная смета 29.06, строка 299: GOLA горизонтальный 3 м — 3550; действующий прайс CAT-00478 — 3550/шт; пересчёт 3550/3",
     "price_date": null,
     "price_updated_at": null,
+    "alternative_price": true,
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
-    "cost_class": "confirmed"
+    "cost_class": "alternative"
    },
    {
     "source": "Профиль 108 стеклодержатель\rPPG108G",
@@ -4203,9 +4263,10 @@
     "price_source": "архивная смета «Расчет кухни с корректировками 29.06», строка 308: Фасадный рамочный профиль Ф 1-17 (RF 08), 3 м — 1500",
     "price_date": null,
     "price_updated_at": null,
+    "alternative_price": true,
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
-    "cost_class": "confirmed"
+    "cost_class": "alternative"
    },
    {
     "source": "Фиксатор задней стенки\rFZS",
@@ -4228,9 +4289,10 @@
     "price_source": "2023MKG.xlsx, лист Sheet1, строка 4108: FZS 3.1",
     "price_date": null,
     "price_updated_at": null,
+    "alternative_price": true,
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
-    "cost_class": "confirmed"
+    "cost_class": "alternative"
    },
    {
     "source": "Полкодержатель стекло\rPG-D5x9",
@@ -4253,9 +4315,10 @@
     "price_source": "2023MKG.xlsx, лист Sheet1, строка 2178: PG-D5x9 3.0",
     "price_date": null,
     "price_updated_at": null,
+    "alternative_price": true,
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
-    "cost_class": "confirmed"
+    "cost_class": "alternative"
    },
    {
     "source": "Демпфер силиконовый\rDS",
@@ -4278,9 +4341,10 @@
     "price_source": "2023MKG.xlsx, лист Sheet1, строка 4102: DS 1.0",
     "price_date": null,
     "price_updated_at": null,
+    "alternative_price": true,
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
-    "cost_class": "confirmed"
+    "cost_class": "alternative"
    }
   ],
   "delta_purchase_vs_confirmed_rub": 2121.62

@@ -10,6 +10,7 @@
     "purchase_confirmed": 75700.18,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
+    "purchase_alternative": 0.0,
     "manufacturing": 64552.0,
     "installation": 39046.0,
     "design": 6455.0,
@@ -56,9 +57,9 @@
      "waste_percent": 56.9
     }
    ],
-   "snapshot_hash": "cbc3378f73a98b3396cef575a47d360373a6e3254bd57bcec62cea3f467aa424",
-   "snapshot_file": "ORDER_BASE_SNAPSHOT_cbc3378f73a9.json",
-   "visualization_file": "ORDER_BASE_VISUAL_cbc3378f73a9.svg",
+   "snapshot_hash": "3cc2482f46dbfeaef9786b50735aa9cbd93dcef88318c2cfaff3527dd448c508",
+   "snapshot_file": "ORDER_BASE_SNAPSHOT_3cc2482f46db.json",
+   "visualization_file": "ORDER_BASE_VISUAL_3cc2482f46db.svg",
    "visualization_sha256": "1dc26769abef9075db18eda08ea538b586d55cfb50c5f33519f3d927bb1f309b"
   },
   {
@@ -69,6 +70,7 @@
     "purchase_confirmed": 92903.0,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
+    "purchase_alternative": 0.0,
     "manufacturing": 78314.0,
     "installation": 47239.0,
     "design": 7831.0,
@@ -110,9 +112,9 @@
      "waste_percent": 56.9
     }
    ],
-   "snapshot_hash": "89affbbb2f8f850ad6743ea951d24ef1d8609f709a13d3a0bb3c4def6ad5aa0f",
-   "snapshot_file": "ORDER_STANDARD_SNAPSHOT_89affbbb2f8f.json",
-   "visualization_file": "ORDER_STANDARD_VISUAL_89affbbb2f8f.svg",
+   "snapshot_hash": "d4a766c3fc57bea228dd0afa4b7235a12f4850c5e12f10a1b178273b77311c10",
+   "snapshot_file": "ORDER_STANDARD_SNAPSHOT_d4a766c3fc57.json",
+   "visualization_file": "ORDER_STANDARD_VISUAL_d4a766c3fc57.svg",
    "visualization_sha256": "2a29db0c85bdbb53bfd714a7c62abe77444e71981bd914ae61a5cef687f4a6ff"
   },
   {
@@ -123,6 +125,7 @@
     "purchase_confirmed": 120669.21,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
+    "purchase_alternative": 0.0,
     "manufacturing": 100527.0,
     "installation": 60463.0,
     "design": 10053.0,
@@ -164,9 +167,9 @@
      "waste_percent": 56.9
     }
    ],
-   "snapshot_hash": "f9932a2a4f0d863c2b356fecb7c7ac4c67ede862369a507a00bbeb639b03f968",
-   "snapshot_file": "ORDER_COMFORT_SNAPSHOT_f9932a2a4f0d.json",
-   "visualization_file": "ORDER_COMFORT_VISUAL_f9932a2a4f0d.svg",
+   "snapshot_hash": "722e140bf1b418f6e3b86a301cc15faee073a9e7ea13c0e629fa299c80ce9180",
+   "snapshot_file": "ORDER_COMFORT_SNAPSHOT_722e140bf1b4.json",
+   "visualization_file": "ORDER_COMFORT_VISUAL_722e140bf1b4.svg",
    "visualization_sha256": "0a5755b9904e22e16146ab483f74b7c1cd0cafcc1f4ec216dea754688401753e"
   }
  ],
@@ -176,9 +179,10 @@
    "name": "Стандарт",
    "financial": {
     "purchase_known": 84820.39,
-    "purchase_confirmed": 79830.39,
+    "purchase_confirmed": 75700.18,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
+    "purchase_alternative": 4130.21,
     "manufacturing": 67856.0,
     "installation": 41013.0,
     "design": 6786.0,
@@ -203,9 +207,10 @@
    "name": "Премиум",
    "financial": {
     "purchase_known": 102023.20999999999,
-    "purchase_confirmed": 97033.21,
+    "purchase_confirmed": 92903.0,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
+    "purchase_alternative": 4130.21,
     "manufacturing": 81619.0,
     "installation": 49206.0,
     "design": 8162.0,
@@ -230,9 +235,10 @@
    "name": "VIP",
    "financial": {
     "purchase_known": 129789.42,
-    "purchase_confirmed": 124799.42,
+    "purchase_confirmed": 120669.21,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
+    "purchase_alternative": 4130.21,
     "manufacturing": 103832.0,
     "installation": 62430.0,
     "design": 10383.0,

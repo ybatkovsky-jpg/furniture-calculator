@@ -101,6 +101,43 @@ def _similar_price_exists(label: str, items) -> bool:
     return False
 
 
+def _is_alternative(item, matches) -> bool:
+    """Цена получена из альтернативного реестра, а не из прайса.
+
+    Альтернативные позиции нужны для диагностического закрытия пробелов,
+    но не могут попадать в подтверждённую закупку. Признак берётся из
+    метаданных позиции/сопоставления, а не из названия или цены.
+    """
+    meta = item.get('metadata_json') or {}
+    if isinstance(meta, str):
+        try:
+            meta = json.loads(meta)
+        except ValueError:
+            meta = {}
+    if isinstance(meta, dict) and meta.get('alternative') is True:
+        return True
+    if str(item.get('confirmation_status') or '') == 'alternative':
+        return True
+    if str(item.get('article') or '').startswith('ALT-'):
+        return True
+    for match in matches or []:
+        try:
+            same_item = int(match.get('price_item_id')) == int(item.get('id'))
+        except (TypeError, ValueError):
+            same_item = False
+        if not same_item:
+            continue
+        if str(match.get('spec_basis') or '') == 'alternative_material':
+            return True
+        if str(match.get('confirmed_by') or '').startswith(
+            'alternative_evidence:'
+        ):
+            return True
+        if str(match.get('match_kind') or '') == 'alternative':
+            return True
+    return False
+
+
 async def load_catalog():
     """Use the application's configured ORM and existing confirmed mappings."""
     from sqlalchemy import select
@@ -364,6 +401,7 @@ def build_procurement(
 
     def line(item, source, quantity, refs, **extra):
         rate = _decimal(item['unit_price'])
+        alternative = _is_alternative(item, matches)
         row = {'source': source, 'source_refs': refs, 'price_item_id': item['id'],
                'sku': item.get('sku'), 'internal_id': item.get('internal_id'),
                'manufacturer_sku': item.get('manufacturer_sku'), 'supplier_sku': item.get('supplier_sku'),
@@ -377,6 +415,7 @@ def build_procurement(
                'amount_rub': _amount(quantity * rate), 'price_source': item.get('price_source'),
                'price_date': str(item['price_date']) if item.get('price_date') else None,
                'price_updated_at': str(item['updated_at']) if item.get('updated_at') else None,
+               'alternative_price': alternative,
                **extra}
         lines.append(row)
         return row
@@ -668,7 +707,9 @@ def build_procurement(
             )
 
     for row in lines:
-        if row.get('characteristic_status') == 'assumed':
+        if row.get('alternative_price'):
+            row['cost_class'] = 'alternative'
+        elif row.get('characteristic_status') == 'assumed':
             row['cost_class'] = 'assumed_characteristic'
         elif row.get('quantity_status') == 'unverified':
             row['cost_class'] = 'unverified_quantity'
@@ -678,12 +719,14 @@ def build_procurement(
     for row in lines:
         by_status[row['cost_class']] += Decimal(row['amount_rub'])
     total = sum(by_status.values(), Decimal(0))
+    alternative_lines = any(row.get('alternative_price') for row in lines)
     complete = (
         verified_library
         and bool(lines)
         and not missing
         and not unverified
         and not assumptions
+        and not alternative_lines
     )
     return {
         'price_version': version, 'lines': lines, 'missing': missing,
@@ -695,6 +738,7 @@ def build_procurement(
         'confirmed_purchase_cost_rub': _amount(by_status['confirmed']),
         'assumed_characteristic_cost_rub': _amount(by_status['assumed_characteristic']),
         'unverified_quantity_cost_rub': _amount(by_status['unverified_quantity']),
+        'alternative_purchase_cost_rub': _amount(by_status['alternative']),
         'cost_breakdown_by_status': {
             key: _amount(value) for key, value in by_status.items()
         },

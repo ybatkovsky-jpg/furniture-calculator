@@ -26,8 +26,8 @@
    ]
   }
  },
- "b3d_file": "b3d/T1_v1.b3d",
- "b3d_sha256": "6c7f7006dbd0b4b2b886031083172d8c953cf56f46c153a9f88e462aff07fe14",
+ "b3d_file": "b3d/T1_v6.b3d",
+ "b3d_sha256": "251cd3f5321e618333ee4d77b1e5202781e31181aae913728b3937799ac34018",
  "source_construction": {
   "name": "ШП2540х550х700-СП8-Шкаф-2Д-1Д",
   "operation": "высота -70, глубина +50; две библиотечные дверцы заменены одной полноширинной дверью из фрагмента ШП Фасад 18мм, Дверь лв; правая группа петель удалена"
@@ -1931,10 +1931,10 @@
    },
    {
     "name": "ШП Стенка",
-    "material": "ЛДВП 04мм\rLDVP/04",
+    "material": "ЛДВП 03мм\rLDVP/03",
     "width_mm": 682.0000000000002,
     "height_mm": 2351.9999999999914,
-    "thickness_mm": 4,
+    "thickness_mm": 3,
     "holes": []
    },
    {
@@ -3130,7 +3130,7 @@
   }
  },
  "procurement": {
-  "price_version": "90e40eab3ced07deedbafefff930f7cfcfe9de0a5d31001e50926509cb2c10cc",
+  "price_version": "9487962c08fd11f287fe0146e6459ff13c472be225819f3ef00bd8f97a89879c",
   "lines": [
    {
     "source": "EXTRAVERT 0,4*19",
@@ -4420,7 +4420,7 @@
      2800,
      2070
     ],
-    "nesting_key": "bazis:305:4.0",
+    "nesting_key": "bazis:305:3.0",
     "characteristic_status": "verified",
     "thickness_assumed_mm": null,
     "cost_class": "confirmed"
@@ -4635,7 +4635,7 @@
     ]
    },
    {
-    "key": "bazis:305:4.0",
+    "key": "bazis:305:3.0",
     "source": "ХДФ",
     "price_item_id": 305,
     "sheets": 1,
@@ -4733,7 +4733,7 @@
   "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
  },
  "purchase_spec": {
-  "price_version": "90e40eab3ced07deedbafefff930f7cfcfe9de0a5d31001e50926509cb2c10cc",
+  "price_version": "9487962c08fd11f287fe0146e6459ff13c472be225819f3ef00bd8f97a89879c",
   "lines": [
    {
     "source": "EXTRAVERT 0,4*19",
@@ -6023,7 +6023,7 @@
      2800,
      2070
     ],
-    "nesting_key": "bazis:305:4.0",
+    "nesting_key": "bazis:305:3.0",
     "characteristic_status": "verified",
     "thickness_assumed_mm": null,
     "cost_class": "confirmed"
@@ -6238,7 +6238,7 @@
     ]
    },
    {
-    "key": "bazis:305:4.0",
+    "key": "bazis:305:3.0",
     "source": "ХДФ",
     "price_item_id": 305,
     "sheets": 1,
@@ -6704,7 +6704,7 @@
   },
   {
    "kind": "panel",
-   "source": "ЛДВП 04мм\rLDVP/04",
+   "source": "ЛДВП 03мм\rLDVP/03",
    "role": "hdf",
    "source_ref": "T1.4",
    "assignment": "price_match",
@@ -6713,12 +6713,12 @@
    "name": "ХДФ",
    "thickness_mm": 3.0,
    "unit": "лист",
-   "spec_basis": "alternative_substitution",
-   "design_material": "ЛДВП 04мм\rLDVP/04",
+   "spec_basis": "price_match",
+   "design_material": "ЛДВП 03мм\rLDVP/03",
    "constructive_material": "ХДФ",
-   "design_thickness_mm": 4.0,
+   "design_thickness_mm": 3.0,
    "price_thickness_mm": 3.0,
-   "match_note": "ЛДВП 4 мм библиотеки → ХДФ 3 мм прайса; разница толщины 1 мм фиксируется",
+   "match_note": "ЛДВП 3 мм библиотеки → ХДФ 3 мм прайса; толщина совпадает",
    "match_source": "price_matches"
   },
   {
@@ -7435,8 +7435,8 @@
     "name": "b3d_reload_and_hash",
     "ok": true,
     "detail": {
-     "file": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\T1_v1.b3d",
-     "sha256": "6c7f7006dbd0b4b2b886031083172d8c953cf56f46c153a9f88e462aff07fe14"
+     "file": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\T1_v6.b3d",
+     "sha256": "251cd3f5321e618333ee4d77b1e5202781e31181aae913728b3937799ac34018"
     }
    },
    {
@@ -7563,10 +7563,10 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T11:09:02.951765+00:00",
+   "at": "2026-12-15T11:15:54.537002+00:00",
    "details": {
     "source": "ШП2540х550х700-СП8-Шкаф-2Д-1Д",
-    "b3d_sha256": "6c7f7006dbd0b4b2b886031083172d8c953cf56f46c153a9f88e462aff07fe14",
+    "b3d_sha256": "251cd3f5321e618333ee4d77b1e5202781e31181aae913728b3937799ac34018",
     "pricing": "PriceMatch + bazis_procurement + order_calc"
    }
   },
@@ -7576,7 +7576,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T11:09:02.951765+00:00",
+   "at": "2026-12-15T11:15:54.537002+00:00",
    "details": {
     "status": "passed",
     "checks": [
@@ -7597,8 +7597,8 @@
    }
   }
  ],
- "spec_sha256": "5cbf2e03fa55d14d698d763be969f2c64af73f5e1474d499a8245a814178c625",
- "version_hash": "ee4464dbe1bc4dc68c2018c9969161f628ed2df1bbac917636a5399de4999b64",
+ "spec_sha256": "3315ba091cb0413fd724eb30ec9ad8c89efe20026e9b5132fc8e5a5a352127a4",
+ "version_hash": "946e933262e759fa2f6192b7e50b604fadf88d500ebf0cfb1027d6dbb5fc155b",
  "alternative_materials": {
   "status": "alternative_reference_not_confirmed",
   "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",

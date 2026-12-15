@@ -114,12 +114,13 @@ def test_combined_l1_u1_order_has_joint_nesting_and_common_finance():
     nesting = procurement["nesting"]
     assert nesting
     keys = {item["key"] for item in nesting}
-    # L1 F/19 и U1 F/18 — разные конструктивные толщины, их нельзя
-    # объединять в один лист без перестройки детали.
+    # После перестройки L1 и U1 используют одну конструктивную толщину
+    # 18 мм, поэтому фасады EVOGLOSS объединяются в один общий раскрой.
     evogloss_groups = [
         item for item in nesting if item["price_item_id"] == 306
     ]
-    assert len(evogloss_groups) == 2
+    assert len(evogloss_groups) == 1
+    assert evogloss_groups[0]["key"] == "bazis:306:18.0"
     assert all(item["sheets"] >= 1 for item in evogloss_groups)
     assert any(item["price_item_id"] == 302 for item in nesting)
     assert len(keys) >= 4

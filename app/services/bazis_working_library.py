@@ -57,6 +57,11 @@ MATERIAL_MATCHES: tuple[dict[str, Any], ...] = (
         "note": "ЛДВП 4 мм библиотеки → ХДФ 3 мм прайса; разница толщины 1 мм фиксируется",
     },
     {
+        "source_name": "ЛДВП 03мм\rLDVP/03",
+        "source_category": "hdf", "source_unit": "лист", "price_item_id": 305,
+        "note": "ЛДВП 3 мм библиотеки → ХДФ 3 мм прайса; толщина совпадает",
+    },
+    {
         "source_name": "Стекло 05мм\rGls/05",
         "source_category": "glass", "source_unit": "м²", "price_item_id": 108,
         "note": "стекло 5 мм → Стекло (кв. м)",

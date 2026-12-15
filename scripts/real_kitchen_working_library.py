@@ -44,14 +44,15 @@ TARGETS = {
         "source": {
             "name": "ШН720х550х700-СП8-2Д-1П",
             "operation": "проверенный resize глубины +10 мм (550→560), "
-            "снята столешница, корпус Lamarty 16, двери F/19 19 мм",
+            "снята столешница, корпус Lamarty 16, двери F/18 18 мм",
         },
         "deviations": [
             ("Библиотечная конструкция имеет две верхние планки и цоколь; "
             "в PRO100 L1 — сплошная крыша без цоколя. Цоколь оставлен "
             "частью библиотечной базы, столешница удалена как контекст."),
-            ("Задняя стенка библиотеки ЛДВП 4 мм; в PRO100 — ХДФ 3 мм. "
-            "Разница 1 мм зафиксирована, соединение/паз не менялись."),
+            ("Задняя стенка библиотеки приведена к ХДФ 3 мм (ЛДВП 3 мм); "
+             "в PRO100 — ХДФ 3 мм. Толщина панели и закупочный материал "
+             "совпадают; паз сохранён штатный."),
             ("Библиотечная петля PS0 заменяется коммерческой Hettich по "
             "PriceMatch; ручка RS/96 — на Ручку торцевую."),
         ],
@@ -74,8 +75,8 @@ TARGETS = {
             "PRO100 694×714 мм — разница 3 мм по периметру фрагмента."),
             ("В библиотечной базе сохранён профиль-ручка KB93; в PRO100 "
             "использован профиль GOLA. Это вариант библиотечной сборки."),
-            ("Задняя стенка ЛДВП 4 мм вместо ХДФ 3 мм; правая пара "
-            "петель удалена вместе с правой створкой."),
+            ("Задняя стенка приведена к ХДФ 3 мм (ЛДВП 3 мм); правая пара "
+             "петель удалена вместе с правой створкой."),
         ],
     },
     "U2": {
@@ -346,7 +347,7 @@ def _record(
         spec, catalog=catalog, policy=policy, tier_key="base",
         matches=library_price_matches(), job_id=f"working-library-{module_id}",
     )
-    b3d_path = B3D_DIR / f"{module_id}_v1.b3d"
+    b3d_path = B3D_DIR / f"{module_id}_v6.b3d"
     b3d_sha = _sha(b3d_path)
     dims = _bounds(tree.get("panels") or [])
     features = _feature_counts(
@@ -582,13 +583,7 @@ def _record(
         "functional_type": target["type"],
         "dimensions_mm": target["dimensions"],
         "measured_mm": dims,
-        "b3d_file": (
-            f"b3d/{module_id}_v5.b3d"
-            if module_id == "L3"
-            else f"b3d/{module_id}_v4.b3d"
-            if module_id == "U3"
-            else f"b3d/{module_id}_v1.b3d"
-        ),
+        "b3d_file": f"b3d/{module_id}_v6.b3d",
         "b3d_sha256": b3d_sha,
         "source_construction": target["source"],
         "source_deviations": target["deviations"],

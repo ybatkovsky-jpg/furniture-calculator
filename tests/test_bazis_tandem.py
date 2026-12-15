@@ -91,7 +91,7 @@ def test_l3_record_keeps_real_tandem_article_and_b3d_hash():
         item for item in library["constructions"]
         if item["real_module_id"] == "L3"
     )
-    assert record["b3d_file"] == "b3d/L3_v5.b3d"
+    assert record["b3d_file"] == "b3d/L3_v6.b3d"
     assert (LIBRARY_DIR / record["b3d_file"]).is_file()
     tandem = [
         line for line in record["procurement"]["lines"]

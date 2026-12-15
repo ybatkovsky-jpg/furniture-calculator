@@ -26,8 +26,8 @@
    ]
   }
  },
- "b3d_file": "b3d/L4_v1.b3d",
- "b3d_sha256": "675e30bd297434d01dbcd1dda15d6d242ec1e39f3ce608f9cd37af8f9fb9f310",
+ "b3d_file": "b3d/L4_v6.b3d",
+ "b3d_sha256": "efcc08a76b76f71e2a0326071e64206742b461822b256bef7fd301e1aebec469",
  "source_construction": {
   "name": "ШН720х550х800-СП8-2Д-мойка",
   "operation": "библиотечная мойка расширена до 1000 мм; столешница снята; двери и корпус сохранены"
@@ -1232,7 +1232,7 @@
   }
  },
  "procurement": {
-  "price_version": "afa4a375fba17902c0a76d375d0d83ff770f8c4d1a6f5f0bf18d1f365550c846",
+  "price_version": "4aeaa8cfa1d585a41a243a3f95e2352ff1f59fb011c2014ce0c61cc14baf3e17",
   "lines": [
    {
     "source": "EXTRAVERT 0,4*19",
@@ -2256,7 +2256,7 @@
   "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
  },
  "purchase_spec": {
-  "price_version": "afa4a375fba17902c0a76d375d0d83ff770f8c4d1a6f5f0bf18d1f365550c846",
+  "price_version": "4aeaa8cfa1d585a41a243a3f95e2352ff1f59fb011c2014ce0c61cc14baf3e17",
   "lines": [
    {
     "source": "EXTRAVERT 0,4*19",
@@ -4021,8 +4021,8 @@
     "name": "b3d_reload_and_hash",
     "ok": true,
     "detail": {
-     "file": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\L4_v1.b3d",
-     "sha256": "675e30bd297434d01dbcd1dda15d6d242ec1e39f3ce608f9cd37af8f9fb9f310"
+     "file": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\L4_v6.b3d",
+     "sha256": "efcc08a76b76f71e2a0326071e64206742b461822b256bef7fd301e1aebec469"
     }
    },
    {
@@ -4128,10 +4128,10 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T11:09:02.951765+00:00",
+   "at": "2026-12-15T11:15:54.537002+00:00",
    "details": {
     "source": "ШН720х550х800-СП8-2Д-мойка",
-    "b3d_sha256": "675e30bd297434d01dbcd1dda15d6d242ec1e39f3ce608f9cd37af8f9fb9f310",
+    "b3d_sha256": "efcc08a76b76f71e2a0326071e64206742b461822b256bef7fd301e1aebec469",
     "pricing": "PriceMatch + bazis_procurement + order_calc"
    }
   },
@@ -4141,7 +4141,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T11:09:02.951765+00:00",
+   "at": "2026-12-15T11:15:54.537002+00:00",
    "details": {
     "status": "passed",
     "checks": [
@@ -4161,8 +4161,8 @@
    }
   }
  ],
- "spec_sha256": "789a6e4f842d2aff87a129b7de3e59678652b39192253fc19883aa3ebd01e0ff",
- "version_hash": "d85073b440986e374fa09411a7ad0379d63c329611579eca6eab80b74d12f8e7",
+ "spec_sha256": "95a66e2c0e099c377484d355160c4227af7a3e270f0204d7c08bfe592008d666",
+ "version_hash": "367e6d82f09b8e243e877630b346974d11d3ae36705afbbfd29d3c829b64bce1",
  "alternative_materials": {
   "status": "alternative_reference_not_confirmed",
   "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",

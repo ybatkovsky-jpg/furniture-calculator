@@ -1,0 +1,193 @@
+{
+ "status": "success",
+ "modules": {
+  "L1": {
+   "panels": 10,
+   "changed": 3,
+   "remainingOldMaterials": [],
+   "changes": [
+    {
+     "before": {
+      "name": "ШН Стенка",
+      "material": "ЛДВП 04мм\rLDVP/04",
+      "t": 4
+     },
+     "after": {
+      "material": "ЛДВП 03мм\rLDVP/03",
+      "t": 3
+     }
+    },
+    {
+     "before": {
+      "name": "ШН Дверь лв",
+      "material": "Фасад 19мм\rF/19",
+      "t": 19
+     },
+     "after": {
+      "material": "Фасад 18мм\rF/18",
+      "t": 18
+     }
+    },
+    {
+     "before": {
+      "name": "ШН Дверь пр",
+      "material": "Фасад 19мм\rF/19",
+      "t": 19
+     },
+     "after": {
+      "material": "Фасад 18мм\rF/18",
+      "t": 18
+     }
+    }
+   ]
+  },
+  "L2": {
+   "panels": 8,
+   "changed": 1,
+   "remainingOldMaterials": [],
+   "changes": [
+    {
+     "before": {
+      "name": "ШН Стенка",
+      "material": "ЛДВП 04мм\rLDVP/04",
+      "t": 4
+     },
+     "after": {
+      "material": "ЛДВП 03мм\rLDVP/03",
+      "t": 3
+     }
+    }
+   ]
+  },
+  "L3": {
+   "panels": 27,
+   "changed": 1,
+   "remainingOldMaterials": [],
+   "changes": [
+    {
+     "before": {
+      "name": "ШН Стенка",
+      "material": "ЛДВП 04мм\rLDVP/04",
+      "t": 4
+     },
+     "after": {
+      "material": "ЛДВП 03мм\rLDVP/03",
+      "t": 3
+     }
+    }
+   ]
+  },
+  "L4": {
+   "panels": 9,
+   "changed": 0,
+   "remainingOldMaterials": [],
+   "changes": []
+  },
+  "U1": {
+   "panels": 15,
+   "changed": 1,
+   "remainingOldMaterials": [],
+   "changes": [
+    {
+     "before": {
+      "name": "ШВ Стенка",
+      "material": "ЛДВП 04мм\rLDVP/04",
+      "t": 4
+     },
+     "after": {
+      "material": "ЛДВП 03мм\rLDVP/03",
+      "t": 3
+     }
+    }
+   ]
+  },
+  "U2": {
+   "panels": 14,
+   "changed": 1,
+   "remainingOldMaterials": [],
+   "changes": [
+    {
+     "before": {
+      "name": "ШВ Стенка",
+      "material": "ЛДВП 04мм\rLDVP/04",
+      "t": 4
+     },
+     "after": {
+      "material": "ЛДВП 03мм\rLDVP/03",
+      "t": 3
+     }
+    }
+   ]
+  },
+  "U3": {
+   "panels": 10,
+   "changed": 1,
+   "remainingOldMaterials": [],
+   "changes": [
+    {
+     "before": {
+      "name": "ШВ Стенка",
+      "material": "ЛДВП 04мм\rLDVP/04",
+      "t": 4
+     },
+     "after": {
+      "material": "ЛДВП 03мм\rLDVP/03",
+      "t": 3
+     }
+    }
+   ]
+  },
+  "T1": {
+   "panels": 14,
+   "changed": 1,
+   "remainingOldMaterials": [],
+   "changes": [
+    {
+     "before": {
+      "name": "ШП Стенка",
+      "material": "ЛДВП 04мм\rLDVP/04",
+      "t": 4
+     },
+     "after": {
+      "material": "ЛДВП 03мм\rLDVP/03",
+      "t": 3
+     }
+    }
+   ]
+  }
+ },
+ "copied": {
+  "L1": {
+   "file": "b3d/L1_v6.b3d",
+   "sha256": "8b40ddd46120d6cc9bb676300cca0094e967606ca7e7d478b6b8a99e76c2a3f4"
+  },
+  "L2": {
+   "file": "b3d/L2_v6.b3d",
+   "sha256": "64688413c63f49f9acbfc8af5f72cb612de1e8d96502f1661c9fcf8bc7ba0ec2"
+  },
+  "L3": {
+   "file": "b3d/L3_v6.b3d",
+   "sha256": "cc3245047b532c514433b2a90724953b475660bacc278f85ce38833c492491b5"
+  },
+  "L4": {
+   "file": "b3d/L4_v6.b3d",
+   "sha256": "efcc08a76b76f71e2a0326071e64206742b461822b256bef7fd301e1aebec469"
+  },
+  "U1": {
+   "file": "b3d/U1_v6.b3d",
+   "sha256": "d792c9c4653a087f7a4dc90effb6d61a598c43b6b070667b78da8b1921fb65fd"
+  },
+  "U2": {
+   "file": "b3d/U2_v6.b3d",
+   "sha256": "1a3b5bb6019c50391b39bc9ecca9b3f3893b1868334cfc5cc85e895763ab4f40"
+  },
+  "U3": {
+   "file": "b3d/U3_v6.b3d",
+   "sha256": "7289ea16f409d8e20d11ddb0aa2750e5d355462ac535b96bb039005e82788774"
+  },
+  "T1": {
+   "file": "b3d/T1_v6.b3d",
+   "sha256": "251cd3f5321e618333ee4d77b1e5202781e31181aae913728b3937799ac34018"
+  }
+ }
+}

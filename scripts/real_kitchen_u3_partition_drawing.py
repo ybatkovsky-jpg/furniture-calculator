@@ -183,9 +183,9 @@ def collect() -> dict[str, Any]:
         "source": {
             "raw": str(RAW.relative_to(ROOT)),
             "raw_sha256": hashlib.sha256(RAW.read_bytes()).hexdigest(),
-            "b3d": "b3d/U3_v4.b3d",
+            "b3d": "b3d/U3_v6.b3d",
             "b3d_sha256": hashlib.sha256(
-                (LIBRARY / "b3d" / "U3_v4.b3d").read_bytes()
+                (LIBRARY / "b3d" / "U3_v6.b3d").read_bytes()
             ).hexdigest(),
         },
         "signature_fields": {
@@ -370,7 +370,7 @@ def draw(data: dict[str, Any]) -> None:
     )
     fig.text(
         0.04, 0.002,
-        "Чертёж подготовлен автоматически по B3D U3_v4; "
+        "Чертёж подготовлен автоматически по B3D U3_v6; "
         "фактическая приёмка и подпись технолога не выполнены.",
         fontsize=7, color="#555",
     )

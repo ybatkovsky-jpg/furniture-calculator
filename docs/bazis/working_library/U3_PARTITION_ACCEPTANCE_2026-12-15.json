@@ -1,7 +1,7 @@
 {
  "project": "REAL-KITCHEN-02",
  "module": "U3",
- "generated_at": "2026-12-15T11:11:08.600779+00:00",
+ "generated_at": "2026-12-15T11:15:58.374570+00:00",
  "status": "pending_technologist_acceptance",
  "production_verified": false,
  "partition": {
@@ -477,9 +477,9 @@
  },
  "source": {
   "raw": "docs\\bazis\\working_library\\raw\\final_all_modules.json",
-  "raw_sha256": "222295035f083faa82ee5c398851d816c1272a4ed28e462c5b10d530b4693a8e",
-  "b3d": "b3d/U3_v4.b3d",
-  "b3d_sha256": "21557c95ceaad3b4e41bf94eca6795ab33264c8a81359735ec927c069a0a0f8a"
+  "raw_sha256": "0219106a82bcc27ec4c660e5ac13949f7f96cdd1879678a63479415123d955ce",
+  "b3d": "b3d/U3_v6.b3d",
+  "b3d_sha256": "7289ea16f409d8e20d11ddb0aa2750e5d355462ac535b96bb039005e82788774"
  },
  "signature_fields": {
   "technologist": null,

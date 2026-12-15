@@ -26,8 +26,8 @@
    ]
   }
  },
- "b3d_file": "b3d/U1_v1.b3d",
- "b3d_sha256": "af9eb448d190faaee0a11760b3021ba9dd90963d67b2ffb3a54b3bf573a59fba",
+ "b3d_file": "b3d/U1_v6.b3d",
+ "b3d_sha256": "d792c9c4653a087f7a4dc90effb6d61a598c43b6b070667b78da8b1921fb65fd",
  "source_construction": {
   "name": "ШВ720х300х700-СП8-2Д-1П",
   "operation": "resize глубины +50 мм (300→350); удалены две распашные створки и полка ЛДСП; добавлена витринная дверь 18 мм с профилем 108 и 3 стеклянные полки 5 мм"
@@ -36,7 +36,7 @@
   "Дверь собрана из библиотечного фрагмента Фасад 18мм, 1ДВ-ФН, профиль: рама 18 мм + стекло 4 мм + профиль 108. В PRO100 U1 — стекло 5 мм и алюминиевая рамка 18 мм.",
   "Внешняя панель витринной двери 691×711 мм; целевой контур PRO100 694×714 мм — разница 3 мм по периметру фрагмента.",
   "В библиотечной базе сохранён профиль-ручка KB93; в PRO100 использован профиль GOLA. Это вариант библиотечной сборки.",
-  "Задняя стенка ЛДВП 4 мм вместо ХДФ 3 мм; правая пара петель удалена вместе с правой створкой."
+  "Задняя стенка приведена к ХДФ 3 мм (ЛДВП 3 мм); правая пара петель удалена вместе с правой створкой."
  ],
  "elements": {
   "panels": [
@@ -774,10 +774,10 @@
    },
    {
     "name": "ШВ Стенка",
-    "material": "ЛДВП 04мм\rLDVP/04",
+    "material": "ЛДВП 03мм\rLDVP/03",
     "width_mm": 681.9999999999999,
     "height_mm": 702,
-    "thickness_mm": 4,
+    "thickness_mm": 3,
     "holes": []
    },
    {
@@ -1284,7 +1284,7 @@
   }
  },
  "procurement": {
-  "price_version": "417bbb4d5b81f38f66be2edb4d49c4cef77174f5577e0f53fa5a81273450067c",
+  "price_version": "024a6eded7ed636cf6d59113c4a64140a0638f3e948f193ff0b9e785ad368c50",
   "lines": [
    {
     "source": "EXTRAVERT 0,4*19",
@@ -1978,7 +1978,7 @@
      2800,
      2070
     ],
-    "nesting_key": "bazis:305:4.0",
+    "nesting_key": "bazis:305:3.0",
     "characteristic_status": "verified",
     "thickness_assumed_mm": null,
     "cost_class": "confirmed"
@@ -2159,7 +2159,7 @@
     ]
    },
    {
-    "key": "bazis:305:4.0",
+    "key": "bazis:305:3.0",
     "source": "ХДФ",
     "price_item_id": 305,
     "sheets": 1,
@@ -2229,7 +2229,7 @@
   "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
  },
  "purchase_spec": {
-  "price_version": "417bbb4d5b81f38f66be2edb4d49c4cef77174f5577e0f53fa5a81273450067c",
+  "price_version": "024a6eded7ed636cf6d59113c4a64140a0638f3e948f193ff0b9e785ad368c50",
   "lines": [
    {
     "source": "EXTRAVERT 0,4*19",
@@ -2923,7 +2923,7 @@
      2800,
      2070
     ],
-    "nesting_key": "bazis:305:4.0",
+    "nesting_key": "bazis:305:3.0",
     "characteristic_status": "verified",
     "thickness_assumed_mm": null,
     "cost_class": "confirmed"
@@ -3104,7 +3104,7 @@
     ]
    },
    {
-    "key": "bazis:305:4.0",
+    "key": "bazis:305:3.0",
     "source": "ХДФ",
     "price_item_id": 305,
     "sheets": 1,
@@ -3604,7 +3604,7 @@
   },
   {
    "kind": "panel",
-   "source": "ЛДВП 04мм\rLDVP/04",
+   "source": "ЛДВП 03мм\rLDVP/03",
    "role": "hdf",
    "source_ref": "U1.4",
    "assignment": "price_match",
@@ -3613,12 +3613,12 @@
    "name": "ХДФ",
    "thickness_mm": 3.0,
    "unit": "лист",
-   "spec_basis": "alternative_substitution",
-   "design_material": "ЛДВП 04мм\rLDVP/04",
+   "spec_basis": "price_match",
+   "design_material": "ЛДВП 03мм\rLDVP/03",
    "constructive_material": "ХДФ",
-   "design_thickness_mm": 4.0,
+   "design_thickness_mm": 3.0,
    "price_thickness_mm": 3.0,
-   "match_note": "ЛДВП 4 мм библиотеки → ХДФ 3 мм прайса; разница толщины 1 мм фиксируется",
+   "match_note": "ЛДВП 3 мм библиотеки → ХДФ 3 мм прайса; толщина совпадает",
    "match_source": "price_matches"
   },
   {
@@ -3847,8 +3847,8 @@
     "name": "b3d_reload_and_hash",
     "ok": true,
     "detail": {
-     "file": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\U1_v1.b3d",
-     "sha256": "af9eb448d190faaee0a11760b3021ba9dd90963d67b2ffb3a54b3bf573a59fba"
+     "file": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\U1_v6.b3d",
+     "sha256": "d792c9c4653a087f7a4dc90effb6d61a598c43b6b070667b78da8b1921fb65fd"
     }
    },
    {
@@ -4007,10 +4007,10 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T11:09:02.951765+00:00",
+   "at": "2026-12-15T11:15:54.537002+00:00",
    "details": {
     "source": "ШВ720х300х700-СП8-2Д-1П",
-    "b3d_sha256": "af9eb448d190faaee0a11760b3021ba9dd90963d67b2ffb3a54b3bf573a59fba",
+    "b3d_sha256": "d792c9c4653a087f7a4dc90effb6d61a598c43b6b070667b78da8b1921fb65fd",
     "pricing": "PriceMatch + bazis_procurement + order_calc"
    }
   },
@@ -4020,7 +4020,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T11:09:02.951765+00:00",
+   "at": "2026-12-15T11:15:54.537002+00:00",
    "details": {
     "status": "passed",
     "checks": [
@@ -4043,8 +4043,8 @@
    }
   }
  ],
- "spec_sha256": "31974926a9448162f17ca482f905cdbd6d832754d1d96731917e8c33f159ecf3",
- "version_hash": "135d3c0befdc988e2dffc93c23f57b0f5e78158af69c4d311f0dc4c94d83b77e",
+ "spec_sha256": "5add973ead4f817a7f2b61cdc90b13f56a577f12bd1e0229e85a97875b811ae4",
+ "version_hash": "b0ac98eb00cbf72a8881aa434b8e9699d90003a01d3b0719892202b605c9542f",
  "alternative_materials": {
   "status": "alternative_reference_not_confirmed",
   "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",

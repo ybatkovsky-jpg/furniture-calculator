@@ -38,6 +38,10 @@
    "sha256": "dff2d96933566c3ef218c01da7f9cf6a797fd120c13ae07533554230c059e495"
   },
   {
+   "file": "docs\\bazis\\working_library\\b3d\\L3_v2.b3d",
+   "sha256": "69e889fb84e141cd5d29e6e95e345aa4b07807326b09ef57db541d92a5ef1964"
+  },
+  {
    "file": "docs\\bazis\\working_library\\b3d\\L4_v1.b3d",
    "sha256": "675e30bd297434d01dbcd1dda15d6d242ec1e39f3ce608f9cd37af8f9fb9f310"
   },
@@ -56,11 +60,15 @@
   {
    "file": "docs\\bazis\\working_library\\b3d\\U3_v1.b3d",
    "sha256": "a81fb18d13eb723a0b40eb009724746daa0d2441f675f1a5169dc0010c6f0957"
+  },
+  {
+   "file": "docs\\bazis\\working_library\\b3d\\U3_v2.b3d",
+   "sha256": "d1fb75c8479cb7a83df49a0eaea246e1d05cb39c34a2a36d59cf70f61b920d9f"
   }
  ],
  "findings": [],
  "clean": true,
  "method": "печатные строки CP1251, проверка имён/путей/email/телефонов в опубликованных B3D под docs/bazis",
  "note": "История Git не переписывалась. Служебные библиотечные строки материалов не являются ПДн.",
- "at": "2026-12-15T06:34:03.151110+00:00"
+ "at": "2026-12-15T08:48:18.044141+00:00"
 }

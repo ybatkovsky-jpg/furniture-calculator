@@ -236,18 +236,222 @@ TIER_HINGE = {
 }
 
 
+TIER_BODY_ITEM = {
+    "base": (302, "LAMARTY однотон 16 мм; формат 2800×2070"),
+    "standard": (303, ("LAMARTY текстуры 16 мм; формат 2800×2070, "
+                      "рисунок не поворачивать")),
+    "comfort": (1, "EGGER ЛДСП 16 мм; формат 2750×1830"),
+}
+
+# Фасад 19 мм в библиотечной конструкции не перестроен в 18 мм: для него
+# оставляем совместимую по принятому проекту плёнку EVOGLOSS 18 мм.
+# Фасады 18 мм различаются по ступеням; фасады 16 мм остаются EVOGLOSS 16 мм.
+TIER_FACADE_ITEM = {
+    "base": {"F/19": 306, "F/18": 306, "F/16": 307},
+    "standard": {"F/19": 306, "F/18": 346, "F/16": 307},
+    "comfort": {"F/19": 306, "F/18": 344, "F/16": 307},
+}
+
+TIER_EDGE_ITEM = {
+    "base": (12, "EXTRAVERT 0,4×19"),
+    "standard": (8, "EGGER 0,4×19"),
+    "comfort": (8, "EGGER 0,4×19"),
+}
+
+# ── Альтернативные материалы: НЕ подтверждённый коммерческий прайс ─────────
+# Это закрытие девяти библиотечных источников доказательствами из архива и
+# справочника БАЗИС. В подтверждённую закупку не попадают; используются только
+# в отдельном альтернативном расчёте с явной пометкой источника.
+LIBRARY_ALTERNATIVE_MATERIALS: tuple[dict[str, Any], ...] = (
+    {
+        "source_name": "Фиксатор задней стенки\rFZS",
+        "id": 91001, "article": "ALT-FZS",
+        "name": "Фиксатор задней стенки — справочная цена БАЗИС",
+        "unit": "шт", "unit_price": 3.1,
+        "evidence": "2023MKG.xlsx, лист Sheet1, строка 4108: FZS 3.1",
+        "basis": "bazis_material_reference", "confirmed": False,
+    },
+    {
+        "source_name": "Шуруп 4х25\rS-4x25",
+        "id": 91002, "article": "ALT-S-4x25",
+        "name": "Шуруп 4х25 — справочная цена БАЗИС",
+        "unit": "шт", "unit_price": 0.2,
+        "evidence": "2023MKG.xlsx, лист Sheet1, строка 2180: S-4x25 0.2",
+        "basis": "bazis_material_reference", "confirmed": False,
+    },
+    {
+        "source_name": "Гвоздь 2х20\rGv-2x20",
+        "id": 91003, "article": "ALT-Gv-2x20",
+        "name": "Гвоздь 2х20 — справочная цена БАЗИС",
+        "unit": "шт", "unit_price": 0.001,
+        "evidence": "2023MKG.xlsx, лист Sheet1, строка 2159: Gv-2x20 0.001",
+        "basis": "bazis_material_reference", "confirmed": False,
+    },
+    {
+        "source_name": "Полкодержатель ЛДСП\rPL-D5x9",
+        "id": 91004, "article": "ALT-PL-D5x9",
+        "name": "Полкодержатель ЛДСП — справочная цена БАЗИС",
+        "unit": "шт", "unit_price": 0.36,
+        "evidence": "2023MKG.xlsx, лист Sheet1, строка 2175: PL-D5x9 0.36",
+        "basis": "bazis_material_reference", "confirmed": False,
+    },
+    {
+        "source_name": "Полкодержатель стекло\rPG-D5x9",
+        "id": 91005, "article": "ALT-PG-D5x9",
+        "name": "Полкодержатель стекло — справочная цена БАЗИС",
+        "unit": "шт", "unit_price": 3.0,
+        "evidence": "2023MKG.xlsx, лист Sheet1, строка 2178: PG-D5x9 3.0",
+        "basis": "bazis_material_reference", "confirmed": False,
+    },
+    {
+        "source_name": "Демпфер силиконовый\rDS",
+        "id": 91006, "article": "ALT-DS",
+        "name": "Демпфер силиконовый — справочная цена БАЗИС",
+        "unit": "шт", "unit_price": 1.0,
+        "evidence": "2023MKG.xlsx, лист Sheet1, строка 4102: DS 1.0",
+        "basis": "bazis_material_reference", "confirmed": False,
+    },
+    {
+        "source_name": "MODUS профиль-ручка KB93 врезной, без подсветки\rKB93",
+        "id": 91007, "article": "ALT-KB93",
+        "name": "GOLA профиль горизонтальный 3 м (C,L) — пересчёт на метр",
+        "unit": "м", "unit_price": 3550.0 / 3.0,
+        "evidence": (
+            "архивная смета 29.06, строка 299: GOLA горизонтальный 3 м — 3550; "
+            "действующий прайс CAT-00478 — 3550/шт; пересчёт 3550/3"
+        ),
+        "basis": "archive_and_current_price_conversion", "confirmed": False,
+        "conversion": "3 м = 1 шт",
+    },
+    {
+        "source_name": "Профиль 108 стеклодержатель\rPPG108G",
+        "id": 91008, "article": "ALT-PPG108G",
+        "name": "Фасадный рамочный профиль Ф 1-17 (RF 08), 3 м — на метр",
+        "unit": "м", "unit_price": 1500.0 / 3.0,
+        "evidence": (
+            "архивная смета «Расчет кухни с корректировками 29.06», строка 308: "
+            "Фасадный рамочный профиль Ф 1-17 (RF 08), 3 м — 1500"
+        ),
+        "basis": "archive_estimate_conversion", "confirmed": False,
+        "conversion": "3 м = 1 шт",
+    },
+    {
+        "source_name": "Уголок\rUCZMF",
+        "id": 91009, "article": "ALT-UCZMF",
+        "name": "Комплект уголков для цоколя — на один уголок",
+        "unit": "шт", "unit_price": 250.0 / 4.0,
+        "evidence": (
+            "архивная смета 29.06, строка 302: комплект уголков для цоколя — 250; "
+            "L4 содержит 4 уголка; принято 250/4"
+        ),
+        "basis": "archive_estimate_conversion", "confirmed": False,
+        "conversion": "4 уголка = 1 комплект",
+    },
+)
+
+
+def library_alternative_materials() -> list[dict]:
+    return [dict(row) for row in LIBRARY_ALTERNATIVE_MATERIALS]
+
+
+def library_alternative_price_items() -> list[dict]:
+    """Синтетические позиции только для альтернативного расчёта."""
+    items = []
+    for row in LIBRARY_ALTERNATIVE_MATERIALS:
+        items.append({
+            "id": row["id"], "internal_id": row["article"],
+            "sku": row["article"], "manufacturer_sku": None,
+            "supplier_sku": None, "article": row["article"],
+            "name": row["name"], "category": "Альтернатива",
+            "brand": "архив/справочник БАЗИС",
+            "unit_price": row["unit_price"], "price_unit": row["unit"],
+            "purchase_unit": None, "calculation_unit": None,
+            "unit_conversion": None, "thickness_mm": None,
+            "sheet_width_mm": None, "sheet_height_mm": None,
+            "grain_direction": "нет",
+            "metadata_json": {
+                "alternative": True, "basis": row["basis"],
+                "evidence": row["evidence"], "confirmed": False,
+            },
+            "price_source": row["evidence"], "price_date": None,
+            "updated_at": None, "confirmation_status": "alternative",
+            "is_active": 1, "requires_manual_price": 0,
+        })
+    return items
+
+
+def library_alternative_matches() -> list[dict]:
+    """Соответствия для альтернативного расчёта.
+
+    ``grade=confirmed`` нужен механизму провижининга, но ``confirmed_by``
+    явно начинается с ``alternative_evidence:``; эти строки никогда не
+    попадают в подтверждённый сценарий.
+    """
+    return [
+        {
+            "source_name": row["source_name"], "source_category": "hardware",
+            "source_unit": row["unit"], "price_item_id": row["id"],
+            "grade": "confirmed",
+            "confirmed_by": "alternative_evidence:REAL-KITCHEN-02",
+            "note": row["evidence"], "spec_basis": "alternative_material",
+            "match_kind": "alternative",
+        }
+        for row in LIBRARY_ALTERNATIVE_MATERIALS
+    ]
+
+
+def library_catalog_with_alternatives(
+    catalog: dict[str, list[dict]],
+) -> dict[str, list[dict]]:
+    result = {key: list(value) for key, value in (catalog or {}).items()}
+    result["alternative"] = library_alternative_price_items()
+    return result
+
+
 def library_price_matches(tier_key: str = "base") -> list[dict]:
     """Подтверждённые PriceMatch для библиотечных источников."""
     matches = []
+    tier_key = tier_key if tier_key in TIER_HINGE else "base"
     hinge_id, _hinge_name, hinge_note = TIER_HINGE.get(
         tier_key, TIER_HINGE["base"]
     )
+    body_id, body_note = TIER_BODY_ITEM[tier_key]
+    edge_id, edge_note = TIER_EDGE_ITEM[tier_key]
     for original in MATERIAL_MATCHES:
         row = dict(original)
         if row["source_name"] == "Петля накладная\rPS0":
             row.update({
                 "price_item_id": hinge_id,
                 "note": hinge_note,
+            })
+        elif row["source_category"] == "ldsp" and row["source_name"] in {
+            "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+            "ЛДСП 16мм\rLDSP/16",
+        }:
+            row.update({
+                "price_item_id": body_id,
+                "note": f"комплектация {tier_key}: {body_note}",
+                "spec_basis": "tier_material",
+            })
+        elif row["source_category"] == "facades":
+            facade_code = "F/16" if "16" in row["source_name"] else (
+                "F/19" if "19" in row["source_name"] else "F/18"
+            )
+            facade_id = TIER_FACADE_ITEM[tier_key][facade_code]
+            row.update({
+                "price_item_id": facade_id,
+                "note": (
+                    f"комплектация {tier_key}: {facade_code} → "
+                    f"позиция {facade_id}; толщина 18/16 мм проверяется отдельно"
+                ),
+                "spec_basis": "tier_material",
+            })
+        elif row["source_category"] == "edge":
+            row.update({
+                "price_item_id": edge_id,
+                "note": f"комплектация {tier_key}: {edge_note}; "
+                        f"геометрия 0,4×19 совпадает",
+                "spec_basis": "tier_material",
             })
         matches.append({
             **row, "grade": "confirmed",
@@ -257,7 +461,7 @@ def library_price_matches(tier_key: str = "base") -> list[dict]:
                 if "замена" in row["note"]
                 or "→ EVOGLOSS 18" in row["note"]
                 or "разница толщины" in row["note"]
-                else "price_match"
+                else row.get("spec_basis", "price_match")
             ),
         })
     return matches
@@ -440,6 +644,7 @@ def combined_library_spec(
     *,
     tier_key: str = "base",
     job_id: str = "working-library-order",
+    matches: list[dict] | None = None,
 ) -> dict:
     """Единая спецификация заказа из всех модулей: общий раскрой и счёт."""
     products = []
@@ -456,14 +661,21 @@ def combined_library_spec(
         products=products,
         warnings=[],
     )
-    return evaluate_library_spec(
+    result = evaluate_library_spec(
         combined,
         catalog=catalog,
         policy=policy,
         tier_key=tier_key,
-        matches=library_price_matches(tier_key),
+        matches=(
+            matches if matches is not None else library_price_matches(tier_key)
+        ),
         job_id=job_id,
     )
+    result["specification"] = {
+        "project": deepcopy(combined.project),
+        "products": deepcopy(combined.products),
+    }
+    return result
 
 
 def canonical_json(payload: dict) -> str:
@@ -516,6 +728,7 @@ def record_approval(
     evidence: str,
     b3d_sha256: str,
     spec_sha256: str | None = None,
+    version_hash: str | None = None,
 ) -> dict:
     """Записать подтверждение только для авторизованной роли и версии."""
     if role not in {"manager", "technologist"}:
@@ -539,6 +752,8 @@ def record_approval(
         raise ValueError("B3D не совпадает с принятой версией")
     if spec_sha256 and str(record.get("spec_sha256") or "") != spec_sha256:
         raise ValueError("спецификация не совпадает с принятой версией")
+    if version_hash and str(record.get("version_hash") or "") != version_hash:
+        raise ValueError("хеш версии не совпадает с ожидаемым")
     if record.get("blocking_remarks"):
         raise ValueError("есть блокирующие технологические замечания")
     approvals = record.setdefault("approvals", {})
@@ -584,6 +799,10 @@ __all__ = [
     "combined_library_spec",
     "evaluate_library_spec",
     "hash_sha256",
+    "library_alternative_matches",
+    "library_alternative_materials",
+    "library_alternative_price_items",
+    "library_catalog_with_alternatives",
     "library_price_matches",
     "library_tree_to_spec",
     "library_unpriced_sources",

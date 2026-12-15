@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
 from app.domain.nesting import SAW_KERF_MM
 from app.services.bazis_real_kitchen_materials import load_project_catalog
 from app.services.bazis_working_library import (
+    library_alternative_materials,
     library_price_matches,
     library_unpriced_sources,
 )
@@ -73,6 +74,35 @@ def main() -> int:
             "source": source,
             "reason": "no_confirmed_commercial_article",
         })
+    tier_materials = {}
+    for tier_key in ("base", "standard", "comfort"):
+        materials = []
+        for match in library_price_matches(tier_key):
+            price_id = int(match["price_item_id"])
+            row = by_id.get(price_id)
+            if row is None:
+                materials.append({
+                    "tier": tier_key, "source": match["source_name"],
+                    "price_item_id": price_id, "found": False,
+                })
+                continue
+            if row.get("category") not in {
+                "ЛДСП", "МДФ плиты", "ХДФ", "Стекло", "Фасады",
+            }:
+                continue
+            materials.append({
+                "tier": tier_key, "source": match["source_name"],
+                "price_item_id": price_id, "name": row.get("name"),
+                "category": row.get("category"),
+                "price_unit": row.get("price_unit"),
+                "unit_price": row.get("unit_price"),
+                "thickness_mm": row.get("thickness_mm"),
+                "sheet_width_mm": row.get("sheet_width_mm"),
+                "sheet_height_mm": row.get("sheet_height_mm"),
+                "grain_direction": row.get("grain_direction"),
+            })
+        tier_materials[tier_key] = materials
+    alternative = library_alternative_materials()
     panel_prices = [
         row for row in audited
         if row.get("category") in {"ЛДСП", "МДФ плиты", "ХДФ", "Стекло"}
@@ -96,6 +126,17 @@ def main() -> int:
         "saw_kerf_mm": SAW_KERF_MM,
         "percent_sheet_reserves_used": False,
         "percent_edge_reserves_used": False,
+        "alternative_sources_documented": (
+            len(alternative) == len(library_unpriced_sources())
+            and all(row.get("evidence") and row.get("unit_price") is not None
+                    and row.get("confirmed") is False for row in alternative)
+        ),
+        "tier_material_sets_differ": len({
+            frozenset(
+                item["price_item_id"] for item in tier_materials[tier]
+            )
+            for tier in tier_materials
+        }) == 3,
         "note": (
             "Раскрой считает листы по фактическим деталям с учётом "
             f"пропила {SAW_KERF_MM} мм; процентные запасы листов не "
@@ -108,6 +149,8 @@ def main() -> int:
         "price_source": "действующая БД прайса ПРО Мебель (read-only)",
         "matches": audited,
         "missing_commercial_articles": missing,
+        "tier_materials": tier_materials,
+        "alternative_materials": alternative,
         "checks": checks,
         "data_quality_notes": [
             ("Позиции прайса имеют confirmation_status=legacy и пустую "

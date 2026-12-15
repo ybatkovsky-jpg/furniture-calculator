@@ -429,12 +429,15 @@ def build_procurement(
                         sw, sh = (_decimal(item.get(k)) for k in ('sheet_width_mm', 'sheet_height_mm'))
                         if (sw is None or sh is None or any(v != v.to_integral_value() for v in (sw, sh))):
                             issue(source, 'sheet_format_missing', [ref])
-                        elif _norm(item.get('grain_direction')) not in ('нет', 'none', 'без текстуры'):
+                        elif _norm(item.get('grain_direction')) not in (
+                            'нет', 'none', 'без текстуры', 'вдоль', 'поперёк',
+                            'поперек', 'вертикально', 'горизонтально',
+                        ):
                             issue(source, 'grain_convention_unverified', [ref])
                         else:
                             assumptions.append(assumption_row)
                             groups[
-                                (item['id'], _decimal(item.get('thickness_mm')) or t)
+                                (item['id'], t)
                             ].append((item, source, ref, w, h, int(q), t))
                 elif _unit(item['price_unit']) == 'м²':
                     line(item, source, w * h * q / Decimal(1_000_000), [ref],
@@ -447,11 +450,14 @@ def build_procurement(
                     sw, sh = (_decimal(item.get(k)) for k in ('sheet_width_mm', 'sheet_height_mm'))
                     if (sw is None or sh is None or any(v != v.to_integral_value() for v in (sw, sh))):
                         issue(source, 'sheet_format_missing', [ref])
-                    elif _norm(item.get('grain_direction')) not in ('нет', 'none', 'без текстуры'):
+                    elif _norm(item.get('grain_direction')) not in (
+                        'нет', 'none', 'без текстуры', 'вдоль', 'поперёк',
+                        'поперек', 'вертикально', 'горизонтально',
+                    ):
                         issue(source, 'grain_convention_unverified', [ref])
                     else:
                             groups[
-                                (item['id'], _decimal(item.get('thickness_mm')) or t)
+                                (item['id'], t)
                             ].append((item, source, ref, w, h, int(q), t))
             edges = panel.get('edges')
             if edges is None and not panel.get('price_unmapped'):
@@ -573,23 +579,42 @@ def build_procurement(
                 continue
 
     nesting_rows = []
-    for (item_id, effective_thickness), rows in groups.items():
+    for (item_id, design_thickness), rows in groups.items():
         item = rows[0][0]
         source = rows[0][1]
         refs = [row[2] for row in rows]
         if nest is None:
             from app.domain.nesting import nest_parts_guillotine
             nest = nest_parts_guillotine
-        # Один закупочный артикул и одна фактическая толщина — один раскрой.
-        # Исходные имена CAD (декор/вариант фасада) могут различаться, но
-        # покупается один и тот же лист; совместный раскрой заказа не должен
-        # разрезать его на независимые группы.
-        key = f'bazis:{item_id}:{effective_thickness}'
+        # Один артикул и одна конструктивная толщина — один раскрой.
+        # Разные толщины CAD не объединяем даже при одном коммерческом
+        # артикуле: иначе лист 18 мм «поглощает» деталь 19 мм без
+        # перестройки конструкции.
+        key = f'bazis:{item_id}:{design_thickness}'
+        grain = _norm(item.get('grain_direction'))
+        grain_direction = (
+            None if grain in ('нет', 'none', 'без текстуры') else grain
+        )
         parts = [SimpleNamespace(material=key, name=f'{ref}:{i}', width_mm=int(w.to_integral_value(rounding=ROUND_CEILING)),
                                   height_mm=int(h.to_integral_value(rounding=ROUND_CEILING)), quantity=q,
-                                  grain_direction=None)
+                                  grain_direction=grain_direction)
                  for i, (_, _source, ref, w, h, q, _t) in enumerate(rows)]
-        result = nest(parts, sheet_sizes={key: (int(item['sheet_width_mm']), int(item['sheet_height_mm']))})
+        sheet = (int(item['sheet_width_mm']), int(item['sheet_height_mm']))
+        if grain_direction is not None:
+            # Направление рисунка задано относительно CAD-контура. Раскрой
+            # строим в осях, где ось рисунка — длинная сторона листа; физический
+            # лист при этом просто развёрнут на 90°, цена и площадь не меняются.
+            sheet = (sheet[1], sheet[0])
+            assumptions.append({
+                'source': source, 'ref': refs[0],
+                'characteristic': 'grain_axis', 'assumed_value': grain_direction,
+                'basis': 'ось рисунка CAD принята вдоль длинной стороны листа; '
+                         'лист в раскрое развёрнут на 90°',
+                'price_item_id': item.get('id'),
+                'reason': 'grain_axis_from_cad_contour',
+                'category': 'assumption',
+            })
+        result = nest(parts, sheet_sizes={key: sheet})
         placed = sum(len(layout.parts) for layout in result.layouts)
         if result.unplaced or placed != sum(p.quantity for p in parts) or result.sheets_count <= 0:
             issue(source, 'sheet_nesting_incomplete', refs)

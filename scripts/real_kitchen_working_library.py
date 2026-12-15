@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -13,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from app.services.bazis_library_visual import render_order_svg
 from app.services.bazis_real_kitchen_materials import load_project_catalog
 from app.services.bazis_working_library import (
     LIBRARY_DIR,
@@ -20,6 +22,9 @@ from app.services.bazis_working_library import (
     combined_library_spec,
     evaluate_library_spec,
     hash_sha256,
+    library_alternative_matches,
+    library_alternative_materials,
+    library_catalog_with_alternatives,
     library_price_matches,
     library_tree_to_spec,
     load_library,
@@ -86,7 +91,8 @@ TARGETS = {
             ("Повторён принятый рецепт U1: библиотечный корпус + витринная "
             "дверь Фасад 18мм, 1ДВ-ФН, профиль + три стеклянные полки 5 мм."),
             ("Панель двери 891×711 мм; профиль-ручка KB93 сохранён как в "
-            "библиотечной базе; сверловка в B3D не выгружена."),
+             "библиотечной базе. Сверловка читается из соединений БАЗИС "
+             "(TFastener.Holes), а не из Panel.Holes."),
         ],
     },
     "U3": {
@@ -100,10 +106,10 @@ TARGETS = {
             "Дверь лв, накладная -3-3",
         },
         "deviations": [
-            ("Третья створка добавлена панелью из библиотечного фрагмента; "
-            "в корпусе осталась библиотечная пара петель (4 чашки) — "
-            "для трёх створок требуется подтверждение/добавление петель "
-            "и монтажных планок."),
+            ("Третья створка добавлена панелью из библиотечного фрагмента. "
+             "Добавлена вторая группа из двух накладных петель: 3 створки × "
+             "2 петли = 6 комплектов; 6 чашек подтверждены количеством "
+             "листьев петель и сверловкой дверей."),
         ],
     },
     "L2": {
@@ -126,15 +132,18 @@ TARGETS = {
         "dimensions": {"width": 600, "height": 820, "depth": 560},
         "source": {
             "name": "ШН720х550х600-СП8-Ящики-4ящ",
-            "operation": "снята столешница; библиотечные 4 ящика и фасады "
-            "сохранены без растягивания заводских коробов",
+            "operation": "снята столешница; корпус удлинён с 550 до 560 мм "
+            "переносом передней части и фасадов; библиотечные 4 ящика "
+            "сохранены без растягивания коробов",
         },
         "deviations": [
-            ("Глубина корпуса библиотеки 550 мм при цели 560 мм: заводские "
-            "ящичные короба не растягивались; нужна технологическая "
-            "вставка/пересборка задней стенки."),
+            ("Глубина корпуса исправлена до 560 мм: боковины и дно "
+             "удлинены, передние планки, цоколь и группа «Мультисекция 4х180» "
+             "перенесены на 10 мм. Заводские короба KB/120 не растягивались."),
             ("Библиотечные короба KB/120 — factory-аналог; в PRO100 "
-            "первично 4 короба Tandem 526 мм. Количество 4 подтверждено."),
+             "первично 4 короба Tandem 526 мм. Количество 4 подтверждено; "
+             "совместимость коммерческой системы с коробами KB/120 "
+             "остаётся отдельным технологическим согласованием."),
         ],
     },
     "L4": {
@@ -171,6 +180,17 @@ TARGETS = {
 
 def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _stable_snapshot_config(config: dict) -> dict:
+    """Убрать метку времени Estimate, чтобы хеш снимка был воспроизводимым."""
+    payload = json.loads(json.dumps(config, ensure_ascii=False, default=str))
+    estimate = payload.get("estimate")
+    if isinstance(estimate, str):
+        payload["estimate"] = re.sub(
+            r", created_at='[^']*'", "", estimate,
+        )
+    return payload
 
 
 def _bounds(panels: list[dict]) -> dict:
@@ -354,7 +374,50 @@ def _record(
         for panel in tree.get("panels") or []
         if isinstance(panel.get("holes"), list)
     )
-    drilling_ok = holes_present and total_holes > 0
+    panels = tree.get("panels") or []
+    total_cuts = sum(len(panel.get("cuts") or []) for panel in panels)
+    groove_panels = [
+        panel.get("name") for panel in panels
+        if any(
+            (cut.get("sign") or cut.get("name") or "").startswith("П4х8х16")
+            for cut in (panel.get("cuts") or [])
+        )
+    ]
+    has_back = int(features.get("backs") or 0) > 0
+    rear_wall_grooves_ok = (
+        (has_back and bool(groove_panels))
+        or (not has_back and total_cuts == 0)
+    )
+    unassigned_non_glass = sum(
+        int(panel.get("unassigned_holes") or 0)
+        for panel in panels
+        if "Gls/" not in str(panel.get("material") or "")
+    )
+    fasteners_total = sum(
+        int(panel.get("connected_fasteners") or 0) for panel in panels
+    )
+    connections_ok = (
+        fasteners_total > 0
+        and total_holes > 0
+        and unassigned_non_glass == 0
+    )
+    drilling_ok = (
+        holes_present and total_holes > 0 and unassigned_non_glass == 0
+    )
+    butts = [
+        butt
+        for panel in panels
+        for butt in (panel.get("butts") or [])
+    ]
+    edge_ok = bool(butts) and all(
+        abs(float(butt.get("overhang") or 0)) < 1e-6
+        and abs(float(butt.get("allowance") or 0)) < 1e-6
+        for butt in butts
+    )
+    cnc_ok = all(
+        panel.get("use_in_cnc") is True for panel in panels
+        if panel.get("use_in_cnc") is not None
+    )
     software_checks = [
         {
             "name": "dimensions",
@@ -380,15 +443,67 @@ def _record(
                     if panel.get("holes")
                 ),
                 "total_holes": total_holes,
-                "note": "B3D API Holes проверен; у библиотечных панелей "
-                        "отверстий нет — сверловка не выгружена/не выполнена",
+                "unassigned_holes_non_glass": unassigned_non_glass,
+                "note": "Штатный путь БАЗИС 2022.12: "
+                        "Panel.FindConnectedFasteners() → TFastener.Holes → "
+                        "ToGlobal(); Panel.Holes в этой версии отсутствует.",
             },
+        },
+        {
+            "name": "rear_wall_grooves",
+            "ok": rear_wall_grooves_ok,
+            "detail": {
+                "backs": features.get("backs"),
+                "total_cuts": total_cuts,
+                "groove_panels": groove_panels,
+                "note": "Пазы проверены через Panel.Cuts; у L4 задней "
+                        "стенки нет, пазов быть не должно.",
+            },
+        },
+        {
+            "name": "edge_overhang",
+            "ok": edge_ok,
+            "detail": {
+                "butt_count": len(butts),
+                "overhang_values": sorted({
+                    round(float(butt.get("overhang") or 0), 4)
+                    for butt in butts
+                }),
+                "allowance_values": sorted({
+                    round(float(butt.get("allowance") or 0), 4)
+                    for butt in butts
+                }),
+                "note": "Panel.Butts[i].Overhung и Allowance; ширина/"
+                        "толщина кромки в API B3D не заполнены (-1/0) и "
+                        "берутся из кода кромки.",
+            },
+        },
+        {
+            "name": "connections",
+            "ok": connections_ok,
+            "detail": {
+                "connected_fasteners": fasteners_total,
+                "holes": total_holes,
+                "unassigned_holes_non_glass": unassigned_non_glass,
+                "note": "Все отверстия получены из соединений; "
+                        "отверстия стекла не сверлятся.",
+            },
+        },
+        {
+            "name": "cnc_use",
+            "ok": cnc_ok,
+            "detail": {"panels_with_use_in_cnc_flag": sum(
+                1 for panel in panels
+                if panel.get("use_in_cnc") is True
+            )},
         },
     ]
     blocking = _remarks(row)
     for check in software_checks:
         if not check["ok"] and check["name"] in {
             "dimensions", "required_elements", "b3d_reload_and_hash",
+            "drilling_exported", "rear_wall_grooves", "edge_overhang",
+            "connections", "cnc_use",
         }:
             blocking.append({
                 "code": f"software_{check['name']}",
@@ -408,6 +523,8 @@ def _record(
         not check["ok"] for check in software_checks
         if check["name"] in {
             "dimensions", "required_elements", "b3d_reload_and_hash",
+            "drilling_exported", "rear_wall_grooves", "edge_overhang",
+            "connections", "cnc_use",
         }
     )
     status = (
@@ -420,12 +537,16 @@ def _record(
     record = {
         "id": f"REAL-KITCHEN-02:{module_id}",
         "real_module_id": module_id,
-        "version": 1,
+        "version": 2,
         "title": target["title"],
         "functional_type": target["type"],
         "dimensions_mm": target["dimensions"],
         "measured_mm": dims,
-        "b3d_file": f"b3d/{module_id}_v1.b3d",
+        "b3d_file": (
+            f"b3d/{module_id}_v2.b3d"
+            if module_id in {"L3", "U3"}
+            else f"b3d/{module_id}_v1.b3d"
+        ),
         "b3d_sha256": b3d_sha,
         "source_construction": target["source"],
         "source_deviations": target["deviations"],
@@ -516,14 +637,53 @@ def main() -> int:
         if item.get("real_module_id") not in module_ids
     ]
     records = []
+    alternative_catalog = library_catalog_with_alternatives(catalog)
     for module_id in module_ids:
         record = _record(
             module_id, raw["items"][module_id],
             catalog=catalog, policy=policy, at=at,
         )
+        alternative_spec = library_tree_to_spec(
+            raw["items"][module_id], module_id,
+        )
+        alternative = evaluate_library_spec(
+            alternative_spec,
+            catalog=alternative_catalog,
+            policy=policy,
+            tier_key="base",
+            matches=(
+                library_price_matches("base")
+                + library_alternative_matches()
+            ),
+            job_id=f"working-library-alt-{module_id}",
+        )
+        alternative_ids = {
+            item["id"] for item in alternative_catalog.get("alternative", [])
+        }
+        alternative_lines = [
+            line for line in alternative["procurement"].get("lines", [])
+            if line.get("price_item_id") in alternative_ids
+        ]
+        record["alternative_materials"] = {
+            "status": "alternative_reference_not_confirmed",
+            "note": "Закрывает девять библиотечных источников по архивным "
+                    "сметам и справочнику БАЗИС; не является подтверждённым "
+                    "коммерческим прайсом и не входит в подтверждённый итог.",
+            "materials": library_alternative_materials(),
+            "purchase_known_rub": alternative["financial"]["purchase_known"],
+            "final_cash": alternative["financial"]["final_cash"],
+            "complete": alternative["complete"],
+            "remaining_missing": alternative["missing"],
+            "lines": alternative_lines,
+            "delta_purchase_vs_confirmed_rub": round(
+                alternative["financial"]["purchase_known"]
+                - record["financial"]["purchase_known"],
+                2,
+            ),
+        }
         records.append(record)
         constructions.append(record)
-        (LIBRARY_DIR / f"{module_id}_v1.json").write_text(
+        (LIBRARY_DIR / f"{module_id}_v2.json").write_text(
             json.dumps(record, ensure_ascii=False, indent=1),
             encoding="utf-8",
         )
@@ -531,6 +691,8 @@ def main() -> int:
         module_id: raw["items"][module_id] for module_id in module_ids
     }
     configurations = {}
+    alternative_configurations = {}
+    snapshot_info = {}
     for tier_key in ("base", "standard", "comfort"):
         config = combined_library_spec(
             module_trees, catalog, policy, tier_key=tier_key,
@@ -541,6 +703,81 @@ def main() -> int:
             json.dumps(config, ensure_ascii=False, indent=1, default=str),
             encoding="utf-8",
         )
+        alternative_config = combined_library_spec(
+            module_trees,
+            alternative_catalog,
+            policy,
+            tier_key=tier_key,
+            matches=(
+                library_price_matches(tier_key)
+                + library_alternative_matches()
+            ),
+            job_id=f"working-library-order-all8-{tier_key}-alternative",
+        )
+        alternative_config["alternative"] = {
+            "status": "alternative_reference_not_confirmed",
+            "note": "Девять библиотечных источников закрыты архивными "
+                    "оценками/справочником БАЗИС; подтверждённым прайсом "
+                    "не являются.",
+        }
+        alternative_configurations[tier_key] = alternative_config
+        (LIBRARY_DIR / f"ORDER_{tier_key.upper()}_ALTERNATIVE_2026-12-15.json").write_text(
+            json.dumps(alternative_config, ensure_ascii=False, indent=1, default=str),
+            encoding="utf-8",
+        )
+        stable_config = _stable_snapshot_config(config)
+        snapshot_hash = hash_sha256(stable_config)
+        snapshot_file = (
+            LIBRARY_DIR
+            / f"ORDER_{tier_key.upper()}_SNAPSHOT_{snapshot_hash[:12]}.json"
+        )
+        visual_file = (
+            LIBRARY_DIR
+            / f"ORDER_{tier_key.upper()}_VISUAL_{snapshot_hash[:12]}.svg"
+        )
+        if not visual_file.is_file():
+            render_order_svg(
+                module_trees,
+                tier_key,
+                config["name"],
+                visual_file,
+                purchase_known=config["financial"]["purchase_known"],
+                final_cash=config["financial"]["final_cash"],
+            )
+        visual_sha = _sha(visual_file)
+        snapshot = {
+            "project": "REAL-KITCHEN-02",
+            "tier": tier_key,
+            "name": config["name"],
+            "published_version": 2,
+            "snapshot_hash": snapshot_hash,
+            "immutable": True,
+            "configuration": stable_config,
+            "visualization": {
+                "file": visual_file.name,
+                "sha256": visual_sha,
+            },
+        }
+        snapshot_payload = json.dumps(
+            snapshot, ensure_ascii=False, indent=1, sort_keys=True,
+            default=str,
+        )
+        if snapshot_file.is_file():
+            existing = json.loads(snapshot_file.read_text(encoding="utf-8"))
+            if existing.get("snapshot_hash") != snapshot_hash:
+                raise RuntimeError(
+                    f"снимок {snapshot_file.name} уже существует с другим хешем"
+                )
+        else:
+            snapshot_file.write_text(snapshot_payload, encoding="utf-8")
+        snapshot_info[tier_key] = {
+            "tier": tier_key,
+            "name": config["name"],
+            "snapshot_hash": snapshot_hash,
+            "snapshot_file": snapshot_file.name,
+            "visualization_file": visual_file.name,
+            "visualization_sha256": visual_sha,
+        }
     combined = configurations["base"]
     (LIBRARY_DIR / "COMBINED_NESTING_2026-12-15.json").write_text(
         json.dumps(combined, ensure_ascii=False, indent=1, default=str),
@@ -549,8 +786,9 @@ def main() -> int:
     (LIBRARY_DIR / "ORDER_CONFIGURATIONS_2026-12-15.json").write_text(
         json.dumps({
             "project": "REAL-KITCHEN-02",
-            "note": "В трех комплектациях зафиксированы принятые материалы/"
-                    "фасады/кромка; по правилам вариантов меняются петли.",
+            "note": "В трёх комплектациях меняются корпус, фасады, кромка и "
+                    "петли. Подтверждённые цены и альтернативные материалы "
+                    "разделены.",
             "configurations": [
                 {
                     "tier": tier_key,
@@ -567,14 +805,30 @@ def main() -> int:
                         }
                         for item in config["procurement"].get("nesting") or []
                     ],
+                    **snapshot_info[tier_key],
                 }
                 for tier_key, config in configurations.items()
+            ],
+            "alternative_configurations": [
+                {
+                    "tier": tier_key,
+                    "name": config["name"],
+                    "financial": config["financial"],
+                    "complete": config["complete"],
+                    "missing_count": len(config["missing"]),
+                    "missing_sources": sorted({
+                        item.get("source") for item in config["missing"]
+                    }),
+                }
+                for tier_key, config in alternative_configurations.items()
             ],
         }, ensure_ascii=False, indent=1, default=str),
         encoding="utf-8",
     )
     library = {
         "schema_version": 1,
+        "published_version": 2,
+        "alternative_materials": library_alternative_materials(),
         "updated_at": at,
         "constructions": constructions,
         "combined_order_nesting": {
@@ -594,6 +848,17 @@ def main() -> int:
                 }
                 for tier_key, config in configurations.items()
             },
+            "snapshots": snapshot_info,
+            "alternative_configurations": {
+                tier_key: {
+                    "name": config["name"],
+                    "purchase_known": config["financial"]["purchase_known"],
+                    "final_cash": config["financial"]["final_cash"],
+                    "complete": config["complete"],
+                    "missing_count": len(config["missing"]),
+                }
+                for tier_key, config in alternative_configurations.items()
+            },
         "note": "Заказ из 8 модулей рассчитан через PriceMatch, "
                     "bazis_procurement и calculate_order.",
         },
@@ -603,6 +868,22 @@ def main() -> int:
         "note": "Восемь модулей собраны и пересчитаны через коммерческий "
                 "прайс; блокирующие замечания не скрыты.",
     }
+    index_path = LIBRARY_DIR / "ORDER_SNAPSHOT_INDEX_2026-12-15.json"
+    if index_path.is_file():
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+    else:
+        index = {"project": "REAL-KITCHEN-02", "snapshots": []}
+    known_hashes = {
+        item.get("snapshot_hash") for item in index.get("snapshots", [])
+    }
+    for info in snapshot_info.values():
+        if info["snapshot_hash"] not in known_hashes:
+            index["snapshots"].append(info)
+            known_hashes.add(info["snapshot_hash"])
+    index_path.write_text(
+        json.dumps(index, ensure_ascii=False, indent=1, default=str),
+        encoding="utf-8",
+    )
     save_library(library)
     append_journal(
         library,
@@ -644,6 +925,16 @@ def main() -> int:
                 "missing": len(config["missing"]),
             }
             for tier_key, config in configurations.items()
+        },
+        "alternative_configurations": {
+            tier_key: {
+                "name": config["name"],
+                "purchase_known": config["financial"]["purchase_known"],
+                "final_cash": config["financial"]["final_cash"],
+                "complete": config["complete"],
+                "missing": len(config["missing"]),
+            }
+            for tier_key, config in alternative_configurations.items()
         },
         "nesting": [
             {

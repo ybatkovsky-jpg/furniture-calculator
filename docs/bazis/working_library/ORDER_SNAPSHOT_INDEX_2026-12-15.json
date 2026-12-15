@@ -1,0 +1,29 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "snapshots": [
+  {
+   "tier": "base",
+   "name": "Стандарт",
+   "snapshot_hash": "2c1c57e2a5f090eb8c9b0401f0f28e51e9d06ea3526a4ecf2ab293d475f9ce5a",
+   "snapshot_file": "ORDER_BASE_SNAPSHOT_2c1c57e2a5f0.json",
+   "visualization_file": "ORDER_BASE_VISUAL_2c1c57e2a5f0.svg",
+   "visualization_sha256": "1afbd38bef041b0abc2351bc052c99616d6d11e4e3434d7164d3ff7d210dc4a4"
+  },
+  {
+   "tier": "standard",
+   "name": "Премиум",
+   "snapshot_hash": "46530fa9d94d69db8a16c90a6850f6688a5209b6edeafa74c78b30a07fe32cde",
+   "snapshot_file": "ORDER_STANDARD_SNAPSHOT_46530fa9d94d.json",
+   "visualization_file": "ORDER_STANDARD_VISUAL_46530fa9d94d.svg",
+   "visualization_sha256": "98b49f74a176296433ced2b198fed092296f784848cd6002ba8334cf456be07a"
+  },
+  {
+   "tier": "comfort",
+   "name": "VIP",
+   "snapshot_hash": "df9d190d3baf6951a317fe786bf78a1bb13cdd5bf2577049750136508c9ce695",
+   "snapshot_file": "ORDER_COMFORT_SNAPSHOT_df9d190d3baf.json",
+   "visualization_file": "ORDER_COMFORT_VISUAL_df9d190d3baf.svg",
+   "visualization_sha256": "07b238626df50deac738b2e25467af07e3fce972b325d801f1900345474cb9d8"
+  }
+ ]
+}

@@ -33,7 +33,7 @@ MATERIAL_KRONOSPAN = (
 
 # ID позиций действующего прайса, нужные контуру A.
 EXTRA_ITEM_IDS = (
-    302, 303, 305, 306, 307, 308,
+    1, 8, 302, 303, 305, 306, 307, 308, 344, 346,
     12, 13, 34, 108, 124, 366, 478, 493, 523, 524, 525,
 )
 ROLE_BY_CATEGORY = {
@@ -57,7 +57,17 @@ ROLE_BY_CATEGORY = {
 
 # Характеристики, подтверждённые прошлыми сметами/КП/решениями собственника.
 CHARACTERISTIC_OVERLAY: dict[int, dict[str, Any]] = {
-    302: {  # LAMARTY однотон
+    1: {  # EGGER ЛДСП
+        "thickness_mm": 16.0,
+        "sheet_width_mm": 2750,
+        "sheet_height_mm": 1830,
+        "grain_direction": "вдоль",
+        "project_characteristics_source": (
+            "решение собственника 17.11: формат EGGER 2750×1830; "
+            "толщина 16 мм по проектному ЛДСП; рисунок не поворачивать"
+        ),
+    },
+302: {  # LAMARTY однотон
         "thickness_mm": 16.0,
         "sheet_width_mm": 2800,
         "sheet_height_mm": 2070,
@@ -65,6 +75,16 @@ CHARACTERISTIC_OVERLAY: dict[int, dict[str, Any]] = {
         "project_characteristics_source": (
             "КП 29.06: корпус ЛДСП 16 мм Lamarty; "
             "решение собственника 17.11: LAMARTY 2800×2070"
+        ),
+    },
+    303: {  # LAMARTY текстуры
+        "thickness_mm": 16.0,
+        "sheet_width_mm": 2800,
+        "sheet_height_mm": 2070,
+        "grain_direction": "вдоль",
+        "project_characteristics_source": (
+            "LAMARTY текстуры 16 мм; формат 2800×2070 по решению "
+            "собственника 17.11; текстурный рисунок не поворачивать"
         ),
     },
     306: {  # EVOGLOSS 18мм
@@ -85,6 +105,22 @@ CHARACTERISTIC_OVERLAY: dict[int, dict[str, Any]] = {
         "project_characteristics_source": (
             "действующий прайс: EVOGLOSS 16мм; "
             "смета 29.06: лист EVOGLOSS 2800*1220"
+        ),
+    },
+    344: {  # ФАСАДЫ АКРИЛОВЫЕ 18ММ ГЛЯНЕЦ
+        "thickness_mm": 18.0,
+        "grain_direction": "нет",
+        "project_characteristics_source": (
+            "прайс: ФАСАДЫ АКРИЛОВЫЕ 18ММ ГЛЯНЕЦ; цена за м²; "
+            "толщина 18 мм из наименования"
+        ),
+    },
+    346: {  # ФАСАДЫ АКРИЛОВЫЕ 18ММ МАТОВЫЙ
+        "thickness_mm": 18.0,
+        "grain_direction": "нет",
+        "project_characteristics_source": (
+            "прайс: ФАСАДЫ АКРИЛОВЫЕ 18ММ МАТОВЫЙ; цена за м²; "
+            "толщина 18 мм из наименования"
         ),
     },
     305: {  # ХДФ

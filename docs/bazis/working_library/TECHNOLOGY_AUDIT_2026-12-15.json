@@ -1,0 +1,242 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "audited_at": "2026-12-15T08:43:39.298771+00:00",
+ "method": {
+  "drilling": "Штатный путь БАЗИС 2022.12: Panel.FindConnectedFasteners() → TFastener.Holes → TFastener.ToGlobal(); Panel.Holes в этой версии отсутствует.",
+  "grooves": "Panel.Cuts[].Name/Sign/Trajectory/Contour",
+  "edges": "Panel.Butts[].Overhung и Allowance",
+  "connections": "Panel.FindConnectedFasteners()",
+  "automatic_fastener_placement": "Глава 27 руководства БАЗИС-Мебельщик: штатная автоматическая расстановка доступна для панелей, не входящих в составные объекты (покупные изделия, блоки, полуфабрикаты). Для наших библиотечных блоков использовано чтение TFastener.Holes.",
+  "cnc": "БАЗИС-ЧПУ читает отверстия из модели и формирует управляющие программы через GUI-экспорт; Panel.Holes и CLI-экспорт в установленной версии отсутствуют, поэтому сверловка взята из соединений, а не из выдуманного CNC-файла."
+ },
+ "modules": {
+  "L1": {
+   "panels": 10,
+   "holes": 46,
+   "hole_diameters": [
+    3.0,
+    5.0,
+    8.0,
+    35.0
+   ],
+   "holes_unassigned": 0,
+   "connected_fasteners": 46,
+   "cuts": 3,
+   "groove_panels": [
+    "ШН Бок лв",
+    "ШН Бок пр",
+    "ШН Дно накл"
+   ],
+   "butts": 26,
+   "edge_overhang_values": [
+    0.0
+   ],
+   "edge_allowance_values": [
+    0.0
+   ],
+   "panels_use_in_cnc": 10,
+   "panels_with_params": 10
+  },
+  "L2": {
+   "panels": 8,
+   "holes": 34,
+   "hole_diameters": [
+    3.0,
+    5.0,
+    8.0
+   ],
+   "holes_unassigned": 0,
+   "connected_fasteners": 34,
+   "cuts": 3,
+   "groove_panels": [
+    "ШН Бок лв",
+    "ШН Бок пр",
+    "ШН Дно накл"
+   ],
+   "butts": 18,
+   "edge_overhang_values": [
+    0.0
+   ],
+   "edge_allowance_values": [
+    0.0
+   ],
+   "panels_use_in_cnc": 8,
+   "panels_with_params": 8
+  },
+  "L3": {
+   "panels": 19,
+   "holes": 28,
+   "hole_diameters": [
+    5.0,
+    8.0
+   ],
+   "holes_unassigned": 0,
+   "connected_fasteners": 28,
+   "cuts": 3,
+   "groove_panels": [
+    "ШН Бок лв",
+    "ШН Бок пр",
+    "ШН Дно накл"
+   ],
+   "butts": 30,
+   "edge_overhang_values": [
+    0.0
+   ],
+   "edge_allowance_values": [
+    0.0
+   ],
+   "panels_use_in_cnc": 19,
+   "panels_with_params": 19
+  },
+  "L4": {
+   "panels": 9,
+   "holes": 38,
+   "hole_diameters": [
+    3.0,
+    5.0,
+    8.0,
+    35.0
+   ],
+   "holes_unassigned": 0,
+   "connected_fasteners": 38,
+   "cuts": 0,
+   "groove_panels": [],
+   "butts": 26,
+   "edge_overhang_values": [
+    0.0
+   ],
+   "edge_allowance_values": [
+    0.0
+   ],
+   "panels_use_in_cnc": 9,
+   "panels_with_params": 9
+  },
+  "U1": {
+   "panels": 15,
+   "holes": 38,
+   "hole_diameters": [
+    3.0,
+    5.0,
+    8.0,
+    35.0
+   ],
+   "holes_unassigned": 0,
+   "connected_fasteners": 38,
+   "cuts": 5,
+   "groove_panels": [
+    "ШВ Бок лв",
+    "ШВ Бок пр",
+    "ШВ Стяжка",
+    "ШВ Стяжка"
+   ],
+   "butts": 16,
+   "edge_overhang_values": [
+    0.0
+   ],
+   "edge_allowance_values": [
+    0.0
+   ],
+   "panels_use_in_cnc": 15,
+   "panels_with_params": 15
+  },
+  "U2": {
+   "panels": 14,
+   "holes": 40,
+   "hole_diameters": [
+    3.0,
+    5.0,
+    8.0,
+    35.0
+   ],
+   "holes_unassigned": 2,
+   "connected_fasteners": 42,
+   "cuts": 4,
+   "groove_panels": [
+    "ШВ Бок лв",
+    "ШВ Бок пр",
+    "ШВ Стяжка",
+    "ШВ Стяжка"
+   ],
+   "butts": 16,
+   "edge_overhang_values": [
+    0.0
+   ],
+   "edge_allowance_values": [
+    0.0
+   ],
+   "panels_use_in_cnc": 14,
+   "panels_with_params": 14
+  },
+  "U3": {
+   "panels": 9,
+   "holes": 38,
+   "hole_diameters": [
+    3.0,
+    5.0,
+    8.0,
+    35.0
+   ],
+   "holes_unassigned": 0,
+   "connected_fasteners": 38,
+   "cuts": 4,
+   "groove_panels": [
+    "ШВ Бок лв",
+    "ШВ Бок пр",
+    "ШВ Стяжка",
+    "ШВ Стяжка"
+   ],
+   "butts": 28,
+   "edge_overhang_values": [
+    0.0
+   ],
+   "edge_allowance_values": [
+    0.0
+   ],
+   "panels_use_in_cnc": 9,
+   "panels_with_params": 9
+  },
+  "T1": {
+   "panels": 14,
+   "holes": 102,
+   "hole_diameters": [
+    3.0,
+    5.0,
+    8.0,
+    35.0
+   ],
+   "holes_unassigned": 0,
+   "connected_fasteners": 102,
+   "cuts": 4,
+   "groove_panels": [
+    "ШП Бок лв",
+    "ШП Бок пр",
+    "ШП Дно накл",
+    "ШП Стяжка"
+   ],
+   "butts": 42,
+   "edge_overhang_values": [
+    0.0
+   ],
+   "edge_allowance_values": [
+    0.0
+   ],
+   "panels_use_in_cnc": 14,
+   "panels_with_params": 14
+  }
+ },
+ "totals": {
+  "modules": 8,
+  "panels": 98,
+  "holes": 364,
+  "cuts": 26,
+  "edge_overhang_nonzero": 0,
+  "edge_allowance_nonzero": 0,
+  "holes_unassigned_non_glass": 0
+ },
+ "limitations": [
+  "Panel.Width/Thickness кромки в API B3D не заполнены (-1/0); размеры кромки берутся из кода и проверяются отдельно.",
+  "БАЗИС-ЧПУ и технологические отчёты FastReport не автоматизированы через CLI; TFastener.Holes — штатный доступный источник координат.",
+  "L3: короба KB/120 не растянуты; совместимость с коммерческой системой четырёх ящиков требует отдельного технологического согласования.",
+  "U3: вторая группа из двух накладных петель добавлена из библиотечного блока; посадочная планка средней створки требует подтверждения технологом по месту крепления."
+ ]
+}

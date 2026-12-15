@@ -44,9 +44,11 @@ def test_l1_u1_use_commercial_price_pipeline_and_real_order_nesting():
         assert checks["dimensions"] is True
         assert checks["required_elements"] is True
         assert checks["b3d_reload_and_hash"] is True
-        # Сверловка в библиотечном B3D не выгружена — это отдельный блокер,
-        # а не подмена программной проверки фактической приёмкой.
-        assert checks["drilling_exported"] is False
+        # Сверловка получена штатно из соединений БАЗИС.
+        assert checks["drilling_exported"] is True
+        assert checks["rear_wall_grooves"] is True
+        assert checks["edge_overhang"] is True
+        assert checks["connections"] is True
         assert record["blocking_remarks"]
         assert record["technology_acceptance"]["status"] == "pending"
         assert record["financial"]["final_cash"] > record["financial"]["purchase_known"]
@@ -112,12 +114,13 @@ def test_combined_l1_u1_order_has_joint_nesting_and_common_finance():
     nesting = procurement["nesting"]
     assert nesting
     keys = {item["key"] for item in nesting}
-    # L1 F/19 и U1 F/18 — один коммерческий лист EVOGLOSS 18 мм.
+    # L1 F/19 и U1 F/18 — разные конструктивные толщины, их нельзя
+    # объединять в один лист без перестройки детали.
     evogloss_groups = [
         item for item in nesting if item["price_item_id"] == 306
     ]
-    assert len(evogloss_groups) == 1
-    assert evogloss_groups[0]["sheets"] >= 1
+    assert len(evogloss_groups) == 2
+    assert all(item["sheets"] >= 1 for item in evogloss_groups)
     assert any(item["price_item_id"] == 302 for item in nesting)
     assert len(keys) >= 4
     for item in nesting:
@@ -176,23 +179,23 @@ def test_all_eight_modules_are_prepared_and_acceptance_is_separate():
         assert record["approvals"] == {}
         assert record["blocking_remarks"]
         assert record["technology_acceptance"]["status"] == "pending"
-        assert record["software_verification"]["status"] == "failed"
+        assert record["software_verification"]["status"] == "passed"
         assert record["financial"]["final_cash"] >= record["financial"]["purchase_known"]
         assert record["procurement"]["nesting"] or record["procurement"]["lines"]
     assert by_id["U2"]["software_verification"]["checks"][1]["detail"]["actual"]["doors"] == 1
     assert by_id["U2"]["software_verification"]["checks"][1]["detail"]["actual"]["glass_shelves"] == 3
-    # L3: библиотечная глубина 550 против цели 560 — размер не скрыт.
+    # L3: глубина исправлена до 560 без растягивания коробов.
     l3_dims = by_id["L3"]["software_verification"]["checks"][0]
-    assert l3_dims["ok"] is False
-    assert l3_dims["detail"]["actual"]["depth"] == 550
-    # U3: три створки, но библиотечных петель только 4 — комплектность не скрыта.
+    assert l3_dims["ok"] is True
+    assert l3_dims["detail"]["actual"]["depth"] == 560
+    # U3: три створки и шесть комплектов петель.
     u3_checks = {
         item["name"]: item for item in by_id["U3"]["software_verification"]["checks"]
     }
     assert u3_checks["dimensions"]["ok"] is True
-    assert u3_checks["required_elements"]["ok"] is False
+    assert u3_checks["required_elements"]["ok"] is True
     assert u3_checks["required_elements"]["detail"]["actual"]["doors"] == 3
-    assert u3_checks["required_elements"]["detail"]["actual"]["hinge_sets"] == 4
+    assert u3_checks["required_elements"]["detail"]["actual"]["hinge_sets"] == 6
 
 
 def test_library_versions_approvals_and_journal_survive_reload_in_sqlalchemy(
@@ -213,50 +216,71 @@ def test_library_versions_approvals_and_journal_survive_reload_in_sqlalchemy(
     record = next(
         item for item in data["constructions"] if item["real_module_id"] == "L1"
     )
-    assert record["version"] == 1
+    assert record["version"] == 2
     assert record["approval_status"] == "pending"
     assert record["journal"]
     with pytest.raises(ValueError, match="блокирующие"):
         asyncio.run(approve_library_version(
-            record["id"], version=1, role="manager",
+            record["id"], version=record["version"], role="manager",
             identity={"id": "m", "role": "manager", "authorized": True},
             evidence="проверка", b3d_sha256=record["b3d_sha256"],
-            spec_sha256=record["spec_sha256"], url=url,
+            spec_sha256=record["spec_sha256"],
+            expected_version_hash=record["version_hash"], url=url,
         ))
     async def clear_blockers():
         async with library_session(url) as session:
-            current = next(
-                item for item in data["constructions"]
-                if item["real_module_id"] == "L1"
+            current = copy.deepcopy(
+                next(
+                    item for item in data["constructions"]
+                    if item["real_module_id"] == "L1"
+                )
             )
+            current["version"] = 3
+            current["version_hash"] = "e" * 64
             current["blocking_remarks"] = []
             current["technology_acceptance"]["blocking_remarks"] = []
             await upsert_record(session, current)
             await session.commit()
 
     asyncio.run(clear_blockers())
+    data = asyncio.run(load_library_db(url=url))
+    record = next(
+        item for item in data["constructions"] if item["real_module_id"] == "L1"
+    )
+    assert record["version"] == 3
     with pytest.raises(ValueError):
         asyncio.run(approve_library_version(
-            record["id"], version=1, role="manager",
+            record["id"], version=3, role="manager",
             identity={"id": "m", "role": "manager", "authorized": True},
             evidence="проверка", b3d_sha256="0" * 64,
-            spec_sha256=record["spec_sha256"], url=url,
+            spec_sha256=record["spec_sha256"],
+            expected_version_hash=record["version_hash"], url=url,
+        ))
+    with pytest.raises(ValueError, match="хеш версии"):
+        asyncio.run(approve_library_version(
+            record["id"], version=3, role="manager",
+            identity={"id": "m", "role": "manager", "authorized": True},
+            evidence="проверка", b3d_sha256=record["b3d_sha256"],
+            spec_sha256=record["spec_sha256"],
+            expected_version_hash="0" * 64, url=url,
         ))
     result = asyncio.run(approve_library_version(
-        record["id"], version=1, role="manager",
+        record["id"], version=3, role="manager",
         identity={"id": "m", "role": "manager", "authorized": True,
                   "at": "2026-12-15T00:00:00+00:00"},
         evidence="проверка", b3d_sha256=record["b3d_sha256"],
-        spec_sha256=record["spec_sha256"], url=url,
+        spec_sha256=record["spec_sha256"],
+        expected_version_hash=record["version_hash"], url=url,
     ))
     assert result["approval_status"] == "pending"
     assert result["approvals"]["manager"]["version_hash"] == record["version_hash"]
     result = asyncio.run(approve_library_version(
-        record["id"], version=1, role="technologist",
+        record["id"], version=3, role="technologist",
         identity={"id": "t", "role": "technologist", "authorized": True,
                   "at": "2026-12-15T00:01:00+00:00"},
         evidence="проверка", b3d_sha256=record["b3d_sha256"],
-        spec_sha256=record["spec_sha256"], url=url,
+        spec_sha256=record["spec_sha256"],
+        expected_version_hash=record["version_hash"], url=url,
     ))
     assert result["approval_status"] == "approved"
     reloaded = asyncio.run(load_library_db(url=url))
@@ -288,7 +312,7 @@ def test_approval_requires_both_roles_and_is_blocked_by_remarks():
     # Блокирующие замечания не дают утвердить версию.
     with pytest.raises(ValueError, match="блокирующие"):
         record_approval(
-            library, base["id"], version=1, role="manager",
+            library, base["id"], version=base["version"], role="manager",
             identity=authorized_manager, evidence=base["evidence"],
             b3d_sha256=base["b3d_sha256"], spec_sha256=base["spec_sha256"],
         )
@@ -297,38 +321,165 @@ def test_approval_requires_both_roles_and_is_blocked_by_remarks():
     record["technology_acceptance"]["blocking_remarks"] = []
     with pytest.raises(ValueError):
         record_approval(
-            library, base["id"], version=1, role="manager",
+            library, base["id"], version=base["version"], role="manager",
             identity=authorized_manager, evidence=base["evidence"],
             b3d_sha256="0" * 64, spec_sha256=base["spec_sha256"],
         )
     with pytest.raises(ValueError):
         record_approval(
-            library, base["id"], version=1, role="manager",
+            library, base["id"], version=base["version"], role="manager",
             identity=authorized_manager, evidence=base["evidence"],
             b3d_sha256=base["b3d_sha256"], spec_sha256="0" * 64,
         )
     with pytest.raises(PermissionError):
         record_approval(
-            library, base["id"], version=1, role="technologist",
+            library, base["id"], version=base["version"], role="technologist",
             identity=authorized_manager, evidence=base["evidence"],
             b3d_sha256=base["b3d_sha256"], spec_sha256=base["spec_sha256"],
         )
     manager = record_approval(
-        library, base["id"], version=1, role="manager",
+        library, base["id"], version=base["version"], role="manager",
         identity=authorized_manager, evidence=base["evidence"],
         b3d_sha256=base["b3d_sha256"], spec_sha256=base["spec_sha256"],
     )
     assert manager["approval_status"] == "pending"
     approved = record_approval(
-        library, base["id"], version=1, role="technologist",
+        library, base["id"], version=base["version"], role="technologist",
         identity=authorized_technologist, evidence=base["evidence"],
         b3d_sha256=base["b3d_sha256"], spec_sha256=base["spec_sha256"],
     )
     assert approved["approval_status"] == "approved"
-    assert approved["approvals"]["technologist"]["version"] == 1
+    assert approved["approvals"]["technologist"]["version"] == base["version"]
     assert approved["approvals"]["technologist"]["spec_sha256"] == base["spec_sha256"]
     # Публикационный файл тест не меняет.
     assert _record(_library(), "L1")["approvals"] == {}
+
+
+def test_library_reimport_is_idempotent_and_versions_are_immutable(tmp_path):
+    from app.services.bazis_working_library_db import (
+        approve_library_version,
+        library_session,
+        load_library_db,
+        seed_library_db,
+        upsert_record,
+    )
+
+    url = f"sqlite+aiosqlite:///{(tmp_path / 'library.db').as_posix()}"
+    asyncio.run(seed_library_db(url=url))
+    first = asyncio.run(load_library_db(url=url))
+    journal_count = len(first["journal"])
+    # Повторный импорт того же JSON ничего не дублирует.
+    asyncio.run(seed_library_db(url=url))
+    second = asyncio.run(load_library_db(url=url))
+    assert len(second["journal"]) == journal_count
+    record = next(
+        item for item in second["constructions"]
+        if item["real_module_id"] == "L1"
+    )
+    record = copy.deepcopy(record)
+    record["version"] = 3
+    record["version_hash"] = "b" * 64
+    record["blocking_remarks"] = []
+    record["technology_acceptance"]["blocking_remarks"] = []
+
+    async def create_unsigned_version() -> None:
+        async with library_session(url) as session:
+            await upsert_record(session, record)
+            await session.commit()
+
+    asyncio.run(create_unsigned_version())
+    asyncio.run(approve_library_version(
+        record["id"], version=3, role="manager",
+        identity={"id": "m", "role": "manager", "authorized": True},
+        evidence="менеджер принял", b3d_sha256=record["b3d_sha256"],
+        spec_sha256=record["spec_sha256"],
+        expected_version_hash=record["version_hash"], url=url,
+    ))
+    # После первой подписи версию нельзя перезаписать новыми хешами.
+    conflict = copy.deepcopy(record)
+    conflict["spec_sha256"] = "c" * 64
+
+    async def overwrite(candidate: dict) -> None:
+        async with library_session(url) as session:
+            await upsert_record(session, candidate)
+            await session.commit()
+
+    with pytest.raises(ValueError, match="неизменяема"):
+        asyncio.run(overwrite(conflict))
+    asyncio.run(approve_library_version(
+        record["id"], version=3, role="technologist",
+        identity={"id": "t", "role": "technologist", "authorized": True},
+        evidence="технолог принял", b3d_sha256=record["b3d_sha256"],
+        spec_sha256=record["spec_sha256"],
+        expected_version_hash=record["version_hash"], url=url,
+    ))
+    saved = next(
+        item for item in asyncio.run(load_library_db(url=url))["constructions"]
+        if item["real_module_id"] == "L1"
+    )
+    assert saved["approval_status"] == "approved"
+    # Даже после полной подписи та же версия не перезаписывается.
+    conflict["version_hash"] = "a" * 64
+    with pytest.raises(ValueError, match="неизменяема"):
+        asyncio.run(overwrite(conflict))
+
+
+def test_concurrent_manager_and_technologist_approvals_are_not_lost(tmp_path):
+    from app.services.bazis_working_library_db import (
+        approve_library_version,
+        library_session,
+        load_library_db,
+        seed_library_db,
+        upsert_record,
+    )
+
+    url = f"sqlite+aiosqlite:///{(tmp_path / 'concurrent.db').as_posix()}"
+    asyncio.run(seed_library_db(url=url))
+    data = asyncio.run(load_library_db(url=url))
+    record = copy.deepcopy(next(
+        item for item in data["constructions"]
+        if item["real_module_id"] == "L1"
+    ))
+    record["version"] = 3
+    record["version_hash"] = "9" * 64
+    record["blocking_remarks"] = []
+    record["technology_acceptance"]["blocking_remarks"] = []
+
+    async def scenario():
+        async with library_session(url) as session:
+            await upsert_record(session, record)
+            await session.commit()
+        manager = approve_library_version(
+            record["id"], version=3, role="manager",
+            identity={"id": "m", "role": "manager", "authorized": True},
+            evidence="менеджер принял", b3d_sha256=record["b3d_sha256"],
+            spec_sha256=record["spec_sha256"],
+            expected_version_hash=record["version_hash"], url=url,
+        )
+        technologist = approve_library_version(
+            record["id"], version=3, role="technologist",
+            identity={"id": "t", "role": "technologist", "authorized": True},
+            evidence="технолог принял", b3d_sha256=record["b3d_sha256"],
+            spec_sha256=record["spec_sha256"],
+            expected_version_hash=record["version_hash"], url=url,
+        )
+        results = await asyncio.gather(manager, technologist)
+        saved = await load_library_db(url=url)
+        record_saved = next(
+            item for item in saved["constructions"]
+            if item["real_module_id"] == "L1"
+        )
+        return results, record_saved
+
+    results, saved = asyncio.run(scenario())
+    assert set(saved["approvals"]) == {"manager", "technologist"}
+    assert saved["approval_status"] == "approved"
+    assert any(item["approval_status"] == "approved" for item in results)
+    approval_journal = [
+        entry for entry in saved["journal"]
+        if entry["action"] == "approval"
+    ]
+    assert len(approval_journal) == 2
 
 
 def test_primary_drawer_count_is_four_and_published_b3d_privacy_clean():
@@ -347,3 +498,71 @@ def test_primary_drawer_count_is_four_and_published_b3d_privacy_clean():
     assert scan["clean"] is True
     assert scan["findings"] == []
     assert len(scan["scanned_b3d"]) >= 2
+
+
+def test_technology_audit_and_configuration_snapshots_are_content_addressed():
+    import hashlib
+
+    audit = json.loads(
+        (LIBRARY_DIR / "TECHNOLOGY_AUDIT_2026-12-15.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert audit["totals"]["modules"] == 8
+    assert audit["totals"]["holes"] > 0
+    assert audit["totals"]["cuts"] > 0
+    assert audit["totals"]["edge_overhang_nonzero"] == 0
+    assert audit["totals"]["edge_allowance_nonzero"] == 0
+    assert audit["totals"]["holes_unassigned_non_glass"] == 0
+    index = json.loads(
+        (LIBRARY_DIR / "ORDER_SNAPSHOT_INDEX_2026-12-15.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert len(index["snapshots"]) >= 3
+    for entry in index["snapshots"][:3]:
+        snapshot = json.loads(
+            (LIBRARY_DIR / entry["snapshot_file"]).read_text(encoding="utf-8")
+        )
+        assert snapshot["immutable"] is True
+        assert snapshot["snapshot_hash"] == entry["snapshot_hash"]
+        visual = LIBRARY_DIR / entry["visualization_file"]
+        assert visual.read_text(encoding="utf-8").lstrip().startswith("<svg")
+        assert hashlib.sha256(visual.read_bytes()).hexdigest() == (
+            entry["visualization_sha256"]
+        )
+
+
+def test_nine_alternative_sources_are_documented_without_becoming_confirmed():
+    from app.services.bazis_working_library import (
+        library_alternative_materials,
+        library_price_matches,
+        library_unpriced_sources,
+    )
+
+    alternatives = library_alternative_materials()
+    assert len(alternatives) == 9
+    assert {row["source_name"] for row in alternatives} == set(
+        library_unpriced_sources()
+    )
+    assert all(row["confirmed"] is False for row in alternatives)
+    assert all(row["evidence"] for row in alternatives)
+    assert all(row["unit_price"] > 0 for row in alternatives)
+    assert {
+        match["price_item_id"] for match in library_price_matches("standard")
+    } != {
+        match["price_item_id"] for match in library_price_matches("comfort")
+    }
+    alt_order = json.loads(
+        (LIBRARY_DIR / "ORDER_BASE_ALTERNATIVE_2026-12-15.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert alt_order["alternative"]["status"] == (
+        "alternative_reference_not_confirmed"
+    )
+    # Девять источников закрыты; L3 KB/120 остаётся отдельным вопросом
+    # совместимой системы ящиков.
+    assert sorted({
+        item["source"] for item in alt_order["missing"]
+    }) == ["Короб ящика Н120\rKB/120"]

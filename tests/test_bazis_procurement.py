@@ -139,13 +139,34 @@ def test_sheet_groups_do_not_merge_different_catalog_items():
 @pytest.mark.parametrize(('change', 'reason'), [
     ({'sheet_width_mm': None}, 'sheet_format_missing'),
     ({'grain_direction': None}, 'grain_convention_unverified'),
-    ({'grain_direction': 'вдоль'}, 'grain_convention_unverified'),
+    ({'grain_direction': 'по диагонали'}, 'grain_convention_unverified'),
 ])
 def test_sheet_unknown_format_or_texture_blocks_cost(change, reason):
     item = price(price_unit='лист', sheet_width_mm=1200, sheet_height_mm=1000, grain_direction='нет')
     result = build_procurement(spec([panel()]), [{**item, **change}], [], nest=lambda *a, **k: pytest.fail('must not nest'))
     assert result['known_purchase_cost_rub'] is None
     assert result['missing'][0]['reason'] == reason
+
+
+def test_known_texture_direction_is_passed_to_nesting_with_rotated_sheet():
+    seen = {}
+    item = price(
+        price_unit='лист', sheet_width_mm=2800, sheet_height_mm=2070,
+        grain_direction='вдоль',
+    )
+
+    def nest(parts, sheet_sizes):
+        seen['parts'] = parts
+        seen['sizes'] = sheet_sizes
+        return SimpleNamespace(
+            layouts=[SimpleNamespace(parts=[object()])],
+            sheets_count=1, unplaced=[],
+        )
+
+    result = build_procurement(spec([panel()]), [item], [], nest=nest)
+    assert result['known_purchase_cost_rub'] is not None
+    assert seen['parts'][0].grain_direction == 'вдоль'
+    assert list(seen['sizes'].values()) == [(2070, 2800)]
 
 
 def test_unplaced_sheet_parts_do_not_get_a_price():

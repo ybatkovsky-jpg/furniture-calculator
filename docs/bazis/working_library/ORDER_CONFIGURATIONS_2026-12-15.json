@@ -1,26 +1,26 @@
 {
  "project": "REAL-KITCHEN-02",
- "note": "В трех комплектациях зафиксированы принятые материалы/фасады/кромка; по правилам вариантов меняются петли.",
+ "note": "В трёх комплектациях меняются корпус, фасады, кромка и петли. Подтверждённые цены и альтернативные материалы разделены.",
  "configurations": [
   {
    "tier": "base",
    "name": "Стандарт",
    "financial": {
-    "purchase_known": 64281.0,
-    "purchase_confirmed": 59291.0,
+    "purchase_known": 71411.36,
+    "purchase_confirmed": 66421.36,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
-    "manufacturing": 51425.0,
-    "installation": 31231.0,
-    "design": 5143.0,
-    "overhead": 3214.0,
-    "subtotal": 157794.0,
-    "profit": 47338.0,
-    "salaries": 3077.0,
-    "furniture_cash": 208209.0,
+    "manufacturing": 57129.0,
+    "installation": 34627.0,
+    "design": 5713.0,
+    "overhead": 3571.0,
+    "subtotal": 174951.36,
+    "profit": 52485.0,
+    "salaries": 3412.0,
+    "furniture_cash": 230848.36,
     "delivery_client": 10000.0,
-    "final_cash": 218209.0,
-    "final_noncash": 239029.9,
+    "final_cash": 240848.36,
+    "final_noncash": 263933.2,
     "delivery_trips": 1,
     "delivery_charged_once": 10000.0,
     "measurement": 2500.0
@@ -29,142 +29,248 @@
    "missing_count": 17,
    "components": {
     "material": 23160.0,
-    "edge": 2397.999999999996,
-    "facade": 19600.0,
-    "hardware": 19123.0,
+    "edge": 2398.359999999996,
+    "facade": 26400.0,
+    "hardware": 19453.0,
     "countertop": 0.0
    },
    "nesting": [
     {
      "key": "bazis:302:16.0",
      "sheets": 4,
-     "waste_percent": 30.6
+     "waste_percent": 30.5
     },
     {
-     "key": "bazis:305:3.0",
+     "key": "bazis:305:4.0",
      "sheets": 2,
      "waste_percent": 57.6
     },
     {
+     "key": "bazis:306:19.0",
+     "sheets": 1,
+     "waste_percent": 85.4
+    },
+    {
+     "key": "bazis:307:16.0",
+     "sheets": 1,
+     "waste_percent": 56.9
+    },
+    {
      "key": "bazis:306:18.0",
      "sheets": 2,
-     "waste_percent": 40.7
+     "waste_percent": 48.0
+    }
+   ],
+   "snapshot_hash": "2c1c57e2a5f090eb8c9b0401f0f28e51e9d06ea3526a4ecf2ab293d475f9ce5a",
+   "snapshot_file": "ORDER_BASE_SNAPSHOT_2c1c57e2a5f0.json",
+   "visualization_file": "ORDER_BASE_VISUAL_2c1c57e2a5f0.svg",
+   "visualization_sha256": "1afbd38bef041b0abc2351bc052c99616d6d11e4e3434d7164d3ff7d210dc4a4"
+  },
+  {
+   "tier": "standard",
+   "name": "Премиум",
+   "financial": {
+    "purchase_known": 85478.94,
+    "purchase_confirmed": 80488.94,
+    "purchase_assumed": 4990.0,
+    "purchase_unverified_quantity": 0.0,
+    "manufacturing": 68383.0,
+    "installation": 41327.0,
+    "design": 6838.0,
+    "overhead": 4274.0,
+    "subtotal": 208800.94,
+    "profit": 62640.0,
+    "salaries": 4072.0,
+    "furniture_cash": 275512.94,
+    "delivery_client": 10000.0,
+    "final_cash": 285512.94,
+    "final_noncash": 313064.23,
+    "delivery_trips": 1,
+    "delivery_charged_once": 10000.0,
+    "measurement": 2500.0
+   },
+   "complete": false,
+   "missing_count": 17,
+   "components": {
+    "material": 25160.0,
+    "edge": 2331.820000000002,
+    "facade": 35199.119999999995,
+    "hardware": 22788.0,
+    "countertop": 0.0
+   },
+   "nesting": [
+    {
+     "key": "bazis:303:16.0",
+     "sheets": 4,
+     "waste_percent": 30.5
+    },
+    {
+     "key": "bazis:305:4.0",
+     "sheets": 2,
+     "waste_percent": 57.6
+    },
+    {
+     "key": "bazis:306:19.0",
+     "sheets": 1,
+     "waste_percent": 85.4
     },
     {
      "key": "bazis:307:16.0",
      "sheets": 1,
      "waste_percent": 56.9
     }
+   ],
+   "snapshot_hash": "46530fa9d94d69db8a16c90a6850f6688a5209b6edeafa74c78b30a07fe32cde",
+   "snapshot_file": "ORDER_STANDARD_SNAPSHOT_46530fa9d94d.json",
+   "visualization_file": "ORDER_STANDARD_VISUAL_46530fa9d94d.svg",
+   "visualization_sha256": "98b49f74a176296433ced2b198fed092296f784848cd6002ba8334cf456be07a"
+  },
+  {
+   "tier": "comfort",
+   "name": "VIP",
+   "financial": {
+    "purchase_known": 113046.11000000002,
+    "purchase_confirmed": 108056.11,
+    "purchase_assumed": 4990.0,
+    "purchase_unverified_quantity": 0.0,
+    "manufacturing": 90437.0,
+    "installation": 54456.0,
+    "design": 9044.0,
+    "overhead": 5652.0,
+    "subtotal": 275135.11,
+    "profit": 82541.0,
+    "salaries": 5365.0,
+    "furniture_cash": 363041.11,
+    "delivery_client": 10000.0,
+    "final_cash": 373041.11,
+    "final_noncash": 409345.22,
+    "delivery_trips": 1,
+    "delivery_charged_once": 10000.0,
+    "measurement": 2500.0
+   },
+   "complete": false,
+   "missing_count": 17,
+   "components": {
+    "material": 36010.0,
+    "edge": 2331.820000000002,
+    "facade": 36621.29,
+    "hardware": 38083.00000000001,
+    "countertop": 0.0
+   },
+   "nesting": [
+    {
+     "key": "bazis:1:16.0",
+     "sheets": 5,
+     "waste_percent": 36.0
+    },
+    {
+     "key": "bazis:305:4.0",
+     "sheets": 2,
+     "waste_percent": 57.6
+    },
+    {
+     "key": "bazis:306:19.0",
+     "sheets": 1,
+     "waste_percent": 85.4
+    },
+    {
+     "key": "bazis:307:16.0",
+     "sheets": 1,
+     "waste_percent": 56.9
+    }
+   ],
+   "snapshot_hash": "df9d190d3baf6951a317fe786bf78a1bb13cdd5bf2577049750136508c9ce695",
+   "snapshot_file": "ORDER_COMFORT_SNAPSHOT_df9d190d3baf.json",
+   "visualization_file": "ORDER_COMFORT_VISUAL_df9d190d3baf.svg",
+   "visualization_sha256": "07b238626df50deac738b2e25467af07e3fce972b325d801f1900345474cb9d8"
+  }
+ ],
+ "alternative_configurations": [
+  {
+   "tier": "base",
+   "name": "Стандарт",
+   "financial": {
+    "purchase_known": 75541.57,
+    "purchase_confirmed": 70551.57,
+    "purchase_assumed": 4990.0,
+    "purchase_unverified_quantity": 0.0,
+    "manufacturing": 60433.0,
+    "installation": 36594.0,
+    "design": 6043.0,
+    "overhead": 3777.0,
+    "subtotal": 184888.57,
+    "profit": 55467.0,
+    "salaries": 3605.0,
+    "furniture_cash": 243960.57,
+    "delivery_client": 10000.0,
+    "final_cash": 253960.57,
+    "final_noncash": 278356.63,
+    "delivery_trips": 1,
+    "delivery_charged_once": 10000.0,
+    "measurement": 2500.0
+   },
+   "complete": false,
+   "missing_count": 8,
+   "missing_sources": [
+    "Короб ящика Н120\rKB/120"
    ]
   },
   {
    "tier": "standard",
    "name": "Премиум",
    "financial": {
-    "purchase_known": 67326.0,
-    "purchase_confirmed": 62336.0,
+    "purchase_known": 89609.15000000001,
+    "purchase_confirmed": 84619.15,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
-    "manufacturing": 53861.0,
-    "installation": 32681.0,
-    "design": 5386.0,
-    "overhead": 3366.0,
-    "subtotal": 165120.0,
-    "profit": 49536.0,
-    "salaries": 3220.0,
-    "furniture_cash": 217876.0,
+    "manufacturing": 71687.0,
+    "installation": 43294.0,
+    "design": 7169.0,
+    "overhead": 4480.0,
+    "subtotal": 218739.15000000002,
+    "profit": 65622.0,
+    "salaries": 4265.0,
+    "furniture_cash": 288626.15,
     "delivery_client": 10000.0,
-    "final_cash": 227876.0,
-    "final_noncash": 249663.6,
+    "final_cash": 298626.15,
+    "final_noncash": 327488.77,
     "delivery_trips": 1,
     "delivery_charged_once": 10000.0,
     "measurement": 2500.0
    },
    "complete": false,
-   "missing_count": 17,
-   "components": {
-    "material": 23160.0,
-    "edge": 2397.999999999996,
-    "facade": 19600.0,
-    "hardware": 22168.0,
-    "countertop": 0.0
-   },
-   "nesting": [
-    {
-     "key": "bazis:302:16.0",
-     "sheets": 4,
-     "waste_percent": 30.6
-    },
-    {
-     "key": "bazis:305:3.0",
-     "sheets": 2,
-     "waste_percent": 57.6
-    },
-    {
-     "key": "bazis:306:18.0",
-     "sheets": 2,
-     "waste_percent": 40.7
-    },
-    {
-     "key": "bazis:307:16.0",
-     "sheets": 1,
-     "waste_percent": 56.9
-    }
+   "missing_count": 8,
+   "missing_sources": [
+    "Короб ящика Н120\rKB/120"
    ]
   },
   {
    "tier": "comfort",
    "name": "VIP",
    "financial": {
-    "purchase_known": 81291.0,
-    "purchase_confirmed": 76301.0,
+    "purchase_known": 117176.32,
+    "purchase_confirmed": 112186.32,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
-    "manufacturing": 65033.0,
-    "installation": 39333.0,
-    "design": 6503.0,
-    "overhead": 4065.0,
-    "subtotal": 198725.0,
-    "profit": 59618.0,
-    "salaries": 3875.0,
-    "furniture_cash": 262218.0,
+    "manufacturing": 93741.0,
+    "installation": 56423.0,
+    "design": 9374.0,
+    "overhead": 5859.0,
+    "subtotal": 285073.32,
+    "profit": 85522.0,
+    "salaries": 5559.0,
+    "furniture_cash": 376154.32,
     "delivery_client": 10000.0,
-    "final_cash": 272218.0,
-    "final_noncash": 298439.8,
+    "final_cash": 386154.32,
+    "final_noncash": 423769.75,
     "delivery_trips": 1,
     "delivery_charged_once": 10000.0,
     "measurement": 2500.0
    },
    "complete": false,
-   "missing_count": 17,
-   "components": {
-    "material": 23160.0,
-    "edge": 2397.999999999996,
-    "facade": 19600.0,
-    "hardware": 36133.00000000001,
-    "countertop": 0.0
-   },
-   "nesting": [
-    {
-     "key": "bazis:302:16.0",
-     "sheets": 4,
-     "waste_percent": 30.6
-    },
-    {
-     "key": "bazis:305:3.0",
-     "sheets": 2,
-     "waste_percent": 57.6
-    },
-    {
-     "key": "bazis:306:18.0",
-     "sheets": 2,
-     "waste_percent": 40.7
-    },
-    {
-     "key": "bazis:307:16.0",
-     "sheets": 1,
-     "waste_percent": 56.9
-    }
+   "missing_count": 8,
+   "missing_sources": [
+    "Короб ящика Н120\rKB/120"
    ]
   }
  ]

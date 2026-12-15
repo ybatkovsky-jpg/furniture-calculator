@@ -1,6 +1,6 @@
 {
  "project": "REAL-KITCHEN-02",
- "audited_at": "2026-12-15T06:46:01.799451+00:00",
+ "audited_at": "2026-12-15T08:43:22.360893+00:00",
  "price_source": "действующая БД прайса ПРО Мебель (read-only)",
  "matches": [
   {
@@ -25,8 +25,8 @@
    "updated_at": "2026-12-12T10:10:27.045671+00:00",
    "match_grade": "confirmed",
    "confirmed_by": "commercial_price:REAL-KITCHEN-02",
-   "match_note": "LAMARTY однотон 16 мм; формат 2800×2070 из проектного overlay",
-   "spec_basis": "price_match"
+   "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+   "spec_basis": "tier_material"
   },
   {
    "source": "ЛДСП 16мм\rLDSP/16",
@@ -50,8 +50,8 @@
    "updated_at": "2026-12-12T10:10:27.045671+00:00",
    "match_grade": "confirmed",
    "confirmed_by": "commercial_price:REAL-KITCHEN-02",
-   "match_note": "библиотечная ЛДСП 16 мм → LAMARTY однотон",
-   "spec_basis": "price_match"
+   "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+   "spec_basis": "tier_material"
   },
   {
    "source": "Фасад 19мм\rF/19",
@@ -75,8 +75,8 @@
    "updated_at": "2026-11-15 10:47:54.831656",
    "match_grade": "confirmed",
    "confirmed_by": "commercial_price:REAL-KITCHEN-02",
-   "match_note": "библиотечный фасад 19 мм → EVOGLOSS 18 мм; толщина 1 мм фиксируется замечанием",
-   "spec_basis": "alternative_substitution"
+   "match_note": "комплектация base: F/19 → позиция 306; толщина 18/16 мм проверяется отдельно",
+   "spec_basis": "tier_material"
   },
   {
    "source": "Фасад 18мм\rF/18",
@@ -100,8 +100,8 @@
    "updated_at": "2026-11-15 10:47:54.831656",
    "match_grade": "confirmed",
    "confirmed_by": "commercial_price:REAL-KITCHEN-02",
-   "match_note": "библиотечный фасад 18 мм → EVOGLOSS 18 мм",
-   "spec_basis": "alternative_substitution"
+   "match_note": "комплектация base: F/18 → позиция 306; толщина 18/16 мм проверяется отдельно",
+   "spec_basis": "tier_material"
   },
   {
    "source": "Фасад 16мм\rF/16",
@@ -125,8 +125,8 @@
    "updated_at": "2026-12-12T10:10:27.045671+00:00",
    "match_grade": "confirmed",
    "confirmed_by": "commercial_price:REAL-KITCHEN-02",
-   "match_note": "библиотечный фасад 16 мм → EVOGLOSS 16 мм",
-   "spec_basis": "price_match"
+   "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+   "spec_basis": "tier_material"
   },
   {
    "source": "ЛДВП 04мм\rLDVP/04",
@@ -225,8 +225,8 @@
    "updated_at": "2026-11-15 10:47:54.808830",
    "match_grade": "confirmed",
    "confirmed_by": "commercial_price:REAL-KITCHEN-02",
-   "match_note": "0,4×19 → EXTRAVERT 0,4*19; геометрия совпадает",
-   "spec_basis": "price_match"
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "spec_basis": "tier_material"
   },
   {
    "source": "Кромка КОРПУС скрытая\rK04x19-S2",
@@ -250,8 +250,8 @@
    "updated_at": "2026-11-15 10:47:54.808830",
    "match_grade": "confirmed",
    "confirmed_by": "commercial_price:REAL-KITCHEN-02",
-   "match_note": "0,4×19 → EXTRAVERT 0,4*19; геометрия совпадает",
-   "spec_basis": "price_match"
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "spec_basis": "tier_material"
   },
   {
    "source": "Кромка ФАСАД\rK04x19-S/F",
@@ -275,8 +275,8 @@
    "updated_at": "2026-11-15 10:47:54.808830",
    "match_grade": "confirmed",
    "confirmed_by": "commercial_price:REAL-KITCHEN-02",
-   "match_note": "0,4×19 → EXTRAVERT 0,4*19; проект A использовал EVO 1*22 — вариант зафиксирован",
-   "spec_basis": "price_match"
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "spec_basis": "tier_material"
   },
   {
    "source": "Евровинт 7х50\rEK-7x50",
@@ -492,6 +492,430 @@
    "reason": "no_confirmed_commercial_article"
   }
  ],
+ "tier_materials": {
+  "base": [
+   {
+    "tier": "base",
+    "source": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+    "price_item_id": 302,
+    "name": "LAMARTY однотон",
+    "category": "ЛДСП",
+    "price_unit": "лист",
+    "unit_price": 5100.0,
+    "thickness_mm": 16.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 2070,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "base",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "price_item_id": 302,
+    "name": "LAMARTY однотон",
+    "category": "ЛДСП",
+    "price_unit": "лист",
+    "unit_price": 5100.0,
+    "thickness_mm": 16.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 2070,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "base",
+    "source": "Фасад 19мм\rF/19",
+    "price_item_id": 306,
+    "name": "EVOGLOSS 18мм",
+    "category": "МДФ плиты",
+    "price_unit": "лист",
+    "unit_price": 6800.0,
+    "thickness_mm": 18.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 1220,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "base",
+    "source": "Фасад 18мм\rF/18",
+    "price_item_id": 306,
+    "name": "EVOGLOSS 18мм",
+    "category": "МДФ плиты",
+    "price_unit": "лист",
+    "unit_price": 6800.0,
+    "thickness_mm": 18.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 1220,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "base",
+    "source": "Фасад 16мм\rF/16",
+    "price_item_id": 307,
+    "name": "EVOGLOSS 16мм",
+    "category": "МДФ плиты",
+    "price_unit": "лист",
+    "unit_price": 6000.0,
+    "thickness_mm": 16.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 1220,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "base",
+    "source": "ЛДВП 04мм\rLDVP/04",
+    "price_item_id": 305,
+    "name": "ХДФ",
+    "category": "ХДФ",
+    "price_unit": "лист",
+    "unit_price": 1380.0,
+    "thickness_mm": 3.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 2070,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "base",
+    "source": "Стекло 05мм\rGls/05",
+    "price_item_id": 108,
+    "name": "Стекло (кв. м)",
+    "category": "Стекло",
+    "price_unit": "м²",
+    "unit_price": 2230.0,
+    "thickness_mm": null,
+    "sheet_width_mm": 2000,
+    "sheet_height_mm": 3300,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "base",
+    "source": "Стекло 04мм\rGls/04",
+    "price_item_id": 108,
+    "name": "Стекло (кв. м)",
+    "category": "Стекло",
+    "price_unit": "м²",
+    "unit_price": 2230.0,
+    "thickness_mm": null,
+    "sheet_width_mm": 2000,
+    "sheet_height_mm": 3300,
+    "grain_direction": "нет"
+   }
+  ],
+  "standard": [
+   {
+    "tier": "standard",
+    "source": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+    "price_item_id": 303,
+    "name": "LAMARTY текстуры",
+    "category": "ЛДСП",
+    "price_unit": "лист",
+    "unit_price": 5600.0,
+    "thickness_mm": 16.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 2070,
+    "grain_direction": "вдоль"
+   },
+   {
+    "tier": "standard",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "price_item_id": 303,
+    "name": "LAMARTY текстуры",
+    "category": "ЛДСП",
+    "price_unit": "лист",
+    "unit_price": 5600.0,
+    "thickness_mm": 16.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 2070,
+    "grain_direction": "вдоль"
+   },
+   {
+    "tier": "standard",
+    "source": "Фасад 19мм\rF/19",
+    "price_item_id": 306,
+    "name": "EVOGLOSS 18мм",
+    "category": "МДФ плиты",
+    "price_unit": "лист",
+    "unit_price": 6800.0,
+    "thickness_mm": 18.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 1220,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "standard",
+    "source": "Фасад 18мм\rF/18",
+    "price_item_id": 346,
+    "name": "ФАСАДЫ АКРИЛОВЫЕ 18ММ МАТОВЫЙ",
+    "category": "Фасады",
+    "price_unit": "м²",
+    "unit_price": 6300.0,
+    "thickness_mm": 18.0,
+    "sheet_width_mm": null,
+    "sheet_height_mm": null,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "standard",
+    "source": "Фасад 16мм\rF/16",
+    "price_item_id": 307,
+    "name": "EVOGLOSS 16мм",
+    "category": "МДФ плиты",
+    "price_unit": "лист",
+    "unit_price": 6000.0,
+    "thickness_mm": 16.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 1220,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "standard",
+    "source": "ЛДВП 04мм\rLDVP/04",
+    "price_item_id": 305,
+    "name": "ХДФ",
+    "category": "ХДФ",
+    "price_unit": "лист",
+    "unit_price": 1380.0,
+    "thickness_mm": 3.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 2070,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "standard",
+    "source": "Стекло 05мм\rGls/05",
+    "price_item_id": 108,
+    "name": "Стекло (кв. м)",
+    "category": "Стекло",
+    "price_unit": "м²",
+    "unit_price": 2230.0,
+    "thickness_mm": null,
+    "sheet_width_mm": 2000,
+    "sheet_height_mm": 3300,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "standard",
+    "source": "Стекло 04мм\rGls/04",
+    "price_item_id": 108,
+    "name": "Стекло (кв. м)",
+    "category": "Стекло",
+    "price_unit": "м²",
+    "unit_price": 2230.0,
+    "thickness_mm": null,
+    "sheet_width_mm": 2000,
+    "sheet_height_mm": 3300,
+    "grain_direction": "нет"
+   }
+  ],
+  "comfort": [
+   {
+    "tier": "comfort",
+    "source": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+    "price_item_id": 1,
+    "name": "EGGER ЛДСП",
+    "category": "ЛДСП",
+    "price_unit": "лист",
+    "unit_price": 6650.0,
+    "thickness_mm": 16.0,
+    "sheet_width_mm": 2750,
+    "sheet_height_mm": 1830,
+    "grain_direction": "вдоль"
+   },
+   {
+    "tier": "comfort",
+    "source": "ЛДСП 16мм\rLDSP/16",
+    "price_item_id": 1,
+    "name": "EGGER ЛДСП",
+    "category": "ЛДСП",
+    "price_unit": "лист",
+    "unit_price": 6650.0,
+    "thickness_mm": 16.0,
+    "sheet_width_mm": 2750,
+    "sheet_height_mm": 1830,
+    "grain_direction": "вдоль"
+   },
+   {
+    "tier": "comfort",
+    "source": "Фасад 19мм\rF/19",
+    "price_item_id": 306,
+    "name": "EVOGLOSS 18мм",
+    "category": "МДФ плиты",
+    "price_unit": "лист",
+    "unit_price": 6800.0,
+    "thickness_mm": 18.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 1220,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "comfort",
+    "source": "Фасад 18мм\rF/18",
+    "price_item_id": 344,
+    "name": "ФАСАДЫ АКРИЛОВЫЕ 18ММ ГЛЯНЕЦ",
+    "category": "Фасады",
+    "price_unit": "м²",
+    "unit_price": 6700.0,
+    "thickness_mm": 18.0,
+    "sheet_width_mm": null,
+    "sheet_height_mm": null,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "comfort",
+    "source": "Фасад 16мм\rF/16",
+    "price_item_id": 307,
+    "name": "EVOGLOSS 16мм",
+    "category": "МДФ плиты",
+    "price_unit": "лист",
+    "unit_price": 6000.0,
+    "thickness_mm": 16.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 1220,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "comfort",
+    "source": "ЛДВП 04мм\rLDVP/04",
+    "price_item_id": 305,
+    "name": "ХДФ",
+    "category": "ХДФ",
+    "price_unit": "лист",
+    "unit_price": 1380.0,
+    "thickness_mm": 3.0,
+    "sheet_width_mm": 2800,
+    "sheet_height_mm": 2070,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "comfort",
+    "source": "Стекло 05мм\rGls/05",
+    "price_item_id": 108,
+    "name": "Стекло (кв. м)",
+    "category": "Стекло",
+    "price_unit": "м²",
+    "unit_price": 2230.0,
+    "thickness_mm": null,
+    "sheet_width_mm": 2000,
+    "sheet_height_mm": 3300,
+    "grain_direction": "нет"
+   },
+   {
+    "tier": "comfort",
+    "source": "Стекло 04мм\rGls/04",
+    "price_item_id": 108,
+    "name": "Стекло (кв. м)",
+    "category": "Стекло",
+    "price_unit": "м²",
+    "unit_price": 2230.0,
+    "thickness_mm": null,
+    "sheet_width_mm": 2000,
+    "sheet_height_mm": 3300,
+    "grain_direction": "нет"
+   }
+  ]
+ },
+ "alternative_materials": [
+  {
+   "source_name": "Фиксатор задней стенки\rFZS",
+   "id": 91001,
+   "article": "ALT-FZS",
+   "name": "Фиксатор задней стенки — справочная цена БАЗИС",
+   "unit": "шт",
+   "unit_price": 3.1,
+   "evidence": "2023MKG.xlsx, лист Sheet1, строка 4108: FZS 3.1",
+   "basis": "bazis_material_reference",
+   "confirmed": false
+  },
+  {
+   "source_name": "Шуруп 4х25\rS-4x25",
+   "id": 91002,
+   "article": "ALT-S-4x25",
+   "name": "Шуруп 4х25 — справочная цена БАЗИС",
+   "unit": "шт",
+   "unit_price": 0.2,
+   "evidence": "2023MKG.xlsx, лист Sheet1, строка 2180: S-4x25 0.2",
+   "basis": "bazis_material_reference",
+   "confirmed": false
+  },
+  {
+   "source_name": "Гвоздь 2х20\rGv-2x20",
+   "id": 91003,
+   "article": "ALT-Gv-2x20",
+   "name": "Гвоздь 2х20 — справочная цена БАЗИС",
+   "unit": "шт",
+   "unit_price": 0.001,
+   "evidence": "2023MKG.xlsx, лист Sheet1, строка 2159: Gv-2x20 0.001",
+   "basis": "bazis_material_reference",
+   "confirmed": false
+  },
+  {
+   "source_name": "Полкодержатель ЛДСП\rPL-D5x9",
+   "id": 91004,
+   "article": "ALT-PL-D5x9",
+   "name": "Полкодержатель ЛДСП — справочная цена БАЗИС",
+   "unit": "шт",
+   "unit_price": 0.36,
+   "evidence": "2023MKG.xlsx, лист Sheet1, строка 2175: PL-D5x9 0.36",
+   "basis": "bazis_material_reference",
+   "confirmed": false
+  },
+  {
+   "source_name": "Полкодержатель стекло\rPG-D5x9",
+   "id": 91005,
+   "article": "ALT-PG-D5x9",
+   "name": "Полкодержатель стекло — справочная цена БАЗИС",
+   "unit": "шт",
+   "unit_price": 3.0,
+   "evidence": "2023MKG.xlsx, лист Sheet1, строка 2178: PG-D5x9 3.0",
+   "basis": "bazis_material_reference",
+   "confirmed": false
+  },
+  {
+   "source_name": "Демпфер силиконовый\rDS",
+   "id": 91006,
+   "article": "ALT-DS",
+   "name": "Демпфер силиконовый — справочная цена БАЗИС",
+   "unit": "шт",
+   "unit_price": 1.0,
+   "evidence": "2023MKG.xlsx, лист Sheet1, строка 4102: DS 1.0",
+   "basis": "bazis_material_reference",
+   "confirmed": false
+  },
+  {
+   "source_name": "MODUS профиль-ручка KB93 врезной, без подсветки\rKB93",
+   "id": 91007,
+   "article": "ALT-KB93",
+   "name": "GOLA профиль горизонтальный 3 м (C,L) — пересчёт на метр",
+   "unit": "м",
+   "unit_price": 1183.3333333333333,
+   "evidence": "архивная смета 29.06, строка 299: GOLA горизонтальный 3 м — 3550; действующий прайс CAT-00478 — 3550/шт; пересчёт 3550/3",
+   "basis": "archive_and_current_price_conversion",
+   "confirmed": false,
+   "conversion": "3 м = 1 шт"
+  },
+  {
+   "source_name": "Профиль 108 стеклодержатель\rPPG108G",
+   "id": 91008,
+   "article": "ALT-PPG108G",
+   "name": "Фасадный рамочный профиль Ф 1-17 (RF 08), 3 м — на метр",
+   "unit": "м",
+   "unit_price": 500.0,
+   "evidence": "архивная смета «Расчет кухни с корректировками 29.06», строка 308: Фасадный рамочный профиль Ф 1-17 (RF 08), 3 м — 1500",
+   "basis": "archive_estimate_conversion",
+   "confirmed": false,
+   "conversion": "3 м = 1 шт"
+  },
+  {
+   "source_name": "Уголок\rUCZMF",
+   "id": 91009,
+   "article": "ALT-UCZMF",
+   "name": "Комплект уголков для цоколя — на один уголок",
+   "unit": "шт",
+   "unit_price": 62.5,
+   "evidence": "архивная смета 29.06, строка 302: комплект уголков для цоколя — 250; L4 содержит 4 уголка; принято 250/4",
+   "basis": "archive_estimate_conversion",
+   "confirmed": false,
+   "conversion": "4 уголка = 1 комплект"
+  }
+ ],
  "checks": {
   "all_matches_active": true,
   "all_prices_positive": true,
@@ -501,6 +925,8 @@
   "saw_kerf_mm": 4,
   "percent_sheet_reserves_used": false,
   "percent_edge_reserves_used": false,
+  "alternative_sources_documented": true,
+  "tier_material_sets_differ": true,
   "note": "Раскрой считает листы по фактическим деталям с учётом пропила 4 мм; процентные запасы листов не применяются. Кромка считается по измеренной длине контура."
  },
  "data_quality_notes": [

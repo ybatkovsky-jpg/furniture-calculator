@@ -30,12 +30,16 @@ from app.services.furniture_defaults import get_rules
 from app.services.projections import select_main_projection
 from app.services.recognition_protocol import door_count_of, scale_ok_meta
 from app.services.recognition_quality import assess as assess_composition
+from app.services.recognition_uncertainty import (
+    annotate_modules,
+    confirmation_questions,
+)
 from app.services.scale_calc import ScaledFacade, calculate_scaled_facades
 
 logger = logging.getLogger(__name__)
 
 # Версия промпта для аудита: меняешь prompts/unified.txt — подними версию.
-PROMPT_VERSION = "unified-v2-2026-11-25"
+PROMPT_VERSION = "unified-v2-2026-12-15"
 
 
 # ================================================================
@@ -55,6 +59,9 @@ class RecognizedModule:
     drawers: dict[str, Any] | None = None
     shelves: int = 0
     partitions: int = 0
+    niches: int | None = None
+    materials: list[str] = field(default_factory=list)
+    depth_source: str = "unknown"
     is_corner: bool = False
     # P1-04: распашные ("hinged") или раздвижные ("sliding") двери. Зона даёт
     # значение по умолчанию; явное значение модуля его переопределяет.
@@ -75,6 +82,7 @@ class RecognizedModule:
     assumptions: list[str] = field(default_factory=list)
     source: str = "vlm"
     needs_confirmation: bool = False
+    uncertain_fields: list[str] = field(default_factory=list)
     notes: str | None = None  # предупреждения по модулю (например, коррекция ширины)
 
 
@@ -494,6 +502,18 @@ heights_mm — ОПЦИОНАЛЬНОЕ поле (ЗАДАЧА 1Б): {"lower":82
    quantity=1: количество изделий учтёт расчёт.
 7. Ширину бери из текста позиции, если она там указана; иначе оцени по
    пропорциям, но не ставь всем корпусам одинаковые 600.
+
+═══════════════════════════════════════
+НЕОПРЕДЕЛЁННЫЕ ПАРАМЕТРЫ (обязательно)
+═══════════════════════════════════════
+- Полки, ниши, ящики и материалы указывай только если они читаются на
+  чертеже. Не заменяй неизвестное значение нулём.
+- Глубину корпуса не угадывай по типовому значению: если нет размерной
+  линии или подписи, напиши в notes «глубина не прочитана».
+- Фронт ящика указывай через drawer_indices/drawer_counts и НЕ считай его
+  распашной дверью.
+- Если параметр не читается, добавь в notes строку «не подтверждено: ...».
+  Менеджер увидит это в списке подтверждения.
 """
 
 
@@ -1029,6 +1049,7 @@ class GeminiImageAnalyzer:
             self._notes = str(payload.get("notes") or "")
             modules = recognition_cache.dicts_to_modules(payload.get("modules") or [])
             modules = self._reclassify_tall_modules(modules)
+            annotate_modules(modules)
             zone_cached = payload.get("zone_type")
 
             # Кэш тоже может содержать многоракурсный ответ — проверяем и
@@ -1283,6 +1304,58 @@ class GeminiImageAnalyzer:
             from app.services.projection_dedup import deduplicate_modules
 
             modules = deduplicate_modules(modules)
+            annotate_modules(modules)
+
+            if not modules:
+                fallback = recognition_cache.load_previous_nonempty(
+                    image_path, prompt_text
+                )
+                if fallback is not None:
+                    fallback_payload, fallback_file = fallback
+                    fallback_data = fallback_payload.get("data") or {}
+                    fallback_modules = recognition_cache.dicts_to_modules(
+                        fallback_data.get("modules") or []
+                    )
+                    fallback_modules = self._reclassify_tall_modules(
+                        fallback_modules
+                    )
+                    annotate_modules(fallback_modules)
+                    fallback_zone = (
+                        fallback_data.get("zone_type") or zone_type
+                    )
+                    fallback_materials = (
+                        fallback_data.get("materials") or materials
+                    )
+                    fallback_confidence = (
+                        fallback_data.get("confidence") or confidence
+                    )
+                    fallback_meta = self._build_meta(
+                        fallback_modules,
+                        fallback_data.get("total_width_mm")
+                        or total_width_mm,
+                        fallback_data.get("heights_mm") or heights_mm,
+                        fallback_zone,
+                    )
+                    fallback_meta["from_cache_previous_prompt"] = True
+                    fallback_meta["previous_cache_file"] = fallback_file
+                    fallback_meta["quality_flags"].append(
+                        "текущий ответ пуст — взят предыдущий кэш; "
+                        "подтвердить менеджеру"
+                    )
+                    if return_meta:
+                        return (
+                            fallback_modules,
+                            fallback_zone,
+                            fallback_materials,
+                            fallback_confidence,
+                            fallback_meta,
+                        )
+                    return (
+                        fallback_modules,
+                        fallback_zone,
+                        fallback_materials,
+                        fallback_confidence,
+                    )
 
             # Кладём в кэш только непустой результат: иначе один неудачный
             # ответ модели («0 модулей») навсегда останется в кэше листа.
@@ -1380,6 +1453,22 @@ class GeminiImageAnalyzer:
         )
         share = round(complete / len(modules), 3) if modules else 0.0
         flags = list(quality.flags)
+        uncertain_modules = [
+            {
+                "index": index,
+                "type": getattr(module, "type", None),
+                "uncertain_fields": list(
+                    getattr(module, "uncertain_fields", None) or []
+                ),
+            }
+            for index, module in enumerate(modules)
+            if getattr(module, "uncertain_fields", None)
+        ]
+        if uncertain_modules:
+            flags.append(
+                "неопределённые параметры у "
+                f"{len(uncertain_modules)} модулей — подтвердить менеджеру"
+            )
         from app.services.dimension_chain import chain_gap
 
         segment_widths = [
@@ -1417,6 +1506,8 @@ class GeminiImageAnalyzer:
             "projection": dict(getattr(self, "_projection", {}) or {}),
             "image_flags": list(getattr(self, "_image_flags", []) or []),
             "image_skew_deg": float(getattr(self, "_image_skew", 0.0) or 0.0),
+            "uncertain_modules": uncertain_modules,
+            "manager_questions": confirmation_questions(modules),
         }
 
     def _facades_to_modules(
@@ -2054,6 +2145,14 @@ class GeminiImageAnalyzer:
                     facades=module_data.get("facades"),
                     drawers=module_data.get("drawers"),
                     shelves=module_data.get("shelves", 0),
+                    niches=module_data.get("niches"),
+                    materials=list(module_data.get("materials") or []),
+                    depth_source=str(
+                        module_data.get("depth_source") or "unknown"
+                    ),
+                    uncertain_fields=list(
+                        module_data.get("uncertain_fields") or []
+                    ),
                     is_corner=is_corner,
                     bbox=bbox,
                 )

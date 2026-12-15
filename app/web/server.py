@@ -1457,6 +1457,14 @@ def _module_row(module: Any) -> dict:
         "quantity": int(getattr(module, "quantity", 1) or 1),
         "doors": int(facades.get("count") or 0) if isinstance(facades, dict) else 0,
         "drawers": int(drawers.get("count") or 0) if isinstance(drawers, dict) else 0,
+        "shelves": int(getattr(module, "shelves", 0) or 0),
+        "niches": getattr(module, "niches", None),
+        "needs_confirmation": bool(
+            getattr(module, "needs_confirmation", False)
+        ),
+        "uncertain_fields": list(
+            getattr(module, "uncertain_fields", None) or []
+        ),
     }
 
 
@@ -1694,6 +1702,12 @@ async def _analyze_image_path(
         meta=meta,
     )
     module_dicts = [module_to_dict(module) for module in modules]
+    uncertain_questions = [
+        f"Модуль {index}: подтвердите "
+        + ", ".join(getattr(module, "uncertain_fields", None) or [])
+        for index, module in enumerate(modules, start=1)
+        if getattr(module, "uncertain_fields", None)
+    ]
     needs_review = (
         not validation.can_calculate
         or bool(meta.get("critical"))
@@ -1702,6 +1716,7 @@ async def _analyze_image_path(
             bool(getattr(module, "needs_confirmation", False))
             for module in modules
         )
+        or bool(uncertain_questions)
     )
     if needs_review:
         # Неподтверждённое распознавание не теряем: отдаём менеджеру
@@ -1738,23 +1753,24 @@ async def _analyze_image_path(
             "page_index": page_index,
             "owner": owner,
             "needs_manager_review": True,
-            "review_reasons": list(validation.blocking) + list(
-                meta.get("quality_flags") or []
-            ),
+            "review_reasons": list(validation.blocking)
+            + list(meta.get("quality_flags") or [])
+            + uncertain_questions,
         })
         flags = (
             list(meta.get("quality_flags") or [])
             + list(validation.blocking)
             + list(validation.questions)
+            + uncertain_questions
         )
         if not flags:
             flags = ["распознавание требует подтверждения менеджера"]
         return {
             "ok": True,
             "needs_manager_review": True,
-            "review_reasons": list(validation.blocking) + list(
-                meta.get("quality_flags") or []
-            ),
+            "review_reasons": list(validation.blocking)
+            + list(meta.get("quality_flags") or [])
+            + uncertain_questions,
             "quote_id": quote_id,
             "zone": zone_type,
             "confidence": confidence,

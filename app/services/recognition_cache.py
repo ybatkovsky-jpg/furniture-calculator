@@ -121,6 +121,37 @@ def load(image_path, prompt_text) -> dict | None:
         return None
 
 
+def load_previous_nonempty(
+    image_path, prompt_text
+) -> tuple[dict, str] | None:
+    """Найти предыдущий непустой кэш листа, если текущий ответ пуст.
+
+    Возвращает (payload, имя файла). Используется только как явный
+    fallback с пометкой ``from_cache_previous_prompt``: менеджер должен
+    подтвердить такой черновик.
+    """
+    try:
+        current = cache_path(image_path, prompt_text).name
+        prefix = f"{image_key(image_path)}_"
+        candidates = sorted(
+            CACHE_DIR.glob(f"{prefix}*.json"),
+            key=lambda item: item.stat().st_mtime,
+            reverse=True,
+        )
+        for path in candidates:
+            if path.name == current:
+                continue
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if (payload.get("data") or {}).get("modules"):
+                return payload, path.name
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Fallback кэша распознавания не удался: %s", exc)
+    return None
+
+
 def save(
     image_path,
     prompt_text,

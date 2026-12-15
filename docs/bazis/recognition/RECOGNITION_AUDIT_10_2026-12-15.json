@@ -1,0 +1,171 @@
+{
+ "version": "2026-12-15",
+ "description": "Аудит распознавания на 10 независимых страницах альбома: 5 подтверждённых брифом собственника и 5 прочитанных агентом по исходным чертежам (подпись технолога не заменяет).",
+ "label_policy": "Пять первых страниц — owner brief; пять остальных — визуальная проверка исходного чертежа агентом 2026-12-15, статус agent_reviewed, ожидает технолога. Ответы модели/кэш как эталон не использовались.",
+ "items": [
+  {
+   "id": "album-page-0001",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0001.jpg",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "labels": {
+    "zone": "прихожая",
+    "total_width_mm": 1650,
+    "doors": 2,
+    "drawers": null,
+    "modules": null,
+    "shelves": null,
+    "niches": null,
+    "materials": null
+   }
+  },
+  {
+   "id": "album-page-0002",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0002.jpg",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "labels": {
+    "zone": "угловая кухня",
+    "total_width_mm": 4860,
+    "doors": 15,
+    "drawers": null,
+    "modules": null,
+    "shelves": null,
+    "niches": null,
+    "materials": null
+   }
+  },
+  {
+   "id": "album-page-0003",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0003.jpg",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0003, визуальная проверка 2026-12-15",
+   "labels": {
+    "zone": "кухня",
+    "total_width_mm": 1750,
+    "doors": 6,
+    "drawers": 6,
+    "modules": 2,
+    "shelves": null,
+    "niches": 0,
+    "materials": 2
+   }
+  },
+  {
+   "id": "album-page-0004",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0004.jpg",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "labels": {
+    "zone": "гостиная",
+    "total_width_mm": 1830,
+    "doors": 2,
+    "drawers": null,
+    "modules": null,
+    "shelves": null,
+    "niches": null,
+    "materials": null
+   }
+  },
+  {
+   "id": "album-page-0005",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0005.jpg",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0005, визуальная проверка 2026-12-15",
+   "labels": {
+    "zone": "гостиная",
+    "total_width_mm": 3080,
+    "doors": 0,
+    "drawers": 0,
+    "modules": 0,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 2,
+    "note": "раздвижная дверь/перегородка, не корпусная мебель"
+   }
+  },
+  {
+   "id": "album-page-0006",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0006.jpg",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0006, визуальная проверка 2026-12-15",
+   "labels": {
+    "zone": "спальня",
+    "total_width_mm": 3200,
+    "depth_mm": 250,
+    "doors": 0,
+    "drawers": 4,
+    "modules": 1,
+    "shelves": 0,
+    "niches": 0,
+    "materials": 2
+   }
+  },
+  {
+   "id": "album-page-0007",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0007.jpg",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0007, визуальная проверка 2026-12-15",
+   "labels": {
+    "zone": "спальня",
+    "total_width_mm": 1600,
+    "doors": 3,
+    "drawers": null,
+    "modules": 3,
+    "shelves": null,
+    "niches": 0,
+    "materials": 4
+   }
+  },
+  {
+   "id": "album-page-0008",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0008.jpg",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "labels": {
+    "zone": "детская",
+    "total_width_mm": 2200,
+    "doors": 0,
+    "drawers": 0,
+    "modules": 0,
+    "shelves": 0,
+    "niches": 0,
+    "materials": null
+   }
+  },
+  {
+   "id": "album-page-0010",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0010.jpg",
+   "label_status": "agent_reviewed",
+   "source": "исходный чертёж, лист 0010, визуальная проверка 2026-12-15",
+   "labels": {
+    "zone": "ванная",
+    "total_width_mm": 1260,
+    "height_mm": 2493,
+    "depth_mm": 350,
+    "doors": 3,
+    "drawers": 0,
+    "modules": 1,
+    "shelves": null,
+    "niches": 0,
+    "materials": 1
+   }
+  },
+  {
+   "id": "album-page-0011",
+   "image": "Альбом чертежей Рокоссовского-59-79_page-0011.jpg",
+   "label_status": "confirmed_owner",
+   "source": "owner_brief_2026-12-13",
+   "labels": {
+    "zone": "ванная",
+    "total_width_mm": 1581,
+    "doors": 3,
+    "drawers": null,
+    "modules": null,
+    "shelves": null,
+    "niches": null,
+    "materials": null
+   }
+  }
+ ]
+}

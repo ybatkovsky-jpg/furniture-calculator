@@ -1,0 +1,164 @@
+{
+ "note": "Сравнение с независимыми менеджерскими деталировкой/сметой. Суммы library — диагностические, если client_price_available false: это не окончательная цена клиенту. Web-суммы — диагностика универсального Web-пересчёта при подтверждении состава; итоговая B3D-смета считается отдельно.",
+ "projects": [
+  {
+   "project_id": "REAL-01",
+   "status": "assembled",
+   "independent_order_id": "ORDER_02",
+   "library": {
+    "modules": 10,
+    "doors": 16,
+    "drawers": 0,
+    "total_panels": 105,
+    "b3d_file": "orders\\REAL-01\\REAL-01.b3d",
+    "detailing_source": "assembled_b3d_tree",
+    "client_price_allowed": false,
+    "client_price_available": false,
+    "diagnostic_cash": 245217.66,
+    "diagnostic_noncash": 268739.43,
+    "purchase_known": 72787.66,
+    "missing_purchase": 9,
+    "blocking": [
+     "закупка неполная или содержит допущения/неподтверждённые количества",
+     "procurement_missing_no_exact_price_match",
+     "procurement_incomplete",
+     "client_price_not_computed"
+    ]
+   },
+   "independent": {
+    "source_order_id": "ORDER_02",
+    "panel_rows": 113,
+    "pieces": 205.0,
+    "manager_purchase": 282559.0,
+    "manager_cash": 941132.0
+   },
+   "deviations": {
+    "purchase_relative": -0.7424,
+    "cash_relative": -0.7394,
+    "panels_delta": -8
+   },
+   "manual_corrections": {
+    "modules_before": 10,
+    "modules_after": 10,
+    "changed_modules": 10,
+    "changed_fields": 63
+   },
+   "web_confirm": {
+    "quote_id": "fcd410054afc4c4a90caef5ab7be0d1f",
+    "status": 200,
+    "ui_totals_diagnostic": {
+     "cost_price": 82881,
+     "subtotal": 202548,
+     "final_cash": 277262,
+     "final_noncash": 303988
+    }
+   }
+  },
+  {
+   "project_id": "REAL-02",
+   "status": "assembled",
+   "independent_order_id": "ORDER_03",
+   "library": {
+    "modules": 7,
+    "doors": 13,
+    "drawers": 0,
+    "total_panels": 72,
+    "b3d_file": "orders\\REAL-02\\REAL-02.b3d",
+    "detailing_source": "assembled_b3d_tree",
+    "client_price_allowed": false,
+    "client_price_available": false,
+    "diagnostic_cash": 223415.74,
+    "diagnostic_noncash": 244757.31,
+    "purchase_known": 65920.73999999999,
+    "missing_purchase": 5,
+    "blocking": [
+     "закупка неполная или содержит допущения/неподтверждённые количества",
+     "procurement_missing_no_exact_price_match",
+     "procurement_incomplete",
+     "client_price_not_computed"
+    ]
+   },
+   "independent": {
+    "source_order_id": "ORDER_03",
+    "panel_rows": 82,
+    "pieces": 193.0,
+    "manager_purchase": 353168.0,
+    "manager_cash": 1172191.0
+   },
+   "deviations": {
+    "purchase_relative": -0.8133,
+    "cash_relative": -0.8094,
+    "panels_delta": -10
+   },
+   "manual_corrections": {
+    "modules_before": 4,
+    "modules_after": 7,
+    "changed_modules": 7,
+    "changed_fields": 49
+   },
+   "web_confirm": {
+    "quote_id": "e8eba7f1a076405f8e23c45e203afafb",
+    "status": 200,
+    "ui_totals_diagnostic": {
+     "cost_price": 82344,
+     "subtotal": 201258,
+     "final_cash": 275560,
+     "final_noncash": 302115
+    }
+   }
+  },
+  {
+   "project_id": "REAL-03",
+   "status": "assembled",
+   "independent_order_id": "ORDER_04",
+   "library": {
+    "modules": 4,
+    "doors": 7,
+    "drawers": 4,
+    "total_panels": 61,
+    "b3d_file": "orders\\REAL-03\\REAL-03.b3d",
+    "detailing_source": "assembled_b3d_tree",
+    "client_price_allowed": false,
+    "client_price_available": false,
+    "diagnostic_cash": 214598.7,
+    "diagnostic_noncash": 235058.57,
+    "purchase_known": 63143.7,
+    "missing_purchase": 5,
+    "blocking": [
+     "закупка неполная или содержит допущения/неподтверждённые количества",
+     "procurement_missing_no_exact_price_match",
+     "procurement_incomplete",
+     "client_price_not_computed"
+    ]
+   },
+   "independent": {
+    "source_order_id": "ORDER_04",
+    "panel_rows": 36,
+    "pieces": 180.0,
+    "manager_purchase": 40780.0,
+    "manager_cash": 149942.0
+   },
+   "deviations": {
+    "purchase_relative": 0.5484,
+    "cash_relative": 0.4312,
+    "panels_delta": 25
+   },
+   "manual_corrections": {
+    "modules_before": 4,
+    "modules_after": 4,
+    "changed_modules": 4,
+    "changed_fields": 29
+   },
+   "web_confirm": {
+    "quote_id": "4577210ef59142808a4c8ee246c33209",
+    "status": 200,
+    "ui_totals_diagnostic": {
+     "cost_price": 76202,
+     "subtotal": 186479,
+     "final_cash": 256059,
+     "final_noncash": 280665
+    }
+   }
+  }
+ ]
+}

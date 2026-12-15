@@ -1,0 +1,440 @@
+{
+ "order_id": "REAL-03",
+ "tier": "base",
+ "project_name": "REAL-03",
+ "buildable": true,
+ "status": "ready_for_assembly",
+ "blocking": [],
+ "modules": [
+  {
+   "module_id": "M1",
+   "type": "upper",
+   "requested": {
+    "width_mm": 1100.0,
+    "height_mm": 720.0,
+    "depth_mm": 350.0,
+    "quantity": 1
+   },
+   "status": "selected_exact",
+   "selected": {
+    "construction_id": "U3",
+    "type": "upper",
+    "dimensions_mm": {
+     "width_mm": 1100.0,
+     "height_mm": 720.0,
+     "depth_mm": 350.0
+    },
+    "deltas_mm": {
+     "width_mm": 0.0,
+     "height_mm": 0.0,
+     "depth_mm": 0.0
+    },
+    "score": 0.0,
+    "status": "exact",
+    "delays": [],
+    "b3d_file": "b3d/U3_v6.b3d",
+    "features": {
+     "doors": 3,
+     "drawers": 0,
+     "drawer_box_panels": 0,
+     "partitions": 1,
+     "shelves": 1,
+     "glass_shelves": 0,
+     "glass_panels": 0,
+     "profiles_108": 0,
+     "backs": 1,
+     "hinge_sets": 6,
+     "glass_holders": 0
+    },
+    "adaptation_history_mm": {
+     "width_mm": 200.0,
+     "height_mm": 0.0,
+     "depth_mm": 50.0
+    },
+    "requested_features": {
+     "doors": 3,
+     "facade_type": "doors",
+     "drawers": 0
+    },
+    "feature_mismatches": [],
+    "feature_match": true
+   },
+   "selected_construction_id": "U3",
+   "message": null,
+   "options": [
+    {
+     "construction_id": "U3",
+     "type": "upper",
+     "dimensions_mm": {
+      "width_mm": 1100.0,
+      "height_mm": 720.0,
+      "depth_mm": 350.0
+     },
+     "deltas_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 0.0
+     },
+     "score": 0.0,
+     "status": "exact",
+     "delays": [],
+     "b3d_file": "b3d/U3_v6.b3d",
+     "features": {
+      "doors": 3,
+      "drawers": 0,
+      "drawer_box_panels": 0,
+      "partitions": 1,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "glass_panels": 0,
+      "profiles_108": 0,
+      "backs": 1,
+      "hinge_sets": 6,
+      "glass_holders": 0
+     },
+     "adaptation_history_mm": {
+      "width_mm": 200.0,
+      "height_mm": 0.0,
+      "depth_mm": 50.0
+     },
+     "requested_features": {
+      "doors": 3,
+      "facade_type": "doors",
+      "drawers": 0
+     },
+     "feature_mismatches": [],
+     "feature_match": true
+    }
+   ],
+   "requested_features": {
+    "doors": 3,
+    "facade_type": "doors",
+    "drawers": 0
+   },
+   "feature_mismatches": []
+  },
+  {
+   "module_id": "M2",
+   "type": "upper",
+   "requested": {
+    "width_mm": 1100.0,
+    "height_mm": 720.0,
+    "depth_mm": 350.0,
+    "quantity": 1
+   },
+   "status": "selected_exact",
+   "selected": {
+    "construction_id": "U3",
+    "type": "upper",
+    "dimensions_mm": {
+     "width_mm": 1100.0,
+     "height_mm": 720.0,
+     "depth_mm": 350.0
+    },
+    "deltas_mm": {
+     "width_mm": 0.0,
+     "height_mm": 0.0,
+     "depth_mm": 0.0
+    },
+    "score": 0.0,
+    "status": "exact",
+    "delays": [],
+    "b3d_file": "b3d/U3_v6.b3d",
+    "features": {
+     "doors": 3,
+     "drawers": 0,
+     "drawer_box_panels": 0,
+     "partitions": 1,
+     "shelves": 1,
+     "glass_shelves": 0,
+     "glass_panels": 0,
+     "profiles_108": 0,
+     "backs": 1,
+     "hinge_sets": 6,
+     "glass_holders": 0
+    },
+    "adaptation_history_mm": {
+     "width_mm": 200.0,
+     "height_mm": 0.0,
+     "depth_mm": 50.0
+    },
+    "requested_features": {
+     "doors": 3,
+     "facade_type": "doors",
+     "drawers": 0
+    },
+    "feature_mismatches": [],
+    "feature_match": true
+   },
+   "selected_construction_id": "U3",
+   "message": null,
+   "options": [
+    {
+     "construction_id": "U3",
+     "type": "upper",
+     "dimensions_mm": {
+      "width_mm": 1100.0,
+      "height_mm": 720.0,
+      "depth_mm": 350.0
+     },
+     "deltas_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 0.0
+     },
+     "score": 0.0,
+     "status": "exact",
+     "delays": [],
+     "b3d_file": "b3d/U3_v6.b3d",
+     "features": {
+      "doors": 3,
+      "drawers": 0,
+      "drawer_box_panels": 0,
+      "partitions": 1,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "glass_panels": 0,
+      "profiles_108": 0,
+      "backs": 1,
+      "hinge_sets": 6,
+      "glass_holders": 0
+     },
+     "adaptation_history_mm": {
+      "width_mm": 200.0,
+      "height_mm": 0.0,
+      "depth_mm": 50.0
+     },
+     "requested_features": {
+      "doors": 3,
+      "facade_type": "doors",
+      "drawers": 0
+     },
+     "feature_mismatches": [],
+     "feature_match": true
+    }
+   ],
+   "requested_features": {
+    "doors": 3,
+    "facade_type": "doors",
+    "drawers": 0
+   },
+   "feature_mismatches": []
+  },
+  {
+   "module_id": "M3",
+   "type": "lower_drawers",
+   "requested": {
+    "width_mm": 600.0,
+    "height_mm": 820.0,
+    "depth_mm": 560.0,
+    "quantity": 1
+   },
+   "status": "selected_exact",
+   "selected": {
+    "construction_id": "L3",
+    "type": "lower_drawers",
+    "dimensions_mm": {
+     "width_mm": 600.0,
+     "height_mm": 820.0,
+     "depth_mm": 560.0
+    },
+    "deltas_mm": {
+     "width_mm": 0.0,
+     "height_mm": 0.0,
+     "depth_mm": 0.0
+    },
+    "score": 0.0,
+    "status": "exact",
+    "delays": [],
+    "b3d_file": "b3d/L3_v6.b3d",
+    "features": {
+     "doors": 0,
+     "drawers": 4,
+     "drawer_box_panels": 16,
+     "partitions": 0,
+     "shelves": 0,
+     "glass_shelves": 0,
+     "glass_panels": 0,
+     "profiles_108": 0,
+     "backs": 1,
+     "hinge_sets": 0,
+     "glass_holders": 0
+    },
+    "adaptation_history_mm": {
+     "width_mm": 0.0,
+     "height_mm": 0.0,
+     "depth_mm": 10.0
+    },
+    "requested_features": {
+     "doors": 0,
+     "facade_type": "drawers",
+     "drawers": 4
+    },
+    "feature_mismatches": [],
+    "feature_match": true
+   },
+   "selected_construction_id": "L3",
+   "message": null,
+   "options": [
+    {
+     "construction_id": "L3",
+     "type": "lower_drawers",
+     "dimensions_mm": {
+      "width_mm": 600.0,
+      "height_mm": 820.0,
+      "depth_mm": 560.0
+     },
+     "deltas_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 0.0
+     },
+     "score": 0.0,
+     "status": "exact",
+     "delays": [],
+     "b3d_file": "b3d/L3_v6.b3d",
+     "features": {
+      "doors": 0,
+      "drawers": 4,
+      "drawer_box_panels": 16,
+      "partitions": 0,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "glass_panels": 0,
+      "profiles_108": 0,
+      "backs": 1,
+      "hinge_sets": 0,
+      "glass_holders": 0
+     },
+     "adaptation_history_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 10.0
+     },
+     "requested_features": {
+      "doors": 0,
+      "facade_type": "drawers",
+      "drawers": 4
+     },
+     "feature_mismatches": [],
+     "feature_match": true
+    }
+   ],
+   "requested_features": {
+    "doors": 0,
+    "facade_type": "drawers",
+    "drawers": 4
+   },
+   "feature_mismatches": []
+  },
+  {
+   "module_id": "M4",
+   "type": "tall_fridge",
+   "requested": {
+    "width_mm": 700.0,
+    "height_mm": 2470.0,
+    "depth_mm": 600.0,
+    "quantity": 1
+   },
+   "status": "selected_exact",
+   "selected": {
+    "construction_id": "T1",
+    "type": "tall_fridge",
+    "dimensions_mm": {
+     "width_mm": 700.0,
+     "height_mm": 2470.0,
+     "depth_mm": 600.0
+    },
+    "deltas_mm": {
+     "width_mm": 0.0,
+     "height_mm": 0.0,
+     "depth_mm": 0.0
+    },
+    "score": 0.0,
+    "status": "exact",
+    "delays": [],
+    "b3d_file": "b3d/T1_v6.b3d",
+    "features": {
+     "doors": 1,
+     "drawers": 0,
+     "drawer_box_panels": 0,
+     "partitions": 0,
+     "shelves": 5,
+     "glass_shelves": 0,
+     "glass_panels": 0,
+     "profiles_108": 0,
+     "backs": 1,
+     "hinge_sets": 5,
+     "glass_holders": 0
+    },
+    "adaptation_history_mm": {
+     "width_mm": 0.0,
+     "height_mm": 70.0,
+     "depth_mm": 50.0
+    },
+    "requested_features": {
+     "doors": 1,
+     "facade_type": "doors",
+     "drawers": 0
+    },
+    "feature_mismatches": [],
+    "feature_match": true
+   },
+   "selected_construction_id": "T1",
+   "message": null,
+   "options": [
+    {
+     "construction_id": "T1",
+     "type": "tall_fridge",
+     "dimensions_mm": {
+      "width_mm": 700.0,
+      "height_mm": 2470.0,
+      "depth_mm": 600.0
+     },
+     "deltas_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 0.0
+     },
+     "score": 0.0,
+     "status": "exact",
+     "delays": [],
+     "b3d_file": "b3d/T1_v6.b3d",
+     "features": {
+      "doors": 1,
+      "drawers": 0,
+      "drawer_box_panels": 0,
+      "partitions": 0,
+      "shelves": 5,
+      "glass_shelves": 0,
+      "glass_panels": 0,
+      "profiles_108": 0,
+      "backs": 1,
+      "hinge_sets": 5,
+      "glass_holders": 0
+     },
+     "adaptation_history_mm": {
+      "width_mm": 0.0,
+      "height_mm": 70.0,
+      "depth_mm": 50.0
+     },
+     "requested_features": {
+      "doors": 1,
+      "facade_type": "doors",
+      "drawers": 0
+     },
+     "feature_mismatches": [],
+     "feature_match": true
+    }
+   ],
+   "requested_features": {
+    "doors": 1,
+    "facade_type": "doors",
+    "drawers": 0
+   },
+   "feature_mismatches": []
+  }
+ ],
+ "catalog_source": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\library.json",
+ "note": "Собираются только точные библиотечные конструкции. Адаптация размеров вне опубликованной записи блокируется до решения технолога. При strict_features проверяются двери, ящики, полки, перегородки и стекло."
+}

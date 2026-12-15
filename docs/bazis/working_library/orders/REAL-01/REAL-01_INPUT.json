@@ -1,0 +1,156 @@
+{
+ "order_id": "REAL-01",
+ "confirmed": true,
+ "tier": "base",
+ "source": "data\\real_projects\\REAL-01\\CONFIRMED.json",
+ "modules": [
+  {
+   "id": "M1",
+   "type": "upper_glass",
+   "width": 700.0,
+   "height": 720.0,
+   "depth": 350.0,
+   "quantity": 1,
+   "facades": {
+    "count": 1,
+    "type": "glass"
+   },
+   "drawers": {
+    "count": 0
+   }
+  },
+  {
+   "id": "M2",
+   "type": "upper_glass",
+   "width": 700.0,
+   "height": 720.0,
+   "depth": 350.0,
+   "quantity": 1,
+   "facades": {
+    "count": 1,
+    "type": "glass"
+   },
+   "drawers": {
+    "count": 0
+   }
+  },
+  {
+   "id": "M3",
+   "type": "upper",
+   "width": 1100.0,
+   "height": 720.0,
+   "depth": 350.0,
+   "quantity": 1,
+   "facades": {
+    "count": 3,
+    "type": "doors"
+   },
+   "drawers": {
+    "count": 0
+   }
+  },
+  {
+   "id": "M4",
+   "type": "upper",
+   "width": 1100.0,
+   "height": 720.0,
+   "depth": 350.0,
+   "quantity": 1,
+   "facades": {
+    "count": 3,
+    "type": "doors"
+   },
+   "drawers": {
+    "count": 0
+   }
+  },
+  {
+   "id": "M5",
+   "type": "lower_base",
+   "width": 700.0,
+   "height": 820.0,
+   "depth": 560.0,
+   "quantity": 1,
+   "facades": {
+    "count": 2,
+    "type": "doors"
+   },
+   "drawers": {
+    "count": 0
+   }
+  },
+  {
+   "id": "M6",
+   "type": "lower_oven",
+   "width": 800.0,
+   "height": 820.0,
+   "depth": 560.0,
+   "quantity": 1,
+   "facades": {
+    "count": 0
+   },
+   "drawers": {
+    "count": 0
+   }
+  },
+  {
+   "id": "M7",
+   "type": "lower_base",
+   "width": 700.0,
+   "height": 820.0,
+   "depth": 560.0,
+   "quantity": 1,
+   "facades": {
+    "count": 2,
+    "type": "doors"
+   },
+   "drawers": {
+    "count": 0
+   }
+  },
+  {
+   "id": "M8",
+   "type": "lower_base",
+   "width": 700.0,
+   "height": 820.0,
+   "depth": 560.0,
+   "quantity": 1,
+   "facades": {
+    "count": 2,
+    "type": "doors"
+   },
+   "drawers": {
+    "count": 0
+   }
+  },
+  {
+   "id": "M9",
+   "type": "lower_sink",
+   "width": 1000.0,
+   "height": 820.0,
+   "depth": 560.0,
+   "quantity": 1,
+   "facades": {
+    "count": 2,
+    "type": "doors"
+   },
+   "drawers": {
+    "count": 0
+   }
+  },
+  {
+   "id": "M10",
+   "type": "lower_oven",
+   "width": 800.0,
+   "height": 820.0,
+   "depth": 560.0,
+   "quantity": 1,
+   "facades": {
+    "count": 0
+   },
+   "drawers": {
+    "count": 0
+   }
+  }
+ ]
+}

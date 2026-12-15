@@ -1,0 +1,178 @@
+{
+ "order_id": "REAL-01",
+ "project": "REAL-01",
+ "version": 1,
+ "generated_at": "2026-12-15T14:58:57.508182+00:00",
+ "generated_by": "BASIS 2022.12 через scripts/bazis_script_runner.py",
+ "b3d": {
+  "file": "orders\\REAL-01\\REAL-01.b3d",
+  "sha256": "1ea1d0512cb6243539bdfcb2d376cac696790c64e6b9eba5e082b8df39100e99",
+  "size_bytes": 368948
+ },
+ "specs": [
+  {
+   "id": "M1",
+   "construction_id": "U1",
+   "b3d_file": "b3d/U1_v6.b3d",
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0,
+   "width_mm": 700.0,
+   "height_mm": 720.0,
+   "depth_mm": 350.0,
+   "quantity": 1
+  },
+  {
+   "id": "M2",
+   "construction_id": "U1",
+   "b3d_file": "b3d/U1_v6.b3d",
+   "x": 700.0,
+   "y": 0.0,
+   "z": 0.0,
+   "width_mm": 700.0,
+   "height_mm": 720.0,
+   "depth_mm": 350.0,
+   "quantity": 1
+  },
+  {
+   "id": "M3",
+   "construction_id": "U3",
+   "b3d_file": "b3d/U3_v6.b3d",
+   "x": 1400.0,
+   "y": 0.0,
+   "z": 0.0,
+   "width_mm": 1100.0,
+   "height_mm": 720.0,
+   "depth_mm": 350.0,
+   "quantity": 1
+  },
+  {
+   "id": "M4",
+   "construction_id": "U3",
+   "b3d_file": "b3d/U3_v6.b3d",
+   "x": 2500.0,
+   "y": 0.0,
+   "z": 0.0,
+   "width_mm": 1100.0,
+   "height_mm": 720.0,
+   "depth_mm": 350.0,
+   "quantity": 1
+  },
+  {
+   "id": "M5",
+   "construction_id": "L1",
+   "b3d_file": "b3d/L1_v6.b3d",
+   "x": 3600.0,
+   "y": 0.0,
+   "z": 0.0,
+   "width_mm": 700.0,
+   "height_mm": 820.0,
+   "depth_mm": 560.0,
+   "quantity": 1
+  },
+  {
+   "id": "M6",
+   "construction_id": "L2",
+   "b3d_file": "b3d/L2_v6.b3d",
+   "x": 4300.0,
+   "y": 0.0,
+   "z": 0.0,
+   "width_mm": 800.0,
+   "height_mm": 820.0,
+   "depth_mm": 560.0,
+   "quantity": 1
+  },
+  {
+   "id": "M7",
+   "construction_id": "L1",
+   "b3d_file": "b3d/L1_v6.b3d",
+   "x": 5100.0,
+   "y": 0.0,
+   "z": 0.0,
+   "width_mm": 700.0,
+   "height_mm": 820.0,
+   "depth_mm": 560.0,
+   "quantity": 1
+  },
+  {
+   "id": "M8",
+   "construction_id": "L1",
+   "b3d_file": "b3d/L1_v6.b3d",
+   "x": 5800.0,
+   "y": 0.0,
+   "z": 0.0,
+   "width_mm": 700.0,
+   "height_mm": 820.0,
+   "depth_mm": 560.0,
+   "quantity": 1
+  },
+  {
+   "id": "M9",
+   "construction_id": "L4",
+   "b3d_file": "b3d/L4_v6.b3d",
+   "x": 6500.0,
+   "y": 0.0,
+   "z": 0.0,
+   "width_mm": 1000.0,
+   "height_mm": 820.0,
+   "depth_mm": 560.0,
+   "quantity": 1
+  },
+  {
+   "id": "M10",
+   "construction_id": "L2",
+   "b3d_file": "b3d/L2_v6.b3d",
+   "x": 7500.0,
+   "y": 0.0,
+   "z": 0.0,
+   "width_mm": 800.0,
+   "height_mm": 820.0,
+   "depth_mm": 560.0,
+   "quantity": 1
+  }
+ ],
+ "blocks": [
+  {
+   "name": "MOD_M1",
+   "count": 2
+  },
+  {
+   "name": "MOD_M2",
+   "count": 2
+  },
+  {
+   "name": "MOD_M3",
+   "count": 2
+  },
+  {
+   "name": "MOD_M4",
+   "count": 2
+  },
+  {
+   "name": "MOD_M5",
+   "count": 2
+  },
+  {
+   "name": "MOD_M6",
+   "count": 1
+  },
+  {
+   "name": "MOD_M7",
+   "count": 2
+  },
+  {
+   "name": "MOD_M8",
+   "count": 2
+  },
+  {
+   "name": "MOD_M9",
+   "count": 1
+  },
+  {
+   "name": "MOD_M10",
+   "count": 1
+  }
+ ],
+ "total_panels": 105,
+ "tree_file": "orders\\REAL-01\\REAL-01_TREE.json"
+}

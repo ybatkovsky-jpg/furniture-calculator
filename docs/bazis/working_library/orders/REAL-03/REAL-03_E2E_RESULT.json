@@ -1,0 +1,152 @@
+{
+ "project_id": "REAL-03",
+ "status": "ok",
+ "generated_at": "2026-12-15T14:55:29.821851+00:00",
+ "recognition_source": "data\\real_projects\\REAL-03\\CONFIRMED.json",
+ "confirmed": true,
+ "detailing_source": "assembled_b3d_tree",
+ "order_result": "orders\\REAL-03\\REAL-03_RESULT.json",
+ "b3d_file": "orders\\REAL-03\\REAL-03.b3d",
+ "tree_file": "orders\\REAL-03\\REAL-03_TREE.json",
+ "visualization_file": "orders\\REAL-03\\REAL-03_VISUAL.svg",
+ "geometry": {
+  "total_panels": 61,
+  "profile_panel_count": 0,
+  "billable_panel_count": 61,
+  "estimate_panel_count": 61,
+  "consistency": true
+ },
+ "primary_documents": {
+  "library_records": "docs\\bazis\\working_library\\library.json",
+  "raw_b3d_trees": "docs\\bazis\\working_library\\raw\\final_all_modules.json",
+  "price_list": "действующий прайс data/furniture.db"
+ },
+ "detailing_comparison": {
+  "ok": true,
+  "modules": [
+   {
+    "module_id": "M1",
+    "construction_id": "U3",
+    "actual_panels": 10,
+    "reference_panels": 10,
+    "actual_leaf_count": 137,
+    "reference_leaf_count": 137,
+    "panel_names_match": true,
+    "leaf_names_match": true,
+    "name_mismatch": 0,
+    "dimension_mismatch": 0,
+    "material_mismatch": 0
+   },
+   {
+    "module_id": "M2",
+    "construction_id": "U3",
+    "actual_panels": 10,
+    "reference_panels": 10,
+    "actual_leaf_count": 137,
+    "reference_leaf_count": 137,
+    "panel_names_match": true,
+    "leaf_names_match": true,
+    "name_mismatch": 0,
+    "dimension_mismatch": 0,
+    "material_mismatch": 0
+   },
+   {
+    "module_id": "M3",
+    "construction_id": "L3",
+    "actual_panels": 27,
+    "reference_panels": 27,
+    "actual_leaf_count": 189,
+    "reference_leaf_count": 189,
+    "panel_names_match": true,
+    "leaf_names_match": true,
+    "name_mismatch": 0,
+    "dimension_mismatch": 0,
+    "material_mismatch": 0
+   },
+   {
+    "module_id": "M4",
+    "construction_id": "T1",
+    "actual_panels": 14,
+    "reference_panels": 14,
+    "actual_leaf_count": 246,
+    "reference_leaf_count": 246,
+    "panel_names_match": true,
+    "leaf_names_match": true,
+    "name_mismatch": 0,
+    "dimension_mismatch": 0,
+    "material_mismatch": 0
+   }
+  ]
+ },
+ "cost_comparison": {
+  "ok": true,
+  "fields": [
+   {
+    "field": "purchase_known",
+    "actual": 63143.7,
+    "reference": 63143.7,
+    "absolute_delta": 0.0,
+    "relative_delta": 0.0
+   },
+   {
+    "field": "purchase_confirmed",
+    "actual": 63143.7,
+    "reference": 63143.7,
+    "absolute_delta": 0.0,
+    "relative_delta": 0.0
+   },
+   {
+    "field": "purchase_alternative",
+    "actual": 0.0,
+    "reference": 0.0,
+    "absolute_delta": 0.0,
+    "relative_delta": 0.0
+   },
+   {
+    "field": "purchase_assumed",
+    "actual": 0.0,
+    "reference": 0.0,
+    "absolute_delta": 0.0,
+    "relative_delta": 0.0
+   },
+   {
+    "field": "final_cash",
+    "actual": 214598.7,
+    "reference": 214598.7,
+    "absolute_delta": 0.0,
+    "relative_delta": 0.0
+   },
+   {
+    "field": "final_noncash",
+    "actual": 235058.57,
+    "reference": 235058.57,
+    "absolute_delta": 0.0,
+    "relative_delta": 0.0
+   },
+   {
+    "field": "profit",
+    "actual": 46517.0,
+    "reference": 46517.0,
+    "absolute_delta": 0.0,
+    "relative_delta": 0.0
+   }
+  ],
+  "actual_lines": 152,
+  "reference_lines": 152,
+  "actual_missing": 5,
+  "reference_missing": 5
+ },
+ "timings": {
+  "source_read": 0.0,
+  "confirmation": 0.0,
+  "plan": 0.023,
+  "assembly": 87.603,
+  "tree_extraction": 83.777,
+  "estimate": 0.166,
+  "reference_estimate": 0.104,
+  "comparison": 0.001,
+  "visualization": 0.002,
+  "total": 171.891
+ },
+ "note": "Распознавание/менеджерское подтверждение подано проверенным JSON; VLM повторно не вызывался. Стоимость сверена с первичным расчётом по библиотечным B3D-деревьям."
+}

@@ -1,0 +1,68 @@
+{
+ "order_id": "REAL-03",
+ "confirmed": true,
+ "tier": "base",
+ "source": "data\\real_projects\\REAL-03\\CONFIRMED.json",
+ "modules": [
+  {
+   "id": "M1",
+   "type": "upper",
+   "width": 1100.0,
+   "height": 720.0,
+   "depth": 350.0,
+   "quantity": 1,
+   "facades": {
+    "count": 3,
+    "type": "doors"
+   },
+   "drawers": {
+    "count": 0
+   }
+  },
+  {
+   "id": "M2",
+   "type": "upper",
+   "width": 1100.0,
+   "height": 720.0,
+   "depth": 350.0,
+   "quantity": 1,
+   "facades": {
+    "count": 3,
+    "type": "doors"
+   },
+   "drawers": {
+    "count": 0
+   }
+  },
+  {
+   "id": "M3",
+   "type": "lower_drawers",
+   "width": 600.0,
+   "height": 820.0,
+   "depth": 560.0,
+   "quantity": 1,
+   "facades": {
+    "count": 0,
+    "type": "drawers"
+   },
+   "drawers": {
+    "count": 4
+   }
+  },
+  {
+   "id": "M4",
+   "type": "tall_fridge",
+   "width": 700.0,
+   "height": 2470.0,
+   "depth": 600.0,
+   "quantity": 1,
+   "facades": {
+    "count": 1,
+    "type": "doors"
+   },
+   "drawers": {
+    "count": 0
+   }
+  }
+ ]
+}

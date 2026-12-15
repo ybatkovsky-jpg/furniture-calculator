@@ -42,6 +42,10 @@ from app.services.bazis_working_library_db import (
     ensure_library_db,
     load_library_db,
 )
+from app.services.bazis_order_acceptance import (
+    acceptance_payload,
+    order_visual_path,
+)
 from app.services.calc_engine import calculate_full_cost
 from app.services.calculation_persist import quote_from_result
 from app.services.image_analyzer import GeminiImageAnalyzer
@@ -654,6 +658,308 @@ async def real_kitchen_b3d() -> FileResponse:
 async def working_library_list() -> JSONResponse:
     """Опубликованная рабочая библиотека конструкций с версиями и журналом."""
     return JSONResponse(await load_library_db())
+
+
+WORKING_LIBRARY_DIR = Path("docs") / "bazis" / "working_library"
+ACCEPTANCE_ASSETS = {
+    "preview": (
+        WORKING_LIBRARY_DIR / "kitchen_v4" / "REAL_KITCHEN_02_v4_preview.png",
+        "image/png",
+        "REAL_KITCHEN_02_v4_preview.png",
+    ),
+    "b3d": (
+        WORKING_LIBRARY_DIR / "kitchen_v4" / "REAL_KITCHEN_02_v4.b3d",
+        "application/octet-stream",
+        "REAL_KITCHEN_02_v4.b3d",
+    ),
+    "blend": (
+        WORKING_LIBRARY_DIR / "kitchen_v4" / "REAL_KITCHEN_02_v4.blend",
+        "application/octet-stream",
+        "REAL_KITCHEN_02_v4.blend",
+    ),
+    "u3-pdf": (
+        WORKING_LIBRARY_DIR / "U3_PARTITION_ACCEPTANCE_2026-12-15.pdf",
+        "application/pdf",
+        "U3_PARTITION_ACCEPTANCE_2026-12-15.pdf",
+    ),
+}
+
+
+@app.get("/api/working-library/acceptance")
+async def working_library_acceptance(tier: str = "base") -> JSONResponse:
+    """Итоговая приёмка заказа: геометрия, раскрой, закупка и блокеры."""
+    try:
+        return JSONResponse(acceptance_payload(tier))
+    except FileNotFoundError as exc:
+        raise HTTPException(404, "Артефакты приёмки ещё не собраны") from exc
+
+
+@app.get("/api/working-library/acceptance/visual/{tier}")
+async def working_library_acceptance_visual(tier: str) -> FileResponse:
+    if tier not in {"base", "standard", "comfort"}:
+        raise HTTPException(404, "Комплектация не найдена")
+    path = order_visual_path(tier)
+    if path is None:
+        raise HTTPException(404, "Визуализация заказа не найдена")
+    return FileResponse(
+        path, media_type="image/svg+xml", filename=path.name
+    )
+
+
+@app.get("/api/working-library/acceptance/asset/{name}")
+async def working_library_acceptance_asset(name: str) -> FileResponse:
+    asset = ACCEPTANCE_ASSETS.get(name)
+    if asset is None:
+        raise HTTPException(404, "Файл приёмки не найден")
+    path, media_type, filename = asset
+    if not path.is_file():
+        raise HTTPException(404, "Файл приёмки не найден")
+    return FileResponse(path, media_type=media_type, filename=filename)
+
+
+_ACCEPTANCE_CSS = """
+body{font-family:Arial,Segoe UI,sans-serif;margin:24px;color:#18212f;
+background:#f4f6fa}
+h1{margin:0 0 6px;font-size:26px} h2{margin:0 0 10px;font-size:19px}
+.muted{color:#5d6b80;font-size:13px}
+.banner{background:#fff3cd;border:1px solid #f0c36d;padding:12px 16px;
+border-radius:10px;margin:16px 0}
+.card{background:#fff;border:1px solid #d9e0ea;border-radius:14px;
+padding:18px 20px;margin:16px 0}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.kpi{background:#f7f9fc;border:1px solid #e6ebf2;border-radius:9px;
+padding:9px 12px;min-width:150px}
+.kpi b{display:block;font-size:16px;margin-top:3px}
+table{border-collapse:collapse;width:100%;font-size:12px;margin-top:8px}
+th,td{text-align:left;padding:5px 7px;border-bottom:1px solid #eef2f6;
+vertical-align:top}
+th{background:#f7f9fc;position:sticky;top:0}
+.scroll{max-height:360px;overflow:auto;border:1px solid #e2e8f0;
+border-radius:8px}
+.tiers a{display:inline-block;margin:3px 6px 3px 0;padding:6px 12px;
+background:#fff;border:1px solid #cbd5e1;border-radius:999px;
+text-decoration:none;color:#18212f}
+.tiers a.active{background:#2f6fed;color:#fff;border-color:#2f6fed}
+.badge{padding:2px 7px;border-radius:999px;font-size:11px;
+background:#eef2f6}
+.badge.blocking{background:#fdecec;color:#a61b1b}
+.badge.warn{background:#fff6e5;color:#8a5a00}
+.badge.ok{background:#e8f7ee;color:#146c37}
+.issue{padding:8px 10px;border-left:4px solid #d64545;background:#fdf3f3;
+margin:6px 0;border-radius:6px}
+figure{margin:10px 0} img{max-width:100%;border:1px solid #d9e0ea;
+border-radius:10px;background:#fff}
+details{margin-top:8px} summary{cursor:pointer;color:#2f6fed}
+"""
+
+
+def _acceptance_page_html(data: dict[str, Any]) -> str:
+    e = html.escape
+
+    def money(value: Any) -> str:
+        if value is None:
+            return "—"
+        return f"{float(value):,.2f}".replace(",", " ")
+
+    tier = str(data.get("tier") or "base")
+    geo = data.get("geometry") or {}
+    detailing = data.get("detailing") or {}
+    cutting = data.get("cutting") or {}
+    procurement = data.get("procurement") or {}
+    alternative_scenario = data.get("alternative_scenario") or {}
+    cost = data.get("cost") or {}
+    profit = data.get("profit") or {}
+    visual = data.get("visualization") or {}
+    issues = data.get("blocking_issues") or []
+    tiers = "".join(
+        f'<a class="{"active" if item["tier"] == tier else ""}" '
+        f'href="/working-library/acceptance?tier={e(item["tier"])}">'
+        f'{e(item["name"])}</a>'
+        for item in data.get("tiers") or []
+    )
+    module_rows = "".join(
+        f"<tr><td>{e(str(item.get('name')))}</td>"
+        f"<td>{e(str(item.get('panels')))}</td>"
+        f"<td>{e(str((item.get('bounds') or {}).get('min')))}</td>"
+        f"<td>{e(str((item.get('bounds') or {}).get('max')))}</td></tr>"
+        for item in geo.get("modules") or []
+    )
+    position_rows = "".join(
+        f"<tr><td>{e(str(key))}</td>"
+        f"<td>{e(str(value.get('x_mm')))}</td>"
+        f"<td>{e(str(value.get('y_mm')))}</td>"
+        f"<td>{e(str(value.get('width_mm')))}×"
+        f"{e(str(value.get('height_mm')))}×"
+        f"{e(str(value.get('depth_mm')))}</td></tr>"
+        for key, value in (geo.get("positions") or {}).items()
+    )
+    product_rows = "".join(
+        f"<tr><td>{e(str(item.get('module')))}</td>"
+        f"<td>{e(str(item.get('name')))}</td>"
+        f"<td>{e(str(item.get('panels')))}</td></tr>"
+        for item in detailing.get("products") or []
+    )
+    panel_rows = "".join(
+        f"<tr><td>{e(str(item.get('name')))}</td>"
+        f"<td>{e(str(item.get('material')))}</td>"
+        f"<td>{e(str(item.get('length_mm')))}×"
+        f"{e(str(item.get('width_mm')))}×"
+        f"{e(str(item.get('thickness_mm')))}</td>"
+        f"<td>{e(str(item.get('quantity')))}</td></tr>"
+        for item in detailing.get("panels") or []
+    )
+    nesting_rows = "".join(
+        f"<tr><td>{e(str(item.get('key')))}</td>"
+        f"<td>{e(str(item.get('source')))}</td>"
+        f"<td>{e(str(item.get('sheets')))}</td>"
+        f"<td>{e(str(item.get('waste_percent')))}</td>"
+        f"<td>{e(str(item.get('sheet_format_mm')))}</td></tr>"
+        for item in cutting.get("nesting") or []
+    )
+    line_rows = "".join(
+        f"<tr><td>{e(str(item.get('article')))}</td>"
+        f"<td>{e(str(item.get('source')))}</td>"
+        f"<td>{e(str(item.get('price_name')))}</td>"
+        f"<td>{e(str(item.get('quantity')))} {e(str(item.get('unit')))}</td>"
+        f"<td>{money(item.get('amount_rub'))}</td>"
+        f"<td><span class=\"badge "
+        f"{'warn' if item.get('cost_class') == 'alternative' else ''}\">"
+        f"{e(str(item.get('cost_class')))}</span></td></tr>"
+        for item in procurement.get("lines") or []
+    )
+    missing_rows = "".join(
+        f"<tr><td>{e(str(item.get('source')))}</td>"
+        f"<td>{e(str(item.get('reason')))}</td>"
+        f"<td>{e(str(item.get('category')))}</td></tr>"
+        for item in procurement.get("missing") or []
+    )
+    issue_rows = "".join(
+        f'<div class="issue"><b>{e(str(item.get("code")))}</b> '
+        f'[{e(str(item.get("severity")))}] — '
+        f'{e(str(item.get("message")))}</div>'
+        for item in issues
+    )
+    component_rows = "".join(
+        f"<tr><td>{e(str(key))}</td><td>{money(value)}</td></tr>"
+        for key, value in (cost.get("components") or {}).items()
+    )
+    visual_svg = ""
+    if visual.get("order_svg"):
+        visual_svg = (
+            f'<figure><figcaption>Визуализация заказа '
+            f'{e(str(data.get("tier_name")))} (SVG)</figcaption>'
+            f'<img src="{e(str(visual["order_svg"]))}" alt="Заказ"></figure>'
+        )
+    return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<title>Итоговая приёмка REAL-KITCHEN-02</title><style>{_ACCEPTANCE_CSS}</style>
+</head><body>
+<h1>Итоговая приёмка заказа REAL-KITCHEN-02</h1>
+<div class="muted">Версия 4 · комплектация {e(str(data.get("tier_name")))} ·
+production_verified=false · статус {e(str(data.get("status")))}</div>
+<div class="tiers">{tiers}</div>
+<div class="banner"><b>Заказ не подтверждён.</b> Открытых блокирующих
+замечаний: {len(issues)}. Ни одна подпись технолога не подставлена
+автоматически.</div>
+
+<div class="card" id="geometry"><h2>Геометрия</h2>
+<div class="kpis">
+<div class="kpi">Панелей<b>{e(str(geo.get("total_panels")))}</b></div>
+<div class="kpi">Модулей<b>{len(geo.get("modules") or [])}</b></div>
+<div class="kpi">B3D SHA-256<b class="muted">{e(str((geo.get("b3d") or {}).get("sha256")))}</b></div>
+</div>
+<p><a href="/api/working-library/acceptance/asset/b3d">Скачать единый B3D</a> ·
+<a href="/api/working-library/acceptance/asset/blend">Скачать Blender</a> ·
+<a href="/api/working-library/acceptance/asset/u3-pdf">Чертёж U3 PDF</a></p>
+<table><thead><tr><th>Модуль</th><th>Панелей</th><th>Min</th><th>Max</th></tr></thead>
+<tbody>{module_rows}</tbody></table>
+<details><summary>Фактические координаты модулей</summary>
+<table><thead><tr><th>Модуль</th><th>X</th><th>Y</th><th>Ш×В×Г</th></tr></thead>
+<tbody>{position_rows}</tbody></table></details></div>
+
+<div class="card" id="detailing"><h2>Деталировка</h2>
+<p>Изделий: {e(str(detailing.get("product_count")))} · панелей:
+{e(str(detailing.get("panel_count")))}.</p>
+<table><thead><tr><th>Модуль</th><th>Изделие</th><th>Панелей</th></tr></thead>
+<tbody>{product_rows}</tbody></table>
+<details><summary>Полная деталировка (панели)</summary>
+<div class="scroll"><table><thead><tr><th>Деталь</th><th>Материал</th>
+<th>Д×Ш×Т, мм</th><th>Кол-во</th></tr></thead><tbody>{panel_rows}</tbody>
+</table></div></details></div>
+
+<div class="card" id="cutting"><h2>Раскрой</h2>
+<div class="kpis"><div class="kpi">Листов<b>{e(str(cutting.get("total_sheets")))}</b></div>
+<div class="kpi">Групп раскроя<b>{e(str(cutting.get("groups")))}</b></div></div>
+<table><thead><tr><th>Ключ</th><th>Материал</th><th>Листов</th>
+<th>Отход, %</th><th>Формат листа, мм</th></tr></thead>
+<tbody>{nesting_rows}</tbody></table></div>
+
+<div class="card" id="procurement"><h2>Закупка</h2>
+<div class="kpis">
+<div class="kpi">Известная закупка<b>{money(procurement.get("purchase_known"))} ₽</b></div>
+<div class="kpi">Подтверждённая<b>{money(procurement.get("purchase_confirmed"))} ₽</b></div>
+<div class="kpi">Альтернативная<b>{money(procurement.get("purchase_alternative"))} ₽</b></div>
+<div class="kpi">Допущения<b>{money(procurement.get("purchase_assumed"))} ₽</b></div>
+<div class="kpi">Неподтв. количества<b>{money(procurement.get("purchase_unverified_quantity"))} ₽</b></div>
+</div>
+<p class="muted">Строк закупки: {e(str(procurement.get("lines_total")))}.
+Альтернативные строки не входят в подтверждённую сумму.</p>
+<p class="muted">Альтернативный сценарий (не подтверждён): известно
+{money(alternative_scenario.get("purchase_known"))} ₽, из них
+альтернативные {money(alternative_scenario.get("purchase_alternative"))} ₽;
+подтверждено {money(alternative_scenario.get("purchase_confirmed"))} ₽.
+Complete={e(str(alternative_scenario.get("complete")))}.</p>
+<details open><summary>Строки закупки</summary>
+<div class="scroll"><table><thead><tr><th>Артикул</th><th>Источник</th>
+<th>Позиция прайса</th><th>Кол-во</th><th>Сумма, ₽</th><th>Класс</th></tr></thead>
+<tbody>{line_rows}</tbody></table></div></details>
+<h3>Недостающие позиции</h3>
+<table><thead><tr><th>Источник</th><th>Причина</th><th>Категория</th></tr></thead>
+<tbody>{missing_rows}</tbody></table></div>
+
+<div class="card" id="cost"><h2>Себестоимость</h2>
+<table><thead><tr><th>Компонент</th><th>Сумма, ₽</th></tr></thead>
+<tbody>{component_rows}</tbody></table>
+<div class="kpis">
+<div class="kpi">Изготовление<b>{money(cost.get("manufacturing"))} ₽</b></div>
+<div class="kpi">Монтаж<b>{money(cost.get("installation"))} ₽</b></div>
+<div class="kpi">Проектирование<b>{money(cost.get("design"))} ₽</b></div>
+<div class="kpi">Прочие<b>{money(cost.get("overhead"))} ₽</b></div>
+<div class="kpi">Доставка<b>{money(cost.get("delivery_client"))} ₽</b></div>
+<div class="kpi">Итого база<b>{money(cost.get("subtotal"))} ₽</b></div>
+</div></div>
+
+<div class="card" id="profit"><h2>Прибыль</h2>
+<div class="kpis">
+<div class="kpi">Прибыль<b>{money(profit.get("profit"))} ₽</b></div>
+<div class="kpi">Зарплаты<b>{money(profit.get("salaries"))} ₽</b></div>
+<div class="kpi">Мебель наличными<b>{money(profit.get("furniture_cash"))} ₽</b></div>
+<div class="kpi">Итог наличными<b>{money(profit.get("final_cash"))} ₽</b></div>
+<div class="kpi">Итог безнал<b>{money(profit.get("final_noncash"))} ₽</b></div>
+</div></div>
+
+<div class="card" id="visualization"><h2>Визуализация</h2>
+<figure><figcaption>Фактическая сборка восьми модулей (Blender preview)
+</figcaption><img src="{e(str(visual.get("preview")))}" alt="Кухня"></figure>
+{visual_svg}
+<p class="muted">Файлы: <a href="{e(str(visual.get("b3d")))}">B3D</a> ·
+<a href="{e(str(visual.get("blend")))}">Blender</a> ·
+<a href="{e(str(visual.get("u3_pdf")))}">чертёж U3</a>.</p></div>
+
+<div class="card" id="blocking"><h2>Блокирующие замечания</h2>
+{issue_rows or "<p>Блокирующих замечаний нет.</p>"}</div>
+<p class="muted">Данные — ORDER_{e(tier.upper())}_2026-12-15.json,
+манифест сборки кухни и рабочая библиотека. Рабочая БД и финансовая
+политика не изменялись.</p>
+</body></html>"""
+
+
+@app.get("/working-library/acceptance", response_class=HTMLResponse)
+async def working_library_acceptance_page(tier: str = "base") -> HTMLResponse:
+    try:
+        payload = acceptance_payload(tier)
+    except FileNotFoundError as exc:
+        raise HTTPException(404, "Артефакты приёмки ещё не собраны") from exc
+    return HTMLResponse(_acceptance_page_html(payload))
 
 
 @app.post("/api/working-library/approve")

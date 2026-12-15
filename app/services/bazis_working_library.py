@@ -658,12 +658,16 @@ def combined_library_spec(
     matches: list[dict] | None = None,
     project_name: str = "library",
     project_number: str | None = None,
+    construction_ids: dict[str, str] | None = None,
 ) -> dict:
     """Единая спецификация заказа из всех модулей: общий раскрой и счёт."""
     products = []
     for module_id, tree in trees.items():
         spec = library_tree_to_spec(
-            tree, module_id, project_name=project_name
+            tree,
+            module_id,
+            project_name=project_name,
+            construction_id=(construction_ids or {}).get(module_id),
         )
         products.extend(deepcopy(spec.products))
     combined = BazisSpec(

@@ -1,0 +1,22 @@
+{
+ "order_id": "ORDER-AUTO-02",
+ "confirmed": true,
+ "tier": "base",
+ "source": "подтверждённый состав без подходящей библиотечной конструкции",
+ "modules": [
+  {
+   "id": "M1",
+   "type": "lower_base",
+   "width": 650,
+   "height": 820,
+   "depth": 560
+  },
+  {
+   "id": "M2",
+   "type": "lower_drawers",
+   "width": 550,
+   "height": 820,
+   "depth": 560
+  }
+ ]
+}

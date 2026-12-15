@@ -1,0 +1,101 @@
+{
+ "order_id": "ORDER-AUTO-02",
+ "status": "blocked",
+ "detailing_source": null,
+ "client_price_allowed": false,
+ "blocking": [
+  "модуль M1: размеры вне разрешённых адаптаций",
+  "модуль M2: размеры вне разрешённых адаптаций"
+ ],
+ "options": [
+  {
+   "module_id": "M1",
+   "message": "модуль M1: размеры вне разрешённых адаптаций",
+   "options": [
+    {
+     "construction_id": "L1",
+     "type": "lower_base",
+     "dimensions_mm": {
+      "width_mm": 700.0,
+      "height_mm": 820.0,
+      "depth_mm": 560.0
+     },
+     "deltas_mm": {
+      "width_mm": -50.0,
+      "height_mm": 0.0,
+      "depth_mm": 0.0
+     },
+     "score": 50.0,
+     "status": "blocked",
+     "delays": [
+      "width_mm: 650 вне диапазона 700…700"
+     ],
+     "b3d_file": "b3d/L1_v6.b3d",
+     "features": {
+      "doors": 2,
+      "drawers": 0,
+      "drawer_box_panels": 0,
+      "partitions": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "glass_panels": 0,
+      "profiles_108": 0,
+      "backs": 1,
+      "hinge_sets": 4,
+      "glass_holders": 0
+     },
+     "adaptation_history_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 10.0
+     }
+    }
+   ]
+  },
+  {
+   "module_id": "M2",
+   "message": "модуль M2: размеры вне разрешённых адаптаций",
+   "options": [
+    {
+     "construction_id": "L3",
+     "type": "lower_drawers",
+     "dimensions_mm": {
+      "width_mm": 600.0,
+      "height_mm": 820.0,
+      "depth_mm": 560.0
+     },
+     "deltas_mm": {
+      "width_mm": -50.0,
+      "height_mm": 0.0,
+      "depth_mm": 0.0
+     },
+     "score": 50.0,
+     "status": "blocked",
+     "delays": [
+      "width_mm: 550 вне диапазона 600…600"
+     ],
+     "b3d_file": "b3d/L3_v6.b3d",
+     "features": {
+      "doors": 0,
+      "drawers": 4,
+      "drawer_box_panels": 16,
+      "partitions": 0,
+      "shelves": 0,
+      "glass_shelves": 0,
+      "glass_panels": 0,
+      "profiles_108": 0,
+      "backs": 1,
+      "hinge_sets": 0,
+      "glass_holders": 0
+     },
+     "adaptation_history_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 10.0
+     }
+    }
+   ]
+  }
+ ],
+ "source": "tests\\fixtures\\auto_order_blocked.json"
+}

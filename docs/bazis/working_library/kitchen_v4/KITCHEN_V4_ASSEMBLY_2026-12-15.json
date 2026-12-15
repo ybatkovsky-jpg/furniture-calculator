@@ -1,0 +1,444 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "version": 4,
+ "generated_by": "BASIS 2022.12 через scripts/bazis_script_runner.py",
+ "b3d": {
+  "file": "kitchen_v4/REAL_KITCHEN_02_v4.b3d",
+  "sha256": "7f74d3f848c2c282efc5e182253d95b85eb91de524943abc45ee9f17acee1318",
+  "bytes": 825450
+ },
+ "positions": {
+  "T1": {
+   "x_mm": 0,
+   "y_mm": 0.0,
+   "width_mm": 700,
+   "height_mm": 2470,
+   "depth_mm": 600
+  },
+  "U1": {
+   "x_mm": 700,
+   "y_mm": 1500,
+   "width_mm": 700,
+   "height_mm": 720,
+   "depth_mm": 350
+  },
+  "U2": {
+   "x_mm": 1800,
+   "y_mm": 1500,
+   "width_mm": 900,
+   "height_mm": 720,
+   "depth_mm": 350
+  },
+  "U3": {
+   "x_mm": 2700,
+   "y_mm": 1500,
+   "width_mm": 1100,
+   "height_mm": 720,
+   "depth_mm": 350
+  },
+  "L1": {
+   "x_mm": 700,
+   "y_mm": 0.0,
+   "width_mm": 700,
+   "height_mm": 820,
+   "depth_mm": 560
+  },
+  "L2": {
+   "x_mm": 1400,
+   "y_mm": 0.0,
+   "width_mm": 800,
+   "height_mm": 820,
+   "depth_mm": 560
+  },
+  "L3": {
+   "x_mm": 2200,
+   "y_mm": 0.0,
+   "width_mm": 600,
+   "height_mm": 820,
+   "depth_mm": 560
+  },
+  "L4": {
+   "x_mm": 2800,
+   "y_mm": 0.0,
+   "width_mm": 1000,
+   "height_mm": 820,
+   "depth_mm": 560
+  }
+ },
+ "modules": [
+  {
+   "name": "KIT_T1",
+   "panels": 14,
+   "bounds": {
+    "min": [
+     -7.146638836275088e-11,
+     -9.109157872444484e-12,
+     -2.2204460492505128e-14
+    ],
+    "max": [
+     700.0000000000714,
+     2540,
+     646.0000005618726
+    ]
+   }
+  },
+  {
+   "name": "KIT_U1",
+   "panels": 15,
+   "bounds": {
+    "min": [
+     699.9999999999287,
+     1499.0000001463425,
+     -1.7514910305539222e-06
+    ],
+    "max": [
+     1400.0000000000714,
+     2220,
+     370.00000000000006
+    ]
+   }
+  },
+  {
+   "name": "KIT_U2",
+   "panels": 14,
+   "bounds": {
+    "min": [
+     1799.9999999999286,
+     1499.9999999999998,
+     -1.7514910305539222e-06
+    ],
+    "max": [
+     2700.0000000000714,
+     2220,
+     396.00000056187264
+    ]
+   }
+  },
+  {
+   "name": "KIT_U3",
+   "panels": 10,
+   "bounds": {
+    "min": [
+     2699.9999999999286,
+     1499.9999999999998,
+     -1.7514910305539222e-06
+    ],
+    "max": [
+     3800.0000000000714,
+     2220,
+     396.00000056187264
+    ]
+   }
+  },
+  {
+   "name": "KIT_L1",
+   "panels": 10,
+   "bounds": {
+    "min": [
+     699.9999999999287,
+     -9.379164112033322e-12,
+     -1.7763568394002704e-13
+    ],
+    "max": [
+     1400.0000000000714,
+     858,
+     606.0000005618726
+    ]
+   }
+  },
+  {
+   "name": "KIT_L2",
+   "panels": 8,
+   "bounds": {
+    "min": [
+     1399.9999999999286,
+     -9.379164112033322e-12,
+     -1.9984014443253017e-13
+    ],
+    "max": [
+     2200.0000000000714,
+     858,
+     606.0000005618726
+    ]
+   }
+  },
+  {
+   "name": "KIT_L3",
+   "panels": 27,
+   "bounds": {
+    "min": [
+     2199.9999999999286,
+     -9.322320693172514e-12,
+     -10.000000000000004
+    ],
+    "max": [
+     2800.0000000000714,
+     820.0000000019797,
+     606.000000561864
+    ]
+   }
+  },
+  {
+   "name": "KIT_L4",
+   "panels": 9,
+   "bounds": {
+    "min": [
+     2799.9999999999286,
+     -9.407585821463726e-12,
+     -2.3980817331971574e-13
+    ],
+    "max": [
+     3800.0000000000714,
+     858,
+     606.0000005618726
+    ]
+   }
+  }
+ ],
+ "total_panels": 107,
+ "panels_from_model_foreach": 98,
+ "tiers": {
+  "base": {
+   "tier": "base",
+   "name": "Стандарт",
+   "financial": {
+    "purchase_known": 80690.18,
+    "purchase_confirmed": 75700.18,
+    "purchase_assumed": 4990.0,
+    "purchase_unverified_quantity": 0.0,
+    "purchase_alternative": 0.0,
+    "manufacturing": 64552.0,
+    "installation": 39046.0,
+    "design": 6455.0,
+    "overhead": 4035.0,
+    "subtotal": 197278.18,
+    "profit": 59183.0,
+    "salaries": 3847.0,
+    "furniture_cash": 260308.18,
+    "delivery_client": 10000.0,
+    "final_cash": 270308.18,
+    "final_noncash": 296339.0,
+    "delivery_trips": 1,
+    "delivery_charged_once": 10000.0,
+    "measurement": 2500.0
+   },
+   "articles": {
+    "ldsp": {
+     "article": "CAT-00302",
+     "price_name": "LAMARTY однотон"
+    },
+    "hdf": {
+     "article": "CAT-00305",
+     "price_name": "ХДФ"
+    },
+    "glass": {
+     "article": "CAT-00108",
+     "price_name": "Стекло (кв. м)"
+    },
+    "edge": {
+     "article": "CAT-00012",
+     "price_name": "EXTRAVERT 0,4*19"
+    },
+    "facades_18": {
+     "article": "CAT-00306",
+     "price_name": "EVOGLOSS 18мм"
+    },
+    "facades_16": {
+     "article": "CAT-00307",
+     "price_name": "EVOGLOSS 16мм"
+    },
+    "hinges": {
+     "article": "CAT-00109",
+     "price_name": "Петля Боярд EVO 90°"
+    },
+    "handles": {
+     "article": "CAT-00493",
+     "price_name": "Ручка торцевая"
+    },
+    "drawers": {
+     "article": "CAT-00429",
+     "price_name": "Направлющие скрытого монтажа Tandem доводчик 500"
+    }
+   },
+   "all_articles": [
+    "CAT-00012",
+    "CAT-00108",
+    "CAT-00109",
+    "CAT-00302",
+    "CAT-00305",
+    "CAT-00306",
+    "CAT-00307",
+    "CAT-00429",
+    "CAT-00493",
+    "CAT-00523",
+    "CAT-00524",
+    "CAT-00525"
+   ]
+  },
+  "standard": {
+   "tier": "standard",
+   "name": "Премиум",
+   "financial": {
+    "purchase_known": 97893.0,
+    "purchase_confirmed": 92903.0,
+    "purchase_assumed": 4990.0,
+    "purchase_unverified_quantity": 0.0,
+    "purchase_alternative": 0.0,
+    "manufacturing": 78314.0,
+    "installation": 47239.0,
+    "design": 7831.0,
+    "overhead": 4895.0,
+    "subtotal": 238672.0,
+    "profit": 71602.0,
+    "salaries": 4654.0,
+    "furniture_cash": 314928.0,
+    "delivery_client": 10000.0,
+    "final_cash": 324928.0,
+    "final_noncash": 356420.8,
+    "delivery_trips": 1,
+    "delivery_charged_once": 10000.0,
+    "measurement": 2500.0
+   },
+   "articles": {
+    "ldsp": {
+     "article": "CAT-00303",
+     "price_name": "LAMARTY текстуры"
+    },
+    "hdf": {
+     "article": "CAT-00305",
+     "price_name": "ХДФ"
+    },
+    "glass": {
+     "article": "CAT-00108",
+     "price_name": "Стекло (кв. м)"
+    },
+    "edge": {
+     "article": "CAT-00008",
+     "price_name": "EGGER 0,4*19"
+    },
+    "facades_18": {
+     "article": "CAT-00346",
+     "price_name": "ФАСАДЫ АКРИЛОВЫЕ 18ММ МАТОВЫЙ"
+    },
+    "facades_16": {
+     "article": "CAT-00307",
+     "price_name": "EVOGLOSS 16мм"
+    },
+    "hinges": {
+     "article": "CAT-00112",
+     "price_name": "Петля Боярд EVO 155°"
+    },
+    "handles": {
+     "article": "CAT-00493",
+     "price_name": "Ручка торцевая"
+    },
+    "drawers": {
+     "article": "CAT-00429",
+     "price_name": "Направлющие скрытого монтажа Tandem доводчик 500"
+    }
+   },
+   "all_articles": [
+    "CAT-00008",
+    "CAT-00108",
+    "CAT-00112",
+    "CAT-00303",
+    "CAT-00305",
+    "CAT-00307",
+    "CAT-00346",
+    "CAT-00429",
+    "CAT-00493",
+    "CAT-00523",
+    "CAT-00524",
+    "CAT-00525"
+   ]
+  },
+  "comfort": {
+   "tier": "comfort",
+   "name": "VIP",
+   "financial": {
+    "purchase_known": 125659.21000000002,
+    "purchase_confirmed": 120669.21,
+    "purchase_assumed": 4990.0,
+    "purchase_unverified_quantity": 0.0,
+    "purchase_alternative": 0.0,
+    "manufacturing": 100527.0,
+    "installation": 60463.0,
+    "design": 10053.0,
+    "overhead": 6283.0,
+    "subtotal": 305485.21,
+    "profit": 91646.0,
+    "salaries": 5957.0,
+    "furniture_cash": 403088.21,
+    "delivery_client": 10000.0,
+    "final_cash": 413088.21,
+    "final_noncash": 453397.03,
+    "delivery_trips": 1,
+    "delivery_charged_once": 10000.0,
+    "measurement": 2500.0
+   },
+   "articles": {
+    "ldsp": {
+     "article": "CAT-00001",
+     "price_name": "EGGER ЛДСП"
+    },
+    "hdf": {
+     "article": "CAT-00305",
+     "price_name": "ХДФ"
+    },
+    "glass": {
+     "article": "CAT-00108",
+     "price_name": "Стекло (кв. м)"
+    },
+    "edge": {
+     "article": "CAT-00008",
+     "price_name": "EGGER 0,4*19"
+    },
+    "facades_18": {
+     "article": "CAT-00344",
+     "price_name": "ФАСАДЫ АКРИЛОВЫЕ 18ММ ГЛЯНЕЦ"
+    },
+    "facades_16": {
+     "article": "CAT-00307",
+     "price_name": "EVOGLOSS 16мм"
+    },
+    "hinges": {
+     "article": "CAT-00361",
+     "price_name": "Петля Блюм 155°"
+    },
+    "handles": {
+     "article": "CAT-00493",
+     "price_name": "Ручка торцевая"
+    },
+    "drawers": {
+     "article": "CAT-00429",
+     "price_name": "Направлющие скрытого монтажа Tandem доводчик 500"
+    }
+   },
+   "all_articles": [
+    "CAT-00001",
+    "CAT-00008",
+    "CAT-00108",
+    "CAT-00305",
+    "CAT-00307",
+    "CAT-00344",
+    "CAT-00361",
+    "CAT-00429",
+    "CAT-00493",
+    "CAT-00523",
+    "CAT-00524",
+    "CAT-00525"
+   ]
+  }
+ },
+ "source_modules": {
+  "L1": "8b40ddd46120d6cc9bb676300cca0094e967606ca7e7d478b6b8a99e76c2a3f4",
+  "L2": "64688413c63f49f9acbfc8af5f72cb612de1e8d96502f1661c9fcf8bc7ba0ec2",
+  "L3": "cc3245047b532c514433b2a90724953b475660bacc278f85ce38833c492491b5",
+  "L4": "efcc08a76b76f71e2a0326071e64206742b461822b256bef7fd301e1aebec469",
+  "U1": "d792c9c4653a087f7a4dc90effb6d61a598c43b6b070667b78da8b1921fb65fd",
+  "U2": "1a3b5bb6019c50391b39bc9ecca9b3f3893b1868334cfc5cc85e895763ab4f40",
+  "U3": "7289ea16f409d8e20d11ddb0aa2750e5d355462ac535b96bb039005e82788774",
+  "T1": "251cd3f5321e618333ee4d77b1e5202781e31181aae913728b3937799ac34018"
+ },
+ "note": "Единый B3D и Blender-сцена используют фактическое расположение восьми модулей. Артикулы — действующий прайс, не БАЗИС-демо."
+}

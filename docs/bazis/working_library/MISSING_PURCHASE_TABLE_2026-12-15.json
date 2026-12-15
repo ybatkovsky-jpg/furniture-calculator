@@ -1,0 +1,246 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "generated_at": "2026-12-15T11:18:55.226817+00:00",
+ "note": "Девять недостающих закупочных позиций. Количества — на заказ из восьми модулей (Стандарт/Премиум/VIP совпадают). Цены доступны только в альтернативном реестре и НЕ входят в подтверждённую закупку purchase_confirmed.",
+ "positions": 9,
+ "rows": [
+  {
+   "index": 1,
+   "source": "Фиксатор задней стенки | FZS",
+   "article": "FZS",
+   "alternative_article": "ALT-FZS",
+   "quantity": 81.0,
+   "quantity_text": "81",
+   "unit": "шт",
+   "modules": {
+    "L1": 9.0,
+    "L2": 9.0,
+    "L3": 9.0,
+    "T1": 18.0,
+    "U1": 12.0,
+    "U2": 12.0,
+    "U3": 12.0
+   },
+   "quantities_by_tier": {
+    "BASE": 81.0,
+    "STANDARD": 81.0,
+    "COMFORT": 81.0
+   },
+   "same_quantity_all_tiers": true,
+   "source_evidence": "2023MKG.xlsx, лист Sheet1, строка 4108: FZS 3.1",
+   "source_short": "2023MKG.xlsx, лист Sheet1, строка 4108: FZS 3.1",
+   "alternative_name": "Фиксатор задней стенки — справочная цена БАЗИС",
+   "unit_price": 3.1,
+   "price_basis": "bazis_material_reference",
+   "confirmed": false
+  },
+  {
+   "index": 2,
+   "source": "Шуруп 4х25 | S-4x25",
+   "article": "S-4x25",
+   "alternative_article": "ALT-S-4x25",
+   "quantity": 16.0,
+   "quantity_text": "16",
+   "unit": "шт",
+   "modules": {
+    "L1": 6.0,
+    "L2": 6.0,
+    "L3": 4.0
+   },
+   "quantities_by_tier": {
+    "BASE": 16.0,
+    "STANDARD": 16.0,
+    "COMFORT": 16.0
+   },
+   "same_quantity_all_tiers": true,
+   "source_evidence": "2023MKG.xlsx, лист Sheet1, строка 2180: S-4x25 0.2",
+   "source_short": "2023MKG.xlsx, лист Sheet1, строка 2180: S-4x25 0.2",
+   "alternative_name": "Шуруп 4х25 — справочная цена БАЗИС",
+   "unit_price": 0.2,
+   "price_basis": "bazis_material_reference",
+   "confirmed": false
+  },
+  {
+   "index": 3,
+   "source": "Гвоздь 2х20 | Gv-2x20",
+   "article": "Gv-2x20",
+   "alternative_article": "ALT-Gv-2x20",
+   "quantity": 15.0,
+   "quantity_text": "15",
+   "unit": "шт",
+   "modules": {
+    "L1": 5.0,
+    "L2": 6.0,
+    "L3": 4.0
+   },
+   "quantities_by_tier": {
+    "BASE": 15.0,
+    "STANDARD": 15.0,
+    "COMFORT": 15.0
+   },
+   "same_quantity_all_tiers": true,
+   "source_evidence": "2023MKG.xlsx, лист Sheet1, строка 2159: Gv-2x20 0.001",
+   "source_short": "2023MKG.xlsx, лист Sheet1, строка 2159: Gv-2x20 0.001",
+   "alternative_name": "Гвоздь 2х20 — справочная цена БАЗИС",
+   "unit_price": 0.001,
+   "price_basis": "bazis_material_reference",
+   "confirmed": false
+  },
+  {
+   "index": 4,
+   "source": "Полкодержатель ЛДСП | PL-D5x9",
+   "article": "PL-D5x9",
+   "alternative_article": "ALT-PL-D5x9",
+   "quantity": 32.0,
+   "quantity_text": "32",
+   "unit": "шт",
+   "modules": {
+    "L1": 4.0,
+    "L2": 4.0,
+    "T1": 20.0,
+    "U3": 4.0
+   },
+   "quantities_by_tier": {
+    "BASE": 32.0,
+    "STANDARD": 32.0,
+    "COMFORT": 32.0
+   },
+   "same_quantity_all_tiers": true,
+   "source_evidence": "2023MKG.xlsx, лист Sheet1, строка 2175: PL-D5x9 0.36",
+   "source_short": "2023MKG.xlsx, лист Sheet1, строка 2175: PL-D5x9 0.36",
+   "alternative_name": "Полкодержатель ЛДСП — справочная цена БАЗИС",
+   "unit_price": 0.36,
+   "price_basis": "bazis_material_reference",
+   "confirmed": false
+  },
+  {
+   "index": 5,
+   "source": "Полкодержатель стекло | PG-D5x9",
+   "article": "PG-D5x9",
+   "alternative_article": "ALT-PG-D5x9",
+   "quantity": 24.0,
+   "quantity_text": "24",
+   "unit": "шт",
+   "modules": {
+    "U1": 12.0,
+    "U2": 12.0
+   },
+   "quantities_by_tier": {
+    "BASE": 24.0,
+    "STANDARD": 24.0,
+    "COMFORT": 24.0
+   },
+   "same_quantity_all_tiers": true,
+   "source_evidence": "2023MKG.xlsx, лист Sheet1, строка 2178: PG-D5x9 3.0",
+   "source_short": "2023MKG.xlsx, лист Sheet1, строка 2178: PG-D5x9 3.0",
+   "alternative_name": "Полкодержатель стекло — справочная цена БАЗИС",
+   "unit_price": 3.0,
+   "price_basis": "bazis_material_reference",
+   "confirmed": false
+  },
+  {
+   "index": 6,
+   "source": "Демпфер силиконовый | DS",
+   "article": "DS",
+   "alternative_article": "ALT-DS",
+   "quantity": 44.0,
+   "quantity_text": "44",
+   "unit": "шт",
+   "modules": {
+    "L1": 4.0,
+    "L2": 4.0,
+    "L3": 16.0,
+    "L4": 4.0,
+    "T1": 4.0,
+    "U1": 4.0,
+    "U2": 4.0,
+    "U3": 4.0
+   },
+   "quantities_by_tier": {
+    "BASE": 44.0,
+    "STANDARD": 44.0,
+    "COMFORT": 44.0
+   },
+   "same_quantity_all_tiers": true,
+   "source_evidence": "2023MKG.xlsx, лист Sheet1, строка 4102: DS 1.0",
+   "source_short": "2023MKG.xlsx, лист Sheet1, строка 4102: DS 1.0",
+   "alternative_name": "Демпфер силиконовый — справочная цена БАЗИС",
+   "unit_price": 1.0,
+   "price_basis": "bazis_material_reference",
+   "confirmed": false
+  },
+  {
+   "index": 7,
+   "source": "MODUS профиль-ручка KB93 врезной, без подсветки | KB93",
+   "article": "KB93",
+   "alternative_article": "ALT-KB93",
+   "quantity": 0.668,
+   "quantity_text": "0,668",
+   "unit": "м",
+   "modules": {
+    "U1": 0.668
+   },
+   "quantities_by_tier": {
+    "BASE": 0.668,
+    "STANDARD": 0.668,
+    "COMFORT": 0.668
+   },
+   "same_quantity_all_tiers": true,
+   "source_evidence": "архивная смета 29.06, строка 299: GOLA горизонтальный 3 м — 3550; действующий прайс CAT-00478 — 3550/шт; пересчёт 3550/3",
+   "source_short": "архивная смета 29.06, строка 299: GOLA горизонтальный 3 м — 3550; действующий прайс CAT-00478 — 3550/шт; пересчёт 3550/3",
+   "alternative_name": "GOLA профиль горизонтальный 3 м (C,L) — пересчёт на метр",
+   "unit_price": 1183.3333333333333,
+   "price_basis": "archive_and_current_price_conversion",
+   "confirmed": false
+  },
+  {
+   "index": 8,
+   "source": "Профиль 108 стеклодержатель | PPG108G",
+   "article": "PPG108G",
+   "alternative_article": "ALT-PPG108G",
+   "quantity": 5.4158,
+   "quantity_text": "5,416",
+   "unit": "м",
+   "modules": {
+    "U1": 2.5079,
+    "U2": 2.9079
+   },
+   "quantities_by_tier": {
+    "BASE": 5.4158,
+    "STANDARD": 5.4158,
+    "COMFORT": 5.4158
+   },
+   "same_quantity_all_tiers": true,
+   "source_evidence": "архивная смета «Расчет кухни с корректировками 29.06», строка 308: Фасадный рамочный профиль Ф 1-17 (RF 08), 3 м — 1500",
+   "source_short": "архивная смета «Расчет кухни с корректировками 29.06», строка 308: Фасадный рамочный профиль Ф 1-17 (RF 08), 3 м — 1500",
+   "alternative_name": "Фасадный рамочный профиль Ф 1-17 (RF 08), 3 м — на метр",
+   "unit_price": 500.0,
+   "price_basis": "archive_estimate_conversion",
+   "confirmed": false
+  },
+  {
+   "index": 9,
+   "source": "Уголок | UCZMF",
+   "article": "UCZMF",
+   "alternative_article": "ALT-UCZMF",
+   "quantity": 4.0,
+   "quantity_text": "4",
+   "unit": "шт",
+   "modules": {
+    "L4": 4.0
+   },
+   "quantities_by_tier": {
+    "BASE": 4.0,
+    "STANDARD": 4.0,
+    "COMFORT": 4.0
+   },
+   "same_quantity_all_tiers": true,
+   "source_evidence": "архивная смета 29.06, строка 302: комплект уголков для цоколя — 250; L4 содержит 4 уголка; принято 250/4",
+   "source_short": "архивная смета 29.06, строка 302: комплект уголков для цоколя — 250; L4 содержит 4 уголка; принято 250/4",
+   "alternative_name": "Комплект уголков для цоколя — на один уголок",
+   "unit_price": 62.5,
+   "price_basis": "archive_estimate_conversion",
+   "confirmed": false
+  }
+ ]
+}

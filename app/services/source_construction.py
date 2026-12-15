@@ -100,6 +100,50 @@ def load_source_panels(details_path: str | Path) -> list[dict[str, Any]]:
     return rows
 
 
+def load_materials_report(path: str | Path) -> list[dict[str, Any]]:
+    """PRO100 materials.txt: материал, количество, единица."""
+    target = Path(path)
+    rows: list[dict[str, Any]] = []
+    if not target.is_file():
+        return rows
+    for line in target.read_text(
+        encoding="utf-8", errors="replace"
+    ).splitlines():
+        parts = [part.strip() for part in line.lstrip("\ufeff").split("\t")]
+        if len(parts) < 3 or not parts[0]:
+            continue
+        try:
+            quantity = float(parts[1].replace(",", "."))
+        except ValueError:
+            continue
+        rows.append({
+            "name": parts[0],
+            "quantity": quantity,
+            "unit": parts[2],
+        })
+    return rows
+
+
+def load_elements_report(path: str | Path) -> list[dict[str, Any]]:
+    """PRO100 elements.txt: наименование и количество фурнитуры."""
+    target = Path(path)
+    rows: list[dict[str, Any]] = []
+    if not target.is_file():
+        return rows
+    for line in target.read_text(
+        encoding="utf-8", errors="replace"
+    ).splitlines():
+        parts = [part.strip() for part in line.lstrip("\ufeff").split("\t")]
+        if len(parts) < 2 or not parts[0]:
+            continue
+        try:
+            quantity = float(parts[1].replace(",", "."))
+        except ValueError:
+            continue
+        rows.append({"name": parts[0], "quantity": quantity})
+    return rows
+
+
 def source_panel_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     by_family: dict[str, float] = defaultdict(float)
     by_thickness: dict[str, float] = defaultdict(float)
@@ -180,6 +224,8 @@ def source_panel_tree(
 
 __all__ = [
     "FURNITURE_FAMILIES",
+    "load_elements_report",
+    "load_materials_report",
     "load_source_panels",
     "material_family",
     "source_panel_summary",

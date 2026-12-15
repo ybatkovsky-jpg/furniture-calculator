@@ -1274,5 +1274,111 @@
    "area_m2": 0.15747
   }
  ],
- "tree_panel_count": 191
+ "tree_panel_count": 191,
+ "materials_report": [
+  {
+   "name": "ЛДСП\\Egger\\EGGER\\U 707 ST9",
+   "quantity": 0.06,
+   "unit": "м²"
+  },
+  {
+   "name": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
+   "quantity": 13.88,
+   "unit": "м²"
+  },
+  {
+   "name": "Техника\\Духовки\\Samsung\\BF64CBSTR",
+   "quantity": 0.37,
+   "unit": "м²"
+  },
+  {
+   "name": "Техника\\СВЧ\\Bosch\\Bosch HMT75M654",
+   "quantity": 0.22,
+   "unit": "м²"
+  },
+  {
+   "name": "Цвета\\NCS\\S2005-R10B",
+   "quantity": 5.82,
+   "unit": "м²"
+  },
+  {
+   "name": "Цвета\\Белая глянцевая краска",
+   "quantity": 0.33,
+   "unit": "м²"
+  },
+  {
+   "name": "Цвета\\Белый",
+   "quantity": 0.01,
+   "unit": "м²"
+  },
+  {
+   "name": "Цвета\\Уницвет\\пастель\\[Originals]\\02_05",
+   "quantity": 18.25,
+   "unit": "м²"
+  },
+  {
+   "name": "Цвета\\Уницвет\\пастель\\[Originals]\\02_05",
+   "quantity": 48.0,
+   "unit": "шт"
+  },
+  {
+   "name": "Цвета\\Черный 2",
+   "quantity": 0.37,
+   "unit": "м²"
+  }
+ ],
+ "elements_report": [
+  {
+   "name": "80.G12.AL707 (профиль с 1-м закруглением)",
+   "quantity": 3.0
+  },
+  {
+   "name": "Дверная ручка правая",
+   "quantity": 2.0
+  },
+  {
+   "name": "Клипса на цоколь для Опоры мебельной пласмасовой",
+   "quantity": 12.0
+  },
+  {
+   "name": "ножка кухонная",
+   "quantity": 24.0
+  },
+  {
+   "name": "петля накладная",
+   "quantity": 12.0
+  },
+  {
+   "name": "Петля накладная d=35",
+   "quantity": 14.0
+  },
+  {
+   "name": "Подвеска CAMAR на саморезах универсальная 804.16.01.VI.00 белый",
+   "quantity": 16.0
+  },
+  {
+   "name": "Подъемный механизм AVENTOS HK-XS. 20K1501. Силовой механизм",
+   "quantity": 3.0
+  },
+  {
+   "name": "Подъемный механизм AVENTOS HK-XS. 20K4101. Крепление фасада для деревянных фасадов на саморезы",
+   "quantity": 3.0
+  },
+  {
+   "name": "Подъемный механизм AVENTOS HK-XS. 20K5101. Крепление корпуса на саморезы",
+   "quantity": 3.0
+  },
+  {
+   "name": "Розетка 2 (тройная)",
+   "quantity": 3.0
+  },
+  {
+   "name": "Сaмoрeз 3.5 х 15 мм",
+   "quantity": 24.0
+  },
+  {
+   "name": "саморез 4х16",
+   "quantity": 60.0
+  }
+ ]
 }

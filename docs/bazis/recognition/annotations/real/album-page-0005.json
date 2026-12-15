@@ -1,0 +1,14 @@
+{
+ "task_id": "album-page-0005",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0005.jpg",
+ "split": "train",
+ "scope": "front_elevation",
+ "classes": [
+  "module",
+  "door",
+  "drawer"
+ ],
+ "labels": [],
+ "annotator": "local",
+ "updated_at": "2026-12-15T23:03:15.745948+00:00"
+}

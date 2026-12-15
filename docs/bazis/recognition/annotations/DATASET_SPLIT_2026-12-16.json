@@ -1,0 +1,198 @@
+{
+ "version": "2026-12-16",
+ "note": "Контрольные B3D-листы уже использовались в сравнительных испытаниях: это train/val, не независимый test. Независимый test — ранее не размеченные реальные листы 0009 и 0012; их bbox-разметка ведётся в Web-интерфейсе.",
+ "items": [
+  {
+   "id": "album-page-0001",
+   "kind": "real_page",
+   "split": "train",
+   "label_status": "confirmed_owner"
+  },
+  {
+   "id": "album-page-0002",
+   "kind": "real_page",
+   "split": "val",
+   "label_status": "confirmed_owner"
+  },
+  {
+   "id": "album-page-0003",
+   "kind": "real_page",
+   "split": "train",
+   "label_status": "agent_reviewed"
+  },
+  {
+   "id": "album-page-0004",
+   "kind": "real_page",
+   "split": "val",
+   "label_status": "confirmed_owner"
+  },
+  {
+   "id": "album-page-0005",
+   "kind": "real_page",
+   "split": "train",
+   "label_status": "agent_reviewed"
+  },
+  {
+   "id": "album-page-0006",
+   "kind": "real_page",
+   "split": "train",
+   "label_status": "agent_reviewed"
+  },
+  {
+   "id": "album-page-0007",
+   "kind": "real_page",
+   "split": "val",
+   "label_status": "agent_reviewed"
+  },
+  {
+   "id": "album-page-0008",
+   "kind": "real_page",
+   "split": "train",
+   "label_status": "confirmed_owner"
+  },
+  {
+   "id": "album-page-0010",
+   "kind": "real_page",
+   "split": "train",
+   "label_status": "agent_reviewed"
+  },
+  {
+   "id": "album-page-0011",
+   "kind": "real_page",
+   "split": "val",
+   "label_status": "confirmed_owner"
+  },
+  {
+   "id": "CTRL-01",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-02",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-03",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-04",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-05",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-06",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-07",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-08",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-09",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-10",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-11",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-12",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-13",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-14",
+   "kind": "controlled_b3d_page",
+   "split": "train",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-15",
+   "kind": "controlled_b3d_page",
+   "split": "val",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-16",
+   "kind": "controlled_b3d_page",
+   "split": "val",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-17",
+   "kind": "controlled_b3d_page",
+   "split": "val",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-18",
+   "kind": "controlled_b3d_page",
+   "split": "val",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-19",
+   "kind": "controlled_b3d_page",
+   "split": "val",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "CTRL-20",
+   "kind": "controlled_b3d_page",
+   "split": "val",
+   "label_status": "b3d_ground_truth"
+  },
+  {
+   "id": "album-page-0009",
+   "kind": "real_page",
+   "split": "test",
+   "label_status": "unlabeled_held_out"
+  },
+  {
+   "id": "album-page-0012",
+   "kind": "real_page",
+   "split": "test",
+   "label_status": "unlabeled_held_out"
+  }
+ ]
+}

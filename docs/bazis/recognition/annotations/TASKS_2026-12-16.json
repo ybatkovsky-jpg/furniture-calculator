@@ -1,0 +1,160 @@
+{
+ "tasks": [
+  {
+   "id": "album-page-0001",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0001.jpg",
+   "title": "Реальный лист album-page-0001",
+   "split": "train",
+   "kind": "real_page_bbox",
+   "scope": "front_elevation",
+   "classes": [
+    "module",
+    "door",
+    "drawer"
+   ]
+  },
+  {
+   "id": "album-page-0002",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0002.jpg",
+   "title": "Реальный лист album-page-0002",
+   "split": "val",
+   "kind": "real_page_bbox",
+   "scope": "front_elevation",
+   "classes": [
+    "module",
+    "door",
+    "drawer"
+   ]
+  },
+  {
+   "id": "album-page-0003",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0003.jpg",
+   "title": "Реальный лист album-page-0003",
+   "split": "train",
+   "kind": "real_page_bbox",
+   "scope": "front_elevation",
+   "classes": [
+    "module",
+    "door",
+    "drawer"
+   ]
+  },
+  {
+   "id": "album-page-0004",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0004.jpg",
+   "title": "Реальный лист album-page-0004",
+   "split": "val",
+   "kind": "real_page_bbox",
+   "scope": "front_elevation",
+   "classes": [
+    "module",
+    "door",
+    "drawer"
+   ]
+  },
+  {
+   "id": "album-page-0005",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0005.jpg",
+   "title": "Реальный лист album-page-0005",
+   "split": "train",
+   "kind": "real_page_bbox",
+   "scope": "front_elevation",
+   "classes": [
+    "module",
+    "door",
+    "drawer"
+   ]
+  },
+  {
+   "id": "album-page-0006",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0006.jpg",
+   "title": "Реальный лист album-page-0006",
+   "split": "train",
+   "kind": "real_page_bbox",
+   "scope": "front_elevation",
+   "classes": [
+    "module",
+    "door",
+    "drawer"
+   ]
+  },
+  {
+   "id": "album-page-0007",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0007.jpg",
+   "title": "Реальный лист album-page-0007",
+   "split": "val",
+   "kind": "real_page_bbox",
+   "scope": "front_elevation",
+   "classes": [
+    "module",
+    "door",
+    "drawer"
+   ]
+  },
+  {
+   "id": "album-page-0008",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0008.jpg",
+   "title": "Реальный лист album-page-0008",
+   "split": "train",
+   "kind": "real_page_bbox",
+   "scope": "front_elevation",
+   "classes": [
+    "module",
+    "door",
+    "drawer"
+   ]
+  },
+  {
+   "id": "album-page-0010",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0010.jpg",
+   "title": "Реальный лист album-page-0010",
+   "split": "train",
+   "kind": "real_page_bbox",
+   "scope": "front_elevation",
+   "classes": [
+    "module",
+    "door",
+    "drawer"
+   ]
+  },
+  {
+   "id": "album-page-0011",
+   "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0011.jpg",
+   "title": "Реальный лист album-page-0011",
+   "split": "val",
+   "kind": "real_page_bbox",
+   "scope": "front_elevation",
+   "classes": [
+    "module",
+    "door",
+    "drawer"
+   ]
+  },
+  {
+   "id": "album-page-0009",
+   "image": "input_images/Альбом чертежей Рокоссовского-59-79_page-0009.jpg",
+   "title": "Независимый тестовый лист album-page-0009",
+   "split": "test",
+   "kind": "real_page_bbox",
+   "scope": "front_elevation",
+   "classes": [
+    "module",
+    "door",
+    "drawer"
+   ]
+  },
+  {
+   "id": "album-page-0012",
+   "image": "input_images/Альбом чертежей Рокоссовского-59-79_page-0012.jpg",
+   "title": "Независимый тестовый лист album-page-0012",
+   "split": "test",
+   "kind": "real_page_bbox",
+   "scope": "front_elevation",
+   "classes": [
+    "module",
+    "door",
+    "drawer"
+   ]
+  }
+ ]
+}

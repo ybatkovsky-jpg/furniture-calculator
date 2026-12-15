@@ -1,0 +1,51 @@
+{
+ "task_id": "album-page-0004",
+ "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0004.jpg",
+ "split": "val",
+ "scope": "front_elevation",
+ "classes": [
+  "module",
+  "door",
+  "drawer"
+ ],
+ "labels": [
+  {
+   "class": "module",
+   "bbox": [
+    1685.0,
+    965.0,
+    865.0,
+    155.0
+   ],
+   "disputed": false,
+   "comment": "",
+   "source": "web_annotation"
+  },
+  {
+   "class": "drawer",
+   "bbox": [
+    1749.0,
+    965.0,
+    368.0,
+    155.0
+   ],
+   "disputed": true,
+   "comment": "На чертеже подписано «Ящик Push»; в счётном эталоне указано 2 двери — требуется решение технолога.",
+   "source": "web_annotation"
+  },
+  {
+   "class": "drawer",
+   "bbox": [
+    2117.0,
+    965.0,
+    368.0,
+    155.0
+   ],
+   "disputed": true,
+   "comment": "На чертеже подписано «Ящик Push»; в счётном эталоне указано 2 двери — требуется решение технолога.",
+   "source": "web_annotation"
+  }
+ ],
+ "annotator": "local",
+ "updated_at": "2026-12-15T23:03:15.728570+00:00"
+}

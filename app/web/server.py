@@ -63,6 +63,10 @@ from app.services.importing import (
 )
 from app.services.kp_docx import build_kp_docx
 from app.services.kp_pdf import build_kp_pdf
+from app.services.manager_corrections import (
+    corrections_from_structured,
+    diff_modules,
+)
 from app.services.order_calc import (
     OrderProduct,
     calculate_order,
@@ -114,6 +118,7 @@ from app.services.web_quote_versions import (
     list_web_quote_versions,
     save_web_quote_version,
 )
+from app.web import annotation as annotation_web
 from app.web.auth import (
     ManagerIdentity,
     clear_session_response,
@@ -271,6 +276,7 @@ app = FastAPI(
     redoc_url=None,
     lifespan=lifespan,
 )
+app.include_router(annotation_web.router)
 
 
 @app.exception_handler(PolicyUnavailableError)
@@ -2468,6 +2474,14 @@ async def recalc(quote_id: str, request: Request, payload: dict = Body(default={
     _require_quote_owner(request, data)
 
     modules = _validate_modules(payload.get("modules"))
+    raw_structured = (
+        (data.get("structured_result") or {}).get("modules") or []
+    )
+    corrections = (
+        corrections_from_structured(raw_structured, modules)
+        if raw_structured
+        else diff_modules(list(data.get("modules") or []), modules)
+    )
     default_materials_, default_hardware = default_materials()
     # Цены из тела запроса не принимаются: только id позиции прайса.
     materials = (
@@ -2491,6 +2505,10 @@ async def recalc(quote_id: str, request: Request, payload: dict = Body(default={
     # Правка состава аннулирует прежнее утверждение: цена и варианты КП
     # пересчитываются, подтверждать нужно заново (fail-closed).
     data["modules"] = modules
+    data["last_corrections"] = corrections
+    history = list(data.get("corrections_history") or [])
+    history.append(corrections)
+    data["corrections_history"] = history[-20:]
     data["materials"] = materials
     data["hardware"] = hardware
     data["quote"] = quote_from_result(
@@ -2573,6 +2591,7 @@ async def recalc(quote_id: str, request: Request, payload: dict = Body(default={
         "can_issue_kp": bool(result.can_issue_kp),
         "missing_prices": list(result.missing_prices or []),
         "validation": data["validation"],
+        "corrections": corrections,
     })
 
 

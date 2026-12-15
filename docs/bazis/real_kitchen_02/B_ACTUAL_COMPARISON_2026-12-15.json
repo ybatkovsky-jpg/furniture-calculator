@@ -1085,5 +1085,6 @@
   "needs_material_review": 1,
   "dimensionally_matched": 0
  },
- "manifest_file": "B_ACTUAL_MODULES_2026-12-15.json"
+ "manifest_file": "B_ACTUAL_MODULES_2026-12-15.json",
+ "handoff_file": "C_ACTUAL_B_HANDOFF_2026-12-15.json"
 }

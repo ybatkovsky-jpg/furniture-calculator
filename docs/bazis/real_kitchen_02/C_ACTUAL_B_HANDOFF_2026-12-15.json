@@ -1,0 +1,145 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "pipeline_status": "needs_manager_confirmation",
+ "production_verified": false,
+ "stages": {
+  "recognition": "ok",
+  "manager_confirmation": "pending",
+  "library_selection": "pending",
+  "adaptation": "real_adapted_b3d_available",
+  "assembly": "available_not_production_verified",
+  "detailing": "available_panel_manifest",
+  "procurement": "available_in_B_actual_estimate",
+  "financial_core": "available_in_B_actual_estimate"
+ },
+ "modules": [
+  {
+   "key": "rec-1",
+   "recognized_type": "lower_base",
+   "confirmed_by": null,
+   "real_module_id": null,
+   "candidates": [
+    {
+     "id": "L4",
+     "dimension_delta": 161.0
+    },
+    {
+     "id": "L2",
+     "dimension_delta": 247.0
+    },
+    {
+     "id": "U2",
+     "dimension_delta": 257.0
+    }
+   ],
+   "production_verified": false,
+   "status": "needs_confirmation",
+   "blocking_reasons": [
+    "manager_confirmation_required"
+   ]
+  },
+  {
+   "key": "rec-2",
+   "recognized_type": "lower_base",
+   "confirmed_by": null,
+   "real_module_id": null,
+   "candidates": [
+    {
+     "id": "L4",
+     "dimension_delta": 104.0
+    },
+    {
+     "id": "L2",
+     "dimension_delta": 304.0
+    },
+    {
+     "id": "U2",
+     "dimension_delta": 314.0
+    }
+   ],
+   "production_verified": false,
+   "status": "needs_confirmation",
+   "blocking_reasons": [
+    "manager_confirmation_required"
+   ]
+  },
+  {
+   "key": "rec-3",
+   "recognized_type": "upper_base",
+   "confirmed_by": null,
+   "real_module_id": null,
+   "candidates": [
+    {
+     "id": "U3",
+     "dimension_delta": 168.0
+    },
+    {
+     "id": "U2",
+     "dimension_delta": 368.0
+    },
+    {
+     "id": "U1",
+     "dimension_delta": 568.0
+    }
+   ],
+   "production_verified": false,
+   "status": "needs_confirmation",
+   "blocking_reasons": [
+    "manager_confirmation_required"
+   ]
+  },
+  {
+   "key": "rec-4",
+   "recognized_type": "upper_base",
+   "confirmed_by": null,
+   "real_module_id": null,
+   "candidates": [
+    {
+     "id": "U2",
+     "dimension_delta": 254.0
+    },
+    {
+     "id": "U3",
+     "dimension_delta": 254.0
+    },
+    {
+     "id": "U1",
+     "dimension_delta": 454.0
+    }
+   ],
+   "production_verified": false,
+   "status": "needs_confirmation",
+   "blocking_reasons": [
+    "manager_confirmation_required"
+   ]
+  },
+  {
+   "key": "rec-5",
+   "recognized_type": "penal",
+   "confirmed_by": null,
+   "real_module_id": null,
+   "candidates": [
+    {
+     "id": "T1",
+     "dimension_delta": 370.0
+    },
+    {
+     "id": "L4",
+     "dimension_delta": 1680.0
+    },
+    {
+     "id": "L2",
+     "dimension_delta": 1880.0
+    }
+   ],
+   "production_verified": false,
+   "status": "needs_confirmation",
+   "blocking_reasons": [
+    "manager_confirmation_required"
+   ]
+  }
+ ],
+ "assembly_file": "b3d/REAL_KITCHEN_02_B_ACTUAL.b3d",
+ "estimate_file": "B_ACTUAL_ESTIMATE_2026-12-15.json",
+ "blocking": "ни один результат не является производственной приёмкой; подтверждение технолога не подменяется"
+}

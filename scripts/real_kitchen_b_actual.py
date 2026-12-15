@@ -29,6 +29,7 @@ from app.services.bazis_real_kitchen_b import (
 )
 from app.services.bazis_real_kitchen_b_actual import (
     compare_actual,
+    connect_c_to_actual_b,
     svg_panel_view,
 )
 from app.services.bazis_real_kitchen_materials import (
@@ -250,6 +251,20 @@ def collect() -> dict:
     (OUTPUT / "B_ACTUAL_MODULES_2026-12-15.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8"
     )
+    from app.services.bazis_real_kitchen_c import (
+        load_recognition,
+        normalize_modules,
+    )
+
+    handoff = connect_c_to_actual_b(
+        normalize_modules(load_recognition()),
+        manifest,
+        compare,
+    )
+    (OUTPUT / "C_ACTUAL_B_HANDOFF_2026-12-15.json").write_text(
+        json.dumps(handoff, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    compare["handoff_file"] = "C_ACTUAL_B_HANDOFF_2026-12-15.json"
     return {"manifest": manifest, "compare": compare}
 
 

@@ -9,7 +9,10 @@ from app.services.bazis_real_kitchen_a import (
     estimate_contour_a,
     load_detail_registry,
 )
-from app.services.bazis_real_kitchen_b_actual import features
+from app.services.bazis_real_kitchen_b_actual import (
+    connect_c_to_actual_b,
+    features,
+)
 from app.services.bazis_real_kitchen_gap_review import build_gap_review
 from app.services.bazis_real_kitchen_materials import (
     build_material_identities,
@@ -118,3 +121,42 @@ def test_actual_b_detects_glass_shelves_drawers_tall_and_oven_gaps():
     assert by_id["L1"]["actual"]["shelves"] == 1
     assert by_id["L4"]["discrepancies"]
     assert features([])["panels"] == 0
+
+
+def test_c_requires_real_manager_confirmation_before_actual_b_selection():
+    manifest = json.loads(
+        (DOCS / "B_ACTUAL_MODULES_2026-12-15.json").read_text(encoding="utf-8")
+    )
+    comparison = json.loads(
+        (DOCS / "B_ACTUAL_COMPARISON_2026-12-15.json").read_text(encoding="utf-8")
+    )
+    normalized = {
+        "modules": [{
+            "module_id": "rec-L1", "type": "lower_base",
+            "width": 700, "height": 820, "depth": 560,
+        }],
+    }
+    pending = connect_c_to_actual_b(normalized, manifest, comparison, {})
+    assert pending["pipeline_status"] == "needs_manager_confirmation"
+    row = pending["modules"][0]
+    assert row["status"] == "needs_confirmation"
+    assert row["candidates"][0]["id"] == "L1"
+    assert row["production_verified"] is False
+
+    fake = connect_c_to_actual_b(
+        normalized, manifest, comparison,
+        {"rec-L1": {"confirmed_by": "технолог", "real_module_id": "L1"}},
+    )
+    assert "nominal_reviewer_not_accepted" in fake["modules"][0]["blocking_reasons"]
+
+    selected = connect_c_to_actual_b(
+        normalized, manifest, comparison,
+        {"rec-L1": {"confirmed_by": "Иванов И.И.", "real_module_id": "L1"}},
+    )
+    row = selected["modules"][0]
+    assert row["status"] == "selected_but_not_production_verified"
+    assert row["production_verified"] is False
+    assert row["adapted_file"].endswith("L1_s1.b3d")
+    assert selected["assembly_file"].endswith("REAL_KITCHEN_02_B_ACTUAL.b3d")
+    assert selected["stages"]["detailing"] == "available_panel_manifest"
+    assert selected["stages"]["financial_core"].startswith("available")

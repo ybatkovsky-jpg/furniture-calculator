@@ -501,4 +501,136 @@ def svg_panel_view(
     return "".join(parts)
 
 
-__all__ = ["compare_actual", "features", "svg_panel_view"]
+def connect_c_to_actual_b(
+    normalized: dict,
+    manifest: dict,
+    comparison: dict,
+    confirmations: dict[str, dict] | None = None,
+    *,
+    assembly_file: str = "b3d/REAL_KITCHEN_02_B_ACTUAL.b3d",
+    estimate_file: str = "B_ACTUAL_ESTIMATE_2026-12-15.json",
+) -> dict:
+    """C → подтверждение менеджера → фактический адаптированный модуль B.
+
+    Менеджер обязан явно указать ``confirmed_by`` и ``real_module_id``.
+    Отсутствие подписи не обходится: строка остаётся ``needs_confirmation``.
+    """
+    confirmations = confirmations or {}
+    actual_by_id = {
+        str(row.get("id")): row for row in manifest.get("modules") or []
+    }
+    comparison_by_id = {
+        str(row.get("id")): row for row in comparison.get("modules") or []
+    }
+    rows: list[dict] = []
+    stage_status = {
+        "recognition": "ok" if normalized.get("modules") else "empty",
+        "manager_confirmation": "pending",
+        "library_selection": "pending",
+        "adaptation": "real_adapted_b3d_available",
+        "assembly": "available_not_production_verified",
+        "detailing": "available_panel_manifest",
+        "procurement": "available_in_B_actual_estimate",
+        "financial_core": "available_in_B_actual_estimate",
+    }
+    for index, module in enumerate(normalized.get("modules") or []):
+        key = str(module.get("module_id") or module.get("id") or index)
+        confirmation = confirmations.get(key) or confirmations.get(str(index)) or {}
+        target_id = str(confirmation.get("real_module_id") or "")
+        candidates = []
+        for actual in actual_by_id.values():
+            delta = sum(
+                abs(
+                    float((actual.get("target_mm") or {}).get(axis) or 0)
+                    - float(module.get(axis) or 0)
+                )
+                for axis in ("width", "height", "depth")
+            )
+            candidates.append((delta, str(actual.get("id"))))
+        candidates.sort()
+        blocked: list[str] = []
+        confirmed_by = str(confirmation.get("confirmed_by") or "").strip()
+        if not confirmed_by or not target_id:
+            blocked.append("manager_confirmation_required")
+        if target_id and target_id not in actual_by_id:
+            blocked.append("real_module_not_found")
+        if confirmed_by and confirmed_by.casefold() in {"технолог", "pending", "test"}:
+            blocked.append("nominal_reviewer_not_accepted")
+        actual = actual_by_id.get(target_id)
+        comparison_row = comparison_by_id.get(target_id) or {}
+        if actual is not None:
+            for axis in ("width", "height", "depth"):
+                target_value = float((actual.get("target_mm") or {}).get(axis) or 0)
+                recognized_value = float(module.get(axis) or 0)
+                if abs(target_value - recognized_value) > 0.5:
+                    blocked.append(f"recognized_{axis}_mismatch")
+            if comparison_row.get("production_verified") is not False:
+                blocked.append("production_verified_missing")
+            if comparison_row.get("status") == "blocked":
+                blocked.append("technologist_blocking_discrepancies")
+        if not blocked:
+            rows.append({
+                "key": key,
+                "recognized_type": module.get("type"),
+                "confirmed_by": confirmed_by,
+                "real_module_id": target_id,
+                "library_module_id": actual.get("construction_id"),
+                "adapted_file": actual.get("adapted_file"),
+                "adapted_sha256": actual.get("adapted_sha256"),
+                "source_sha256": actual.get("source_sha256"),
+                "comparison_status": comparison_row.get("status"),
+                "production_verified": False,
+                "status": (
+                    "selected_but_not_production_verified"
+                    if comparison_row.get("status") != "blocked"
+                    else "blocked_by_b_discrepancies"
+                ),
+                "blocking_reasons": list(
+                    comparison_row.get("discrepancies") or []
+                ),
+            })
+        else:
+            rows.append({
+                "key": key,
+                "recognized_type": module.get("type"),
+                "confirmed_by": confirmed_by or None,
+                "real_module_id": target_id or None,
+                "candidates": [
+                    {"id": module_id, "dimension_delta": round(delta, 2)}
+                    for delta, module_id in candidates[:3]
+                ],
+                "production_verified": False,
+                "status": "needs_confirmation",
+                "blocking_reasons": blocked,
+            })
+    if all(row["status"] == "selected_but_not_production_verified" for row in rows) and rows:
+        stage_status["manager_confirmation"] = "confirmed"
+        stage_status["library_selection"] = "selected"
+        pipeline_status = "diagnostic_b_ready_not_production_verified"
+    elif any(row["confirmed_by"] for row in rows):
+        stage_status["manager_confirmation"] = "partial"
+        stage_status["library_selection"] = "partial"
+        pipeline_status = "needs_manager_or_technologist"
+    else:
+        pipeline_status = "needs_manager_confirmation"
+    return {
+        "project": "REAL-KITCHEN-02",
+        "pipeline_status": pipeline_status,
+        "production_verified": False,
+        "stages": stage_status,
+        "modules": rows,
+        "assembly_file": assembly_file,
+        "estimate_file": estimate_file,
+        "blocking": (
+            "ни один результат не является производственной приёмкой; "
+            "подтверждение технолога не подменяется"
+        ),
+    }
+
+
+__all__ = [
+    "compare_actual",
+    "connect_c_to_actual_b",
+    "features",
+    "svg_panel_view",
+]

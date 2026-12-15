@@ -147,6 +147,25 @@ def test_order_has_three_configurations_with_different_hinge_tiers():
     assert comfort["procurement"]["nesting"]
 
 
+def test_price_match_audit_checks_prices_units_formats_grain_and_kerf():
+    audit = json.loads(
+        (LIBRARY_DIR / "PRICE_MATCH_AUDIT_2026-12-15.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    checks = audit["checks"]
+    assert checks["all_matches_active"] is True
+    assert checks["all_prices_positive"] is True
+    assert checks["all_units_present"] is True
+    assert checks["panel_sheet_formats_present"] is True
+    assert checks["panel_grain_direction_explicit"] is True
+    assert checks["saw_kerf_mm"] == 4
+    assert checks["percent_sheet_reserves_used"] is False
+    assert checks["percent_edge_reserves_used"] is False
+    assert audit["matches"]
+    assert audit["missing_commercial_articles"]
+
+
 def test_all_eight_modules_are_prepared_and_acceptance_is_separate():
     library = _library()
     by_id = {item["real_module_id"]: item for item in library["constructions"]}

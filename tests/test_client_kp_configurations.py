@@ -92,6 +92,8 @@ def test_client_kp_has_variants_composition_prices_and_payment_terms():
     try:
         text = "\n".join(page.get_text() for page in doc)
         image_count = sum(len(page.get_images()) for page in doc)
+        pages = [page.get_text() for page in doc]
+        page_images = [len(page.get_images()) for page in doc]
     finally:
         doc.close()
     for expected in (
@@ -102,7 +104,17 @@ def test_client_kp_has_variants_composition_prices_and_payment_terms():
         "Корпус:", "Фасады:",
     ):
         assert expected in text, expected
-    assert image_count == 3
+    assert image_count >= 11
+    assert page_images[0] >= 2  # логотип и обложка-визуализация
+    for number, price in ((1, "121 154"), (2, "143 576"), (3, "177 827")):
+        index = next(
+            index for index, page_text in enumerate(pages)
+            if f"Вариант {number}." in page_text
+        )
+        assert price in pages[index]
+        assert page_images[index] >= 2  # визуализация + логотип в шапке
+    assert any("Техническое приложение" in page for page in pages)
+    assert any("Условия" in page for page in pages)
     assert "121 154" in text
     assert "143 576" in text
     assert "177 827" in text

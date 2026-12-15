@@ -10,6 +10,7 @@ from __future__ import annotations
 import io
 import logging
 from datetime import date, timedelta
+from pathlib import Path
 from typing import Any
 
 from docx import Document
@@ -414,8 +415,25 @@ def build_kp_docx(
     conditions: list[str] | None = None,
     image_path: str | None = None,
     images: list[str] | None = None,
+    variant_images: dict[str, str] | None = None,
+    order_id: str = "",
+    snapshot_id: str = "",
+    preliminary: bool = False,
 ) -> bytes:
     """Собрать DOCX коммерческого предложения и вернуть байты."""
+    if variant_images is not None:
+        return _build_kp_docx_premium(
+            variants=variants,
+            company=company,
+            kp_date=kp_date,
+            valid_until=valid_until,
+            client=client,
+            conditions=conditions,
+            variant_images=variant_images,
+            order_id=order_id,
+            snapshot_id=snapshot_id,
+            preliminary=preliminary,
+        )
     company = company or {}
     kp_date = kp_date or date.today()
     valid_until = valid_until or (kp_date + timedelta(days=14))
@@ -527,6 +545,346 @@ def build_kp_docx(
     run.font.size = Pt(9)
     run.font.color.rgb = RGBColor.from_string(MUTED)
 
+    buffer = io.BytesIO()
+    document.save(buffer)
+    return buffer.getvalue()
+
+
+BRAND_DARK = "2B2B2B"
+BRAND_GOLD = "C79A3B"
+BRAND_WOOD = "A9825B"
+BRAND_LIGHT = "F4F1EC"
+BRAND_MUTED = "6B7484"
+
+
+def _brand_rule(document, color: str = BRAND_GOLD) -> None:
+    paragraph = document.add_paragraph()
+    paragraph.paragraph_format.space_before = Pt(0)
+    paragraph.paragraph_format.space_after = Pt(10)
+    properties = paragraph._p.get_or_add_pPr()
+    borders = OxmlElement("w:pBdr")
+    bottom = OxmlElement("w:bottom")
+    bottom.set(qn("w:val"), "single")
+    bottom.set(qn("w:sz"), "12")
+    bottom.set(qn("w:color"), color)
+    borders.append(bottom)
+    properties.append(borders)
+
+
+def _docx_picture(document, path: Path, width_cm: float) -> None:
+    paragraph = document.add_paragraph()
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    paragraph.add_run().add_picture(str(path), width=Cm(width_cm))
+
+
+def _header_logo_table(document, company: dict) -> None:
+    table = document.add_table(rows=1, cols=2)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    _no_borders(table)
+    left, right = table.rows[0].cells
+    left.width = Cm(6)
+    right.width = Cm(11)
+    left.text = ""
+    right.text = ""
+    paragraph = left.paragraphs[0]
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    paragraph.add_run().add_picture(
+        str(company["logo_path"]), width=Cm(1.6)
+    )
+    name = right.paragraphs[0]
+    name.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    run = name.add_run("ПРОМЕБЕЛЬ")
+    run.bold = True
+    run.font.size = Pt(11)
+    run.font.color.rgb = RGBColor.from_string(BRAND_DARK)
+    note = right.add_paragraph()
+    note.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    note.paragraph_format.space_after = Pt(0)
+    run = note.add_run(" · ".join(
+        value for value in (
+            str(company.get("phone") or ""),
+            str(company.get("email") or ""),
+        ) if value
+    ))
+    run.font.size = Pt(7)
+    run.font.color.rgb = RGBColor.from_string(BRAND_MUTED)
+
+
+def _add_page_number(paragraph) -> None:
+    run = paragraph.add_run("стр. ")
+    run.font.size = Pt(7)
+    field_begin = OxmlElement("w:fldChar")
+    field_begin.set(qn("w:fldCharType"), "begin")
+    instr = OxmlElement("w:instrText")
+    instr.set(qn("xml:space"), "preserve")
+    instr.text = "PAGE"
+    field_end = OxmlElement("w:fldChar")
+    field_end.set(qn("w:fldCharType"), "end")
+    run._r.append(field_begin)
+    run._r.append(instr)
+    run._r.append(field_end)
+
+
+def _build_kp_docx_premium(
+    *,
+    variants: list[Any],
+    company: dict,
+    kp_date: date,
+    valid_until: date,
+    client: str,
+    conditions: list[str] | None,
+    variant_images: dict[str, str],
+    order_id: str,
+    snapshot_id: str,
+    preliminary: bool,
+) -> bytes:
+    """Премиальный DOCX: обложка, страница на вариант, приложение."""
+    logo_path = company.get("logo_path")
+    if not logo_path or not Path(logo_path).is_file():
+        raise FileNotFoundError(
+            "Оригинальный логотип не найден — фирменное КП не формируется"
+        )
+    company = dict(company)
+    company["logo_path"] = str(logo_path)
+    document = Document()
+    section = document.sections[0]
+    section.page_width = Cm(21)
+    section.page_height = Cm(29.7)
+    section.left_margin = Cm(1.8)
+    section.right_margin = Cm(1.8)
+    section.top_margin = Cm(2.4)
+    section.bottom_margin = Cm(1.6)
+    style = document.styles["Normal"]
+    style.font.name = "Calibri"
+    style.font.size = Pt(10)
+    style.element.rPr.rFonts.set(qn("w:eastAsia"), "Calibri")
+
+    section.different_first_page_header_footer = True
+    section.first_page_header.is_linked_to_previous = False
+    section.header.is_linked_to_previous = False
+    section.first_page_footer.is_linked_to_previous = False
+    section.footer.is_linked_to_previous = False
+    for paragraph in section.first_page_header.paragraphs:
+        paragraph.text = ""
+    for paragraph in section.header.paragraphs:
+        paragraph.text = ""
+    header_table = section.header.add_table(
+        rows=1, cols=2, width=Cm(17)
+    )
+    _no_borders(header_table)
+    left, right = header_table.rows[0].cells
+    left.width = Cm(6)
+    right.width = Cm(11)
+    left.paragraphs[0].add_run().add_picture(
+        str(logo_path), width=Cm(1.6)
+    )
+    run = right.paragraphs[0].add_run("ПРОМЕБЕЛЬ")
+    run.bold = True
+    run.font.size = Pt(11)
+    run.font.color.rgb = RGBColor.from_string(BRAND_DARK)
+    note = right.add_paragraph()
+    run = note.add_run(" · ".join(
+        value for value in (
+            str(company.get("phone") or ""),
+            str(company.get("email") or ""),
+        ) if value
+    ))
+    run.font.size = Pt(7)
+    run.font.color.rgb = RGBColor.from_string(BRAND_MUTED)
+    for paragraph in section.footer.paragraphs:
+        _add_page_number(paragraph)
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+
+    # Обложка.
+    _docx_picture(document, Path(logo_path), 6.5)
+    title = document.add_paragraph()
+    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    title.paragraph_format.space_before = Pt(20)
+    run = title.add_run("КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ")
+    run.bold = True
+    run.font.size = Pt(24)
+    run.font.color.rgb = RGBColor.from_string(BRAND_DARK)
+    subtitle = document.add_paragraph()
+    subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run = subtitle.add_run(
+        f"для {client or 'клиента'} · {kp_date:%d.%m.%Y}"
+    )
+    run.font.size = Pt(12)
+    run.font.color.rgb = RGBColor.from_string(BRAND_WOOD)
+    _brand_rule(document)
+    if preliminary:
+        _paragraph(
+            document, "ПРЕДВАРИТЕЛЬНОЕ ПРЕДЛОЖЕНИЕ",
+            size=11, bold=True, color="A61B1B", align="center",
+            space_after=4,
+        )
+        _paragraph(
+            document,
+            "Часть закупочных позиций не подтверждена; суммы являются "
+            "диагностическими и фиксируются после подтверждения. Это не "
+            "окончательная цена.",
+            size=8, color=BRAND_MUTED, align="center", space_after=8,
+        )
+    _paragraph(
+        document,
+        f"Заказ: {order_id or '—'} · снимок: {snapshot_id or '—'}",
+        size=8, color=BRAND_MUTED, align="center", space_after=12,
+    )
+    hero_path = next(
+        (
+            variant_images.get(variant.id)
+            for variant in variants
+            if variant_images.get(variant.id)
+        ),
+        None,
+    )
+    if hero_path and Path(hero_path).is_file():
+        _docx_picture(document, Path(hero_path), 15.5)
+    document.add_page_break()
+
+    _section_title(document, "Сравнение комплектаций")
+    summary = document.add_table(rows=1, cols=4)
+    summary.alignment = WD_TABLE_ALIGNMENT.CENTER
+    _hairline(summary)
+    for index, header in enumerate(
+        ("Вариант", "Материалы", "Наличные", "Безнал")
+    ):
+        cell = summary.rows[0].cells[index]
+        _shade(cell, BRAND_DARK)
+        _cell_text(
+            cell, header, bold=True, size=8, color="FFFFFF",
+            align="right" if index >= 2 else "left",
+        )
+    for variant in variants:
+        row = summary.add_row()
+        cash = _money(variant.final_cash)
+        noncash = _money(variant.final_noncash)
+        if preliminary or not variant.can_issue_kp:
+            cash = "Предварительно · " + cash
+            noncash = "Предварительно · " + noncash
+        values = (
+            variant.name, variant.materials_text or "—", cash, noncash,
+        )
+        for index, value in enumerate(values):
+            _cell_text(
+                row.cells[index], str(value), size=8,
+                align="right" if index >= 2 else "left",
+            )
+
+    for number, variant in enumerate(variants, start=1):
+        document.add_page_break()
+        image_path = variant_images.get(variant.id)
+        if not image_path or not Path(image_path).is_file():
+            raise FileNotFoundError(
+                f"Нет визуализации для комплектации {variant.id or variant.name}"
+            )
+        _section_title(document, f"Вариант {number}. {variant.name}")
+        table = document.add_table(rows=1, cols=2)
+        table.alignment = WD_TABLE_ALIGNMENT.CENTER
+        _no_borders(table)
+        left, right = table.rows[0].cells
+        left.width = Cm(9.8)
+        right.width = Cm(7.2)
+        left.text = ""
+        left.paragraphs[0].add_run().add_picture(
+            str(image_path), width=Cm(9.4)
+        )
+        right.text = ""
+        para = right.paragraphs[0]
+        para.paragraph_format.space_after = Pt(3)
+        run = para.add_run(f"ID комплектации: {variant.id or '—'}")
+        run.font.size = Pt(8)
+        run.font.color.rgb = RGBColor.from_string(BRAND_MUTED)
+        para = right.add_paragraph()
+        run = para.add_run(f"Снимок заказа: {snapshot_id or '—'}")
+        run.font.size = Pt(8)
+        run.font.color.rgb = RGBColor.from_string(BRAND_MUTED)
+        _paragraph(
+            right, variant.description or "", size=9, space_after=4,
+        )
+        _paragraph(right, "Материалы", size=9, bold=True,
+                   color=BRAND_WOOD, space_before=4, space_after=2)
+        _paragraph(
+            right, variant.materials_text or "—", size=8, space_after=4,
+        )
+        _paragraph(right, "Преимущества", size=9, bold=True,
+                   color=BRAND_WOOD, space_before=4, space_after=2)
+        _paragraph(
+            right,
+            "Единая проверенная геометрия B3D · материалы и фурнитура "
+            "по спецификации · прозрачная цена наличными и безналом.",
+            size=8, space_after=4,
+        )
+        if preliminary or not variant.can_issue_kp:
+            _paragraph(
+                right,
+                "Сумма предварительная: закупочные позиции требуют "
+                "подтверждения.",
+                size=8, color="A61B1B", space_after=4,
+            )
+        price = right.add_table(rows=2, cols=2)
+        _hairline(price)
+        for index, (label, value, bold) in enumerate((
+            ("Наличные", _money(variant.final_cash), True),
+            ("Безнал", _money(variant.final_noncash), False),
+        )):
+            _cell_text(price.rows[index].cells[0], label, size=8)
+            _cell_text(
+                price.rows[index].cells[1], value,
+                size=10 if bold else 8, bold=bold, align="right",
+            )
+
+    document.add_page_break()
+    _section_title(document, "Техническое приложение")
+    for number, variant in enumerate(variants, start=1):
+        _paragraph(
+            document,
+            f"{number}. {variant.name} — {variant.id or ''}",
+            size=10, bold=True, color=BRAND_WOOD, space_before=8,
+        )
+        table = document.add_table(rows=1, cols=5)
+        _hairline(table)
+        for index, header in enumerate(
+            ("Модуль", "Размеры, мм", "Корпусов", "Двери", "Ящики")
+        ):
+            _shade(table.rows[0].cells[index], BRAND_DARK)
+            _cell_text(
+                table.rows[0].cells[index], header,
+                bold=True, size=8, color="FFFFFF", align="center",
+            )
+        for module in variant.modules or []:
+            facades = module.get("facades") or {}
+            drawers = module.get("drawers") or {}
+            row = table.add_row()
+            values = (
+                str(module.get("type") or "модуль"),
+                (
+                    f"{module.get('width', 0)}×"
+                    f"{module.get('depth', 0)}×"
+                    f"{module.get('height', 0)}"
+                ),
+                str(module.get("quantity", 1)),
+                str(facades.get("count", 0)
+                    if isinstance(facades, dict) else 0),
+                str(drawers.get("count", 0)
+                    if isinstance(drawers, dict) else 0),
+            )
+            for index, value in enumerate(values):
+                _cell_text(
+                    row.cells[index], value, size=8,
+                    align="left" if index == 0 else "center",
+                )
+
+    document.add_page_break()
+    _section_title(document, "Условия")
+    for condition in conditions or []:
+        _paragraph(document, f"• {condition}", size=9, space_after=2)
+    _paragraph(
+        document,
+        "Предложение действительно при указанных сроках. Итоговая "
+        "стоимость фиксируется в договоре.",
+        size=8, color=BRAND_MUTED, space_before=10,
+    )
     buffer = io.BytesIO()
     document.save(buffer)
     return buffer.getvalue()

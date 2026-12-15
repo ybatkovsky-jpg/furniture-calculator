@@ -15,7 +15,11 @@
     "count": 2,
     "type": "doors"
    },
-   "drawers": {}
+   "drawers": {
+    "count": 0
+   },
+   "shelves": 1,
+   "partitions": 0
   },
   {
    "id": "M2",
@@ -25,11 +29,14 @@
    "depth": 560.0,
    "quantity": 1,
    "facades": {
-    "count": 0
+    "count": 0,
+    "type": "none"
    },
    "drawers": {
     "count": 4
-   }
+   },
+   "shelves": 0,
+   "partitions": 0
   },
   {
    "id": "M3",
@@ -42,7 +49,11 @@
     "count": 2,
     "type": "doors"
    },
-   "drawers": {}
+   "drawers": {
+    "count": 0
+   },
+   "shelves": 0,
+   "partitions": 0
   },
   {
    "id": "M4",
@@ -52,10 +63,14 @@
    "depth": 350.0,
    "quantity": 1,
    "facades": {
-    "count": 2,
+    "count": 1,
     "type": "glass"
    },
-   "drawers": {}
+   "drawers": {
+    "count": 0
+   },
+   "shelves": 3,
+   "partitions": 0
   },
   {
    "id": "M5",
@@ -65,10 +80,14 @@
    "depth": 350.0,
    "quantity": 1,
    "facades": {
-    "count": 2,
+    "count": 1,
     "type": "glass"
    },
-   "drawers": {}
+   "drawers": {
+    "count": 0
+   },
+   "shelves": 3,
+   "partitions": 0
   },
   {
    "id": "M6",
@@ -81,7 +100,11 @@
     "count": 1,
     "type": "doors"
    },
-   "drawers": {}
+   "drawers": {
+    "count": 0
+   },
+   "shelves": 5,
+   "partitions": 0
   }
  ]
 }

@@ -339,6 +339,12 @@ class Settings(BaseSettings):
     company_kor_account: str = "30101810145250000974"
     company_kp_validity_days: int = 14
     company_logo_path: str = "assets/logo.png"
+    company_payment_terms: str = "Предоплата 50 %, остаток при приёмке"
+    company_lead_time_days: int = 30
+    company_warranty_months: int = 24
+    company_delivery_included: bool = True
+    company_measurement_included: bool = True
+    company_installation_included: bool = True
 
 
 def mask_database_url(url: str) -> str:

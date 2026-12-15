@@ -53,6 +53,7 @@ from app.services.bazis_working_library_db import (
 )
 from app.services.calc_engine import calculate_full_cost
 from app.services.calculation_persist import quote_from_result
+from app.services.commercial_terms import conditions as commercial_conditions
 from app.services.image_analyzer import GeminiImageAnalyzer
 from app.services.importing import (
     ImportedProject,
@@ -2150,13 +2151,7 @@ async def kp_docx(
     if options.get("accessories"):
         options_text.append("Внутреннее наполнение: сушка, лоток, поддон")
 
-    conditions = [
-        "Срок изготовления — 30 рабочих дней с момента согласования",
-        "Предоплата 50 %, остаток при приёмке",
-        f"Предложение действительно {validity_days} дней",
-        "Замер, доставка и монтаж включены в стоимость",
-        "Гарантия на корпусную мебель — 24 месяца",
-    ]
+    conditions = commercial_conditions(validity_days)
 
     today = date.today()
     document = build_kp_docx(

@@ -167,3 +167,65 @@ def test_sections_have_titles() -> None:
     for title in ("ВАРИАНТЫ И СТОИМОСТЬ", "СОСТАВ И КОМПЛЕКТАЦИЯ",
                   "ДОПОЛНИТЕЛЬНО ВКЛЮЧЕНО", "УСЛОВИЯ"):
         assert title in text
+
+
+def test_premium_layout_has_cover_header_images_and_appendix(tmp_path) -> None:
+    from PIL import Image
+
+    logo = tmp_path / "logo.png"
+    Image.new("RGBA", (200, 200), (43, 43, 43, 255)).save(logo)
+    variants = build_variants(MODULES, zone_type="Кухня", catalog=catalog())
+    variant_images = {}
+    for variant in variants:
+        path = tmp_path / f"{variant.id}.png"
+        Image.new("RGB", (400, 300), (180, 160, 140)).save(path)
+        variant_images[variant.id] = str(path)
+    payload = build_kp_docx(
+        variants=variants,
+        company={**COMPANY, "logo_path": logo},
+        kp_date=date(2026, 11, 20),
+        valid_until=date(2026, 12, 4),
+        client="Иванов И. И.",
+        conditions=["Срок изготовления — 30 рабочих дней"],
+        variant_images=variant_images,
+        order_id="ORDER-TEST",
+        snapshot_id="SNAP-TEST",
+        preliminary=True,
+    )
+    document = Document(BytesIO(payload))
+    text = "\n".join(paragraph.text for paragraph in document.paragraphs)
+    for expected in (
+        "КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ",
+        "ПРЕДВАРИТЕЛЬНОЕ ПРЕДЛОЖЕНИЕ",
+        "СРАВНЕНИЕ КОМПЛЕКТАЦИЙ",
+        "ВАРИАНТ 1. СТАНДАРТ",
+        "ТЕХНИЧЕСКОЕ ПРИЛОЖЕНИЕ",
+        "УСЛОВИЯ",
+    ):
+        assert expected in text
+    assert "ORDER-TEST" in text and "SNAP-TEST" in text
+    # Обложка + три страницы комплектаций; логотип в шапке — таблица.
+    assert len(document.inline_shapes) >= 5
+    header = document.sections[0].header
+    assert header.tables
+    assert "graphic" in header._element.xml
+    assert document.sections[0].different_first_page_header_footer
+
+
+def test_premium_layout_requires_logo(tmp_path) -> None:
+    variants = build_variants(MODULES, zone_type="Кухня", catalog=catalog())
+    image = tmp_path / "variant.png"
+    from PIL import Image
+
+    Image.new("RGB", (400, 300), (180, 160, 140)).save(image)
+    try:
+        build_kp_docx(
+            variants=variants,
+            company={**COMPANY, "logo_path": tmp_path / "missing.png"},
+            kp_date=date(2026, 11, 20),
+            variant_images={variant.id: str(image) for variant in variants},
+        )
+    except FileNotFoundError as exc:
+        assert "логотип" in str(exc).lower()
+    else:
+        raise AssertionError("без логотипа фирменное КП не должно собираться")

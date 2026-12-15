@@ -22,6 +22,7 @@ from app.services.bazis_working_library import (
     LIBRARY_DIR,
     library_price_matches,
 )
+from app.services.commercial_terms import conditions as commercial_conditions
 from app.services.kp_docx import build_kp_docx
 from app.services.kp_pdf import build_kp_pdf
 from app.services.kp_variants import Variant
@@ -164,6 +165,11 @@ def build(order_id: str) -> dict[str, Any]:
     if order_result.get("status") != "assembled":
         raise ValueError(f"заказ {order_id} не собран")
     plan = order_result["plan"]
+    snapshot_id = str(
+        order_result.get("b3d_sha256")
+        or order_result.get("snapshot_id")
+        or order_id
+    )
     trees = _load(folder / f"{order_id}_TREE.json")
     order_input = _load(folder / f"{order_id}_INPUT.json")
     price_catalog = load_project_catalog()
@@ -199,6 +205,7 @@ def build(order_id: str) -> dict[str, Any]:
             "display_name": config.get("name") or TIER_NAMES[tier],
             "geometry_source": order_result.get("tree_file"),
             "order_b3d": order_result.get("b3d_file"),
+            "snapshot_id": snapshot_id,
         })
         config_path = folder / f"{order_id}_CONFIG_{tier.upper()}.json"
         config_path.write_text(
@@ -270,6 +277,15 @@ def build(order_id: str) -> dict[str, Any]:
                     for panel in tree.get("panels") or []
                     if panel.get("bounds")
                 ],
+                "handles": [
+                    {
+                        "name": leaf.get("name"),
+                        "bounds_mm": leaf.get("bounds"),
+                    }
+                    for leaf in tree.get("leaves") or []
+                    if "Ручка" in str(leaf.get("name") or "")
+                    and leaf.get("bounds")
+                ],
             }
             for module_id, tree in trees.items()
         ],
@@ -310,6 +326,18 @@ def build(order_id: str) -> dict[str, Any]:
             minimum = bounds.get("min") or [0, 0, 0]
             maximum = bounds.get("max") or [0, 0, 0]
             panel["bounds_mm"] = {
+                "min": [
+                    minimum[0] + dx, minimum[1] + dy, minimum[2],
+                ],
+                "max": [
+                    maximum[0] + dx, maximum[1] + dy, maximum[2],
+                ],
+            }
+        for handle in module_geometry.get("handles") or []:
+            bounds = handle.get("bounds_mm") or {}
+            minimum = bounds.get("min") or [0, 0, 0]
+            maximum = bounds.get("max") or [0, 0, 0]
+            handle["bounds_mm"] = {
                 "min": [
                     minimum[0] + dx, minimum[1] + dy, minimum[2],
                 ],
@@ -361,13 +389,7 @@ def build(order_id: str) -> dict[str, Any]:
         time.perf_counter() - blender_started, 3
     )
 
-    conditions = [
-        "Срок изготовления — 30 рабочих дней с момента согласования",
-        "Предоплата 50 %, остаток при приёмке",
-        "Предложение действительно 14 дней",
-        "Замер, доставка и монтаж включены в стоимость",
-        "Гарантия на корпусную мебель — 24 месяца",
-    ]
+    conditions = commercial_conditions(14)
     blocked = [variant for variant in variants if not variant.can_issue_kp]
     if blocked:
         conditions.insert(
@@ -377,6 +399,12 @@ def build(order_id: str) -> dict[str, Any]:
             "фиксируются после подтверждения цен.",
         )
     kp_started = time.perf_counter()
+    variant_images = {
+        f"{order_id}:{tier}": str(
+            preview_dir / f"{order_id}_{tier}.png"
+        )
+        for tier in TIERS
+    }
     kp_docx_path = folder / f"{order_id}_KP.docx"
     kp_docx_path.write_bytes(build_kp_docx(
         variants=variants,
@@ -386,6 +414,10 @@ def build(order_id: str) -> dict[str, Any]:
         client=f"Заказ {order_id}",
         conditions=conditions,
         images=[str(path) for path in preview_paths],
+        variant_images=variant_images,
+        order_id=order_id,
+        snapshot_id=snapshot_id,
+        preliminary=bool(blocked),
     ))
     kp_pdf_path = folder / f"{order_id}_KP.pdf"
     kp_pdf_path = Path(build_kp_pdf(
@@ -396,11 +428,16 @@ def build(order_id: str) -> dict[str, Any]:
         validity_days=14,
         conditions=conditions,
         images=[str(path) for path in preview_paths],
+        variant_images=variant_images,
+        order_id=order_id,
+        snapshot_id=snapshot_id,
+        preliminary=bool(blocked),
     ))
     kp_seconds = round(time.perf_counter() - kp_started, 3)
 
     result = {
         "order_id": order_id,
+        "snapshot_id": snapshot_id,
         "status": "ready" if not blocked else "preliminary_blocked_prices",
         "generated_at": datetime.now(UTC).isoformat(),
         "same_geometry": True,

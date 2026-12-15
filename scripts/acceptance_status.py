@@ -31,6 +31,11 @@ def main() -> int:
         "real_pages_total": 10,
         "real_pages_with_bbox_labels": 0,
         "real_bbox_target_confirmed": False,
+        "real_count_f1": _load(
+            "docs/bazis/recognition/model_benchmark"
+            "/REAL_COUNT_F1_2026-12-16.json"
+        )["classes"],
+        "real_count_target_0_90": False,
         "reason": (
             "На 10 реальных страницах нет bbox-разметки объектов; "
             "F1 на контрольных листах нельзя переносить на реальные "
@@ -91,6 +96,8 @@ def main() -> int:
         "overall_complete": False,
         "blocking": [
             "реальный bbox-эталон и подтверждённый F1 на реальных листах",
+            "реальный счётный F1 дверей 0,717 и модулей 0,714 требует "
+            "улучшения состава",
             "подтверждённые цены поставщика для 5–9 missing-позиций "
             "(альтернативные цены не разблокируют КП)",
             "сопоставимый состав/исходные конструкции для отклонения ≤5 %",

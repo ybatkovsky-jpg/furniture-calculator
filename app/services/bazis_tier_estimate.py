@@ -727,9 +727,11 @@ def _hardware_spec(
             name = str(row.get("name") or "").casefold()
             role = (
                 "hinges" if "петл" in name
-                else "handles" if "ручк" in name
+                else "handles" if "ручк" in name and "профиль" not in name
                 else None
             )
+            if str(row.get("unit") or "").casefold() == "м":
+                role = None
             if role is not None:
                 count = int(hardware_counts.get(role) or 0)
                 entry = selections[role].entry

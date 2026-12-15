@@ -204,7 +204,7 @@
   }
  },
  "procurement": {
-  "price_version": "3e18d39ae0d411acb4b930115b35461ffd6ff7280c2bb1308ac12aa1788869bb",
+  "price_version": "abd8d4d69d05b0e72db9e12af666f45e9a787d2f4dff6fd319df9b483d1daf1e",
   "lines": [
    {
     "source": "EXTRAVERT 0,4*19",
@@ -1463,7 +1463,7 @@
   "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
  },
  "purchase_spec": {
-  "price_version": "3e18d39ae0d411acb4b930115b35461ffd6ff7280c2bb1308ac12aa1788869bb",
+  "price_version": "abd8d4d69d05b0e72db9e12af666f45e9a787d2f4dff6fd319df9b483d1daf1e",
   "lines": [
    {
     "source": "EXTRAVERT 0,4*19",
@@ -3830,7 +3830,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T06:33:26.783352+00:00",
+   "at": "2026-12-15T06:42:46.979184+00:00",
    "details": {
     "source": "ШН720х550х600-СП8-Ящики-4ящ",
     "b3d_sha256": "dff2d96933566c3ef218c01da7f9cf6a797fd120c13ae07533554230c059e495",
@@ -3843,7 +3843,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T06:33:26.783352+00:00",
+   "at": "2026-12-15T06:42:46.979184+00:00",
    "details": {
     "status": "failed",
     "checks": [
@@ -3864,6 +3864,6 @@
    }
   }
  ],
- "spec_sha256": "5f5450827ed777ac04c006e0bbab89f37e8d4d47bccb1331279b355678e4fbdb",
- "version_hash": "71b6d7034a7fceb19e0edf23684b24c72dc452bdae9a2dd4f53ee524a4e40d37"
+ "spec_sha256": "ed867c8cb91c0d41d8c99fd6149d861756f16122fb653d6c971973d1042ad545",
+ "version_hash": "80f84c057ef2953c1fe830a62d44577e1bdf22a63da1ea18770458e5df8325a3"
 }

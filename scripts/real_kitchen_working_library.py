@@ -527,13 +527,50 @@ def main() -> int:
             json.dumps(record, ensure_ascii=False, indent=1),
             encoding="utf-8",
         )
-    combined = combined_library_spec(
-        {module_id: raw["items"][module_id] for module_id in module_ids},
-        catalog, policy, tier_key="base",
-        job_id="working-library-order-all8",
-    )
+    module_trees = {
+        module_id: raw["items"][module_id] for module_id in module_ids
+    }
+    configurations = {}
+    for tier_key in ("base", "standard", "comfort"):
+        config = combined_library_spec(
+            module_trees, catalog, policy, tier_key=tier_key,
+            job_id=f"working-library-order-all8-{tier_key}",
+        )
+        configurations[tier_key] = config
+        (LIBRARY_DIR / f"ORDER_{tier_key.upper()}_2026-12-15.json").write_text(
+            json.dumps(config, ensure_ascii=False, indent=1, default=str),
+            encoding="utf-8",
+        )
+    combined = configurations["base"]
     (LIBRARY_DIR / "COMBINED_NESTING_2026-12-15.json").write_text(
         json.dumps(combined, ensure_ascii=False, indent=1, default=str),
+        encoding="utf-8",
+    )
+    (LIBRARY_DIR / "ORDER_CONFIGURATIONS_2026-12-15.json").write_text(
+        json.dumps({
+            "project": "REAL-KITCHEN-02",
+            "note": "В трех комплектациях зафиксированы принятые материалы/"
+                    "фасады/кромка; по правилам вариантов меняются петли.",
+            "configurations": [
+                {
+                    "tier": tier_key,
+                    "name": config["name"],
+                    "financial": config["financial"],
+                    "complete": config["complete"],
+                    "missing_count": len(config["missing"]),
+                    "components": config["components"],
+                    "nesting": [
+                        {
+                            "key": item["key"],
+                            "sheets": item["sheets"],
+                            "waste_percent": item.get("waste_percent"),
+                        }
+                        for item in config["procurement"].get("nesting") or []
+                    ],
+                }
+                for tier_key, config in configurations.items()
+            ],
+        }, ensure_ascii=False, indent=1, default=str),
         encoding="utf-8",
     )
     library = {
@@ -547,6 +584,16 @@ def main() -> int:
             "final_cash": combined["financial"]["final_cash"],
             "complete": combined["complete"],
             "missing": combined["missing"],
+            "configurations": {
+                tier_key: {
+                    "name": config["name"],
+                    "purchase_known": config["financial"]["purchase_known"],
+                    "final_cash": config["financial"]["final_cash"],
+                    "complete": config["complete"],
+                    "missing_count": len(config["missing"]),
+                }
+                for tier_key, config in configurations.items()
+            },
         "note": "Заказ из 8 модулей рассчитан через PriceMatch, "
                     "bazis_procurement и calculate_order.",
         },
@@ -588,6 +635,16 @@ def main() -> int:
     summary["order_all8"] = {
         "purchase_known": combined["financial"]["purchase_known"],
         "final_cash": combined["financial"]["final_cash"],
+        "configurations": {
+            tier_key: {
+                "name": config["name"],
+                "purchase_known": config["financial"]["purchase_known"],
+                "final_cash": config["financial"]["final_cash"],
+                "complete": config["complete"],
+                "missing": len(config["missing"]),
+            }
+            for tier_key, config in configurations.items()
+        },
         "nesting": [
             {
                 "key": item["key"], "sheets": item["sheets"],

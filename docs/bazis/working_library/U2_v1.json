@@ -164,7 +164,7 @@
   }
  },
  "procurement": {
-  "price_version": "d2d79a6edbcc7c217cc1dd14719c0754323e32bb5360a9e9f0a9e319fcc6bbfa",
+  "price_version": "792c844ce6ece33f1ce70654f7dc41429836cf30f8cbe0d8080ff5d6fbd02ac9",
   "lines": [
    {
     "source": "EXTRAVERT 0,4*19",
@@ -697,24 +697,24 @@
    {
     "source": "Петля накладная\rPS0",
     "source_refs": [],
-    "price_item_id": 124,
+    "price_item_id": 109,
     "sku": "",
-    "internal_id": "CAT-00124",
+    "internal_id": "CAT-00109",
     "manufacturer_sku": "",
     "supplier_sku": "",
-    "article": "CAT-00124",
-    "price_name": "Петля Hettich накладная с доводчиком",
+    "article": "CAT-00109",
+    "price_name": "Петля Боярд EVO 90°",
     "price_category": "Петли",
-    "brand": "HETTICH",
+    "brand": "BOYARD",
     "confirmation_status": "legacy",
     "role": null,
     "unit": "шт",
     "quantity": "2",
-    "unit_price_rub": "357.0",
-    "amount_rub": "714.00",
+    "unit_price_rub": "165.0",
+    "amount_rub": "330.00",
     "price_source": "",
     "price_date": null,
-    "price_updated_at": "2026-11-15 10:47:55.024727",
+    "price_updated_at": "2026-11-15 10:47:54.995352",
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
     "cost_class": "confirmed"
@@ -1113,12 +1113,12 @@
     ]
    }
   ],
-  "known_purchase_cost_rub": "18385.40",
-  "confirmed_purchase_cost_rub": "15547.20",
+  "known_purchase_cost_rub": "18001.40",
+  "confirmed_purchase_cost_rub": "15163.20",
   "assumed_characteristic_cost_rub": "2838.20",
   "unverified_quantity_cost_rub": "0.00",
   "cost_breakdown_by_status": {
-   "confirmed": "15547.20",
+   "confirmed": "15163.20",
    "assumed_characteristic": "2838.20",
    "unverified_quantity": "0.00"
   },
@@ -1127,7 +1127,7 @@
   "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
  },
  "purchase_spec": {
-  "price_version": "d2d79a6edbcc7c217cc1dd14719c0754323e32bb5360a9e9f0a9e319fcc6bbfa",
+  "price_version": "792c844ce6ece33f1ce70654f7dc41429836cf30f8cbe0d8080ff5d6fbd02ac9",
   "lines": [
    {
     "source": "EXTRAVERT 0,4*19",
@@ -1660,24 +1660,24 @@
    {
     "source": "Петля накладная\rPS0",
     "source_refs": [],
-    "price_item_id": 124,
+    "price_item_id": 109,
     "sku": "",
-    "internal_id": "CAT-00124",
+    "internal_id": "CAT-00109",
     "manufacturer_sku": "",
     "supplier_sku": "",
-    "article": "CAT-00124",
-    "price_name": "Петля Hettich накладная с доводчиком",
+    "article": "CAT-00109",
+    "price_name": "Петля Боярд EVO 90°",
     "price_category": "Петли",
-    "brand": "HETTICH",
+    "brand": "BOYARD",
     "confirmation_status": "legacy",
     "role": null,
     "unit": "шт",
     "quantity": "2",
-    "unit_price_rub": "357.0",
-    "amount_rub": "714.00",
+    "unit_price_rub": "165.0",
+    "amount_rub": "330.00",
     "price_source": "",
     "price_date": null,
-    "price_updated_at": "2026-11-15 10:47:55.024727",
+    "price_updated_at": "2026-11-15 10:47:54.995352",
     "quantity_basis": "verified_purchase_quantity",
     "quantity_status": "verified",
     "cost_class": "confirmed"
@@ -2076,12 +2076,12 @@
     ]
    }
   ],
-  "known_purchase_cost_rub": "18385.40",
-  "confirmed_purchase_cost_rub": "15547.20",
+  "known_purchase_cost_rub": "18001.40",
+  "confirmed_purchase_cost_rub": "15163.20",
   "assumed_characteristic_cost_rub": "2838.20",
   "unverified_quantity_cost_rub": "0.00",
   "cost_breakdown_by_status": {
-   "confirmed": "15547.20",
+   "confirmed": "15163.20",
    "assumed_characteristic": "2838.20",
    "unverified_quantity": "0.00"
   },
@@ -2090,21 +2090,21 @@
   "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
  },
  "financial": {
-  "purchase_known": 18385.4,
-  "purchase_confirmed": 15547.2,
+  "purchase_known": 18001.4,
+  "purchase_confirmed": 15163.2,
   "purchase_assumed": 2838.2,
   "purchase_unverified_quantity": 0.0,
-  "manufacturing": 14708.0,
-  "installation": 9373.0,
-  "design": 1471.0,
-  "overhead": 919.0,
-  "subtotal": 47356.4,
-  "profit": 14207.0,
-  "salaries": 923.0,
-  "furniture_cash": 62486.4,
+  "manufacturing": 14401.0,
+  "installation": 9190.0,
+  "design": 1440.0,
+  "overhead": 900.0,
+  "subtotal": 46432.4,
+  "profit": 13930.0,
+  "salaries": 905.0,
+  "furniture_cash": 61267.4,
   "delivery_client": 10000.0,
-  "final_cash": 72486.4,
-  "final_noncash": 78735.04,
+  "final_cash": 71267.4,
+  "final_noncash": 77394.14,
   "delivery_trips": 1,
   "delivery_charged_once": 10000.0,
   "measurement": 2500.0
@@ -2113,7 +2113,7 @@
   "material": 6480.0,
   "edge": 197.20000000000002,
   "facade": 6800.0,
-  "hardware": 4908.200000000001,
+  "hardware": 4524.200000000001,
   "countertop": 0.0
  },
  "selections": {
@@ -2861,7 +2861,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T06:33:26.783352+00:00",
+   "at": "2026-12-15T06:42:46.979184+00:00",
    "details": {
     "source": "ШВ720х300х900-СП8-2Д-1П",
     "b3d_sha256": "237dcbdce7d5200c5595d5656eef0adac7c52e5f1665d50ded4b67bf4ec47f6d",
@@ -2874,7 +2874,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T06:33:26.783352+00:00",
+   "at": "2026-12-15T06:42:46.979184+00:00",
    "details": {
     "status": "failed",
     "checks": [
@@ -2893,6 +2893,6 @@
    }
   }
  ],
- "spec_sha256": "79aea09a35b081f6568fac831469bedb0e0bd917ed853c4dba14db8918f20c2f",
- "version_hash": "cdb97703100154c977d0568560d5c392691e41a6b85c8c3d77f32248da38c65b"
+ "spec_sha256": "442f9d36f52579947a0c82d37f438bc37a690e8184cb808b2a83f3afe0041732",
+ "version_hash": "3e96bb4ddd4ee367675689dd5f969e54512d26578352e0bef3504509c3a13cf1"
 }

@@ -79,7 +79,7 @@ def test_bazis_articles_are_matched_to_commercial_price_not_demo_prices():
     assert by_source["ЛДСП Lamarty 16мм\rLDSP/16-Lamarty"]["price_item_id"] == 302
     assert by_source["Фасад 19мм\rF/19"]["price_item_id"] == 306
     assert by_source["Стекло 05мм\rGls/05"]["price_item_id"] == 108
-    assert by_source["Петля накладная\rPS0"]["price_item_id"] == 124
+    assert by_source["Петля накладная\rPS0"]["price_item_id"] == 109
     assert by_source["Евровинт 7х50\rEK-7x50"]["price_item_id"] == 523
     catalog = load_project_catalog()
     catalog_ids = {
@@ -126,6 +126,25 @@ def test_combined_l1_u1_order_has_joint_nesting_and_common_finance():
     assert combined["financial"]["purchase_known"] > 0
     assert combined["financial"]["final_cash"] > combined["financial"]["purchase_known"]
     assert combined["missing"]
+
+
+def test_order_has_three_configurations_with_different_hinge_tiers():
+    library = _library()
+    configurations = library["combined_order_nesting"]["configurations"]
+    assert set(configurations) == {"base", "standard", "comfort"}
+    assert configurations["standard"]["purchase_known"] > configurations["base"]["purchase_known"]
+    assert configurations["comfort"]["purchase_known"] > configurations["standard"]["purchase_known"]
+    base = json.loads(
+        (LIBRARY_DIR / "ORDER_BASE_2026-12-15.json").read_text(encoding="utf-8")
+    )
+    comfort = json.loads(
+        (LIBRARY_DIR / "ORDER_COMFORT_2026-12-15.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert base["tier"] == "base" and comfort["tier"] == "comfort"
+    assert base["procurement"]["nesting"]
+    assert comfort["procurement"]["nesting"]
 
 
 def test_all_eight_modules_are_prepared_and_acceptance_is_separate():

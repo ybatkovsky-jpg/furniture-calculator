@@ -1,0 +1,171 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "note": "В трех комплектациях зафиксированы принятые материалы/фасады/кромка; по правилам вариантов меняются петли.",
+ "configurations": [
+  {
+   "tier": "base",
+   "name": "Стандарт",
+   "financial": {
+    "purchase_known": 64281.0,
+    "purchase_confirmed": 59291.0,
+    "purchase_assumed": 4990.0,
+    "purchase_unverified_quantity": 0.0,
+    "manufacturing": 51425.0,
+    "installation": 31231.0,
+    "design": 5143.0,
+    "overhead": 3214.0,
+    "subtotal": 157794.0,
+    "profit": 47338.0,
+    "salaries": 3077.0,
+    "furniture_cash": 208209.0,
+    "delivery_client": 10000.0,
+    "final_cash": 218209.0,
+    "final_noncash": 239029.9,
+    "delivery_trips": 1,
+    "delivery_charged_once": 10000.0,
+    "measurement": 2500.0
+   },
+   "complete": false,
+   "missing_count": 17,
+   "components": {
+    "material": 23160.0,
+    "edge": 2397.999999999996,
+    "facade": 19600.0,
+    "hardware": 19123.0,
+    "countertop": 0.0
+   },
+   "nesting": [
+    {
+     "key": "bazis:302:16.0",
+     "sheets": 4,
+     "waste_percent": 30.6
+    },
+    {
+     "key": "bazis:305:3.0",
+     "sheets": 2,
+     "waste_percent": 57.6
+    },
+    {
+     "key": "bazis:306:18.0",
+     "sheets": 2,
+     "waste_percent": 40.7
+    },
+    {
+     "key": "bazis:307:16.0",
+     "sheets": 1,
+     "waste_percent": 56.9
+    }
+   ]
+  },
+  {
+   "tier": "standard",
+   "name": "Премиум",
+   "financial": {
+    "purchase_known": 67326.0,
+    "purchase_confirmed": 62336.0,
+    "purchase_assumed": 4990.0,
+    "purchase_unverified_quantity": 0.0,
+    "manufacturing": 53861.0,
+    "installation": 32681.0,
+    "design": 5386.0,
+    "overhead": 3366.0,
+    "subtotal": 165120.0,
+    "profit": 49536.0,
+    "salaries": 3220.0,
+    "furniture_cash": 217876.0,
+    "delivery_client": 10000.0,
+    "final_cash": 227876.0,
+    "final_noncash": 249663.6,
+    "delivery_trips": 1,
+    "delivery_charged_once": 10000.0,
+    "measurement": 2500.0
+   },
+   "complete": false,
+   "missing_count": 17,
+   "components": {
+    "material": 23160.0,
+    "edge": 2397.999999999996,
+    "facade": 19600.0,
+    "hardware": 22168.0,
+    "countertop": 0.0
+   },
+   "nesting": [
+    {
+     "key": "bazis:302:16.0",
+     "sheets": 4,
+     "waste_percent": 30.6
+    },
+    {
+     "key": "bazis:305:3.0",
+     "sheets": 2,
+     "waste_percent": 57.6
+    },
+    {
+     "key": "bazis:306:18.0",
+     "sheets": 2,
+     "waste_percent": 40.7
+    },
+    {
+     "key": "bazis:307:16.0",
+     "sheets": 1,
+     "waste_percent": 56.9
+    }
+   ]
+  },
+  {
+   "tier": "comfort",
+   "name": "VIP",
+   "financial": {
+    "purchase_known": 81291.0,
+    "purchase_confirmed": 76301.0,
+    "purchase_assumed": 4990.0,
+    "purchase_unverified_quantity": 0.0,
+    "manufacturing": 65033.0,
+    "installation": 39333.0,
+    "design": 6503.0,
+    "overhead": 4065.0,
+    "subtotal": 198725.0,
+    "profit": 59618.0,
+    "salaries": 3875.0,
+    "furniture_cash": 262218.0,
+    "delivery_client": 10000.0,
+    "final_cash": 272218.0,
+    "final_noncash": 298439.8,
+    "delivery_trips": 1,
+    "delivery_charged_once": 10000.0,
+    "measurement": 2500.0
+   },
+   "complete": false,
+   "missing_count": 17,
+   "components": {
+    "material": 23160.0,
+    "edge": 2397.999999999996,
+    "facade": 19600.0,
+    "hardware": 36133.00000000001,
+    "countertop": 0.0
+   },
+   "nesting": [
+    {
+     "key": "bazis:302:16.0",
+     "sheets": 4,
+     "waste_percent": 30.6
+    },
+    {
+     "key": "bazis:305:3.0",
+     "sheets": 2,
+     "waste_percent": 57.6
+    },
+    {
+     "key": "bazis:306:18.0",
+     "sheets": 2,
+     "waste_percent": 40.7
+    },
+    {
+     "key": "bazis:307:16.0",
+     "sheets": 1,
+     "waste_percent": 56.9
+    }
+   ]
+  }
+ ]
+}

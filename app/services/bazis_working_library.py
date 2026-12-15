@@ -220,10 +220,35 @@ def _norm(value: Any) -> str:
     return " ".join(str(value or "").replace("\r", " ").replace("\n", " ").split())
 
 
-def library_price_matches() -> list[dict]:
+TIER_HINGE = {
+    "base": (
+        109, "Петля Боярд EVO 90°",
+        "базовая комплектация: петля PS0 → Боярд EVO 90°",
+    ),
+    "standard": (
+        112, "Петля Боярд EVO 155°",
+        "средняя комплектация: петля PS0 → Боярд EVO 155°",
+    ),
+    "comfort": (
+        361, "Петля Блюм 155°",
+        "старшая комплектация: петля PS0 → Блюм 155°",
+    ),
+}
+
+
+def library_price_matches(tier_key: str = "base") -> list[dict]:
     """Подтверждённые PriceMatch для библиотечных источников."""
     matches = []
-    for row in MATERIAL_MATCHES:
+    hinge_id, _hinge_name, hinge_note = TIER_HINGE.get(
+        tier_key, TIER_HINGE["base"]
+    )
+    for original in MATERIAL_MATCHES:
+        row = dict(original)
+        if row["source_name"] == "Петля накладная\rPS0":
+            row.update({
+                "price_item_id": hinge_id,
+                "note": hinge_note,
+            })
         matches.append({
             **row, "grade": "confirmed",
             "confirmed_by": "commercial_price:REAL-KITCHEN-02",
@@ -401,7 +426,7 @@ def evaluate_library_spec(
         tier_key=tier_key,
         catalog=catalog,
         policy=policy,
-        matches=matches if matches is not None else library_price_matches(),
+        matches=matches if matches is not None else library_price_matches(tier_key),
         hardware_counts={},
         job_id=job_id,
         verified_library=True,
@@ -436,7 +461,7 @@ def combined_library_spec(
         catalog=catalog,
         policy=policy,
         tier_key=tier_key,
-        matches=library_price_matches(),
+        matches=library_price_matches(tier_key),
         job_id=job_id,
     )
 

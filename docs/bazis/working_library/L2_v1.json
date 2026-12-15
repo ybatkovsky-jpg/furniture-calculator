@@ -115,7 +115,7 @@
   }
  },
  "procurement": {
-  "price_version": "3e18d39ae0d411acb4b930115b35461ffd6ff7280c2bb1308ac12aa1788869bb",
+  "price_version": "abd8d4d69d05b0e72db9e12af666f45e9a787d2f4dff6fd319df9b483d1daf1e",
   "lines": [
    {
     "source": "EXTRAVERT 0,4*19",
@@ -970,7 +970,7 @@
   "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
  },
  "purchase_spec": {
-  "price_version": "3e18d39ae0d411acb4b930115b35461ffd6ff7280c2bb1308ac12aa1788869bb",
+  "price_version": "abd8d4d69d05b0e72db9e12af666f45e9a787d2f4dff6fd319df9b483d1daf1e",
   "lines": [
    {
     "source": "EXTRAVERT 0,4*19",
@@ -2561,7 +2561,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T06:33:26.783352+00:00",
+   "at": "2026-12-15T06:42:46.979184+00:00",
    "details": {
     "source": "ШН720х550х800-СП8-2Д-1П",
     "b3d_sha256": "2519ce3635aa6de9526492194193be0ce31290b5612a1139d2f06e192d214243",
@@ -2574,7 +2574,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T06:33:26.783352+00:00",
+   "at": "2026-12-15T06:42:46.979184+00:00",
    "details": {
     "status": "failed",
     "checks": [
@@ -2594,6 +2594,6 @@
    }
   }
  ],
- "spec_sha256": "3d0a142eb79fde19d9f772eee436178aededf47531fd5d6624618bea25be8542",
- "version_hash": "434db1b8bfdd176fd289b824996cf5d1bc063b2c12aefe74049fd116cf9ead50"
+ "spec_sha256": "353bc0d5952506bcfac728b7d0cd1b287b541d4debb2c1b4e62706c43819d423",
+ "version_hash": "a218ff484de5f119e4a8e02c6f32f0c3980f511c42bc185fe0d3dbca9ff63dac"
 }

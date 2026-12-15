@@ -1,0 +1,298 @@
+{
+ "model": "anthropic/claude-opus-5.5",
+ "item_id": "CTRL-01",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 64.32,
+ "usage": {
+  "total_tokens": 8875,
+  "prompt_tokens": 3799,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 5076,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3616,
+   "text_tokens": 1460
+  },
+  "cost": 12.66676029944
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "другое",
+  "total_width_mm": 700,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 700,
+    "source": "dimension_line",
+    "confidence": 0.9
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "shelf_unit",
+    "purpose": "открытая стеллажная секция с вертикальными перегородками и полками (навесная/напольная — не указано)",
+    "bbox_pct": [
+     43.5,
+     44.7,
+     13.3,
+     20.2
+    ],
+    "width_mm": 700,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       43.7,
+       50.2,
+       12.7,
+       0.5
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       43.7,
+       55.6,
+       12.7,
+       0.5
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       43.7,
+       59.2,
+       12.7,
+       0.5
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       43.7,
+       62.4,
+       12.7,
+       0.5
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       45.9,
+       44.8,
+       0.3,
+       20.1
+      ]
+     },
+     {
+      "bbox_pct": [
+       48.8,
+       44.8,
+       0.3,
+       20.1
+      ]
+     },
+     {
+      "bbox_pct": [
+       51.6,
+       44.8,
+       0.3,
+       20.1
+      ]
+     },
+     {
+      "bbox_pct": [
+       54.4,
+       44.8,
+       0.3,
+       20.1
+      ]
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.55,
+    "unconfirmed": [
+     "height",
+     "depth",
+     "shelves",
+     "partitions",
+     "число секций по ширине (4 или 5)",
+     "materials",
+     "тип крепления (навесной/напольный)"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "cabinet_body",
+    "purpose": "закрытый корпус с двумя распашными фасадами (тумба/шкаф — назначение на листе не указано)",
+    "bbox_pct": [
+     43.5,
+     67.0,
+     13.2,
+     23.6
+    ],
+    "width_mm": 700,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       43.6,
+       67.1,
+       6.5,
+       23.4
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       50.1,
+       67.1,
+       6.6,
+       23.4
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.5,
+    "unconfirmed": [
+     "height",
+     "depth",
+     "shelves",
+     "materials",
+     "направление открывания дверей (петли не показаны)",
+     "наличие ручек/профиля",
+     "внутреннее наполнение"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [],
+  "notes": "Лист CTRL-01, только фронтальный вид; боковой вид, разрез и спецификация отсутствуют. Единственный размер на листе — 700 мм по верхней секции; нижний корпус той же ширины по проекции, отдельным размером не подтверждён. Боковые габариты (высоты) не заданы: по масштабу размерной линии ориентировочно 710 мм (M1) и 830 мм (M2), но как расчётные не принимаются. Глубина нигде не показана — null. Верхняя и нижняя секции разделены видимым зазором и трактуются как два разных изделия, а не один корпус; их взаимное расположение (навесная над напольной или две отдельные единицы) требует подтверждения. Материалы, декоры, артикулы, ручки, петли и внутреннее наполнение на листе не читаются. Синие горизонтальные линии приняты за полки, чёрные вертикальные — за перегородки; количество секций по ширине (4 или 5) уточнить по исходному файлу.",
+  "confidence": 0.5
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.6667,
+     "f1": 0.8
+    },
+    "drawer": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "shelf": {
+     "tp": 0,
+     "fp": 4,
+     "fn": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 4,
+    "fp": 4,
+    "fn": 8,
+    "precision": 0.5,
+    "recall": 0.3333,
+    "f1": 0.4
+   },
+   "macro_f1": 0.2571,
+   "false_objects": 4
+  },
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 2,
+   "drawers": 0,
+   "shelves": 4,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 1,
+   "drawers": 0,
+   "shelves": 1,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "shelves": false,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-01.png"
+}

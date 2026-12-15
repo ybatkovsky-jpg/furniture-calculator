@@ -1,0 +1,303 @@
+{
+ "model": "anthropic/claude-sonnet-5.5",
+ "item_id": "CTRL-01",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 44.58,
+ "usage": {
+  "total_tokens": 9256,
+  "prompt_tokens": 3840,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 5416,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3971,
+   "text_tokens": 1445
+  },
+  "cost": 6.7112688656
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "другое",
+  "total_width_mm": 700,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 700,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "height",
+    "value_mm": 1420,
+    "source": "estimated",
+    "confidence": 0.3
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "shelf_unit",
+    "purpose": "Верхний открытый стеллаж/секция с перегородками и полками (пять отсеков по фронту, четыре яруса)",
+    "bbox_pct": [
+     43.9,
+     44.4,
+     13.5,
+     20.5
+    ],
+    "width_mm": 700,
+    "height_mm": 720,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       43.9,
+       49.9,
+       13.5,
+       0.4
+      ],
+      "glass": true
+     },
+     {
+      "bbox_pct": [
+       43.9,
+       54.7,
+       13.5,
+       0.4
+      ],
+      "glass": true
+     },
+     {
+      "bbox_pct": [
+       43.9,
+       59.4,
+       13.5,
+       0.4
+      ],
+      "glass": true
+     }
+    ],
+    "niches": [
+     {
+      "bbox_pct": [
+       43.9,
+       44.4,
+       13.5,
+       5.5
+      ]
+     }
+    ],
+    "partitions": [
+     {
+      "bbox_pct": [
+       46.6,
+       44.4,
+       0.4,
+       20.5
+      ]
+     },
+     {
+      "bbox_pct": [
+       49.3,
+       44.4,
+       0.4,
+       20.5
+      ]
+     },
+     {
+      "bbox_pct": [
+       52.0,
+       44.4,
+       0.4,
+       20.5
+      ]
+     },
+     {
+      "bbox_pct": [
+       54.7,
+       44.4,
+       0.4,
+       20.5
+      ]
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.55,
+    "unconfirmed": [
+     "depth",
+     "height",
+     "shelves",
+     "partitions",
+     "materials",
+     "glass",
+     "glass_doors"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "cabinet_body",
+    "purpose": "Нижний корпус с двумя распашными глухими дверями (напольный шкаф/тумба)",
+    "bbox_pct": [
+     43.9,
+     66.9,
+     13.5,
+     20.0
+    ],
+    "width_mm": 700,
+    "height_mm": 705,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       43.9,
+       66.9,
+       6.7,
+       20.0
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       50.7,
+       66.9,
+       6.7,
+       20.0
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.6,
+    "unconfirmed": [
+     "depth",
+     "height",
+     "shelves",
+     "niches",
+     "materials",
+     "handles"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [],
+  "notes": "Лист CTRL-01, только фронтальный вид («Фронтальный вид»); бокового вида, разреза и спецификации нет, поэтому глубина обоих корпусов не определена — null. Ширина 700 мм снята с единственной размерной линии и относится к обоим корпусам (передние контуры совпадают по вертикалям); высоты 720/705 мм получены пересчётом пропорций по масштабу размерной линии (≈3,43 мм/px) и требуют подтверждения. Два раздельных замкнутых контура с зазором ≈70 мм трактованы как два самостоятельных корпуса, а не как один пенал; уточнить, являются ли они единым изделием. Наличие дверей (стекло/глухие) у верхней секции не подтверждено: синие горизонтальные линии приняты за полки, вертикальные — за перегородки. Ручки, кромка, декоры и артикулы материалов на листе не читаются — в decor и materials пусто.",
+  "confidence": 0.6
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.6667,
+     "f1": 0.8
+    },
+    "drawer": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "shelf": {
+     "tp": 0,
+     "fp": 3,
+     "fn": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 4,
+    "fp": 4,
+    "fn": 8,
+    "precision": 0.5,
+    "recall": 0.3333,
+    "f1": 0.4
+   },
+   "macro_f1": 0.2571,
+   "false_objects": 4
+  },
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 2,
+   "drawers": 0,
+   "shelves": 3,
+   "niches": 1,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 1,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 1
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "shelves": true,
+   "niches": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-01.png"
+}

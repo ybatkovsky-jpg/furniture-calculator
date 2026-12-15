@@ -101,6 +101,13 @@ from app.services.quote_approval import (
     build_approval,
 )
 from app.services.recognition_cache import module_to_dict
+from app.services.recognition_engine import (
+    PRIMARY_MODEL,
+    analyze_structured,
+    to_legacy_modules,
+)
+from app.services.recognition_hybrid import refine_prediction
+from app.services.recognition_twopass import run_two_pass
 from app.services.template_filler import fill_template_from_quote
 from app.services.web_quote_store import load_web_quote, save_web_quote
 from app.services.web_quote_versions import (
@@ -1927,8 +1934,100 @@ async def analyze_project_page(
     return JSONResponse(data)
 
 
+async def _analyze_experimental_image_path(
+    image_path: Path,
+    *,
+    mode: str,
+    domain: str,
+    owner: str = "",
+) -> dict[str, Any]:
+    """Экспериментальный Web-контур: structured или two_pass."""
+    if mode == "two_pass":
+        trace = await asyncio.to_thread(
+            run_two_pass,
+            image_path,
+            model=PRIMARY_MODEL,
+            domain=domain,
+        )
+        raw = trace["merged"]
+    else:
+        result = await asyncio.to_thread(
+            analyze_structured,
+            image_path,
+            domain=domain,
+        )
+        raw = result["result"]
+        if mode == "hybrid":
+            raw = await asyncio.to_thread(
+                refine_prediction, raw, image_path
+            )
+    modules = to_legacy_modules(raw)
+    validation = validate_modules(
+        modules,
+        confidence=str(raw.get("confidence") or "low"),
+        meta={"total_width_mm": raw.get("total_width_mm")},
+        source_type="vision",
+    )
+    materials, hardware = default_materials()
+    quote_id = uuid.uuid4().hex
+    await _put_quote(quote_id, {
+        "quote": {},
+        "modules": modules,
+        "materials": materials,
+        "hardware": hardware,
+        "validation": validation.as_dict(),
+        "zone": str(raw.get("zone_type") or "Кухня"),
+        "image": str(image_path),
+        "owner": owner,
+        "needs_manager_review": True,
+        "structured_result": raw,
+        "recognition_mode": mode,
+    })
+    rows = []
+    for module in modules:
+        facades = module.get("facades") or {}
+        drawers = module.get("drawers") or {}
+        rows.append({
+            "type": TYPE_LABELS.get(
+                str(module.get("type")), str(module.get("type"))
+            ),
+            "type_key": module.get("type"),
+            "width": int(module.get("width") or 0),
+            "depth": int(module.get("depth") or 0),
+            "height": int(module.get("height") or 0),
+            "quantity": int(module.get("quantity") or 1),
+            "doors": int(facades.get("count") or 0),
+            "drawers": int(drawers.get("count") or 0),
+            "shelves": int(module.get("shelves") or 0),
+            "niches": module.get("niches"),
+            "needs_confirmation": True,
+            "uncertain_fields": module.get("uncertain_fields") or [],
+        })
+    return {
+        "ok": True,
+        "mode": mode,
+        "quote_id": quote_id,
+        "needs_manager_review": True,
+        "zone": raw.get("zone_type"),
+        "confidence": raw.get("confidence"),
+        "total_width_mm": raw.get("total_width_mm"),
+        "doors": sum(row["doors"] for row in rows),
+        "drawers": sum(row["drawers"] for row in rows),
+        "modules": rows,
+        "structured": raw,
+        "flags": list(validation.blocking) + list(validation.questions),
+        "validation": validation.as_dict(),
+        "can_issue_kp": False,
+    }
+
+
 @app.post("/api/analyze")
-async def analyze(request: Request, file: UploadFile = File(...)) -> JSONResponse:  # noqa: B008
+async def analyze(
+    request: Request,
+    file: UploadFile = File(...),  # noqa: B008
+    mode: str = Form(""),  # noqa: B008
+    domain: str = Form("drawing"),  # noqa: B008
+) -> JSONResponse:  # noqa: B008
     """Принять изображение, распознать состав и посчитать смету (старый путь)."""
     _check_recognition_rate(request)
     suffix = Path(file.filename or "upload.jpg").suffix.lower() or ".jpg"
@@ -1945,7 +2044,18 @@ async def analyze(request: Request, file: UploadFile = File(...)) -> JSONRespons
     except OSError as exc:
         raise HTTPException(500, f"Не удалось сохранить файл: {exc}") from exc
 
-    data = await _analyze_image_path(temp_path, owner=require_manager(request).id)
+    selected_mode = (mode or settings.recognition_web_mode or "default").strip().lower()
+    if selected_mode in {"structured", "two_pass", "hybrid"}:
+        data = await _analyze_experimental_image_path(
+            temp_path,
+            mode=selected_mode,
+            domain=domain,
+            owner=require_manager(request).id,
+        )
+    else:
+        data = await _analyze_image_path(
+            temp_path, owner=require_manager(request).id
+        )
     return JSONResponse(data)
 
 

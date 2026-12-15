@@ -1,0 +1,308 @@
+{
+ "model": "anthropic/claude-sonnet-5.5",
+ "item_id": "CTRL-02",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 43.512,
+ "usage": {
+  "total_tokens": 9615,
+  "prompt_tokens": 3840,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 5775,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4213,
+   "text_tokens": 1562
+  },
+  "cost": 7.1008784262
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Кухня",
+  "total_width_mm": 1100,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 1100,
+    "source": "dimension_line",
+    "confidence": 0.95
+   },
+   {
+    "axis": "height",
+    "value_mm": 681,
+    "source": "estimated",
+    "confidence": 0.45
+   },
+   {
+    "axis": "height",
+    "value_mm": 785,
+    "source": "estimated",
+    "confidence": 0.4
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "wall_cabinet",
+    "purpose": "Навесной шкаф над нижним корпусом, четыре распашных фасада",
+    "bbox_pct": [
+     39.6,
+     45.5,
+     20.5,
+     19.3
+    ],
+    "width_mm": 1100,
+    "height_mm": 681,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       39.6,
+       45.5,
+       6.9,
+       19.3
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       46.4,
+       45.5,
+       3.3,
+       19.3
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       49.7,
+       45.5,
+       3.8,
+       19.3
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       53.5,
+       45.5,
+       6.6,
+       19.3
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       46.2,
+       45.5,
+       0.25,
+       19.3
+      ]
+     },
+     {
+      "bbox_pct": [
+       49.55,
+       45.5,
+       0.25,
+       19.3
+      ]
+     },
+     {
+      "bbox_pct": [
+       53.35,
+       45.5,
+       0.25,
+       19.3
+      ]
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.55,
+    "unconfirmed": [
+     "depth",
+     "shelves",
+     "niches",
+     "materials",
+     "door_configuration",
+     "height"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "base_cabinet",
+    "purpose": "Нижний корпус с встроенной мойкой (рабочая зона)",
+    "bbox_pct": [
+     40.0,
+     67.5,
+     14.8,
+     22.3
+    ],
+    "width_mm": 790,
+    "height_mm": 785,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [
+     {
+      "class": "sink",
+      "bbox_pct": [
+       41.7,
+       72.5,
+       11.7,
+       6.1
+      ]
+     }
+    ],
+    "confidence": 0.45,
+    "unconfirmed": [
+     "depth",
+     "width",
+     "height",
+     "doors",
+     "drawers",
+     "shelves",
+     "materials",
+     "equipment_type"
+    ]
+   }
+  ],
+  "equipment": [
+   {
+    "class": "sink",
+    "bbox_pct": [
+     41.7,
+     72.5,
+     11.7,
+     6.1
+    ],
+    "module_id": "M2"
+   }
+  ],
+  "decor": [],
+  "materials": [],
+  "notes": "Лист CTRL-02 содержит только фронтальный вид без бокового вида, разреза и спецификации — глубины всех корпусов не определены (null). Размер 1100 читается по размерной линии и относится к навесному шкафу M1 (по нему и вычислен масштаб ≈3,49 мм/пиксель); высота M1 ≈681 мм и габариты нижнего корпуса M2 (≈790×785 мм) получены пропорционально, а не из размерных линий. Нижний корпус уже верхнего и смещён относительно его левого края — это отдельное изделие, а не часть M1. Тёмный прямоугольник с серой вставкой в нижнем корпусе прочитан как мойка; возможен также вариант встроенного прибора (духовой шкаф/ПММ) — требует подтверждения. Навесной шкаф разделён тремя видимыми линиями на четыре фасада, при этом два средних заметно уже крайних (≈175 и ≈200 мм против ≈360 мм) — нестандартная разбивка, число и ширину фасадов надо сверить с конструктором. Полки, ящики, перегородки, кромка, фурнитура и декоры на листе не показаны; ручки и профили отсутствуют, поэтому decor пуст.",
+  "confidence": 0.5
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 2,
+     "fp": 2,
+     "fn": 1,
+     "precision": 0.5,
+     "recall": 0.6667,
+     "f1": 0.5714
+    },
+    "drawer": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "shelf": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 1,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6667
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 5,
+    "fp": 3,
+    "fn": 4,
+    "precision": 0.625,
+    "recall": 0.5556,
+    "f1": 0.5882
+   },
+   "macro_f1": 0.3197,
+   "false_objects": 3
+  },
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 4,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0,
+   "equipment": 2,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 1,
+   "drawers": 0,
+   "shelves": 1,
+   "niches": 1
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "shelves": false,
+   "niches": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-02.png"
+}

@@ -1,0 +1,123 @@
+{
+ "stage": "twopass_probe2",
+ "kind": "controlled_b3d_page",
+ "items": 2,
+ "models": [
+  {
+   "model": "openai/gpt-6-luna",
+   "pages": 2,
+   "ok": 2,
+   "failures": 0,
+   "crop_failures": 0,
+   "seconds": 118.11,
+   "cost": 0.65893,
+   "metrics": {
+    "objects": {
+     "pages": 2,
+     "classes": {
+      "module": {
+       "tp": 4,
+       "fp": 0,
+       "fn": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "door": {
+       "tp": 2,
+       "fp": 0,
+       "fn": 2,
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6667
+      },
+      "drawer": {
+       "tp": 4,
+       "fp": 0,
+       "fn": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0
+      },
+      "shelf": {
+       "tp": 0,
+       "fp": 3,
+       "fn": 6,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "niche": {
+       "tp": 0,
+       "fp": 24,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "equipment": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "decor": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 8,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      }
+     },
+     "macro_f1": 0.381,
+     "false_objects": 27
+    },
+    "counts": {
+     "modules": {
+      "measured": 2,
+      "exact": 2,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     },
+     "doors": {
+      "measured": 2,
+      "exact": 0,
+      "exact_rate": 0.0,
+      "mae": 1.0
+     },
+     "drawers": {
+      "measured": 2,
+      "exact": 2,
+      "exact_rate": 1.0,
+      "mae": 0.0
+     },
+     "shelves": {
+      "measured": 2,
+      "exact": 1,
+      "exact_rate": 0.5,
+      "mae": 1.5
+     },
+     "niches": {
+      "measured": 2,
+      "exact": 0,
+      "exact_rate": 0.0,
+      "mae": 12.0
+     }
+    },
+    "width": {
+     "measured": 2,
+     "mae_relative": 0.0,
+     "max_relative": 0.0
+    },
+    "materials": {
+     "measured": 2,
+     "mean_f1": 0.0
+    }
+   }
+  }
+ ],
+ "note": "F1 считается по объединённому предсказанию: bbox корпусов — первый проход, наполнение — второй проход. Сетевые отказы первого/второго прохода считаются отдельно."
+}

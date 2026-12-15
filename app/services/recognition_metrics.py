@@ -156,6 +156,8 @@ def match_boxes(
         )
         stats[cls] = {
             "tp": tp, "fp": fp, "fn": fn,
+            "gt_count": len(gt),
+            "pred_count": len(pred),
             "precision": round(precision, 4),
             "recall": round(recall, 4),
             "f1": round(f1, 4),
@@ -174,6 +176,8 @@ def match_boxes(
         "classes": stats,
         "micro": {
             "tp": total_tp, "fp": total_fp, "fn": total_fn,
+            "gt_count": total_tp + total_fn,
+            "pred_count": total_tp + total_fp,
             "precision": round(precision, 4),
             "recall": round(recall, 4),
             "f1": round(f1, 4),

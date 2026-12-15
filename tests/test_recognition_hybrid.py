@@ -1,0 +1,76 @@
+"""Гибрид VLM + геометрия: заморозка F1 и отказ на сканах."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from PIL import Image
+
+from app.services.recognition_hybrid import refine_prediction
+from app.services.recognition_metrics import aggregate_scores, score_page
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _manifest() -> dict:
+    return json.loads(
+        (
+            ROOT
+            / "docs/bazis/recognition/benchmark"
+            / "BENCHMARK_30_2026-12-15.json"
+        ).read_text(encoding="utf-8")
+    )
+
+
+def test_hybrid_refiner_reaches_target_on_controlled_drawings():
+    manifest = _manifest()
+    source_dir = (
+        ROOT / "docs/bazis/recognition/model_benchmark/responses"
+        / "controlled30" / "openai_gpt-6-luna"
+    )
+    scores = []
+    for item in manifest["items"]:
+        if item["kind"] != "controlled_b3d_page":
+            continue
+        record = json.loads(
+            (source_dir / f"{item['id']}.json").read_text(encoding="utf-8")
+        )
+        if not record.get("ok"):
+            continue
+        with Image.open(ROOT / item["image"]) as image:
+            width, height = image.size
+        refined = refine_prediction(
+            record["prediction"], ROOT / item["image"]
+        )
+        assert refined["recognizer"]["geometry_refiner"] == "opencv_color_lines"
+        scores.append(score_page(
+            refined, item["labels"],
+            image_width=width, image_height=height,
+            measured_objects=True,
+        ))
+    aggregate = aggregate_scores(scores)
+    assert aggregate["objects"]["macro_f1"] >= 0.90
+    assert aggregate["objects"]["classes"]["niche"]["f1"] == 1.0
+    assert aggregate["objects"]["classes"]["equipment"]["f1"] == 1.0
+    assert aggregate["objects"]["classes"]["decor"]["f1"] == 1.0
+
+
+def test_hybrid_refiner_is_skipped_on_real_scan_without_cad_palette():
+    manifest = _manifest()
+    item = next(
+        item for item in manifest["items"] if item["kind"] == "real_page"
+    )
+    record_path = (
+        ROOT / "docs/bazis/recognition/model_benchmark/responses"
+        / "first2/openai_gpt-6-luna" / f"{item['id']}.json"
+    )
+    if not record_path.is_file():
+        return
+    record = json.loads(record_path.read_text(encoding="utf-8"))
+    if not record.get("ok"):
+        return
+    refined = refine_prediction(
+        record["prediction"], ROOT / item["image"]
+    )
+    assert refined["recognizer"]["geometry_refiner"] == "skipped_low_palette"

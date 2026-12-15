@@ -1,0 +1,757 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "CTRL-03",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "stage": "twopass_probe",
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "другое",
+  "total_width_mm": 900,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 900,
+    "source": "dimension_line",
+    "confidence": 0.99
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "shelf_unit",
+    "purpose": "Открытый стеллаж с полками и вертикальными перегородками",
+    "bbox_pct": [
+     41.6,
+     47.3,
+     16.9,
+     19.6
+    ],
+    "width_mm": 900,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       40.678,
+       51.227,
+       18.644,
+       0.364
+      ],
+      "glass": false,
+      "confidence": 0.94
+     },
+     {
+      "bbox_pct": [
+       40.678,
+       56.5,
+       18.644,
+       0.364
+      ],
+      "glass": false,
+      "confidence": 0.94
+     },
+     {
+      "bbox_pct": [
+       40.678,
+       61.773,
+       18.644,
+       0.364
+      ],
+      "glass": false,
+      "confidence": 0.94
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       42.621,
+       46.068,
+       0.353,
+       22.045
+      ],
+      "confidence": 0.93
+     },
+     {
+      "bbox_pct": [
+       47.527,
+       46.068,
+       0.353,
+       22.045
+      ],
+      "confidence": 0.93
+     },
+     {
+      "bbox_pct": [
+       52.12,
+       46.068,
+       0.353,
+       22.045
+      ],
+      "confidence": 0.93
+     },
+     {
+      "bbox_pct": [
+       56.712,
+       46.068,
+       0.353,
+       22.045
+      ],
+      "confidence": 0.93
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.82,
+    "unconfirmed": [
+     "height",
+     "depth",
+     "materials"
+    ],
+    "decor": [],
+    "fragment_confidence": 0.92,
+    "fragment_notes": "Открытый стеллаж с четырьмя вертикальными перегородками и тремя горизонтальными полками."
+   },
+   {
+    "id": "M2",
+    "class": "base_cabinet",
+    "purpose": "Комод с четырьмя выдвижными ящиками",
+    "bbox_pct": [
+     41.6,
+     69.0,
+     11.3,
+     22.4
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       41.863,
+       69.522,
+       10.842,
+       5.2
+      ],
+      "count": 1,
+      "confidence": 0.95
+     },
+     {
+      "bbox_pct": [
+       41.863,
+       74.982,
+       10.842,
+       5.46
+      ],
+      "count": 1,
+      "confidence": 0.95
+     },
+     {
+      "bbox_pct": [
+       41.863,
+       80.702,
+       10.842,
+       5.2
+      ],
+      "count": 1,
+      "confidence": 0.95
+     },
+     {
+      "bbox_pct": [
+       41.863,
+       86.422,
+       10.842,
+       5.46
+      ],
+      "count": 1,
+      "confidence": 0.95
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.95,
+    "unconfirmed": [
+     "depth",
+     "height",
+     "materials",
+     "width",
+     "Материал фасадов не определяется по изображению",
+     "Ручки не видны"
+    ],
+    "decor": [],
+    "fragment_confidence": 0.92,
+    "fragment_notes": "Видны четыре отдельных фасада ящиков."
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [],
+  "notes": "На листе показаны два отдельных изделия. Размер 900 мм относится к ширине стеллажа; размеры комода и глубина изделий не указаны.",
+  "confidence": 0.9,
+  "recognizer": {
+   "method": "two_pass",
+   "model": "openai/gpt-6-luna",
+   "domain": "drawing"
+  }
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "drawer": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "shelf": {
+     "tp": 0,
+     "fp": 3,
+     "fn": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 6,
+    "fp": 3,
+    "fn": 8,
+    "precision": 0.6667,
+    "recall": 0.4286,
+    "f1": 0.5217
+   },
+   "macro_f1": 0.2857,
+   "false_objects": 3
+  },
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 0,
+   "drawers": 4,
+   "shelves": 3,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 1,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "usage": {
+  "first": {
+   "total_tokens": 5409,
+   "prompt_tokens": 3023,
+   "prompt_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "completion_tokens": 2386,
+   "completion_tokens_details": {
+    "reasoning_tokens": 1552
+   },
+   "cost": 0.162279436202
+  },
+  "crops": [
+   {
+    "total_tokens": 2004,
+    "prompt_tokens": 1515,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens": 489,
+    "completion_tokens_details": {
+     "reasoning_tokens": 236,
+     "text_tokens": 253
+    },
+    "cost": 0.04297643063999999
+   },
+   {
+    "total_tokens": 2009,
+    "prompt_tokens": 1403,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens": 606,
+    "completion_tokens_details": {
+     "reasoning_tokens": 342,
+     "text_tokens": 264
+    },
+    "cost": 0.048109726522
+   }
+  ],
+  "cost": 0.253365593364
+ },
+ "seconds": 124.192,
+ "crop_failures": 0,
+ "crops": 2,
+ "trace": {
+  "model": "openai/gpt-6-luna",
+  "domain": "drawing",
+  "crops": [
+   {
+    "module_index": 1,
+    "status": "ok",
+    "bbox_pct": [
+     41.6,
+     47.3,
+     16.9,
+     19.6
+    ],
+    "crop_box_px": [
+     643,
+     503,
+     957,
+     753
+    ],
+    "fragment": {
+     "class": "shelf_unit",
+     "doors": [],
+     "drawers": [],
+     "shelves": [
+      {
+       "bbox_pct": [
+        2.5,
+        24.2,
+        95,
+        1.6
+       ],
+       "glass": false,
+       "confidence": 0.94
+      },
+      {
+       "bbox_pct": [
+        2.5,
+        47.4,
+        95,
+        1.6
+       ],
+       "glass": false,
+       "confidence": 0.94
+      },
+      {
+       "bbox_pct": [
+        2.5,
+        70.6,
+        95,
+        1.6
+       ],
+       "glass": false,
+       "confidence": 0.94
+      }
+     ],
+     "niches": [],
+     "partitions": [
+      {
+       "bbox_pct": [
+        12.4,
+        1.5,
+        1.8,
+        97
+       ],
+       "confidence": 0.93
+      },
+      {
+       "bbox_pct": [
+        37.4,
+        1.5,
+        1.8,
+        97
+       ],
+       "confidence": 0.93
+      },
+      {
+       "bbox_pct": [
+        60.8,
+        1.5,
+        1.8,
+        97
+       ],
+       "confidence": 0.93
+      },
+      {
+       "bbox_pct": [
+        84.2,
+        1.5,
+        1.8,
+        97
+       ],
+       "confidence": 0.93
+      }
+     ],
+     "equipment": [],
+     "decor": [],
+     "materials": [],
+     "confidence": 0.92,
+     "unconfirmed": [],
+     "notes": "Открытый стеллаж с четырьмя вертикальными перегородками и тремя горизонтальными полками."
+    },
+    "usage": {
+     "total_tokens": 2004,
+     "prompt_tokens": 1515,
+     "prompt_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "completion_tokens": 489,
+     "completion_tokens_details": {
+      "reasoning_tokens": 236,
+      "text_tokens": 253
+     },
+     "cost": 0.04297643063999999
+    }
+   },
+   {
+    "module_index": 2,
+    "status": "ok",
+    "bbox_pct": [
+     41.6,
+     69.0,
+     11.3,
+     22.400000000000002
+    ],
+    "crop_box_px": [
+     651,
+     739,
+     860,
+     1025
+    ],
+    "fragment": {
+     "class": "base_cabinet",
+     "doors": [],
+     "drawers": [
+      {
+       "bbox_pct": [
+        9,
+        9,
+        83,
+        20
+       ],
+       "count": 1,
+       "confidence": 0.95
+      },
+      {
+       "bbox_pct": [
+        9,
+        30,
+        83,
+        21
+       ],
+       "count": 1,
+       "confidence": 0.95
+      },
+      {
+       "bbox_pct": [
+        9,
+        52,
+        83,
+        20
+       ],
+       "count": 1,
+       "confidence": 0.95
+      },
+      {
+       "bbox_pct": [
+        9,
+        74,
+        83,
+        21
+       ],
+       "count": 1,
+       "confidence": 0.95
+      }
+     ],
+     "shelves": [],
+     "niches": [],
+     "partitions": [],
+     "equipment": [],
+     "decor": [],
+     "materials": [],
+     "confidence": 0.92,
+     "unconfirmed": [
+      "Материал фасадов не определяется по изображению",
+      "Ручки не видны"
+     ],
+     "notes": "Видны четыре отдельных фасада ящиков."
+    },
+    "usage": {
+     "total_tokens": 2009,
+     "prompt_tokens": 1403,
+     "prompt_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "completion_tokens": 606,
+     "completion_tokens_details": {
+      "reasoning_tokens": 342,
+      "text_tokens": 264
+     },
+     "cost": 0.048109726522
+    }
+   }
+  ],
+  "first": null,
+  "merged": {
+   "sheet_type": "technical_drawing",
+   "zone_type": "другое",
+   "total_width_mm": 900,
+   "width_source": "dimension_line",
+   "dimension_chains": [
+    {
+     "axis": "width",
+     "value_mm": 900,
+     "source": "dimension_line",
+     "confidence": 0.99
+    }
+   ],
+   "modules": [
+    {
+     "id": "M1",
+     "class": "shelf_unit",
+     "purpose": "Открытый стеллаж с полками и вертикальными перегородками",
+     "bbox_pct": [
+      41.6,
+      47.3,
+      16.9,
+      19.6
+     ],
+     "width_mm": 900,
+     "height_mm": null,
+     "depth_mm": null,
+     "doors": [],
+     "drawers": [],
+     "shelves": [
+      {
+       "bbox_pct": [
+        40.678,
+        51.227,
+        18.644,
+        0.364
+       ],
+       "glass": false,
+       "confidence": 0.94
+      },
+      {
+       "bbox_pct": [
+        40.678,
+        56.5,
+        18.644,
+        0.364
+       ],
+       "glass": false,
+       "confidence": 0.94
+      },
+      {
+       "bbox_pct": [
+        40.678,
+        61.773,
+        18.644,
+        0.364
+       ],
+       "glass": false,
+       "confidence": 0.94
+      }
+     ],
+     "niches": [],
+     "partitions": [
+      {
+       "bbox_pct": [
+        42.621,
+        46.068,
+        0.353,
+        22.045
+       ],
+       "confidence": 0.93
+      },
+      {
+       "bbox_pct": [
+        47.527,
+        46.068,
+        0.353,
+        22.045
+       ],
+       "confidence": 0.93
+      },
+      {
+       "bbox_pct": [
+        52.12,
+        46.068,
+        0.353,
+        22.045
+       ],
+       "confidence": 0.93
+      },
+      {
+       "bbox_pct": [
+        56.712,
+        46.068,
+        0.353,
+        22.045
+       ],
+       "confidence": 0.93
+      }
+     ],
+     "materials": [],
+     "equipment": [],
+     "confidence": 0.82,
+     "unconfirmed": [
+      "height",
+      "depth",
+      "materials"
+     ],
+     "decor": [],
+     "fragment_confidence": 0.92,
+     "fragment_notes": "Открытый стеллаж с четырьмя вертикальными перегородками и тремя горизонтальными полками."
+    },
+    {
+     "id": "M2",
+     "class": "base_cabinet",
+     "purpose": "Комод с четырьмя выдвижными ящиками",
+     "bbox_pct": [
+      41.6,
+      69.0,
+      11.3,
+      22.4
+     ],
+     "width_mm": null,
+     "height_mm": null,
+     "depth_mm": null,
+     "doors": [],
+     "drawers": [
+      {
+       "bbox_pct": [
+        41.863,
+        69.522,
+        10.842,
+        5.2
+       ],
+       "count": 1,
+       "confidence": 0.95
+      },
+      {
+       "bbox_pct": [
+        41.863,
+        74.982,
+        10.842,
+        5.46
+       ],
+       "count": 1,
+       "confidence": 0.95
+      },
+      {
+       "bbox_pct": [
+        41.863,
+        80.702,
+        10.842,
+        5.2
+       ],
+       "count": 1,
+       "confidence": 0.95
+      },
+      {
+       "bbox_pct": [
+        41.863,
+        86.422,
+        10.842,
+        5.46
+       ],
+       "count": 1,
+       "confidence": 0.95
+      }
+     ],
+     "shelves": [],
+     "niches": [],
+     "partitions": [],
+     "materials": [],
+     "equipment": [],
+     "confidence": 0.95,
+     "unconfirmed": [
+      "depth",
+      "height",
+      "materials",
+      "width",
+      "Материал фасадов не определяется по изображению",
+      "Ручки не видны"
+     ],
+     "decor": [],
+     "fragment_confidence": 0.92,
+     "fragment_notes": "Видны четыре отдельных фасада ящиков."
+    }
+   ],
+   "equipment": [],
+   "decor": [],
+   "materials": [],
+   "notes": "На листе показаны два отдельных изделия. Размер 900 мм относится к ширине стеллажа; размеры комода и глубина изделий не указаны.",
+   "confidence": 0.9,
+   "recognizer": {
+    "method": "two_pass",
+    "model": "openai/gpt-6-luna",
+    "domain": "drawing"
+   }
+  }
+ },
+ "prompt_version": "b0f04965"
+}

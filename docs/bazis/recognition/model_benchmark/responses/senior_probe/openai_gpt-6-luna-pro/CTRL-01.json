@@ -1,0 +1,284 @@
+{
+ "model": "openai/gpt-6-luna-pro",
+ "item_id": "CTRL-01",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "status": 200,
+ "seconds": 81.755,
+ "usage": {
+  "total_tokens": 16992,
+  "prompt_tokens": 12388,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 0
+   },
+   "cached_tokens": 5299
+  },
+  "completion_tokens": 4604,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2988
+  },
+  "cost": 0.3325127678626
+ },
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "другое",
+  "total_width_mm": 700,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 700,
+    "source": "dimension_line",
+    "confidence": 0.98
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "shelf_unit",
+    "purpose": "Верхний корпус с полками и вертикальными перегородками",
+    "bbox_pct": [
+     43.49,
+     46.9,
+     13.15,
+     19.55
+    ],
+    "width_mm": 700,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       43.95,
+       51.78,
+       12.17,
+       0.28
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       43.95,
+       56.48,
+       12.17,
+       0.28
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       43.95,
+       61.18,
+       12.17,
+       0.28
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [
+     {
+      "bbox_pct": [
+       45.12,
+       47.18,
+       0.2,
+       18.89
+      ]
+     },
+     {
+      "bbox_pct": [
+       48.31,
+       47.18,
+       0.26,
+       18.89
+      ]
+     },
+     {
+      "bbox_pct": [
+       51.43,
+       47.18,
+       0.26,
+       18.89
+      ]
+     },
+     {
+      "bbox_pct": [
+       54.69,
+       47.18,
+       0.2,
+       18.89
+      ]
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.76,
+    "unconfirmed": [
+     "height",
+     "depth",
+     "materials"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "cabinet_body",
+    "purpose": "Нижний корпус с двумя распашными дверями",
+    "bbox_pct": [
+     43.49,
+     68.52,
+     13.15,
+     22.28
+    ],
+    "width_mm": 700,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       43.75,
+       69.0,
+       6.18,
+       21.33
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       50.13,
+       69.0,
+       6.18,
+       21.33
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.8,
+    "unconfirmed": [
+     "height",
+     "depth",
+     "materials"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [],
+  "notes": "На листе показаны два раздельных корпуса во фронтальном виде. Размер 700 мм соответствует ширине корпусов; высота и глубина не указаны. Материалы и тип открывания дверей требуют подтверждения.",
+  "confidence": 0.78
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.6667,
+     "f1": 0.8
+    },
+    "drawer": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "shelf": {
+     "tp": 0,
+     "fp": 3,
+     "fn": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 4,
+    "fp": 3,
+    "fn": 8,
+    "precision": 0.5714,
+    "recall": 0.3333,
+    "f1": 0.4211
+   },
+   "macro_f1": 0.2571,
+   "false_objects": 3
+  },
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 2,
+   "drawers": 0,
+   "shelves": 3,
+   "niches": 0,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 1,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 0
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "shelves": true,
+   "niches": true
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "error": null,
+ "prompt_version": "b0f04965",
+ "image": "docs\\bazis\\recognition\\benchmark\\images\\CTRL-01.png"
+}

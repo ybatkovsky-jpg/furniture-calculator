@@ -324,6 +324,14 @@ class Settings(BaseSettings):
         default=200,
         description="Сколько снимков расчётов держать в памяти процесса",
     )
+    recognition_web_mode: str = Field(
+        default="default",
+        description=(
+            "Режим распознавания Web: default, structured, two_pass "
+            "или hybrid. "
+            "Экспериментальные режимы не меняют рабочую модель по умолчанию."
+        ),
+    )
     company_name: str = "Мебельная Компания"
     company_address: str = "г. Хабаровск, ул. Дикопольцева, 7а"
     company_phone: str = "+7 999 256 3879"

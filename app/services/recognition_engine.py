@@ -85,8 +85,35 @@ def analyze_structured(
     timeout: float = 240.0,
     max_tokens: int = 12000,
 ) -> dict[str, Any]:
-    path = Path(image_path)
     prompt = build_prompt(domain)
+    model_id = model or PRIMARY_MODEL
+    response = analyze_prompt(
+        image_path,
+        prompt,
+        model=model_id,
+        timeout=timeout,
+        max_tokens=max_tokens,
+    )
+    parsed = response.pop("parsed")
+    return {
+        "model": model_id,
+        "domain": domain,
+        "prompt_version": prompt_version(prompt),
+        "result": parsed,
+        **response,
+    }
+
+
+def analyze_prompt(
+    image_path: str | Path,
+    prompt: str,
+    *,
+    model: str | None = None,
+    timeout: float = 240.0,
+    max_tokens: int = 12000,
+) -> dict[str, Any]:
+    """Вызвать модель с произвольным промптом и разобрать JSON."""
+    path = Path(image_path)
     model_id = model or PRIMARY_MODEL
     payload = {
         "model": model_id,
@@ -127,10 +154,7 @@ def analyze_structured(
             f"(finish={choice.get('finish_reason')})"
         )
     return {
-        "model": model_id,
-        "domain": domain,
-        "prompt_version": prompt_version(prompt),
-        "result": parsed,
+        "parsed": parsed,
         "usage": body.get("usage") or {},
         "finish_reason": choice.get("finish_reason"),
         "raw_text": content,

@@ -38,6 +38,7 @@ def main() -> int:
             continue
         for model_dir in sorted(stage_dir.iterdir()):
             scores = []
+            all_scores = []
             failures = 0
             seconds = 0.0
             cost = 0.0
@@ -47,6 +48,19 @@ def main() -> int:
                 cost += float((record.get("usage") or {}).get("cost") or 0)
                 if not record.get("ok") or not record.get("prediction"):
                     failures += 1
+                    item = items.get(record.get("item_id"))
+                    if item and item["kind"] == kind:
+                        with Image.open(ROOT / item["image"]) as image:
+                            width, height = image.size
+                        all_scores.append(score_page(
+                            {"modules": []},
+                            item["labels"],
+                            image_width=width,
+                            image_height=height,
+                            measured_objects=bool(
+                                item["labels"].get("objects")
+                            ),
+                        ))
                     continue
                 item = items.get(record.get("item_id"))
                 if not item:
@@ -55,7 +69,7 @@ def main() -> int:
                     continue
                 with Image.open(ROOT / item["image"]) as image:
                     width, height = image.size
-                scores.append(score_page(
+                score = score_page(
                     record["prediction"],
                     item["labels"],
                     image_width=width,
@@ -63,17 +77,24 @@ def main() -> int:
                     measured_objects=bool(
                         item["labels"].get("objects")
                     ),
-                ))
+                )
+                scores.append(score)
+                all_scores.append(score)
             aggregate = aggregate_scores(scores)
+            aggregate_all = aggregate_scores(all_scores)
             entry = models.setdefault(model_dir.name, {
                 "real": None, "controlled": None,
             })
             entry["real" if kind == "real_page" else "controlled"] = {
                 "pages": len(scores),
                 "failures": failures,
+                "coverage_success": round(
+                    len(scores) / max(1, len(scores) + failures), 4
+                ),
                 "seconds": round(seconds, 2),
                 "cost": round(cost, 5),
                 "metrics": aggregate,
+                "metrics_with_failures": aggregate_all,
             }
     def controlled_f1(name: str) -> float:
         value = (

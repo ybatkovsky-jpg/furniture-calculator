@@ -1,0 +1,1317 @@
+{
+ "model": "openai/gpt-6-luna",
+ "item_id": "CTRL-01",
+ "kind": "controlled_b3d_page",
+ "ok": true,
+ "stage": "twopass_probe",
+ "prediction": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "другое",
+  "total_width_mm": 700,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 700,
+    "source": "dimension_line",
+    "confidence": 0.95
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "shelf_unit",
+    "purpose": "Открытый стеллаж с полками и вертикальными перегородками",
+    "bbox_pct": [
+     43.4,
+     46.9,
+     13.2,
+     19.5
+    ],
+    "width_mm": 700,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       43.92,
+       52.29,
+       12.25,
+       0.362
+      ],
+      "glass": false,
+      "confidence": 0.91
+     },
+     {
+      "bbox_pct": [
+       43.92,
+       57.089,
+       12.25,
+       0.362
+      ],
+      "glass": false,
+      "confidence": 0.91
+     },
+     {
+      "bbox_pct": [
+       43.92,
+       61.865,
+       12.25,
+       0.362
+      ],
+      "glass": false,
+      "confidence": 0.91
+     }
+    ],
+    "niches": [
+     {
+      "bbox_pct": [
+       43.767,
+       47.672,
+       1.286,
+       4.55
+      ],
+      "confidence": 0.82
+     },
+     {
+      "bbox_pct": [
+       45.375,
+       47.672,
+       2.894,
+       4.55
+      ],
+      "confidence": 0.86
+     },
+     {
+      "bbox_pct": [
+       48.606,
+       47.672,
+       2.817,
+       4.55
+      ],
+      "confidence": 0.86
+     },
+     {
+      "bbox_pct": [
+       51.714,
+       47.672,
+       2.848,
+       4.55
+      ],
+      "confidence": 0.86
+     },
+     {
+      "bbox_pct": [
+       54.93,
+       47.672,
+       1.347,
+       4.55
+      ],
+      "confidence": 0.82
+     },
+     {
+      "bbox_pct": [
+       43.767,
+       52.675,
+       1.286,
+       4.346
+      ],
+      "confidence": 0.82
+     },
+     {
+      "bbox_pct": [
+       45.375,
+       52.675,
+       2.894,
+       4.346
+      ],
+      "confidence": 0.86
+     },
+     {
+      "bbox_pct": [
+       48.606,
+       52.675,
+       2.817,
+       4.346
+      ],
+      "confidence": 0.86
+     },
+     {
+      "bbox_pct": [
+       51.714,
+       52.675,
+       2.848,
+       4.346
+      ],
+      "confidence": 0.86
+     },
+     {
+      "bbox_pct": [
+       54.93,
+       52.675,
+       1.347,
+       4.346
+      ],
+      "confidence": 0.82
+     },
+     {
+      "bbox_pct": [
+       43.767,
+       57.474,
+       1.286,
+       4.391
+      ],
+      "confidence": 0.82
+     },
+     {
+      "bbox_pct": [
+       45.375,
+       57.474,
+       2.894,
+       4.391
+      ],
+      "confidence": 0.86
+     },
+     {
+      "bbox_pct": [
+       48.606,
+       57.474,
+       2.817,
+       4.391
+      ],
+      "confidence": 0.86
+     },
+     {
+      "bbox_pct": [
+       51.714,
+       57.474,
+       2.848,
+       4.391
+      ],
+      "confidence": 0.86
+     },
+     {
+      "bbox_pct": [
+       54.93,
+       57.474,
+       1.347,
+       4.391
+      ],
+      "confidence": 0.82
+     },
+     {
+      "bbox_pct": [
+       43.767,
+       62.25,
+       1.286,
+       4.527
+      ],
+      "confidence": 0.82
+     },
+     {
+      "bbox_pct": [
+       45.375,
+       62.25,
+       2.894,
+       4.527
+      ],
+      "confidence": 0.86
+     },
+     {
+      "bbox_pct": [
+       48.606,
+       62.25,
+       2.817,
+       4.527
+      ],
+      "confidence": 0.86
+     },
+     {
+      "bbox_pct": [
+       51.714,
+       62.25,
+       2.848,
+       4.527
+      ],
+      "confidence": 0.86
+     },
+     {
+      "bbox_pct": [
+       54.93,
+       62.25,
+       1.347,
+       4.527
+      ],
+      "confidence": 0.82
+     }
+    ],
+    "partitions": [
+     {
+      "bbox_pct": [
+       45.084,
+       47.582,
+       0.291,
+       19.331
+      ],
+      "confidence": 0.88
+     },
+     {
+      "bbox_pct": [
+       48.284,
+       47.582,
+       0.306,
+       19.331
+      ],
+      "confidence": 0.88
+     },
+     {
+      "bbox_pct": [
+       51.423,
+       47.582,
+       0.306,
+       19.331
+      ],
+      "confidence": 0.88
+     },
+     {
+      "bbox_pct": [
+       54.608,
+       47.582,
+       0.306,
+       19.331
+      ],
+      "confidence": 0.88
+     }
+    ],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.79,
+    "unconfirmed": [
+     "depth",
+     "height",
+     "materials",
+     "Материал полок и перегородок не определяется по изображению."
+    ],
+    "decor": [],
+    "fragment_confidence": 0.87,
+    "fragment_notes": "Открытый стеллаж с четырьмя горизонтальными полками и вертикальными перегородками, образующими отдельные ниши."
+   },
+   {
+    "id": "M2",
+    "class": "wall_cabinet",
+    "purpose": "Нижний двухдверный шкаф",
+    "bbox_pct": [
+     43.4,
+     68.5,
+     13.2,
+     22.3
+    ],
+    "width_mm": 700,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       43.691,
+       69.486,
+       6.278,
+       22.282
+      ],
+      "count": 1,
+      "glass": false,
+      "opening": "hinged",
+      "confidence": 0.88
+     },
+     {
+      "bbox_pct": [
+       50.122,
+       69.486,
+       6.125,
+       22.282
+      ],
+      "count": 1,
+      "glass": false,
+      "opening": "hinged",
+      "confidence": 0.88
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.87,
+    "unconfirmed": [
+     "depth",
+     "height",
+     "materials",
+     "Материал дверей визуально не определяется.",
+     "Тип корпуса определён предположительно по изображению; точная ориентация корпуса не подтверждена."
+    ],
+    "decor": [
+     {
+      "class": "profile",
+      "bbox_pct": [
+       43.691,
+       69.486,
+       6.278,
+       22.282
+      ],
+      "confidence": 0.72
+     },
+     {
+      "class": "profile",
+      "bbox_pct": [
+       50.122,
+       69.486,
+       6.125,
+       22.282
+      ],
+      "confidence": 0.72
+     }
+    ],
+    "fragment_confidence": 0.82,
+    "fragment_notes": "Видны две высокие глухие створки с контурным профилем; ручки и внутреннее наполнение не видны."
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [],
+  "notes": "Размер 700 мм принят как ширина обоих расположенных друг над другом корпусов. Высота и глубина на листе не указаны; назначение синих линий принято как полки.",
+  "confidence": 0.83,
+  "recognizer": {
+   "method": "two_pass",
+   "model": "openai/gpt-6-luna",
+   "domain": "drawing"
+  }
+ },
+ "score": {
+  "objects": {
+   "classes": {
+    "module": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "door": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.6667,
+     "f1": 0.8
+    },
+    "drawer": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "shelf": {
+     "tp": 0,
+     "fp": 3,
+     "fn": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "niche": {
+     "tp": 0,
+     "fp": 20,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "equipment": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "decor": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "micro": {
+    "tp": 4,
+    "fp": 23,
+    "fn": 8,
+    "precision": 0.1481,
+    "recall": 0.3333,
+    "f1": 0.2051
+   },
+   "macro_f1": 0.2571,
+   "false_objects": 23
+  },
+  "predicted_counts": {
+   "modules": 2,
+   "doors": 2,
+   "drawers": 0,
+   "shelves": 3,
+   "niches": 20,
+   "equipment": 0,
+   "decor": 0
+  },
+  "count_errors": {
+   "modules": 0,
+   "doors": 1,
+   "drawers": 0,
+   "shelves": 0,
+   "niches": 20
+  },
+  "count_exact": {
+   "modules": true,
+   "doors": false,
+   "drawers": true,
+   "shelves": true,
+   "niches": false
+  },
+  "width_relative_error": 0.0,
+  "material_f1": 0.0
+ },
+ "usage": {
+  "first": {
+   "total_tokens": 5041,
+   "prompt_tokens": 3023,
+   "prompt_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 3023
+   },
+   "completion_tokens": 2018,
+   "completion_tokens_details": {
+    "reasoning_tokens": 1225
+   },
+   "cost": 0.1127838283182
+  },
+  "crops": [
+   {
+    "total_tokens": 3841,
+    "prompt_tokens": 1419,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens": 2422,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1363,
+     "text_tokens": 1059
+    },
+    "cost": 0.146825285386
+   },
+   {
+    "total_tokens": 2371,
+    "prompt_tokens": 1502,
+    "prompt_tokens_details": {
+     "cache_write_tokens": 0,
+     "cached_tokens": 0
+    },
+    "completion_tokens": 869,
+    "completion_tokens_details": {
+     "reasoning_tokens": 536,
+     "text_tokens": 333
+    },
+    "cost": 0.063455350998
+   }
+  ],
+  "cost": 0.3230644647022
+ },
+ "seconds": 67.918,
+ "crop_failures": 0,
+ "crops": 2,
+ "trace": {
+  "model": "openai/gpt-6-luna",
+  "domain": "drawing",
+  "crops": [
+   {
+    "module_index": 1,
+    "status": "ok",
+    "bbox_pct": [
+     43.4,
+     46.9,
+     13.200000000000001,
+     19.5
+    ],
+    "crop_box_px": [
+     677,
+     498,
+     922,
+     747
+    ],
+    "fragment": {
+     "class": "shelf_unit",
+     "doors": [],
+     "drawers": [],
+     "shelves": [
+      {
+       "bbox_pct": [
+        10.5,
+        31.0,
+        80.0,
+        1.6
+       ],
+       "glass": false,
+       "confidence": 0.91
+      },
+      {
+       "bbox_pct": [
+        10.5,
+        52.2,
+        80.0,
+        1.6
+       ],
+       "glass": false,
+       "confidence": 0.91
+      },
+      {
+       "bbox_pct": [
+        10.5,
+        73.3,
+        80.0,
+        1.6
+       ],
+       "glass": false,
+       "confidence": 0.91
+      }
+     ],
+     "niches": [
+      {
+       "bbox_pct": [
+        9.5,
+        10.6,
+        8.4,
+        20.1
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        20.0,
+        10.6,
+        18.9,
+        20.1
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        41.1,
+        10.6,
+        18.4,
+        20.1
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        61.4,
+        10.6,
+        18.6,
+        20.1
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        82.4,
+        10.6,
+        8.8,
+        20.1
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        9.5,
+        32.7,
+        8.4,
+        19.2
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        20.0,
+        32.7,
+        18.9,
+        19.2
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        41.1,
+        32.7,
+        18.4,
+        19.2
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        61.4,
+        32.7,
+        18.6,
+        19.2
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        82.4,
+        32.7,
+        8.8,
+        19.2
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        9.5,
+        53.9,
+        8.4,
+        19.4
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        20.0,
+        53.9,
+        18.9,
+        19.4
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        41.1,
+        53.9,
+        18.4,
+        19.4
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        61.4,
+        53.9,
+        18.6,
+        19.4
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        82.4,
+        53.9,
+        8.8,
+        19.4
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        9.5,
+        75.0,
+        8.4,
+        20.0
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        20.0,
+        75.0,
+        18.9,
+        20.0
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        41.1,
+        75.0,
+        18.4,
+        20.0
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        61.4,
+        75.0,
+        18.6,
+        20.0
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        82.4,
+        75.0,
+        8.8,
+        20.0
+       ],
+       "confidence": 0.82
+      }
+     ],
+     "partitions": [
+      {
+       "bbox_pct": [
+        18.1,
+        10.2,
+        1.9,
+        85.4
+       ],
+       "confidence": 0.88
+      },
+      {
+       "bbox_pct": [
+        39.0,
+        10.2,
+        2.0,
+        85.4
+       ],
+       "confidence": 0.88
+      },
+      {
+       "bbox_pct": [
+        59.5,
+        10.2,
+        2.0,
+        85.4
+       ],
+       "confidence": 0.88
+      },
+      {
+       "bbox_pct": [
+        80.3,
+        10.2,
+        2.0,
+        85.4
+       ],
+       "confidence": 0.88
+      }
+     ],
+     "equipment": [],
+     "decor": [],
+     "materials": [],
+     "confidence": 0.87,
+     "unconfirmed": [
+      "Материал полок и перегородок не определяется по изображению."
+     ],
+     "notes": "Открытый стеллаж с четырьмя горизонтальными полками и вертикальными перегородками, образующими отдельные ниши."
+    },
+    "usage": {
+     "total_tokens": 3841,
+     "prompt_tokens": 1419,
+     "prompt_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "completion_tokens": 2422,
+     "completion_tokens_details": {
+      "reasoning_tokens": 1363,
+      "text_tokens": 1059
+     },
+     "cost": 0.146825285386
+    }
+   },
+   {
+    "module_index": 2,
+    "status": "ok",
+    "bbox_pct": [
+     43.4,
+     68.5,
+     13.200000000000001,
+     22.3
+    ],
+    "crop_box_px": [
+     677,
+     733,
+     922,
+     1018
+    ],
+    "fragment": {
+     "class": "wall_cabinet",
+     "doors": [
+      {
+       "bbox_pct": [
+        9,
+        11,
+        41,
+        86
+       ],
+       "count": 1,
+       "glass": false,
+       "opening": "hinged",
+       "confidence": 0.88
+      },
+      {
+       "bbox_pct": [
+        51,
+        11,
+        40,
+        86
+       ],
+       "count": 1,
+       "glass": false,
+       "opening": "hinged",
+       "confidence": 0.88
+      }
+     ],
+     "drawers": [],
+     "shelves": [],
+     "niches": [],
+     "partitions": [],
+     "equipment": [],
+     "decor": [
+      {
+       "class": "profile",
+       "bbox_pct": [
+        9,
+        11,
+        41,
+        86
+       ],
+       "confidence": 0.72
+      },
+      {
+       "class": "profile",
+       "bbox_pct": [
+        51,
+        11,
+        40,
+        86
+       ],
+       "confidence": 0.72
+      }
+     ],
+     "materials": [],
+     "confidence": 0.82,
+     "unconfirmed": [
+      "Тип корпуса определён предположительно по изображению; точная ориентация корпуса не подтверждена.",
+      "Материал дверей визуально не определяется."
+     ],
+     "notes": "Видны две высокие глухие створки с контурным профилем; ручки и внутреннее наполнение не видны."
+    },
+    "usage": {
+     "total_tokens": 2371,
+     "prompt_tokens": 1502,
+     "prompt_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "completion_tokens": 869,
+     "completion_tokens_details": {
+      "reasoning_tokens": 536,
+      "text_tokens": 333
+     },
+     "cost": 0.063455350998
+    }
+   }
+  ],
+  "first": null,
+  "merged": {
+   "sheet_type": "technical_drawing",
+   "zone_type": "другое",
+   "total_width_mm": 700,
+   "width_source": "dimension_line",
+   "dimension_chains": [
+    {
+     "axis": "width",
+     "value_mm": 700,
+     "source": "dimension_line",
+     "confidence": 0.95
+    }
+   ],
+   "modules": [
+    {
+     "id": "M1",
+     "class": "shelf_unit",
+     "purpose": "Открытый стеллаж с полками и вертикальными перегородками",
+     "bbox_pct": [
+      43.4,
+      46.9,
+      13.2,
+      19.5
+     ],
+     "width_mm": 700,
+     "height_mm": null,
+     "depth_mm": null,
+     "doors": [],
+     "drawers": [],
+     "shelves": [
+      {
+       "bbox_pct": [
+        43.92,
+        52.29,
+        12.25,
+        0.362
+       ],
+       "glass": false,
+       "confidence": 0.91
+      },
+      {
+       "bbox_pct": [
+        43.92,
+        57.089,
+        12.25,
+        0.362
+       ],
+       "glass": false,
+       "confidence": 0.91
+      },
+      {
+       "bbox_pct": [
+        43.92,
+        61.865,
+        12.25,
+        0.362
+       ],
+       "glass": false,
+       "confidence": 0.91
+      }
+     ],
+     "niches": [
+      {
+       "bbox_pct": [
+        43.767,
+        47.672,
+        1.286,
+        4.55
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        45.375,
+        47.672,
+        2.894,
+        4.55
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        48.606,
+        47.672,
+        2.817,
+        4.55
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        51.714,
+        47.672,
+        2.848,
+        4.55
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        54.93,
+        47.672,
+        1.347,
+        4.55
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        43.767,
+        52.675,
+        1.286,
+        4.346
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        45.375,
+        52.675,
+        2.894,
+        4.346
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        48.606,
+        52.675,
+        2.817,
+        4.346
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        51.714,
+        52.675,
+        2.848,
+        4.346
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        54.93,
+        52.675,
+        1.347,
+        4.346
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        43.767,
+        57.474,
+        1.286,
+        4.391
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        45.375,
+        57.474,
+        2.894,
+        4.391
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        48.606,
+        57.474,
+        2.817,
+        4.391
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        51.714,
+        57.474,
+        2.848,
+        4.391
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        54.93,
+        57.474,
+        1.347,
+        4.391
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        43.767,
+        62.25,
+        1.286,
+        4.527
+       ],
+       "confidence": 0.82
+      },
+      {
+       "bbox_pct": [
+        45.375,
+        62.25,
+        2.894,
+        4.527
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        48.606,
+        62.25,
+        2.817,
+        4.527
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        51.714,
+        62.25,
+        2.848,
+        4.527
+       ],
+       "confidence": 0.86
+      },
+      {
+       "bbox_pct": [
+        54.93,
+        62.25,
+        1.347,
+        4.527
+       ],
+       "confidence": 0.82
+      }
+     ],
+     "partitions": [
+      {
+       "bbox_pct": [
+        45.084,
+        47.582,
+        0.291,
+        19.331
+       ],
+       "confidence": 0.88
+      },
+      {
+       "bbox_pct": [
+        48.284,
+        47.582,
+        0.306,
+        19.331
+       ],
+       "confidence": 0.88
+      },
+      {
+       "bbox_pct": [
+        51.423,
+        47.582,
+        0.306,
+        19.331
+       ],
+       "confidence": 0.88
+      },
+      {
+       "bbox_pct": [
+        54.608,
+        47.582,
+        0.306,
+        19.331
+       ],
+       "confidence": 0.88
+      }
+     ],
+     "materials": [],
+     "equipment": [],
+     "confidence": 0.79,
+     "unconfirmed": [
+      "depth",
+      "height",
+      "materials",
+      "Материал полок и перегородок не определяется по изображению."
+     ],
+     "decor": [],
+     "fragment_confidence": 0.87,
+     "fragment_notes": "Открытый стеллаж с четырьмя горизонтальными полками и вертикальными перегородками, образующими отдельные ниши."
+    },
+    {
+     "id": "M2",
+     "class": "wall_cabinet",
+     "purpose": "Нижний двухдверный шкаф",
+     "bbox_pct": [
+      43.4,
+      68.5,
+      13.2,
+      22.3
+     ],
+     "width_mm": 700,
+     "height_mm": null,
+     "depth_mm": null,
+     "doors": [
+      {
+       "bbox_pct": [
+        43.691,
+        69.486,
+        6.278,
+        22.282
+       ],
+       "count": 1,
+       "glass": false,
+       "opening": "hinged",
+       "confidence": 0.88
+      },
+      {
+       "bbox_pct": [
+        50.122,
+        69.486,
+        6.125,
+        22.282
+       ],
+       "count": 1,
+       "glass": false,
+       "opening": "hinged",
+       "confidence": 0.88
+      }
+     ],
+     "drawers": [],
+     "shelves": [],
+     "niches": [],
+     "partitions": [],
+     "materials": [],
+     "equipment": [],
+     "confidence": 0.87,
+     "unconfirmed": [
+      "depth",
+      "height",
+      "materials",
+      "Материал дверей визуально не определяется.",
+      "Тип корпуса определён предположительно по изображению; точная ориентация корпуса не подтверждена."
+     ],
+     "decor": [
+      {
+       "class": "profile",
+       "bbox_pct": [
+        43.691,
+        69.486,
+        6.278,
+        22.282
+       ],
+       "confidence": 0.72
+      },
+      {
+       "class": "profile",
+       "bbox_pct": [
+        50.122,
+        69.486,
+        6.125,
+        22.282
+       ],
+       "confidence": 0.72
+      }
+     ],
+     "fragment_confidence": 0.82,
+     "fragment_notes": "Видны две высокие глухие створки с контурным профилем; ручки и внутреннее наполнение не видны."
+    }
+   ],
+   "equipment": [],
+   "decor": [],
+   "materials": [],
+   "notes": "Размер 700 мм принят как ширина обоих расположенных друг над другом корпусов. Высота и глубина на листе не указаны; назначение синих линий принято как полки.",
+   "confidence": 0.83,
+   "recognizer": {
+    "method": "two_pass",
+    "model": "openai/gpt-6-luna",
+    "domain": "drawing"
+   }
+  }
+ },
+ "prompt_version": "b0f04965"
+}

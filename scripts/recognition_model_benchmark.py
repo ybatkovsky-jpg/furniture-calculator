@@ -195,6 +195,8 @@ def _run_one(
         "prediction": prediction,
         "score": score,
         "error": result.get("error"),
+        "finish_reason": result.get("finish_reason"),
+        "raw_text": (result.get("raw_text") or "")[:3000],
         "prompt_version": prompt_version(prompt),
         "image": item["image"],
     }
@@ -210,6 +212,11 @@ def _summary(model: str, records: list[dict[str, Any]]) -> dict[str, Any]:
         "model": model,
         "pages": len(records),
         "ok": sum(1 for record in records if record.get("ok")),
+        "failures": sum(1 for record in records if not record.get("ok")),
+        "coverage_success": round(
+            sum(1 for record in records if record.get("ok"))
+            / max(1, len(records)), 4,
+        ),
         "seconds": round(
             sum(float(record.get("seconds") or 0) for record in records), 3
         ),

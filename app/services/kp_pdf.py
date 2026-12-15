@@ -68,6 +68,7 @@ def build_kp_pdf(
     company: dict,
     validity_days: int = 14,
     options_text: list[str] | None = None,
+    conditions: list[str] | None = None,
     images: list[str] | None = None,
 ) -> str:
     """Собрать PDF; возвращает путь к файлу."""
@@ -145,6 +146,111 @@ def build_kp_pdf(
     ]))
     story.append(table)
 
+    labels = {
+        "lower_base": "Нижняя база",
+        "lower_oven": "Нижняя база под духовку",
+        "lower_drawers": "Нижняя база с ящиками",
+        "lower_sink": "Нижняя база под мойку",
+        "upper_base": "Верхний модуль",
+        "upper_glass": "Верхний шкаф со стеклом",
+        "upper": "Верхний шкаф",
+        "tall_fridge": "Высокий шкаф",
+        "penal": "Пенал",
+        "wardrobe": "Шкаф",
+        "table": "Стол",
+        "counter": "Стойка",
+        "open_unit": "Открытая тумба",
+        "shelf_unit": "Стеллаж",
+        "column": "Колонна",
+        "tumbler": "Тумба",
+        "corner": "Угловой модуль",
+    }
+    for number, variant in enumerate(variants, start=1):
+        story += [
+            Spacer(1, 5 * mm),
+            Paragraph(
+                f"Вариант {number}. {escape(str(variant.name))}",
+                ParagraphStyle(
+                    f"KPVariant{number}", parent=body,
+                    fontName=bold, fontSize=12, leading=15,
+                ),
+            ),
+            Paragraph(
+                escape(str(variant.description or "")), small
+            ),
+            Paragraph(
+                escape(str(variant.materials_text or "")), small
+            ),
+        ]
+        modules = getattr(variant, "modules", None) or []
+        if modules:
+            rows = [[
+                "Модуль", "Размеры, мм", "Корпусов",
+                "Двери", "Ящики",
+            ]]
+            for module in modules:
+                facades = module.get("facades") or {}
+                drawers = module.get("drawers") or {}
+                rows.append([
+                    labels.get(
+                        str(module.get("type")),
+                        str(module.get("type") or "модуль"),
+                    ),
+                    (
+                        f"{module.get('width', 0)}×"
+                        f"{module.get('depth', 0)}×"
+                        f"{module.get('height', 0)}"
+                    ),
+                    str(module.get("quantity", 1)),
+                    str(facades.get("count", 0)
+                        if isinstance(facades, dict) else 0),
+                    str(drawers.get("count", 0)
+                        if isinstance(drawers, dict) else 0),
+                ])
+            composition = Table(
+                rows,
+                colWidths=[45 * mm, 40 * mm, 22 * mm, 20 * mm, 20 * mm],
+            )
+            composition.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1d2330")),
+                ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                ("FONTNAME", (0, 0), (-1, 0), bold),
+                ("FONTNAME", (0, 1), (-1, -1), regular),
+                ("FONTSIZE", (0, 0), (-1, -1), 8),
+                ("GRID", (0, 0), (-1, -1), 0.35,
+                 colors.HexColor("#d6dce6")),
+                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+            ]))
+            story.append(Spacer(1, 2 * mm))
+            story.append(composition)
+        price_rows = [
+            [
+                "Стоимость при наличной оплате",
+                _money(variant.final_cash),
+            ],
+            [
+                "Стоимость при оплате безналом",
+                _money(variant.final_noncash),
+            ],
+        ]
+        price_table = Table(
+            price_rows, colWidths=[115 * mm, 45 * mm]
+        )
+        price_table.setStyle(TableStyle([
+            ("FONTNAME", (0, 0), (0, -1), regular),
+            ("FONTNAME", (1, 0), (1, 0), bold),
+            ("FONTSIZE", (0, 0), (-1, -1), 9),
+            ("ALIGN", (1, 0), (1, -1), "RIGHT"),
+            ("BACKGROUND", (0, 0), (-1, 0),
+             colors.HexColor("#f4f5f7")),
+            ("GRID", (0, 0), (-1, -1), 0.35,
+             colors.HexColor("#d6dce6")),
+            ("TOPPADDING", (0, 0), (-1, -1), 4),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+        ]))
+        story.append(Spacer(1, 2 * mm))
+        story.append(price_table)
+
     if options_text:
         story += [Spacer(1, 5 * mm), Paragraph("Дополнительно", body)]
         for option in options_text:
@@ -160,6 +266,13 @@ def build_kp_pdf(
         except Exception:  # noqa: BLE001 — битая картинка не должна ломать КП
             logger.warning("Картинка КП пропущена: %s", source)
             continue
+
+    if conditions:
+        story += [Spacer(1, 5 * mm), Paragraph("Условия", body)]
+        for condition in conditions:
+            story.append(
+                Paragraph(f"• {escape(str(condition))}", small)
+            )
 
     story += [
         Spacer(1, 8 * mm),

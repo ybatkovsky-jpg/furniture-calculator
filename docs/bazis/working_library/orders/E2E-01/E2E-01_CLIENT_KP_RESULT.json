@@ -1,0 +1,64 @@
+{
+ "order_id": "E2E-01",
+ "status": "preliminary_blocked_prices",
+ "generated_at": "2026-12-15T13:19:57.132988+00:00",
+ "same_geometry": true,
+ "configurations": [
+  {
+   "tier": "base",
+   "name": "Стандарт",
+   "file": "orders\\E2E-01\\E2E-01_CONFIG_BASE.json",
+   "final_cash": 121153.52,
+   "final_noncash": 132268.87,
+   "client_price_available": false,
+   "missing_count": 8
+  },
+  {
+   "tier": "standard",
+   "name": "Премиум",
+   "file": "orders\\E2E-01\\E2E-01_CONFIG_STANDARD.json",
+   "final_cash": 143576.17,
+   "final_noncash": 156933.79,
+   "client_price_available": false,
+   "missing_count": 8
+  },
+  {
+   "tier": "comfort",
+   "name": "VIP",
+   "file": "orders\\E2E-01\\E2E-01_CONFIG_COMFORT.json",
+   "final_cash": 177827.06,
+   "final_noncash": 194609.77,
+   "client_price_available": false,
+   "missing_count": 8
+  }
+ ],
+ "blender": {
+  "executable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+  "blend_file": "orders\\E2E-01\\E2E-01_CONFIGURATIONS.blend",
+  "geometry_file": "orders\\E2E-01\\E2E-01_BLENDER_GEOMETRY.json",
+  "previews": {
+   "base": "orders\\E2E-01\\previews\\E2E-01_base.png",
+   "standard": "orders\\E2E-01\\previews\\E2E-01_standard.png",
+   "comfort": "orders\\E2E-01\\previews\\E2E-01_comfort.png"
+  },
+  "seconds": 4.305
+ },
+ "client_kp": {
+  "docx": "orders\\E2E-01\\E2E-01_KP.docx",
+  "pdf": "orders\\E2E-01\\E2E-01_KP.pdf",
+  "conditions": [
+   "Предварительное предложение: не все закупочные позиции подтверждены, поэтому суммы являются диагностическими и фиксируются после подтверждения цен.",
+   "Срок изготовления — 30 рабочих дней с момента согласования",
+   "Предоплата 50 %, остаток при приёмке",
+   "Предложение действительно 14 дней",
+   "Замер, доставка и монтаж включены в стоимость",
+   "Гарантия на корпусную мебель — 24 месяца"
+  ],
+  "seconds": 2.98
+ },
+ "timings": {
+  "total": 7.745,
+  "blender": 4.305,
+  "kp": 2.98
+ }
+}

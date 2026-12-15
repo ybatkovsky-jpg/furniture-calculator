@@ -352,7 +352,13 @@ def _variant_block(document, variant: Any, number: int) -> None:
 
     labels = {
         "lower_base": "Нижняя база",
+        "lower_oven": "Нижняя база под духовку",
+        "lower_drawers": "Нижняя база с ящиками",
+        "lower_sink": "Нижняя база под мойку",
         "upper_base": "Верхний модуль",
+        "upper_glass": "Верхний шкаф со стеклом",
+        "upper": "Верхний шкаф",
+        "tall_fridge": "Высокий шкаф",
         "penal": "Пенал",
         "wardrobe": "Шкаф",
         "table": "Стол",

@@ -2,7 +2,7 @@
  "order_id": "E2E-01",
  "snapshot_id": "356d5c14ff44b700e4c1cca003f0d8dd4c0a6fed110d6636d18b6b5850b9a3a0",
  "status": "preliminary_blocked_prices",
- "generated_at": "2026-12-15T15:08:38.355295+00:00",
+ "generated_at": "2026-12-15T16:17:06.858948+00:00",
  "same_geometry": true,
  "configurations": [
   {
@@ -42,7 +42,7 @@
    "standard": "orders\\E2E-01\\previews\\E2E-01_standard.png",
    "comfort": "orders\\E2E-01\\previews\\E2E-01_comfort.png"
   },
-  "seconds": 22.691
+  "seconds": 23.608
  },
  "client_kp": {
   "docx": "orders\\E2E-01\\E2E-01_KP.docx",
@@ -55,11 +55,11 @@
    "Включено в стоимость: замер, доставка, монтаж",
    "Гарантия на корпусную мебель — 24 месяцев"
   ],
-  "seconds": 5.648
+  "seconds": 6.428
  },
  "timings": {
-  "total": 28.735,
-  "blender": 22.691,
-  "kp": 5.648
+  "total": 30.478,
+  "blender": 23.608,
+  "kp": 6.428
  }
 }

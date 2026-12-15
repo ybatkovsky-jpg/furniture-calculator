@@ -115,6 +115,25 @@ def test_client_kp_has_variants_composition_prices_and_payment_terms():
         assert page_images[index] >= 2  # визуализация + логотип в шапке
     assert any("Техническое приложение" in page for page in pages)
     assert any("Условия" in page for page in pages)
+
+
+def test_kp_images_and_prices_match_configuration_ids():
+    report = json.loads(
+        (
+            FOLDER / "KP_IMAGE_MATCH_2026-12-16.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert report["all_images_match"] is True
+    assert report["all_prices_match"] is True
+    assert {row["tier"] for row in report["rows"]} == {
+        "base", "standard", "comfort",
+    }
+    for row in report["rows"]:
+        assert row["pdf_has_configuration_id"] is True
+        assert row["pdf_has_snapshot_id"] is True
+        assert row["docx_has_configuration_id"] is True
+        assert row["docx_has_snapshot_id"] is True
+        assert row["docx_header_has_image"] is True
     assert "121 154" in text
     assert "143 576" in text
     assert "177 827" in text

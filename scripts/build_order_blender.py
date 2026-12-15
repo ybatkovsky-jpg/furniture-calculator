@@ -14,6 +14,10 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+ROOT = Path(__file__).resolve().parents[1]
+HDRI_PATH = ROOT / "docs/bazis/hdri/studio_small_03_1k.hdr"
+TEXTURE_DIR = ROOT / "docs/bazis/textures"
+
 
 COLORS = {
     "ldsp": (0.78, 0.73, 0.63, 1.0),
@@ -139,8 +143,70 @@ def _material_for(
         links.new(tex.outputs["Fac"], bump.inputs["Height"])
         links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
         bsdf.inputs["Roughness"].default_value = 0.52
+    texture = _manufacturer_texture(tier, role, price_name)
+    if texture and texture.is_file():
+        _apply_image_texture(mat, texture, role)
     cache[key] = mat
     return mat
+
+
+def _manufacturer_texture(
+    tier: str, role: str, price_name: str
+) -> Path | None:
+    value = str(price_name or "").casefold()
+    if role == "ldsp":
+        if "egger" in value:
+            name = "ldsp_egger_grey.png"
+        elif "lamarty" in value:
+            name = (
+                "ldsp_lamarty_oak.png"
+                if tier == "standard" else "ldsp_lamarty_white.png"
+            )
+        else:
+            name = "ldsp_tomle_white.png"
+    elif role in {"facades_18", "facades_16"}:
+        name = {
+            "base": "facade_evogloss_bianco.png",
+            "standard": "facade_acrylic_matte.png",
+            "comfort": "facade_acrylic_gloss.png",
+        }.get(tier, "facade_acrylic_matte.png")
+    elif role == "hdf":
+        name = "ldsp_tomle_white.png"
+    elif role == "profile":
+        name = "metal_brushed.png"
+    else:
+        return None
+    path = TEXTURE_DIR / name
+    return path if path.is_file() else None
+
+
+def _apply_image_texture(mat, texture_path: Path, role: str) -> None:
+    nodes = mat.node_tree.nodes
+    links = mat.node_tree.links
+    bsdf = nodes.get("Principled BSDF")
+    if not bsdf:
+        return
+    for node in list(nodes):
+        if node.bl_idname == "ShaderNodeTexImage":
+            nodes.remove(node)
+    coord = nodes.new("ShaderNodeTexCoord")
+    mapping = nodes.new("ShaderNodeMapping")
+    scale = 3.0 if role in {"ldsp", "hdf"} else 1.5
+    mapping.inputs["Scale"].default_value = (scale, scale, scale)
+    image = nodes.new("ShaderNodeTexImage")
+    image.image = bpy.data.images.load(
+        str(texture_path), check_existing=True
+    )
+    image.projection = "BOX"
+    image.projection_blend = 0.25
+    links.new(coord.outputs["Generated"], mapping.inputs["Vector"])
+    links.new(mapping.outputs["Vector"], image.inputs["Vector"])
+    links.new(image.outputs["Color"], bsdf.inputs["Base Color"])
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.05
+    bump.inputs["Distance"].default_value = 0.001
+    links.new(image.outputs["Color"], bump.inputs["Height"])
+    links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
 
 def _add_panel(collection, name, bounds, material, panel_material: str):
@@ -277,6 +343,13 @@ def main() -> int:
     floor = _simple_material(
         "Пол | дуб", (0.23, 0.14, 0.08, 1.0), 0.42, texture=True
     )
+    for material, texture_name in (
+        (wall, "wall_plaster.png"),
+        (floor, "floor_wood.png"),
+    ):
+        texture = TEXTURE_DIR / texture_name
+        if texture.is_file():
+            _apply_image_texture(material, texture, "other")
     bpy.ops.mesh.primitive_plane_add(
         size=max(3.0, width + 1.8),
         location=(center_x, center_y, -0.03),
@@ -317,27 +390,45 @@ def main() -> int:
     area(
         "Key_Softbox",
         (center_x - width * 0.4, center_y + 0.6, depth + 2.8),
-        260, 3.0, (1.0, 0.86, 0.72),
+        150, 3.0, (1.0, 0.86, 0.72),
         (center_x, center_y, center_z),
     )
     area(
         "Fill_Softbox",
         (center_x + width * 0.6, center_y - 0.1, depth + 1.8),
-        95, 4.0, (0.74, 0.84, 1.0),
+        45, 4.0, (0.74, 0.84, 1.0),
         (center_x, center_y, center_z),
     )
     area(
         "Rim_Strip",
         (center_x + width * 0.1, center_y + 1.4, -0.8),
-        80, 3.0, (1.0, 0.92, 0.80),
+        35, 3.0, (1.0, 0.92, 0.80),
         (center_x, center_y, center_z),
     )
     world = bpy.data.worlds.new("Interior_World")
     scene.world = world
     world.use_nodes = True
-    background = world.node_tree.nodes.get("Background")
-    background.inputs["Color"].default_value = (0.08, 0.09, 0.11, 1.0)
-    background.inputs["Strength"].default_value = 0.10
+    world_nodes = world.node_tree.nodes
+    world_links = world.node_tree.links
+    if HDRI_PATH.is_file():
+        world_nodes.clear()
+        environment = world_nodes.new("ShaderNodeTexEnvironment")
+        environment.image = bpy.data.images.load(
+            str(HDRI_PATH), check_existing=True
+        )
+        background = world_nodes.new("ShaderNodeBackground")
+        output = world_nodes.new("ShaderNodeOutputWorld")
+        world_links.new(
+            environment.outputs["Color"], background.inputs["Color"]
+        )
+        background.inputs["Strength"].default_value = 0.22
+        world_links.new(
+            background.outputs["Background"], output.inputs["Surface"]
+        )
+    else:
+        background = world_nodes.get("Background")
+        background.inputs["Color"].default_value = (0.08, 0.09, 0.11, 1.0)
+        background.inputs["Strength"].default_value = 0.10
 
     # Основная камера и дополнительный ракурс.
     def camera(name, location, target, lens=48):
@@ -387,7 +478,7 @@ def main() -> int:
         scene.view_settings.look = "AgX - Medium High Contrast"
     except Exception:
         pass
-    scene.view_settings.exposure = -0.35
+    scene.view_settings.exposure = -0.55
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
     scene.render.film_transparent = False

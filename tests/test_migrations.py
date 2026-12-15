@@ -68,6 +68,20 @@ def test_init_db_applies_migrations_to_fresh_database(tmp_path):
         assert {"source_name", "price_item_id", "grade"} <= _columns(
             connection, "price_matches"
         )
+        assert {
+            "id", "real_module_id", "title", "dimensions",
+        } <= _columns(connection, "working_library_constructions")
+        assert {
+            "construction_id", "version_no", "b3d_sha256",
+            "spec_sha256", "version_hash", "record",
+        } <= _columns(connection, "working_library_versions")
+        assert {
+            "version_id", "role", "user_id", "evidence",
+            "b3d_sha256", "spec_sha256", "version_hash",
+        } <= _columns(connection, "working_library_approvals")
+        assert {
+            "construction_id", "version_no", "action", "actor", "details",
+        } <= _columns(connection, "working_library_journal")
         assert {"id", "owner", "products", "totals"} <= _columns(
             connection, "orders"
         )
@@ -83,7 +97,7 @@ def test_init_db_applies_migrations_to_fresh_database(tmp_path):
         revision = connection.execute(
             "select version_num from alembic_version"
         ).fetchone()[0]
-        assert revision == "f3b4c5d6e7a8"
+        assert revision == "a1b2c3d4e5f6"
     finally:
         connection.close()
 

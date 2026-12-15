@@ -37,11 +37,10 @@ from app.domain.module_schema import (
     module_spec_from_dict,
 )
 from app.domain.recognition_validation import validate_modules
-from app.services.bazis_working_library import (
-    append_journal,
-    load_library,
-    record_approval,
-    save_library,
+from app.services.bazis_working_library_db import (
+    approve_library_version,
+    ensure_library_db,
+    load_library_db,
 )
 from app.services.calc_engine import calculate_full_cost
 from app.services.calculation_persist import quote_from_result
@@ -245,6 +244,7 @@ async def lifespan(_app: FastAPI):
     validate_web_startup()
     backup_database()
     migrate_json()
+    await ensure_library_db()
     yield
 
 
@@ -653,7 +653,7 @@ async def real_kitchen_b3d() -> FileResponse:
 @app.get("/api/working-library")
 async def working_library_list() -> JSONResponse:
     """Опубликованная рабочая библиотека конструкций с версиями и журналом."""
-    return JSONResponse(load_library())
+    return JSONResponse(await load_library_db())
 
 
 @app.post("/api/working-library/approve")
@@ -683,7 +683,6 @@ async def working_library_approve(
     spec_sha = str(payload.get("spec_sha256") or "").strip()
     if not evidence or not b3d_sha or not spec_sha:
         raise HTTPException(400, "Нужны evidence, b3d_sha256 и spec_sha256")
-    library = load_library()
     identity = {
         "id": manager.id,
         "role": manager.role,
@@ -691,8 +690,8 @@ async def working_library_approve(
         "at": datetime.now(UTC).isoformat(),
     }
     try:
-        record = record_approval(
-            library, construction_id,
+        record = await approve_library_version(
+            construction_id,
             version=version, role=requested_role, identity=identity,
             evidence=evidence, b3d_sha256=b3d_sha, spec_sha256=spec_sha,
         )
@@ -702,12 +701,6 @@ async def working_library_approve(
         raise HTTPException(403, str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
-    append_journal(
-        library, action="approval_recorded",
-        construction_id=str(record.get("id")), version=version,
-        actor=identity, details={"role": requested_role, "at": identity["at"]},
-    )
-    save_library(library)
     return JSONResponse({
         "construction_id": record.get("id"),
         "version": record.get("version"),

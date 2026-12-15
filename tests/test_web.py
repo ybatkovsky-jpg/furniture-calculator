@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import io
 
 import pytest
@@ -10,6 +11,18 @@ from fastapi.testclient import TestClient
 from app.web.server import app
 
 client = TestClient(app)
+
+
+@pytest.fixture
+def library_database(tmp_path, monkeypatch):
+    """Изолированная SQLAlchemy/Alembic-БД рабочей библиотеки."""
+    from app.config import settings
+    from app.services.bazis_working_library_db import seed_library_db
+
+    url = f"sqlite+aiosqlite:///{(tmp_path / 'working_library.db').as_posix()}"
+    monkeypatch.setattr(settings, "working_library_database_url", url)
+    asyncio.run(seed_library_db(url=url))
+    return url
 
 
 @pytest.fixture(autouse=True)
@@ -841,35 +854,30 @@ def test_technologist_token_gets_technologist_role(monkeypatch) -> None:
 
 
 def test_working_library_approval_endpoint_records_version_and_actor(
-    monkeypatch, tmp_path,
+    monkeypatch, tmp_path, library_database,
 ) -> None:
-    import copy
-    import json
+    from app.services.bazis_working_library_db import (
+        library_session,
+        load_library_db,
+        upsert_record,
+    )
 
-    from app.services.bazis_working_library import load_library
-    from app.web import server
+    async def prepare():
+        data = await load_library_db()
+        record = next(
+            item for item in data["constructions"]
+            if item["real_module_id"] == "L1"
+        )
+        # Механизм подписи проверяем отдельно от блокеров: в тестовой БД
+        # снимаем только блокировки, публикационный JSON не меняется.
+        record["blocking_remarks"] = []
+        record["technology_acceptance"]["blocking_remarks"] = []
+        async with library_session() as session:
+            await upsert_record(session, record)
+            await session.commit()
+        return record
 
-    library = copy.deepcopy(load_library())
-    record = next(
-        item for item in library["constructions"]
-        if item["real_module_id"] == "L1"
-    )
-    # Механизм подписи проверяем отдельно от технологических блокеров:
-    # в копии снимаем только блокировки, исходный файл не меняется.
-    record["blocking_remarks"] = []
-    record["technology_acceptance"]["blocking_remarks"] = []
-    path = tmp_path / "library.json"
-    path.write_text(json.dumps(library, ensure_ascii=False), encoding="utf-8")
-    monkeypatch.setattr(
-        server, "load_library",
-        lambda: json.loads(path.read_text(encoding="utf-8")),
-    )
-    monkeypatch.setattr(
-        server, "save_library",
-        lambda data: path.write_text(
-            json.dumps(data, ensure_ascii=False), encoding="utf-8"
-        ),
-    )
+    record = asyncio.run(prepare())
     response = client.post("/api/working-library/approve", json={
         "construction_id": record["id"],
         "version": 1,
@@ -880,20 +888,19 @@ def test_working_library_approval_endpoint_records_version_and_actor(
     })
     assert response.status_code == 200
     assert response.json()["approvals"]["manager"]["user_id"] == "local"
-    saved = json.loads(path.read_text(encoding="utf-8"))
     saved_record = next(
-        item for item in saved["constructions"]
+        item for item in asyncio.run(load_library_db())["constructions"]
         if item["id"] == record["id"]
     )
     assert saved_record["approvals"]["manager"]["version"] == 1
     assert saved_record["approval_status"] == "pending"
     assert any(
-        entry.get("action") == "approval_recorded"
-        for entry in saved["journal"]
+        entry.get("action") == "approval"
+        for entry in saved_record["journal"]
     )
 
 
-def test_working_library_api_lists_verified_constructions() -> None:
+def test_working_library_api_lists_verified_constructions(library_database) -> None:
     response = client.get("/api/working-library")
     assert response.status_code == 200
     data = response.json()

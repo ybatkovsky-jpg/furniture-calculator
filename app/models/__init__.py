@@ -13,6 +13,12 @@ from app.models.project_status import ProjectStatus
 from app.models.settings import CalcSettings
 from app.models.web_quote import WebQuote, WebQuoteOwnerAudit
 from app.models.web_quote_version import WebQuoteVersion
+from app.models.working_library import (
+    WorkingLibraryApproval,
+    WorkingLibraryConstruction,
+    WorkingLibraryJournal,
+    WorkingLibraryVersion,
+)
 
 __all__ = [
     "Base",
@@ -31,4 +37,8 @@ __all__ = [
     "WebQuote",
     "WebQuoteOwnerAudit",
     "WebQuoteVersion",
+    "WorkingLibraryApproval",
+    "WorkingLibraryConstruction",
+    "WorkingLibraryJournal",
+    "WorkingLibraryVersion",
 ]

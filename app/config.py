@@ -220,6 +220,11 @@ class Settings(BaseSettings):
         default="sqlite+aiosqlite:///./data/furniture.db",
         description="URL подключения к БД",
     )
+    working_library_database_url: str = Field(
+        default="",
+        validation_alias=AliasChoices("WORKING_LIBRARY_DATABASE_URL"),
+        description="Отдельная БД рабочей библиотеки; пусто — data/working_library.db",
+    )
 
     # Импорт проектов: исходники, страницы и манифесты (этап 1).
     projects_dir: str = Field(

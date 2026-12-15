@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import copy
 import json
 
@@ -154,6 +155,80 @@ def test_all_eight_modules_are_prepared_and_acceptance_is_separate():
     assert u3_checks["required_elements"]["ok"] is False
     assert u3_checks["required_elements"]["detail"]["actual"]["doors"] == 3
     assert u3_checks["required_elements"]["detail"]["actual"]["hinge_sets"] == 4
+
+
+def test_library_versions_approvals_and_journal_survive_reload_in_sqlalchemy(
+    tmp_path,
+):
+    from app.services.bazis_working_library_db import (
+        approve_library_version,
+        library_session,
+        load_library_db,
+        seed_library_db,
+        upsert_record,
+    )
+
+    url = f"sqlite+aiosqlite:///{(tmp_path / 'library.db').as_posix()}"
+    asyncio.run(seed_library_db(url=url))
+    data = asyncio.run(load_library_db(url=url))
+    assert len(data["constructions"]) == 8
+    record = next(
+        item for item in data["constructions"] if item["real_module_id"] == "L1"
+    )
+    assert record["version"] == 1
+    assert record["approval_status"] == "pending"
+    assert record["journal"]
+    with pytest.raises(ValueError, match="блокирующие"):
+        asyncio.run(approve_library_version(
+            record["id"], version=1, role="manager",
+            identity={"id": "m", "role": "manager", "authorized": True},
+            evidence="проверка", b3d_sha256=record["b3d_sha256"],
+            spec_sha256=record["spec_sha256"], url=url,
+        ))
+    async def clear_blockers():
+        async with library_session(url) as session:
+            current = next(
+                item for item in data["constructions"]
+                if item["real_module_id"] == "L1"
+            )
+            current["blocking_remarks"] = []
+            current["technology_acceptance"]["blocking_remarks"] = []
+            await upsert_record(session, current)
+            await session.commit()
+
+    asyncio.run(clear_blockers())
+    with pytest.raises(ValueError):
+        asyncio.run(approve_library_version(
+            record["id"], version=1, role="manager",
+            identity={"id": "m", "role": "manager", "authorized": True},
+            evidence="проверка", b3d_sha256="0" * 64,
+            spec_sha256=record["spec_sha256"], url=url,
+        ))
+    result = asyncio.run(approve_library_version(
+        record["id"], version=1, role="manager",
+        identity={"id": "m", "role": "manager", "authorized": True,
+                  "at": "2026-12-15T00:00:00+00:00"},
+        evidence="проверка", b3d_sha256=record["b3d_sha256"],
+        spec_sha256=record["spec_sha256"], url=url,
+    ))
+    assert result["approval_status"] == "pending"
+    assert result["approvals"]["manager"]["version_hash"] == record["version_hash"]
+    result = asyncio.run(approve_library_version(
+        record["id"], version=1, role="technologist",
+        identity={"id": "t", "role": "technologist", "authorized": True,
+                  "at": "2026-12-15T00:01:00+00:00"},
+        evidence="проверка", b3d_sha256=record["b3d_sha256"],
+        spec_sha256=record["spec_sha256"], url=url,
+    ))
+    assert result["approval_status"] == "approved"
+    reloaded = asyncio.run(load_library_db(url=url))
+    saved = next(
+        item for item in reloaded["constructions"]
+        if item["real_module_id"] == "L1"
+    )
+    assert saved["approval_status"] == "approved"
+    assert saved["approvals"]["manager"]["user_id"] == "m"
+    assert saved["approvals"]["technologist"]["spec_sha256"] == record["spec_sha256"]
 
 
 def test_approval_requires_both_roles_and_is_blocked_by_remarks():

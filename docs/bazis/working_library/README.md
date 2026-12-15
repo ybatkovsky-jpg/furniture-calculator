@@ -69,3 +69,21 @@
   видны в `missing` и не подменяются нулём;
 - общий раскрой L1+U1: 4 листовые группы;
 - `pytest` и `ruff` запускаются после блока.
+
+## SQLAlchemy/Alembic-хранилище
+
+Версии, подтверждения и журнал перенесены в отдельную БД
+`data/working_library.db` (переопределяется `WORKING_LIBRARY_DATABASE_URL`).
+Схема создаётся Alembic-миграцией `a1b2c3d4e5f6`:
+
+- `working_library_constructions` — карточка модуля;
+- `working_library_versions` — неизменяемая версия с `b3d_sha256`,
+  `spec_sha256`, `version_hash` и полным снимком;
+- `working_library_approvals` — роль, пользователь, версия, B3D/спека/хеш;
+- `working_library_journal` — журнал изменений и подписей.
+
+API `/api/working-library` и `/api/working-library/approve` работают через
+эту БД. Approval блокируется при наличии `blocking_remarks`, неверной
+роли, версии или любом из хешей. JSON-файл библиотеки остаётся экспортом
+и seed-ом; рабочая БД прайсов, политика и библиотечные оригиналы не
+изменяются. Запуск: `scripts/real_kitchen_working_library_db.py`.

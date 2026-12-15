@@ -1,0 +1,822 @@
+{
+ "note": "Альтернативный расчёт закрывает missing-позиции архивными/справочными ценами. Это 0 missing в альтернативном сценарии, но не подтверждённая закупка и не цена клиенту: КП остаётся заблокированным.",
+ "rows": [
+  {
+   "project_id": "REAL-01",
+   "missing": 0,
+   "purchase_known": 77542.93,
+   "purchase_confirmed": 68484.06,
+   "purchase_alternative": 4755.27,
+   "diagnostic_cash": 260313.93,
+   "diagnostic_noncash": 285345.32,
+   "client_price_available": false,
+   "blocking_reasons": [
+    "закупка неполная или содержит допущения/неподтверждённые количества",
+    "procurement_incomplete",
+    "client_price_not_computed"
+   ],
+   "alternative_lines": [
+    {
+     "source": "MODUS профиль-ручка KB93 врезной, без подсветки\rKB93",
+     "article": "ALT-KB93",
+     "quantity": "0.668",
+     "unit": "м",
+     "unit_price": "1183.3333333333333",
+     "amount": "790.47",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Профиль 108 стеклодержатель\rPPG108G",
+     "article": "ALT-PPG108G",
+     "quantity": "2.5079",
+     "unit": "м",
+     "unit_price": "500.0",
+     "amount": "1253.95",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "12",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "37.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель стекло\rPG-D5x9",
+     "article": "ALT-PG-D5x9",
+     "quantity": "12",
+     "unit": "шт",
+     "unit_price": "3.0",
+     "amount": "36.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "MODUS профиль-ручка KB93 врезной, без подсветки\rKB93",
+     "article": "ALT-KB93",
+     "quantity": "0.668",
+     "unit": "м",
+     "unit_price": "1183.3333333333333",
+     "amount": "790.47",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Профиль 108 стеклодержатель\rPPG108G",
+     "article": "ALT-PPG108G",
+     "quantity": "2.5079",
+     "unit": "м",
+     "unit_price": "500.0",
+     "amount": "1253.95",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "12",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "37.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель стекло\rPG-D5x9",
+     "article": "ALT-PG-D5x9",
+     "quantity": "12",
+     "unit": "шт",
+     "unit_price": "3.0",
+     "amount": "36.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "12",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "37.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "12",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "37.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "9",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "27.90",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Шуруп 4х25\rS-4x25",
+     "article": "ALT-S-4x25",
+     "quantity": "6",
+     "unit": "шт",
+     "unit_price": "0.2",
+     "amount": "1.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Гвоздь 2х20\rGv-2x20",
+     "article": "ALT-Gv-2x20",
+     "quantity": "5",
+     "unit": "шт",
+     "unit_price": "0.001",
+     "amount": "0.01",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "9",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "27.90",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Шуруп 4х25\rS-4x25",
+     "article": "ALT-S-4x25",
+     "quantity": "6",
+     "unit": "шт",
+     "unit_price": "0.2",
+     "amount": "1.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Гвоздь 2х20\rGv-2x20",
+     "article": "ALT-Gv-2x20",
+     "quantity": "6",
+     "unit": "шт",
+     "unit_price": "0.001",
+     "amount": "0.01",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "9",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "27.90",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Шуруп 4х25\rS-4x25",
+     "article": "ALT-S-4x25",
+     "quantity": "6",
+     "unit": "шт",
+     "unit_price": "0.2",
+     "amount": "1.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Гвоздь 2х20\rGv-2x20",
+     "article": "ALT-Gv-2x20",
+     "quantity": "5",
+     "unit": "шт",
+     "unit_price": "0.001",
+     "amount": "0.01",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "9",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "27.90",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Шуруп 4х25\rS-4x25",
+     "article": "ALT-S-4x25",
+     "quantity": "6",
+     "unit": "шт",
+     "unit_price": "0.2",
+     "amount": "1.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Гвоздь 2х20\rGv-2x20",
+     "article": "ALT-Gv-2x20",
+     "quantity": "5",
+     "unit": "шт",
+     "unit_price": "0.001",
+     "amount": "0.01",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Уголок\rUCZMF",
+     "article": "ALT-UCZMF",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "62.5",
+     "amount": "250.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "9",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "27.90",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Шуруп 4х25\rS-4x25",
+     "article": "ALT-S-4x25",
+     "quantity": "6",
+     "unit": "шт",
+     "unit_price": "0.2",
+     "amount": "1.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Гвоздь 2х20\rGv-2x20",
+     "article": "ALT-Gv-2x20",
+     "quantity": "6",
+     "unit": "шт",
+     "unit_price": "0.001",
+     "amount": "0.01",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    }
+   ]
+  },
+  {
+   "project_id": "REAL-02",
+   "missing": 0,
+   "purchase_known": 66211.22,
+   "purchase_confirmed": 65920.74,
+   "purchase_alternative": 290.48,
+   "diagnostic_cash": 224339.22,
+   "diagnostic_noncash": 245773.14,
+   "client_price_available": false,
+   "blocking_reasons": [
+    "закупка неполная или содержит допущения/неподтверждённые количества",
+    "procurement_incomplete",
+    "client_price_not_computed"
+   ],
+   "alternative_lines": [
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "9",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "27.90",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Шуруп 4х25\rS-4x25",
+     "article": "ALT-S-4x25",
+     "quantity": "6",
+     "unit": "шт",
+     "unit_price": "0.2",
+     "amount": "1.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Гвоздь 2х20\rGv-2x20",
+     "article": "ALT-Gv-2x20",
+     "quantity": "6",
+     "unit": "шт",
+     "unit_price": "0.001",
+     "amount": "0.01",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "12",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "37.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "9",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "27.90",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Шуруп 4х25\rS-4x25",
+     "article": "ALT-S-4x25",
+     "quantity": "6",
+     "unit": "шт",
+     "unit_price": "0.2",
+     "amount": "1.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Гвоздь 2х20\rGv-2x20",
+     "article": "ALT-Gv-2x20",
+     "quantity": "5",
+     "unit": "шт",
+     "unit_price": "0.001",
+     "amount": "0.01",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "18",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "55.80",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "20",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "7.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "12",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "37.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "9",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "27.90",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Шуруп 4х25\rS-4x25",
+     "article": "ALT-S-4x25",
+     "quantity": "6",
+     "unit": "шт",
+     "unit_price": "0.2",
+     "amount": "1.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Гвоздь 2х20\rGv-2x20",
+     "article": "ALT-Gv-2x20",
+     "quantity": "5",
+     "unit": "шт",
+     "unit_price": "0.001",
+     "amount": "0.01",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "9",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "27.90",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Шуруп 4х25\rS-4x25",
+     "article": "ALT-S-4x25",
+     "quantity": "6",
+     "unit": "шт",
+     "unit_price": "0.2",
+     "amount": "1.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Гвоздь 2х20\rGv-2x20",
+     "article": "ALT-Gv-2x20",
+     "quantity": "5",
+     "unit": "шт",
+     "unit_price": "0.001",
+     "amount": "0.01",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    }
+   ]
+  },
+  {
+   "project_id": "REAL-03",
+   "missing": 0,
+   "purchase_known": 63340.67999999999,
+   "purchase_confirmed": 63143.7,
+   "purchase_alternative": 196.98,
+   "diagnostic_cash": 215224.68,
+   "diagnostic_noncash": 235747.15,
+   "client_price_available": false,
+   "blocking_reasons": [
+    "закупка неполная или содержит допущения/неподтверждённые количества",
+    "procurement_line_invalid",
+    "procurement_incomplete",
+    "client_price_not_computed"
+   ],
+   "alternative_lines": [
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "12",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "37.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "12",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "37.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "1.44",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "9",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "27.90",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Шуруп 4х25\rS-4x25",
+     "article": "ALT-S-4x25",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.2",
+     "amount": "0.80",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Гвоздь 2х20\rGv-2x20",
+     "article": "ALT-Gv-2x20",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "0.001",
+     "amount": "0.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "16",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "16.00",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Фиксатор задней стенки\rFZS",
+     "article": "ALT-FZS",
+     "quantity": "18",
+     "unit": "шт",
+     "unit_price": "3.1",
+     "amount": "55.80",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Полкодержатель ЛДСП\rPL-D5x9",
+     "article": "ALT-PL-D5x9",
+     "quantity": "20",
+     "unit": "шт",
+     "unit_price": "0.36",
+     "amount": "7.20",
+     "confirmation_status": "alternative"
+    },
+    {
+     "source": "Демпфер силиконовый\rDS",
+     "article": "ALT-DS",
+     "quantity": "4",
+     "unit": "шт",
+     "unit_price": "1.0",
+     "amount": "4.00",
+     "confirmation_status": "alternative"
+    }
+   ]
+  }
+ ]
+}

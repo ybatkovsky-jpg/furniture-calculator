@@ -37,14 +37,14 @@ from app.domain.module_schema import (
     module_spec_from_dict,
 )
 from app.domain.recognition_validation import validate_modules
+from app.services.bazis_order_acceptance import (
+    acceptance_payload,
+    order_visual_path,
+)
 from app.services.bazis_working_library_db import (
     approve_library_version,
     ensure_library_db,
     load_library_db,
-)
-from app.services.bazis_order_acceptance import (
-    acceptance_payload,
-    order_visual_path,
 )
 from app.services.calc_engine import calculate_full_cost
 from app.services.calculation_persist import quote_from_result

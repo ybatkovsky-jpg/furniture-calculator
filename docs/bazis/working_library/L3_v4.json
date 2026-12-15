@@ -26,7 +26,7 @@
    ]
   }
  },
- "b3d_file": "b3d/L3_v3.b3d",
+ "b3d_file": "b3d/L3_v5.b3d",
  "b3d_sha256": "dff2d96933566c3ef218c01da7f9cf6a797fd120c13ae07533554230c059e495",
  "source_construction": {
   "name": "ШН720х550х600-СП8-Ящики-4ящ",
@@ -160,6 +160,354 @@
        0,
        1
       ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 16.000000000000004,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       16,
+       153.00000000000006,
+       523
+      ],
+      "position_local": [
+       523,
+       53,
+       1.1546319456101628e-13
+      ],
+      "direction_global": [
+       -1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 16.000000000000004,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       16,
+       153.00000000000006,
+       491
+      ],
+      "position_local": [
+       491,
+       53,
+       1.0835776720341528e-13
+      ],
+      "direction_global": [
+       -1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 16.000000000000004,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       16,
+       153.00000000000006,
+       299
+      ],
+      "position_local": [
+       299,
+       53,
+       6.572520305780927e-14
+      ],
+      "direction_global": [
+       -1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 16.000000000000004,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       16,
+       333.00000000000006,
+       523
+      ],
+      "position_local": [
+       523,
+       233,
+       1.1546319456101628e-13
+      ],
+      "direction_global": [
+       -1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 16.000000000000004,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       16,
+       333.00000000000006,
+       491
+      ],
+      "position_local": [
+       491,
+       233,
+       1.0835776720341528e-13
+      ],
+      "direction_global": [
+       -1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 16.000000000000004,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       16,
+       333.00000000000006,
+       299
+      ],
+      "position_local": [
+       299,
+       233,
+       6.572520305780927e-14
+      ],
+      "direction_global": [
+       -1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 16.000000000000004,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       16,
+       513,
+       523
+      ],
+      "position_local": [
+       523,
+       413,
+       1.1546319456101628e-13
+      ],
+      "direction_global": [
+       -1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 16.000000000000004,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       16,
+       513,
+       491
+      ],
+      "position_local": [
+       491,
+       413,
+       1.0835776720341528e-13
+      ],
+      "direction_global": [
+       -1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 16.000000000000004,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       16,
+       513,
+       299
+      ],
+      "position_local": [
+       299,
+       413,
+       6.572520305780927e-14
+      ],
+      "direction_global": [
+       -1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 16.000000000000004,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       16,
+       693,
+       523
+      ],
+      "position_local": [
+       523,
+       593,
+       1.1546319456101628e-13
+      ],
+      "direction_global": [
+       -1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 16.000000000000004,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       16,
+       693,
+       491
+      ],
+      "position_local": [
+       491,
+       593,
+       1.0835776720341528e-13
+      ],
+      "direction_global": [
+       -1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 16.000000000000004,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       16,
+       693,
+       299
+      ],
+      "position_local": [
+       299,
+       593,
+       6.572520305780927e-14
+      ],
+      "direction_global": [
+       -1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
      }
     ]
    },
@@ -273,6 +621,354 @@
       "position_local": [
        -60.00000000000003,
        711.9999999999998,
+       0
+      ],
+      "direction_global": [
+       1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 15.99999999999998,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       584,
+       153.00000000000006,
+       523
+      ],
+      "position_local": [
+       -523,
+       53,
+       0
+      ],
+      "direction_global": [
+       1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 15.99999999999998,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       584,
+       153.00000000000006,
+       491
+      ],
+      "position_local": [
+       -491,
+       53,
+       0
+      ],
+      "direction_global": [
+       1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 15.99999999999998,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       584,
+       153.00000000000006,
+       299
+      ],
+      "position_local": [
+       -299,
+       53,
+       0
+      ],
+      "direction_global": [
+       1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 15.99999999999998,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       584,
+       333.00000000000006,
+       523
+      ],
+      "position_local": [
+       -523,
+       233,
+       0
+      ],
+      "direction_global": [
+       1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 15.99999999999998,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       584,
+       333.00000000000006,
+       491
+      ],
+      "position_local": [
+       -491,
+       233,
+       0
+      ],
+      "direction_global": [
+       1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 15.99999999999998,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       584,
+       333.00000000000006,
+       299
+      ],
+      "position_local": [
+       -299,
+       233,
+       0
+      ],
+      "direction_global": [
+       1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 15.99999999999998,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       584,
+       513,
+       523
+      ],
+      "position_local": [
+       -523,
+       413,
+       0
+      ],
+      "direction_global": [
+       1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 15.99999999999998,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       584,
+       513,
+       491
+      ],
+      "position_local": [
+       -491,
+       413,
+       0
+      ],
+      "direction_global": [
+       1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 15.999999999999975,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       584,
+       513,
+       299
+      ],
+      "position_local": [
+       -299,
+       413,
+       0
+      ],
+      "direction_global": [
+       1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 15.99999999999998,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       584,
+       693,
+       523
+      ],
+      "position_local": [
+       -523,
+       593,
+       0
+      ],
+      "direction_global": [
+       1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 15.99999999999998,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       584,
+       693,
+       491
+      ],
+      "position_local": [
+       -491,
+       593,
+       0
+      ],
+      "direction_global": [
+       1,
+       0,
+       0
+      ],
+      "direction_local": [
+       -2.220446049250313e-16,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие боковины",
+      "tag": "0",
+      "diameter": 5,
+      "depth": 15.999999999999975,
+      "radius": 2.5,
+      "drill_mode": "1",
+      "optional": false,
+      "position_global": [
+       584,
+       693,
+       299
+      ],
+      "position_local": [
+       -299,
+       593,
        0
       ],
       "direction_global": [
@@ -672,6 +1368,370 @@
     "holes": []
    },
    {
+    "name": "Короб ящика Н120 — боковина",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 490,
+    "height_mm": 120,
+    "thickness_mm": 16,
+    "holes": []
+   },
+   {
+    "name": "Короб ящика Н120 — боковина",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 490,
+    "height_mm": 120,
+    "thickness_mm": 16,
+    "holes": []
+   },
+   {
+    "name": "Короб ящика Н120 — дно",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 526,
+    "height_mm": 474,
+    "thickness_mm": 16,
+    "holes": []
+   },
+   {
+    "name": "Короб ящика Н120 — back",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 526,
+    "height_mm": 120,
+    "thickness_mm": 16,
+    "holes": [
+     {
+      "fastener": "TANDEM 500 — отверстие задней стенки",
+      "tag": "0",
+      "diameter": 6,
+      "depth": 10,
+      "radius": 3,
+      "drill_mode": "2",
+      "optional": false,
+      "position_global": [
+       44,
+       141.50000000000006,
+       70
+      ],
+      "position_local": [
+       7,
+       11,
+       0
+      ],
+      "direction_global": [
+       0,
+       0,
+       1
+      ],
+      "direction_local": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие задней стенки",
+      "tag": "0",
+      "diameter": 6,
+      "depth": 10,
+      "radius": 3,
+      "drill_mode": "2",
+      "optional": false,
+      "position_global": [
+       556,
+       141.50000000000006,
+       70
+      ],
+      "position_local": [
+       519,
+       11,
+       0
+      ],
+      "direction_global": [
+       0,
+       0,
+       1
+      ],
+      "direction_local": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Короб ящика Н120 — боковина",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 490,
+    "height_mm": 120,
+    "thickness_mm": 16,
+    "holes": []
+   },
+   {
+    "name": "Короб ящика Н120 — боковина",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 490,
+    "height_mm": 120,
+    "thickness_mm": 16,
+    "holes": []
+   },
+   {
+    "name": "Короб ящика Н120 — дно",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 526,
+    "height_mm": 474,
+    "thickness_mm": 16,
+    "holes": []
+   },
+   {
+    "name": "Короб ящика Н120 — back",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 526,
+    "height_mm": 120,
+    "thickness_mm": 16,
+    "holes": [
+     {
+      "fastener": "TANDEM 500 — отверстие задней стенки",
+      "tag": "0",
+      "diameter": 6,
+      "depth": 10,
+      "radius": 3,
+      "drill_mode": "2",
+      "optional": false,
+      "position_global": [
+       44,
+       321.50000000000006,
+       70
+      ],
+      "position_local": [
+       7,
+       11,
+       0
+      ],
+      "direction_global": [
+       0,
+       0,
+       1
+      ],
+      "direction_local": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие задней стенки",
+      "tag": "0",
+      "diameter": 6,
+      "depth": 10,
+      "radius": 3,
+      "drill_mode": "2",
+      "optional": false,
+      "position_global": [
+       556,
+       321.50000000000006,
+       70
+      ],
+      "position_local": [
+       519,
+       11,
+       0
+      ],
+      "direction_global": [
+       0,
+       0,
+       1
+      ],
+      "direction_local": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Короб ящика Н120 — боковина",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 490,
+    "height_mm": 120,
+    "thickness_mm": 16,
+    "holes": []
+   },
+   {
+    "name": "Короб ящика Н120 — боковина",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 490,
+    "height_mm": 120,
+    "thickness_mm": 16,
+    "holes": []
+   },
+   {
+    "name": "Короб ящика Н120 — дно",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 526,
+    "height_mm": 474,
+    "thickness_mm": 16,
+    "holes": []
+   },
+   {
+    "name": "Короб ящика Н120 — back",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 526,
+    "height_mm": 120,
+    "thickness_mm": 16,
+    "holes": [
+     {
+      "fastener": "TANDEM 500 — отверстие задней стенки",
+      "tag": "0",
+      "diameter": 6,
+      "depth": 10,
+      "radius": 3,
+      "drill_mode": "2",
+      "optional": false,
+      "position_global": [
+       44,
+       501.50000000000006,
+       70
+      ],
+      "position_local": [
+       7,
+       11,
+       0
+      ],
+      "direction_global": [
+       0,
+       0,
+       1
+      ],
+      "direction_local": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие задней стенки",
+      "tag": "0",
+      "diameter": 6,
+      "depth": 10,
+      "radius": 3,
+      "drill_mode": "2",
+      "optional": false,
+      "position_global": [
+       556,
+       501.50000000000006,
+       70
+      ],
+      "position_local": [
+       519,
+       11,
+       0
+      ],
+      "direction_global": [
+       0,
+       0,
+       1
+      ],
+      "direction_local": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Короб ящика Н120 — боковина",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 490,
+    "height_mm": 120,
+    "thickness_mm": 16,
+    "holes": []
+   },
+   {
+    "name": "Короб ящика Н120 — боковина",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 490,
+    "height_mm": 120,
+    "thickness_mm": 16,
+    "holes": []
+   },
+   {
+    "name": "Короб ящика Н120 — дно",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 526,
+    "height_mm": 474,
+    "thickness_mm": 16,
+    "holes": []
+   },
+   {
+    "name": "Короб ящика Н120 — back",
+    "material": "ЛДСП 16мм\rLDSP/16",
+    "width_mm": 526,
+    "height_mm": 120,
+    "thickness_mm": 16,
+    "holes": [
+     {
+      "fastener": "TANDEM 500 — отверстие задней стенки",
+      "tag": "0",
+      "diameter": 6,
+      "depth": 10,
+      "radius": 3,
+      "drill_mode": "2",
+      "optional": false,
+      "position_global": [
+       44,
+       681.5,
+       70
+      ],
+      "position_local": [
+       7,
+       11,
+       0
+      ],
+      "direction_global": [
+       0,
+       0,
+       1
+      ],
+      "direction_local": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "fastener": "TANDEM 500 — отверстие задней стенки",
+      "tag": "0",
+      "diameter": 6,
+      "depth": 10,
+      "radius": 3,
+      "drill_mode": "2",
+      "optional": false,
+      "position_global": [
+       556,
+       681.5,
+       70
+      ],
+      "position_local": [
+       519,
+       11,
+       0
+      ],
+      "direction_global": [
+       0,
+       0,
+       1
+      ],
+      "direction_local": [
+       0,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
     "name": "ШН Фасад ящика",
     "material": "Фасад 16мм\rF/16",
     "width_mm": 597,
@@ -944,134 +2004,6 @@
     "material": "Фасад 16мм\rF/16",
     "width_mm": 599.9999999999999,
     "height_mm": 100.00000000000007,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — боковина",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 500.0000000000001,
-    "height_mm": 120.00000000000011,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — боковина",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 500.0000000000001,
-    "height_mm": 120.00000000000011,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — дно",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 526,
-    "height_mm": 484.0000000000001,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — back",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 526,
-    "height_mm": 120.00000000000011,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — боковина",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 500.0000000000001,
-    "height_mm": 120.00000000000011,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — боковина",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 500.0000000000001,
-    "height_mm": 120.00000000000011,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — дно",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 526,
-    "height_mm": 484.0000000000001,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — back",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 526,
-    "height_mm": 120.00000000000011,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — боковина",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 500.0000000000001,
-    "height_mm": 120.00000000000011,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — боковина",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 500.0000000000001,
-    "height_mm": 120.00000000000011,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — дно",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 526,
-    "height_mm": 484.0000000000001,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — back",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 526,
-    "height_mm": 120.00000000000011,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — боковина",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 500.0000000000001,
-    "height_mm": 120.00000000000011,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — боковина",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 500.0000000000001,
-    "height_mm": 120.00000000000011,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — дно",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 526,
-    "height_mm": 484.0000000000001,
-    "thickness_mm": 16,
-    "holes": []
-   },
-   {
-    "name": "Короб ящика Н120 — back",
-    "material": "ЛДСП 16мм\rLDSP/16",
-    "width_mm": 526,
-    "height_mm": 120.00000000000011,
     "thickness_mm": 16,
     "holes": []
    }
@@ -1356,7 +2288,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.6:edge:0"
+     "L3.22:edge:0"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1382,7 +2314,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.6:edge:1"
+     "L3.22:edge:1"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1408,7 +2340,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.6:edge:2"
+     "L3.22:edge:2"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1434,7 +2366,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.6:edge:3"
+     "L3.22:edge:3"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1460,7 +2392,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.7:edge:0"
+     "L3.23:edge:0"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1486,7 +2418,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.7:edge:1"
+     "L3.23:edge:1"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1512,7 +2444,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.7:edge:2"
+     "L3.23:edge:2"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1538,7 +2470,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.7:edge:3"
+     "L3.23:edge:3"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1564,7 +2496,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.8:edge:0"
+     "L3.24:edge:0"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1590,7 +2522,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.8:edge:1"
+     "L3.24:edge:1"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1616,7 +2548,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.8:edge:2"
+     "L3.24:edge:2"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1642,7 +2574,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.8:edge:3"
+     "L3.24:edge:3"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1668,7 +2600,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.9:edge:0"
+     "L3.25:edge:0"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1694,7 +2626,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.9:edge:1"
+     "L3.25:edge:1"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1720,7 +2652,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.9:edge:2"
+     "L3.25:edge:2"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1746,7 +2678,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.9:edge:3"
+     "L3.25:edge:3"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1772,7 +2704,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.10:edge:0"
+     "L3.26:edge:0"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1798,7 +2730,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.10:edge:1"
+     "L3.26:edge:1"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1824,7 +2756,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.10:edge:2"
+     "L3.26:edge:2"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -1850,7 +2782,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.10:edge:3"
+     "L3.26:edge:3"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -2006,6 +2938,11 @@
      "L3.2",
      "L3.3",
      "L3.4",
+     "L3.6",
+     "L3.7",
+     "L3.8",
+     "L3.9",
+     "L3.10",
      "L3.11",
      "L3.12",
      "L3.13",
@@ -2016,12 +2953,7 @@
      "L3.18",
      "L3.19",
      "L3.20",
-     "L3.21",
-     "L3.22",
-     "L3.23",
-     "L3.24",
-     "L3.25",
-     "L3.26"
+     "L3.21"
     ],
     "price_item_id": 302,
     "sku": null,
@@ -2087,11 +3019,11 @@
    {
     "source": "EVOGLOSS 16мм",
     "source_refs": [
-     "L3.6",
-     "L3.7",
-     "L3.8",
-     "L3.9",
-     "L3.10"
+     "L3.22",
+     "L3.23",
+     "L3.24",
+     "L3.25",
+     "L3.26"
     ],
     "price_item_id": 307,
     "sku": null,
@@ -2165,7 +3097,7 @@
      2800,
      2070
     ],
-    "waste_percent": 48.7,
+    "waste_percent": 49.4,
     "layouts": [
      {
       "sheet_index": 1,
@@ -2197,145 +3129,145 @@
         "rotated": true
        },
        {
-        "name": "L3.13:7",
+        "name": "L3.8:7",
         "x_mm": 564,
         "y_mm": 0,
         "width_mm": 526,
-        "height_mm": 485,
+        "height_mm": 474,
         "rotated": false
        },
        {
-        "name": "L3.17:11",
+        "name": "L3.12:11",
         "x_mm": 564,
-        "y_mm": 489,
+        "y_mm": 478,
         "width_mm": 526,
-        "height_mm": 485,
+        "height_mm": 474,
         "rotated": false
        },
        {
-        "name": "L3.21:15",
+        "name": "L3.16:15",
         "x_mm": 564,
-        "y_mm": 978,
+        "y_mm": 956,
         "width_mm": 526,
-        "height_mm": 485,
+        "height_mm": 474,
         "rotated": false
        },
        {
-        "name": "L3.25:19",
+        "name": "L3.20:19",
         "x_mm": 564,
-        "y_mm": 1467,
+        "y_mm": 1434,
         "width_mm": 526,
-        "height_mm": 485,
+        "height_mm": 474,
         "rotated": false
        },
        {
-        "name": "L3.14:8",
+        "name": "L3.9:8",
+        "x_mm": 564,
+        "y_mm": 1912,
+        "width_mm": 526,
+        "height_mm": 120,
+        "rotated": false
+       },
+       {
+        "name": "L3.13:12",
         "x_mm": 1094,
         "y_mm": 0,
         "width_mm": 526,
-        "height_mm": 121,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.18:12",
+        "name": "L3.17:16",
         "x_mm": 1624,
         "y_mm": 0,
         "width_mm": 526,
-        "height_mm": 121,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.22:16",
+        "name": "L3.21:20",
         "x_mm": 2154,
         "y_mm": 0,
         "width_mm": 526,
-        "height_mm": 121,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.26:20",
+        "name": "L3.6:5",
         "x_mm": 1094,
-        "y_mm": 125,
-        "width_mm": 526,
-        "height_mm": 121,
+        "y_mm": 124,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.11:5",
-        "x_mm": 1624,
-        "y_mm": 125,
-        "width_mm": 501,
-        "height_mm": 121,
+        "name": "L3.7:6",
+        "x_mm": 1588,
+        "y_mm": 124,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.12:6",
-        "x_mm": 2129,
-        "y_mm": 125,
-        "width_mm": 501,
-        "height_mm": 121,
+        "name": "L3.10:9",
+        "x_mm": 2082,
+        "y_mm": 124,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.15:9",
+        "name": "L3.11:10",
         "x_mm": 1094,
-        "y_mm": 250,
-        "width_mm": 501,
-        "height_mm": 121,
+        "y_mm": 248,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.16:10",
-        "x_mm": 1599,
-        "y_mm": 250,
-        "width_mm": 501,
-        "height_mm": 121,
+        "name": "L3.14:13",
+        "x_mm": 1588,
+        "y_mm": 248,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.19:13",
-        "x_mm": 2104,
-        "y_mm": 250,
-        "width_mm": 501,
-        "height_mm": 121,
+        "name": "L3.15:14",
+        "x_mm": 2082,
+        "y_mm": 248,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.20:14",
+        "name": "L3.18:17",
         "x_mm": 1094,
-        "y_mm": 375,
-        "width_mm": 501,
-        "height_mm": 121,
+        "y_mm": 372,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.23:17",
-        "x_mm": 1599,
-        "y_mm": 375,
-        "width_mm": 501,
-        "height_mm": 121,
-        "rotated": false
-       },
-       {
-        "name": "L3.24:18",
-        "x_mm": 2104,
-        "y_mm": 375,
-        "width_mm": 501,
-        "height_mm": 121,
+        "name": "L3.19:18",
+        "x_mm": 1588,
+        "y_mm": 372,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
         "name": "L3.3:3",
-        "x_mm": 1094,
-        "y_mm": 500,
+        "x_mm": 2082,
+        "y_mm": 372,
         "width_mm": 568,
         "height_mm": 81,
         "rotated": false
        },
        {
         "name": "L3.4:4",
-        "x_mm": 1666,
-        "y_mm": 500,
+        "x_mm": 1094,
+        "y_mm": 496,
         "width_mm": 568,
         "height_mm": 81,
         "rotated": false
@@ -2389,7 +3321,7 @@
       "height_mm": 1220,
       "parts": [
        {
-        "name": "L3.6:0",
+        "name": "L3.22:0",
         "x_mm": 0,
         "y_mm": 0,
         "width_mm": 597,
@@ -2397,7 +3329,7 @@
         "rotated": false
        },
        {
-        "name": "L3.7:1",
+        "name": "L3.23:1",
         "x_mm": 0,
         "y_mm": 182,
         "width_mm": 597,
@@ -2405,7 +3337,7 @@
         "rotated": false
        },
        {
-        "name": "L3.8:2",
+        "name": "L3.24:2",
         "x_mm": 0,
         "y_mm": 364,
         "width_mm": 597,
@@ -2413,7 +3345,7 @@
         "rotated": false
        },
        {
-        "name": "L3.9:3",
+        "name": "L3.25:3",
         "x_mm": 0,
         "y_mm": 546,
         "width_mm": 597,
@@ -2421,7 +3353,7 @@
         "rotated": false
        },
        {
-        "name": "L3.10:4",
+        "name": "L3.26:4",
         "x_mm": 601,
         "y_mm": 0,
         "width_mm": 600,
@@ -2712,7 +3644,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.6:edge:0"
+     "L3.22:edge:0"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -2738,7 +3670,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.6:edge:1"
+     "L3.22:edge:1"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -2764,7 +3696,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.6:edge:2"
+     "L3.22:edge:2"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -2790,7 +3722,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.6:edge:3"
+     "L3.22:edge:3"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -2816,7 +3748,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.7:edge:0"
+     "L3.23:edge:0"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -2842,7 +3774,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.7:edge:1"
+     "L3.23:edge:1"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -2868,7 +3800,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.7:edge:2"
+     "L3.23:edge:2"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -2894,7 +3826,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.7:edge:3"
+     "L3.23:edge:3"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -2920,7 +3852,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.8:edge:0"
+     "L3.24:edge:0"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -2946,7 +3878,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.8:edge:1"
+     "L3.24:edge:1"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -2972,7 +3904,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.8:edge:2"
+     "L3.24:edge:2"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -2998,7 +3930,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.8:edge:3"
+     "L3.24:edge:3"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -3024,7 +3956,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.9:edge:0"
+     "L3.25:edge:0"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -3050,7 +3982,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.9:edge:1"
+     "L3.25:edge:1"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -3076,7 +4008,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.9:edge:2"
+     "L3.25:edge:2"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -3102,7 +4034,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.9:edge:3"
+     "L3.25:edge:3"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -3128,7 +4060,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.10:edge:0"
+     "L3.26:edge:0"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -3154,7 +4086,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.10:edge:1"
+     "L3.26:edge:1"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -3180,7 +4112,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.10:edge:2"
+     "L3.26:edge:2"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -3206,7 +4138,7 @@
    {
     "source": "EXTRAVERT 0,4*19",
     "source_refs": [
-     "L3.10:edge:3"
+     "L3.26:edge:3"
     ],
     "price_item_id": 12,
     "sku": null,
@@ -3362,6 +4294,11 @@
      "L3.2",
      "L3.3",
      "L3.4",
+     "L3.6",
+     "L3.7",
+     "L3.8",
+     "L3.9",
+     "L3.10",
      "L3.11",
      "L3.12",
      "L3.13",
@@ -3372,12 +4309,7 @@
      "L3.18",
      "L3.19",
      "L3.20",
-     "L3.21",
-     "L3.22",
-     "L3.23",
-     "L3.24",
-     "L3.25",
-     "L3.26"
+     "L3.21"
     ],
     "price_item_id": 302,
     "sku": null,
@@ -3443,11 +4375,11 @@
    {
     "source": "EVOGLOSS 16мм",
     "source_refs": [
-     "L3.6",
-     "L3.7",
-     "L3.8",
-     "L3.9",
-     "L3.10"
+     "L3.22",
+     "L3.23",
+     "L3.24",
+     "L3.25",
+     "L3.26"
     ],
     "price_item_id": 307,
     "sku": null,
@@ -3521,7 +4453,7 @@
      2800,
      2070
     ],
-    "waste_percent": 48.7,
+    "waste_percent": 49.4,
     "layouts": [
      {
       "sheet_index": 1,
@@ -3553,145 +4485,145 @@
         "rotated": true
        },
        {
-        "name": "L3.13:7",
+        "name": "L3.8:7",
         "x_mm": 564,
         "y_mm": 0,
         "width_mm": 526,
-        "height_mm": 485,
+        "height_mm": 474,
         "rotated": false
        },
        {
-        "name": "L3.17:11",
+        "name": "L3.12:11",
         "x_mm": 564,
-        "y_mm": 489,
+        "y_mm": 478,
         "width_mm": 526,
-        "height_mm": 485,
+        "height_mm": 474,
         "rotated": false
        },
        {
-        "name": "L3.21:15",
+        "name": "L3.16:15",
         "x_mm": 564,
-        "y_mm": 978,
+        "y_mm": 956,
         "width_mm": 526,
-        "height_mm": 485,
+        "height_mm": 474,
         "rotated": false
        },
        {
-        "name": "L3.25:19",
+        "name": "L3.20:19",
         "x_mm": 564,
-        "y_mm": 1467,
+        "y_mm": 1434,
         "width_mm": 526,
-        "height_mm": 485,
+        "height_mm": 474,
         "rotated": false
        },
        {
-        "name": "L3.14:8",
+        "name": "L3.9:8",
+        "x_mm": 564,
+        "y_mm": 1912,
+        "width_mm": 526,
+        "height_mm": 120,
+        "rotated": false
+       },
+       {
+        "name": "L3.13:12",
         "x_mm": 1094,
         "y_mm": 0,
         "width_mm": 526,
-        "height_mm": 121,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.18:12",
+        "name": "L3.17:16",
         "x_mm": 1624,
         "y_mm": 0,
         "width_mm": 526,
-        "height_mm": 121,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.22:16",
+        "name": "L3.21:20",
         "x_mm": 2154,
         "y_mm": 0,
         "width_mm": 526,
-        "height_mm": 121,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.26:20",
+        "name": "L3.6:5",
         "x_mm": 1094,
-        "y_mm": 125,
-        "width_mm": 526,
-        "height_mm": 121,
+        "y_mm": 124,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.11:5",
-        "x_mm": 1624,
-        "y_mm": 125,
-        "width_mm": 501,
-        "height_mm": 121,
+        "name": "L3.7:6",
+        "x_mm": 1588,
+        "y_mm": 124,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.12:6",
-        "x_mm": 2129,
-        "y_mm": 125,
-        "width_mm": 501,
-        "height_mm": 121,
+        "name": "L3.10:9",
+        "x_mm": 2082,
+        "y_mm": 124,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.15:9",
+        "name": "L3.11:10",
         "x_mm": 1094,
-        "y_mm": 250,
-        "width_mm": 501,
-        "height_mm": 121,
+        "y_mm": 248,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.16:10",
-        "x_mm": 1599,
-        "y_mm": 250,
-        "width_mm": 501,
-        "height_mm": 121,
+        "name": "L3.14:13",
+        "x_mm": 1588,
+        "y_mm": 248,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.19:13",
-        "x_mm": 2104,
-        "y_mm": 250,
-        "width_mm": 501,
-        "height_mm": 121,
+        "name": "L3.15:14",
+        "x_mm": 2082,
+        "y_mm": 248,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.20:14",
+        "name": "L3.18:17",
         "x_mm": 1094,
-        "y_mm": 375,
-        "width_mm": 501,
-        "height_mm": 121,
+        "y_mm": 372,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
-        "name": "L3.23:17",
-        "x_mm": 1599,
-        "y_mm": 375,
-        "width_mm": 501,
-        "height_mm": 121,
-        "rotated": false
-       },
-       {
-        "name": "L3.24:18",
-        "x_mm": 2104,
-        "y_mm": 375,
-        "width_mm": 501,
-        "height_mm": 121,
+        "name": "L3.19:18",
+        "x_mm": 1588,
+        "y_mm": 372,
+        "width_mm": 490,
+        "height_mm": 120,
         "rotated": false
        },
        {
         "name": "L3.3:3",
-        "x_mm": 1094,
-        "y_mm": 500,
+        "x_mm": 2082,
+        "y_mm": 372,
         "width_mm": 568,
         "height_mm": 81,
         "rotated": false
        },
        {
         "name": "L3.4:4",
-        "x_mm": 1666,
-        "y_mm": 500,
+        "x_mm": 1094,
+        "y_mm": 496,
         "width_mm": 568,
         "height_mm": 81,
         "rotated": false
@@ -3745,7 +4677,7 @@
       "height_mm": 1220,
       "parts": [
        {
-        "name": "L3.6:0",
+        "name": "L3.22:0",
         "x_mm": 0,
         "y_mm": 0,
         "width_mm": 597,
@@ -3753,7 +4685,7 @@
         "rotated": false
        },
        {
-        "name": "L3.7:1",
+        "name": "L3.23:1",
         "x_mm": 0,
         "y_mm": 182,
         "width_mm": 597,
@@ -3761,7 +4693,7 @@
         "rotated": false
        },
        {
-        "name": "L3.8:2",
+        "name": "L3.24:2",
         "x_mm": 0,
         "y_mm": 364,
         "width_mm": 597,
@@ -3769,7 +4701,7 @@
         "rotated": false
        },
        {
-        "name": "L3.9:3",
+        "name": "L3.25:3",
         "x_mm": 0,
         "y_mm": 546,
         "width_mm": 597,
@@ -3777,7 +4709,7 @@
         "rotated": false
        },
        {
-        "name": "L3.10:4",
+        "name": "L3.26:4",
         "x_mm": 601,
         "y_mm": 0,
         "width_mm": 600,
@@ -4184,418 +5116,98 @@
   },
   {
    "kind": "panel",
-   "source": "Фасад 16мм\rF/16",
-   "role": "facades",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
    "source_ref": "L3.6",
    "assignment": "price_match",
-   "price_item_id": 307,
-   "article": "CAT-00307",
-   "name": "EVOGLOSS 16мм",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
    "thickness_mm": 16.0,
    "unit": "лист",
    "spec_basis": "tier_material",
-   "design_material": "Фасад 16мм\rF/16",
-   "constructive_material": "EVOGLOSS 16мм",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
    "design_thickness_mm": 16.0,
    "price_thickness_mm": 16.0,
-   "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+   "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
    "match_source": "price_matches"
   },
   {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.6:edge:0",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.6:edge:1",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.6:edge:2",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.6:edge:3",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
    "kind": "panel",
-   "source": "Фасад 16мм\rF/16",
-   "role": "facades",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
    "source_ref": "L3.7",
    "assignment": "price_match",
-   "price_item_id": 307,
-   "article": "CAT-00307",
-   "name": "EVOGLOSS 16мм",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
    "thickness_mm": 16.0,
    "unit": "лист",
    "spec_basis": "tier_material",
-   "design_material": "Фасад 16мм\rF/16",
-   "constructive_material": "EVOGLOSS 16мм",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
    "design_thickness_mm": 16.0,
    "price_thickness_mm": 16.0,
-   "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+   "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
    "match_source": "price_matches"
   },
   {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.7:edge:0",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.7:edge:1",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.7:edge:2",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.7:edge:3",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
    "kind": "panel",
-   "source": "Фасад 16мм\rF/16",
-   "role": "facades",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
    "source_ref": "L3.8",
    "assignment": "price_match",
-   "price_item_id": 307,
-   "article": "CAT-00307",
-   "name": "EVOGLOSS 16мм",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
    "thickness_mm": 16.0,
    "unit": "лист",
    "spec_basis": "tier_material",
-   "design_material": "Фасад 16мм\rF/16",
-   "constructive_material": "EVOGLOSS 16мм",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
    "design_thickness_mm": 16.0,
    "price_thickness_mm": 16.0,
-   "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+   "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
    "match_source": "price_matches"
   },
   {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.8:edge:0",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.8:edge:1",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.8:edge:2",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.8:edge:3",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
    "kind": "panel",
-   "source": "Фасад 16мм\rF/16",
-   "role": "facades",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
    "source_ref": "L3.9",
    "assignment": "price_match",
-   "price_item_id": 307,
-   "article": "CAT-00307",
-   "name": "EVOGLOSS 16мм",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
    "thickness_mm": 16.0,
    "unit": "лист",
    "spec_basis": "tier_material",
-   "design_material": "Фасад 16мм\rF/16",
-   "constructive_material": "EVOGLOSS 16мм",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
    "design_thickness_mm": 16.0,
    "price_thickness_mm": 16.0,
-   "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+   "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
    "match_source": "price_matches"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.9:edge:0",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.9:edge:1",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.9:edge:2",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.9:edge:3",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
   },
   {
    "kind": "panel",
-   "source": "Фасад 16мм\rF/16",
-   "role": "facades",
+   "source": "ЛДСП 16мм\rLDSP/16",
+   "role": "ldsp",
    "source_ref": "L3.10",
    "assignment": "price_match",
-   "price_item_id": 307,
-   "article": "CAT-00307",
-   "name": "EVOGLOSS 16мм",
+   "price_item_id": 302,
+   "article": "CAT-00302",
+   "name": "LAMARTY однотон",
    "thickness_mm": 16.0,
    "unit": "лист",
    "spec_basis": "tier_material",
-   "design_material": "Фасад 16мм\rF/16",
-   "constructive_material": "EVOGLOSS 16мм",
+   "design_material": "ЛДСП 16мм\rLDSP/16",
+   "constructive_material": "LAMARTY однотон",
    "design_thickness_mm": 16.0,
    "price_thickness_mm": 16.0,
-   "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+   "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
    "match_source": "price_matches"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.10:edge:0",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.10:edge:1",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.10:edge:2",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
-  },
-  {
-   "kind": "edge",
-   "source": "Кромка ФАСАД\rK04x19-S/F",
-   "role": "edge",
-   "source_ref": "L3.10:edge:3",
-   "assignment": "price_match",
-   "price_item_id": 12,
-   "article": "CAT-00012",
-   "name": "EXTRAVERT 0,4*19",
-   "width_mm": 19.0,
-   "thickness_mm": 0.4,
-   "unit": "м",
-   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-   "match_source": "price_matches",
-   "spec_basis": "tier_material"
   },
   {
    "kind": "panel",
@@ -4808,98 +5420,418 @@
   },
   {
    "kind": "panel",
-   "source": "ЛДСП 16мм\rLDSP/16",
-   "role": "ldsp",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
    "source_ref": "L3.22",
    "assignment": "price_match",
-   "price_item_id": 302,
-   "article": "CAT-00302",
-   "name": "LAMARTY однотон",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
    "thickness_mm": 16.0,
    "unit": "лист",
    "spec_basis": "tier_material",
-   "design_material": "ЛДСП 16мм\rLDSP/16",
-   "constructive_material": "LAMARTY однотон",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
    "design_thickness_mm": 16.0,
    "price_thickness_mm": 16.0,
-   "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+   "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
    "match_source": "price_matches"
   },
   {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.22:edge:0",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.22:edge:1",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.22:edge:2",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.22:edge:3",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
    "kind": "panel",
-   "source": "ЛДСП 16мм\rLDSP/16",
-   "role": "ldsp",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
    "source_ref": "L3.23",
    "assignment": "price_match",
-   "price_item_id": 302,
-   "article": "CAT-00302",
-   "name": "LAMARTY однотон",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
    "thickness_mm": 16.0,
    "unit": "лист",
    "spec_basis": "tier_material",
-   "design_material": "ЛДСП 16мм\rLDSP/16",
-   "constructive_material": "LAMARTY однотон",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
    "design_thickness_mm": 16.0,
    "price_thickness_mm": 16.0,
-   "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+   "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
    "match_source": "price_matches"
   },
   {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.23:edge:0",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.23:edge:1",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.23:edge:2",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.23:edge:3",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
    "kind": "panel",
-   "source": "ЛДСП 16мм\rLDSP/16",
-   "role": "ldsp",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
    "source_ref": "L3.24",
    "assignment": "price_match",
-   "price_item_id": 302,
-   "article": "CAT-00302",
-   "name": "LAMARTY однотон",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
    "thickness_mm": 16.0,
    "unit": "лист",
    "spec_basis": "tier_material",
-   "design_material": "ЛДСП 16мм\rLDSP/16",
-   "constructive_material": "LAMARTY однотон",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
    "design_thickness_mm": 16.0,
    "price_thickness_mm": 16.0,
-   "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+   "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
    "match_source": "price_matches"
   },
   {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.24:edge:0",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.24:edge:1",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.24:edge:2",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.24:edge:3",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
    "kind": "panel",
-   "source": "ЛДСП 16мм\rLDSP/16",
-   "role": "ldsp",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
    "source_ref": "L3.25",
    "assignment": "price_match",
-   "price_item_id": 302,
-   "article": "CAT-00302",
-   "name": "LAMARTY однотон",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
    "thickness_mm": 16.0,
    "unit": "лист",
    "spec_basis": "tier_material",
-   "design_material": "ЛДСП 16мм\rLDSP/16",
-   "constructive_material": "LAMARTY однотон",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
    "design_thickness_mm": 16.0,
    "price_thickness_mm": 16.0,
-   "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+   "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
    "match_source": "price_matches"
   },
   {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.25:edge:0",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.25:edge:1",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.25:edge:2",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.25:edge:3",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
    "kind": "panel",
-   "source": "ЛДСП 16мм\rLDSP/16",
-   "role": "ldsp",
+   "source": "Фасад 16мм\rF/16",
+   "role": "facades",
    "source_ref": "L3.26",
    "assignment": "price_match",
-   "price_item_id": 302,
-   "article": "CAT-00302",
-   "name": "LAMARTY однотон",
+   "price_item_id": 307,
+   "article": "CAT-00307",
+   "name": "EVOGLOSS 16мм",
    "thickness_mm": 16.0,
    "unit": "лист",
    "spec_basis": "tier_material",
-   "design_material": "ЛДСП 16мм\rLDSP/16",
-   "constructive_material": "LAMARTY однотон",
+   "design_material": "Фасад 16мм\rF/16",
+   "constructive_material": "EVOGLOSS 16мм",
    "design_thickness_mm": 16.0,
    "price_thickness_mm": 16.0,
-   "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+   "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
    "match_source": "price_matches"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.26:edge:0",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.26:edge:1",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.26:edge:2",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
+  },
+  {
+   "kind": "edge",
+   "source": "Кромка ФАСАД\rK04x19-S/F",
+   "role": "edge",
+   "source_ref": "L3.26:edge:3",
+   "assignment": "price_match",
+   "price_item_id": 12,
+   "article": "CAT-00012",
+   "name": "EXTRAVERT 0,4*19",
+   "width_mm": 19.0,
+   "thickness_mm": 0.4,
+   "unit": "м",
+   "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+   "match_source": "price_matches",
+   "spec_basis": "tier_material"
   }
  ],
  "joint_nesting_scope": "order",
@@ -4973,8 +5905,8 @@
     "name": "drilling_exported",
     "ok": true,
     "detail": {
-     "panels_with_holes": 9,
-     "total_holes": 28,
+     "panels_with_holes": 13,
+     "total_holes": 60,
      "unassigned_holes_non_glass": 0,
      "note": "Штатный путь БАЗИС 2022.12: Panel.FindConnectedFasteners() → TFastener.Holes → ToGlobal(); Panel.Holes в этой версии отсутствует."
     }
@@ -5011,8 +5943,8 @@
     "name": "connections",
     "ok": true,
     "detail": {
-     "connected_fasteners": 28,
-     "holes": 28,
+     "connected_fasteners": 60,
+     "holes": 60,
      "unassigned_holes_non_glass": 0,
      "note": "Все отверстия получены из соединений; отверстия стекла не сверлятся."
     }
@@ -5118,7 +6050,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T09:34:14.701456+00:00",
+   "at": "2026-12-15T11:09:02.951765+00:00",
    "details": {
     "source": "ШН720х550х600-СП8-Ящики-4ящ",
     "b3d_sha256": "dff2d96933566c3ef218c01da7f9cf6a797fd120c13ae07533554230c059e495",
@@ -5131,7 +6063,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T09:34:14.701456+00:00",
+   "at": "2026-12-15T11:09:02.951765+00:00",
    "details": {
     "status": "passed",
     "checks": [
@@ -5154,8 +6086,8 @@
    }
   }
  ],
- "spec_sha256": "0c7b86eb3fbcb2f3229ee1ab15b71d6f71851e2953bd23965cd6d71eb3b0d5aa",
- "version_hash": "6a9dd1f79befb29e29c4f467e3dfb053a692bf8253b5a070edb8d176d89facf2",
+ "spec_sha256": "6d69bd9d4e9b646392876115515eaadbd5483e5c52d4134a856da74de8f0e125",
+ "version_hash": "7310b98acd52f939611a246c2dd8fea0051af59b0945b8eb58f1cf72dcdb8121",
  "alternative_materials": {
   "status": "alternative_reference_not_confirmed",
   "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",

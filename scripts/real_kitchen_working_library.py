@@ -583,7 +583,7 @@ def _record(
         "dimensions_mm": target["dimensions"],
         "measured_mm": dims,
         "b3d_file": (
-            f"b3d/{module_id}_v3.b3d"
+            f"b3d/{module_id}_v5.b3d"
             if module_id == "L3"
             else f"b3d/{module_id}_v4.b3d"
             if module_id == "U3"

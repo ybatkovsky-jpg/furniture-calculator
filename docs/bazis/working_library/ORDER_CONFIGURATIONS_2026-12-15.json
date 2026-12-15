@@ -38,7 +38,7 @@
     {
      "key": "bazis:302:16.0",
      "sheets": 4,
-     "waste_percent": 22.5
+     "waste_percent": 22.6
     },
     {
      "key": "bazis:305:4.0",
@@ -61,10 +61,10 @@
      "waste_percent": 48.0
     }
    ],
-   "snapshot_hash": "2f3a26ad204e04f77a8843135db58cc97b38290c0c58e9231a241a4d982d457b",
-   "snapshot_file": "ORDER_BASE_SNAPSHOT_2f3a26ad204e.json",
-   "visualization_file": "ORDER_BASE_VISUAL_2f3a26ad204e.svg",
-   "visualization_sha256": "4db29e1c9bdac3f1f56a89d8186a8c8cc502bcf313d36ef51bbe3e839d37e0b0"
+   "snapshot_hash": "279851593cbfb8f7479e69032b7b9fa2716d11edd4c91c2244833a9c615dcff2",
+   "snapshot_file": "ORDER_BASE_SNAPSHOT_279851593cbf.json",
+   "visualization_file": "ORDER_BASE_VISUAL_279851593cbf.svg",
+   "visualization_sha256": "fbd72cdad053c338cd16c4136ae8270ba6fb64e80ae82b7385d88bdb81be5b80"
   },
   {
    "tier": "standard",
@@ -102,7 +102,7 @@
     {
      "key": "bazis:303:16.0",
      "sheets": 4,
-     "waste_percent": 22.5
+     "waste_percent": 22.6
     },
     {
      "key": "bazis:305:4.0",
@@ -120,10 +120,10 @@
      "waste_percent": 56.9
     }
    ],
-   "snapshot_hash": "6a6da04bc693aca21bf895f0b0c45d4c178c390ee704d729aab610c78ce8d732",
-   "snapshot_file": "ORDER_STANDARD_SNAPSHOT_6a6da04bc693.json",
-   "visualization_file": "ORDER_STANDARD_VISUAL_6a6da04bc693.svg",
-   "visualization_sha256": "9bc881a1bff8fc6ee07a30b7b28b706c00b8c2b2cde1a8910d68048538b23659"
+   "snapshot_hash": "300254c40e094d16734cdea4a853963bfc2a793494a5eb39239ced63c046d032",
+   "snapshot_file": "ORDER_STANDARD_SNAPSHOT_300254c40e09.json",
+   "visualization_file": "ORDER_STANDARD_VISUAL_300254c40e09.svg",
+   "visualization_sha256": "90f7dced58f200c470f740a519b994484b326e58e838f440c95ec80be87de72c"
   },
   {
    "tier": "comfort",
@@ -161,7 +161,7 @@
     {
      "key": "bazis:1:16.0",
      "sheets": 5,
-     "waste_percent": 28.6
+     "waste_percent": 28.7
     },
     {
      "key": "bazis:305:4.0",
@@ -179,10 +179,10 @@
      "waste_percent": 56.9
     }
    ],
-   "snapshot_hash": "5af028034d3f6336c3368f7af1dba0d66bcd648c5c3320d4f18f2c81ac8e60ed",
-   "snapshot_file": "ORDER_COMFORT_SNAPSHOT_5af028034d3f.json",
-   "visualization_file": "ORDER_COMFORT_VISUAL_5af028034d3f.svg",
-   "visualization_sha256": "40390b76f866b2b6971181fec558ab7e25301fe1dfdbbdef948c7c05af0290da"
+   "snapshot_hash": "7c3aa90704d8493ea03d4e1812ade8d39c3bd3479702ef5dd94895e9c27aaad9",
+   "snapshot_file": "ORDER_COMFORT_SNAPSHOT_7c3aa90704d8.json",
+   "visualization_file": "ORDER_COMFORT_VISUAL_7c3aa90704d8.svg",
+   "visualization_sha256": "ab244997b0b1442484f072fde96ffb4cdf5d6cebc256b83ba3f51a3f4d27135f"
   }
  ],
  "alternative_configurations": [

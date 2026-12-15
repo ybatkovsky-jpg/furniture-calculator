@@ -7740,6 +7740,354 @@
         0,
         1
        ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 16.000000000000004,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        16,
+        153.00000000000006,
+        523
+       ],
+       "position_local": [
+        523,
+        53,
+        1.1546319456101628e-13
+       ],
+       "direction_global": [
+        -1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 16.000000000000004,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        16,
+        153.00000000000006,
+        491
+       ],
+       "position_local": [
+        491,
+        53,
+        1.0835776720341528e-13
+       ],
+       "direction_global": [
+        -1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 16.000000000000004,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        16,
+        153.00000000000006,
+        299
+       ],
+       "position_local": [
+        299,
+        53,
+        6.572520305780927e-14
+       ],
+       "direction_global": [
+        -1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 16.000000000000004,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        16,
+        333.00000000000006,
+        523
+       ],
+       "position_local": [
+        523,
+        233,
+        1.1546319456101628e-13
+       ],
+       "direction_global": [
+        -1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 16.000000000000004,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        16,
+        333.00000000000006,
+        491
+       ],
+       "position_local": [
+        491,
+        233,
+        1.0835776720341528e-13
+       ],
+       "direction_global": [
+        -1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 16.000000000000004,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        16,
+        333.00000000000006,
+        299
+       ],
+       "position_local": [
+        299,
+        233,
+        6.572520305780927e-14
+       ],
+       "direction_global": [
+        -1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 16.000000000000004,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        16,
+        513,
+        523
+       ],
+       "position_local": [
+        523,
+        413,
+        1.1546319456101628e-13
+       ],
+       "direction_global": [
+        -1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 16.000000000000004,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        16,
+        513,
+        491
+       ],
+       "position_local": [
+        491,
+        413,
+        1.0835776720341528e-13
+       ],
+       "direction_global": [
+        -1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 16.000000000000004,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        16,
+        513,
+        299
+       ],
+       "position_local": [
+        299,
+        413,
+        6.572520305780927e-14
+       ],
+       "direction_global": [
+        -1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 16.000000000000004,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        16,
+        693,
+        523
+       ],
+       "position_local": [
+        523,
+        593,
+        1.1546319456101628e-13
+       ],
+       "direction_global": [
+        -1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 16.000000000000004,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        16,
+        693,
+        491
+       ],
+       "position_local": [
+        491,
+        593,
+        1.0835776720341528e-13
+       ],
+       "direction_global": [
+        -1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 16.000000000000004,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        16,
+        693,
+        299
+       ],
+       "position_local": [
+        299,
+        593,
+        6.572520305780927e-14
+       ],
+       "direction_global": [
+        -1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
       }
      ],
      "cuts": [
@@ -7791,7 +8139,7 @@
       560,
       704.0000000000001
      ],
-     "connected_fasteners": 4,
+     "connected_fasteners": 16,
      "unassigned_holes": 0,
      "use_in_cnc": true,
      "has_params": true
@@ -7931,6 +8279,354 @@
         0,
         1
        ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 15.99999999999998,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        584,
+        153.00000000000006,
+        523
+       ],
+       "position_local": [
+        -523,
+        53,
+        0
+       ],
+       "direction_global": [
+        1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 15.99999999999998,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        584,
+        153.00000000000006,
+        491
+       ],
+       "position_local": [
+        -491,
+        53,
+        0
+       ],
+       "direction_global": [
+        1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 15.99999999999998,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        584,
+        153.00000000000006,
+        299
+       ],
+       "position_local": [
+        -299,
+        53,
+        0
+       ],
+       "direction_global": [
+        1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 15.99999999999998,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        584,
+        333.00000000000006,
+        523
+       ],
+       "position_local": [
+        -523,
+        233,
+        0
+       ],
+       "direction_global": [
+        1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 15.99999999999998,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        584,
+        333.00000000000006,
+        491
+       ],
+       "position_local": [
+        -491,
+        233,
+        0
+       ],
+       "direction_global": [
+        1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 15.99999999999998,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        584,
+        333.00000000000006,
+        299
+       ],
+       "position_local": [
+        -299,
+        233,
+        0
+       ],
+       "direction_global": [
+        1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 15.99999999999998,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        584,
+        513,
+        523
+       ],
+       "position_local": [
+        -523,
+        413,
+        0
+       ],
+       "direction_global": [
+        1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 15.99999999999998,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        584,
+        513,
+        491
+       ],
+       "position_local": [
+        -491,
+        413,
+        0
+       ],
+       "direction_global": [
+        1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 15.999999999999975,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        584,
+        513,
+        299
+       ],
+       "position_local": [
+        -299,
+        413,
+        0
+       ],
+       "direction_global": [
+        1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 15.99999999999998,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        584,
+        693,
+        523
+       ],
+       "position_local": [
+        -523,
+        593,
+        0
+       ],
+       "direction_global": [
+        1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 15.99999999999998,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        584,
+        693,
+        491
+       ],
+       "position_local": [
+        -491,
+        593,
+        0
+       ],
+       "direction_global": [
+        1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие боковины",
+       "tag": "0",
+       "diameter": 5,
+       "depth": 15.999999999999975,
+       "radius": 2.5,
+       "drill_mode": "1",
+       "optional": false,
+       "position_global": [
+        584,
+        693,
+        299
+       ],
+       "position_local": [
+        -299,
+        593,
+        0
+       ],
+       "direction_global": [
+        1,
+        0,
+        0
+       ],
+       "direction_local": [
+        -2.220446049250313e-16,
+        0,
+        1
+       ]
       }
      ],
      "cuts": [
@@ -7982,7 +8678,7 @@
       550,
       704.0000000000001
      ],
-     "connected_fasteners": 4,
+     "connected_fasteners": 16,
      "unassigned_holes": 0,
      "use_in_cnc": true,
      "has_params": true
@@ -8555,6 +9251,770 @@
     },
     {
      "index": 6,
+     "name": "Короб ящика Н120 — боковина",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 490,
+     "h": 120,
+     "t": 16,
+     "bounds": {
+      "min": [
+       21,
+       130.50000000000006,
+       70
+      ],
+      "max": [
+       37.00000000000011,
+       250.50000000000006,
+       560
+      ]
+     },
+     "holes": [],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      490,
+      120,
+      490,
+      120
+     ],
+     "connected_fasteners": 0,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 7,
+     "name": "Короб ящика Н120 — боковина",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 490,
+     "h": 120,
+     "t": 16,
+     "bounds": {
+      "min": [
+       563,
+       130.50000000000006,
+       70
+      ],
+      "max": [
+       579.0000000000001,
+       250.50000000000006,
+       560
+      ]
+     },
+     "holes": [],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      490,
+      120,
+      490,
+      120
+     ],
+     "connected_fasteners": 0,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 8,
+     "name": "Короб ящика Н120 — дно",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 526,
+     "h": 474,
+     "t": 16,
+     "bounds": {
+      "min": [
+       37,
+       143.49999999999994,
+       86
+      ],
+      "max": [
+       563,
+       159.50000000000006,
+       560
+      ]
+     },
+     "holes": [],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      526,
+      474,
+      526,
+      474
+     ],
+     "connected_fasteners": 0,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 9,
+     "name": "Короб ящика Н120 — back",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 526,
+     "h": 120,
+     "t": 16,
+     "bounds": {
+      "min": [
+       37,
+       130.50000000000006,
+       70
+      ],
+      "max": [
+       563,
+       250.50000000000006,
+       86
+      ]
+     },
+     "holes": [
+      {
+       "fastener": "TANDEM 500 — отверстие задней стенки",
+       "tag": "0",
+       "diameter": 6,
+       "depth": 10,
+       "radius": 3,
+       "drill_mode": "2",
+       "optional": false,
+       "position_global": [
+        44,
+        141.50000000000006,
+        70
+       ],
+       "position_local": [
+        7,
+        11,
+        0
+       ],
+       "direction_global": [
+        0,
+        0,
+        1
+       ],
+       "direction_local": [
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие задней стенки",
+       "tag": "0",
+       "diameter": 6,
+       "depth": 10,
+       "radius": 3,
+       "drill_mode": "2",
+       "optional": false,
+       "position_global": [
+        556,
+        141.50000000000006,
+        70
+       ],
+       "position_local": [
+        519,
+        11,
+        0
+       ],
+       "direction_global": [
+        0,
+        0,
+        1
+       ],
+       "direction_local": [
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      526,
+      120,
+      526,
+      120
+     ],
+     "connected_fasteners": 2,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 10,
+     "name": "Короб ящика Н120 — боковина",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 490,
+     "h": 120,
+     "t": 16,
+     "bounds": {
+      "min": [
+       21,
+       310.50000000000006,
+       70
+      ],
+      "max": [
+       37.00000000000011,
+       430.50000000000006,
+       560
+      ]
+     },
+     "holes": [],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      490,
+      120,
+      490,
+      120
+     ],
+     "connected_fasteners": 0,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 11,
+     "name": "Короб ящика Н120 — боковина",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 490,
+     "h": 120,
+     "t": 16,
+     "bounds": {
+      "min": [
+       563,
+       310.50000000000006,
+       70
+      ],
+      "max": [
+       579.0000000000001,
+       430.50000000000006,
+       560
+      ]
+     },
+     "holes": [],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      490,
+      120,
+      490,
+      120
+     ],
+     "connected_fasteners": 0,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 12,
+     "name": "Короб ящика Н120 — дно",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 526,
+     "h": 474,
+     "t": 16,
+     "bounds": {
+      "min": [
+       37,
+       323.49999999999994,
+       86
+      ],
+      "max": [
+       563,
+       339.50000000000006,
+       560
+      ]
+     },
+     "holes": [],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      526,
+      474,
+      526,
+      474
+     ],
+     "connected_fasteners": 0,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 13,
+     "name": "Короб ящика Н120 — back",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 526,
+     "h": 120,
+     "t": 16,
+     "bounds": {
+      "min": [
+       37,
+       310.50000000000006,
+       70
+      ],
+      "max": [
+       563,
+       430.50000000000006,
+       86
+      ]
+     },
+     "holes": [
+      {
+       "fastener": "TANDEM 500 — отверстие задней стенки",
+       "tag": "0",
+       "diameter": 6,
+       "depth": 10,
+       "radius": 3,
+       "drill_mode": "2",
+       "optional": false,
+       "position_global": [
+        44,
+        321.50000000000006,
+        70
+       ],
+       "position_local": [
+        7,
+        11,
+        0
+       ],
+       "direction_global": [
+        0,
+        0,
+        1
+       ],
+       "direction_local": [
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие задней стенки",
+       "tag": "0",
+       "diameter": 6,
+       "depth": 10,
+       "radius": 3,
+       "drill_mode": "2",
+       "optional": false,
+       "position_global": [
+        556,
+        321.50000000000006,
+        70
+       ],
+       "position_local": [
+        519,
+        11,
+        0
+       ],
+       "direction_global": [
+        0,
+        0,
+        1
+       ],
+       "direction_local": [
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      526,
+      120,
+      526,
+      120
+     ],
+     "connected_fasteners": 2,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 14,
+     "name": "Короб ящика Н120 — боковина",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 490,
+     "h": 120,
+     "t": 16,
+     "bounds": {
+      "min": [
+       21,
+       490.50000000000006,
+       70
+      ],
+      "max": [
+       37.00000000000011,
+       610.5,
+       560
+      ]
+     },
+     "holes": [],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      490,
+      120,
+      490,
+      120
+     ],
+     "connected_fasteners": 0,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 15,
+     "name": "Короб ящика Н120 — боковина",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 490,
+     "h": 120,
+     "t": 16,
+     "bounds": {
+      "min": [
+       563,
+       490.50000000000006,
+       70
+      ],
+      "max": [
+       579.0000000000001,
+       610.5,
+       560
+      ]
+     },
+     "holes": [],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      490,
+      120,
+      490,
+      120
+     ],
+     "connected_fasteners": 0,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 16,
+     "name": "Короб ящика Н120 — дно",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 526,
+     "h": 474,
+     "t": 16,
+     "bounds": {
+      "min": [
+       37,
+       503.49999999999994,
+       86
+      ],
+      "max": [
+       563,
+       519.5,
+       560
+      ]
+     },
+     "holes": [],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      526,
+      474,
+      526,
+      474
+     ],
+     "connected_fasteners": 0,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 17,
+     "name": "Короб ящика Н120 — back",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 526,
+     "h": 120,
+     "t": 16,
+     "bounds": {
+      "min": [
+       37,
+       490.50000000000006,
+       70
+      ],
+      "max": [
+       563,
+       610.5,
+       86
+      ]
+     },
+     "holes": [
+      {
+       "fastener": "TANDEM 500 — отверстие задней стенки",
+       "tag": "0",
+       "diameter": 6,
+       "depth": 10,
+       "radius": 3,
+       "drill_mode": "2",
+       "optional": false,
+       "position_global": [
+        44,
+        501.50000000000006,
+        70
+       ],
+       "position_local": [
+        7,
+        11,
+        0
+       ],
+       "direction_global": [
+        0,
+        0,
+        1
+       ],
+       "direction_local": [
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие задней стенки",
+       "tag": "0",
+       "diameter": 6,
+       "depth": 10,
+       "radius": 3,
+       "drill_mode": "2",
+       "optional": false,
+       "position_global": [
+        556,
+        501.50000000000006,
+        70
+       ],
+       "position_local": [
+        519,
+        11,
+        0
+       ],
+       "direction_global": [
+        0,
+        0,
+        1
+       ],
+       "direction_local": [
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      526,
+      120,
+      526,
+      120
+     ],
+     "connected_fasteners": 2,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 18,
+     "name": "Короб ящика Н120 — боковина",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 490,
+     "h": 120,
+     "t": 16,
+     "bounds": {
+      "min": [
+       21,
+       670.5,
+       70
+      ],
+      "max": [
+       37.00000000000011,
+       790.5,
+       560
+      ]
+     },
+     "holes": [],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      490,
+      120,
+      490,
+      120
+     ],
+     "connected_fasteners": 0,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 19,
+     "name": "Короб ящика Н120 — боковина",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 490,
+     "h": 120,
+     "t": 16,
+     "bounds": {
+      "min": [
+       563,
+       670.5,
+       70
+      ],
+      "max": [
+       579.0000000000001,
+       790.5,
+       560
+      ]
+     },
+     "holes": [],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      490,
+      120,
+      490,
+      120
+     ],
+     "connected_fasteners": 0,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 20,
+     "name": "Короб ящика Н120 — дно",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 526,
+     "h": 474,
+     "t": 16,
+     "bounds": {
+      "min": [
+       37,
+       683.4999999999999,
+       86
+      ],
+      "max": [
+       563,
+       699.5,
+       560
+      ]
+     },
+     "holes": [],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      526,
+      474,
+      526,
+      474
+     ],
+     "connected_fasteners": 0,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 21,
+     "name": "Короб ящика Н120 — back",
+     "material": "ЛДСП 16мм\rLDSP/16",
+     "w": 526,
+     "h": 120,
+     "t": 16,
+     "bounds": {
+      "min": [
+       37,
+       670.5,
+       70
+      ],
+      "max": [
+       563,
+       790.5,
+       86
+      ]
+     },
+     "holes": [
+      {
+       "fastener": "TANDEM 500 — отверстие задней стенки",
+       "tag": "0",
+       "diameter": 6,
+       "depth": 10,
+       "radius": 3,
+       "drill_mode": "2",
+       "optional": false,
+       "position_global": [
+        44,
+        681.5,
+        70
+       ],
+       "position_local": [
+        7,
+        11,
+        0
+       ],
+       "direction_global": [
+        0,
+        0,
+        1
+       ],
+       "direction_local": [
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "fastener": "TANDEM 500 — отверстие задней стенки",
+       "tag": "0",
+       "diameter": 6,
+       "depth": 10,
+       "radius": 3,
+       "drill_mode": "2",
+       "optional": false,
+       "position_global": [
+        556,
+        681.5,
+        70
+       ],
+       "position_local": [
+        519,
+        11,
+        0
+       ],
+       "direction_global": [
+        0,
+        0,
+        1
+       ],
+       "direction_local": [
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "cuts": [],
+     "butts": [],
+     "contour": [
+      526,
+      120,
+      526,
+      120
+     ],
+     "connected_fasteners": 2,
+     "unassigned_holes": 0,
+     "use_in_cnc": true,
+     "has_params": true
+    },
+    {
+     "index": 22,
      "name": "ШН Фасад ящика",
      "material": "Фасад 16мм\rF/16",
      "w": 597,
@@ -8687,7 +10147,7 @@
      "has_params": true
     },
     {
-     "index": 7,
+     "index": 23,
      "name": "ШН Фасад ящика",
      "material": "Фасад 16мм\rF/16",
      "w": 597,
@@ -8820,7 +10280,7 @@
      "has_params": true
     },
     {
-     "index": 8,
+     "index": 24,
      "name": "ШН Фасад ящика",
      "material": "Фасад 16мм\rF/16",
      "w": 597,
@@ -8953,7 +10413,7 @@
      "has_params": true
     },
     {
-     "index": 9,
+     "index": 25,
      "name": "ШН Фасад ящика",
      "material": "Фасад 16мм\rF/16",
      "w": 597,
@@ -9086,7 +10546,7 @@
      "has_params": true
     },
     {
-     "index": 10,
+     "index": 26,
      "name": "ШН Цоколь",
      "material": "Фасад 16мм\rF/16",
      "w": 599.9999999999999,
@@ -9153,534 +10613,6 @@
       100.00000000000007,
       599.9999999999998,
       100.00000000000001
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 11,
-     "name": "Короб ящика Н120 — боковина",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 500.0000000000001,
-     "h": 120.00000000000011,
-     "t": 16,
-     "bounds": {
-      "min": [
-       20.999999999999986,
-       666.000000000095,
-       60.00000000000003
-      ],
-      "max": [
-       37.0000000000001,
-       786.0000000000952,
-       560.0000000000001
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      500.0000000000001,
-      120.00000000000011,
-      500.0000000000001,
-      120.00000000000011
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 12,
-     "name": "Короб ящика Н120 — боковина",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 500.0000000000001,
-     "h": 120.00000000000011,
-     "t": 16,
-     "bounds": {
-      "min": [
-       563,
-       666.000000000095,
-       60.00000000000003
-      ],
-      "max": [
-       579.0000000000001,
-       786.0000000000952,
-       560.0000000000001
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      500.0000000000001,
-      120.00000000000011,
-      500.0000000000001,
-      120.00000000000011
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 13,
-     "name": "Короб ящика Н120 — дно",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 526,
-     "h": 484.0000000000001,
-     "t": 16,
-     "bounds": {
-      "min": [
-       36.999999999999986,
-       666.0000000000949,
-       76.00000000000003
-      ],
-      "max": [
-       563,
-       682.000000000095,
-       560.0000000000001
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      526,
-      484.0000000000001,
-      526,
-      484.0000000000001
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 14,
-     "name": "Короб ящика Н120 — back",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 526,
-     "h": 120.00000000000011,
-     "t": 16,
-     "bounds": {
-      "min": [
-       36.999999999999986,
-       666.000000000095,
-       60.00000000000003
-      ],
-      "max": [
-       563,
-       786.0000000000952,
-       76.00000000000003
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      526,
-      120.00000000000011,
-      526,
-      120.00000000000011
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 15,
-     "name": "Короб ящика Н120 — боковина",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 500.0000000000001,
-     "h": 120.00000000000011,
-     "t": 16,
-     "bounds": {
-      "min": [
-       20.999999999999986,
-       486.00000000009516,
-       60.00000000000003
-      ],
-      "max": [
-       37.0000000000001,
-       606.0000000000953,
-       560.0000000000001
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      500.0000000000001,
-      120.00000000000011,
-      500.0000000000001,
-      120.00000000000011
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 16,
-     "name": "Короб ящика Н120 — боковина",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 500.0000000000001,
-     "h": 120.00000000000011,
-     "t": 16,
-     "bounds": {
-      "min": [
-       563,
-       486.00000000009516,
-       60.00000000000003
-      ],
-      "max": [
-       579.0000000000001,
-       606.0000000000953,
-       560.0000000000001
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      500.0000000000001,
-      120.00000000000011,
-      500.0000000000001,
-      120.00000000000011
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 17,
-     "name": "Короб ящика Н120 — дно",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 526,
-     "h": 484.0000000000001,
-     "t": 16,
-     "bounds": {
-      "min": [
-       36.999999999999986,
-       486.00000000009504,
-       76.00000000000003
-      ],
-      "max": [
-       563,
-       502.00000000009516,
-       560.0000000000001
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      526,
-      484.0000000000001,
-      526,
-      484.0000000000001
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 18,
-     "name": "Короб ящика Н120 — back",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 526,
-     "h": 120.00000000000011,
-     "t": 16,
-     "bounds": {
-      "min": [
-       36.999999999999986,
-       486.00000000009516,
-       60.00000000000003
-      ],
-      "max": [
-       563,
-       606.0000000000953,
-       76.00000000000003
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      526,
-      120.00000000000011,
-      526,
-      120.00000000000011
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 19,
-     "name": "Короб ящика Н120 — боковина",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 500.0000000000001,
-     "h": 120.00000000000011,
-     "t": 16,
-     "bounds": {
-      "min": [
-       20.999999999999986,
-       306.00000000009516,
-       60.00000000000003
-      ],
-      "max": [
-       37.0000000000001,
-       426.00000000009527,
-       560.0000000000001
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      500.0000000000001,
-      120.00000000000011,
-      500.0000000000001,
-      120.00000000000011
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 20,
-     "name": "Короб ящика Н120 — боковина",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 500.0000000000001,
-     "h": 120.00000000000011,
-     "t": 16,
-     "bounds": {
-      "min": [
-       563,
-       306.00000000009516,
-       60.00000000000003
-      ],
-      "max": [
-       579.0000000000001,
-       426.00000000009527,
-       560.0000000000001
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      500.0000000000001,
-      120.00000000000011,
-      500.0000000000001,
-      120.00000000000011
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 21,
-     "name": "Короб ящика Н120 — дно",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 526,
-     "h": 484.0000000000001,
-     "t": 16,
-     "bounds": {
-      "min": [
-       36.999999999999986,
-       306.00000000009504,
-       76.00000000000003
-      ],
-      "max": [
-       563,
-       322.00000000009516,
-       560.0000000000001
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      526,
-      484.0000000000001,
-      526,
-      484.0000000000001
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 22,
-     "name": "Короб ящика Н120 — back",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 526,
-     "h": 120.00000000000011,
-     "t": 16,
-     "bounds": {
-      "min": [
-       36.999999999999986,
-       306.00000000009516,
-       60.00000000000003
-      ],
-      "max": [
-       563,
-       426.00000000009527,
-       76.00000000000003
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      526,
-      120.00000000000011,
-      526,
-      120.00000000000011
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 23,
-     "name": "Короб ящика Н120 — боковина",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 500.0000000000001,
-     "h": 120.00000000000011,
-     "t": 16,
-     "bounds": {
-      "min": [
-       20.999999999999986,
-       126.00000000009513,
-       60.00000000000003
-      ],
-      "max": [
-       37.0000000000001,
-       246.00000000009524,
-       560.0000000000001
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      500.0000000000001,
-      120.00000000000011,
-      500.0000000000001,
-      120.00000000000011
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 24,
-     "name": "Короб ящика Н120 — боковина",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 500.0000000000001,
-     "h": 120.00000000000011,
-     "t": 16,
-     "bounds": {
-      "min": [
-       563,
-       126.00000000009513,
-       60.00000000000003
-      ],
-      "max": [
-       579.0000000000001,
-       246.00000000009524,
-       560.0000000000001
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      500.0000000000001,
-      120.00000000000011,
-      500.0000000000001,
-      120.00000000000011
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 25,
-     "name": "Короб ящика Н120 — дно",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 526,
-     "h": 484.0000000000001,
-     "t": 16,
-     "bounds": {
-      "min": [
-       36.999999999999986,
-       126.00000000009501,
-       76.00000000000003
-      ],
-      "max": [
-       563,
-       142.00000000009513,
-       560.0000000000001
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      526,
-      484.0000000000001,
-      526,
-      484.0000000000001
-     ],
-     "connected_fasteners": 0,
-     "unassigned_holes": 0,
-     "use_in_cnc": true,
-     "has_params": true
-    },
-    {
-     "index": 26,
-     "name": "Короб ящика Н120 — back",
-     "material": "ЛДСП 16мм\rLDSP/16",
-     "w": 526,
-     "h": 120.00000000000011,
-     "t": 16,
-     "bounds": {
-      "min": [
-       36.999999999999986,
-       126.00000000009513,
-       60.00000000000003
-      ],
-      "max": [
-       563,
-       246.00000000009524,
-       76.00000000000003
-      ]
-     },
-     "holes": [],
-     "cuts": [],
-     "butts": [],
-     "contour": [
-      526,
-      120.00000000000011,
-      526,
-      120.00000000000011
      ],
      "connected_fasteners": 0,
      "unassigned_holes": 0,
@@ -10691,6 +11623,486 @@
        600,
        99.99999999999987,
        0
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       -3.552713678800501e-15,
+       150.50000000000006,
+       520.5
+      ],
+      "max": [
+       16,
+       155.50000000000006,
+       525.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       584,
+       150.50000000000006,
+       520.5
+      ],
+      "max": [
+       600,
+       155.50000000000006,
+       525.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       -3.552713678800501e-15,
+       150.50000000000006,
+       488.5
+      ],
+      "max": [
+       16,
+       155.50000000000006,
+       493.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       584,
+       150.50000000000006,
+       488.5
+      ],
+      "max": [
+       600,
+       155.50000000000006,
+       493.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       -3.552713678800501e-15,
+       150.50000000000006,
+       296.5
+      ],
+      "max": [
+       16,
+       155.50000000000006,
+       301.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       584,
+       150.50000000000006,
+       296.5
+      ],
+      "max": [
+       599.9999999999999,
+       155.50000000000006,
+       301.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие задней стенки",
+     "bounds": {
+      "min": [
+       41,
+       138.50000000000006,
+       70
+      ],
+      "max": [
+       47,
+       144.50000000000006,
+       80
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие задней стенки",
+     "bounds": {
+      "min": [
+       553,
+       138.50000000000006,
+       70
+      ],
+      "max": [
+       559,
+       144.50000000000006,
+       80
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       -3.552713678800501e-15,
+       330.50000000000006,
+       520.5
+      ],
+      "max": [
+       16,
+       335.50000000000006,
+       525.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       584,
+       330.50000000000006,
+       520.5
+      ],
+      "max": [
+       600,
+       335.50000000000006,
+       525.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       -3.552713678800501e-15,
+       330.50000000000006,
+       488.5
+      ],
+      "max": [
+       16,
+       335.50000000000006,
+       493.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       584,
+       330.50000000000006,
+       488.5
+      ],
+      "max": [
+       600,
+       335.50000000000006,
+       493.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       -3.552713678800501e-15,
+       330.50000000000006,
+       296.5
+      ],
+      "max": [
+       16,
+       335.50000000000006,
+       301.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       584,
+       330.50000000000006,
+       296.5
+      ],
+      "max": [
+       599.9999999999999,
+       335.50000000000006,
+       301.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие задней стенки",
+     "bounds": {
+      "min": [
+       41,
+       318.50000000000006,
+       70
+      ],
+      "max": [
+       47,
+       324.50000000000006,
+       80
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие задней стенки",
+     "bounds": {
+      "min": [
+       553,
+       318.50000000000006,
+       70
+      ],
+      "max": [
+       559,
+       324.50000000000006,
+       80
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       -3.552713678800501e-15,
+       510.5,
+       520.5
+      ],
+      "max": [
+       16,
+       515.5,
+       525.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       584,
+       510.5,
+       520.5
+      ],
+      "max": [
+       600,
+       515.5,
+       525.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       -3.552713678800501e-15,
+       510.5,
+       488.5
+      ],
+      "max": [
+       16,
+       515.5,
+       493.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       584,
+       510.5,
+       488.5
+      ],
+      "max": [
+       600,
+       515.5,
+       493.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       -3.552713678800501e-15,
+       510.5,
+       296.5
+      ],
+      "max": [
+       16,
+       515.5,
+       301.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       584,
+       510.5,
+       296.5
+      ],
+      "max": [
+       599.9999999999999,
+       515.5,
+       301.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие задней стенки",
+     "bounds": {
+      "min": [
+       41,
+       498.50000000000006,
+       70
+      ],
+      "max": [
+       47,
+       504.50000000000006,
+       80
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие задней стенки",
+     "bounds": {
+      "min": [
+       553,
+       498.50000000000006,
+       70
+      ],
+      "max": [
+       559,
+       504.50000000000006,
+       80
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       -3.552713678800501e-15,
+       690.5,
+       520.5
+      ],
+      "max": [
+       16,
+       695.5,
+       525.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       584,
+       690.5,
+       520.5
+      ],
+      "max": [
+       600,
+       695.5,
+       525.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       -3.552713678800501e-15,
+       690.5,
+       488.5
+      ],
+      "max": [
+       16,
+       695.5,
+       493.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       584,
+       690.5,
+       488.5
+      ],
+      "max": [
+       600,
+       695.5,
+       493.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       -3.552713678800501e-15,
+       690.5,
+       296.5
+      ],
+      "max": [
+       16,
+       695.5,
+       301.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие боковины",
+     "bounds": {
+      "min": [
+       584,
+       690.5,
+       296.5
+      ],
+      "max": [
+       599.9999999999999,
+       695.5,
+       301.5
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие задней стенки",
+     "bounds": {
+      "min": [
+       41,
+       678.5,
+       70
+      ],
+      "max": [
+       47,
+       684.5,
+       80
+      ]
+     }
+    },
+    {
+     "name": "TANDEM 500 — отверстие задней стенки",
+     "bounds": {
+      "min": [
+       553,
+       678.5,
+       70
+      ],
+      "max": [
+       559,
+       684.5,
+       80
       ]
      }
     },
@@ -12045,8 +13457,8 @@
      }
     }
    ],
-   "fasteners_total": 28,
-   "holes_total": 28,
+   "fasteners_total": 60,
+   "holes_total": 60,
    "holes_unassigned": 0,
    "cuts_total": 3
   },

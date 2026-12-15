@@ -22,7 +22,7 @@ MODULE_IDS = ("L1", "L2", "L3", "L4", "U1", "U2", "U3", "T1")
 def main() -> int:
     inputs = {
         module_id: str((B3D_DIR / (
-            f"{module_id}_v3.b3d" if module_id == "L3" else f"{module_id}_v4.b3d" if module_id == "U3" else f"{module_id}_v1.b3d"
+            f"{module_id}_v5.b3d" if module_id == "L3" else f"{module_id}_v4.b3d" if module_id == "U3" else f"{module_id}_v1.b3d"
         )).resolve())
         for module_id in MODULE_IDS
     }

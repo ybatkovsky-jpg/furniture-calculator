@@ -96,6 +96,54 @@
    "snapshot_file": "ORDER_COMFORT_SNAPSHOT_5af028034d3f.json",
    "visualization_file": "ORDER_COMFORT_VISUAL_5af028034d3f.svg",
    "visualization_sha256": "40390b76f866b2b6971181fec558ab7e25301fe1dfdbbdef948c7c05af0290da"
+  },
+  {
+   "tier": "base",
+   "name": "Стандарт",
+   "snapshot_hash": "7663668e059fd03e642f14393e0ca12986c7ca53b9ada364e38c262fc35598c3",
+   "snapshot_file": "ORDER_BASE_SNAPSHOT_7663668e059f.json",
+   "visualization_file": "ORDER_BASE_VISUAL_7663668e059f.svg",
+   "visualization_sha256": "fbd72cdad053c338cd16c4136ae8270ba6fb64e80ae82b7385d88bdb81be5b80"
+  },
+  {
+   "tier": "standard",
+   "name": "Премиум",
+   "snapshot_hash": "e7c23ff2c5da87e578dc8d72c5776804befec9e61c6977c3ae5cb64367933fed",
+   "snapshot_file": "ORDER_STANDARD_SNAPSHOT_e7c23ff2c5da.json",
+   "visualization_file": "ORDER_STANDARD_VISUAL_e7c23ff2c5da.svg",
+   "visualization_sha256": "90f7dced58f200c470f740a519b994484b326e58e838f440c95ec80be87de72c"
+  },
+  {
+   "tier": "comfort",
+   "name": "VIP",
+   "snapshot_hash": "b7668d7fc316e741ba40e6c3865ce4579e9702f7815d65116129166638ddd877",
+   "snapshot_file": "ORDER_COMFORT_SNAPSHOT_b7668d7fc316.json",
+   "visualization_file": "ORDER_COMFORT_VISUAL_b7668d7fc316.svg",
+   "visualization_sha256": "ab244997b0b1442484f072fde96ffb4cdf5d6cebc256b83ba3f51a3f4d27135f"
+  },
+  {
+   "tier": "base",
+   "name": "Стандарт",
+   "snapshot_hash": "279851593cbfb8f7479e69032b7b9fa2716d11edd4c91c2244833a9c615dcff2",
+   "snapshot_file": "ORDER_BASE_SNAPSHOT_279851593cbf.json",
+   "visualization_file": "ORDER_BASE_VISUAL_279851593cbf.svg",
+   "visualization_sha256": "fbd72cdad053c338cd16c4136ae8270ba6fb64e80ae82b7385d88bdb81be5b80"
+  },
+  {
+   "tier": "standard",
+   "name": "Премиум",
+   "snapshot_hash": "300254c40e094d16734cdea4a853963bfc2a793494a5eb39239ced63c046d032",
+   "snapshot_file": "ORDER_STANDARD_SNAPSHOT_300254c40e09.json",
+   "visualization_file": "ORDER_STANDARD_VISUAL_300254c40e09.svg",
+   "visualization_sha256": "90f7dced58f200c470f740a519b994484b326e58e838f440c95ec80be87de72c"
+  },
+  {
+   "tier": "comfort",
+   "name": "VIP",
+   "snapshot_hash": "7c3aa90704d8493ea03d4e1812ade8d39c3bd3479702ef5dd94895e9c27aaad9",
+   "snapshot_file": "ORDER_COMFORT_SNAPSHOT_7c3aa90704d8.json",
+   "visualization_file": "ORDER_COMFORT_VISUAL_7c3aa90704d8.svg",
+   "visualization_sha256": "ab244997b0b1442484f072fde96ffb4cdf5d6cebc256b83ba3f51a3f4d27135f"
   }
  ]
 }

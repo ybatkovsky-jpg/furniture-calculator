@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "published_version": 2,
+ "published_version": 3,
  "alternative_materials": [
   {
    "source_name": "Фиксатор задней стенки\rFZS",
@@ -105,12 +105,12 @@
    "conversion": "4 уголка = 1 комплект"
   }
  ],
- "updated_at": "2026-12-15T08:54:23.967676+00:00",
+ "updated_at": "2026-12-15T09:19:10.459995+00:00",
  "constructions": [
   {
    "id": "REAL-KITCHEN-02:L1",
    "real_module_id": "L1",
-   "version": 2,
+   "version": 3,
    "title": "L1 — нижняя база 700×820×560, 2 двери, 1 полка",
    "functional_type": "lower_base",
    "dimensions_mm": {
@@ -1573,6 +1573,7 @@
     "features": {
      "doors": 2,
      "drawers": 0,
+     "drawer_box_panels": 0,
      "shelves": 1,
      "glass_shelves": 0,
      "glass_panels": 0,
@@ -1583,7 +1584,7 @@
     }
    },
    "procurement": {
-    "price_version": "f3d30f545956c3d6f4403cf24c574ed71b05eb3a3116c705e5cfdcf1c19a0e63",
+    "price_version": "90e40eab3ced07deedbafefff930f7cfcfe9de0a5d31001e50926509cb2c10cc",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -2741,7 +2742,7 @@
     "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
    },
    "purchase_spec": {
-    "price_version": "f3d30f545956c3d6f4403cf24c574ed71b05eb3a3116c705e5cfdcf1c19a0e63",
+    "price_version": "90e40eab3ced07deedbafefff930f7cfcfe9de0a5d31001e50926509cb2c10cc",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -4667,6 +4668,7 @@
        "actual": {
         "doors": 2,
         "drawers": 0,
+        "drawer_box_panels": 0,
         "shelves": 1,
         "glass_shelves": 0,
         "glass_panels": 0,
@@ -4872,7 +4874,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "source": "ШН720х550х700-СП8-2Д-1П",
       "b3d_sha256": "ce939de9606b2d8524aad129e65d476a68d6f9b2c1b81e0f919d6cf2e0fbecf4",
@@ -4885,7 +4887,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -4910,8 +4912,8 @@
      }
     }
    ],
-   "spec_sha256": "9e1bc0cf408f3b921b4ca83ea1b7327face1ef5f8c760ebd9f752ed92a91a1a1",
-   "version_hash": "d91743a5a0f9662b7a11a937f0bba2b46da29f123c22c3c2495c956f26be3e83",
+   "spec_sha256": "5a50b20e0fb851a7e5b5dcc3f076e8f5b786235b653ff5a5de8dd8ab80c6b81e",
+   "version_hash": "9530878e0dc53339cfa8c0f56716faa3beae41e3dc99f6755a413e806987e540",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -5156,7 +5158,7 @@
   {
    "id": "REAL-KITCHEN-02:L2",
    "real_module_id": "L2",
-   "version": 2,
+   "version": 3,
    "title": "L2 — база под духовку 800×820×560, без дверей",
    "functional_type": "lower_oven",
    "dimensions_mm": {
@@ -6251,6 +6253,7 @@
     "features": {
      "doors": 0,
      "drawers": 0,
+     "drawer_box_panels": 0,
      "shelves": 1,
      "glass_shelves": 0,
      "glass_panels": 0,
@@ -6261,7 +6264,7 @@
     }
    },
    "procurement": {
-    "price_version": "e5ad2e22b852b9862bbb82a666d901c78897e1c9703ae0ce2dae519137ca9d19",
+    "price_version": "e9aaa3f623efa548a5bea59207df66a5f29cfc126f91139cb396dd5101c9fd88",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -7116,7 +7119,7 @@
     "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
    },
    "purchase_spec": {
-    "price_version": "e5ad2e22b852b9862bbb82a666d901c78897e1c9703ae0ce2dae519137ca9d19",
+    "price_version": "e9aaa3f623efa548a5bea59207df66a5f29cfc126f91139cb396dd5101c9fd88",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -8570,6 +8573,7 @@
        "actual": {
         "doors": 0,
         "drawers": 0,
+        "drawer_box_panels": 0,
         "shelves": 1,
         "glass_shelves": 0,
         "glass_panels": 0,
@@ -8743,7 +8747,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "source": "ШН720х550х800-СП8-2Д-1П",
       "b3d_sha256": "2519ce3635aa6de9526492194193be0ce31290b5612a1139d2f06e192d214243",
@@ -8756,7 +8760,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -8779,8 +8783,8 @@
      }
     }
    ],
-   "spec_sha256": "c0cfc03144046b59b767702d2de91326b26de233c063f441cb60a666855ccb14",
-   "version_hash": "6d9f5d4b230706336e41d4a3c0460822569c71e7b7af78bbfb3b3bf9b5259e8e",
+   "spec_sha256": "c5ad92f039f8c1d547bdacd8545480d2b0f6f6a74f2c7d407ab5df47b7cde850",
+   "version_hash": "14576cdb18fc2e9c7adeec03fabb0c34e51c0f2ac0922f996a6afc10f81172d2",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -9025,7 +9029,7 @@
   {
    "id": "REAL-KITCHEN-02:L3",
    "real_module_id": "L3",
-   "version": 2,
+   "version": 3,
    "title": "L3 — база с 4 ящиками 600×820×560",
    "functional_type": "lower_drawers",
    "dimensions_mm": {
@@ -9050,15 +9054,15 @@
      ]
     }
    },
-   "b3d_file": "b3d/L3_v2.b3d",
+   "b3d_file": "b3d/L3_v3.b3d",
    "b3d_sha256": "dff2d96933566c3ef218c01da7f9cf6a797fd120c13ae07533554230c059e495",
    "source_construction": {
     "name": "ШН720х550х600-СП8-Ящики-4ящ",
-    "operation": "снята столешница; корпус удлинён с 550 до 560 мм переносом передней части и фасадов; библиотечные 4 ящика сохранены без растягивания коробов"
+    "operation": "снята столешница; корпус удлинён с 550 до 560 мм; 8 упрощённых объектов KB/120 заменены на 16 панелей четырёх коробов (2 боковины + дно + задняя на ящик); добавлена покупная система Tandem 500 на четыре ящика"
    },
    "source_deviations": [
-    "Глубина корпуса исправлена до 560 мм: боковины и дно удлинены, передние планки, цоколь и группа «Мультисекция 4х180» перенесены на 10 мм. Заводские короба KB/120 не растягивались.",
-    "Библиотечные короба KB/120 — factory-аналог; в PRO100 первично 4 короба Tandem 526 мм. Количество 4 подтверждено; совместимость коммерческой системы с коробами KB/120 остаётся отдельным технологическим согласованием."
+    "Глубина корпуса исправлена до 560 мм: боковины и дно удлинены, передние планки, цоколь и группа «Мультисекция 4х180» перенесены на 10 мм. Панели коробов сохраняют габариты библиотечных коробов H120 (высота 120, глубина 500).",
+    "В PRO100 первично 4 короба Tandem 526 мм с высотой боковины 230 мм; четыре таких короба не помещаются в один корпус 720. Принята панельная конструкция четырёх коробов H120 и коммерческие направляющие Tandem 500. Монтаж/фрезеровка направляющих в B3D не смоделированы и требуют технолога."
    ],
    "elements": {
     "panels": [
@@ -9696,22 +9700,6 @@
       "holes": []
      },
      {
-      "name": "Короб ящика Н120",
-      "material": "Короб ящика Н120\rKB/120",
-      "width_mm": 558,
-      "height_mm": 500,
-      "thickness_mm": 120,
-      "holes": []
-     },
-     {
-      "name": "Короб ящика Н120",
-      "material": "Короб ящика Н120\rKB/120",
-      "width_mm": 526,
-      "height_mm": 467.99999999999994,
-      "thickness_mm": 104,
-      "holes": []
-     },
-     {
       "name": "ШН Фасад ящика",
       "material": "Фасад 16мм\rF/16",
       "width_mm": 597,
@@ -9777,22 +9765,6 @@
         ]
        }
       ]
-     },
-     {
-      "name": "Короб ящика Н120",
-      "material": "Короб ящика Н120\rKB/120",
-      "width_mm": 558,
-      "height_mm": 500,
-      "thickness_mm": 120,
-      "holes": []
-     },
-     {
-      "name": "Короб ящика Н120",
-      "material": "Короб ящика Н120\rKB/120",
-      "width_mm": 526,
-      "height_mm": 467.99999999999994,
-      "thickness_mm": 104,
-      "holes": []
      },
      {
       "name": "ШН Фасад ящика",
@@ -9862,22 +9834,6 @@
       ]
      },
      {
-      "name": "Короб ящика Н120",
-      "material": "Короб ящика Н120\rKB/120",
-      "width_mm": 558,
-      "height_mm": 500,
-      "thickness_mm": 120,
-      "holes": []
-     },
-     {
-      "name": "Короб ящика Н120",
-      "material": "Короб ящика Н120\rKB/120",
-      "width_mm": 526,
-      "height_mm": 467.99999999999994,
-      "thickness_mm": 104,
-      "holes": []
-     },
-     {
       "name": "ШН Фасад ящика",
       "material": "Фасад 16мм\rF/16",
       "width_mm": 597,
@@ -9943,22 +9899,6 @@
         ]
        }
       ]
-     },
-     {
-      "name": "Короб ящика Н120",
-      "material": "Короб ящика Н120\rKB/120",
-      "width_mm": 558,
-      "height_mm": 500,
-      "thickness_mm": 120,
-      "holes": []
-     },
-     {
-      "name": "Короб ящика Н120",
-      "material": "Короб ящика Н120\rKB/120",
-      "width_mm": 526,
-      "height_mm": 467.99999999999994,
-      "thickness_mm": 104,
-      "holes": []
      },
      {
       "name": "ШН Фасад ящика",
@@ -10034,11 +9974,140 @@
       "height_mm": 100.00000000000007,
       "thickness_mm": 16,
       "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — боковина",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 500.0000000000001,
+      "height_mm": 120.00000000000011,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — боковина",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 500.0000000000001,
+      "height_mm": 120.00000000000011,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — дно",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 526,
+      "height_mm": 484.0000000000001,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — back",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 526,
+      "height_mm": 120.00000000000011,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — боковина",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 500.0000000000001,
+      "height_mm": 120.00000000000011,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — боковина",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 500.0000000000001,
+      "height_mm": 120.00000000000011,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — дно",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 526,
+      "height_mm": 484.0000000000001,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — back",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 526,
+      "height_mm": 120.00000000000011,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — боковина",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 500.0000000000001,
+      "height_mm": 120.00000000000011,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — боковина",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 500.0000000000001,
+      "height_mm": 120.00000000000011,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — дно",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 526,
+      "height_mm": 484.0000000000001,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — back",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 526,
+      "height_mm": 120.00000000000011,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — боковина",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 500.0000000000001,
+      "height_mm": 120.00000000000011,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — боковина",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 500.0000000000001,
+      "height_mm": 120.00000000000011,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — дно",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 526,
+      "height_mm": 484.0000000000001,
+      "thickness_mm": 16,
+      "holes": []
+     },
+     {
+      "name": "Короб ящика Н120 — back",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 526,
+      "height_mm": 120.00000000000011,
+      "thickness_mm": 16,
+      "holes": []
      }
     ],
     "features": {
      "doors": 0,
      "drawers": 4,
+     "drawer_box_panels": 16,
      "shelves": 0,
      "glass_shelves": 0,
      "glass_panels": 0,
@@ -10049,7 +10118,7 @@
     }
    },
    "procurement": {
-    "price_version": "e5ad2e22b852b9862bbb82a666d901c78897e1c9703ae0ce2dae519137ca9d19",
+    "price_version": "e9aaa3f623efa548a5bea59207df66a5f29cfc126f91139cb396dd5101c9fd88",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -10314,6 +10383,214 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
+       "L3.6:edge:0"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.597",
+      "unit_price_rub": "18.0",
+      "amount_rub": "10.75",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.6:edge:1"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.17699999999999997",
+      "unit_price_rub": "18.0",
+      "amount_rub": "3.19",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.6:edge:2"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.597",
+      "unit_price_rub": "18.0",
+      "amount_rub": "10.75",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.6:edge:3"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.177",
+      "unit_price_rub": "18.0",
+      "amount_rub": "3.19",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.7:edge:0"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.597",
+      "unit_price_rub": "18.0",
+      "amount_rub": "10.75",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.7:edge:1"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.17699999999999997",
+      "unit_price_rub": "18.0",
+      "amount_rub": "3.19",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.7:edge:2"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.597",
+      "unit_price_rub": "18.0",
+      "amount_rub": "10.75",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.7:edge:3"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.177",
+      "unit_price_rub": "18.0",
+      "amount_rub": "3.19",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
        "L3.8:edge:0"
       ],
       "price_item_id": 12,
@@ -10418,7 +10695,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.11:edge:0"
+       "L3.9:edge:0"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -10444,7 +10721,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.11:edge:1"
+       "L3.9:edge:1"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -10470,7 +10747,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.11:edge:2"
+       "L3.9:edge:2"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -10496,7 +10773,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.11:edge:3"
+       "L3.9:edge:3"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -10522,215 +10799,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.14:edge:0"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.597",
-      "unit_price_rub": "18.0",
-      "amount_rub": "10.75",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.14:edge:1"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.17699999999999997",
-      "unit_price_rub": "18.0",
-      "amount_rub": "3.19",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.14:edge:2"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.597",
-      "unit_price_rub": "18.0",
-      "amount_rub": "10.75",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.14:edge:3"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.177",
-      "unit_price_rub": "18.0",
-      "amount_rub": "3.19",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.17:edge:0"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.597",
-      "unit_price_rub": "18.0",
-      "amount_rub": "10.75",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.17:edge:1"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.17699999999999997",
-      "unit_price_rub": "18.0",
-      "amount_rub": "3.19",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.17:edge:2"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.597",
-      "unit_price_rub": "18.0",
-      "amount_rub": "10.75",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.17:edge:3"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.177",
-      "unit_price_rub": "18.0",
-      "amount_rub": "3.19",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.18:edge:0"
+       "L3.10:edge:0"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -10756,7 +10825,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.18:edge:1"
+       "L3.10:edge:1"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -10782,7 +10851,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.18:edge:2"
+       "L3.10:edge:2"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -10808,7 +10877,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.18:edge:3"
+       "L3.10:edge:3"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -10932,13 +11001,54 @@
       "cost_class": "confirmed"
      },
      {
+      "source": "Направляющие скрытого монтажа Tandem доводчик 500",
+      "source_refs": [],
+      "price_item_id": 429,
+      "sku": "",
+      "internal_id": "CAT-00429",
+      "manufacturer_sku": "",
+      "supplier_sku": "",
+      "article": "CAT-00429",
+      "price_name": "Направлющие скрытого монтажа Tandem доводчик 500",
+      "price_category": "Направляющие",
+      "brand": "BLUM",
+      "confirmation_status": "legacy",
+      "role": null,
+      "unit": "шт",
+      "quantity": "4",
+      "unit_price_rub": "4023.0",
+      "amount_rub": "16092.00",
+      "price_source": "",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:55.164664",
+      "quantity_basis": "verified_purchase_quantity",
+      "quantity_status": "verified",
+      "cost_class": "confirmed"
+     },
+     {
       "source": "LAMARTY однотон",
       "source_refs": [
        "L3.0",
        "L3.1",
        "L3.2",
        "L3.3",
-       "L3.4"
+       "L3.4",
+       "L3.11",
+       "L3.12",
+       "L3.13",
+       "L3.14",
+       "L3.15",
+       "L3.16",
+       "L3.17",
+       "L3.18",
+       "L3.19",
+       "L3.20",
+       "L3.21",
+       "L3.22",
+       "L3.23",
+       "L3.24",
+       "L3.25",
+       "L3.26"
       ],
       "price_item_id": 302,
       "sku": null,
@@ -11004,11 +11114,11 @@
      {
       "source": "EVOGLOSS 16мм",
       "source_refs": [
+       "L3.6",
+       "L3.7",
        "L3.8",
-       "L3.11",
-       "L3.14",
-       "L3.17",
-       "L3.18"
+       "L3.9",
+       "L3.10"
       ],
       "price_item_id": 307,
       "sku": null,
@@ -11040,78 +11150,6 @@
      }
     ],
     "missing": [
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.6"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.7"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.9"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.10"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.12"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.13"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.15"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.16"
-      ],
-      "amount_rub": null
-     },
      {
       "source": "Фиксатор задней стенки\rFZS",
       "reason": "no_exact_price_match",
@@ -11154,7 +11192,7 @@
        2800,
        2070
       ],
-      "waste_percent": 79.1,
+      "waste_percent": 48.7,
       "layouts": [
        {
         "sheet_index": 1,
@@ -11186,17 +11224,145 @@
           "rotated": true
          },
          {
-          "name": "L3.3:3",
+          "name": "L3.13:7",
           "x_mm": 564,
           "y_mm": 0,
+          "width_mm": 526,
+          "height_mm": 485,
+          "rotated": false
+         },
+         {
+          "name": "L3.17:11",
+          "x_mm": 564,
+          "y_mm": 489,
+          "width_mm": 526,
+          "height_mm": 485,
+          "rotated": false
+         },
+         {
+          "name": "L3.21:15",
+          "x_mm": 564,
+          "y_mm": 978,
+          "width_mm": 526,
+          "height_mm": 485,
+          "rotated": false
+         },
+         {
+          "name": "L3.25:19",
+          "x_mm": 564,
+          "y_mm": 1467,
+          "width_mm": 526,
+          "height_mm": 485,
+          "rotated": false
+         },
+         {
+          "name": "L3.14:8",
+          "x_mm": 1094,
+          "y_mm": 0,
+          "width_mm": 526,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.18:12",
+          "x_mm": 1624,
+          "y_mm": 0,
+          "width_mm": 526,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.22:16",
+          "x_mm": 2154,
+          "y_mm": 0,
+          "width_mm": 526,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.26:20",
+          "x_mm": 1094,
+          "y_mm": 125,
+          "width_mm": 526,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.11:5",
+          "x_mm": 1624,
+          "y_mm": 125,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.12:6",
+          "x_mm": 2129,
+          "y_mm": 125,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.15:9",
+          "x_mm": 1094,
+          "y_mm": 250,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.16:10",
+          "x_mm": 1599,
+          "y_mm": 250,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.19:13",
+          "x_mm": 2104,
+          "y_mm": 250,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.20:14",
+          "x_mm": 1094,
+          "y_mm": 375,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.23:17",
+          "x_mm": 1599,
+          "y_mm": 375,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.24:18",
+          "x_mm": 2104,
+          "y_mm": 375,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.3:3",
+          "x_mm": 1094,
+          "y_mm": 500,
           "width_mm": 568,
           "height_mm": 81,
           "rotated": false
          },
          {
           "name": "L3.4:4",
-          "x_mm": 1136,
-          "y_mm": 0,
+          "x_mm": 1666,
+          "y_mm": 500,
           "width_mm": 568,
           "height_mm": 81,
           "rotated": false
@@ -11250,7 +11416,7 @@
         "height_mm": 1220,
         "parts": [
          {
-          "name": "L3.8:0",
+          "name": "L3.6:0",
           "x_mm": 0,
           "y_mm": 0,
           "width_mm": 597,
@@ -11258,7 +11424,7 @@
           "rotated": false
          },
          {
-          "name": "L3.11:1",
+          "name": "L3.7:1",
           "x_mm": 0,
           "y_mm": 182,
           "width_mm": 597,
@@ -11266,7 +11432,7 @@
           "rotated": false
          },
          {
-          "name": "L3.14:2",
+          "name": "L3.8:2",
           "x_mm": 0,
           "y_mm": 364,
           "width_mm": 597,
@@ -11274,7 +11440,7 @@
           "rotated": false
          },
          {
-          "name": "L3.17:3",
+          "name": "L3.9:3",
           "x_mm": 0,
           "y_mm": 546,
           "width_mm": 597,
@@ -11282,7 +11448,7 @@
           "rotated": false
          },
          {
-          "name": "L3.18:4",
+          "name": "L3.10:4",
           "x_mm": 601,
           "y_mm": 0,
           "width_mm": 600,
@@ -11294,12 +11460,12 @@
       ]
      }
     ],
-    "known_purchase_cost_rub": "15145.60",
-    "confirmed_purchase_cost_rub": "15145.60",
+    "known_purchase_cost_rub": "31237.60",
+    "confirmed_purchase_cost_rub": "31237.60",
     "assumed_characteristic_cost_rub": "0.00",
     "unverified_quantity_cost_rub": "0.00",
     "cost_breakdown_by_status": {
-     "confirmed": "15145.60",
+     "confirmed": "31237.60",
      "assumed_characteristic": "0.00",
      "unverified_quantity": "0.00"
     },
@@ -11308,7 +11474,7 @@
     "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
    },
    "purchase_spec": {
-    "price_version": "e5ad2e22b852b9862bbb82a666d901c78897e1c9703ae0ce2dae519137ca9d19",
+    "price_version": "e9aaa3f623efa548a5bea59207df66a5f29cfc126f91139cb396dd5101c9fd88",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -11573,6 +11739,214 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
+       "L3.6:edge:0"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.597",
+      "unit_price_rub": "18.0",
+      "amount_rub": "10.75",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.6:edge:1"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.17699999999999997",
+      "unit_price_rub": "18.0",
+      "amount_rub": "3.19",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.6:edge:2"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.597",
+      "unit_price_rub": "18.0",
+      "amount_rub": "10.75",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.6:edge:3"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.177",
+      "unit_price_rub": "18.0",
+      "amount_rub": "3.19",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.7:edge:0"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.597",
+      "unit_price_rub": "18.0",
+      "amount_rub": "10.75",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.7:edge:1"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.17699999999999997",
+      "unit_price_rub": "18.0",
+      "amount_rub": "3.19",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.7:edge:2"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.597",
+      "unit_price_rub": "18.0",
+      "amount_rub": "10.75",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
+       "L3.7:edge:3"
+      ],
+      "price_item_id": 12,
+      "sku": null,
+      "internal_id": "CAT-00012",
+      "manufacturer_sku": null,
+      "supplier_sku": "",
+      "article": "CAT-00012",
+      "price_name": "EXTRAVERT 0,4*19",
+      "price_category": "Кромка",
+      "brand": "EXTRAVERT",
+      "confirmation_status": "legacy",
+      "role": "edge",
+      "unit": "м",
+      "quantity": "0.177",
+      "unit_price_rub": "18.0",
+      "amount_rub": "3.19",
+      "price_source": "price_catalog",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:54.808830",
+      "quantity_basis": "measured_contour_length",
+      "cost_class": "confirmed"
+     },
+     {
+      "source": "EXTRAVERT 0,4*19",
+      "source_refs": [
        "L3.8:edge:0"
       ],
       "price_item_id": 12,
@@ -11677,7 +12051,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.11:edge:0"
+       "L3.9:edge:0"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -11703,7 +12077,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.11:edge:1"
+       "L3.9:edge:1"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -11729,7 +12103,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.11:edge:2"
+       "L3.9:edge:2"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -11755,7 +12129,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.11:edge:3"
+       "L3.9:edge:3"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -11781,215 +12155,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.14:edge:0"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.597",
-      "unit_price_rub": "18.0",
-      "amount_rub": "10.75",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.14:edge:1"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.17699999999999997",
-      "unit_price_rub": "18.0",
-      "amount_rub": "3.19",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.14:edge:2"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.597",
-      "unit_price_rub": "18.0",
-      "amount_rub": "10.75",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.14:edge:3"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.177",
-      "unit_price_rub": "18.0",
-      "amount_rub": "3.19",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.17:edge:0"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.597",
-      "unit_price_rub": "18.0",
-      "amount_rub": "10.75",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.17:edge:1"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.17699999999999997",
-      "unit_price_rub": "18.0",
-      "amount_rub": "3.19",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.17:edge:2"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.597",
-      "unit_price_rub": "18.0",
-      "amount_rub": "10.75",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.17:edge:3"
-      ],
-      "price_item_id": 12,
-      "sku": null,
-      "internal_id": "CAT-00012",
-      "manufacturer_sku": null,
-      "supplier_sku": "",
-      "article": "CAT-00012",
-      "price_name": "EXTRAVERT 0,4*19",
-      "price_category": "Кромка",
-      "brand": "EXTRAVERT",
-      "confirmation_status": "legacy",
-      "role": "edge",
-      "unit": "м",
-      "quantity": "0.177",
-      "unit_price_rub": "18.0",
-      "amount_rub": "3.19",
-      "price_source": "price_catalog",
-      "price_date": null,
-      "price_updated_at": "2026-11-15 10:47:54.808830",
-      "quantity_basis": "measured_contour_length",
-      "cost_class": "confirmed"
-     },
-     {
-      "source": "EXTRAVERT 0,4*19",
-      "source_refs": [
-       "L3.18:edge:0"
+       "L3.10:edge:0"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -12015,7 +12181,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.18:edge:1"
+       "L3.10:edge:1"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -12041,7 +12207,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.18:edge:2"
+       "L3.10:edge:2"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -12067,7 +12233,7 @@
      {
       "source": "EXTRAVERT 0,4*19",
       "source_refs": [
-       "L3.18:edge:3"
+       "L3.10:edge:3"
       ],
       "price_item_id": 12,
       "sku": null,
@@ -12191,13 +12357,54 @@
       "cost_class": "confirmed"
      },
      {
+      "source": "Направляющие скрытого монтажа Tandem доводчик 500",
+      "source_refs": [],
+      "price_item_id": 429,
+      "sku": "",
+      "internal_id": "CAT-00429",
+      "manufacturer_sku": "",
+      "supplier_sku": "",
+      "article": "CAT-00429",
+      "price_name": "Направлющие скрытого монтажа Tandem доводчик 500",
+      "price_category": "Направляющие",
+      "brand": "BLUM",
+      "confirmation_status": "legacy",
+      "role": null,
+      "unit": "шт",
+      "quantity": "4",
+      "unit_price_rub": "4023.0",
+      "amount_rub": "16092.00",
+      "price_source": "",
+      "price_date": null,
+      "price_updated_at": "2026-11-15 10:47:55.164664",
+      "quantity_basis": "verified_purchase_quantity",
+      "quantity_status": "verified",
+      "cost_class": "confirmed"
+     },
+     {
       "source": "LAMARTY однотон",
       "source_refs": [
        "L3.0",
        "L3.1",
        "L3.2",
        "L3.3",
-       "L3.4"
+       "L3.4",
+       "L3.11",
+       "L3.12",
+       "L3.13",
+       "L3.14",
+       "L3.15",
+       "L3.16",
+       "L3.17",
+       "L3.18",
+       "L3.19",
+       "L3.20",
+       "L3.21",
+       "L3.22",
+       "L3.23",
+       "L3.24",
+       "L3.25",
+       "L3.26"
       ],
       "price_item_id": 302,
       "sku": null,
@@ -12263,11 +12470,11 @@
      {
       "source": "EVOGLOSS 16мм",
       "source_refs": [
+       "L3.6",
+       "L3.7",
        "L3.8",
-       "L3.11",
-       "L3.14",
-       "L3.17",
-       "L3.18"
+       "L3.9",
+       "L3.10"
       ],
       "price_item_id": 307,
       "sku": null,
@@ -12299,78 +12506,6 @@
      }
     ],
     "missing": [
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.6"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.7"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.9"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.10"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.12"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.13"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.15"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.16"
-      ],
-      "amount_rub": null
-     },
      {
       "source": "Фиксатор задней стенки\rFZS",
       "reason": "no_exact_price_match",
@@ -12413,7 +12548,7 @@
        2800,
        2070
       ],
-      "waste_percent": 79.1,
+      "waste_percent": 48.7,
       "layouts": [
        {
         "sheet_index": 1,
@@ -12445,17 +12580,145 @@
           "rotated": true
          },
          {
-          "name": "L3.3:3",
+          "name": "L3.13:7",
           "x_mm": 564,
           "y_mm": 0,
+          "width_mm": 526,
+          "height_mm": 485,
+          "rotated": false
+         },
+         {
+          "name": "L3.17:11",
+          "x_mm": 564,
+          "y_mm": 489,
+          "width_mm": 526,
+          "height_mm": 485,
+          "rotated": false
+         },
+         {
+          "name": "L3.21:15",
+          "x_mm": 564,
+          "y_mm": 978,
+          "width_mm": 526,
+          "height_mm": 485,
+          "rotated": false
+         },
+         {
+          "name": "L3.25:19",
+          "x_mm": 564,
+          "y_mm": 1467,
+          "width_mm": 526,
+          "height_mm": 485,
+          "rotated": false
+         },
+         {
+          "name": "L3.14:8",
+          "x_mm": 1094,
+          "y_mm": 0,
+          "width_mm": 526,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.18:12",
+          "x_mm": 1624,
+          "y_mm": 0,
+          "width_mm": 526,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.22:16",
+          "x_mm": 2154,
+          "y_mm": 0,
+          "width_mm": 526,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.26:20",
+          "x_mm": 1094,
+          "y_mm": 125,
+          "width_mm": 526,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.11:5",
+          "x_mm": 1624,
+          "y_mm": 125,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.12:6",
+          "x_mm": 2129,
+          "y_mm": 125,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.15:9",
+          "x_mm": 1094,
+          "y_mm": 250,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.16:10",
+          "x_mm": 1599,
+          "y_mm": 250,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.19:13",
+          "x_mm": 2104,
+          "y_mm": 250,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.20:14",
+          "x_mm": 1094,
+          "y_mm": 375,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.23:17",
+          "x_mm": 1599,
+          "y_mm": 375,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.24:18",
+          "x_mm": 2104,
+          "y_mm": 375,
+          "width_mm": 501,
+          "height_mm": 121,
+          "rotated": false
+         },
+         {
+          "name": "L3.3:3",
+          "x_mm": 1094,
+          "y_mm": 500,
           "width_mm": 568,
           "height_mm": 81,
           "rotated": false
          },
          {
           "name": "L3.4:4",
-          "x_mm": 1136,
-          "y_mm": 0,
+          "x_mm": 1666,
+          "y_mm": 500,
           "width_mm": 568,
           "height_mm": 81,
           "rotated": false
@@ -12509,7 +12772,7 @@
         "height_mm": 1220,
         "parts": [
          {
-          "name": "L3.8:0",
+          "name": "L3.6:0",
           "x_mm": 0,
           "y_mm": 0,
           "width_mm": 597,
@@ -12517,7 +12780,7 @@
           "rotated": false
          },
          {
-          "name": "L3.11:1",
+          "name": "L3.7:1",
           "x_mm": 0,
           "y_mm": 182,
           "width_mm": 597,
@@ -12525,7 +12788,7 @@
           "rotated": false
          },
          {
-          "name": "L3.14:2",
+          "name": "L3.8:2",
           "x_mm": 0,
           "y_mm": 364,
           "width_mm": 597,
@@ -12533,7 +12796,7 @@
           "rotated": false
          },
          {
-          "name": "L3.17:3",
+          "name": "L3.9:3",
           "x_mm": 0,
           "y_mm": 546,
           "width_mm": 597,
@@ -12541,7 +12804,7 @@
           "rotated": false
          },
          {
-          "name": "L3.18:4",
+          "name": "L3.10:4",
           "x_mm": 601,
           "y_mm": 0,
           "width_mm": 600,
@@ -12553,12 +12816,12 @@
       ]
      }
     ],
-    "known_purchase_cost_rub": "15145.60",
-    "confirmed_purchase_cost_rub": "15145.60",
+    "known_purchase_cost_rub": "31237.60",
+    "confirmed_purchase_cost_rub": "31237.60",
     "assumed_characteristic_cost_rub": "0.00",
     "unverified_quantity_cost_rub": "0.00",
     "cost_breakdown_by_status": {
-     "confirmed": "15145.60",
+     "confirmed": "31237.60",
      "assumed_characteristic": "0.00",
      "unverified_quantity": "0.00"
     },
@@ -12567,21 +12830,21 @@
     "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
    },
    "financial": {
-    "purchase_known": 15145.6,
-    "purchase_confirmed": 15145.6,
+    "purchase_known": 31237.6,
+    "purchase_confirmed": 31237.6,
     "purchase_assumed": 0.0,
     "purchase_unverified_quantity": 0.0,
-    "manufacturing": 12116.0,
-    "installation": 7830.0,
-    "design": 1212.0,
-    "overhead": 757.0,
-    "subtotal": 39560.6,
-    "profit": 11868.0,
-    "salaries": 771.0,
-    "furniture_cash": 52199.6,
+    "manufacturing": 24990.0,
+    "installation": 15494.0,
+    "design": 2499.0,
+    "overhead": 1562.0,
+    "subtotal": 78282.6,
+    "profit": 23485.0,
+    "salaries": 1527.0,
+    "furniture_cash": 103294.6,
     "delivery_client": 10000.0,
-    "final_cash": 62199.6,
-    "final_noncash": 67419.56,
+    "final_cash": 113294.6,
+    "final_noncash": 123624.06,
     "delivery_trips": 1,
     "delivery_charged_once": 10000.0,
     "measurement": 2500.0
@@ -12590,7 +12853,7 @@
     "material": 6480.0,
     "edge": 249.60000000000002,
     "facade": 6000.0,
-    "hardware": 2416.0,
+    "hardware": 18508.0,
     "countertop": 0.0
    },
    "selections": {
@@ -12640,78 +12903,6 @@
    "tier": "base",
    "complete": false,
    "missing": [
-    {
-     "source": "Короб ящика Н120\rKB/120",
-     "reason": "material_identity_missing",
-     "category": "technology_operation",
-     "source_refs": [
-      "L3.6"
-     ],
-     "amount_rub": null
-    },
-    {
-     "source": "Короб ящика Н120\rKB/120",
-     "reason": "material_identity_missing",
-     "category": "technology_operation",
-     "source_refs": [
-      "L3.7"
-     ],
-     "amount_rub": null
-    },
-    {
-     "source": "Короб ящика Н120\rKB/120",
-     "reason": "material_identity_missing",
-     "category": "technology_operation",
-     "source_refs": [
-      "L3.9"
-     ],
-     "amount_rub": null
-    },
-    {
-     "source": "Короб ящика Н120\rKB/120",
-     "reason": "material_identity_missing",
-     "category": "technology_operation",
-     "source_refs": [
-      "L3.10"
-     ],
-     "amount_rub": null
-    },
-    {
-     "source": "Короб ящика Н120\rKB/120",
-     "reason": "material_identity_missing",
-     "category": "technology_operation",
-     "source_refs": [
-      "L3.12"
-     ],
-     "amount_rub": null
-    },
-    {
-     "source": "Короб ящика Н120\rKB/120",
-     "reason": "material_identity_missing",
-     "category": "technology_operation",
-     "source_refs": [
-      "L3.13"
-     ],
-     "amount_rub": null
-    },
-    {
-     "source": "Короб ящика Н120\rKB/120",
-     "reason": "material_identity_missing",
-     "category": "technology_operation",
-     "source_refs": [
-      "L3.15"
-     ],
-     "amount_rub": null
-    },
-    {
-     "source": "Короб ящика Н120\rKB/120",
-     "reason": "material_identity_missing",
-     "category": "technology_operation",
-     "source_refs": [
-      "L3.16"
-     ],
-     "amount_rub": null
-    },
     {
      "source": "Фиксатор задней стенки\rFZS",
      "reason": "no_exact_price_match",
@@ -13022,6 +13213,172 @@
      "kind": "panel",
      "source": "Фасад 16мм\rF/16",
      "role": "facades",
+     "source_ref": "L3.6",
+     "assignment": "price_match",
+     "price_item_id": 307,
+     "article": "CAT-00307",
+     "name": "EVOGLOSS 16мм",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "Фасад 16мм\rF/16",
+     "constructive_material": "EVOGLOSS 16мм",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+     "match_source": "price_matches"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.6:edge:0",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.6:edge:1",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.6:edge:2",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.6:edge:3",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "panel",
+     "source": "Фасад 16мм\rF/16",
+     "role": "facades",
+     "source_ref": "L3.7",
+     "assignment": "price_match",
+     "price_item_id": 307,
+     "article": "CAT-00307",
+     "name": "EVOGLOSS 16мм",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "Фасад 16мм\rF/16",
+     "constructive_material": "EVOGLOSS 16мм",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+     "match_source": "price_matches"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.7:edge:0",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.7:edge:1",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.7:edge:2",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.7:edge:3",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "panel",
+     "source": "Фасад 16мм\rF/16",
+     "role": "facades",
      "source_ref": "L3.8",
      "assignment": "price_match",
      "price_item_id": 307,
@@ -13105,333 +13462,471 @@
      "kind": "panel",
      "source": "Фасад 16мм\rF/16",
      "role": "facades",
+     "source_ref": "L3.9",
+     "assignment": "price_match",
+     "price_item_id": 307,
+     "article": "CAT-00307",
+     "name": "EVOGLOSS 16мм",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "Фасад 16мм\rF/16",
+     "constructive_material": "EVOGLOSS 16мм",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+     "match_source": "price_matches"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.9:edge:0",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.9:edge:1",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.9:edge:2",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.9:edge:3",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "panel",
+     "source": "Фасад 16мм\rF/16",
+     "role": "facades",
+     "source_ref": "L3.10",
+     "assignment": "price_match",
+     "price_item_id": 307,
+     "article": "CAT-00307",
+     "name": "EVOGLOSS 16мм",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "Фасад 16мм\rF/16",
+     "constructive_material": "EVOGLOSS 16мм",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+     "match_source": "price_matches"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.10:edge:0",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.10:edge:1",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.10:edge:2",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "edge",
+     "source": "Кромка ФАСАД\rK04x19-S/F",
+     "role": "edge",
+     "source_ref": "L3.10:edge:3",
+     "assignment": "price_match",
+     "price_item_id": 12,
+     "article": "CAT-00012",
+     "name": "EXTRAVERT 0,4*19",
+     "width_mm": 19.0,
+     "thickness_mm": 0.4,
+     "unit": "м",
+     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
+     "match_source": "price_matches",
+     "spec_basis": "tier_material"
+    },
+    {
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
      "source_ref": "L3.11",
      "assignment": "price_match",
-     "price_item_id": 307,
-     "article": "CAT-00307",
-     "name": "EVOGLOSS 16мм",
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
      "thickness_mm": 16.0,
      "unit": "лист",
      "spec_basis": "tier_material",
-     "design_material": "Фасад 16мм\rF/16",
-     "constructive_material": "EVOGLOSS 16мм",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
      "design_thickness_mm": 16.0,
      "price_thickness_mm": 16.0,
-     "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
      "match_source": "price_matches"
     },
     {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.11:edge:0",
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
+     "source_ref": "L3.12",
      "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
-    },
-    {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.11:edge:1",
-     "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
-    },
-    {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.11:edge:2",
-     "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
-    },
-    {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.11:edge:3",
-     "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+     "match_source": "price_matches"
     },
     {
      "kind": "panel",
-     "source": "Фасад 16мм\rF/16",
-     "role": "facades",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
+     "source_ref": "L3.13",
+     "assignment": "price_match",
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+     "match_source": "price_matches"
+    },
+    {
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
      "source_ref": "L3.14",
      "assignment": "price_match",
-     "price_item_id": 307,
-     "article": "CAT-00307",
-     "name": "EVOGLOSS 16мм",
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
      "thickness_mm": 16.0,
      "unit": "лист",
      "spec_basis": "tier_material",
-     "design_material": "Фасад 16мм\rF/16",
-     "constructive_material": "EVOGLOSS 16мм",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
      "design_thickness_mm": 16.0,
      "price_thickness_mm": 16.0,
-     "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
      "match_source": "price_matches"
     },
     {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.14:edge:0",
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
+     "source_ref": "L3.15",
      "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
-    },
-    {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.14:edge:1",
-     "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
-    },
-    {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.14:edge:2",
-     "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
-    },
-    {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.14:edge:3",
-     "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+     "match_source": "price_matches"
     },
     {
      "kind": "panel",
-     "source": "Фасад 16мм\rF/16",
-     "role": "facades",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
+     "source_ref": "L3.16",
+     "assignment": "price_match",
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+     "match_source": "price_matches"
+    },
+    {
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
      "source_ref": "L3.17",
      "assignment": "price_match",
-     "price_item_id": 307,
-     "article": "CAT-00307",
-     "name": "EVOGLOSS 16мм",
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
      "thickness_mm": 16.0,
      "unit": "лист",
      "spec_basis": "tier_material",
-     "design_material": "Фасад 16мм\rF/16",
-     "constructive_material": "EVOGLOSS 16мм",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
      "design_thickness_mm": 16.0,
      "price_thickness_mm": 16.0,
-     "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
      "match_source": "price_matches"
-    },
-    {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.17:edge:0",
-     "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
-    },
-    {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.17:edge:1",
-     "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
-    },
-    {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.17:edge:2",
-     "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
-    },
-    {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.17:edge:3",
-     "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
     },
     {
      "kind": "panel",
-     "source": "Фасад 16мм\rF/16",
-     "role": "facades",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
      "source_ref": "L3.18",
      "assignment": "price_match",
-     "price_item_id": 307,
-     "article": "CAT-00307",
-     "name": "EVOGLOSS 16мм",
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
      "thickness_mm": 16.0,
      "unit": "лист",
      "spec_basis": "tier_material",
-     "design_material": "Фасад 16мм\rF/16",
-     "constructive_material": "EVOGLOSS 16мм",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
      "design_thickness_mm": 16.0,
      "price_thickness_mm": 16.0,
-     "match_note": "комплектация base: F/16 → позиция 307; толщина 18/16 мм проверяется отдельно",
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
      "match_source": "price_matches"
     },
     {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.18:edge:0",
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
+     "source_ref": "L3.19",
      "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+     "match_source": "price_matches"
     },
     {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.18:edge:1",
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
+     "source_ref": "L3.20",
      "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+     "match_source": "price_matches"
     },
     {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.18:edge:2",
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
+     "source_ref": "L3.21",
      "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+     "match_source": "price_matches"
     },
     {
-     "kind": "edge",
-     "source": "Кромка ФАСАД\rK04x19-S/F",
-     "role": "edge",
-     "source_ref": "L3.18:edge:3",
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
+     "source_ref": "L3.22",
      "assignment": "price_match",
-     "price_item_id": 12,
-     "article": "CAT-00012",
-     "name": "EXTRAVERT 0,4*19",
-     "width_mm": 19.0,
-     "thickness_mm": 0.4,
-     "unit": "м",
-     "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
-     "match_source": "price_matches",
-     "spec_basis": "tier_material"
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+     "match_source": "price_matches"
+    },
+    {
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
+     "source_ref": "L3.23",
+     "assignment": "price_match",
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+     "match_source": "price_matches"
+    },
+    {
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
+     "source_ref": "L3.24",
+     "assignment": "price_match",
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+     "match_source": "price_matches"
+    },
+    {
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
+     "source_ref": "L3.25",
+     "assignment": "price_match",
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+     "match_source": "price_matches"
+    },
+    {
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
+     "source_ref": "L3.26",
+     "assignment": "price_match",
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+     "match_source": "price_matches"
     }
    ],
    "joint_nesting_scope": "order",
@@ -13475,11 +13970,13 @@
         "shelves": 0,
         "backs": 1,
         "hinge_sets": 0,
-        "drawers": 4
+        "drawers": 4,
+        "drawer_box_panels": 16
        },
        "actual": {
         "doors": 0,
         "drawers": 4,
+        "drawer_box_panels": 16,
         "shelves": 0,
         "glass_shelves": 0,
         "glass_panels": 0,
@@ -13550,7 +14047,7 @@
       "name": "cnc_use",
       "ok": true,
       "detail": {
-       "panels_with_use_in_cnc_flag": 19
+       "panels_with_use_in_cnc_flag": 27
       }
      }
     ]
@@ -13558,14 +14055,6 @@
    "technology_acceptance": {
     "status": "pending",
     "blocking_remarks": [
-     {
-      "code": "missing_commercial_price",
-      "severity": "blocking",
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "message": "В действующем прайсе нет подтверждённой позиции; цена БАЗИС не подставляется."
-     },
      {
       "code": "missing_commercial_price",
       "severity": "blocking",
@@ -13597,19 +14086,16 @@
       "reason": "no_exact_price_match",
       "category": "missing_price",
       "message": "В действующем прайсе нет подтверждённой позиции; цена БАЗИС не подставляется."
+     },
+     {
+      "code": "tandem_guides_milling_unverified",
+      "severity": "blocking",
+      "message": "Направляющие Tandem 500 добавлены как покупная система; фрезеровка/сверловка под них в B3D не смоделирована, требуется технологическое подтверждение."
      }
     ],
     "note": "Программная проверка и фактическая приёмка разделены; подпись технолога не подменяется автоматической проверкой."
    },
    "blocking_remarks": [
-    {
-     "code": "missing_commercial_price",
-     "severity": "blocking",
-     "source": "Короб ящика Н120\rKB/120",
-     "reason": "material_identity_missing",
-     "category": "technology_operation",
-     "message": "В действующем прайсе нет подтверждённой позиции; цена БАЗИС не подставляется."
-    },
     {
      "code": "missing_commercial_price",
      "severity": "blocking",
@@ -13641,6 +14127,11 @@
      "reason": "no_exact_price_match",
      "category": "missing_price",
      "message": "В действующем прайсе нет подтверждённой позиции; цена БАЗИС не подставляется."
+    },
+    {
+     "code": "tandem_guides_milling_unverified",
+     "severity": "blocking",
+     "message": "Направляющие Tandem 500 добавлены как покупная система; фрезеровка/сверловка под них в B3D не смоделирована, требуется технологическое подтверждение."
     }
    ],
    "status": "software_checked_with_blockers",
@@ -13653,7 +14144,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "source": "ШН720х550х600-СП8-Ящики-4ящ",
       "b3d_sha256": "dff2d96933566c3ef218c01da7f9cf6a797fd120c13ae07533554230c059e495",
@@ -13666,7 +14157,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -13684,13 +14175,13 @@
        "missing_commercial_price",
        "missing_commercial_price",
        "missing_commercial_price",
-       "missing_commercial_price"
+       "tandem_guides_milling_unverified"
       ]
      }
     }
    ],
-   "spec_sha256": "cbe1945c80bf4157a1a90785b7a9323c4234a7ea15d100bed0abd3a3dab4d874",
-   "version_hash": "5e893ada1122adf3685481c1519669804fdcb77b8c39357139ea1779031cbc61",
+   "spec_sha256": "0c7b86eb3fbcb2f3229ee1ab15b71d6f71851e2953bd23965cd6d71eb3b0d5aa",
+   "version_hash": "5f3e5a3d751756da0ed435cb14b621eb8b9a186420ded670fd7fb43006b12bf0",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -13798,83 +14289,10 @@
       "conversion": "4 уголка = 1 комплект"
      }
     ],
-    "purchase_known_rub": 15190.3,
-    "final_cash": 62342.3,
-    "complete": false,
-    "remaining_missing": [
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.6"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.7"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.9"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.10"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.12"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.13"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.15"
-      ],
-      "amount_rub": null
-     },
-     {
-      "source": "Короб ящика Н120\rKB/120",
-      "reason": "material_identity_missing",
-      "category": "technology_operation",
-      "source_refs": [
-       "L3.16"
-      ],
-      "amount_rub": null
-     }
-    ],
+    "purchase_known_rub": 31282.300000000003,
+    "final_cash": 113436.3,
+    "complete": true,
+    "remaining_missing": [],
     "lines": [
      {
       "source": "Фиксатор задней стенки\rFZS",
@@ -13983,7 +14401,7 @@
   {
    "id": "REAL-KITCHEN-02:L4",
    "real_module_id": "L4",
-   "version": 2,
+   "version": 3,
    "title": "L4 — база под мойку 1000×820×560, 2 двери",
    "functional_type": "lower_sink",
    "dimensions_mm": {
@@ -15202,6 +15620,7 @@
     "features": {
      "doors": 2,
      "drawers": 0,
+     "drawer_box_panels": 0,
      "shelves": 0,
      "glass_shelves": 0,
      "glass_panels": 0,
@@ -15212,7 +15631,7 @@
     }
    },
    "procurement": {
-    "price_version": "0b0a47678f3b24e7ed39a36fd25973aafcec916246bb50e5e400228d02cc8019",
+    "price_version": "afa4a375fba17902c0a76d375d0d83ff770f8c4d1a6f5f0bf18d1f365550c846",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -16236,7 +16655,7 @@
     "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
    },
    "purchase_spec": {
-    "price_version": "0b0a47678f3b24e7ed39a36fd25973aafcec916246bb50e5e400228d02cc8019",
+    "price_version": "afa4a375fba17902c0a76d375d0d83ff770f8c4d1a6f5f0bf18d1f365550c846",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -17985,6 +18404,7 @@
        "actual": {
         "doors": 2,
         "drawers": 0,
+        "drawer_box_panels": 0,
         "shelves": 0,
         "glass_shelves": 0,
         "glass_panels": 0,
@@ -18106,7 +18526,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "source": "ШН720х550х800-СП8-2Д-мойка",
       "b3d_sha256": "675e30bd297434d01dbcd1dda15d6d242ec1e39f3ce608f9cd37af8f9fb9f310",
@@ -18119,7 +18539,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -18139,8 +18559,8 @@
      }
     }
    ],
-   "spec_sha256": "f04edf4b3d1f7947ad96c9131034d94362bd264ba44409116d5a4e0c5ec5bd36",
-   "version_hash": "0d2d994a204aa5118a7a5d44382e66ca3d1a3316c2b8e1b8b8da9a631e194d2f",
+   "spec_sha256": "789a6e4f842d2aff87a129b7de3e59678652b39192253fc19883aa3ebd01e0ff",
+   "version_hash": "99b58f0198242e094c115ff8978cb935a4ef203787a867f236188d138e4dfe19",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -18310,7 +18730,7 @@
   {
    "id": "REAL-KITCHEN-02:U1",
    "real_module_id": "U1",
-   "version": 2,
+   "version": 3,
    "title": "U1 — стеклянная витрина 700×720×350, 1 дверь, 3 полки",
    "functional_type": "upper_glass",
    "dimensions_mm": {
@@ -19581,6 +20001,7 @@
     "features": {
      "doors": 1,
      "drawers": 0,
+     "drawer_box_panels": 0,
      "shelves": 0,
      "glass_shelves": 3,
      "glass_panels": 4,
@@ -19591,7 +20012,7 @@
     }
    },
    "procurement": {
-    "price_version": "e973b46c05da272244c9de8f1eed7d12d95466df08eb45b6420e69ce31d673af",
+    "price_version": "417bbb4d5b81f38f66be2edb4d49c4cef77174f5577e0f53fa5a81273450067c",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -20536,7 +20957,7 @@
     "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
    },
    "purchase_spec": {
-    "price_version": "e973b46c05da272244c9de8f1eed7d12d95466df08eb45b6420e69ce31d673af",
+    "price_version": "417bbb4d5b81f38f66be2edb4d49c4cef77174f5577e0f53fa5a81273450067c",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -22138,6 +22559,7 @@
        "actual": {
         "doors": 1,
         "drawers": 0,
+        "drawer_box_panels": 0,
         "shelves": 0,
         "glass_shelves": 3,
         "glass_panels": 4,
@@ -22312,7 +22734,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "source": "ШВ720х300х700-СП8-2Д-1П",
       "b3d_sha256": "af9eb448d190faaee0a11760b3021ba9dd90963d67b2ffb3a54b3bf573a59fba",
@@ -22325,7 +22747,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -22348,8 +22770,8 @@
      }
     }
    ],
-   "spec_sha256": "b0bf9ebf405825567a37cce19be9eb94f25443b7e89ecdba23434459094bc00f",
-   "version_hash": "458d80657bdec346fe7003a0e094447905ccf5ae3dc7ef6df0a1a1fbb545280a",
+   "spec_sha256": "31974926a9448162f17ca482f905cdbd6d832754d1d96731917e8c33f159ecf3",
+   "version_hash": "c90b89a1fc8b8380c5376e31a61f3a3a02072b0e91e94460b1aa18f9d8c9c314",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -22594,7 +23016,7 @@
   {
    "id": "REAL-KITCHEN-02:U2",
    "real_module_id": "U2",
-   "version": 2,
+   "version": 3,
    "title": "U2 — стеклянная витрина 900×720×350, 1 дверь, 3 полки",
    "functional_type": "upper_glass",
    "dimensions_mm": {
@@ -23912,6 +24334,7 @@
     "features": {
      "doors": 1,
      "drawers": 0,
+     "drawer_box_panels": 0,
      "shelves": 0,
      "glass_shelves": 3,
      "glass_panels": 4,
@@ -23922,7 +24345,7 @@
     }
    },
    "procurement": {
-    "price_version": "e973b46c05da272244c9de8f1eed7d12d95466df08eb45b6420e69ce31d673af",
+    "price_version": "417bbb4d5b81f38f66be2edb4d49c4cef77174f5577e0f53fa5a81273450067c",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -24885,7 +25308,7 @@
     "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
    },
    "purchase_spec": {
-    "price_version": "e973b46c05da272244c9de8f1eed7d12d95466df08eb45b6420e69ce31d673af",
+    "price_version": "417bbb4d5b81f38f66be2edb4d49c4cef77174f5577e0f53fa5a81273450067c",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -26498,6 +26921,7 @@
        "actual": {
         "doors": 1,
         "drawers": 0,
+        "drawer_box_panels": 0,
         "shelves": 0,
         "glass_shelves": 3,
         "glass_panels": 4,
@@ -26656,7 +27080,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "source": "ШВ720х300х900-СП8-2Д-1П",
       "b3d_sha256": "237dcbdce7d5200c5595d5656eef0adac7c52e5f1665d50ded4b67bf4ec47f6d",
@@ -26669,7 +27093,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -26691,8 +27115,8 @@
      }
     }
    ],
-   "spec_sha256": "30f73bbe91d09e04a4d3009bf5944cdb64578042f30fa380377be31e73b908c4",
-   "version_hash": "45e3441b4657a818373c9bb94d7012dd5fd514a62488b10126c61f760c434cc5",
+   "spec_sha256": "a06393947358e896422c9456ae2f80582eb5a39f5c79be1ace45041a86e2c0f4",
+   "version_hash": "90fe47915e93ebcf7e1ce5f894b4f5c8e46b2e41101154803baadde480276e4b",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -26912,7 +27336,7 @@
   {
    "id": "REAL-KITCHEN-02:U3",
    "real_module_id": "U3",
-   "version": 2,
+   "version": 3,
    "title": "U3 — верхний шкаф 1100×720×350, 3 двери",
    "functional_type": "upper",
    "dimensions_mm": {
@@ -28131,6 +28555,7 @@
     "features": {
      "doors": 3,
      "drawers": 0,
+     "drawer_box_panels": 0,
      "shelves": 1,
      "glass_shelves": 0,
      "glass_panels": 0,
@@ -28141,7 +28566,7 @@
     }
    },
    "procurement": {
-    "price_version": "2b2d407727cdc4dbb720b478f8cad7ffc5619012ce1986df73614685bb467016",
+    "price_version": "86211d2c2b457cad4d1af909716c1d67bf13534af8aa38d32e9e329b531a3e9c",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -29276,7 +29701,7 @@
     "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
    },
    "purchase_spec": {
-    "price_version": "2b2d407727cdc4dbb720b478f8cad7ffc5619012ce1986df73614685bb467016",
+    "price_version": "86211d2c2b457cad4d1af909716c1d67bf13534af8aa38d32e9e329b531a3e9c",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -31175,6 +31600,7 @@
        "actual": {
         "doors": 3,
         "drawers": 0,
+        "drawer_box_panels": 0,
         "shelves": 1,
         "glass_shelves": 0,
         "glass_panels": 0,
@@ -31317,7 +31743,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "source": "ШВ720х300х900-СП8-2Д-1П (композиция)",
       "b3d_sha256": "a81fb18d13eb723a0b40eb009724746daa0d2441f675f1a5169dc0010c6f0957",
@@ -31330,7 +31756,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -31351,8 +31777,8 @@
      }
     }
    ],
-   "spec_sha256": "4c42ed5610d4af46b0c6ab4332993903290842bee732ee37f274ec0a2f43a80f",
-   "version_hash": "13ea3a25802c9652b9264788a8d488d934f710a288156dc61209fddd320dadec",
+   "spec_sha256": "b7b827bb8653ce7707f449d8b0311dcaae0cb561a653ceb7d74e302864386184",
+   "version_hash": "c8a9d22d9f4f087a255ad41e848d2b6217845ecc11c5ddff97c402d0415928d1",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -31547,7 +31973,7 @@
   {
    "id": "REAL-KITCHEN-02:T1",
    "real_module_id": "T1",
-   "version": 2,
+   "version": 3,
    "title": "T1 — высокий блок холодильника 700×2470×600, 1 дверь",
    "functional_type": "tall_fridge",
    "dimensions_mm": {
@@ -34664,6 +35090,7 @@
     "features": {
      "doors": 1,
      "drawers": 0,
+     "drawer_box_panels": 0,
      "shelves": 5,
      "glass_shelves": 0,
      "glass_panels": 0,
@@ -34674,7 +35101,7 @@
     }
    },
    "procurement": {
-    "price_version": "f3d30f545956c3d6f4403cf24c574ed71b05eb3a3116c705e5cfdcf1c19a0e63",
+    "price_version": "90e40eab3ced07deedbafefff930f7cfcfe9de0a5d31001e50926509cb2c10cc",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -36277,7 +36704,7 @@
     "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
    },
    "purchase_spec": {
-    "price_version": "f3d30f545956c3d6f4403cf24c574ed71b05eb3a3116c705e5cfdcf1c19a0e63",
+    "price_version": "90e40eab3ced07deedbafefff930f7cfcfe9de0a5d31001e50926509cb2c10cc",
     "lines": [
      {
       "source": "EXTRAVERT 0,4*19",
@@ -38963,6 +39390,7 @@
        "actual": {
         "doors": 1,
         "drawers": 0,
+        "drawer_box_panels": 0,
         "shelves": 5,
         "glass_shelves": 0,
         "glass_panels": 0,
@@ -39105,7 +39533,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "source": "ШП2540х550х700-СП8-Шкаф-2Д-1Д",
       "b3d_sha256": "6c7f7006dbd0b4b2b886031083172d8c953cf56f46c153a9f88e462aff07fe14",
@@ -39118,7 +39546,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T08:54:23.967676+00:00",
+     "at": "2026-12-15T09:19:10.459995+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -39139,8 +39567,8 @@
      }
     }
    ],
-   "spec_sha256": "bc769b8c1620c1554e0a87d3d19e0a79260c30ddee95c791c16b09dc989e5612",
-   "version_hash": "7e5bba714dc7ce8cf0414f2428f4b7ce6360152b0899854c57e4718667621d6f",
+   "spec_sha256": "5cbf2e03fa55d14d698d763be969f2c64af73f5e1474d499a8245a814178c625",
+   "version_hash": "df6570e88315a3d345d919d399a96d48c6c4bddfdcf0d47b2445146f11eb11e8",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -39336,82 +39764,10 @@
  "combined_order_nesting": {
   "file": "COMBINED_NESTING_2026-12-15.json",
   "tier": "base",
-  "purchase_known": 71411.36,
-  "final_cash": 240848.36,
+  "purchase_known": 87503.36,
+  "final_cash": 291941.36,
   "complete": false,
   "missing": [
-   {
-    "source": "Короб ящика Н120\rKB/120",
-    "reason": "material_identity_missing",
-    "category": "technology_operation",
-    "source_refs": [
-     "L3.6"
-    ],
-    "amount_rub": null
-   },
-   {
-    "source": "Короб ящика Н120\rKB/120",
-    "reason": "material_identity_missing",
-    "category": "technology_operation",
-    "source_refs": [
-     "L3.7"
-    ],
-    "amount_rub": null
-   },
-   {
-    "source": "Короб ящика Н120\rKB/120",
-    "reason": "material_identity_missing",
-    "category": "technology_operation",
-    "source_refs": [
-     "L3.9"
-    ],
-    "amount_rub": null
-   },
-   {
-    "source": "Короб ящика Н120\rKB/120",
-    "reason": "material_identity_missing",
-    "category": "technology_operation",
-    "source_refs": [
-     "L3.10"
-    ],
-    "amount_rub": null
-   },
-   {
-    "source": "Короб ящика Н120\rKB/120",
-    "reason": "material_identity_missing",
-    "category": "technology_operation",
-    "source_refs": [
-     "L3.12"
-    ],
-    "amount_rub": null
-   },
-   {
-    "source": "Короб ящика Н120\rKB/120",
-    "reason": "material_identity_missing",
-    "category": "technology_operation",
-    "source_refs": [
-     "L3.13"
-    ],
-    "amount_rub": null
-   },
-   {
-    "source": "Короб ящика Н120\rKB/120",
-    "reason": "material_identity_missing",
-    "category": "technology_operation",
-    "source_refs": [
-     "L3.15"
-    ],
-    "amount_rub": null
-   },
-   {
-    "source": "Короб ящика Н120\rKB/120",
-    "reason": "material_identity_missing",
-    "category": "technology_operation",
-    "source_refs": [
-     "L3.16"
-    ],
-    "amount_rub": null
-   },
    {
     "source": "Фиксатор задней стенки\rFZS",
     "reason": "no_exact_price_match",
@@ -39486,73 +39842,73 @@
   "configurations": {
    "base": {
     "name": "Стандарт",
-    "purchase_known": 71411.36,
-    "final_cash": 240848.36,
+    "purchase_known": 87503.36,
+    "final_cash": 291941.36,
     "complete": false,
-    "missing_count": 17
+    "missing_count": 9
    },
    "standard": {
     "name": "Премиум",
-    "purchase_known": 85478.94,
-    "final_cash": 285512.94,
+    "purchase_known": 101570.94,
+    "final_cash": 336607.94,
     "complete": false,
-    "missing_count": 17
+    "missing_count": 9
    },
    "comfort": {
     "name": "VIP",
-    "purchase_known": 113046.11000000002,
-    "final_cash": 373041.11,
+    "purchase_known": 129138.11000000002,
+    "final_cash": 424133.11,
     "complete": false,
-    "missing_count": 17
+    "missing_count": 9
    }
   },
   "snapshots": {
    "base": {
     "tier": "base",
     "name": "Стандарт",
-    "snapshot_hash": "2c1c57e2a5f090eb8c9b0401f0f28e51e9d06ea3526a4ecf2ab293d475f9ce5a",
-    "snapshot_file": "ORDER_BASE_SNAPSHOT_2c1c57e2a5f0.json",
-    "visualization_file": "ORDER_BASE_VISUAL_2c1c57e2a5f0.svg",
-    "visualization_sha256": "1afbd38bef041b0abc2351bc052c99616d6d11e4e3434d7164d3ff7d210dc4a4"
+    "snapshot_hash": "90361abba0f29443342db532b873e62d53ac9060591e481912ef9e5ef701afeb",
+    "snapshot_file": "ORDER_BASE_SNAPSHOT_90361abba0f2.json",
+    "visualization_file": "ORDER_BASE_VISUAL_90361abba0f2.svg",
+    "visualization_sha256": "b83dfc7018fb1cdd3dd10543d49b5d5ac7ec4cb05a890c495d3ed8ae3f81d473"
    },
    "standard": {
     "tier": "standard",
     "name": "Премиум",
-    "snapshot_hash": "46530fa9d94d69db8a16c90a6850f6688a5209b6edeafa74c78b30a07fe32cde",
-    "snapshot_file": "ORDER_STANDARD_SNAPSHOT_46530fa9d94d.json",
-    "visualization_file": "ORDER_STANDARD_VISUAL_46530fa9d94d.svg",
-    "visualization_sha256": "98b49f74a176296433ced2b198fed092296f784848cd6002ba8334cf456be07a"
+    "snapshot_hash": "dfe57089ca029a74aa758176022e2539d9989649ec541f98b7cf9dfe4eba25a6",
+    "snapshot_file": "ORDER_STANDARD_SNAPSHOT_dfe57089ca02.json",
+    "visualization_file": "ORDER_STANDARD_VISUAL_dfe57089ca02.svg",
+    "visualization_sha256": "a2979f3949bf7338c605013170bc48dbc651d85390976ab9c1b0a21c087fdfb6"
    },
    "comfort": {
     "tier": "comfort",
     "name": "VIP",
-    "snapshot_hash": "df9d190d3baf6951a317fe786bf78a1bb13cdd5bf2577049750136508c9ce695",
-    "snapshot_file": "ORDER_COMFORT_SNAPSHOT_df9d190d3baf.json",
-    "visualization_file": "ORDER_COMFORT_VISUAL_df9d190d3baf.svg",
-    "visualization_sha256": "07b238626df50deac738b2e25467af07e3fce972b325d801f1900345474cb9d8"
+    "snapshot_hash": "f3ab60fe38050aeeceb647f377076063d361cb1cfd4ab8b5d59648519accfb85",
+    "snapshot_file": "ORDER_COMFORT_SNAPSHOT_f3ab60fe3805.json",
+    "visualization_file": "ORDER_COMFORT_VISUAL_f3ab60fe3805.svg",
+    "visualization_sha256": "c4cb930c7ba4153c2892d5430e8278bd74c8e5e8e845721d69caebb99e18ca3c"
    }
   },
   "alternative_configurations": {
    "base": {
     "name": "Стандарт",
-    "purchase_known": 75541.57,
-    "final_cash": 253960.57,
+    "purchase_known": 91633.57,
+    "final_cash": 305054.57,
     "complete": false,
-    "missing_count": 8
+    "missing_count": 0
    },
    "standard": {
     "name": "Премиум",
-    "purchase_known": 89609.15000000001,
-    "final_cash": 298626.15,
+    "purchase_known": 105701.15,
+    "final_cash": 349719.15,
     "complete": false,
-    "missing_count": 8
+    "missing_count": 0
    },
    "comfort": {
     "name": "VIP",
-    "purchase_known": 117176.32,
-    "final_cash": 386154.32,
+    "purchase_known": 133268.32,
+    "final_cash": 437248.32,
     "complete": false,
-    "missing_count": 8
+    "missing_count": 0
    }
   },
   "note": "Заказ из 8 модулей рассчитан через PriceMatch, bazis_procurement и calculate_order."
@@ -39581,10 +39937,10 @@
      "U3",
      "T1"
     ],
-    "at": "2026-12-15T08:54:23.967676+00:00",
+    "at": "2026-12-15T09:19:10.459995+00:00",
     "pricing": "commercial_price_book"
    },
-   "at": "2026-12-15T08:54:23.967676+00:00"
+   "at": "2026-12-15T09:19:10.459995+00:00"
   }
  ]
 }

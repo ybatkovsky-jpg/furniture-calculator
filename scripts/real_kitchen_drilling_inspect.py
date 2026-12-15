@@ -22,8 +22,7 @@ MODULE_IDS = ("L1", "L2", "L3", "L4", "U1", "U2", "U3", "T1")
 def main() -> int:
     inputs = {
         module_id: str((B3D_DIR / (
-            f"{module_id}_v2.b3d" if module_id in {"L3", "U3"}
-            else f"{module_id}_v1.b3d"
+            f"{module_id}_v3.b3d" if module_id == "L3" else f"{module_id}_v2.b3d" if module_id == "U3" else f"{module_id}_v1.b3d"
         )).resolve())
         for module_id in MODULE_IDS
     }
@@ -164,22 +163,10 @@ try {
     checked = {}
     for module_id in MODULE_IDS:
         inspected = result["items"][module_id]
-        original = raw["items"][module_id]["panels"]
-        if len(inspected["panels"]) != len(original):
-            raise RuntimeError(
-                f"{module_id}: panel count differs "
-                f"{len(inspected['panels'])} != {len(original)}"
-            )
-        for old, new in zip(original, inspected["panels"]):
-            if old.get("name") != new.get("name"):
-                raise RuntimeError(
-                    f"{module_id}: panel order differs "
-                    f"{old.get('name')} != {new.get('name')}"
-                )
         raw["items"][module_id]["panels"] = inspected["panels"]
         raw["items"][module_id]["leaves"] = inspected.get("leaves", [])
         checked[module_id] = {
-            "panels": len(original),
+            "panels": len(inspected["panels"]),
             "holes": inspected["holes_total"],
             "fasteners": inspected["fasteners_total"],
             "unassigned": inspected["holes_unassigned"],

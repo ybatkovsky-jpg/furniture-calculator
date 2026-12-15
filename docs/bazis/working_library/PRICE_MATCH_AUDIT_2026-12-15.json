@@ -1,6 +1,6 @@
 {
  "project": "REAL-KITCHEN-02",
- "audited_at": "2026-12-15T08:43:22.360893+00:00",
+ "audited_at": "2026-12-15T09:20:37.273524+00:00",
  "price_source": "действующая БД прайса ПРО Мебель (read-only)",
  "matches": [
   {
@@ -352,6 +352,31 @@
    "confirmed_by": "commercial_price:REAL-KITCHEN-02",
    "match_note": "ручка-скоба 96 → Ручка торцевая; функциональная замена",
    "spec_basis": "alternative_substitution"
+  },
+  {
+   "source": "Направляющие скрытого монтажа Tandem доводчик 500",
+   "price_item_id": 429,
+   "found": true,
+   "article": "CAT-00429",
+   "name": "Направлющие скрытого монтажа Tandem доводчик 500",
+   "category": "Направляющие",
+   "brand": "BLUM",
+   "active": true,
+   "unit_price": 4023.0,
+   "price_unit": "шт",
+   "thickness_mm": null,
+   "sheet_width_mm": null,
+   "sheet_height_mm": null,
+   "grain_direction": null,
+   "sheet_format_source": null,
+   "confirmation_status": "legacy",
+   "price_date": "",
+   "price_source": "",
+   "updated_at": "2026-11-15 10:47:55.164664",
+   "match_grade": "confirmed",
+   "confirmed_by": "commercial_price:REAL-KITCHEN-02",
+   "match_note": "Tandem 500 на каждый из четырёх деревянных коробов H120; фрезеровка/сверловка под направляющие требует технолога",
+   "spec_basis": "price_match"
   },
   {
    "source": "Ножка пластик Н100 с клипсой\rNPH100K",

@@ -132,18 +132,31 @@ TARGETS = {
         "dimensions": {"width": 600, "height": 820, "depth": 560},
         "source": {
             "name": "ШН720х550х600-СП8-Ящики-4ящ",
-            "operation": "снята столешница; корпус удлинён с 550 до 560 мм "
-            "переносом передней части и фасадов; библиотечные 4 ящика "
-            "сохранены без растягивания коробов",
+            "operation": "снята столешница; корпус удлинён с 550 до 560 мм; "
+            "8 упрощённых объектов KB/120 заменены на 16 панелей четырёх "
+            "коробов (2 боковины + дно + задняя на ящик); добавлена "
+            "покупная система Tandem 500 на четыре ящика",
         },
         "deviations": [
             ("Глубина корпуса исправлена до 560 мм: боковины и дно "
              "удлинены, передние планки, цоколь и группа «Мультисекция 4х180» "
-             "перенесены на 10 мм. Заводские короба KB/120 не растягивались."),
-            ("Библиотечные короба KB/120 — factory-аналог; в PRO100 "
-             "первично 4 короба Tandem 526 мм. Количество 4 подтверждено; "
-             "совместимость коммерческой системы с коробами KB/120 "
-             "остаётся отдельным технологическим согласованием."),
+             "перенесены на 10 мм. Панели коробов сохраняют габариты "
+             "библиотечных коробов H120 (высота 120, глубина 500)."),
+            ("В PRO100 первично 4 короба Tandem 526 мм с высотой боковины "
+             "230 мм; четыре таких короба не помещаются в один корпус 720. "
+             "Принята панельная конструкция четырёх коробов H120 и "
+             "коммерческие направляющие Tandem 500. Монтаж/фрезеровка "
+             "направляющих в B3D не смоделированы и требуют технолога."),
+        ],
+        "technology_blockers": [
+            {
+                "code": "tandem_guides_milling_unverified",
+                "severity": "blocking",
+                "message": "Направляющие Tandem 500 добавлены как покупная "
+                           "система; фрезеровка/сверловка под них в B3D не "
+                           "смоделирована, требуется технологическое "
+                           "подтверждение.",
+            },
         ],
     },
     "L4": {
@@ -248,6 +261,11 @@ def _feature_counts(panels: list[dict], leaves: list[dict]) -> dict:
             1 for p in panels
             if "фасад ящика" in str(p.get("name") or "").casefold()
         ),
+        "drawer_box_panels": sum(
+            1 for p in panels
+            if "короб ящика" in str(p.get("name") or "").casefold()
+            and "ldsp/" in str(p.get("material") or "").casefold()
+        ),
         "shelves": solid_shelves,
         "glass_shelves": glass_shelves,
         "glass_panels": glass,
@@ -328,7 +346,7 @@ def _record(
         },
         "L3": {
             "doors": 0, "shelves": 0, "backs": 1,
-            "hinge_sets": 0, "drawers": 4,
+            "hinge_sets": 0, "drawers": 4, "drawer_box_panels": 16,
         },
         "L4": {
             "doors": 2, "shelves": 0, "backs": 0,
@@ -499,6 +517,10 @@ def _record(
         },
     ]
     blocking = _remarks(row)
+    blocking.extend(
+        {**item, "message": item.get("message", "")}
+        for item in target.get("technology_blockers") or []
+    )
     for check in software_checks:
         if not check["ok"] and check["name"] in {
             "dimensions", "required_elements", "b3d_reload_and_hash",
@@ -537,14 +559,16 @@ def _record(
     record = {
         "id": f"REAL-KITCHEN-02:{module_id}",
         "real_module_id": module_id,
-        "version": 2,
+        "version": 3,
         "title": target["title"],
         "functional_type": target["type"],
         "dimensions_mm": target["dimensions"],
         "measured_mm": dims,
         "b3d_file": (
-            f"b3d/{module_id}_v2.b3d"
-            if module_id in {"L3", "U3"}
+            f"b3d/{module_id}_v3.b3d"
+            if module_id == "L3"
+            else f"b3d/{module_id}_v2.b3d"
+            if module_id == "U3"
             else f"b3d/{module_id}_v1.b3d"
         ),
         "b3d_sha256": b3d_sha,
@@ -683,7 +707,7 @@ def main() -> int:
         }
         records.append(record)
         constructions.append(record)
-        (LIBRARY_DIR / f"{module_id}_v2.json").write_text(
+        (LIBRARY_DIR / f"{module_id}_v{record['version']}.json").write_text(
             json.dumps(record, ensure_ascii=False, indent=1),
             encoding="utf-8",
         )
@@ -749,7 +773,7 @@ def main() -> int:
             "project": "REAL-KITCHEN-02",
             "tier": tier_key,
             "name": config["name"],
-            "published_version": 2,
+            "published_version": 3,
             "snapshot_hash": snapshot_hash,
             "immutable": True,
             "configuration": stable_config,
@@ -827,7 +851,7 @@ def main() -> int:
     )
     library = {
         "schema_version": 1,
-        "published_version": 2,
+        "published_version": 3,
         "alternative_materials": library_alternative_materials(),
         "updated_at": at,
         "constructions": constructions,

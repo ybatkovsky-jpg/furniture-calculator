@@ -97,6 +97,12 @@ MATERIAL_MATCHES: tuple[dict[str, Any], ...] = (
         "note": "ручка-скоба 96 → Ручка торцевая; функциональная замена",
     },
     {
+        "source_name": "Направляющие скрытого монтажа Tandem доводчик 500",
+        "source_category": "hardware", "source_unit": "шт", "price_item_id": 429,
+        "note": "Tandem 500 на каждый из четырёх деревянных коробов H120; "
+                "фрезеровка/сверловка под направляющие требует технолога",
+    },
+    {
         "source_name": "Ножка пластик Н100 с клипсой\rNPH100K",
         "source_category": "hardware", "source_unit": "шт", "price_item_id": 524,
         "note": "ножка Н100 с клипсой → Регулируемая опора",
@@ -590,6 +596,22 @@ def library_tree_to_spec(tree: dict, module_id: str) -> BazisSpec:
             "cad_source": module_id,
         })
     extra_materials.extend(_hardware_rows(module_id, tree.get("leaves") or []))
+    if module_id == "L3":
+        extra_materials.append({
+            "name": "Направляющие скрытого монтажа Tandem доводчик 500",
+            "code": "TANDEM500",
+            "quantity": 4,
+            "unit": "шт",
+            "price": None,
+            "object_count": 0,
+            "purchase_verified": True,
+            "quantity_verified": True,
+            "quantity_status": "verified",
+            "quantity_basis": "four_drawer_boxes_one_tandem_set_each",
+            "cad_source": "L3",
+            "note": "Расчётное количество: 4 короба × 1 комплект Tandem 500; "
+                    "фрезеровка/сверловка под направляющие не смоделирована.",
+        })
     product = {
         "name": f"{module_id} — библиотечная конструкция",
         "article": module_id,

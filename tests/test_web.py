@@ -870,7 +870,7 @@ def test_working_library_approval_endpoint_records_version_and_actor(
         )
         # Механизм подписи проверяем отдельно от блокеров: в тестовой БД
         # снимаем только блокировки, публикационный JSON не меняется.
-        record["version"] = 3
+        record["version"] = 4
         record["version_hash"] = "d" * 64
         record["blocking_remarks"] = []
         record["technology_acceptance"]["blocking_remarks"] = []
@@ -882,7 +882,7 @@ def test_working_library_approval_endpoint_records_version_and_actor(
     record = asyncio.run(prepare())
     response = client.post("/api/working-library/approve", json={
         "construction_id": record["id"],
-        "version": 3,
+        "version": 4,
         "role": "manager",
         "evidence": "принят менеджером по спецификации",
         "b3d_sha256": record["b3d_sha256"],
@@ -895,7 +895,7 @@ def test_working_library_approval_endpoint_records_version_and_actor(
         item for item in asyncio.run(load_library_db())["constructions"]
         if item["id"] == record["id"]
     )
-    assert saved_record["approvals"]["manager"]["version"] == 3
+    assert saved_record["approvals"]["manager"]["version"] == 4
     assert saved_record["approval_status"] == "pending"
     assert any(
         entry.get("action") == "approval"
@@ -914,5 +914,5 @@ def test_working_library_api_lists_verified_constructions(library_database) -> N
     assert by_id["L1"]["status"] == "software_checked_with_blockers"
     assert by_id["U1"]["status"] == "software_checked_with_blockers"
     assert by_id["L1"]["approvals"] == {}
-    assert by_id["L1"]["version"] == 2
+    assert by_id["L1"]["version"] == 3
     assert by_id["L1"]["blocking_remarks"]

@@ -127,6 +127,35 @@ def test_combined_l1_u1_order_has_joint_nesting_and_common_finance():
     assert combined["missing"]
 
 
+def test_all_eight_modules_are_prepared_and_acceptance_is_separate():
+    library = _library()
+    by_id = {item["real_module_id"]: item for item in library["constructions"]}
+    assert set(by_id) == {"L1", "L2", "L3", "L4", "U1", "U2", "U3", "T1"}
+    for record in by_id.values():
+        assert (LIBRARY_DIR / record["b3d_file"]).is_file()
+        assert record["approval_status"] == "pending"
+        assert record["approvals"] == {}
+        assert record["blocking_remarks"]
+        assert record["technology_acceptance"]["status"] == "pending"
+        assert record["software_verification"]["status"] == "failed"
+        assert record["financial"]["final_cash"] >= record["financial"]["purchase_known"]
+        assert record["procurement"]["nesting"] or record["procurement"]["lines"]
+    assert by_id["U2"]["software_verification"]["checks"][1]["detail"]["actual"]["doors"] == 1
+    assert by_id["U2"]["software_verification"]["checks"][1]["detail"]["actual"]["glass_shelves"] == 3
+    # L3: библиотечная глубина 550 против цели 560 — размер не скрыт.
+    l3_dims = by_id["L3"]["software_verification"]["checks"][0]
+    assert l3_dims["ok"] is False
+    assert l3_dims["detail"]["actual"]["depth"] == 550
+    # U3: три створки, но библиотечных петель только 4 — комплектность не скрыта.
+    u3_checks = {
+        item["name"]: item for item in by_id["U3"]["software_verification"]["checks"]
+    }
+    assert u3_checks["dimensions"]["ok"] is True
+    assert u3_checks["required_elements"]["ok"] is False
+    assert u3_checks["required_elements"]["detail"]["actual"]["doors"] == 3
+    assert u3_checks["required_elements"]["detail"]["actual"]["hinge_sets"] == 4
+
+
 def test_approval_requires_both_roles_and_is_blocked_by_remarks():
     library = copy.deepcopy(_library())
     record = _record(library, "L1")

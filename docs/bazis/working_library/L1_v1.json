@@ -45,7 +45,7 @@
     "width_mm": 560,
     "height_mm": 704.0000000000001,
     "thickness_mm": 16,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШН Бок пр",
@@ -53,7 +53,7 @@
     "width_mm": 560,
     "height_mm": 704.0000000000001,
     "thickness_mm": 16,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШН Дно накл",
@@ -61,7 +61,7 @@
     "width_mm": 699.9999999999999,
     "height_mm": 560,
     "thickness_mm": 16,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШН Планка",
@@ -69,7 +69,7 @@
     "width_mm": 667.9999999999997,
     "height_mm": 80.00000000000017,
     "thickness_mm": 16,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШН Планка",
@@ -77,7 +77,7 @@
     "width_mm": 667.9999999999997,
     "height_mm": 80.00000000000017,
     "thickness_mm": 16,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШН Стенка",
@@ -85,7 +85,7 @@
     "width_mm": 681.9999999999999,
     "height_mm": 709.9999999999999,
     "thickness_mm": 4,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШН Полка",
@@ -93,7 +93,7 @@
     "width_mm": 665.9999999999998,
     "height_mm": 520,
     "thickness_mm": 16,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШН Дверь лв",
@@ -101,7 +101,7 @@
     "width_mm": 346.9999999999927,
     "height_mm": 717.0000000000003,
     "thickness_mm": 19,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШН Дверь пр",
@@ -109,7 +109,7 @@
     "width_mm": 346.9999999999927,
     "height_mm": 717.0000000000003,
     "thickness_mm": 19,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШН Цоколь",
@@ -117,11 +117,12 @@
     "width_mm": 699.9999999999999,
     "height_mm": 100.00000000000007,
     "thickness_mm": 16,
-    "holes": null
+    "holes": []
    }
   ],
   "features": {
    "doors": 2,
+   "drawers": 0,
    "shelves": 1,
    "glass_shelves": 0,
    "glass_panels": 0,
@@ -3210,10 +3211,12 @@
       "shelves": 1,
       "glass_shelves": 0,
       "backs": 1,
-      "hinge_sets": 4
+      "hinge_sets": 4,
+      "drawers": 0
      },
      "actual": {
       "doors": 2,
+      "drawers": 0,
       "shelves": 1,
       "glass_shelves": 0,
       "glass_panels": 0,
@@ -3237,6 +3240,7 @@
     "ok": false,
     "detail": {
      "panels_with_holes": 0,
+     "total_holes": 0,
      "note": "B3D API Holes проверен; у библиотечных панелей отверстий нет — сверловка не выгружена/не выполнена"
     }
    }
@@ -3382,7 +3386,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T06:19:54.359638+00:00",
+   "at": "2026-12-15T06:33:26.783352+00:00",
    "details": {
     "source": "ШН720х550х700-СП8-2Д-1П",
     "b3d_sha256": "ce939de9606b2d8524aad129e65d476a68d6f9b2c1b81e0f919d6cf2e0fbecf4",
@@ -3395,7 +3399,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T06:19:54.359638+00:00",
+   "at": "2026-12-15T06:33:26.783352+00:00",
    "details": {
     "status": "failed",
     "checks": [

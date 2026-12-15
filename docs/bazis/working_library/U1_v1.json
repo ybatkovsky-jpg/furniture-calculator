@@ -46,7 +46,7 @@
     "width_mm": 350.00000000000006,
     "height_mm": 720,
     "thickness_mm": 16,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШВ Бок пр",
@@ -54,7 +54,7 @@
     "width_mm": 350,
     "height_mm": 720,
     "thickness_mm": 16,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШВ Стяжка",
@@ -62,7 +62,7 @@
     "width_mm": 667.9999999999998,
     "height_mm": 350,
     "thickness_mm": 16,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШВ Стяжка",
@@ -70,7 +70,7 @@
     "width_mm": 667.9999999999998,
     "height_mm": 326,
     "thickness_mm": 16,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШВ Стенка",
@@ -78,7 +78,7 @@
     "width_mm": 681.9999999999999,
     "height_mm": 702,
     "thickness_mm": 4,
-    "holes": null
+    "holes": []
    },
    {
     "name": "Профиль KB93",
@@ -86,7 +86,7 @@
     "width_mm": null,
     "height_mm": null,
     "thickness_mm": 667.9999999999997,
-    "holes": null
+    "holes": []
    },
    {
     "name": "Витрина лв",
@@ -94,7 +94,7 @@
     "width_mm": 690.9999999999928,
     "height_mm": 711,
     "thickness_mm": 18,
-    "holes": null
+    "holes": []
    },
    {
     "name": "Профиль 108",
@@ -102,7 +102,7 @@
     "width_mm": null,
     "height_mm": null,
     "thickness_mm": 617.4525264643141,
-    "holes": null
+    "holes": []
    },
    {
     "name": "Профиль 108",
@@ -110,7 +110,7 @@
     "width_mm": null,
     "height_mm": null,
     "thickness_mm": 636.4769805100544,
-    "holes": null
+    "holes": []
    },
    {
     "name": "Профиль 108",
@@ -118,7 +118,7 @@
     "width_mm": null,
     "height_mm": null,
     "thickness_mm": 636.4769805100544,
-    "holes": null
+    "holes": []
    },
    {
     "name": "Профиль 108",
@@ -126,7 +126,7 @@
     "width_mm": null,
     "height_mm": null,
     "thickness_mm": 617.4525264643141,
-    "holes": null
+    "holes": []
    },
    {
     "name": "Стекло",
@@ -134,7 +134,7 @@
     "width_mm": 559.0000000000001,
     "height_mm": 579,
     "thickness_mm": 4,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШВ Полка-стекло",
@@ -142,7 +142,7 @@
     "width_mm": 668,
     "height_mm": 320.00000000000006,
     "thickness_mm": 5,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШВ Полка-стекло",
@@ -150,7 +150,7 @@
     "width_mm": 668,
     "height_mm": 320.00000000000006,
     "thickness_mm": 5,
-    "holes": null
+    "holes": []
    },
    {
     "name": "ШВ Полка-стекло",
@@ -158,11 +158,12 @@
     "width_mm": 668,
     "height_mm": 320.00000000000006,
     "thickness_mm": 5,
-    "holes": null
+    "holes": []
    }
   ],
   "features": {
    "doors": 1,
+   "drawers": 0,
    "shelves": 0,
    "glass_shelves": 3,
    "glass_panels": 4,
@@ -2714,10 +2715,12 @@
       "hinge_sets": 2,
       "glass_panels": 4,
       "profiles_108": 4,
-      "glass_holders": 12
+      "glass_holders": 12,
+      "drawers": 0
      },
      "actual": {
       "doors": 1,
+      "drawers": 0,
       "shelves": 0,
       "glass_shelves": 3,
       "glass_panels": 4,
@@ -2741,6 +2744,7 @@
     "ok": false,
     "detail": {
      "panels_with_holes": 0,
+     "total_holes": 0,
      "note": "B3D API Holes проверен; у библиотечных панелей отверстий нет — сверловка не выгружена/не выполнена"
     }
    }
@@ -2854,7 +2858,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T06:19:54.359638+00:00",
+   "at": "2026-12-15T06:33:26.783352+00:00",
    "details": {
     "source": "ШВ720х300х700-СП8-2Д-1П",
     "b3d_sha256": "af9eb448d190faaee0a11760b3021ba9dd90963d67b2ffb3a54b3bf573a59fba",
@@ -2867,7 +2871,7 @@
     "type": "automation",
     "id": "working-library-builder"
    },
-   "at": "2026-12-15T06:19:54.359638+00:00",
+   "at": "2026-12-15T06:33:26.783352+00:00",
    "details": {
     "status": "failed",
     "checks": [

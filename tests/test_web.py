@@ -900,6 +900,7 @@ def test_working_library_api_lists_verified_constructions() -> None:
     by_id = {
         item["real_module_id"]: item for item in data["constructions"]
     }
+    assert set(by_id) == {"L1", "L2", "L3", "L4", "U1", "U2", "U3", "T1"}
     assert by_id["L1"]["status"] == "software_checked_with_blockers"
     assert by_id["U1"]["status"] == "software_checked_with_blockers"
     assert by_id["L1"]["approvals"] == {}

@@ -27,7 +27,7 @@ from app.services.bazis_working_library import (
 )
 from app.services.pricing_policy import load_policy_from_sqlite
 
-RAW = LIBRARY_DIR / "raw" / "final_L1_U1.json"
+RAW = LIBRARY_DIR / "raw" / "final_all_modules.json"
 B3D_DIR = LIBRARY_DIR / "b3d"
 DB_PATH = ROOT / "data" / "furniture.db"
 
@@ -71,6 +71,99 @@ TARGETS = {
             "использован профиль GOLA. Это вариант библиотечной сборки."),
             ("Задняя стенка ЛДВП 4 мм вместо ХДФ 3 мм; правая пара "
             "петель удалена вместе с правой створкой."),
+        ],
+    },
+    "U2": {
+        "title": "U2 — стеклянная витрина 900×720×350, 1 дверь, 3 полки",
+        "type": "upper_glass",
+        "dimensions": {"width": 900, "height": 720, "depth": 350},
+        "source": {
+            "name": "ШВ720х300х900-СП8-2Д-1П",
+            "operation": "глубина 300→350 ElasticResize; створки и полка "
+            "ЛДСП заменены витринной дверью 18 мм и 3 стеклянными полками",
+        },
+        "deviations": [
+            ("Повторён принятый рецепт U1: библиотечный корпус + витринная "
+            "дверь Фасад 18мм, 1ДВ-ФН, профиль + три стеклянные полки 5 мм."),
+            ("Панель двери 891×711 мм; профиль-ручка KB93 сохранён как в "
+            "библиотечной базе; сверловка в B3D не выгружена."),
+        ],
+    },
+    "U3": {
+        "title": "U3 — верхний шкаф 1100×720×350, 3 двери",
+        "type": "upper",
+        "dimensions": {"width": 1100, "height": 720, "depth": 350},
+        "source": {
+            "name": "ШВ720х300х900-СП8-2Д-1П (композиция)",
+            "operation": "корпус U3_body350 шириной 1100; две библиотечные "
+            "створки заменены тремя дверями из фрагмента Фасад 18мм, "
+            "Дверь лв, накладная -3-3",
+        },
+        "deviations": [
+            ("Третья створка добавлена панелью из библиотечного фрагмента; "
+            "в корпусе осталась библиотечная пара петель (4 чашки) — "
+            "для трёх створок требуется подтверждение/добавление петель "
+            "и монтажных планок."),
+        ],
+    },
+    "L2": {
+        "title": "L2 — база под духовку 800×820×560, без дверей",
+        "type": "lower_oven",
+        "dimensions": {"width": 800, "height": 820, "depth": 560},
+        "source": {
+            "name": "ШН720х550х800-СП8-2Д-1П",
+            "operation": "сняты двери, петли и столешница; полка оставлена "
+            "как библиотечная опорная полка ниши духовки",
+        },
+        "deviations": [
+            ("Духовка не моделируется и не входит в библиотечный B3D; "
+            "ниша подготовлена из библиотечного корпуса, дверцы удалены."),
+        ],
+    },
+    "L3": {
+        "title": "L3 — база с 4 ящиками 600×820×560",
+        "type": "lower_drawers",
+        "dimensions": {"width": 600, "height": 820, "depth": 560},
+        "source": {
+            "name": "ШН720х550х600-СП8-Ящики-4ящ",
+            "operation": "снята столешница; библиотечные 4 ящика и фасады "
+            "сохранены без растягивания заводских коробов",
+        },
+        "deviations": [
+            ("Глубина корпуса библиотеки 550 мм при цели 560 мм: заводские "
+            "ящичные короба не растягивались; нужна технологическая "
+            "вставка/пересборка задней стенки."),
+            ("Библиотечные короба KB/120 — factory-аналог; в PRO100 "
+            "первично 4 короба Tandem 526 мм. Количество 4 подтверждено."),
+        ],
+    },
+    "L4": {
+        "title": "L4 — база под мойку 1000×820×560, 2 двери",
+        "type": "lower_sink",
+        "dimensions": {"width": 1000, "height": 820, "depth": 560},
+        "source": {
+            "name": "ШН720х550х800-СП8-2Д-мойка",
+            "operation": "библиотечная мойка расширена до 1000 мм; "
+            "столешница снята; двери и корпус сохранены",
+        },
+        "deviations": [
+            ("Конструкция получена расширением библиотечной 800-мойки до "
+            "1000 мм; чаша мойки и столешница не входят в библиотечный B3D."),
+        ],
+    },
+    "T1": {
+        "title": "T1 — высокий блок холодильника 700×2470×600, 1 дверь",
+        "type": "tall_fridge",
+        "dimensions": {"width": 700, "height": 2470, "depth": 600},
+        "source": {
+            "name": "ШП2540х550х700-СП8-Шкаф-2Д-1Д",
+            "operation": "высота -70, глубина +50; две библиотечные дверцы "
+            "заменены одной полноширинной дверью из фрагмента ШП Фасад "
+            "18мм, Дверь лв; правая группа петель удалена",
+        },
+        "deviations": [
+            ("Одна дверь 697×2367 мм из библиотечного фрагмента; "
+            "левая группа петель сохранена, правая удалена."),
         ],
     },
 }
@@ -131,6 +224,10 @@ def _feature_counts(panels: list[dict], leaves: list[dict]) -> dict:
     ]
     return {
         "doors": doors,
+        "drawers": sum(
+            1 for p in panels
+            if "фасад ящика" in str(p.get("name") or "").casefold()
+        ),
         "shelves": solid_shelves,
         "glass_shelves": glass_shelves,
         "glass_panels": glass,
@@ -203,12 +300,37 @@ def _record(
     expected = {
         "L1": {
             "doors": 2, "shelves": 1, "glass_shelves": 0,
-            "backs": 1, "hinge_sets": 4,
+            "backs": 1, "hinge_sets": 4, "drawers": 0,
+        },
+        "L2": {
+            "doors": 0, "shelves": 1, "backs": 1,
+            "hinge_sets": 0, "drawers": 0,
+        },
+        "L3": {
+            "doors": 0, "shelves": 0, "backs": 1,
+            "hinge_sets": 0, "drawers": 4,
+        },
+        "L4": {
+            "doors": 2, "shelves": 0, "backs": 0,
+            "hinge_sets": 4, "drawers": 0,
         },
         "U1": {
             "doors": 1, "shelves": 0, "glass_shelves": 3,
             "backs": 1, "hinge_sets": 2, "glass_panels": 4,
-            "profiles_108": 4, "glass_holders": 12,
+            "profiles_108": 4, "glass_holders": 12, "drawers": 0,
+        },
+        "U2": {
+            "doors": 1, "shelves": 0, "glass_shelves": 3,
+            "backs": 1, "hinge_sets": 2, "glass_panels": 4,
+            "profiles_108": 4, "glass_holders": 12, "drawers": 0,
+        },
+        "U3": {
+            "doors": 3, "shelves": 1, "backs": 1,
+            "hinge_sets": 6, "drawers": 0,
+        },
+        "T1": {
+            "doors": 1, "shelves": 5, "backs": 1,
+            "hinge_sets": 5, "drawers": 0,
         },
     }[module_id]
     dims_ok = (
@@ -227,11 +349,12 @@ def _record(
             "Профиль 108 стеклодержатель\rPPG108G",
         }
     )
-    drilling_ok = holes_present and all(
-        not (panel.get("holes") or [])
+    total_holes = sum(
+        len(panel.get("holes") or [])
         for panel in tree.get("panels") or []
         if isinstance(panel.get("holes"), list)
     )
+    drilling_ok = holes_present and total_holes > 0
     software_checks = [
         {
             "name": "dimensions",
@@ -256,12 +379,23 @@ def _record(
                     1 for panel in tree.get("panels") or []
                     if panel.get("holes")
                 ),
+                "total_holes": total_holes,
                 "note": "B3D API Holes проверен; у библиотечных панелей "
                         "отверстий нет — сверловка не выгружена/не выполнена",
             },
         },
     ]
     blocking = _remarks(row)
+    for check in software_checks:
+        if not check["ok"] and check["name"] in {
+            "dimensions", "required_elements", "b3d_reload_and_hash",
+        }:
+            blocking.append({
+                "code": f"software_{check['name']}",
+                "severity": "blocking",
+                "message": f"Программная проверка не пройдена: {check['name']}",
+                "detail": check.get("detail"),
+            })
     if not drilling_ok:
         blocking.append({
             "code": "drilling_not_in_b3d",
@@ -270,7 +404,19 @@ def _record(
                        "должна быть выполнена/принята технологом.",
         })
     tech_status = "pending" if blocking else "not_required"
-    status = "software_checked_with_blockers" if blocking else "software_checked"
+    structural_failed = any(
+        not check["ok"] for check in software_checks
+        if check["name"] in {
+            "dimensions", "required_elements", "b3d_reload_and_hash",
+        }
+    )
+    status = (
+        "software_check_failed"
+        if structural_failed
+        else "software_checked_with_blockers"
+        if blocking
+        else "software_checked"
+    )
     record = {
         "id": f"REAL-KITCHEN-02:{module_id}",
         "real_module_id": module_id,
@@ -364,14 +510,15 @@ def main() -> int:
     policy = load_policy_from_sqlite(args.database)
     at = datetime.now(UTC).isoformat()
     library = load_library()
+    module_ids = ("L1", "L2", "L3", "L4", "U1", "U2", "U3", "T1")
     constructions = [
         item for item in library.get("constructions", [])
-        if item.get("real_module_id") not in {"L1", "U1"}
+        if item.get("real_module_id") not in module_ids
     ]
     records = []
-    for module_id, key in (("L1", "l1"), ("U1", "u1")):
+    for module_id in module_ids:
         record = _record(
-            module_id, raw["items"][key],
+            module_id, raw["items"][module_id],
             catalog=catalog, policy=policy, at=at,
         )
         records.append(record)
@@ -381,9 +528,9 @@ def main() -> int:
             encoding="utf-8",
         )
     combined = combined_library_spec(
-        {"L1": raw["items"]["l1"], "U1": raw["items"]["u1"]},
+        {module_id: raw["items"][module_id] for module_id in module_ids},
         catalog, policy, tier_key="base",
-        job_id="working-library-order-l1-u1",
+        job_id="working-library-order-all8",
     )
     (LIBRARY_DIR / "COMBINED_NESTING_2026-12-15.json").write_text(
         json.dumps(combined, ensure_ascii=False, indent=1, default=str),
@@ -400,14 +547,14 @@ def main() -> int:
             "final_cash": combined["financial"]["final_cash"],
             "complete": combined["complete"],
             "missing": combined["missing"],
-            "note": "Заказ L1+U1 рассчитан через PriceMatch, "
+        "note": "Заказ из 8 модулей рассчитан через PriceMatch, "
                     "bazis_procurement и calculate_order.",
         },
     }
     library["propagation"] = {
-        "status": "software_checked_with_blockers",
-        "note": "L1/U1 пересчитаны через коммерческий прайс; остальные "
-                "модули готовятся тем же конвейером.",
+        "status": "all_modules_prepared",
+        "note": "Восемь модулей собраны и пересчитаны через коммерческий "
+                "прайс; блокирующие замечания не скрыты.",
     }
     save_library(library)
     append_journal(
@@ -415,7 +562,7 @@ def main() -> int:
         action="working_library_published",
         actor={"type": "automation", "id": "working-library-builder"},
         details={
-            "modules": ["L1", "U1"], "at": at,
+            "modules": list(module_ids), "at": at,
             "pricing": "commercial_price_book",
         },
     )
@@ -438,7 +585,7 @@ def main() -> int:
         }
         for record in records
     }
-    summary["order_l1_u1"] = {
+    summary["order_all8"] = {
         "purchase_known": combined["financial"]["purchase_known"],
         "final_cash": combined["financial"]["final_cash"],
         "nesting": [

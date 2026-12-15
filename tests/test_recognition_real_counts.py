@@ -15,8 +15,8 @@ def test_real_page_count_f1_reports_available_classes_honestly():
     )
     classes = report["classes"]
     assert classes["doors"]["pages"] == 9
-    assert classes["doors"]["f1"] == 0.717
-    assert classes["modules"]["f1"] == 0.7143
+    assert classes["doors"]["f1"] == 0.76
+    assert classes["modules"]["f1"] == 0.8
     assert classes["drawers"]["f1"] == 1.0
     assert classes["shelves"]["f1"] is None
     assert classes["niches"]["f1"] is None

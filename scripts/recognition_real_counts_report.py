@@ -40,6 +40,10 @@ CLASS_FIELD = {
 def _prediction_counts(prediction: dict[str, Any]) -> dict[str, int]:
     counts = {key: 0 for key in CLASS_FIELD}
     for module in prediction.get("modules") or []:
+        # Перегородка/кровать/стеновая панель — не корпусной модуль.
+        # Класс other не должен раздувать счётчик мебели.
+        if str(module.get("class") or "").casefold() == "other":
+            continue
         counts["modules"] += 1
         for key in ("doors", "drawers", "shelves", "niches"):
             counts[key] += int(
@@ -114,7 +118,9 @@ def main() -> int:
         "note": (
             "Счётный F1 по доступным эталонам 10 реальных страниц. "
             "Это не bbox-F1: объектные координаты на реальных листах "
-            "не размечены; страницы с None исключены по классу."
+            "не размечены; страницы с None исключены по классу. "
+            "Модули класса other (кровать/перегородка/стеновая панель) "
+            "не считаются корпусной мебелью."
         ),
         "classes": {
             key: _count_f1(values)

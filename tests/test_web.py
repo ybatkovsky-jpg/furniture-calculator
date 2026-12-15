@@ -800,3 +800,28 @@ def test_recalc_updates_saved_snapshot(monkeypatch) -> None:
     assert response.status_code == 200
     assert len(server.QUOTES[quote]["modules"]) == 1
     assert server.QUOTES[quote]["quote"]  # снимок пересобран
+
+
+def test_real_kitchen_b_acceptance_page_and_model() -> None:
+    page = client.get("/real-kitchen-02/b")
+    assert page.status_code == 200
+    assert "REAL-KITCHEN-02" in page.text
+    assert "production_verified" in page.text
+    assert "T1" in page.text
+    assert "B3D" in page.text
+
+    api = client.get("/api/real-kitchen-02/b-modules")
+    assert api.status_code == 200
+    data = api.json()
+    assert len(data["comparison"]["modules"]) == 8
+    assert data["model_available"] is True
+
+    image = client.get(
+        "/api/real-kitchen-02/b-image/T1_front_internal.svg"
+    )
+    assert image.status_code == 200
+    assert "image/svg+xml" in image.headers["content-type"]
+
+    model = client.get("/api/real-kitchen-02/b3d")
+    assert model.status_code == 200
+    assert len(model.content) > 100_000

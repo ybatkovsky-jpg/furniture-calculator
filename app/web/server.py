@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import asyncio
+import html
 import json
 import logging
 import shutil
@@ -587,6 +588,9 @@ async function recalc() {{
 
 
 MODULE_LIBRARY_PATH = Path("docs") / "module_library_2026-12-13.json"
+REAL_KITCHEN_B_DIR = Path("docs") / "bazis" / "real_kitchen_02"
+REAL_KITCHEN_B_IMAGES = REAL_KITCHEN_B_DIR / "b_acceptance"
+REAL_KITCHEN_B_MODEL = REAL_KITCHEN_B_DIR / "b3d" / "REAL_KITCHEN_02_B_ACTUAL.b3d"
 
 
 @app.get("/api/module-library")
@@ -596,6 +600,176 @@ async def module_library() -> JSONResponse:
     if not path.exists():
         return JSONResponse({"version": None, "count": 0, "modules": []})
     return JSONResponse(json.loads(path.read_text(encoding="utf-8")))
+
+
+def _real_kitchen_b_data() -> tuple[dict, dict]:
+    comparison_path = REAL_KITCHEN_B_DIR / "B_ACTUAL_COMPARISON_2026-12-15.json"
+    manifest_path = REAL_KITCHEN_B_DIR / "B_ACTUAL_MODULES_2026-12-15.json"
+    if not comparison_path.exists() or not manifest_path.exists():
+        return {}, {}
+    return (
+        json.loads(comparison_path.read_text(encoding="utf-8")),
+        json.loads(manifest_path.read_text(encoding="utf-8")),
+    )
+
+
+@app.get("/api/real-kitchen-02/b-modules")
+async def real_kitchen_b_modules() -> JSONResponse:
+    comparison, manifest = _real_kitchen_b_data()
+    return JSONResponse({
+        "comparison": comparison,
+        "manifest": manifest,
+        "model_available": REAL_KITCHEN_B_MODEL.is_file(),
+    })
+
+
+@app.get("/api/real-kitchen-02/b-image/{filename}")
+async def real_kitchen_b_image(filename: str) -> FileResponse:
+    if "/" in filename or "\\" in filename or not filename.endswith(".svg"):
+        raise HTTPException(404, "Изображение не найдено")
+    path = REAL_KITCHEN_B_IMAGES / filename
+    if not path.is_file():
+        raise HTTPException(404, "Изображение не найдено")
+    return FileResponse(path, media_type="image/svg+xml")
+
+
+@app.get("/api/real-kitchen-02/b3d")
+async def real_kitchen_b3d() -> FileResponse:
+    if not REAL_KITCHEN_B_MODEL.is_file():
+        raise HTTPException(404, "Модель B3D ещё не собрана")
+    return FileResponse(
+        REAL_KITCHEN_B_MODEL,
+        media_type="application/octet-stream",
+        filename="REAL_KITCHEN_02_B_ACTUAL.b3d",
+    )
+
+
+@app.get("/real-kitchen-02/b", response_class=HTMLResponse)
+async def real_kitchen_b_page() -> HTMLResponse:
+    """Технологическая приёмка фактических модулей B с изображениями B3D."""
+    comparison, manifest = _real_kitchen_b_data()
+    modules = comparison.get("modules") or []
+    manifest_by_id = {
+        str(row.get("id")): row for row in manifest.get("modules") or []
+    }
+    cards: list[str] = []
+    for row in modules:
+        module_id = str(row.get("id"))
+        source = manifest_by_id.get(module_id) or {}
+        images: list[str] = []
+        for view, label in (
+            ("front_external", "B3D: фасад"),
+            ("front_internal", "B3D: внутренние панели"),
+            ("side_internal", "B3D: боковой разрез"),
+        ):
+            rel = (row.get("images") or {}).get(view)
+            if not rel:
+                continue
+            file_name = Path(rel).name
+            path = REAL_KITCHEN_B_IMAGES / file_name
+            if not path.is_file():
+                continue
+            images.append(
+                f'<figure>{path.read_text(encoding="utf-8")}'
+                f'<figcaption>{html.escape(label)}</figcaption></figure>'
+            )
+        discrepancies = "".join(
+            f'<li class="{html.escape(str(item.get("severity") or "warning"))}">'
+            f'<b>{html.escape(str(item.get("code")))}</b>: '
+            f'{html.escape(str(item.get("message")))}'
+            f'<small>ожидалось: {html.escape(str(item.get("expected")))}; '
+            f'факт: {html.escape(str(item.get("actual")))}</small></li>'
+            for item in row.get("discrepancies") or []
+        ) or "<li>явных расхождений состава не найдено</li>"
+        panels = "".join(
+            "<tr>"
+            f'<td>{html.escape(str(panel.get("name") or ""))}</td>'
+            f'<td>{html.escape(str(panel.get("material") or ""))}</td>'
+            f'<td>{html.escape(str(panel.get("w") or ""))}×'
+            f'{html.escape(str(panel.get("h") or ""))}×'
+            f'{html.escape(str(panel.get("t") or ""))}</td>'
+            "</tr>"
+            for panel in source.get("panels") or []
+        )
+        expected = row.get("expected") or {}
+        actual = row.get("actual") or {}
+        cards.append(f"""
+<section class="card">
+  <div class="card-head">
+    <div><h2>{html.escape(module_id)} · {html.escape(str(row.get('purpose')))}</h2>
+    <p class="muted">{html.escape(str(row.get('source_name') or ''))}</p></div>
+    <span class="badge {html.escape(str(row.get('status')))}">
+      {html.escape(str(row.get('status')))}</span>
+  </div>
+  <p class="muted">Цель: {html.escape(str(row.get('target_mm')))} · корпус B:
+  {html.escape(str(row.get('actual_mm')))} · габарит B3D:
+  {html.escape(str(source.get('model_bounds_mm')))}</p>
+  <div class="images">{''.join(images)}</div>
+  <div class="two">
+    <div><h3>Расхождения с PRO100</h3><ul class="issues">{discrepancies}</ul></div>
+    <div><h3>Фактические панели B3D</h3>
+      <div class="scroll"><table><thead><tr><th>Деталь</th><th>Материал</th>
+      <th>Ш×В×Т, мм</th></tr></thead><tbody>{panels}</tbody></table></div>
+    </div>
+  </div>
+  <p class="muted">Состав: ожидается {html.escape(str(expected))};
+  фактически {html.escape(str(actual))}</p>
+</section>""")
+    summary = comparison.get("summary") or {}
+    model_link = (
+        '<a href="/api/real-kitchen-02/b3d">Скачать собранный B3D</a>'
+        if REAL_KITCHEN_B_MODEL.is_file() else "B3D-файл ещё не скопирован в docs"
+    )
+    content = "".join(cards) or "<p>Нет данных B_ACTUAL_COMPARISON.</p>"
+    page = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<title>REAL-KITCHEN-02 · приёмка B</title>
+<style>
+body {{ margin:0; background:#f3f5f8; color:#172033;
+  font:15px/1.45 -apple-system,Segoe UI,Arial,sans-serif; }}
+header {{ background:#172033; color:#fff; padding:22px 32px; }}
+header h1 {{ margin:0 0 8px; font-size:24px; }}
+.wrap {{ max-width:1500px; margin:0 auto; padding:22px 28px 50px; }}
+.banner {{ background:#fff3cd; border:1px solid #f0c36d; padding:12px 16px;
+  border-radius:10px; margin-bottom:18px; }}
+.card {{ background:#fff; border:1px solid #d9e0ea; border-radius:14px;
+  margin:0 0 22px; padding:20px; box-shadow:0 2px 10px #1720330a; }}
+.card-head {{ display:flex; justify-content:space-between; gap:16px; align-items:start; }}
+.card h2 {{ margin:0 0 4px; font-size:19px; }}
+.muted {{ color:#64748b; font-size:13px; }}
+.images {{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:12px; margin:16px 0; }}
+figure {{ margin:0; background:#10151f; border-radius:10px; overflow:hidden; }}
+figure svg {{ display:block; width:100%; height:auto; }}
+figcaption {{ color:#cbd5e1; font-size:12px; padding:7px 9px; }}
+.two {{ display:grid; grid-template-columns:1fr 1.2fr; gap:18px; }}
+@media (max-width:950px) {{ .images,.two {{ grid-template-columns:1fr; }} }}
+h3 {{ font-size:14px; margin:4px 0 9px; color:#334155; }}
+.issues {{ margin:0; padding-left:19px; }}
+.issues li {{ margin:0 0 9px; }}
+.issues li.blocking {{ color:#b42318; }}
+.issues li.warning {{ color:#9a6700; }}
+.issues small {{ display:block; color:#64748b; }}
+.badge {{ padding:5px 10px; border-radius:999px; font-size:12px; white-space:nowrap; }}
+.badge.blocked {{ background:#fee4e2; color:#b42318; }}
+.badge.needs_material_review {{ background:#fff4d6; color:#9a6700; }}
+.badge.dimensionally_matched {{ background:#dcfce7; color:#166534; }}
+.scroll {{ max-height:330px; overflow:auto; border:1px solid #e2e8f0;
+  border-radius:8px; }}
+table {{ border-collapse:collapse; width:100%; font-size:12px; }}
+th,td {{ text-align:left; padding:6px 8px; border-bottom:1px solid #eef2f6; }}
+th {{ position:sticky; top:0; background:#f8fafc; }}
+a {{ color:#1d4ed8; }}
+</style></head><body>
+<header><h1>REAL-KITCHEN-02 · технологическая приёмка B</h1>
+<div>Фактические адаптированные модули БАЗИС · {html.escape(str(summary))}</div></header>
+<main class="wrap">
+<div class="banner">Ни один модуль не подтверждён технологом:
+<code>production_verified=false</code>. Это интерфейс приёмки и поиска
+расхождений, а не разрешение на производство или цену клиенту.
+{model_link}</div>
+{content}
+</main></body></html>"""
+    return HTMLResponse(page)
 
 
 @app.post("/api/module-library/save")

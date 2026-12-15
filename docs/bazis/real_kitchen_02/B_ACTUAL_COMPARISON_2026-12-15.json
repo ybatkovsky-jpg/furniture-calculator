@@ -1,0 +1,1089 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "contour": "B_actual",
+ "production_verified": false,
+ "modules": [
+  {
+   "id": "T1",
+   "construction_id": "library:ШП2540х550х700-СП8-Шкаф-2Д-1Д",
+   "source_name": "ШП2540х550х700-СП8-Шкаф-2Д-1Д",
+   "adapted_file": "C:\\Users\\Public\\BazisAcceptanceGateway\\output\\T1_body600.b3d",
+   "source_sha256": "3e442633d16d20fdd951f02861341e9559195dde1e91af0dbc19a4f29b3d9756",
+   "adapted_sha256": "0d89d92c3656e99724d49d14c6af494ec6ef5b853b0f460239f3851eba07076a",
+   "target_mm": {
+    "width": 700,
+    "height": 2470,
+    "depth": 600
+   },
+   "actual_mm": {
+    "width": 700.0,
+    "height": 2470.0,
+    "depth": 600.0
+   },
+   "purpose": "tall_fridge",
+   "panel_count": 15,
+   "expected": {
+    "panels": 8,
+    "doors": 1,
+    "door_names": [
+     "дверь"
+    ],
+    "false_fronts": 0,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 0,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 1,
+    "back_thicknesses": [
+     3.0
+    ],
+    "partitions": 0,
+    "countertops": 0,
+    "plinths": 0,
+    "materials": {
+     "лдсп lamarty 16 мм (белый)": 6,
+     "хдф 3 мм": 1,
+     "фасад мдф evogloss p101 bianco 19 мм": 1
+    },
+    "facade_thicknesses": [
+     19.0
+    ]
+   },
+   "actual": {
+    "panels": 15,
+    "doors": 2,
+    "door_names": [
+     "шп дверь лв",
+     "шп дверь пр"
+    ],
+    "false_fronts": 0,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 7,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 1,
+    "back_thicknesses": [
+     4.0
+    ],
+    "partitions": 0,
+    "countertops": 0,
+    "plinths": 1,
+    "materials": {
+     "лдсп 16мм ldsp/16": 11,
+     "лдвп 04мм ldvp/04": 1,
+     "фасад 16мм f/16": 3
+    },
+    "facade_thicknesses": [
+     16.0
+    ]
+   },
+   "discrepancies": [
+    {
+     "code": "door_count",
+     "severity": "blocking",
+     "message": "Число дверей не совпадает с PRO100",
+     "expected": 1,
+     "actual": 2
+    },
+    {
+     "code": "shelf_count",
+     "severity": "blocking",
+     "message": "Число внутренних полок не совпадает с PRO100",
+     "expected": 0,
+     "actual": 7
+    },
+    {
+     "code": "back_thickness",
+     "severity": "warning",
+     "message": "Толщина задней стенки библиотеки отличается от ХДФ 3 мм",
+     "expected": [
+      3.0
+     ],
+     "actual": [
+      4.0
+     ]
+    },
+    {
+     "code": "facade_thickness",
+     "severity": "warning",
+     "message": "Толщина фасада библиотеки отличается от PRO100 (это альтернативная замена, не исходная спецификация)",
+     "expected": [
+      19.0
+     ],
+     "actual": [
+      16.0
+     ]
+    },
+    {
+     "code": "fridge_roof",
+     "severity": "blocking",
+     "message": "Не воспроизведена крыша над холодильником",
+     "expected": 1,
+     "actual": 0
+    },
+    {
+     "code": "tall_door",
+     "severity": "blocking",
+     "message": "Пенал должен иметь одну высокую дверь (подъёмную), а не библиотечные распашные створки",
+     "expected": 1,
+     "actual": 2
+    },
+    {
+     "code": "plinth_context",
+     "severity": "warning",
+     "message": "В библиотечном модуле есть цоколь; принадлежность BOM нужно подтвердить",
+     "expected": 0,
+     "actual": 1
+    }
+   ],
+   "production_verified": false,
+   "status": "blocked",
+   "images": {
+    "front_external": "b_acceptance/T1_front_external.svg",
+    "front_internal": "b_acceptance/T1_front_internal.svg",
+    "side_internal": "b_acceptance/T1_side_internal.svg"
+   }
+  },
+  {
+   "id": "U1",
+   "construction_id": "library:ШВ720х300х700-СП8-УП-1Д-лв",
+   "source_name": "ШВ720х300х700-СП8-УП-1Д-лв",
+   "adapted_file": "C:\\Users\\Public\\BazisAcceptanceGateway\\output\\U1_s1.b3d",
+   "source_sha256": "eb3990bc12f989ba78e7630dfdb7ce69ed026441478de9616c9f03261c0acc4e",
+   "adapted_sha256": "f9229cf35f849c90a938c717cac65248798f2dff2eb4d0653cfe2840dce110d4",
+   "target_mm": {
+    "width": 700,
+    "height": 720,
+    "depth": 350
+   },
+   "actual_mm": {
+    "width": 700.0,
+    "height": 720.0,
+    "depth": 350.0
+   },
+   "purpose": "upper_glass",
+   "panel_count": 8,
+   "expected": {
+    "panels": 13,
+    "doors": 1,
+    "door_names": [
+     "дверь"
+    ],
+    "false_fronts": 0,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 0,
+    "glass_panels": 4,
+    "glass_shelves": 3,
+    "glass_doors": 1,
+    "aluminum_frames": 4,
+    "backs": 1,
+    "back_thicknesses": [
+     3.0
+    ],
+    "partitions": 0,
+    "countertops": 0,
+    "plinths": 0,
+    "materials": {
+     "лдсп lamarty 16 мм (белый)": 4,
+     "хдф 3 мм": 1,
+     "стекло 5 мм": 4,
+     "алюминиевый профиль витрины": 4
+    },
+    "facade_thicknesses": []
+   },
+   "actual": {
+    "panels": 8,
+    "doors": 1,
+    "door_names": [
+     "шв дверь лв"
+    ],
+    "false_fronts": 1,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 1,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 1,
+    "back_thicknesses": [
+     4.0
+    ],
+    "partitions": 0,
+    "countertops": 0,
+    "plinths": 0,
+    "materials": {
+     "лдсп 16мм ldsp/16": 5,
+     "лдвп 04мм ldvp/04": 1,
+     "фасад 16мм f/16": 2
+    },
+    "facade_thicknesses": [
+     16.0
+    ]
+   },
+   "discrepancies": [
+    {
+     "code": "shelf_count",
+     "severity": "blocking",
+     "message": "Число внутренних полок не совпадает с PRO100",
+     "expected": 3,
+     "actual": 1
+    },
+    {
+     "code": "glass_panels",
+     "severity": "blocking",
+     "message": "Стекло/витринные детали не совпадают с PRO100",
+     "expected": 4,
+     "actual": 0
+    },
+    {
+     "code": "aluminum_frames",
+     "severity": "blocking",
+     "message": "Алюминиевая рамка витрины не совпадает",
+     "expected": 4,
+     "actual": 0
+    },
+    {
+     "code": "false_front",
+     "severity": "warning",
+     "message": "Фальш-панель библиотеки отсутствует в PRO100",
+     "expected": 0,
+     "actual": 1
+    },
+    {
+     "code": "back_thickness",
+     "severity": "warning",
+     "message": "Толщина задней стенки библиотеки отличается от ХДФ 3 мм",
+     "expected": [
+      3.0
+     ],
+     "actual": [
+      4.0
+     ]
+    },
+    {
+     "code": "glass_display",
+     "severity": "blocking",
+     "message": "Библиотечный верхний модуль — распашная ЛДСП-дверь; в PRO100 витрина со стеклянной дверью, 3 стеклянными полками и алюминиевой рамкой",
+     "expected": "3 стеклянные полки + стеклянная дверь + 4 элемента рамки",
+     "actual": "0 стеклянных полок, 0 стеклянных дверей, 0 элементов рамки"
+    }
+   ],
+   "production_verified": false,
+   "status": "blocked",
+   "images": {
+    "front_external": "b_acceptance/U1_front_external.svg",
+    "front_internal": "b_acceptance/U1_front_internal.svg",
+    "side_internal": "b_acceptance/U1_side_internal.svg"
+   }
+  },
+  {
+   "id": "U2",
+   "construction_id": "library:ШВ720х300х900-СП8-УП-1Д-лв",
+   "source_name": "ШВ720х300х900-СП8-УП-1Д-лв",
+   "adapted_file": "C:\\Users\\Public\\BazisAcceptanceGateway\\output\\U2_s1.b3d",
+   "source_sha256": "905b4a8bab989e038a41b61cad617a584cb6bdc05b2d1eb9b6671ed5a0e17e2a",
+   "adapted_sha256": "d6c45275cd9a18a38eec70a236458b575854ba74ff2683f35f53245b3f71b885",
+   "target_mm": {
+    "width": 900,
+    "height": 720,
+    "depth": 350
+   },
+   "actual_mm": {
+    "width": 900.0,
+    "height": 720.0,
+    "depth": 350.0
+   },
+   "purpose": "upper_glass",
+   "panel_count": 8,
+   "expected": {
+    "panels": 13,
+    "doors": 1,
+    "door_names": [
+     "дверь"
+    ],
+    "false_fronts": 0,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 0,
+    "glass_panels": 4,
+    "glass_shelves": 3,
+    "glass_doors": 1,
+    "aluminum_frames": 4,
+    "backs": 1,
+    "back_thicknesses": [
+     3.0
+    ],
+    "partitions": 0,
+    "countertops": 0,
+    "plinths": 0,
+    "materials": {
+     "лдсп lamarty 16 мм (белый)": 4,
+     "хдф 3 мм": 1,
+     "стекло 5 мм": 4,
+     "алюминиевый профиль витрины": 4
+    },
+    "facade_thicknesses": []
+   },
+   "actual": {
+    "panels": 8,
+    "doors": 1,
+    "door_names": [
+     "шв дверь лв"
+    ],
+    "false_fronts": 1,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 1,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 1,
+    "back_thicknesses": [
+     4.0
+    ],
+    "partitions": 0,
+    "countertops": 0,
+    "plinths": 0,
+    "materials": {
+     "лдсп 16мм ldsp/16": 5,
+     "лдвп 04мм ldvp/04": 1,
+     "фасад 16мм f/16": 2
+    },
+    "facade_thicknesses": [
+     16.0
+    ]
+   },
+   "discrepancies": [
+    {
+     "code": "shelf_count",
+     "severity": "blocking",
+     "message": "Число внутренних полок не совпадает с PRO100",
+     "expected": 3,
+     "actual": 1
+    },
+    {
+     "code": "glass_panels",
+     "severity": "blocking",
+     "message": "Стекло/витринные детали не совпадают с PRO100",
+     "expected": 4,
+     "actual": 0
+    },
+    {
+     "code": "aluminum_frames",
+     "severity": "blocking",
+     "message": "Алюминиевая рамка витрины не совпадает",
+     "expected": 4,
+     "actual": 0
+    },
+    {
+     "code": "false_front",
+     "severity": "warning",
+     "message": "Фальш-панель библиотеки отсутствует в PRO100",
+     "expected": 0,
+     "actual": 1
+    },
+    {
+     "code": "back_thickness",
+     "severity": "warning",
+     "message": "Толщина задней стенки библиотеки отличается от ХДФ 3 мм",
+     "expected": [
+      3.0
+     ],
+     "actual": [
+      4.0
+     ]
+    },
+    {
+     "code": "glass_display",
+     "severity": "blocking",
+     "message": "Библиотечный верхний модуль — распашная ЛДСП-дверь; в PRO100 витрина со стеклянной дверью, 3 стеклянными полками и алюминиевой рамкой",
+     "expected": "3 стеклянные полки + стеклянная дверь + 4 элемента рамки",
+     "actual": "0 стеклянных полок, 0 стеклянных дверей, 0 элементов рамки"
+    }
+   ],
+   "production_verified": false,
+   "status": "blocked",
+   "images": {
+    "front_external": "b_acceptance/U2_front_external.svg",
+    "front_internal": "b_acceptance/U2_front_internal.svg",
+    "side_internal": "b_acceptance/U2_side_internal.svg"
+   }
+  },
+  {
+   "id": "U3",
+   "construction_id": "library:ШВ720х300х900-СП8-2Д-1П",
+   "source_name": "ШВ720х300х900-СП8-2Д-1П",
+   "adapted_file": "C:\\Users\\Public\\BazisAcceptanceGateway\\output\\U3_body350.b3d",
+   "source_sha256": "57e4bd4d529be0268d0de073ae1965635ed3c2d4a4be78c56d86deeea7614573",
+   "adapted_sha256": "5836fccdd709d7408dbf284941abc92dd6d9e9c985de25b9e3ea811149d5fbf2",
+   "target_mm": {
+    "width": 1100,
+    "height": 720,
+    "depth": 350
+   },
+   "actual_mm": {
+    "width": 1100.0,
+    "height": 720.0,
+    "depth": 350.0
+   },
+   "purpose": "upper",
+   "panel_count": 8,
+   "expected": {
+    "panels": 10,
+    "doors": 3,
+    "door_names": [
+     "дверь",
+     "дверь",
+     "дверь"
+    ],
+    "false_fronts": 0,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 2,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 1,
+    "back_thicknesses": [
+     3.0
+    ],
+    "partitions": 0,
+    "countertops": 0,
+    "plinths": 0,
+    "materials": {
+     "лдсп lamarty 16 мм (белый)": 6,
+     "хдф 3 мм": 1,
+     "фасад мдф evogloss p101 bianco 19 мм": 3
+    },
+    "facade_thicknesses": [
+     19.0
+    ]
+   },
+   "actual": {
+    "panels": 8,
+    "doors": 2,
+    "door_names": [
+     "шв дверь лв",
+     "шв дверь пр"
+    ],
+    "false_fronts": 0,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 1,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 1,
+    "back_thicknesses": [
+     4.0
+    ],
+    "partitions": 0,
+    "countertops": 0,
+    "plinths": 0,
+    "materials": {
+     "лдсп 16мм ldsp/16": 5,
+     "лдвп 04мм ldvp/04": 1,
+     "фасад 16мм f/16": 2
+    },
+    "facade_thicknesses": [
+     16.0
+    ]
+   },
+   "discrepancies": [
+    {
+     "code": "door_count",
+     "severity": "blocking",
+     "message": "Число дверей не совпадает с PRO100",
+     "expected": 3,
+     "actual": 2
+    },
+    {
+     "code": "shelf_count",
+     "severity": "blocking",
+     "message": "Число внутренних полок не совпадает с PRO100",
+     "expected": 2,
+     "actual": 1
+    },
+    {
+     "code": "back_thickness",
+     "severity": "warning",
+     "message": "Толщина задней стенки библиотеки отличается от ХДФ 3 мм",
+     "expected": [
+      3.0
+     ],
+     "actual": [
+      4.0
+     ]
+    },
+    {
+     "code": "facade_thickness",
+     "severity": "warning",
+     "message": "Толщина фасада библиотеки отличается от PRO100 (это альтернативная замена, не исходная спецификация)",
+     "expected": [
+      19.0
+     ],
+     "actual": [
+      16.0
+     ]
+    }
+   ],
+   "production_verified": false,
+   "status": "blocked",
+   "images": {
+    "front_external": "b_acceptance/U3_front_external.svg",
+    "front_internal": "b_acceptance/U3_front_internal.svg",
+    "side_internal": "b_acceptance/U3_side_internal.svg"
+   }
+  },
+  {
+   "id": "L1",
+   "construction_id": "library:ШН720х550х700-СП8-МВ-2Д",
+   "source_name": "ШН720х550х700-СП8-МВ-2Д",
+   "adapted_file": "C:\\Users\\Public\\BazisAcceptanceGateway\\output\\L1_s1.b3d",
+   "source_sha256": "3e8811fadf5c94d44284399bc350690cbfd5a14fce0df7d5550882a661b77d6a",
+   "adapted_sha256": "f82d863a11c1e93eceab4971e6e31c4ce82e11c5faf8ec5bc871eb2d27eecd42",
+   "target_mm": {
+    "width": 700,
+    "height": 820,
+    "depth": 560
+   },
+   "actual_mm": {
+    "width": 700.0,
+    "height": 820.0,
+    "depth": 560.0
+   },
+   "purpose": "lower",
+   "panel_count": 11,
+   "expected": {
+    "panels": 8,
+    "doors": 2,
+    "door_names": [
+     "дверь",
+     "дверь"
+    ],
+    "false_fronts": 0,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 1,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 1,
+    "back_thicknesses": [
+     3.0
+    ],
+    "partitions": 0,
+    "countertops": 0,
+    "plinths": 0,
+    "materials": {
+     "лдсп lamarty 16 мм (белый)": 5,
+     "хдф 3 мм": 1,
+     "фасад мдф evogloss p101 bianco 19 мм": 2
+    },
+    "facade_thicknesses": [
+     19.0
+    ]
+   },
+   "actual": {
+    "panels": 11,
+    "doors": 2,
+    "door_names": [
+     "шн дверь лв",
+     "шн дверь пр"
+    ],
+    "false_fronts": 0,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 1,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 1,
+    "back_thicknesses": [
+     4.0
+    ],
+    "partitions": 0,
+    "countertops": 1,
+    "plinths": 1,
+    "materials": {
+     "лдсп 16мм ldsp/16": 6,
+     "лдвп 04мм ldvp/04": 1,
+     "фасад 16мм f/16": 3,
+     "столешница 38мм st/38": 1
+    },
+    "facade_thicknesses": [
+     16.0
+    ]
+   },
+   "discrepancies": [
+    {
+     "code": "back_thickness",
+     "severity": "warning",
+     "message": "Толщина задней стенки библиотеки отличается от ХДФ 3 мм",
+     "expected": [
+      3.0
+     ],
+     "actual": [
+      4.0
+     ]
+    },
+    {
+     "code": "facade_thickness",
+     "severity": "warning",
+     "message": "Толщина фасада библиотеки отличается от PRO100 (это альтернативная замена, не исходная спецификация)",
+     "expected": [
+      19.0
+     ],
+     "actual": [
+      16.0
+     ]
+    },
+    {
+     "code": "countertop_context",
+     "severity": "warning",
+     "message": "В библиотечном модуле есть столешница 38 мм; в контуре мебели она является контекстом и не должна попадать в BOM",
+     "expected": 0,
+     "actual": 1
+    },
+    {
+     "code": "plinth_context",
+     "severity": "warning",
+     "message": "В библиотечном модуле есть цоколь; принадлежность BOM нужно подтвердить",
+     "expected": 0,
+     "actual": 1
+    }
+   ],
+   "production_verified": false,
+   "status": "needs_material_review",
+   "images": {
+    "front_external": "b_acceptance/L1_front_external.svg",
+    "front_internal": "b_acceptance/L1_front_internal.svg",
+    "side_internal": "b_acceptance/L1_side_internal.svg"
+   }
+  },
+  {
+   "id": "L2",
+   "construction_id": "library:ШН720х550х800-СП8-2Д-1П",
+   "source_name": "ШН720х550х800-СП8-2Д-1П",
+   "adapted_file": "C:\\Users\\Public\\BazisAcceptanceGateway\\output\\L2_base.b3d",
+   "source_sha256": "aeb800e1c3c1e23f930dcb749c7f13ff608c12ce2a935da65edd034e9bc85a11",
+   "adapted_sha256": "cb5ece1234ca769541e7e7e1e6defe2d24d2f1a9ec865dd54003bb568de7983d",
+   "target_mm": {
+    "width": 800,
+    "height": 820,
+    "depth": 560
+   },
+   "actual_mm": {
+    "width": 800.0,
+    "height": 820.0,
+    "depth": 560.0
+   },
+   "purpose": "lower_oven",
+   "panel_count": 11,
+   "expected": {
+    "panels": 5,
+    "doors": 0,
+    "door_names": [],
+    "false_fronts": 0,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 0,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 1,
+    "back_thicknesses": [
+     3.0
+    ],
+    "partitions": 0,
+    "countertops": 0,
+    "plinths": 0,
+    "materials": {
+     "лдсп lamarty 16 мм (белый)": 4,
+     "хдф 3 мм": 1
+    },
+    "facade_thicknesses": []
+   },
+   "actual": {
+    "panels": 11,
+    "doors": 2,
+    "door_names": [
+     "шн дверь лв",
+     "шн дверь пр"
+    ],
+    "false_fronts": 0,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 1,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 1,
+    "back_thicknesses": [
+     4.0
+    ],
+    "partitions": 0,
+    "countertops": 1,
+    "plinths": 1,
+    "materials": {
+     "лдсп 16мм ldsp/16": 6,
+     "лдвп 04мм ldvp/04": 1,
+     "фасад 16мм f/16": 3,
+     "столешница 38мм st/38": 1
+    },
+    "facade_thicknesses": [
+     16.0
+    ]
+   },
+   "discrepancies": [
+    {
+     "code": "door_count",
+     "severity": "blocking",
+     "message": "Число дверей не совпадает с PRO100",
+     "expected": 0,
+     "actual": 2
+    },
+    {
+     "code": "shelf_count",
+     "severity": "blocking",
+     "message": "Число внутренних полок не совпадает с PRO100",
+     "expected": 0,
+     "actual": 1
+    },
+    {
+     "code": "back_thickness",
+     "severity": "warning",
+     "message": "Толщина задней стенки библиотеки отличается от ХДФ 3 мм",
+     "expected": [
+      3.0
+     ],
+     "actual": [
+      4.0
+     ]
+    },
+    {
+     "code": "oven_niche",
+     "severity": "blocking",
+     "message": "Библиотечный модуль 800 не имеет ниши духовки и содержит лишние двери/полку",
+     "expected": "0 дверей, 0 полок, ниша духовки",
+     "actual": "2 двери, 1 полки"
+    },
+    {
+     "code": "countertop_context",
+     "severity": "warning",
+     "message": "В библиотечном модуле есть столешница 38 мм; в контуре мебели она является контекстом и не должна попадать в BOM",
+     "expected": 0,
+     "actual": 1
+    },
+    {
+     "code": "plinth_context",
+     "severity": "warning",
+     "message": "В библиотечном модуле есть цоколь; принадлежность BOM нужно подтвердить",
+     "expected": 0,
+     "actual": 1
+    }
+   ],
+   "production_verified": false,
+   "status": "blocked",
+   "images": {
+    "front_external": "b_acceptance/L2_front_external.svg",
+    "front_internal": "b_acceptance/L2_front_internal.svg",
+    "side_internal": "b_acceptance/L2_side_internal.svg"
+   }
+  },
+  {
+   "id": "L3",
+   "construction_id": "library:ШН720х550х600-СП8-Ящики-4ящ",
+   "source_name": "ШН720х550х600-СП8-Ящики-4ящ",
+   "adapted_file": "D:\\BazisMebel\\2023 Модули КУХНИ для БАЗИС-Мебельщик\\Модули КУХНИ\\КУХНИ Модули\\МК-ШН720х550-СП8\\ШН720х550-СП8-Ящики\\ШН720х550-СП8-Ящики-4ящ\\ШН720х550х600-СП8-Ящики-4ящ.b3d",
+   "source_sha256": "eade4be722ddc8e4a991efcfca763d3be293c2ae76b9e5fbcbff39c9bf3305e6",
+   "adapted_sha256": "eade4be722ddc8e4a991efcfca763d3be293c2ae76b9e5fbcbff39c9bf3305e6",
+   "target_mm": {
+    "width": 600,
+    "height": 820,
+    "depth": 560
+   },
+   "actual_mm": {
+    "width": 600.0,
+    "height": 820.0,
+    "depth": 550.0
+   },
+   "purpose": "lower_drawers",
+   "panel_count": 20,
+   "expected": {
+    "panels": 25,
+    "doors": 0,
+    "door_names": [],
+    "false_fronts": 0,
+    "drawer_fronts": 4,
+    "drawer_box_panels": 16,
+    "shelves": 0,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 1,
+    "back_thicknesses": [
+     3.0
+    ],
+    "partitions": 0,
+    "countertops": 0,
+    "plinths": 0,
+    "materials": {
+     "лдсп lamarty 16 мм (белый)": 20,
+     "хдф 3 мм": 1,
+     "фасад мдф evogloss p101 bianco 19 мм": 4
+    },
+    "facade_thicknesses": [
+     19.0
+    ]
+   },
+   "actual": {
+    "panels": 20,
+    "doors": 0,
+    "door_names": [],
+    "false_fronts": 0,
+    "drawer_fronts": 4,
+    "drawer_box_panels": 8,
+    "shelves": 0,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 1,
+    "back_thicknesses": [
+     4.0
+    ],
+    "partitions": 0,
+    "countertops": 1,
+    "plinths": 1,
+    "materials": {
+     "лдсп 16мм ldsp/16": 5,
+     "лдвп 04мм ldvp/04": 1,
+     "короб ящика н120 kb/120": 8,
+     "фасад 16мм f/16": 5,
+     "столешница 38мм st/38": 1
+    },
+    "facade_thicknesses": [
+     16.0
+    ]
+   },
+   "discrepancies": [
+    {
+     "code": "drawer_box_construction",
+     "severity": "blocking",
+     "message": "Библиотечный ящик — готовый объект, а PRO100 ожидает панельную конструкцию Tandem",
+     "expected": "16 панелей Tandem (боковины/дно/зад)",
+     "actual": "8 объектов короба (тип/высота требуют выбора системы)"
+    },
+    {
+     "code": "back_thickness",
+     "severity": "warning",
+     "message": "Толщина задней стенки библиотеки отличается от ХДФ 3 мм",
+     "expected": [
+      3.0
+     ],
+     "actual": [
+      4.0
+     ]
+    },
+    {
+     "code": "facade_thickness",
+     "severity": "warning",
+     "message": "Толщина фасада библиотеки отличается от PRO100 (это альтернативная замена, не исходная спецификация)",
+     "expected": [
+      19.0
+     ],
+     "actual": [
+      16.0
+     ]
+    },
+    {
+     "code": "countertop_context",
+     "severity": "warning",
+     "message": "В библиотечном модуле есть столешница 38 мм; в контуре мебели она является контекстом и не должна попадать в BOM",
+     "expected": 0,
+     "actual": 1
+    },
+    {
+     "code": "plinth_context",
+     "severity": "warning",
+     "message": "В библиотечном модуле есть цоколь; принадлежность BOM нужно подтвердить",
+     "expected": 0,
+     "actual": 1
+    },
+    {
+     "code": "dimension_depth",
+     "severity": "blocking",
+     "message": "Размер depth отличается от целевого",
+     "expected": 560.0,
+     "actual": 550.0
+    }
+   ],
+   "production_verified": false,
+   "status": "blocked",
+   "images": {
+    "front_external": "b_acceptance/L3_front_external.svg",
+    "front_internal": "b_acceptance/L3_front_internal.svg",
+    "side_internal": "b_acceptance/L3_side_internal.svg"
+   }
+  },
+  {
+   "id": "L4",
+   "construction_id": "library:ШН720х550х800-СП8-2Д-мойка",
+   "source_name": "ШН720х550х800-СП8-2Д-мойка",
+   "adapted_file": "C:\\Users\\Public\\BazisAcceptanceGateway\\output\\L4_s2.b3d",
+   "source_sha256": "8f8d8a982a5e62e8d00d936b02661ef973d9ba7e4802a95a211f2ac128f6c1e9",
+   "adapted_sha256": "765b0da4f4fb1ec20b1de86d4ddb369672ec4c9918705ee3ffeec61ca44566db",
+   "target_mm": {
+    "width": 1000,
+    "height": 820,
+    "depth": 560
+   },
+   "actual_mm": {
+    "width": 1000.0,
+    "height": 820.0,
+    "depth": 560.0
+   },
+   "purpose": "lower_sink",
+   "panel_count": 10,
+   "expected": {
+    "panels": 8,
+    "doors": 2,
+    "door_names": [
+     "дверь",
+     "дверь"
+    ],
+    "false_fronts": 0,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 1,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 1,
+    "back_thicknesses": [
+     3.0
+    ],
+    "partitions": 0,
+    "countertops": 0,
+    "plinths": 0,
+    "materials": {
+     "лдсп lamarty 16 мм (белый)": 5,
+     "хдф 3 мм": 1,
+     "фасад мдф evogloss p101 bianco 19 мм": 2
+    },
+    "facade_thicknesses": [
+     19.0
+    ]
+   },
+   "actual": {
+    "panels": 10,
+    "doors": 2,
+    "door_names": [
+     "шн дверь лв",
+     "шн дверь пр"
+    ],
+    "false_fronts": 0,
+    "drawer_fronts": 0,
+    "drawer_box_panels": 0,
+    "shelves": 0,
+    "glass_panels": 0,
+    "glass_shelves": 0,
+    "glass_doors": 0,
+    "aluminum_frames": 0,
+    "backs": 0,
+    "back_thicknesses": [],
+    "partitions": 0,
+    "countertops": 1,
+    "plinths": 1,
+    "materials": {
+     "лдсп 16мм ldsp/16": 6,
+     "фасад 16мм f/16": 3,
+     "столешница 38мм st/38": 1
+    },
+    "facade_thicknesses": [
+     16.0
+    ]
+   },
+   "discrepancies": [
+    {
+     "code": "shelf_count",
+     "severity": "blocking",
+     "message": "Число внутренних полок не совпадает с PRO100",
+     "expected": 1,
+     "actual": 0
+    },
+    {
+     "code": "back_count",
+     "severity": "blocking",
+     "message": "Число задних стенок не совпадает",
+     "expected": 1,
+     "actual": 0
+    },
+    {
+     "code": "facade_thickness",
+     "severity": "warning",
+     "message": "Толщина фасада библиотеки отличается от PRO100 (это альтернативная замена, не исходная спецификация)",
+     "expected": [
+      19.0
+     ],
+     "actual": [
+      16.0
+     ]
+    },
+    {
+     "code": "sink_shelf",
+     "severity": "blocking",
+     "message": "В библиотечной мойке отсутствует полка из PRO100",
+     "expected": 1,
+     "actual": 0
+    },
+    {
+     "code": "countertop_context",
+     "severity": "warning",
+     "message": "В библиотечном модуле есть столешница 38 мм; в контуре мебели она является контекстом и не должна попадать в BOM",
+     "expected": 0,
+     "actual": 1
+    },
+    {
+     "code": "plinth_context",
+     "severity": "warning",
+     "message": "В библиотечном модуле есть цоколь; принадлежность BOM нужно подтвердить",
+     "expected": 0,
+     "actual": 1
+    }
+   ],
+   "production_verified": false,
+   "status": "blocked",
+   "images": {
+    "front_external": "b_acceptance/L4_front_external.svg",
+    "front_internal": "b_acceptance/L4_front_internal.svg",
+    "side_internal": "b_acceptance/L4_side_internal.svg"
+   }
+  }
+ ],
+ "summary": {
+  "modules": 8,
+  "blocked": 7,
+  "needs_material_review": 1,
+  "dimensionally_matched": 0
+ },
+ "manifest_file": "B_ACTUAL_MODULES_2026-12-15.json"
+}

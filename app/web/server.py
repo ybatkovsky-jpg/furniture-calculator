@@ -680,8 +680,9 @@ async def working_library_approve(
         raise HTTPException(400, "Нужна целая версия конструкции") from exc
     evidence = str(payload.get("evidence") or "").strip()
     b3d_sha = str(payload.get("b3d_sha256") or "").strip()
-    if not evidence or not b3d_sha:
-        raise HTTPException(400, "Нужны evidence и b3d_sha256")
+    spec_sha = str(payload.get("spec_sha256") or "").strip()
+    if not evidence or not b3d_sha or not spec_sha:
+        raise HTTPException(400, "Нужны evidence, b3d_sha256 и spec_sha256")
     library = load_library()
     identity = {
         "id": manager.id,
@@ -693,7 +694,7 @@ async def working_library_approve(
         record = record_approval(
             library, construction_id,
             version=version, role=requested_role, identity=identity,
-            evidence=evidence, b3d_sha256=b3d_sha,
+            evidence=evidence, b3d_sha256=b3d_sha, spec_sha256=spec_sha,
         )
     except KeyError as exc:
         raise HTTPException(404, "Конструкция не найдена") from exc

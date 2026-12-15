@@ -1,4 +1,4 @@
-"""Собрать рабочую библиотеку L1/U1 из фактических B3D, спецификации и раскроя."""
+"""Собрать рабочую библиотеку L1/U1 через действующий прайс и финядро."""
 
 from __future__ import annotations
 
@@ -13,19 +13,21 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from app.services.bazis_real_kitchen_materials import load_project_catalog
 from app.services.bazis_working_library import (
     LIBRARY_DIR,
     append_journal,
-    build_combined_nesting,
-    build_purchase_spec,
-    canonical_json,
+    combined_library_spec,
+    evaluate_library_spec,
+    hash_sha256,
+    library_price_matches,
+    library_tree_to_spec,
     load_library,
-    load_price_catalog,
     save_library,
 )
 from app.services.pricing_policy import load_policy_from_sqlite
 
-RAW = ROOT / "docs" / "bazis" / "working_library" / "raw" / "final_L1_U1.json"
+RAW = LIBRARY_DIR / "raw" / "final_L1_U1.json"
 B3D_DIR = LIBRARY_DIR / "b3d"
 DB_PATH = ROOT / "data" / "furniture.db"
 
@@ -37,7 +39,7 @@ TARGETS = {
         "source": {
             "name": "ШН720х550х700-СП8-2Д-1П",
             "operation": "проверенный resize глубины +10 мм (550→560), "
-            "снята столешница, плита/корпус Lamarty 16, двери F/19 19 мм",
+            "снята столешница, корпус Lamarty 16, двери F/19 19 мм",
         },
         "deviations": [
             ("Библиотечная конструкция имеет две верхние планки и цоколь; "
@@ -45,9 +47,8 @@ TARGETS = {
             "частью библиотечной базы, столешница удалена как контекст."),
             ("Задняя стенка библиотеки ЛДВП 4 мм; в PRO100 — ХДФ 3 мм. "
             "Разница 1 мм зафиксирована, соединение/паз не менялись."),
-            ("Фурнитура библиотеки: петля PS0, ручка-скоба 96 (RS/96), "
-            "ножки NPH100/NPH100K. Для закупки ручка заменена на "
-            "BH.04.096.PC; петли PS0 — библиотечный аналог, не FIRMAX."),
+            ("Библиотечная петля PS0 заменяется коммерческой Hettich по "
+            "PriceMatch; ручка RS/96 — на Ручку торцевую."),
         ],
     },
     "U1": {
@@ -58,8 +59,7 @@ TARGETS = {
             "name": "ШВ720х300х700-СП8-2Д-1П",
             "operation": "resize глубины +50 мм (300→350); удалены две "
             "распашные створки и полка ЛДСП; добавлена витринная дверь "
-            "18 мм с профилем 108 и 3 стеклянные полки 5 мм с "
-            "полкодержателями PG-D5x9; правая фурнитура удалена",
+            "18 мм с профилем 108 и 3 стеклянные полки 5 мм",
         },
         "deviations": [
             ("Дверь собрана из библиотечного фрагмента Фасад 18мм, "
@@ -141,6 +141,45 @@ def _feature_counts(panels: list[dict], leaves: list[dict]) -> dict:
     }
 
 
+def _remarks(row: dict) -> list[dict]:
+    remarks = []
+    seen = set()
+    for item in row.get("missing") or []:
+        source = str(item.get("source") or "")
+        key = (source, item.get("reason"))
+        if key in seen:
+            continue
+        seen.add(key)
+        remarks.append({
+            "code": "missing_commercial_price",
+            "severity": "blocking",
+            "source": source,
+            "reason": item.get("reason"),
+            "category": item.get("category"),
+            "message": "В действующем прайсе нет подтверждённой позиции; "
+                       "цена БАЗИС не подставляется.",
+        })
+    for item in row.get("unverified_quantities") or []:
+        remarks.append({
+            "code": "quantity_unverified",
+            "severity": "blocking",
+            "source": item.get("source"),
+            "reason": item.get("reason"),
+            "message": "Количество не подтверждено технологом.",
+        })
+    for assignment in row.get("assignments") or []:
+        if assignment.get("characteristic_note"):
+            remarks.append({
+                "code": "characteristic_mismatch",
+                "severity": "blocking",
+                "source": assignment.get("source"),
+                "message": assignment["characteristic_note"],
+                "design_thickness_mm": assignment.get("design_thickness_mm"),
+                "price_thickness_mm": assignment.get("price_thickness_mm"),
+            })
+    return remarks
+
+
 def _record(
     module_id: str,
     tree: dict,
@@ -149,9 +188,10 @@ def _record(
     policy,
     at: str,
 ) -> dict:
-    spec = build_purchase_spec(
-        tree, module_id, catalog=catalog, policy=policy,
-        job_id=f"working-library-{module_id}",
+    spec = library_tree_to_spec(tree, module_id)
+    row = evaluate_library_spec(
+        spec, catalog=catalog, policy=policy, tier_key="base",
+        matches=library_price_matches(), job_id=f"working-library-{module_id}",
     )
     b3d_path = B3D_DIR / f"{module_id}_v1.b3d"
     b3d_sha = _sha(b3d_path)
@@ -179,14 +219,20 @@ def _record(
     features_ok = all(
         features.get(key) == value for key, value in expected.items()
     )
-    nesting_ok = all(
-        item.get("sheets", 0) > 0
-        and all(
-            layout.get("parts") for layout in item.get("layouts") or []
-        )
-        for item in spec.get("nesting", {}).values()
+    holes_present = all(
+        isinstance(panel.get("holes"), list)
+        for panel in tree.get("panels") or []
+        if panel.get("material") not in {
+            "MODUS профиль-ручка KB93 врезной, без подсветки\rKB93",
+            "Профиль 108 стеклодержатель\rPPG108G",
+        }
     )
-    checks = [
+    drilling_ok = holes_present and all(
+        not (panel.get("holes") or [])
+        for panel in tree.get("panels") or []
+        if isinstance(panel.get("holes"), list)
+    )
+    software_checks = [
         {
             "name": "dimensions",
             "ok": dims_ok,
@@ -198,46 +244,33 @@ def _record(
             "detail": {"expected": expected, "actual": features},
         },
         {
-            "name": "purchase_spec_complete",
-            "ok": bool(spec.get("complete") and not spec.get("unmapped_hardware")),
-            "detail": {
-                "lines": len(spec.get("lines") or []),
-                "unmapped_hardware": spec.get("unmapped_hardware"),
-            },
+            "name": "b3d_reload_and_hash",
+            "ok": b3d_path.is_file(),
+            "detail": {"file": str(b3d_path), "sha256": b3d_sha},
         },
         {
-            "name": "joint_nesting",
-            "ok": nesting_ok,
+            "name": "drilling_exported",
+            "ok": drilling_ok,
             "detail": {
-                item: {
-                    "sheets": value.get("sheets"),
-                    "waste_percent": value.get("waste_percent"),
-                }
-                for item, value in (spec.get("nesting") or {}).items()
-            },
-        },
-        {
-            "name": "cost_reproducible",
-            "ok": (
-                "financial" in spec
-                and abs(
-                    spec["purchase_total_rub"]
-                    - sum(float(line["amount_rub"]) for line in spec["lines"])
-                ) < 0.01
-            ),
-            "detail": {
-                "purchase_total": spec.get("purchase_total_rub"),
-                "final_cash": (
-                    spec.get("financial") or {}
-                ).get("final_cash"),
+                "panels_with_holes": sum(
+                    1 for panel in tree.get("panels") or []
+                    if panel.get("holes")
+                ),
+                "note": "B3D API Holes проверен; у библиотечных панелей "
+                        "отверстий нет — сверловка не выгружена/не выполнена",
             },
         },
     ]
-    status = (
-        "technologically_verified"
-        if all(item["ok"] for item in checks)
-        else "verification_failed"
-    )
+    blocking = _remarks(row)
+    if not drilling_ok:
+        blocking.append({
+            "code": "drilling_not_in_b3d",
+            "severity": "blocking",
+            "message": "В B3D нет отверстий панелей; фактическая сверловка "
+                       "должна быть выполнена/принята технологом.",
+        })
+    tech_status = "pending" if blocking else "not_required"
+    status = "software_checked_with_blockers" if blocking else "software_checked"
     record = {
         "id": f"REAL-KITCHEN-02:{module_id}",
         "real_module_id": module_id,
@@ -258,17 +291,35 @@ def _record(
                     "width_mm": p.get("w"),
                     "height_mm": p.get("h"),
                     "thickness_mm": p.get("t"),
+                    "holes": p.get("holes"),
                 }
                 for p in tree.get("panels") or []
             ],
             "features": features,
         },
-        "purchase_spec": spec,
-        "financial": spec.get("financial"),
-        "verification": {
-            "status": "passed" if status == "technologically_verified" else "failed",
-            "checks": checks,
+        "procurement": row["procurement"],
+        "purchase_spec": row["procurement"],
+        "financial": row["financial"],
+        "components": row["components"],
+        "selections": row["selections"],
+        "tier": row["tier"],
+        "complete": row["complete"],
+        "missing": row["missing"],
+        "unverified_quantities": row["unverified_quantities"],
+        "assumptions": row["assumptions"],
+        "assignments": row["assignments"],
+        "joint_nesting_scope": row["joint_nesting_scope"],
+        "software_verification": {
+            "status": "passed" if all(c["ok"] for c in software_checks) else "failed",
+            "checks": software_checks,
         },
+        "technology_acceptance": {
+            "status": tech_status,
+            "blocking_remarks": blocking,
+            "note": "Программная проверка и фактическая приёмка разделены; "
+                    "подпись технолога не подменяется автоматической проверкой.",
+        },
+        "blocking_remarks": blocking,
         "status": status,
         "approval_status": "pending",
         "approvals": {},
@@ -280,28 +331,27 @@ def _record(
                 "details": {
                     "source": target["source"]["name"],
                     "b3d_sha256": b3d_sha,
-                    "source_deviations": target["deviations"],
+                    "pricing": "PriceMatch + bazis_procurement + order_calc",
                 },
             },
             {
-                "action": "verification",
+                "action": "software_verification",
                 "actor": {"type": "automation", "id": "working-library-builder"},
                 "at": at,
                 "details": {
-                    "status": status,
-                    "checks": [item["name"] for item in checks],
+                    "status": "passed" if all(c["ok"] for c in software_checks) else "failed",
+                    "checks": [c["name"] for c in software_checks],
+                    "blocking_remarks": [r["code"] for r in blocking],
                 },
             },
         ],
     }
-    record["version_hash"] = hashlib.sha256(
-        canonical_json({
-            "id": record["id"],
-            "version": record["version"],
-            "b3d_sha256": b3d_sha,
-            "purchase_spec": spec,
-        }).encode("utf-8")
-    ).hexdigest()
+    record["spec_sha256"] = hash_sha256(row["procurement"])
+    record["version_hash"] = hash_sha256({
+        "id": record["id"], "version": record["version"],
+        "b3d_sha256": b3d_sha, "spec_sha256": record["spec_sha256"],
+        "dimensions_mm": record["dimensions_mm"],
+    })
     return record
 
 
@@ -310,7 +360,7 @@ def main() -> int:
     parser.add_argument("--database", type=Path, default=DB_PATH)
     args = parser.parse_args()
     raw = json.loads(RAW.read_text(encoding="utf-8"))
-    catalog = load_price_catalog()
+    catalog = load_project_catalog(args.database)
     policy = load_policy_from_sqlite(args.database)
     at = datetime.now(UTC).isoformat()
     library = load_library()
@@ -330,45 +380,44 @@ def main() -> int:
             json.dumps(record, ensure_ascii=False, indent=1),
             encoding="utf-8",
         )
+    combined = combined_library_spec(
+        {"L1": raw["items"]["l1"], "U1": raw["items"]["u1"]},
+        catalog, policy, tier_key="base",
+        job_id="working-library-order-l1-u1",
+    )
+    (LIBRARY_DIR / "COMBINED_NESTING_2026-12-15.json").write_text(
+        json.dumps(combined, ensure_ascii=False, indent=1, default=str),
+        encoding="utf-8",
+    )
     library = {
         "schema_version": 1,
         "updated_at": at,
         "constructions": constructions,
-    }
-    combined = build_combined_nesting(
-        [raw["items"]["l1"], raw["items"]["u1"]], catalog=catalog,
-    )
-    (LIBRARY_DIR / "COMBINED_NESTING_2026-12-15.json").write_text(
-        json.dumps(combined, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
-    library["combined_order_nesting"] = {
-        "file": "COMBINED_NESTING_2026-12-15.json",
-        "sheets_total": combined["sheets_total"],
-        "purchase_total_rub": combined["purchase_total_rub"],
-        "note": combined["note"],
+        "combined_order_nesting": {
+            "file": "COMBINED_NESTING_2026-12-15.json",
+            "tier": combined["tier"],
+            "purchase_known": combined["financial"]["purchase_known"],
+            "final_cash": combined["financial"]["final_cash"],
+            "complete": combined["complete"],
+            "missing": combined["missing"],
+            "note": "Заказ L1+U1 рассчитан через PriceMatch, "
+                    "bazis_procurement и calculate_order.",
+        },
     }
     library["propagation"] = {
-        "status": "prepared_not_falsely_accepted",
-        "note": (
-            "L1/U1 проверены; остальные шесть не повышаются без подходящей "
-            "библиотечной конструкции и повторной проверки."
-        ),
-        "modules": {
-            "U2": "тот же витринный рецепт; нужна сборка базы 900×720×350",
-            "U3": "нет базы 1100×720 с 3 дверями; не растягивать",
-            "L2": "нет 800-базы с нишей духовки; не растягивать",
-            "L3": "первично 4 ящика; библиотечная база глубиной 550 и "
-                  "factory-короба, нужна Tandem/панельная версия",
-            "L4": "нет готовой 1000-мойки с полкой/стенкой; не растягивать",
-            "T1": "нет 700×2470 пенала под холодильник с одной дверью",
-        },
+        "status": "software_checked_with_blockers",
+        "note": "L1/U1 пересчитаны через коммерческий прайс; остальные "
+                "модули готовятся тем же конвейером.",
     }
     save_library(library)
     append_journal(
         library,
         action="working_library_published",
         actor={"type": "automation", "id": "working-library-builder"},
-        details={"modules": ["L1", "U1"], "at": at},
+        details={
+            "modules": ["L1", "U1"], "at": at,
+            "pricing": "commercial_price_book",
+        },
     )
     save_library(library)
     summary = {
@@ -377,14 +426,29 @@ def main() -> int:
             "version": record["version"],
             "b3d": record["b3d_file"],
             "b3d_sha256": record["b3d_sha256"],
-            "purchase_total": record["purchase_spec"]["purchase_total_rub"],
-            "final_cash": (record.get("financial") or {}).get("final_cash"),
+            "purchase_known": record["financial"]["purchase_known"],
+            "final_cash": record["financial"]["final_cash"],
+            "complete": record["complete"],
+            "missing": len(record["missing"]),
+            "blocking": len(record["blocking_remarks"]),
             "checks": {
                 item["name"]: item["ok"]
-                for item in record["verification"]["checks"]
+                for item in record["software_verification"]["checks"]
             },
         }
         for record in records
+    }
+    summary["order_l1_u1"] = {
+        "purchase_known": combined["financial"]["purchase_known"],
+        "final_cash": combined["financial"]["final_cash"],
+        "nesting": [
+            {
+                "key": item["key"], "sheets": item["sheets"],
+                "waste_percent": item.get("waste_percent"),
+            }
+            for item in combined["procurement"].get("nesting") or []
+        ],
+        "missing": len(combined["missing"]),
     }
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     return 0

@@ -854,6 +854,10 @@ def test_working_library_approval_endpoint_records_version_and_actor(
         item for item in library["constructions"]
         if item["real_module_id"] == "L1"
     )
+    # Механизм подписи проверяем отдельно от технологических блокеров:
+    # в копии снимаем только блокировки, исходный файл не меняется.
+    record["blocking_remarks"] = []
+    record["technology_acceptance"]["blocking_remarks"] = []
     path = tmp_path / "library.json"
     path.write_text(json.dumps(library, ensure_ascii=False), encoding="utf-8")
     monkeypatch.setattr(
@@ -872,6 +876,7 @@ def test_working_library_approval_endpoint_records_version_and_actor(
         "role": "manager",
         "evidence": "принят менеджером по спецификации",
         "b3d_sha256": record["b3d_sha256"],
+        "spec_sha256": record["spec_sha256"],
     })
     assert response.status_code == 200
     assert response.json()["approvals"]["manager"]["user_id"] == "local"
@@ -895,7 +900,8 @@ def test_working_library_api_lists_verified_constructions() -> None:
     by_id = {
         item["real_module_id"]: item for item in data["constructions"]
     }
-    assert by_id["L1"]["status"] == "technologically_verified"
-    assert by_id["U1"]["status"] == "technologically_verified"
+    assert by_id["L1"]["status"] == "software_checked_with_blockers"
+    assert by_id["U1"]["status"] == "software_checked_with_blockers"
     assert by_id["L1"]["approvals"] == {}
     assert by_id["L1"]["version"] == 1
+    assert by_id["L1"]["blocking_remarks"]

@@ -34,7 +34,7 @@ MATERIAL_KRONOSPAN = (
 # ID позиций действующего прайса, нужные контуру A.
 EXTRA_ITEM_IDS = (
     302, 303, 305, 306, 307, 308,
-    12, 13, 34, 124, 366, 478, 493, 524, 525,
+    12, 13, 34, 108, 124, 366, 478, 493, 523, 524, 525,
 )
 ROLE_BY_CATEGORY = {
     "ЛДСП": "ldsp",
@@ -45,6 +45,7 @@ ROLE_BY_CATEGORY = {
     "ЭФТРИ ПВХ": "facades",
     "Алюминиевый фасад": "facades",
     "ХДФ": "hdf",
+    "Стекло": "glass",
     "Петли": "hinges",
     "Ящики": "drawers",
     "Ручки": "handles",
@@ -94,6 +95,14 @@ CHARACTERISTIC_OVERLAY: dict[int, dict[str, Any]] = {
         "project_characteristics_source": (
             "PRO100: ДВП/задняя стенка 3 мм; смета 29.06: ЛХДФ/ХДФ; "
             "scripts/real_kitchen_audit.py: лист ХДФ 2800×2070"
+        ),
+    },
+    108: {  # Стекло (кв. м)
+        "sheet_width_mm": 2000,
+        "sheet_height_mm": 3300,
+        "grain_direction": "нет",
+        "project_characteristics_source": (
+            "стандартный лист стекла 2000×3300; цена прайса за м²"
         ),
     },
 }

@@ -328,7 +328,10 @@ def select_drawer_system(
     return None, 'drawer_system_width_unverified', preview
 
 
-def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None):
+def build_procurement(
+    spec, items, matches, *, nest=None, drawer_candidates=None,
+    verified_library=False,
+):
     """Price only traceable quantities. Sheet packing delegates to existing domain.
 
     This is a partial procurement diagnostic, never a new financial engine.
@@ -430,7 +433,9 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
                             issue(source, 'grain_convention_unverified', [ref])
                         else:
                             assumptions.append(assumption_row)
-                            groups[(item['id'], source, t)].append((item, ref, w, h, int(q), t))
+                            groups[
+                                (item['id'], _decimal(item.get('thickness_mm')) or t)
+                            ].append((item, source, ref, w, h, int(q), t))
                 elif _unit(item['price_unit']) == 'м²':
                     line(item, source, w * h * q / Decimal(1_000_000), [ref],
                          quantity_basis='rectangular_blank_area',
@@ -445,7 +450,9 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
                     elif _norm(item.get('grain_direction')) not in ('нет', 'none', 'без текстуры'):
                         issue(source, 'grain_convention_unverified', [ref])
                     else:
-                        groups[(item['id'], source, t)].append((item, ref, w, h, int(q), t))
+                            groups[
+                                (item['id'], _decimal(item.get('thickness_mm')) or t)
+                            ].append((item, source, ref, w, h, int(q), t))
             edges = panel.get('edges')
             if edges is None and not panel.get('price_unmapped'):
                 issue(panel.get('name'), 'edge_list_unverified', [ref])
@@ -478,7 +485,7 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
                 or hardware.get('quantity_verified') is False
             )
             if (hardware.get('purchase_verified') is not True and not unverified_quantity) \
-                    or q is None or unit not in ('шт', 'комплект'):
+                    or q is None or unit not in ('шт', 'комплект', 'м'):
                 issue(source, 'hardware_purchase_quantity_unverified', [],
                       quantity=str(q) if q is not None else None, unit=unit or None,
                       quantity_basis=hardware.get('quantity_basis'))
@@ -489,7 +496,7 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
             )
             if error:
                 issue(source, error, [])
-            elif q != q.to_integral_value():
+            elif unit in ('шт', 'комплект') and q != q.to_integral_value():
                 issue(source, 'hardware_purchase_quantity_unverified', [],
                       quantity=str(q), unit=unit)
             else:
@@ -565,29 +572,75 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
                 # или фасадная панель.
                 continue
 
-    for (item_id, source, thickness), rows in groups.items():
+    nesting_rows = []
+    for (item_id, effective_thickness), rows in groups.items():
         item = rows[0][0]
-        refs = [row[1] for row in rows]
+        source = rows[0][1]
+        refs = [row[2] for row in rows]
         if nest is None:
             from app.domain.nesting import nest_parts_guillotine
             nest = nest_parts_guillotine
-        # Use full identity (SKU and source decor), not the coarse material group.
-        key = f'bazis:{item_id}:{source}:{thickness}'
+        # Один закупочный артикул и одна фактическая толщина — один раскрой.
+        # Исходные имена CAD (декор/вариант фасада) могут различаться, но
+        # покупается один и тот же лист; совместный раскрой заказа не должен
+        # разрезать его на независимые группы.
+        key = f'bazis:{item_id}:{effective_thickness}'
         parts = [SimpleNamespace(material=key, name=f'{ref}:{i}', width_mm=int(w.to_integral_value(rounding=ROUND_CEILING)),
                                   height_mm=int(h.to_integral_value(rounding=ROUND_CEILING)), quantity=q,
                                   grain_direction=None)
-                 for i, (_, ref, w, h, q, _t) in enumerate(rows)]
+                 for i, (_, _source, ref, w, h, q, _t) in enumerate(rows)]
         result = nest(parts, sheet_sizes={key: (int(item['sheet_width_mm']), int(item['sheet_height_mm']))})
         placed = sum(len(layout.parts) for layout in result.layouts)
         if result.unplaced or placed != sum(p.quantity for p in parts) or result.sheets_count <= 0:
             issue(source, 'sheet_nesting_incomplete', refs)
         else:
-            line(item, source, Decimal(result.sheets_count), refs, quantity_basis='geometric_sheet_nesting',
-                 sheet_format_mm=[item['sheet_width_mm'], item['sheet_height_mm']],
-                 characteristic_status=('assumed' if _decimal(item.get('thickness_mm')) is None
-                                         else 'verified'),
-                 thickness_assumed_mm=(str(rows[0][5])
-                                       if _decimal(item.get('thickness_mm')) is None else None))
+            nesting_rows.append({
+                'key': key,
+                'source': source,
+                'price_item_id': item_id,
+                'sheets': int(result.sheets_count),
+                'sheet_format_mm': [
+                    item['sheet_width_mm'], item['sheet_height_mm'],
+                ],
+                'waste_percent': getattr(result, 'waste_percent', None),
+                'layouts': [
+                    {
+                        'sheet_index': getattr(layout, 'sheet_index', index),
+                        'width_mm': getattr(layout, 'width_mm', None),
+                        'height_mm': getattr(layout, 'height_mm', None),
+                        'parts': [
+                            {
+                                'name': getattr(part, 'name', None),
+                                'x_mm': getattr(part, 'x_mm', None),
+                                'y_mm': getattr(part, 'y_mm', None),
+                                'width_mm': getattr(part, 'width_mm', None),
+                                'height_mm': getattr(part, 'height_mm', None),
+                                'rotated': getattr(part, 'rotated', None),
+                            }
+                            for part in layout.parts
+                        ],
+                    }
+                    for index, layout in enumerate(result.layouts)
+                ],
+            })
+            line(
+                item, source, Decimal(result.sheets_count), refs,
+                quantity_basis='geometric_sheet_nesting',
+                sheet_format_mm=[
+                    item['sheet_width_mm'], item['sheet_height_mm'],
+                ],
+                nesting_key=key,
+                characteristic_status=(
+                    'assumed'
+                    if _decimal(item.get('thickness_mm')) is None
+                    else 'verified'
+                ),
+                thickness_assumed_mm=(
+                    str(rows[0][6])
+                    if _decimal(item.get('thickness_mm')) is None
+                    else None
+                ),
+            )
 
     for row in lines:
         if row.get('characteristic_status') == 'assumed':
@@ -600,11 +653,19 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
     for row in lines:
         by_status[row['cost_class']] += Decimal(row['amount_rub'])
     total = sum(by_status.values(), Decimal(0))
+    complete = (
+        verified_library
+        and bool(lines)
+        and not missing
+        and not unverified
+        and not assumptions
+    )
     return {
         'price_version': version, 'lines': lines, 'missing': missing,
         'unverified_quantities': unverified,
         'assumptions': assumptions,
         'joint_nesting_scope': 'order',
+        'nesting': nesting_rows,
         'known_purchase_cost_rub': _amount(total) if lines else None,
         'confirmed_purchase_cost_rub': _amount(by_status['confirmed']),
         'assumed_characteristic_cost_rub': _amount(by_status['assumed_characteristic']),
@@ -612,6 +673,6 @@ def build_procurement(spec, items, matches, *, nest=None, drawer_candidates=None
         'cost_breakdown_by_status': {
             key: _amount(value) for key, value in by_status.items()
         },
-        'complete': False, 'can_issue_kp': False,
+        'complete': complete, 'can_issue_kp': complete,
         'note': 'Частичная закупочная оценка; не полная себестоимость и не цена клиенту.',
     }

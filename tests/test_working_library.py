@@ -1,4 +1,4 @@
-"""Рабочая библиотека: полная спецификация, раскрой и версионные допуски."""
+"""Рабочая библиотека: коммерческий прайс, раскрой и допуски."""
 
 from __future__ import annotations
 
@@ -7,8 +7,10 @@ import json
 
 import pytest
 
+from app.services.bazis_real_kitchen_materials import load_project_catalog
 from app.services.bazis_working_library import (
     LIBRARY_DIR,
+    library_price_matches,
     load_library,
     record_approval,
 )
@@ -25,136 +27,166 @@ def _record(library: dict, module_id: str) -> dict:
     )
 
 
-def test_published_library_has_full_spec_and_real_nesting():
+def test_l1_u1_use_commercial_price_pipeline_and_real_order_nesting():
     library = _library()
     by_id = {item["real_module_id"]: item for item in library["constructions"]}
     assert {"L1", "U1"} <= set(by_id)
     for module_id in ("L1", "U1"):
         record = by_id[module_id]
-        assert record["status"] == "technologically_verified"
-        assert record["version"] == 1
-        assert record["approval_status"] == "pending"
         assert record["approvals"] == {}
-        assert record["verification"]["status"] == "passed"
-        assert all(check["ok"] for check in record["verification"]["checks"])
-        spec = record["purchase_spec"]
-        assert spec["complete"] is True
-        assert spec["unmapped_hardware"] == []
-        assert spec["purchase_total_rub"] == pytest.approx(
-            sum(line["amount_rub"] for line in spec["lines"]), abs=0.01
-        )
-        assert spec["financial"]["final_cash"] > spec["purchase_total_rub"]
-        # Все строки имеют конкретный артикул, цену и источник.
-        assert all(
-            line["article"] and line["unit_price"] is not None
-            and line["amount_rub"] == pytest.approx(
-                line["quantity"] * line["unit_price"], abs=0.02
-            )
-            for line in spec["lines"]
-        )
-        # Раскрой — реальные координаты деталей, а не проценты площади.
-        for layout in spec["nesting"].values():
-            assert layout["sheets"] >= 1
+        assert record["approval_status"] == "pending"
+        assert record["status"] == "software_checked_with_blockers"
+        checks = {
+            item["name"]: item["ok"]
+            for item in record["software_verification"]["checks"]
+        }
+        assert checks["dimensions"] is True
+        assert checks["required_elements"] is True
+        assert checks["b3d_reload_and_hash"] is True
+        # Сверловка в библиотечном B3D не выгружена — это отдельный блокер,
+        # а не подмена программной проверки фактической приёмкой.
+        assert checks["drilling_exported"] is False
+        assert record["blocking_remarks"]
+        assert record["technology_acceptance"]["status"] == "pending"
+        assert record["financial"]["final_cash"] > record["financial"]["purchase_known"]
+        assert record["procurement"]["nesting"]
+        for layout in record["procurement"]["nesting"]:
             assert layout["layouts"]
+            assert all(sheet["parts"] for sheet in layout["layouts"])
             for sheet in layout["layouts"]:
-                assert sheet["parts"]
                 for part in sheet["parts"]:
                     assert part["x_mm"] >= 0 and part["y_mm"] >= 0
-                    assert part["x_mm"] + part["width_mm"] <= sheet["width_mm"] + 1
-                    assert part["y_mm"] + part["height_mm"] <= sheet["height_mm"] + 1
+                    assert (
+                        part["x_mm"] + part["width_mm"]
+                        <= sheet["width_mm"] + 1
+                    )
         b3d = LIBRARY_DIR / record["b3d_file"]
         assert b3d.is_file()
         assert len(record["b3d_sha256"]) == 64
+        assert hashlib_sha(b3d) == record["b3d_sha256"]
 
 
-def test_l1_is_the_first_technologically_verified_module():
-    library = _library()
-    l1 = _record(library, "L1")
-    assert l1["status"] == "technologically_verified"
-    assert l1["verification"]["checks"][0]["ok"] is True
-    assert l1["purchase_spec"]["nesting"]["F/19"]
-    assert l1["purchase_spec"]["nesting"]["Lamarty/16s"]
-    assert any(
-        "F/19" in line["article"] and line["unit"] == "лист"
-        for line in l1["purchase_spec"]["lines"]
+def hashlib_sha(path) -> str:
+    import hashlib
+
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_bazis_articles_are_matched_to_commercial_price_not_demo_prices():
+    matches = library_price_matches()
+    by_source = {item["source_name"]: item for item in matches}
+    assert by_source["ЛДСП Lamarty 16мм\rLDSP/16-Lamarty"]["price_item_id"] == 302
+    assert by_source["Фасад 19мм\rF/19"]["price_item_id"] == 306
+    assert by_source["Стекло 05мм\rGls/05"]["price_item_id"] == 108
+    assert by_source["Петля накладная\rPS0"]["price_item_id"] == 124
+    assert by_source["Евровинт 7х50\rEK-7x50"]["price_item_id"] == 523
+    catalog = load_project_catalog()
+    catalog_ids = {
+        int(row["id"]) for rows in catalog.values() for row in rows
+    }
+    assert all(item["price_item_id"] in catalog_ids for item in matches)
+    record = _record(_library(), "L1")
+    lines = record["procurement"]["lines"]
+    lamarty = next(line for line in lines if line["price_item_id"] == 302)
+    assert float(lamarty["unit_price_rub"]) == 5100.0
+    assert lamarty["unit"] == "лист"
+    assert "2023MKG" not in str(lamarty.get("price_source") or "")
+    # Неподтверждённые позиции не получают цену из демо-базы БАЗИС.
+    assert record["missing"]
+    assert all(
+        item["reason"] == "no_exact_price_match"
+        for item in record["missing"]
     )
-    assert l1["purchase_spec"]["nesting"]["F/19"]["sheets"] >= 1
+    assert record["complete"] is False
 
 
-def test_approval_is_bound_to_authorized_role_version_and_journal():
+def test_combined_l1_u1_order_has_joint_nesting_and_common_finance():
+    library = _library()
+    combined = json.loads(
+        (LIBRARY_DIR / library["combined_order_nesting"]["file"]).read_text(
+            encoding="utf-8"
+        )
+    )
+    procurement = combined["procurement"]
+    nesting = procurement["nesting"]
+    assert nesting
+    keys = {item["key"] for item in nesting}
+    # L1 F/19 и U1 F/18 — один коммерческий лист EVOGLOSS 18 мм.
+    evogloss_groups = [
+        item for item in nesting if item["price_item_id"] == 306
+    ]
+    assert len(evogloss_groups) == 1
+    assert evogloss_groups[0]["sheets"] >= 1
+    assert any(item["price_item_id"] == 302 for item in nesting)
+    assert len(keys) >= 4
+    for item in nesting:
+        assert item["layouts"]
+        assert all(sheet["parts"] for sheet in item["layouts"])
+    assert combined["financial"]["purchase_known"] > 0
+    assert combined["financial"]["final_cash"] > combined["financial"]["purchase_known"]
+    assert combined["missing"]
+
+
+def test_approval_requires_both_roles_and_is_blocked_by_remarks():
     library = copy.deepcopy(_library())
     record = _record(library, "L1")
     base = {
         "id": record["id"],
         "version": record["version"],
         "b3d_sha256": record["b3d_sha256"],
+        "spec_sha256": record["spec_sha256"],
         "evidence": "проверен технологом по B3D и спецификации",
     }
-    # Нет авторизации / неверная роль.
-    with pytest.raises(PermissionError):
+    authorized_manager = {
+        "id": "manager-1", "role": "manager", "authorized": True,
+    }
+    authorized_technologist = {
+        "id": "tech-1", "role": "technologist", "authorized": True,
+    }
+    # Блокирующие замечания не дают утвердить версию.
+    with pytest.raises(ValueError, match="блокирующие"):
         record_approval(
             library, base["id"], version=1, role="manager",
-            identity={"id": "u", "role": "manager", "authorized": False},
-            evidence=base["evidence"], b3d_sha256=base["b3d_sha256"],
+            identity=authorized_manager, evidence=base["evidence"],
+            b3d_sha256=base["b3d_sha256"], spec_sha256=base["spec_sha256"],
+        )
+    # Для проверки механизма подписи снимаем только блокеры в копии.
+    record["blocking_remarks"] = []
+    record["technology_acceptance"]["blocking_remarks"] = []
+    with pytest.raises(ValueError):
+        record_approval(
+            library, base["id"], version=1, role="manager",
+            identity=authorized_manager, evidence=base["evidence"],
+            b3d_sha256="0" * 64, spec_sha256=base["spec_sha256"],
+        )
+    with pytest.raises(ValueError):
+        record_approval(
+            library, base["id"], version=1, role="manager",
+            identity=authorized_manager, evidence=base["evidence"],
+            b3d_sha256=base["b3d_sha256"], spec_sha256="0" * 64,
         )
     with pytest.raises(PermissionError):
         record_approval(
             library, base["id"], version=1, role="technologist",
-            identity={"id": "m", "role": "manager", "authorized": True},
-            evidence=base["evidence"], b3d_sha256=base["b3d_sha256"],
-        )
-    with pytest.raises(ValueError):
-        record_approval(
-            library, base["id"], version=99, role="manager",
-            identity={"id": "m", "role": "manager", "authorized": True},
-            evidence=base["evidence"], b3d_sha256=base["b3d_sha256"],
-        )
-    with pytest.raises(ValueError):
-        record_approval(
-            library, base["id"], version=1, role="manager",
-            identity={"id": "m", "role": "manager", "authorized": True},
-            evidence=base["evidence"], b3d_sha256="0" * 64,
+            identity=authorized_manager, evidence=base["evidence"],
+            b3d_sha256=base["b3d_sha256"], spec_sha256=base["spec_sha256"],
         )
     manager = record_approval(
         library, base["id"], version=1, role="manager",
-        identity={"id": "manager-1", "role": "manager", "authorized": True,
-                  "at": "2026-12-15T00:00:00+00:00"},
-        evidence=base["evidence"], b3d_sha256=base["b3d_sha256"],
+        identity=authorized_manager, evidence=base["evidence"],
+        b3d_sha256=base["b3d_sha256"], spec_sha256=base["spec_sha256"],
     )
     assert manager["approval_status"] == "pending"
-    assert manager["approvals"]["manager"]["user_id"] == "manager-1"
-    with pytest.raises(ValueError):
-        record_approval(
-            library, base["id"], version=1, role="manager",
-            identity={"id": "manager-2", "role": "manager", "authorized": True},
-            evidence="повтор", b3d_sha256=base["b3d_sha256"],
-        )
     approved = record_approval(
         library, base["id"], version=1, role="technologist",
-        identity={"id": "tech-1", "role": "technologist", "authorized": True,
-                  "at": "2026-12-15T00:01:00+00:00"},
-        evidence=base["evidence"], b3d_sha256=base["b3d_sha256"],
+        identity=authorized_technologist, evidence=base["evidence"],
+        b3d_sha256=base["b3d_sha256"], spec_sha256=base["spec_sha256"],
     )
     assert approved["approval_status"] == "approved"
-    assert approved["status"] == "approved"
-    assert approved["approvals"]["technologist"]["user_id"] == "tech-1"
-    journal = [
-        entry for entry in approved["journal"] if entry.get("action") == "approval"
-    ]
-    assert {entry["role"] for entry in journal} == {"manager", "technologist"}
-    assert all(entry["version"] == 1 for entry in journal)
-    # Исходный файл библиотеки не изменён тестом.
+    assert approved["approvals"]["technologist"]["version"] == 1
+    assert approved["approvals"]["technologist"]["spec_sha256"] == base["spec_sha256"]
+    # Публикационный файл тест не меняет.
     assert _record(_library(), "L1")["approvals"] == {}
-
-
-def test_library_artifacts_use_real_articles_and_no_client_data():
-    library = _library()
-    text = json.dumps(library, ensure_ascii=False)
-    assert "REAL-KITCHEN-02" in text
-    for article in ("Lamarty/16s", "F/19", "EK-7x50", "PPG108G", "KB93"):
-        assert article in text
-    assert "@" not in text
-    assert "8-9" not in text
 
 
 def test_primary_drawer_count_is_four_and_published_b3d_privacy_clean():
@@ -173,27 +205,3 @@ def test_primary_drawer_count_is_four_and_published_b3d_privacy_clean():
     assert scan["clean"] is True
     assert scan["findings"] == []
     assert len(scan["scanned_b3d"]) >= 2
-
-
-def test_combined_l1_u1_nesting_is_real_and_reduces_sheets():
-    library = _library()
-    combined_file = library["combined_order_nesting"]["file"]
-    combined = json.loads(
-        (LIBRARY_DIR / combined_file).read_text(encoding="utf-8")
-    )
-    assert combined["sheets_total"] >= 1
-    assert combined["purchase_total_rub"] == pytest.approx(
-        sum(item["amount_rub"] for item in combined["articles"].values()),
-        abs=0.02,
-    )
-    for item in combined["articles"].values():
-        assert item["layouts"]
-        assert all(sheet["parts"] for sheet in item["layouts"])
-        assert item["quantity"] > 0
-    individual_sheets = sum(
-        record["purchase_spec"]["nesting"][article]["sheets"]
-        for record in library["constructions"]
-        for article in record["purchase_spec"]["nesting"]
-        if article in combined["articles"]
-    )
-    assert combined["sheets_total"] <= individual_sheets

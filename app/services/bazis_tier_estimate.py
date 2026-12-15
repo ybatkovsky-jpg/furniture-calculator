@@ -55,6 +55,8 @@ def panel_role(
     """
     text = str(material or "").casefold()
     folded_name = str(name or "").casefold()
+    if "стекл" in text or "gls/" in text:
+        return "glass"
     if thickness_mm is not None:
         thickness = float(thickness_mm)
         if "профиль" in folded_name or folded_name.strip().startswith("80.g"):
@@ -783,6 +785,7 @@ def tier_estimate(
     policy: Any | None = None,
     extra_items: list[dict] | None = None,
     matches: list[dict] | None = None,
+    verified_library: bool = False,
 ) -> dict[str, Any]:
     """Закупка + каноническая смета + финансовые блоки одной комплектации."""
     catalog = catalog if catalog is not None else load_catalog(db_path)
@@ -800,14 +803,45 @@ def tier_estimate(
     priced_spec, hardware_items, hardware_assignments = _hardware_spec(
         priced_spec, hardware_counts, selections
     )
+    # Целевые позиции PriceMatch тоже должны попасть в items: иначе
+    # build_procurement увидит сопоставление, но не найдёт саму позицию
+    # прайса (стекло, крепёж, выбранные замены).
+    priced_items = panel_items + hardware_items + list(extra_items or [])
+    priced_ids = {
+        int(row.get("id")) for row in priced_items
+        if row.get("id") is not None
+    }
+    match_items: list[dict] = []
+    for match in matches or []:
+        if str(match.get("grade") or "") != "confirmed" or not match.get("confirmed_by"):
+            continue
+        try:
+            price_id = int(match.get("price_item_id"))
+        except (TypeError, ValueError):
+            continue
+        if price_id in priced_ids:
+            continue
+        for rows in (catalog or {}).values():
+            row = next(
+                (
+                    item for item in rows or []
+                    if int(item.get("id") or 0) == price_id
+                ),
+                None,
+            )
+            if row is not None:
+                match_items.append(deepcopy(row))
+                priced_ids.add(price_id)
+                break
     drawer_entry = selections["drawers"].entry
     procurement = build_procurement(
         priced_spec,
-        panel_items + hardware_items + list(extra_items or []),
+        priced_items + match_items,
         list(matches or []),
         drawer_candidates=(
             [_catalog_item(drawer_entry, "drawers")] if drawer_entry is not None else []
         ),
+        verified_library=verified_library,
     )
     missing = _merge_missing(procurement.get("missing") or [], material_issues)
     procurement["missing"] = missing

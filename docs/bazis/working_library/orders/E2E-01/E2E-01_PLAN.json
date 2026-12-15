@@ -1,0 +1,396 @@
+{
+ "order_id": "E2E-01",
+ "tier": "base",
+ "project_name": "E2E-01",
+ "buildable": true,
+ "status": "ready_for_assembly",
+ "blocking": [],
+ "modules": [
+  {
+   "module_id": "M1",
+   "type": "lower_base",
+   "requested": {
+    "width_mm": 700.0,
+    "height_mm": 820.0,
+    "depth_mm": 560.0,
+    "quantity": 1
+   },
+   "status": "selected_exact",
+   "selected": {
+    "construction_id": "L1",
+    "type": "lower_base",
+    "dimensions_mm": {
+     "width_mm": 700.0,
+     "height_mm": 820.0,
+     "depth_mm": 560.0
+    },
+    "deltas_mm": {
+     "width_mm": 0.0,
+     "height_mm": 0.0,
+     "depth_mm": 0.0
+    },
+    "score": 0.0,
+    "status": "exact",
+    "delays": [],
+    "b3d_file": "b3d/L1_v6.b3d",
+    "features": {
+     "doors": 2,
+     "drawers": 0,
+     "drawer_box_panels": 0,
+     "partitions": 0,
+     "shelves": 1,
+     "glass_shelves": 0,
+     "glass_panels": 0,
+     "profiles_108": 0,
+     "backs": 1,
+     "hinge_sets": 4,
+     "glass_holders": 0
+    },
+    "adaptation_history_mm": {
+     "width_mm": 0.0,
+     "height_mm": 0.0,
+     "depth_mm": 10.0
+    }
+   },
+   "selected_construction_id": "L1",
+   "message": null,
+   "options": [
+    {
+     "construction_id": "L1",
+     "type": "lower_base",
+     "dimensions_mm": {
+      "width_mm": 700.0,
+      "height_mm": 820.0,
+      "depth_mm": 560.0
+     },
+     "deltas_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 0.0
+     },
+     "score": 0.0,
+     "status": "exact",
+     "delays": [],
+     "b3d_file": "b3d/L1_v6.b3d",
+     "features": {
+      "doors": 2,
+      "drawers": 0,
+      "drawer_box_panels": 0,
+      "partitions": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "glass_panels": 0,
+      "profiles_108": 0,
+      "backs": 1,
+      "hinge_sets": 4,
+      "glass_holders": 0
+     },
+     "adaptation_history_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 10.0
+     }
+    }
+   ]
+  },
+  {
+   "module_id": "M2",
+   "type": "lower_oven",
+   "requested": {
+    "width_mm": 800.0,
+    "height_mm": 820.0,
+    "depth_mm": 560.0,
+    "quantity": 1
+   },
+   "status": "selected_exact",
+   "selected": {
+    "construction_id": "L2",
+    "type": "lower_oven",
+    "dimensions_mm": {
+     "width_mm": 800.0,
+     "height_mm": 820.0,
+     "depth_mm": 560.0
+    },
+    "deltas_mm": {
+     "width_mm": 0.0,
+     "height_mm": 0.0,
+     "depth_mm": 0.0
+    },
+    "score": 0.0,
+    "status": "exact",
+    "delays": [],
+    "b3d_file": "b3d/L2_v6.b3d",
+    "features": {
+     "doors": 0,
+     "drawers": 0,
+     "drawer_box_panels": 0,
+     "partitions": 0,
+     "shelves": 1,
+     "glass_shelves": 0,
+     "glass_panels": 0,
+     "profiles_108": 0,
+     "backs": 1,
+     "hinge_sets": 0,
+     "glass_holders": 0
+    },
+    "adaptation_history_mm": {
+     "width_mm": 0.0,
+     "height_mm": 0.0,
+     "depth_mm": 10.0
+    }
+   },
+   "selected_construction_id": "L2",
+   "message": null,
+   "options": [
+    {
+     "construction_id": "L2",
+     "type": "lower_oven",
+     "dimensions_mm": {
+      "width_mm": 800.0,
+      "height_mm": 820.0,
+      "depth_mm": 560.0
+     },
+     "deltas_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 0.0
+     },
+     "score": 0.0,
+     "status": "exact",
+     "delays": [],
+     "b3d_file": "b3d/L2_v6.b3d",
+     "features": {
+      "doors": 0,
+      "drawers": 0,
+      "drawer_box_panels": 0,
+      "partitions": 0,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "glass_panels": 0,
+      "profiles_108": 0,
+      "backs": 1,
+      "hinge_sets": 0,
+      "glass_holders": 0
+     },
+     "adaptation_history_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 10.0
+     }
+    }
+   ]
+  },
+  {
+   "module_id": "M3",
+   "type": "upper_glass",
+   "requested": {
+    "width_mm": 700.0,
+    "height_mm": 720.0,
+    "depth_mm": 350.0,
+    "quantity": 1
+   },
+   "status": "selected_exact",
+   "selected": {
+    "construction_id": "U1",
+    "type": "upper_glass",
+    "dimensions_mm": {
+     "width_mm": 700.0,
+     "height_mm": 720.0,
+     "depth_mm": 350.0
+    },
+    "deltas_mm": {
+     "width_mm": 0.0,
+     "height_mm": 0.0,
+     "depth_mm": 0.0
+    },
+    "score": 0.0,
+    "status": "exact",
+    "delays": [],
+    "b3d_file": "b3d/U1_v6.b3d",
+    "features": {
+     "doors": 1,
+     "drawers": 0,
+     "drawer_box_panels": 0,
+     "partitions": 0,
+     "shelves": 0,
+     "glass_shelves": 3,
+     "glass_panels": 4,
+     "profiles_108": 4,
+     "backs": 1,
+     "hinge_sets": 2,
+     "glass_holders": 12
+    },
+    "adaptation_history_mm": {
+     "width_mm": 0.0,
+     "height_mm": 0.0,
+     "depth_mm": 50.0
+    }
+   },
+   "selected_construction_id": "U1",
+   "message": null,
+   "options": [
+    {
+     "construction_id": "U1",
+     "type": "upper_glass",
+     "dimensions_mm": {
+      "width_mm": 700.0,
+      "height_mm": 720.0,
+      "depth_mm": 350.0
+     },
+     "deltas_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 0.0
+     },
+     "score": 0.0,
+     "status": "exact",
+     "delays": [],
+     "b3d_file": "b3d/U1_v6.b3d",
+     "features": {
+      "doors": 1,
+      "drawers": 0,
+      "drawer_box_panels": 0,
+      "partitions": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "glass_panels": 4,
+      "profiles_108": 4,
+      "backs": 1,
+      "hinge_sets": 2,
+      "glass_holders": 12
+     },
+     "adaptation_history_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 50.0
+     }
+    },
+    {
+     "construction_id": "U2",
+     "type": "upper_glass",
+     "dimensions_mm": {
+      "width_mm": 900.0,
+      "height_mm": 720.0,
+      "depth_mm": 350.0
+     },
+     "deltas_mm": {
+      "width_mm": -200.0,
+      "height_mm": 0.0,
+      "depth_mm": 0.0
+     },
+     "score": 200.0,
+     "status": "adaptable",
+     "delays": [],
+     "b3d_file": "b3d/U2_v6.b3d",
+     "features": {
+      "doors": 1,
+      "drawers": 0,
+      "drawer_box_panels": 0,
+      "partitions": 0,
+      "shelves": 0,
+      "glass_shelves": 3,
+      "glass_panels": 4,
+      "profiles_108": 4,
+      "backs": 1,
+      "hinge_sets": 2,
+      "glass_holders": 12
+     },
+     "adaptation_history_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 50.0
+     }
+    }
+   ]
+  },
+  {
+   "module_id": "M4",
+   "type": "upper",
+   "requested": {
+    "width_mm": 1100.0,
+    "height_mm": 720.0,
+    "depth_mm": 350.0,
+    "quantity": 1
+   },
+   "status": "selected_exact",
+   "selected": {
+    "construction_id": "U3",
+    "type": "upper",
+    "dimensions_mm": {
+     "width_mm": 1100.0,
+     "height_mm": 720.0,
+     "depth_mm": 350.0
+    },
+    "deltas_mm": {
+     "width_mm": 0.0,
+     "height_mm": 0.0,
+     "depth_mm": 0.0
+    },
+    "score": 0.0,
+    "status": "exact",
+    "delays": [],
+    "b3d_file": "b3d/U3_v6.b3d",
+    "features": {
+     "doors": 3,
+     "drawers": 0,
+     "drawer_box_panels": 0,
+     "partitions": 1,
+     "shelves": 1,
+     "glass_shelves": 0,
+     "glass_panels": 0,
+     "profiles_108": 0,
+     "backs": 1,
+     "hinge_sets": 6,
+     "glass_holders": 0
+    },
+    "adaptation_history_mm": {
+     "width_mm": 200.0,
+     "height_mm": 0.0,
+     "depth_mm": 50.0
+    }
+   },
+   "selected_construction_id": "U3",
+   "message": null,
+   "options": [
+    {
+     "construction_id": "U3",
+     "type": "upper",
+     "dimensions_mm": {
+      "width_mm": 1100.0,
+      "height_mm": 720.0,
+      "depth_mm": 350.0
+     },
+     "deltas_mm": {
+      "width_mm": 0.0,
+      "height_mm": 0.0,
+      "depth_mm": 0.0
+     },
+     "score": 0.0,
+     "status": "exact",
+     "delays": [],
+     "b3d_file": "b3d/U3_v6.b3d",
+     "features": {
+      "doors": 3,
+      "drawers": 0,
+      "drawer_box_panels": 0,
+      "partitions": 1,
+      "shelves": 1,
+      "glass_shelves": 0,
+      "glass_panels": 0,
+      "profiles_108": 0,
+      "backs": 1,
+      "hinge_sets": 6,
+      "glass_holders": 0
+     },
+     "adaptation_history_mm": {
+      "width_mm": 200.0,
+      "height_mm": 0.0,
+      "depth_mm": 50.0
+     }
+    }
+   ]
+  }
+ ],
+ "catalog_source": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\library.json",
+ "note": "Собираются только точные библиотечные конструкции. Адаптация размеров вне опубликованной записи блокируется до решения технолога."
+}

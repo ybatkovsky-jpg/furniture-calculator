@@ -1,0 +1,24 @@
+{
+ "project_id": "E2E-01",
+ "confirmed": true,
+ "tier": "base",
+ "source": "подтверждённый JSON распознавания для сквозного испытания 2026-12-15",
+ "modules": [
+  {
+   "id": "M1", "type": "lower_base", "width": 700, "height": 820, "depth": 560,
+   "facades": {"count": 2, "type": "doors"}
+  },
+  {
+   "id": "M2", "type": "lower_oven", "width": 800, "height": 820, "depth": 560,
+   "facades": {"count": 2, "type": "doors"}
+  },
+  {
+   "id": "M3", "type": "upper_base", "width": 700, "height": 720, "depth": 350,
+   "facades": {"count": 2, "type": "glass"}
+  },
+  {
+   "id": "M4", "type": "upper_base", "width": 1100, "height": 720, "depth": 350,
+   "facades": {"count": 2, "type": "doors"}
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "project_id": "E2E-03",
+ "confirmed": true,
+ "tier": "comfort",
+ "source": "подтверждённый JSON распознавания для сквозного испытания 2026-12-15",
+ "modules": [
+  {
+   "id": "M1", "type": "lower_base", "width": 700, "height": 820, "depth": 560,
+   "facades": {"count": 2, "type": "doors"}
+  },
+  {
+   "id": "M2", "type": "lower_drawers", "width": 600, "height": 820, "depth": 560,
+   "facades": {"count": 0}, "drawers": {"count": 4}
+  },
+  {
+   "id": "M3", "type": "lower_sink", "width": 1000, "height": 820, "depth": 560,
+   "facades": {"count": 2, "type": "doors"}
+  },
+  {
+   "id": "M4", "type": "upper_base", "width": 700, "height": 720, "depth": 350,
+   "facades": {"count": 2, "type": "glass"}
+  },
+  {
+   "id": "M5", "type": "upper_base", "width": 900, "height": 720, "depth": 350,
+   "facades": {"count": 2, "type": "glass"}
+  },
+  {
+   "id": "M6", "type": "penal", "width": 700, "height": 2470, "depth": 600,
+   "facades": {"count": 1, "type": "doors"}
+  }
+ ]
+}

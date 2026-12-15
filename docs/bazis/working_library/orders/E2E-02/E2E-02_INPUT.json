@@ -1,0 +1,61 @@
+{
+ "order_id": "E2E-02",
+ "confirmed": true,
+ "tier": "standard",
+ "source": "tests\\fixtures\\e2e\\E2E-02_RECOGNITION.json",
+ "modules": [
+  {
+   "id": "M1",
+   "type": "lower_drawers",
+   "width": 600.0,
+   "height": 820.0,
+   "depth": 560.0,
+   "quantity": 1,
+   "facades": {
+    "count": 0
+   },
+   "drawers": {
+    "count": 4
+   }
+  },
+  {
+   "id": "M2",
+   "type": "lower_sink",
+   "width": 1000.0,
+   "height": 820.0,
+   "depth": 560.0,
+   "quantity": 1,
+   "facades": {
+    "count": 2,
+    "type": "doors"
+   },
+   "drawers": {}
+  },
+  {
+   "id": "M3",
+   "type": "upper_glass",
+   "width": 900.0,
+   "height": 720.0,
+   "depth": 350.0,
+   "quantity": 1,
+   "facades": {
+    "count": 2,
+    "type": "glass"
+   },
+   "drawers": {}
+  },
+  {
+   "id": "M4",
+   "type": "tall_fridge",
+   "width": 700.0,
+   "height": 2470.0,
+   "depth": 600.0,
+   "quantity": 1,
+   "facades": {
+    "count": 1,
+    "type": "doors"
+   },
+   "drawers": {}
+  }
+ ]
+}

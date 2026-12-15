@@ -110,6 +110,20 @@ TARGETS = {
              "Добавлена вторая группа из двух накладных петель: 3 створки × "
              "2 петли = 6 комплектов; 6 чашек подтверждены количеством "
              "листьев петель и сверловкой дверей."),
+            ("Для посадочных планок средней створки добавлена вертикальная "
+             "перегородка 16 мм (x=367…383, y=16…704, z=20…350). Полка "
+             "укорочена до правой секции (x=383…1083), чтобы не пересекать "
+             "перегородку. В PRO100 перегородка не заявлена — это принятое "
+             "конструктивное решение, требующее подтверждения технолога."),
+        ],
+        "technology_blockers": [
+            {
+                "code": "u3_partition_for_middle_hinges",
+                "severity": "blocking",
+                "message": "Перегородка для крепления средней створки и "
+                           "укороченная полка добавлены как конструктивное "
+                           "решение; требуется технологическое подтверждение.",
+            },
         ],
     },
     "L2": {
@@ -266,6 +280,10 @@ def _feature_counts(panels: list[dict], leaves: list[dict]) -> dict:
             if "короб ящика" in str(p.get("name") or "").casefold()
             and "ldsp/" in str(p.get("material") or "").casefold()
         ),
+        "partitions": sum(
+            1 for p in panels
+            if "перегородка" in str(p.get("name") or "").casefold()
+        ),
         "shelves": solid_shelves,
         "glass_shelves": glass_shelves,
         "glass_panels": glass,
@@ -364,7 +382,7 @@ def _record(
         },
         "U3": {
             "doors": 3, "shelves": 1, "backs": 1,
-            "hinge_sets": 6, "drawers": 0,
+            "hinge_sets": 6, "drawers": 0, "partitions": 1,
         },
         "T1": {
             "doors": 1, "shelves": 5, "backs": 1,
@@ -559,7 +577,7 @@ def _record(
     record = {
         "id": f"REAL-KITCHEN-02:{module_id}",
         "real_module_id": module_id,
-        "version": 3,
+        "version": 4,
         "title": target["title"],
         "functional_type": target["type"],
         "dimensions_mm": target["dimensions"],
@@ -567,7 +585,7 @@ def _record(
         "b3d_file": (
             f"b3d/{module_id}_v3.b3d"
             if module_id == "L3"
-            else f"b3d/{module_id}_v2.b3d"
+            else f"b3d/{module_id}_v4.b3d"
             if module_id == "U3"
             else f"b3d/{module_id}_v1.b3d"
         ),
@@ -773,7 +791,7 @@ def main() -> int:
             "project": "REAL-KITCHEN-02",
             "tier": tier_key,
             "name": config["name"],
-            "published_version": 3,
+            "published_version": 4,
             "snapshot_hash": snapshot_hash,
             "immutable": True,
             "configuration": stable_config,
@@ -851,7 +869,7 @@ def main() -> int:
     )
     library = {
         "schema_version": 1,
-        "published_version": 3,
+        "published_version": 4,
         "alternative_materials": library_alternative_materials(),
         "updated_at": at,
         "constructions": constructions,

@@ -6,21 +6,21 @@
    "tier": "base",
    "name": "Стандарт",
    "financial": {
-    "purchase_known": 87503.36,
-    "purchase_confirmed": 82513.36,
+    "purchase_known": 87490.18,
+    "purchase_confirmed": 82500.18,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
-    "manufacturing": 70003.0,
-    "installation": 42291.0,
-    "design": 7000.0,
+    "manufacturing": 69992.0,
+    "installation": 42285.0,
+    "design": 6999.0,
     "overhead": 4375.0,
-    "subtotal": 213672.36,
-    "profit": 64102.0,
-    "salaries": 4167.0,
-    "furniture_cash": 281941.36,
+    "subtotal": 213641.18,
+    "profit": 64092.0,
+    "salaries": 4166.0,
+    "furniture_cash": 281899.18,
     "delivery_client": 10000.0,
-    "final_cash": 291941.36,
-    "final_noncash": 320135.5,
+    "final_cash": 291899.18,
+    "final_noncash": 320089.1,
     "delivery_trips": 1,
     "delivery_charged_once": 10000.0,
     "measurement": 2500.0
@@ -29,7 +29,7 @@
    "missing_count": 9,
    "components": {
     "material": 23160.0,
-    "edge": 2398.359999999996,
+    "edge": 2385.1799999999957,
     "facade": 26400.0,
     "hardware": 35545.0,
     "countertop": 0.0
@@ -38,7 +38,7 @@
     {
      "key": "bazis:302:16.0",
      "sheets": 4,
-     "waste_percent": 22.9
+     "waste_percent": 22.5
     },
     {
      "key": "bazis:305:4.0",
@@ -61,30 +61,30 @@
      "waste_percent": 48.0
     }
    ],
-   "snapshot_hash": "90361abba0f29443342db532b873e62d53ac9060591e481912ef9e5ef701afeb",
-   "snapshot_file": "ORDER_BASE_SNAPSHOT_90361abba0f2.json",
-   "visualization_file": "ORDER_BASE_VISUAL_90361abba0f2.svg",
-   "visualization_sha256": "b83dfc7018fb1cdd3dd10543d49b5d5ac7ec4cb05a890c495d3ed8ae3f81d473"
+   "snapshot_hash": "2f3a26ad204e04f77a8843135db58cc97b38290c0c58e9231a241a4d982d457b",
+   "snapshot_file": "ORDER_BASE_SNAPSHOT_2f3a26ad204e.json",
+   "visualization_file": "ORDER_BASE_VISUAL_2f3a26ad204e.svg",
+   "visualization_sha256": "4db29e1c9bdac3f1f56a89d8186a8c8cc502bcf313d36ef51bbe3e839d37e0b0"
   },
   {
    "tier": "standard",
    "name": "Премиум",
    "financial": {
-    "purchase_known": 101570.94,
-    "purchase_confirmed": 96580.94,
+    "purchase_known": 101558.14,
+    "purchase_confirmed": 96568.14,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
-    "manufacturing": 81257.0,
-    "installation": 48991.0,
-    "design": 8126.0,
-    "overhead": 5079.0,
-    "subtotal": 247523.94,
-    "profit": 74257.0,
-    "salaries": 4827.0,
-    "furniture_cash": 326607.94,
+    "manufacturing": 81247.0,
+    "installation": 48985.0,
+    "design": 8125.0,
+    "overhead": 5078.0,
+    "subtotal": 247493.14,
+    "profit": 74248.0,
+    "salaries": 4826.0,
+    "furniture_cash": 326567.14,
     "delivery_client": 10000.0,
-    "final_cash": 336607.94,
-    "final_noncash": 369268.73,
+    "final_cash": 336567.14,
+    "final_noncash": 369223.85,
     "delivery_trips": 1,
     "delivery_charged_once": 10000.0,
     "measurement": 2500.0
@@ -93,7 +93,7 @@
    "missing_count": 9,
    "components": {
     "material": 25160.0,
-    "edge": 2331.820000000002,
+    "edge": 2319.020000000002,
     "facade": 35199.119999999995,
     "hardware": 38880.0,
     "countertop": 0.0
@@ -102,7 +102,7 @@
     {
      "key": "bazis:303:16.0",
      "sheets": 4,
-     "waste_percent": 22.9
+     "waste_percent": 22.5
     },
     {
      "key": "bazis:305:4.0",
@@ -120,30 +120,30 @@
      "waste_percent": 56.9
     }
    ],
-   "snapshot_hash": "dfe57089ca029a74aa758176022e2539d9989649ec541f98b7cf9dfe4eba25a6",
-   "snapshot_file": "ORDER_STANDARD_SNAPSHOT_dfe57089ca02.json",
-   "visualization_file": "ORDER_STANDARD_VISUAL_dfe57089ca02.svg",
-   "visualization_sha256": "a2979f3949bf7338c605013170bc48dbc651d85390976ab9c1b0a21c087fdfb6"
+   "snapshot_hash": "6a6da04bc693aca21bf895f0b0c45d4c178c390ee704d729aab610c78ce8d732",
+   "snapshot_file": "ORDER_STANDARD_SNAPSHOT_6a6da04bc693.json",
+   "visualization_file": "ORDER_STANDARD_VISUAL_6a6da04bc693.svg",
+   "visualization_sha256": "9bc881a1bff8fc6ee07a30b7b28b706c00b8c2b2cde1a8910d68048538b23659"
   },
   {
    "tier": "comfort",
    "name": "VIP",
    "financial": {
-    "purchase_known": 129138.11000000002,
-    "purchase_confirmed": 124148.11,
+    "purchase_known": 129125.31,
+    "purchase_confirmed": 124135.31,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
-    "manufacturing": 103310.0,
-    "installation": 62120.0,
-    "design": 10331.0,
-    "overhead": 6457.0,
-    "subtotal": 313856.11,
-    "profit": 94157.0,
+    "manufacturing": 103300.0,
+    "installation": 62114.0,
+    "design": 10330.0,
+    "overhead": 6456.0,
+    "subtotal": 313825.31,
+    "profit": 94148.0,
     "salaries": 6120.0,
-    "furniture_cash": 414133.11,
+    "furniture_cash": 414093.31,
     "delivery_client": 10000.0,
-    "final_cash": 424133.11,
-    "final_noncash": 465546.42,
+    "final_cash": 424093.31,
+    "final_noncash": 465502.64,
     "delivery_trips": 1,
     "delivery_charged_once": 10000.0,
     "measurement": 2500.0
@@ -152,7 +152,7 @@
    "missing_count": 9,
    "components": {
     "material": 36010.0,
-    "edge": 2331.820000000002,
+    "edge": 2319.020000000002,
     "facade": 36621.29,
     "hardware": 54175.00000000001,
     "countertop": 0.0
@@ -161,7 +161,7 @@
     {
      "key": "bazis:1:16.0",
      "sheets": 5,
-     "waste_percent": 29.0
+     "waste_percent": 28.6
     },
     {
      "key": "bazis:305:4.0",
@@ -179,10 +179,10 @@
      "waste_percent": 56.9
     }
    ],
-   "snapshot_hash": "f3ab60fe38050aeeceb647f377076063d361cb1cfd4ab8b5d59648519accfb85",
-   "snapshot_file": "ORDER_COMFORT_SNAPSHOT_f3ab60fe3805.json",
-   "visualization_file": "ORDER_COMFORT_VISUAL_f3ab60fe3805.svg",
-   "visualization_sha256": "c4cb930c7ba4153c2892d5430e8278bd74c8e5e8e845721d69caebb99e18ca3c"
+   "snapshot_hash": "5af028034d3f6336c3368f7af1dba0d66bcd648c5c3320d4f18f2c81ac8e60ed",
+   "snapshot_file": "ORDER_COMFORT_SNAPSHOT_5af028034d3f.json",
+   "visualization_file": "ORDER_COMFORT_VISUAL_5af028034d3f.svg",
+   "visualization_sha256": "40390b76f866b2b6971181fec558ab7e25301fe1dfdbbdef948c7c05af0290da"
   }
  ],
  "alternative_configurations": [
@@ -190,21 +190,21 @@
    "tier": "base",
    "name": "Стандарт",
    "financial": {
-    "purchase_known": 91633.57,
-    "purchase_confirmed": 86643.57,
+    "purchase_known": 91620.39,
+    "purchase_confirmed": 86630.39,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
-    "manufacturing": 73307.0,
-    "installation": 44258.0,
-    "design": 7331.0,
-    "overhead": 4582.0,
-    "subtotal": 223611.57,
-    "profit": 67083.0,
+    "manufacturing": 73296.0,
+    "installation": 44252.0,
+    "design": 7330.0,
+    "overhead": 4581.0,
+    "subtotal": 223579.39,
+    "profit": 67074.0,
     "salaries": 4360.0,
-    "furniture_cash": 295054.57,
+    "furniture_cash": 295013.39,
     "delivery_client": 10000.0,
-    "final_cash": 305054.57,
-    "final_noncash": 334560.03,
+    "final_cash": 305013.39,
+    "final_noncash": 334514.73,
     "delivery_trips": 1,
     "delivery_charged_once": 10000.0,
     "measurement": 2500.0
@@ -217,21 +217,21 @@
    "tier": "standard",
    "name": "Премиум",
    "financial": {
-    "purchase_known": 105701.15,
-    "purchase_confirmed": 100711.15,
+    "purchase_known": 105688.35,
+    "purchase_confirmed": 100698.35,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
-    "manufacturing": 84561.0,
-    "installation": 50958.0,
-    "design": 8456.0,
-    "overhead": 5285.0,
-    "subtotal": 257461.15,
-    "profit": 77238.0,
+    "manufacturing": 84551.0,
+    "installation": 50952.0,
+    "design": 8455.0,
+    "overhead": 5284.0,
+    "subtotal": 257430.35,
+    "profit": 77229.0,
     "salaries": 5020.0,
-    "furniture_cash": 339719.15,
+    "furniture_cash": 339679.35,
     "delivery_client": 10000.0,
-    "final_cash": 349719.15,
-    "final_noncash": 383691.07,
+    "final_cash": 349679.35,
+    "final_noncash": 383647.29,
     "delivery_trips": 1,
     "delivery_charged_once": 10000.0,
     "measurement": 2500.0
@@ -244,21 +244,21 @@
    "tier": "comfort",
    "name": "VIP",
    "financial": {
-    "purchase_known": 133268.32,
-    "purchase_confirmed": 128278.32,
+    "purchase_known": 133255.52,
+    "purchase_confirmed": 128265.52,
     "purchase_assumed": 4990.0,
     "purchase_unverified_quantity": 0.0,
-    "manufacturing": 106615.0,
-    "installation": 64087.0,
-    "design": 10662.0,
+    "manufacturing": 106604.0,
+    "installation": 64081.0,
+    "design": 10660.0,
     "overhead": 6663.0,
-    "subtotal": 323795.32,
-    "profit": 97139.0,
-    "salaries": 6314.0,
-    "furniture_cash": 427248.32,
+    "subtotal": 323763.52,
+    "profit": 97129.0,
+    "salaries": 6313.0,
+    "furniture_cash": 427205.52,
     "delivery_client": 10000.0,
-    "final_cash": 437248.32,
-    "final_noncash": 479973.15,
+    "final_cash": 437205.52,
+    "final_noncash": 479926.07,
     "delivery_trips": 1,
     "delivery_charged_once": 10000.0,
     "measurement": 2500.0

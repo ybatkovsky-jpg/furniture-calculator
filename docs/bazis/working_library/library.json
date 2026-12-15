@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "published_version": 3,
+ "published_version": 4,
  "alternative_materials": [
   {
    "source_name": "Фиксатор задней стенки\rFZS",
@@ -105,12 +105,12 @@
    "conversion": "4 уголка = 1 комплект"
   }
  ],
- "updated_at": "2026-12-15T09:19:10.459995+00:00",
+ "updated_at": "2026-12-15T09:34:14.701456+00:00",
  "constructions": [
   {
    "id": "REAL-KITCHEN-02:L1",
    "real_module_id": "L1",
-   "version": 3,
+   "version": 4,
    "title": "L1 — нижняя база 700×820×560, 2 двери, 1 полка",
    "functional_type": "lower_base",
    "dimensions_mm": {
@@ -1574,6 +1574,7 @@
      "doors": 2,
      "drawers": 0,
      "drawer_box_panels": 0,
+     "partitions": 0,
      "shelves": 1,
      "glass_shelves": 0,
      "glass_panels": 0,
@@ -4669,6 +4670,7 @@
         "doors": 2,
         "drawers": 0,
         "drawer_box_panels": 0,
+        "partitions": 0,
         "shelves": 1,
         "glass_shelves": 0,
         "glass_panels": 0,
@@ -4874,7 +4876,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "source": "ШН720х550х700-СП8-2Д-1П",
       "b3d_sha256": "ce939de9606b2d8524aad129e65d476a68d6f9b2c1b81e0f919d6cf2e0fbecf4",
@@ -4887,7 +4889,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -4913,7 +4915,7 @@
     }
    ],
    "spec_sha256": "5a50b20e0fb851a7e5b5dcc3f076e8f5b786235b653ff5a5de8dd8ab80c6b81e",
-   "version_hash": "9530878e0dc53339cfa8c0f56716faa3beae41e3dc99f6755a413e806987e540",
+   "version_hash": "7214da54200b2bef40a15985fdafa67fc061ca933a335ecea847ac11974f1f1c",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -5158,7 +5160,7 @@
   {
    "id": "REAL-KITCHEN-02:L2",
    "real_module_id": "L2",
-   "version": 3,
+   "version": 4,
    "title": "L2 — база под духовку 800×820×560, без дверей",
    "functional_type": "lower_oven",
    "dimensions_mm": {
@@ -6254,6 +6256,7 @@
      "doors": 0,
      "drawers": 0,
      "drawer_box_panels": 0,
+     "partitions": 0,
      "shelves": 1,
      "glass_shelves": 0,
      "glass_panels": 0,
@@ -8574,6 +8577,7 @@
         "doors": 0,
         "drawers": 0,
         "drawer_box_panels": 0,
+        "partitions": 0,
         "shelves": 1,
         "glass_shelves": 0,
         "glass_panels": 0,
@@ -8747,7 +8751,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "source": "ШН720х550х800-СП8-2Д-1П",
       "b3d_sha256": "2519ce3635aa6de9526492194193be0ce31290b5612a1139d2f06e192d214243",
@@ -8760,7 +8764,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -8784,7 +8788,7 @@
     }
    ],
    "spec_sha256": "c5ad92f039f8c1d547bdacd8545480d2b0f6f6a74f2c7d407ab5df47b7cde850",
-   "version_hash": "14576cdb18fc2e9c7adeec03fabb0c34e51c0f2ac0922f996a6afc10f81172d2",
+   "version_hash": "0cca0f2b4965736de4488dcf7c05d24c2e4365863c524e2cecda77ebced1dd21",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -9029,7 +9033,7 @@
   {
    "id": "REAL-KITCHEN-02:L3",
    "real_module_id": "L3",
-   "version": 3,
+   "version": 4,
    "title": "L3 — база с 4 ящиками 600×820×560",
    "functional_type": "lower_drawers",
    "dimensions_mm": {
@@ -10108,6 +10112,7 @@
      "doors": 0,
      "drawers": 4,
      "drawer_box_panels": 16,
+     "partitions": 0,
      "shelves": 0,
      "glass_shelves": 0,
      "glass_panels": 0,
@@ -13977,6 +13982,7 @@
         "doors": 0,
         "drawers": 4,
         "drawer_box_panels": 16,
+        "partitions": 0,
         "shelves": 0,
         "glass_shelves": 0,
         "glass_panels": 0,
@@ -14144,7 +14150,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "source": "ШН720х550х600-СП8-Ящики-4ящ",
       "b3d_sha256": "dff2d96933566c3ef218c01da7f9cf6a797fd120c13ae07533554230c059e495",
@@ -14157,7 +14163,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -14181,7 +14187,7 @@
     }
    ],
    "spec_sha256": "0c7b86eb3fbcb2f3229ee1ab15b71d6f71851e2953bd23965cd6d71eb3b0d5aa",
-   "version_hash": "5f3e5a3d751756da0ed435cb14b621eb8b9a186420ded670fd7fb43006b12bf0",
+   "version_hash": "6a9dd1f79befb29e29c4f467e3dfb053a692bf8253b5a070edb8d176d89facf2",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -14401,7 +14407,7 @@
   {
    "id": "REAL-KITCHEN-02:L4",
    "real_module_id": "L4",
-   "version": 3,
+   "version": 4,
    "title": "L4 — база под мойку 1000×820×560, 2 двери",
    "functional_type": "lower_sink",
    "dimensions_mm": {
@@ -15621,6 +15627,7 @@
      "doors": 2,
      "drawers": 0,
      "drawer_box_panels": 0,
+     "partitions": 0,
      "shelves": 0,
      "glass_shelves": 0,
      "glass_panels": 0,
@@ -18405,6 +18412,7 @@
         "doors": 2,
         "drawers": 0,
         "drawer_box_panels": 0,
+        "partitions": 0,
         "shelves": 0,
         "glass_shelves": 0,
         "glass_panels": 0,
@@ -18526,7 +18534,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "source": "ШН720х550х800-СП8-2Д-мойка",
       "b3d_sha256": "675e30bd297434d01dbcd1dda15d6d242ec1e39f3ce608f9cd37af8f9fb9f310",
@@ -18539,7 +18547,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -18560,7 +18568,7 @@
     }
    ],
    "spec_sha256": "789a6e4f842d2aff87a129b7de3e59678652b39192253fc19883aa3ebd01e0ff",
-   "version_hash": "99b58f0198242e094c115ff8978cb935a4ef203787a867f236188d138e4dfe19",
+   "version_hash": "d85073b440986e374fa09411a7ad0379d63c329611579eca6eab80b74d12f8e7",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -18730,7 +18738,7 @@
   {
    "id": "REAL-KITCHEN-02:U1",
    "real_module_id": "U1",
-   "version": 3,
+   "version": 4,
    "title": "U1 — стеклянная витрина 700×720×350, 1 дверь, 3 полки",
    "functional_type": "upper_glass",
    "dimensions_mm": {
@@ -20002,6 +20010,7 @@
      "doors": 1,
      "drawers": 0,
      "drawer_box_panels": 0,
+     "partitions": 0,
      "shelves": 0,
      "glass_shelves": 3,
      "glass_panels": 4,
@@ -22560,6 +22569,7 @@
         "doors": 1,
         "drawers": 0,
         "drawer_box_panels": 0,
+        "partitions": 0,
         "shelves": 0,
         "glass_shelves": 3,
         "glass_panels": 4,
@@ -22734,7 +22744,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "source": "ШВ720х300х700-СП8-2Д-1П",
       "b3d_sha256": "af9eb448d190faaee0a11760b3021ba9dd90963d67b2ffb3a54b3bf573a59fba",
@@ -22747,7 +22757,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -22771,7 +22781,7 @@
     }
    ],
    "spec_sha256": "31974926a9448162f17ca482f905cdbd6d832754d1d96731917e8c33f159ecf3",
-   "version_hash": "c90b89a1fc8b8380c5376e31a61f3a3a02072b0e91e94460b1aa18f9d8c9c314",
+   "version_hash": "135d3c0befdc988e2dffc93c23f57b0f5e78158af69c4d311f0dc4c94d83b77e",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -23016,7 +23026,7 @@
   {
    "id": "REAL-KITCHEN-02:U2",
    "real_module_id": "U2",
-   "version": 3,
+   "version": 4,
    "title": "U2 — стеклянная витрина 900×720×350, 1 дверь, 3 полки",
    "functional_type": "upper_glass",
    "dimensions_mm": {
@@ -24335,6 +24345,7 @@
      "doors": 1,
      "drawers": 0,
      "drawer_box_panels": 0,
+     "partitions": 0,
      "shelves": 0,
      "glass_shelves": 3,
      "glass_panels": 4,
@@ -26922,6 +26933,7 @@
         "doors": 1,
         "drawers": 0,
         "drawer_box_panels": 0,
+        "partitions": 0,
         "shelves": 0,
         "glass_shelves": 3,
         "glass_panels": 4,
@@ -27080,7 +27092,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "source": "ШВ720х300х900-СП8-2Д-1П",
       "b3d_sha256": "237dcbdce7d5200c5595d5656eef0adac7c52e5f1665d50ded4b67bf4ec47f6d",
@@ -27093,7 +27105,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -27116,7 +27128,7 @@
     }
    ],
    "spec_sha256": "a06393947358e896422c9456ae2f80582eb5a39f5c79be1ace45041a86e2c0f4",
-   "version_hash": "90fe47915e93ebcf7e1ce5f894b4f5c8e46b2e41101154803baadde480276e4b",
+   "version_hash": "2333cb956aa4b03d56c6ca6482a95d739d51f1ad72b30856d896fc5c95db71c0",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -27336,7 +27348,7 @@
   {
    "id": "REAL-KITCHEN-02:U3",
    "real_module_id": "U3",
-   "version": 3,
+   "version": 4,
    "title": "U3 — верхний шкаф 1100×720×350, 3 двери",
    "functional_type": "upper",
    "dimensions_mm": {
@@ -27361,14 +27373,15 @@
      ]
     }
    },
-   "b3d_file": "b3d/U3_v2.b3d",
+   "b3d_file": "b3d/U3_v4.b3d",
    "b3d_sha256": "a81fb18d13eb723a0b40eb009724746daa0d2441f675f1a5169dc0010c6f0957",
    "source_construction": {
     "name": "ШВ720х300х900-СП8-2Д-1П (композиция)",
     "operation": "корпус U3_body350 шириной 1100; две библиотечные створки заменены тремя дверями из фрагмента Фасад 18мм, Дверь лв, накладная -3-3"
    },
    "source_deviations": [
-    "Третья створка добавлена панелью из библиотечного фрагмента. Добавлена вторая группа из двух накладных петель: 3 створки × 2 петли = 6 комплектов; 6 чашек подтверждены количеством листьев петель и сверловкой дверей."
+    "Третья створка добавлена панелью из библиотечного фрагмента. Добавлена вторая группа из двух накладных петель: 3 створки × 2 петли = 6 комплектов; 6 чашек подтверждены количеством листьев петель и сверловкой дверей.",
+    "Для посадочных планок средней створки добавлена вертикальная перегородка 16 мм (x=367…383, y=16…704, z=20…350). Полка укорочена до правой секции (x=383…1083), чтобы не пересекать перегородку. В PRO100 перегородка не заявлена — это принятое конструктивное решение, требующее подтверждения технолога."
    ],
    "elements": {
     "panels": [
@@ -27997,7 +28010,7 @@
      {
       "name": "ШВ Полка",
       "material": "ЛДСП 16мм\rLDSP/16",
-      "width_mm": 1065.9999999999998,
+      "width_mm": 700,
       "height_mm": 310.00000000000006,
       "thickness_mm": 16,
       "holes": []
@@ -28550,12 +28563,138 @@
         ]
        }
       ]
+     },
+     {
+      "name": "ШВ Перегородка",
+      "material": "ЛДСП 16мм\rLDSP/16",
+      "width_mm": 330,
+      "height_mm": 688,
+      "thickness_mm": 16,
+      "holes": [
+       {
+        "fastener": "3x2",
+        "tag": "0",
+        "diameter": 3,
+        "depth": 2,
+        "radius": 1.5,
+        "drill_mode": "2",
+        "optional": false,
+        "position_global": [
+         383.00000000000006,
+         117.5000000000001,
+         306.833333333318
+        ],
+        "position_local": [
+         286.833333333318,
+         101.5000000000001,
+         0
+        ],
+        "direction_global": [
+         -1.0000000000000002,
+         8.881784197001252e-16,
+         6.661338147750937e-16
+        ],
+        "direction_local": [
+         4.4408920985006237e-16,
+         8.881784197001252e-16,
+         1.0000000000000002
+        ]
+       },
+       {
+        "fastener": "3x2",
+        "tag": "0",
+        "diameter": 3,
+        "depth": 2,
+        "radius": 1.5,
+        "drill_mode": "2",
+        "optional": false,
+        "position_global": [
+         383.00000000000006,
+         85.50000000000006,
+         306.8333333333179
+        ],
+        "position_local": [
+         286.8333333333179,
+         69.50000000000006,
+         0
+        ],
+        "direction_global": [
+         -1.0000000000000002,
+         1.3322676295501878e-15,
+         6.661338147750941e-16
+        ],
+        "direction_local": [
+         4.440892098500628e-16,
+         1.3322676295501878e-15,
+         1.0000000000000002
+        ]
+       },
+       {
+        "fastener": "3x2",
+        "tag": "0",
+        "diameter": 3,
+        "depth": 2,
+        "radius": 1.5,
+        "drill_mode": "2",
+        "optional": false,
+        "position_global": [
+         383.0000000000005,
+         634.5000000000006,
+         306.83333333331865
+        ],
+        "position_local": [
+         286.8333333333186,
+         618.5000000000006,
+         -4.547473508864641e-13
+        ],
+        "direction_global": [
+         -1.0000000000000002,
+         8.881784197001252e-16,
+         6.661338147750937e-16
+        ],
+        "direction_local": [
+         4.4408920985006237e-16,
+         8.881784197001252e-16,
+         1.0000000000000002
+        ]
+       },
+       {
+        "fastener": "3x2",
+        "tag": "0",
+        "diameter": 3,
+        "depth": 2,
+        "radius": 1.5,
+        "drill_mode": "2",
+        "optional": false,
+        "position_global": [
+         383.0000000000005,
+         602.5000000000005,
+         306.8333333333186
+        ],
+        "position_local": [
+         286.8333333333186,
+         586.5000000000005,
+         -4.547473508864641e-13
+        ],
+        "direction_global": [
+         -1.0000000000000002,
+         1.3322676295501878e-15,
+         6.661338147750941e-16
+        ],
+        "direction_local": [
+         4.440892098500628e-16,
+         1.3322676295501878e-15,
+         1.0000000000000002
+        ]
+       }
+      ]
      }
     ],
     "features": {
      "doors": 3,
      "drawers": 0,
      "drawer_box_panels": 0,
+     "partitions": 1,
      "shelves": 1,
      "glass_shelves": 0,
      "glass_panels": 0,
@@ -28897,7 +29036,7 @@
       "confirmation_status": "legacy",
       "role": "edge",
       "unit": "м",
-      "quantity": "0.31",
+      "quantity": "0.31000000000000006",
       "unit_price_rub": "18.0",
       "amount_rub": "5.58",
       "price_source": "price_catalog",
@@ -28923,9 +29062,9 @@
       "confirmation_status": "legacy",
       "role": "edge",
       "unit": "м",
-      "quantity": "1.0659999999999998",
+      "quantity": "0.7",
       "unit_price_rub": "18.0",
-      "amount_rub": "19.19",
+      "amount_rub": "12.60",
       "price_source": "price_catalog",
       "price_date": null,
       "price_updated_at": "2026-11-15 10:47:54.808830",
@@ -28949,7 +29088,7 @@
       "confirmation_status": "legacy",
       "role": "edge",
       "unit": "м",
-      "quantity": "0.31",
+      "quantity": "0.31000000000000006",
       "unit_price_rub": "18.0",
       "amount_rub": "5.58",
       "price_source": "price_catalog",
@@ -28975,9 +29114,9 @@
       "confirmation_status": "legacy",
       "role": "edge",
       "unit": "м",
-      "quantity": "1.0659999999999998",
+      "quantity": "0.7",
       "unit_price_rub": "18.0",
-      "amount_rub": "19.19",
+      "amount_rub": "12.60",
       "price_source": "price_catalog",
       "price_date": null,
       "price_updated_at": "2026-11-15 10:47:54.808830",
@@ -29428,7 +29567,8 @@
        "U3.1",
        "U3.2",
        "U3.3",
-       "U3.5"
+       "U3.5",
+       "U3.9"
       ],
       "price_item_id": 302,
       "sku": null,
@@ -29563,7 +29703,7 @@
        2800,
        2070
       ],
-      "waste_percent": 72.7,
+      "waste_percent": 70.7,
       "layouts": [
        {
         "sheet_index": 1,
@@ -29587,17 +29727,9 @@
           "rotated": false
          },
          {
-          "name": "U3.5:4",
-          "x_mm": 0,
-          "y_mm": 709,
-          "width_mm": 1066,
-          "height_mm": 311,
-          "rotated": false
-         },
-         {
           "name": "U3.0:0",
           "x_mm": 0,
-          "y_mm": 1024,
+          "y_mm": 709,
           "width_mm": 351,
           "height_mm": 720,
           "rotated": false
@@ -29605,9 +29737,25 @@
          {
           "name": "U3.1:1",
           "x_mm": 355,
-          "y_mm": 1024,
+          "y_mm": 709,
           "width_mm": 350,
           "height_mm": 720,
+          "rotated": false
+         },
+         {
+          "name": "U3.9:5",
+          "x_mm": 709,
+          "y_mm": 709,
+          "width_mm": 330,
+          "height_mm": 688,
+          "rotated": false
+         },
+         {
+          "name": "U3.5:4",
+          "x_mm": 355,
+          "y_mm": 1433,
+          "width_mm": 700,
+          "height_mm": 311,
           "rotated": false
          }
         ]
@@ -29687,12 +29835,12 @@
       ]
      }
     ],
-    "known_purchase_cost_rub": "15946.10",
-    "confirmed_purchase_cost_rub": "15946.10",
+    "known_purchase_cost_rub": "15932.92",
+    "confirmed_purchase_cost_rub": "15932.92",
     "assumed_characteristic_cost_rub": "0.00",
     "unverified_quantity_cost_rub": "0.00",
     "cost_breakdown_by_status": {
-     "confirmed": "15946.10",
+     "confirmed": "15932.92",
      "assumed_characteristic": "0.00",
      "unverified_quantity": "0.00"
     },
@@ -30032,7 +30180,7 @@
       "confirmation_status": "legacy",
       "role": "edge",
       "unit": "м",
-      "quantity": "0.31",
+      "quantity": "0.31000000000000006",
       "unit_price_rub": "18.0",
       "amount_rub": "5.58",
       "price_source": "price_catalog",
@@ -30058,9 +30206,9 @@
       "confirmation_status": "legacy",
       "role": "edge",
       "unit": "м",
-      "quantity": "1.0659999999999998",
+      "quantity": "0.7",
       "unit_price_rub": "18.0",
-      "amount_rub": "19.19",
+      "amount_rub": "12.60",
       "price_source": "price_catalog",
       "price_date": null,
       "price_updated_at": "2026-11-15 10:47:54.808830",
@@ -30084,7 +30232,7 @@
       "confirmation_status": "legacy",
       "role": "edge",
       "unit": "м",
-      "quantity": "0.31",
+      "quantity": "0.31000000000000006",
       "unit_price_rub": "18.0",
       "amount_rub": "5.58",
       "price_source": "price_catalog",
@@ -30110,9 +30258,9 @@
       "confirmation_status": "legacy",
       "role": "edge",
       "unit": "м",
-      "quantity": "1.0659999999999998",
+      "quantity": "0.7",
       "unit_price_rub": "18.0",
-      "amount_rub": "19.19",
+      "amount_rub": "12.60",
       "price_source": "price_catalog",
       "price_date": null,
       "price_updated_at": "2026-11-15 10:47:54.808830",
@@ -30563,7 +30711,8 @@
        "U3.1",
        "U3.2",
        "U3.3",
-       "U3.5"
+       "U3.5",
+       "U3.9"
       ],
       "price_item_id": 302,
       "sku": null,
@@ -30698,7 +30847,7 @@
        2800,
        2070
       ],
-      "waste_percent": 72.7,
+      "waste_percent": 70.7,
       "layouts": [
        {
         "sheet_index": 1,
@@ -30722,17 +30871,9 @@
           "rotated": false
          },
          {
-          "name": "U3.5:4",
-          "x_mm": 0,
-          "y_mm": 709,
-          "width_mm": 1066,
-          "height_mm": 311,
-          "rotated": false
-         },
-         {
           "name": "U3.0:0",
           "x_mm": 0,
-          "y_mm": 1024,
+          "y_mm": 709,
           "width_mm": 351,
           "height_mm": 720,
           "rotated": false
@@ -30740,9 +30881,25 @@
          {
           "name": "U3.1:1",
           "x_mm": 355,
-          "y_mm": 1024,
+          "y_mm": 709,
           "width_mm": 350,
           "height_mm": 720,
+          "rotated": false
+         },
+         {
+          "name": "U3.9:5",
+          "x_mm": 709,
+          "y_mm": 709,
+          "width_mm": 330,
+          "height_mm": 688,
+          "rotated": false
+         },
+         {
+          "name": "U3.5:4",
+          "x_mm": 355,
+          "y_mm": 1433,
+          "width_mm": 700,
+          "height_mm": 311,
           "rotated": false
          }
         ]
@@ -30822,12 +30979,12 @@
       ]
      }
     ],
-    "known_purchase_cost_rub": "15946.10",
-    "confirmed_purchase_cost_rub": "15946.10",
+    "known_purchase_cost_rub": "15932.92",
+    "confirmed_purchase_cost_rub": "15932.92",
     "assumed_characteristic_cost_rub": "0.00",
     "unverified_quantity_cost_rub": "0.00",
     "cost_breakdown_by_status": {
-     "confirmed": "15946.10",
+     "confirmed": "15932.92",
      "assumed_characteristic": "0.00",
      "unverified_quantity": "0.00"
     },
@@ -30836,28 +30993,28 @@
     "note": "Частичная закупочная оценка; не полная себестоимость и не цена клиенту."
    },
    "financial": {
-    "purchase_known": 15946.1,
-    "purchase_confirmed": 15946.1,
+    "purchase_known": 15932.92,
+    "purchase_confirmed": 15932.92,
     "purchase_assumed": 0.0,
     "purchase_unverified_quantity": 0.0,
-    "manufacturing": 12757.0,
-    "installation": 8211.0,
-    "design": 1276.0,
+    "manufacturing": 12746.0,
+    "installation": 8205.0,
+    "design": 1275.0,
     "overhead": 797.0,
-    "subtotal": 41487.1,
-    "profit": 12446.0,
-    "salaries": 809.0,
-    "furniture_cash": 54742.1,
+    "subtotal": 41455.92,
+    "profit": 12437.0,
+    "salaries": 808.0,
+    "furniture_cash": 54700.92,
     "delivery_client": 10000.0,
-    "final_cash": 64742.1,
-    "final_noncash": 70216.31,
+    "final_cash": 64700.92,
+    "final_noncash": 70171.01,
     "delivery_trips": 1,
     "delivery_charged_once": 10000.0,
     "measurement": 2500.0
    },
    "components": {
     "material": 6480.0,
-    "edge": 320.09999999999997,
+    "edge": 306.91999999999996,
     "facade": 6800.0,
     "hardware": 2346.0,
     "countertop": 0.0
@@ -31552,6 +31709,25 @@
      "match_note": "комплектация base: EXTRAVERT 0,4×19; геометрия 0,4×19 совпадает",
      "match_source": "price_matches",
      "spec_basis": "tier_material"
+    },
+    {
+     "kind": "panel",
+     "source": "ЛДСП 16мм\rLDSP/16",
+     "role": "ldsp",
+     "source_ref": "U3.9",
+     "assignment": "price_match",
+     "price_item_id": 302,
+     "article": "CAT-00302",
+     "name": "LAMARTY однотон",
+     "thickness_mm": 16.0,
+     "unit": "лист",
+     "spec_basis": "tier_material",
+     "design_material": "ЛДСП 16мм\rLDSP/16",
+     "constructive_material": "LAMARTY однотон",
+     "design_thickness_mm": 16.0,
+     "price_thickness_mm": 16.0,
+     "match_note": "комплектация base: LAMARTY однотон 16 мм; формат 2800×2070",
+     "match_source": "price_matches"
     }
    ],
    "joint_nesting_scope": "order",
@@ -31595,12 +31771,14 @@
         "shelves": 1,
         "backs": 1,
         "hinge_sets": 6,
-        "drawers": 0
+        "drawers": 0,
+        "partitions": 1
        },
        "actual": {
         "doors": 3,
         "drawers": 0,
         "drawer_box_panels": 0,
+        "partitions": 1,
         "shelves": 1,
         "glass_shelves": 0,
         "glass_panels": 0,
@@ -31623,8 +31801,8 @@
       "name": "drilling_exported",
       "ok": true,
       "detail": {
-       "panels_with_holes": 5,
-       "total_holes": 38,
+       "panels_with_holes": 6,
+       "total_holes": 42,
        "unassigned_holes_non_glass": 0,
        "note": "Штатный путь БАЗИС 2022.12: Panel.FindConnectedFasteners() → TFastener.Holes → ToGlobal(); Panel.Holes в этой версии отсутствует."
       }
@@ -31662,8 +31840,8 @@
       "name": "connections",
       "ok": true,
       "detail": {
-       "connected_fasteners": 38,
-       "holes": 38,
+       "connected_fasteners": 42,
+       "holes": 42,
        "unassigned_holes_non_glass": 0,
        "note": "Все отверстия получены из соединений; отверстия стекла не сверлятся."
       }
@@ -31672,7 +31850,7 @@
       "name": "cnc_use",
       "ok": true,
       "detail": {
-       "panels_with_use_in_cnc_flag": 9
+       "panels_with_use_in_cnc_flag": 10
       }
      }
     ]
@@ -31703,6 +31881,11 @@
       "reason": "no_exact_price_match",
       "category": "missing_price",
       "message": "В действующем прайсе нет подтверждённой позиции; цена БАЗИС не подставляется."
+     },
+     {
+      "code": "u3_partition_for_middle_hinges",
+      "severity": "blocking",
+      "message": "Перегородка для крепления средней створки и укороченная полка добавлены как конструктивное решение; требуется технологическое подтверждение."
      }
     ],
     "note": "Программная проверка и фактическая приёмка разделены; подпись технолога не подменяется автоматической проверкой."
@@ -31731,6 +31914,11 @@
      "reason": "no_exact_price_match",
      "category": "missing_price",
      "message": "В действующем прайсе нет подтверждённой позиции; цена БАЗИС не подставляется."
+    },
+    {
+     "code": "u3_partition_for_middle_hinges",
+     "severity": "blocking",
+     "message": "Перегородка для крепления средней створки и укороченная полка добавлены как конструктивное решение; требуется технологическое подтверждение."
     }
    ],
    "status": "software_checked_with_blockers",
@@ -31743,7 +31931,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "source": "ШВ720х300х900-СП8-2Д-1П (композиция)",
       "b3d_sha256": "a81fb18d13eb723a0b40eb009724746daa0d2441f675f1a5169dc0010c6f0957",
@@ -31756,7 +31944,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -31772,13 +31960,14 @@
       "blocking_remarks": [
        "missing_commercial_price",
        "missing_commercial_price",
-       "missing_commercial_price"
+       "missing_commercial_price",
+       "u3_partition_for_middle_hinges"
       ]
      }
     }
    ],
-   "spec_sha256": "b7b827bb8653ce7707f449d8b0311dcaae0cb561a653ceb7d74e302864386184",
-   "version_hash": "c8a9d22d9f4f087a255ad41e848d2b6217845ecc11c5ddff97c402d0415928d1",
+   "spec_sha256": "b187d1aa9b922a671a9b430ed3e32969cc2bced0f6e5f96d9c1c8baf0f124eb0",
+   "version_hash": "784274cd931effd170cce537c29e3cdda5d9e553a06ab0a807c5e9bb5dece4a7",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -31886,8 +32075,8 @@
       "conversion": "4 уголка = 1 комплект"
      }
     ],
-    "purchase_known_rub": 15988.740000000002,
-    "final_cash": 64877.74,
+    "purchase_known_rub": 15975.560000000001,
+    "final_cash": 64834.56,
     "complete": true,
     "remaining_missing": [],
     "lines": [
@@ -31973,7 +32162,7 @@
   {
    "id": "REAL-KITCHEN-02:T1",
    "real_module_id": "T1",
-   "version": 3,
+   "version": 4,
    "title": "T1 — высокий блок холодильника 700×2470×600, 1 дверь",
    "functional_type": "tall_fridge",
    "dimensions_mm": {
@@ -35091,6 +35280,7 @@
      "doors": 1,
      "drawers": 0,
      "drawer_box_panels": 0,
+     "partitions": 0,
      "shelves": 5,
      "glass_shelves": 0,
      "glass_panels": 0,
@@ -39391,6 +39581,7 @@
         "doors": 1,
         "drawers": 0,
         "drawer_box_panels": 0,
+        "partitions": 0,
         "shelves": 5,
         "glass_shelves": 0,
         "glass_panels": 0,
@@ -39533,7 +39724,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "source": "ШП2540х550х700-СП8-Шкаф-2Д-1Д",
       "b3d_sha256": "6c7f7006dbd0b4b2b886031083172d8c953cf56f46c153a9f88e462aff07fe14",
@@ -39546,7 +39737,7 @@
       "type": "automation",
       "id": "working-library-builder"
      },
-     "at": "2026-12-15T09:19:10.459995+00:00",
+     "at": "2026-12-15T09:34:14.701456+00:00",
      "details": {
       "status": "passed",
       "checks": [
@@ -39568,7 +39759,7 @@
     }
    ],
    "spec_sha256": "5cbf2e03fa55d14d698d763be969f2c64af73f5e1474d499a8245a814178c625",
-   "version_hash": "df6570e88315a3d345d919d399a96d48c6c4bddfdcf0d47b2445146f11eb11e8",
+   "version_hash": "ee4464dbe1bc4dc68c2018c9969161f628ed2df1bbac917636a5399de4999b64",
    "alternative_materials": {
     "status": "alternative_reference_not_confirmed",
     "note": "Закрывает девять библиотечных источников по архивным сметам и справочнику БАЗИС; не является подтверждённым коммерческим прайсом и не входит в подтверждённый итог.",
@@ -39764,8 +39955,8 @@
  "combined_order_nesting": {
   "file": "COMBINED_NESTING_2026-12-15.json",
   "tier": "base",
-  "purchase_known": 87503.36,
-  "final_cash": 291941.36,
+  "purchase_known": 87490.18,
+  "final_cash": 291899.18,
   "complete": false,
   "missing": [
    {
@@ -39842,22 +40033,22 @@
   "configurations": {
    "base": {
     "name": "Стандарт",
-    "purchase_known": 87503.36,
-    "final_cash": 291941.36,
+    "purchase_known": 87490.18,
+    "final_cash": 291899.18,
     "complete": false,
     "missing_count": 9
    },
    "standard": {
     "name": "Премиум",
-    "purchase_known": 101570.94,
-    "final_cash": 336607.94,
+    "purchase_known": 101558.14,
+    "final_cash": 336567.14,
     "complete": false,
     "missing_count": 9
    },
    "comfort": {
     "name": "VIP",
-    "purchase_known": 129138.11000000002,
-    "final_cash": 424133.11,
+    "purchase_known": 129125.31,
+    "final_cash": 424093.31,
     "complete": false,
     "missing_count": 9
    }
@@ -39866,47 +40057,47 @@
    "base": {
     "tier": "base",
     "name": "Стандарт",
-    "snapshot_hash": "90361abba0f29443342db532b873e62d53ac9060591e481912ef9e5ef701afeb",
-    "snapshot_file": "ORDER_BASE_SNAPSHOT_90361abba0f2.json",
-    "visualization_file": "ORDER_BASE_VISUAL_90361abba0f2.svg",
-    "visualization_sha256": "b83dfc7018fb1cdd3dd10543d49b5d5ac7ec4cb05a890c495d3ed8ae3f81d473"
+    "snapshot_hash": "2f3a26ad204e04f77a8843135db58cc97b38290c0c58e9231a241a4d982d457b",
+    "snapshot_file": "ORDER_BASE_SNAPSHOT_2f3a26ad204e.json",
+    "visualization_file": "ORDER_BASE_VISUAL_2f3a26ad204e.svg",
+    "visualization_sha256": "4db29e1c9bdac3f1f56a89d8186a8c8cc502bcf313d36ef51bbe3e839d37e0b0"
    },
    "standard": {
     "tier": "standard",
     "name": "Премиум",
-    "snapshot_hash": "dfe57089ca029a74aa758176022e2539d9989649ec541f98b7cf9dfe4eba25a6",
-    "snapshot_file": "ORDER_STANDARD_SNAPSHOT_dfe57089ca02.json",
-    "visualization_file": "ORDER_STANDARD_VISUAL_dfe57089ca02.svg",
-    "visualization_sha256": "a2979f3949bf7338c605013170bc48dbc651d85390976ab9c1b0a21c087fdfb6"
+    "snapshot_hash": "6a6da04bc693aca21bf895f0b0c45d4c178c390ee704d729aab610c78ce8d732",
+    "snapshot_file": "ORDER_STANDARD_SNAPSHOT_6a6da04bc693.json",
+    "visualization_file": "ORDER_STANDARD_VISUAL_6a6da04bc693.svg",
+    "visualization_sha256": "9bc881a1bff8fc6ee07a30b7b28b706c00b8c2b2cde1a8910d68048538b23659"
    },
    "comfort": {
     "tier": "comfort",
     "name": "VIP",
-    "snapshot_hash": "f3ab60fe38050aeeceb647f377076063d361cb1cfd4ab8b5d59648519accfb85",
-    "snapshot_file": "ORDER_COMFORT_SNAPSHOT_f3ab60fe3805.json",
-    "visualization_file": "ORDER_COMFORT_VISUAL_f3ab60fe3805.svg",
-    "visualization_sha256": "c4cb930c7ba4153c2892d5430e8278bd74c8e5e8e845721d69caebb99e18ca3c"
+    "snapshot_hash": "5af028034d3f6336c3368f7af1dba0d66bcd648c5c3320d4f18f2c81ac8e60ed",
+    "snapshot_file": "ORDER_COMFORT_SNAPSHOT_5af028034d3f.json",
+    "visualization_file": "ORDER_COMFORT_VISUAL_5af028034d3f.svg",
+    "visualization_sha256": "40390b76f866b2b6971181fec558ab7e25301fe1dfdbbdef948c7c05af0290da"
    }
   },
   "alternative_configurations": {
    "base": {
     "name": "Стандарт",
-    "purchase_known": 91633.57,
-    "final_cash": 305054.57,
+    "purchase_known": 91620.39,
+    "final_cash": 305013.39,
     "complete": false,
     "missing_count": 0
    },
    "standard": {
     "name": "Премиум",
-    "purchase_known": 105701.15,
-    "final_cash": 349719.15,
+    "purchase_known": 105688.35,
+    "final_cash": 349679.35,
     "complete": false,
     "missing_count": 0
    },
    "comfort": {
     "name": "VIP",
-    "purchase_known": 133268.32,
-    "final_cash": 437248.32,
+    "purchase_known": 133255.52,
+    "final_cash": 437205.52,
     "complete": false,
     "missing_count": 0
    }
@@ -39937,10 +40128,10 @@
      "U3",
      "T1"
     ],
-    "at": "2026-12-15T09:19:10.459995+00:00",
+    "at": "2026-12-15T09:34:14.701456+00:00",
     "pricing": "commercial_price_book"
    },
-   "at": "2026-12-15T09:19:10.459995+00:00"
+   "at": "2026-12-15T09:34:14.701456+00:00"
   }
  ]
 }

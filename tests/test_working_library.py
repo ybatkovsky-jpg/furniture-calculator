@@ -203,6 +203,7 @@ def test_all_eight_modules_are_prepared_and_acceptance_is_separate():
     assert u3_checks["required_elements"]["ok"] is True
     assert u3_checks["required_elements"]["detail"]["actual"]["doors"] == 3
     assert u3_checks["required_elements"]["detail"]["actual"]["hinge_sets"] == 6
+    assert by_id["U3"]["elements"]["features"]["partitions"] == 1
 
 
 def test_library_versions_approvals_and_journal_survive_reload_in_sqlalchemy(
@@ -223,7 +224,7 @@ def test_library_versions_approvals_and_journal_survive_reload_in_sqlalchemy(
     record = next(
         item for item in data["constructions"] if item["real_module_id"] == "L1"
     )
-    assert record["version"] == 3
+    assert record["version"] == 4
     assert record["approval_status"] == "pending"
     assert record["journal"]
     with pytest.raises(ValueError, match="блокирующие"):
@@ -242,7 +243,7 @@ def test_library_versions_approvals_and_journal_survive_reload_in_sqlalchemy(
                     if item["real_module_id"] == "L1"
                 )
             )
-            current["version"] = 4
+            current["version"] = 5
             current["version_hash"] = "e" * 64
             current["blocking_remarks"] = []
             current["technology_acceptance"]["blocking_remarks"] = []
@@ -254,10 +255,10 @@ def test_library_versions_approvals_and_journal_survive_reload_in_sqlalchemy(
     record = next(
         item for item in data["constructions"] if item["real_module_id"] == "L1"
     )
-    assert record["version"] == 4
+    assert record["version"] == 5
     with pytest.raises(ValueError):
         asyncio.run(approve_library_version(
-            record["id"], version=4, role="manager",
+            record["id"], version=5, role="manager",
             identity={"id": "m", "role": "manager", "authorized": True},
             evidence="проверка", b3d_sha256="0" * 64,
             spec_sha256=record["spec_sha256"],
@@ -265,14 +266,14 @@ def test_library_versions_approvals_and_journal_survive_reload_in_sqlalchemy(
         ))
     with pytest.raises(ValueError, match="хеш версии"):
         asyncio.run(approve_library_version(
-            record["id"], version=4, role="manager",
+            record["id"], version=5, role="manager",
             identity={"id": "m", "role": "manager", "authorized": True},
             evidence="проверка", b3d_sha256=record["b3d_sha256"],
             spec_sha256=record["spec_sha256"],
             expected_version_hash="0" * 64, url=url,
         ))
     result = asyncio.run(approve_library_version(
-        record["id"], version=4, role="manager",
+        record["id"], version=5, role="manager",
         identity={"id": "m", "role": "manager", "authorized": True,
                   "at": "2026-12-15T00:00:00+00:00"},
         evidence="проверка", b3d_sha256=record["b3d_sha256"],
@@ -282,7 +283,7 @@ def test_library_versions_approvals_and_journal_survive_reload_in_sqlalchemy(
     assert result["approval_status"] == "pending"
     assert result["approvals"]["manager"]["version_hash"] == record["version_hash"]
     result = asyncio.run(approve_library_version(
-        record["id"], version=4, role="technologist",
+        record["id"], version=5, role="technologist",
         identity={"id": "t", "role": "technologist", "authorized": True,
                   "at": "2026-12-15T00:01:00+00:00"},
         evidence="проверка", b3d_sha256=record["b3d_sha256"],
@@ -384,7 +385,7 @@ def test_library_reimport_is_idempotent_and_versions_are_immutable(tmp_path):
         if item["real_module_id"] == "L1"
     )
     record = copy.deepcopy(record)
-    record["version"] = 4
+    record["version"] = 5
     record["version_hash"] = "b" * 64
     record["blocking_remarks"] = []
     record["technology_acceptance"]["blocking_remarks"] = []
@@ -396,7 +397,7 @@ def test_library_reimport_is_idempotent_and_versions_are_immutable(tmp_path):
 
     asyncio.run(create_unsigned_version())
     asyncio.run(approve_library_version(
-        record["id"], version=4, role="manager",
+        record["id"], version=5, role="manager",
         identity={"id": "m", "role": "manager", "authorized": True},
         evidence="менеджер принял", b3d_sha256=record["b3d_sha256"],
         spec_sha256=record["spec_sha256"],
@@ -414,7 +415,7 @@ def test_library_reimport_is_idempotent_and_versions_are_immutable(tmp_path):
     with pytest.raises(ValueError, match="неизменяема"):
         asyncio.run(overwrite(conflict))
     asyncio.run(approve_library_version(
-        record["id"], version=4, role="technologist",
+        record["id"], version=5, role="technologist",
         identity={"id": "t", "role": "technologist", "authorized": True},
         evidence="технолог принял", b3d_sha256=record["b3d_sha256"],
         spec_sha256=record["spec_sha256"],
@@ -447,7 +448,7 @@ def test_concurrent_manager_and_technologist_approvals_are_not_lost(tmp_path):
         item for item in data["constructions"]
         if item["real_module_id"] == "L1"
     ))
-    record["version"] = 4
+    record["version"] = 5
     record["version_hash"] = "9" * 64
     record["blocking_remarks"] = []
     record["technology_acceptance"]["blocking_remarks"] = []
@@ -457,14 +458,14 @@ def test_concurrent_manager_and_technologist_approvals_are_not_lost(tmp_path):
             await upsert_record(session, record)
             await session.commit()
         manager = approve_library_version(
-            record["id"], version=4, role="manager",
+            record["id"], version=5, role="manager",
             identity={"id": "m", "role": "manager", "authorized": True},
             evidence="менеджер принял", b3d_sha256=record["b3d_sha256"],
             spec_sha256=record["spec_sha256"],
             expected_version_hash=record["version_hash"], url=url,
         )
         technologist = approve_library_version(
-            record["id"], version=4, role="technologist",
+            record["id"], version=5, role="technologist",
             identity={"id": "t", "role": "technologist", "authorized": True},
             evidence="технолог принял", b3d_sha256=record["b3d_sha256"],
             spec_sha256=record["spec_sha256"],

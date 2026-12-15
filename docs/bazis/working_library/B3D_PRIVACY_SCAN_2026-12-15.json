@@ -68,11 +68,15 @@
   {
    "file": "docs\\bazis\\working_library\\b3d\\U3_v2.b3d",
    "sha256": "d1fb75c8479cb7a83df49a0eaea246e1d05cb39c34a2a36d59cf70f61b920d9f"
+  },
+  {
+   "file": "docs\\bazis\\working_library\\b3d\\U3_v4.b3d",
+   "sha256": "21557c95ceaad3b4e41bf94eca6795ab33264c8a81359735ec927c069a0a0f8a"
   }
  ],
  "findings": [],
  "clean": true,
  "method": "печатные строки CP1251, проверка имён/путей/email/телефонов в опубликованных B3D под docs/bazis",
  "note": "История Git не переписывалась. Служебные библиотечные строки материалов не являются ПДн.",
- "at": "2026-12-15T09:20:36.263165+00:00"
+ "at": "2026-12-15T09:34:37.456641+00:00"
 }

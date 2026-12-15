@@ -1,6 +1,6 @@
 {
  "project": "REAL-KITCHEN-02",
- "audited_at": "2026-12-15T09:20:34.677555+00:00",
+ "audited_at": "2026-12-15T09:34:36.003337+00:00",
  "method": {
   "drilling": "Штатный путь БАЗИС 2022.12: Panel.FindConnectedFasteners() → TFastener.Holes → TFastener.ToGlobal(); Panel.Holes в этой версии отсутствует.",
   "grooves": "Panel.Cuts[].Name/Sign/Trajectory/Contour",
@@ -168,8 +168,8 @@
    "panels_with_params": 14
   },
   "U3": {
-   "panels": 9,
-   "holes": 38,
+   "panels": 10,
+   "holes": 42,
    "hole_diameters": [
     3.0,
     5.0,
@@ -177,7 +177,7 @@
     35.0
    ],
    "holes_unassigned": 0,
-   "connected_fasteners": 38,
+   "connected_fasteners": 42,
    "cuts": 4,
    "groove_panels": [
     "ШВ Бок лв",
@@ -192,8 +192,8 @@
    "edge_allowance_values": [
     0.0
    ],
-   "panels_use_in_cnc": 9,
-   "panels_with_params": 9
+   "panels_use_in_cnc": 10,
+   "panels_with_params": 10
   },
   "T1": {
    "panels": 14,
@@ -226,8 +226,8 @@
  },
  "totals": {
   "modules": 8,
-  "panels": 106,
-  "holes": 364,
+  "panels": 107,
+  "holes": 368,
   "cuts": 26,
   "edge_overhang_nonzero": 0,
   "edge_allowance_nonzero": 0,
@@ -237,6 +237,6 @@
   "Panel.Width/Thickness кромки в API B3D не заполнены (-1/0); размеры кромки берутся из кода и проверяются отдельно.",
   "БАЗИС-ЧПУ и технологические отчёты FastReport не автоматизированы через CLI; TFastener.Holes — штатный доступный источник координат.",
   "L3: 8 упрощённых объектов KB/120 заменены на 16 панелей четырёх коробов H120; добавлены покупные направляющие Tandem 500. Фрезеровка/сверловка под направляющие в B3D не смоделирована и требует технологического подтверждения.",
-  "U3: вторая группа из двух накладных петель добавлена из библиотечного блока; посадочная планка средней створки требует подтверждения технологом по месту крепления."
+  "U3: вторая группа из двух накладных петель добавлена из библиотечного блока; для средней створки добавлена перегородка 16 мм, полка укорочена до правой секции. В PRO100 перегородка не заявлена — требуется подтверждение технолога."
  ]
 }

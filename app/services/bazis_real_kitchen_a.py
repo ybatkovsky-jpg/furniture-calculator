@@ -318,6 +318,7 @@ def estimate_contour_a(
     registry: dict | None = None,
     hardware: list[dict] | None = None,
     matches: list[dict] | None = None,
+    basis: str = "all",
     job_id: str = "real-kitchen-02-a",
 ) -> dict[str, Any]:
     """Полная смета контура A существующим финансовым ядром.
@@ -328,6 +329,16 @@ def estimate_contour_a(
     """
     match_data = build_material_identities(catalog)
     matches = matches if matches is not None else match_data["matches"]
+    if basis == "original":
+        matches = [
+            match for match in matches
+            if str(match.get("spec_basis") or "original") == "original"
+        ]
+    elif basis == "alternative":
+        matches = [
+            match for match in matches
+            if str(match.get("spec_basis") or "original") != "original"
+        ]
     registry = registry if registry is not None else load_detail_registry()
     # Деталь больше подтверждённого листа не может быть раскроена: исключаем
     # её из группового раскроя, но фиксируем отдельной строкой missing.
@@ -433,6 +444,8 @@ def estimate_contour_a(
     }
     row["material_identities"] = match_data["summary"]
     row["price_matches_used"] = len(matches)
+    row["basis"] = basis
+    _annotate_spec_basis(row, matches, match_data["identities"])
     if oversize_rows:
         oversize_missing = [
             {
@@ -465,6 +478,75 @@ def estimate_contour_a(
     row["oversize_panels"] = oversize_rows
     row["source_accounting"] = source_accounting(registry, row)
     return row
+
+
+def _annotate_spec_basis(
+    estimate: dict, matches: list[dict], identities: list[dict]
+) -> None:
+    """Пометить строки закупки: исходная спецификация PRO100 или замена."""
+    basis_by_ref: dict[str, str] = {}
+    for assignment in estimate.get("assignments") or []:
+        ref = str(assignment.get("source_ref") or "")
+        if ref:
+            basis_by_ref[ref] = str(
+                assignment.get("spec_basis") or "original"
+            )
+    basis_by_source: dict[str, str] = {}
+    for match in matches or []:
+        name = str(match.get("source_name") or "").strip().casefold()
+        if name:
+            basis_by_source[name] = str(
+                match.get("spec_basis") or "original"
+            )
+    for identity in identities or []:
+        name = str(identity.get("design_material") or "").strip().casefold()
+        if name:
+            basis_by_source.setdefault(
+                name, str(identity.get("spec_basis") or "original")
+            )
+    totals: dict[str, float] = {}
+    counts: dict[str, int] = {}
+    lines = list((estimate.get("procurement") or {}).get("lines") or [])
+    for line in lines:
+        bases = {
+            basis_by_ref.get(str(ref))
+            for ref in line.get("source_refs") or []
+            if basis_by_ref.get(str(ref))
+        }
+        if not bases:
+            source = str(line.get("source") or "").strip().casefold()
+            bases = {basis_by_source.get(source, "original")}
+        if len(bases) == 1:
+            line_basis = next(iter(bases))
+        else:
+            line_basis = "mixed"
+        line["spec_basis"] = line_basis
+        amount = float(line.get("amount_rub") or 0)
+        totals[line_basis] = round(totals.get(line_basis, 0.0) + amount, 2)
+        counts[line_basis] = counts.get(line_basis, 0) + 1
+    estimate["financial_by_spec_basis"] = {
+        "purchase_by_basis": totals,
+        "lines_by_basis": counts,
+        "original_purchase_known": totals.get("original", 0.0),
+        "alternative_purchase_known": round(
+            sum(value for key, value in totals.items() if key != "original"), 2
+        ),
+    }
+
+
+def estimate_contour_a_original(
+    catalog: dict[str, list[dict]],
+    policy: Any,
+    *,
+    registry: dict | None = None,
+    hardware: list[dict] | None = None,
+    job_id: str = "real-kitchen-02-a-original",
+) -> dict[str, Any]:
+    """Исходная спецификация PRO100 без замен толщины/фурнитуры."""
+    return estimate_contour_a(
+        catalog, policy, registry=registry, hardware=hardware,
+        basis="original", job_id=job_id,
+    )
 
 
 def missing_summary(estimate: dict) -> list[dict]:
@@ -526,6 +608,7 @@ __all__ = [
     "detail_role",
     "empty_selections",
     "estimate_contour_a",
+    "estimate_contour_a_original",
     "exact_hardware_items",
     "load_detail_registry",
     "load_source_hardware",

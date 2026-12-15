@@ -58,6 +58,11 @@ def main() -> int:
         catalog, policy, registry=registry,
         matches=material_data["matches"],
     )
+    original_estimate = estimate_contour_a(
+        catalog, policy, registry=registry,
+        matches=material_data["matches"], basis="original",
+        job_id="real-kitchen-02-a-original",
+    )
     material_path = args.out_dir / "MATERIAL_IDENTITIES_2026-12-15.json"
     material_path.write_text(
         json.dumps(material_data, ensure_ascii=False, indent=1),
@@ -109,6 +114,8 @@ def main() -> int:
         "financial": estimate.get("financial"),
         "client_price": estimate.get("client_price"),
         "complete": estimate.get("complete"),
+        "basis": "original_plus_alternatives",
+        "financial_by_spec_basis": estimate.get("financial_by_spec_basis"),
         "missing_count": len(estimate.get("missing") or []),
         "missing_summary": A_missing_summary(estimate),
         "procurement_lines": (estimate.get("procurement") or {}).get("lines"),
@@ -121,6 +128,32 @@ def main() -> int:
     a_path = args.out_dir / "CONTOUR_A_ESTIMATE_2026-12-15.json"
     a_path.write_text(
         json.dumps(a_artifact, ensure_ascii=False, indent=1),
+        encoding="utf-8",
+    )
+    original_artifact = {
+        "project": "REAL-KITCHEN-02",
+        "contour": "A_original",
+        "basis": "original",
+        "source_registry": registry.get("totals"),
+        "financial": original_estimate.get("financial"),
+        "financial_by_spec_basis": original_estimate.get(
+            "financial_by_spec_basis"
+        ),
+        "client_price": original_estimate.get("client_price"),
+        "complete": original_estimate.get("complete"),
+        "missing_count": len(original_estimate.get("missing") or []),
+        "missing_summary": A_missing_summary(original_estimate),
+        "procurement_lines": (
+            original_estimate.get("procurement") or {}
+        ).get("lines"),
+        "note": (
+            "Только исходная спецификация PRO100: без замены фасада 19→18 мм, "
+            "фурнитуры и без альтернативного правила кромки."
+        ),
+    }
+    original_path = args.out_dir / "CONTOUR_A_ORIGINAL_2026-12-15.json"
+    original_path.write_text(
+        json.dumps(original_artifact, ensure_ascii=False, indent=1),
         encoding="utf-8",
     )
     contour_b = estimate_contour_b(catalog, policy)
@@ -136,6 +169,10 @@ def main() -> int:
             "source_units": registry.get("totals", {}).get("units"),
             "source_accounting": estimate.get("source_accounting"),
             "financial": estimate.get("financial"),
+            "financial_by_spec_basis": estimate.get(
+                "financial_by_spec_basis"
+            ),
+            "original_financial": original_estimate.get("financial"),
             "client_price": estimate.get("client_price"),
         },
         "B": {
@@ -169,6 +206,7 @@ def main() -> int:
         "artifacts": {**artifacts, "missing_md": str(markdown_path),
                       "missing_json": str(json_path),
                       "contour_a": str(a_path),
+                      "contour_a_original": str(original_path),
                       "contours": str(contours_path),
                       "material_identities": str(material_path),
                       "classification": str(classification_path)},

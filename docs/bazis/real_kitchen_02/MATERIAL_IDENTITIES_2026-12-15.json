@@ -33,7 +33,8 @@
    ],
    "status": "confirmed",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "original"
   },
   {
    "id": "mat:ncs:facade19",
@@ -65,7 +66,8 @@
    ],
    "status": "confirmed_with_thickness_note",
    "note": "PRO100-фасад 19 мм; подтверждённый проектом материал поставщика — EVOGLOSS 18 мм (толщина 18). Разница 1 мм зафиксирована отдельно, характеристика прайса не переписана.",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "alternative_thickness"
   },
   {
    "id": "mat:ncs:hdf3",
@@ -97,7 +99,8 @@
    ],
    "status": "confirmed",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "original"
   },
   {
    "id": "mat:kronospan:ldsp16",
@@ -119,7 +122,8 @@
    ],
    "status": "missing_price",
    "note": "Нет доказанного артикула/цены в действующем прайсе; подмена бренда или декора запрещена.",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "original"
   },
   {
    "id": "mat:kronospan:facade19",
@@ -151,7 +155,8 @@
    ],
    "status": "confirmed_with_thickness_note",
    "note": "В PRO100 имя материала Kronospan, но имя детали — МДФ 19 мм; по КП фасад — EVOGLOSS 18 мм.",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "alternative_thickness"
   },
   {
    "id": "mat:kronospan:hdf3",
@@ -182,7 +187,8 @@
    ],
    "status": "confirmed",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "original"
   },
   {
    "id": "edge:body:04x19",
@@ -213,7 +219,8 @@
    ],
    "status": "confirmed",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "alternative_edge_rule"
   },
   {
    "id": "edge:body:08x19",
@@ -244,7 +251,8 @@
    ],
    "status": "confirmed",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "alternative_edge_rule"
   },
   {
    "id": "edge:facade:1x22",
@@ -276,7 +284,8 @@
    ],
    "status": "confirmed",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "alternative_edge_rule"
   },
   {
    "id": "hw:profile:80g12",
@@ -308,7 +317,8 @@
    ],
    "status": "confirmed",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "alternative_substitution"
   },
   {
    "id": "hw:handle:right",
@@ -339,7 +349,8 @@
    ],
    "status": "confirmed",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "alternative_substitution"
   },
   {
    "id": "hw:leg:kitchen",
@@ -371,7 +382,8 @@
    ],
    "status": "confirmed",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "alternative_substitution"
   },
   {
    "id": "hw:wall_cam:80416",
@@ -403,7 +415,8 @@
    ],
    "status": "confirmed",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "alternative_substitution"
   },
   {
    "id": "hw:hinge:overlay",
@@ -435,7 +448,8 @@
    ],
    "status": "confirmed",
    "note": "КП 29.06 упоминает Firmax; в действующем прайсе Firmax отсутствует, функциональный аналог Hettich 110° принят по прошлой смете.",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "alternative_substitution"
   },
   {
    "id": "hw:hinge:overlay35",
@@ -466,7 +480,8 @@
    ],
    "status": "confirmed",
    "note": "d=35 — стандартная чашка; бренд в PRO100 не указан.",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "alternative_substitution"
   },
   {
    "id": "hw:aventos:kit",
@@ -501,7 +516,8 @@
     "Подъемный механизм AVENTOS HK-XS: силовой механизм",
     "Подъемный механизм AVENTOS HK-XS: крепление фасада",
     "Подъемный механизм AVENTOS HK-XS: крепление корпуса"
-   ]
+   ],
+   "spec_basis": "alternative_substitution"
   },
   {
    "id": "hw:clip:plinth",
@@ -523,7 +539,8 @@
    ],
    "status": "missing_price",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "original"
   },
   {
    "id": "hw:socket:triple",
@@ -545,7 +562,8 @@
    ],
    "status": "missing_price",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "original"
   },
   {
    "id": "hw:screw:35x15",
@@ -567,7 +585,8 @@
    ],
    "status": "missing_price",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "original"
   },
   {
    "id": "hw:screw:4x16",
@@ -589,7 +608,8 @@
    ],
    "status": "missing_price",
    "note": "",
-   "component_names": []
+   "component_names": [],
+   "spec_basis": "original"
   }
  ],
  "matches": [
@@ -600,7 +620,8 @@
    "price_item_id": 302,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "КП 29.06: корпус ЛДСП 16 мм Lamarty, цвет белый; смета 29.06, строка 8: LAMARTY однотон 5100 / лист; решение собственника 17.11: формат LAMARTY 2800×2070; действующий прайс: CAT-00302 LAMARTY однотон 5100 / лист"
+   "note": "КП 29.06: корпус ЛДСП 16 мм Lamarty, цвет белый; смета 29.06, строка 8: LAMARTY однотон 5100 / лист; решение собственника 17.11: формат LAMARTY 2800×2070; действующий прайс: CAT-00302 LAMARTY однотон 5100 / лист",
+   "spec_basis": "original"
   },
   {
    "source_name": "Цвета\\NCS\\S2005-R10B",
@@ -609,7 +630,8 @@
    "price_item_id": 306,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "КП 29.06: фасады и видимые боковины МДФ Evogloss P101 Bianco; смета 29.06, строка 29: EVOGLOSS 18мм (2800*1220мм), 6830; действующий прайс: CAT-00306 EVOGLOSS 18мм 6800 / лист"
+   "note": "КП 29.06: фасады и видимые боковины МДФ Evogloss P101 Bianco; смета 29.06, строка 29: EVOGLOSS 18мм (2800*1220мм), 6830; действующий прайс: CAT-00306 EVOGLOSS 18мм 6800 / лист",
+   "spec_basis": "alternative_thickness"
   },
   {
    "source_name": "Цвета\\NCS\\S2005-R10B",
@@ -618,7 +640,8 @@
    "price_item_id": 305,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "PRO100: ДВП/Задняя стенка ДВП, толщина 3 мм; смета 29.06: ЛХДФ/ХДФ (лист); действующий прайс: CAT-00305 ХДФ 1380 / лист"
+   "note": "PRO100: ДВП/Задняя стенка ДВП, толщина 3 мм; смета 29.06: ЛХДФ/ХДФ (лист); действующий прайс: CAT-00305 ХДФ 1380 / лист",
+   "spec_basis": "original"
   },
   {
    "source_name": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
@@ -627,7 +650,8 @@
    "price_item_id": 306,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "PRO100: детали «МДФ» толщиной 19 мм; КП 29.06: фасады Evogloss P101 Bianco; действующий прайс: CAT-00306 EVOGLOSS 18мм 6800 / лист"
+   "note": "PRO100: детали «МДФ» толщиной 19 мм; КП 29.06: фасады Evogloss P101 Bianco; действующий прайс: CAT-00306 EVOGLOSS 18мм 6800 / лист",
+   "spec_basis": "alternative_thickness"
   },
   {
    "source_name": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
@@ -636,7 +660,8 @@
    "price_item_id": 305,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "PRO100: Задняя стенка ДВП, толщина 3 мм; действующий прайс: CAT-00305 ХДФ 1380 / лист"
+   "note": "PRO100: Задняя стенка ДВП, толщина 3 мм; действующий прайс: CAT-00305 ХДФ 1380 / лист",
+   "spec_basis": "original"
   },
   {
    "source_name": "Кромка ПВХ 0,4×19 (корпус)",
@@ -645,7 +670,8 @@
    "price_item_id": 12,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "смета 29.06, строка 16: EXTRAVERT 0,4*19, 18 / м, 100 м; действующий прайс: CAT-00012 EXTRAVERT 0,4*19 18 / м"
+   "note": "смета 29.06, строка 16: EXTRAVERT 0,4*19, 18 / м, 100 м; действующий прайс: CAT-00012 EXTRAVERT 0,4*19 18 / м",
+   "spec_basis": "alternative_edge_rule"
   },
   {
    "source_name": "Кромка ПВХ 0,8×19 (корпус)",
@@ -654,7 +680,8 @@
    "price_item_id": 13,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "смета 29.06, строка 17: EXTRAVERT 0,8*19, 32 / м, 100 м; действующий прайс: CAT-00013 EXTRAVERT 0,8*19 32 / м"
+   "note": "смета 29.06, строка 17: EXTRAVERT 0,8*19, 32 / м, 100 м; действующий прайс: CAT-00013 EXTRAVERT 0,8*19 32 / м",
+   "spec_basis": "alternative_edge_rule"
   },
   {
    "source_name": "Кромка МДФ 1×22 (фасад)",
@@ -663,7 +690,8 @@
    "price_item_id": 34,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "КП 29.06: фасады МДФ Evogloss; смета 29.06, строка 44: EVO 1*22, 45 / м, 70 м; действующий прайс: CAT-00034 EVO 1*22 45 / м"
+   "note": "КП 29.06: фасады МДФ Evogloss; смета 29.06, строка 44: EVO 1*22, 45 / м, 70 м; действующий прайс: CAT-00034 EVO 1*22 45 / м",
+   "spec_basis": "alternative_edge_rule"
   },
   {
    "source_name": "80.G12.AL707 (профиль с 1-м закруглением)",
@@ -672,7 +700,8 @@
    "price_item_id": 478,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "PRO100 elements.txt: профиль 80.G12.AL707, 3 шт; смета 29.06, строка 299: GOLA профиль горизонтальный 3 м, 3550; действующий прайс: CAT-00478 GOLA 3550 / шт"
+   "note": "PRO100 elements.txt: профиль 80.G12.AL707, 3 шт; смета 29.06, строка 299: GOLA профиль горизонтальный 3 м, 3550; действующий прайс: CAT-00478 GOLA 3550 / шт",
+   "spec_basis": "alternative_substitution"
   },
   {
    "source_name": "Дверная ручка правая",
@@ -681,7 +710,8 @@
    "price_item_id": 493,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "PRO100 elements.txt: Дверная ручка правая, 2 шт; действующий прайс: CAT-00493 Ручка торцевая 550 / шт"
+   "note": "PRO100 elements.txt: Дверная ручка правая, 2 шт; действующий прайс: CAT-00493 Ручка торцевая 550 / шт",
+   "spec_basis": "alternative_substitution"
   },
   {
    "source_name": "ножка кухонная",
@@ -690,7 +720,8 @@
    "price_item_id": 524,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "PRO100 elements.txt: ножка кухонная, 24 шт; смета 29.06 / аудит: опора 50 / шт; действующий прайс: CAT-00524 Регулируемая опора 50 / шт"
+   "note": "PRO100 elements.txt: ножка кухонная, 24 шт; смета 29.06 / аудит: опора 50 / шт; действующий прайс: CAT-00524 Регулируемая опора 50 / шт",
+   "spec_basis": "alternative_substitution"
   },
   {
    "source_name": "Подвеска CAMAR на саморезах универсальная 804.16.01.VI.00 белый",
@@ -699,7 +730,8 @@
    "price_item_id": 525,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "PRO100 elements.txt: подвеска CAMAR, 12 шт; смета 29.06 / аудит: подвес 120 / шт; действующий прайс: CAT-00525 Настенный подвес 120 / шт"
+   "note": "PRO100 elements.txt: подвеска CAMAR, 12 шт; смета 29.06 / аудит: подвес 120 / шт; действующий прайс: CAT-00525 Настенный подвес 120 / шт",
+   "spec_basis": "alternative_substitution"
   },
   {
    "source_name": "петля накладная",
@@ -708,7 +740,8 @@
    "price_item_id": 124,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "PRO100 elements.txt: петля накладная, 15 шт; бухгалтерская смета «Кухня ЛКР», строка 160: Петля Hettich накладная с доводчиком, 357 / шт; действующий прайс: CAT-00124 357 / шт"
+   "note": "PRO100 elements.txt: петля накладная, 15 шт; бухгалтерская смета «Кухня ЛКР», строка 160: Петля Hettich накладная с доводчиком, 357 / шт; действующий прайс: CAT-00124 357 / шт",
+   "spec_basis": "alternative_substitution"
   },
   {
    "source_name": "Петля накладная d=35",
@@ -717,7 +750,8 @@
    "price_item_id": 124,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "PRO100 elements.txt: Петля накладная d=35, 12 шт; действующий прайс: CAT-00124 357 / шт"
+   "note": "PRO100 elements.txt: Петля накладная d=35, 12 шт; действующий прайс: CAT-00124 357 / шт",
+   "spec_basis": "alternative_substitution"
   },
   {
    "source_name": "AVENTOS HK-XS: комплект (силовой механизм + крепление фасада + крепление корпуса)",
@@ -726,7 +760,8 @@
    "price_item_id": 366,
    "grade": "confirmed",
    "confirmed_by": "project_evidence:REAL-KITCHEN-02",
-   "note": "PRO100 elements.txt: 3 компонента AVENTOS HK-XS, по 1 шт; действующий прайс: CAT-00366 HK-XS (2 рычага) с доводчиком 3869 / шт"
+   "note": "PRO100 elements.txt: 3 компонента AVENTOS HK-XS, по 1 шт; действующий прайс: CAT-00366 HK-XS (2 рычага) с доводчиком 3869 / шт",
+   "spec_basis": "alternative_substitution"
   }
  ],
  "summary": {

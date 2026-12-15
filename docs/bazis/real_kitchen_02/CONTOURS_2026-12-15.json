@@ -31,6 +31,42 @@
    "delivery_charged_once": 10000.0,
    "measurement": 2500.0
   },
+  "financial_by_spec_basis": {
+   "purchase_by_basis": {
+    "alternative_edge_rule": 5559.35,
+    "alternative_substitution": 27898.0,
+    "original": 23160.0,
+    "alternative_thickness": 20400.0
+   },
+   "lines_by_basis": {
+    "alternative_edge_rule": 159,
+    "alternative_substitution": 7,
+    "original": 2,
+    "alternative_thickness": 1
+   },
+   "original_purchase_known": 23160.0,
+   "alternative_purchase_known": 53857.35
+  },
+  "original_financial": {
+   "purchase_known": 23160.0,
+   "purchase_confirmed": 23160.0,
+   "purchase_assumed": 0.0,
+   "purchase_unverified_quantity": 0.0,
+   "manufacturing": 18528.0,
+   "installation": 11647.0,
+   "design": 1853.0,
+   "overhead": 1158.0,
+   "subtotal": 58846.0,
+   "profit": 17654.0,
+   "salaries": 1148.0,
+   "furniture_cash": 77648.0,
+   "delivery_client": 10000.0,
+   "final_cash": 87648.0,
+   "final_noncash": 95412.8,
+   "delivery_trips": 1,
+   "delivery_charged_once": 10000.0,
+   "measurement": 2500.0
+  },
   "client_price": {
    "available": false,
    "status": "blocked",

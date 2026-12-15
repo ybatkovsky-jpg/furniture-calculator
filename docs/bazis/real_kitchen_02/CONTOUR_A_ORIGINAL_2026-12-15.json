@@ -1,0 +1,327 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "contour": "A_original",
+ "basis": "original",
+ "source_registry": {
+  "rows": 81,
+  "units": 168,
+  "area_m2": 43.6949,
+  "extra_rows": 8,
+  "extra_units": 10
+ },
+ "financial": {
+  "purchase_known": 23160.0,
+  "purchase_confirmed": 23160.0,
+  "purchase_assumed": 0.0,
+  "purchase_unverified_quantity": 0.0,
+  "manufacturing": 18528.0,
+  "installation": 11647.0,
+  "design": 1853.0,
+  "overhead": 1158.0,
+  "subtotal": 58846.0,
+  "profit": 17654.0,
+  "salaries": 1148.0,
+  "furniture_cash": 77648.0,
+  "delivery_client": 10000.0,
+  "final_cash": 87648.0,
+  "final_noncash": 95412.8,
+  "delivery_trips": 1,
+  "delivery_charged_once": 10000.0,
+  "measurement": 2500.0
+ },
+ "financial_by_spec_basis": {
+  "purchase_by_basis": {
+   "original": 23160.0
+  },
+  "lines_by_basis": {
+   "original": 2
+  },
+  "original_purchase_known": 23160.0,
+  "alternative_purchase_known": 0
+ },
+ "client_price": {
+  "available": false,
+  "status": "blocked",
+  "amount_cash": null,
+  "amount_noncash": null,
+  "diagnostic_amount_cash": 87648.0,
+  "diagnostic_amount_noncash": 95412.8,
+  "blocking_reasons": [
+   "закупка неполная или содержит допущения/неподтверждённые количества",
+   "procurement_missing_material_identity_missing",
+   "procurement_missing_no_compatible_tier_material",
+   "procurement_missing_no_tier_material",
+   "procurement_missing_no_exact_price_match",
+   "procurement_incomplete",
+   "client_price_not_computed",
+   "spec_not_verified",
+   "sheet_format_too_small"
+  ],
+  "note": "Не цена клиенту: неполная закупка/допущения; сумма выше — только диагностика."
+ },
+ "complete": false,
+ "missing_count": 226,
+ "missing_summary": [
+  {
+   "source": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
+   "reason": "no_compatible_tier_material",
+   "category": "material_incompatible",
+   "rows": 21,
+   "amount_rub": null
+  },
+  {
+   "source": "Цвета\\NCS\\S2005-R10B",
+   "reason": "no_compatible_tier_material",
+   "category": "material_incompatible",
+   "rows": 8,
+   "amount_rub": null
+  },
+  {
+   "source": "80.G12.AL707 (профиль с 1-м закруглением)",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "AVENTOS HK-XS: комплект (силовой механизм + крепление фасада + крепление корпуса)",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "Дверная ручка правая",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "Клипса на цоколь для Опоры мебельной пласмасовой",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "Кромка МДФ 1×22 (фасад)",
+   "reason": "no_tier_material",
+   "category": "missing_price",
+   "rows": 48,
+   "amount_rub": null
+  },
+  {
+   "source": "Кромка ПВХ 0,4×19 (корпус)",
+   "reason": "no_tier_material",
+   "category": "missing_price",
+   "rows": 74,
+   "amount_rub": null
+  },
+  {
+   "source": "Кромка ПВХ 0,8×19 (корпус)",
+   "reason": "no_tier_material",
+   "category": "missing_price",
+   "rows": 37,
+   "amount_rub": null
+  },
+  {
+   "source": "Петля накладная d=35",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "Подвеска CAMAR на саморезах универсальная 804.16.01.VI.00 белый",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "Розетка 2 (тройная)",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "Сaмoрeз 3.5 х 15 мм",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "Саморез 4х16",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "ножка кухонная",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "петля накладная",
+   "reason": "no_exact_price_match",
+   "category": "missing_price",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "ЛДСП\\Egger\\EGGER\\U 707 ST9",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "Цвета\\NCS\\S2005-R10B",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "rows": 4,
+   "amount_rub": null
+  },
+  {
+   "source": "Цвета\\NCS\\S2005-R10B",
+   "reason": "sheet_format_too_small",
+   "category": "technology_operation",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "Цвета\\Белая глянцевая краска",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "rows": 2,
+   "amount_rub": null
+  },
+  {
+   "source": "Цвета\\Белый",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "rows": 15,
+   "amount_rub": null
+  },
+  {
+   "source": "Цвета\\Белый 2",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "rows": 1,
+   "amount_rub": null
+  },
+  {
+   "source": "Цвета\\Черный 2",
+   "reason": "material_identity_missing",
+   "category": "technology_operation",
+   "rows": 2,
+   "amount_rub": null
+  }
+ ],
+ "procurement_lines": [
+  {
+   "source": "LAMARTY однотон",
+   "source_refs": [
+    "PRO100-023",
+    "PRO100-024",
+    "PRO100-025",
+    "PRO100-028",
+    "PRO100-029",
+    "PRO100-032",
+    "PRO100-039",
+    "PRO100-040",
+    "PRO100-041",
+    "PRO100-042",
+    "PRO100-043",
+    "PRO100-044",
+    "PRO100-045",
+    "PRO100-046",
+    "PRO100-047",
+    "PRO100-048",
+    "PRO100-065",
+    "PRO100-066",
+    "PRO100-068",
+    "PRO100-075"
+   ],
+   "price_item_id": 302,
+   "sku": null,
+   "internal_id": "CAT-00302",
+   "manufacturer_sku": null,
+   "supplier_sku": "",
+   "article": "CAT-00302",
+   "price_name": "LAMARTY однотон",
+   "price_category": "ЛДСП",
+   "brand": "LAMARTY",
+   "confirmation_status": "legacy",
+   "role": "ldsp",
+   "unit": "лист",
+   "quantity": "4",
+   "unit_price_rub": "5100.0",
+   "amount_rub": "20400.00",
+   "price_source": "price_catalog",
+   "price_date": null,
+   "price_updated_at": "2026-12-12T10:10:27.045671+00:00",
+   "quantity_basis": "geometric_sheet_nesting",
+   "sheet_format_mm": [
+    2800,
+    2070
+   ],
+   "characteristic_status": "verified",
+   "thickness_assumed_mm": null,
+   "cost_class": "confirmed",
+   "spec_basis": "original"
+  },
+  {
+   "source": "ХДФ",
+   "source_refs": [
+    "PRO100-034",
+    "PRO100-050",
+    "PRO100-051",
+    "PRO100-052",
+    "PRO100-053",
+    "PRO100-054"
+   ],
+   "price_item_id": 305,
+   "sku": null,
+   "internal_id": "CAT-00305",
+   "manufacturer_sku": null,
+   "supplier_sku": "",
+   "article": "CAT-00305",
+   "price_name": "ХДФ",
+   "price_category": "ХДФ",
+   "brand": "",
+   "confirmation_status": "legacy",
+   "role": "hdf",
+   "unit": "лист",
+   "quantity": "2",
+   "unit_price_rub": "1380.0",
+   "amount_rub": "2760.00",
+   "price_source": "price_catalog",
+   "price_date": null,
+   "price_updated_at": "2026-11-15 10:47:54.830114",
+   "quantity_basis": "geometric_sheet_nesting",
+   "sheet_format_mm": [
+    2800,
+    2070
+   ],
+   "characteristic_status": "verified",
+   "thickness_assumed_mm": null,
+   "cost_class": "confirmed",
+   "spec_basis": "original"
+  }
+ ],
+ "note": "Только исходная спецификация PRO100: без замены фасада 19→18 мм, фурнитуры и без альтернативного правила кромки."
+}

@@ -1,0 +1,544 @@
+{
+ "project": "REAL-KITCHEN-02",
+ "contour": "A",
+ "basis": "original_and_alternatives",
+ "rows": [
+  {
+   "item": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
+   "original_missing": {
+    "item": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
+    "kind": "цена + характеристики",
+    "quantity": "27 шт (17 строк)",
+    "thickness_mm": "16",
+    "used_in": "роль ldsp",
+    "who": "менеджер + технолог",
+    "missing": "подтвердить артикул, толщину, формат листа и цену; без подтверждения подмена материала запрещена",
+    "row_ids": [
+     "PRO100-019",
+     "PRO100-020",
+     "PRO100-026",
+     "PRO100-027",
+     "PRO100-030",
+     "PRO100-031",
+     "PRO100-033",
+     "PRO100-035",
+     "PRO100-036",
+     "PRO100-037",
+     "PRO100-038",
+     "PRO100-049",
+     "PRO100-055",
+     "PRO100-064",
+     "PRO100-069",
+     "PRO100-073",
+     "PRO100-074"
+    ]
+   },
+   "checked_sources": [
+    "price_items (активные/архивные): Kronospan/5500 не найдены",
+    "сметы 29.06 и бюджетная книга: Kronospan 5500 не выбран",
+    "КП 29.06: корпус указан LAMARTY, не Kronospan"
+   ],
+   "options": [
+    {
+     "variant": "LAMARTY текстуры 3 лист. × 5600 ₽",
+     "source": "price_items id 303 + площадь/раскрой 30%",
+     "risk": "подмена декора/бренда; требуется технолог",
+     "status": "alternative",
+     "purchase_delta_rub": 16800.0,
+     "final_cash_delta_rub": 53341.0,
+     "final_noncash_delta_rub": 58675.1,
+     "component_deltas": {
+      "material": 16800.0
+     }
+    },
+    {
+     "variant": "LAMARTY однотон 3 лист. × 5100 ₽",
+     "source": "price_items id 302 + решение собственника 17.11",
+     "risk": "если Kronospan 5500 должен быть белым; требуется технолог",
+     "status": "alternative",
+     "purchase_delta_rub": 15300.0,
+     "final_cash_delta_rub": 48579.0,
+     "final_noncash_delta_rub": 53436.9,
+     "component_deltas": {
+      "material": 15300.0
+     }
+    }
+   ],
+   "recommended": "LAMARTY текстуры 3 лист. × 5600 ₽",
+   "note": "Площадь Kronospan 16 мм: 12.3112 м²; оценочно 3 лист. 2800×2070 с запасом 30%.",
+   "purchase_impact_min_rub": 15300.0,
+   "purchase_impact_max_rub": 16800.0,
+   "final_cash_impact_min_rub": 48579.0,
+   "final_cash_impact_max_rub": 53341.0
+  },
+  {
+   "item": "Тонкие цветные детали (Цвета\\Белый, Цвета\\Чёрный и др.)",
+   "original_missing": {
+    "item": "Тонкие цветные детали (Цвета\\Белый, Цвета\\Чёрный и др.)",
+    "kind": "характеристики + цена",
+    "quantity": "37 шт (21 строк)",
+    "thickness_mm": "1, 5, 6, 8, 10, 14",
+    "used_in": "вне 90 панелей реконструкции",
+    "who": "технолог + менеджер",
+    "missing": "назначение и материал (профиль/фасад/вставка/стекло), толщина и единица измерения, затем цена",
+    "row_ids": []
+   },
+   "checked_sources": [
+    "price_items: Стекло (кв. м) id 108 — 2230 ₽/м²",
+    "price_items: МДФ КРАШЕННЫЙ (МАТОВЫЙ) id 348 — 10400 ₽/лист",
+    "смета 29.06: рифленое/бронзовое стекло 2.4 м² — близко к 5-мм деталям 2.24 м²"
+   ],
+   "options": [
+    {
+     "variant": "5-мм детали (2.2438 м²) как стекло × 2230 ₽/м²",
+     "source": "price_items id 108 (Стекло кв. м); смета 29.06 (стекло)",
+     "risk": "назначение 5-мм деталей в PRO100 не подписано",
+     "status": "alternative",
+     "purchase_delta_rub": 5003.67,
+     "final_cash_delta_rub": 15886.67,
+     "final_noncash_delta_rub": 17475.34,
+     "component_deltas": {
+      "hardware": 5003.67
+     }
+    },
+    {
+     "variant": "Остальные тонкие (2.1403 м²) как крашеный МДФ, 1 лист",
+     "source": "price_items id 348 (МДФ КРАШЕННЫЙ МАТОВЫЙ) 10400 ₽/лист",
+     "risk": "толщины 6/8/10/14 мм и формат листа не подтверждены",
+     "status": "alternative",
+     "purchase_delta_rub": 10400.0,
+     "final_cash_delta_rub": 33021.0,
+     "final_noncash_delta_rub": 36323.1,
+     "component_deltas": {
+      "material": 10400.0
+     }
+    }
+   ],
+   "recommended": "5-мм детали (2.2438 м²) как стекло × 2230 ₽/м²",
+   "note": "5-мм площадь 2.2438 м², остальные тонкие 2.1403 м²; требуется технолог.",
+   "purchase_impact_min_rub": 5003.67,
+   "purchase_impact_max_rub": 10400.0,
+   "final_cash_impact_min_rub": 15886.67,
+   "final_cash_impact_max_rub": 33021.0
+  },
+  {
+   "item": "Профили GOLA / 80.G13.AL707",
+   "original_missing": {
+    "item": "Профили GOLA / 80.G13.AL707",
+    "kind": "характеристики + цена",
+    "quantity": "8 шт (5 строк)",
+    "thickness_mm": "—",
+    "used_in": "профиль, не листовая панель",
+    "who": "технолог + менеджер",
+    "missing": "подтвердить артикул профиля и единицу (шт/м), затем цену",
+    "row_ids": []
+   },
+   "checked_sources": [
+    "price_items активные: GOLA id 476 1835, 477 1860, 478 3550, 479 769 ₽/шт",
+    "смета 29.06, строка 299: GOLA горизонтальный 3 м — 2 шт × 3550",
+    "PRO100 details: 80.G13 и GOLA Scilm — 5 строк / 8 шт"
+   ],
+   "options": [
+    {
+     "variant": "2 хлыста GOLA горизонтальный 3 м × 3550 ₽",
+     "source": "price_items id 478; смета 29.06 строка 299 (2 шт)",
+     "risk": "марка/сечение 80.G13 и Scilm не подтверждены",
+     "status": "alternative",
+     "purchase_delta_rub": 7100.0,
+     "final_cash_delta_rub": 22544.0,
+     "final_noncash_delta_rub": 24798.4,
+     "component_deltas": {
+      "hardware": 7100.0
+     }
+    },
+    {
+     "variant": "GOLA G-образный верхний 8 шт × 769 ₽",
+     "source": "price_items id 479 (3 м, верхние базы)",
+     "risk": "8 шт соответствуют 8 деталям, но длина/назначение не подтверждены",
+     "status": "alternative",
+     "purchase_delta_rub": 6152.0,
+     "final_cash_delta_rub": 19532.0,
+     "final_noncash_delta_rub": 21485.2,
+     "component_deltas": {
+      "hardware": 6152.0
+     }
+    }
+   ],
+   "recommended": "2 хлыста GOLA горизонтальный 3 м × 3550 ₽",
+   "note": "Профили требуют сопоставления артикула/сечения технологом.",
+   "purchase_impact_min_rub": 6152.0,
+   "purchase_impact_max_rub": 7100.0,
+   "final_cash_impact_min_rub": 19532.0,
+   "final_cash_impact_max_rub": 22544.0
+  },
+  {
+   "item": "Кромка к деталям PRO100",
+   "original_missing": {
+    "item": "Кромка к деталям PRO100",
+    "kind": "техническая характеристика (подтверждение правила)",
+    "quantity": "190.58 м (расчёт по геометрии)",
+    "thickness_mm": "—",
+    "used_in": "все 168 деталей реестра",
+    "who": "технолог",
+    "missing": "подтвердить правило оклейки: 0,8 мм по передней кромке + 0,4 мм по двум торцам корпуса, 1×22 мм по периметру фасада; цены кромки взяты из прайса/сметы 29.06",
+    "row_ids": []
+   },
+   "checked_sources": [
+    "price_items: EXTRAVERT 0,4×19 18 ₽/м, 0,8×19 32 ₽/м, EVO 1×22 45 ₽/м",
+    "смета 29.06: EXTRAVERT 100/100 м, EVO 70 м",
+    "геометрический расчёт A: 190.58 м"
+   ],
+   "options": [
+    {
+     "variant": "Принять геометрическое правило кромки",
+     "source": "альтернативная строка A (кромка), смета 29.06",
+     "risk": "стороны оклейки/марка кромки требуют подписи технолога",
+     "status": "alternative_rule",
+     "purchase_delta_rub": 5559.35,
+     "final_cash_delta_rub": 17650.35,
+     "final_noncash_delta_rub": 19415.38,
+     "component_deltas": {
+      "edge": 5559.35
+     }
+    }
+   ],
+   "recommended": "Принять геометрическое правило кромки",
+   "note": "Цены кромки уже существуют; отсутствует подтверждение правила.",
+   "purchase_impact_min_rub": 5559.35,
+   "purchase_impact_max_rub": 5559.35,
+   "final_cash_impact_min_rub": 17650.35,
+   "final_cash_impact_max_rub": 17650.35
+  },
+  {
+   "item": "Клипса на цоколь для Опоры мебельной пласмасовой",
+   "original_missing": {
+    "item": "Клипса на цоколь для Опоры мебельной пласмасовой",
+    "kind": "цена + артикул",
+    "quantity": "12 шт",
+    "thickness_mm": "—",
+    "used_in": "PRO100 elements.txt",
+    "who": "менеджер",
+    "missing": "подтвердить артикул и цену за единицу",
+    "row_ids": []
+   },
+   "checked_sources": [
+    "price_items: клипса на цоколь не найдена",
+    "смета 29.06, строка 302: комплект уголков для цоколя 250 ₽"
+   ],
+   "options": [
+    {
+     "variant": "Комплект уголков/клипс для цоколя 1 набор × 250 ₽",
+     "source": "смета 29.06, строка 302 (историческая цена)",
+     "risk": "иная позиция/комплектность; требуется подтверждение",
+     "status": "historical_alternative",
+     "purchase_delta_rub": 250.0,
+     "final_cash_delta_rub": 792.0,
+     "final_noncash_delta_rub": 871.2,
+     "component_deltas": {
+      "hardware": 250.0
+     }
+    }
+   ],
+   "recommended": "Комплект уголков/клипс для цоколя 1 набор × 250 ₽",
+   "note": "В текущем прайсе позиции нет.",
+   "purchase_impact_min_rub": 250.0,
+   "purchase_impact_max_rub": 250.0,
+   "final_cash_impact_min_rub": 792.0,
+   "final_cash_impact_max_rub": 792.0
+  },
+  {
+   "item": "Розетка 2 (тройная)",
+   "original_missing": {
+    "item": "Розетка 2 (тройная)",
+    "kind": "цена + артикул",
+    "quantity": "3 шт",
+    "thickness_mm": "—",
+    "used_in": "PRO100 elements.txt",
+    "who": "менеджер",
+    "missing": "подтвердить артикул и цену за единицу",
+    "row_ids": []
+   },
+   "checked_sources": [
+    "price_items: розетка не найдена",
+    "сметы/КП: цена розетки не выделена"
+   ],
+   "options": [
+    {
+     "variant": "Исключить из закупки мебели — поставляет заказчик/электрик",
+     "source": "проектное решение по умолчанию",
+     "risk": "потребуется отдельная строка работ/оборудования",
+     "status": "exclude",
+     "purchase_delta_rub": 0.0,
+     "final_cash_delta_rub": 0.0,
+     "final_noncash_delta_rub": 0.0,
+     "component_deltas": {}
+    }
+   ],
+   "recommended": "Исключить из закупки мебели — поставляет заказчик/электрик",
+   "note": "Нет локальной цены; вариант — исключить из мебельной закупки.",
+   "purchase_impact_min_rub": 0.0,
+   "purchase_impact_max_rub": 0.0,
+   "final_cash_impact_min_rub": 0.0,
+   "final_cash_impact_max_rub": 0.0
+  },
+  {
+   "item": "Сaмoрeз 3.5 х 15 мм",
+   "original_missing": {
+    "item": "Сaмoрeз 3.5 х 15 мм",
+    "kind": "цена + артикул",
+    "quantity": "24 шт",
+    "thickness_mm": "—",
+    "used_in": "PRO100 elements.txt",
+    "who": "менеджер",
+    "missing": "подтвердить артикул и цену за единицу",
+    "row_ids": []
+   },
+   "checked_sources": [
+    "price_items: саморез 3,5×15 и 4×16 не найдены",
+    "price_items: Конфирмат 7×50 id 523 — 2 ₽/шт (не тот крепёж)",
+    "старый аудит: саморез 4×16 оценивался 2 ₽/шт"
+   ],
+   "options": [
+    {
+     "variant": "Прокси-цена 2 ₽/шт × 24",
+     "source": "price_items id 523 / старый аудит; позиция не подтверждена",
+     "risk": "тип/размер самореза не подтверждён",
+     "status": "historical_alternative",
+     "purchase_delta_rub": 48.0,
+     "final_cash_delta_rub": 152.0,
+     "final_noncash_delta_rub": 167.2,
+     "component_deltas": {
+      "hardware": 48.0
+     }
+    }
+   ],
+   "recommended": "Прокси-цена 2 ₽/шт × 24",
+   "note": "Точной позиции в текущем прайсе нет.",
+   "purchase_impact_min_rub": 48.0,
+   "purchase_impact_max_rub": 48.0,
+   "final_cash_impact_min_rub": 152.0,
+   "final_cash_impact_max_rub": 152.0
+  },
+  {
+   "item": "Саморез 4х16",
+   "original_missing": {
+    "item": "Саморез 4х16",
+    "kind": "цена + артикул",
+    "quantity": "64 шт",
+    "thickness_mm": "—",
+    "used_in": "PRO100 elements.txt",
+    "who": "менеджер",
+    "missing": "подтвердить артикул и цену за единицу",
+    "row_ids": []
+   },
+   "checked_sources": [
+    "price_items: саморез 3,5×15 и 4×16 не найдены",
+    "price_items: Конфирмат 7×50 id 523 — 2 ₽/шт (не тот крепёж)",
+    "старый аудит: саморез 4×16 оценивался 2 ₽/шт"
+   ],
+   "options": [
+    {
+     "variant": "Прокси-цена 2 ₽/шт × 64",
+     "source": "price_items id 523 / старый аудит; позиция не подтверждена",
+     "risk": "тип/размер самореза не подтверждён",
+     "status": "historical_alternative",
+     "purchase_delta_rub": 128.0,
+     "final_cash_delta_rub": 407.0,
+     "final_noncash_delta_rub": 447.7,
+     "component_deltas": {
+      "hardware": 128.0
+     }
+    }
+   ],
+   "recommended": "Прокси-цена 2 ₽/шт × 64",
+   "note": "Точной позиции в текущем прайсе нет.",
+   "purchase_impact_min_rub": 128.0,
+   "purchase_impact_max_rub": 128.0,
+   "final_cash_impact_min_rub": 407.0,
+   "final_cash_impact_max_rub": 407.0
+  },
+  {
+   "item": "Ящик FIRMAX с тонкой металлической боковиной",
+   "original_missing": {
+    "item": "Ящик FIRMAX с тонкой металлической боковиной",
+    "kind": "подтверждение состава + цена",
+    "quantity": "4 шт",
+    "thickness_mm": "—",
+    "used_in": "КП 29.06, отсутствует в PRO100 elements.txt",
+    "who": "технолог + менеджер",
+    "missing": "подтвердить, входит ли позиция в заказ, и указать артикул/характеристики/цену",
+    "row_ids": []
+   },
+   "checked_sources": [
+    "price_items: FIRMAX не найдена",
+    "КП 29.06: 4 ящика FIRMAX с тонкой металлической боковиной",
+    "PRO100 details: 4 комплекта панелей Tandem уже в A",
+    "price_items активные: ящики от 1656 ₽/шт (СТАРТ) до 4875 ₽/шт (Avantech)"
+   ],
+   "options": [
+    {
+     "variant": "Оставить панели Tandem из PRO100 (не покупать готовые ящики)",
+     "source": "A уже включает 4 комплекта панелей Tandem",
+     "risk": "нужно подтверждение, что Tandem действительно изготавливается",
+     "status": "keep_current",
+     "purchase_delta_rub": 0.0,
+     "final_cash_delta_rub": 0.0,
+     "final_noncash_delta_rub": 0.0,
+     "component_deltas": {}
+    },
+    {
+     "variant": "4 готовых ящика СТАРТ h=167 × 2250 − 1 лист LAMARTY 5100",
+     "source": "price_items id 418; уменьшение листа LAMARTY",
+     "risk": "замена Tandem; размер/направляющие требуют технолога",
+     "status": "alternative",
+     "purchase_delta_rub": 3900.0,
+     "final_cash_delta_rub": 12382.0,
+     "final_noncash_delta_rub": 13620.2,
+     "component_deltas": {
+      "hardware": 9000.0,
+      "material": -5100.0
+     }
+    },
+    {
+     "variant": "4 готовых ящика Avantech You h=101 × 4875 − 1 лист LAMARTY 5100",
+     "source": "price_items id 386; уменьшение листа LAMARTY",
+     "risk": "замена Tandem; размер/направляющие требуют технолога",
+     "status": "alternative",
+     "purchase_delta_rub": 14400.0,
+     "final_cash_delta_rub": 45720.0,
+     "final_noncash_delta_rub": 50292.0,
+     "component_deltas": {
+      "hardware": 19500.0,
+      "material": -5100.0
+     }
+    }
+   ],
+   "recommended": "Оставить панели Tandem из PRO100 (не покупать готовые ящики)",
+   "note": "Двойной учёт исключён: либо панели Tandem, либо готовые ящики.",
+   "purchase_impact_min_rub": 0.0,
+   "purchase_impact_max_rub": 14400.0,
+   "final_cash_impact_min_rub": 0.0,
+   "final_cash_impact_max_rub": 45720.0
+  },
+  {
+   "item": "Стоевая (8 строк PRO100 details.txt)",
+   "original_missing": {
+    "item": "Стоевая (8 строк PRO100 details.txt)",
+    "kind": "подтверждение состава",
+    "quantity": "10 шт (8 строк)",
+    "thickness_mm": "16",
+    "used_in": "вне утверждённого реестра 168 деталей",
+    "who": "технолог + менеджер",
+    "missing": "подтвердить, включать ли эти детали в заказ, и дать цену/артикул материала",
+    "row_ids": [
+     "PRO100-001",
+     "PRO100-002",
+     "PRO100-003",
+     "PRO100-004",
+     "PRO100-005",
+     "PRO100-006",
+     "PRO100-007",
+     "PRO100-008"
+    ]
+   },
+   "checked_sources": [
+    "PRO100 details: 8 строк / 10 единиц вне реестра 168",
+    "price_items: Kronospan 5500 отсутствует; LAMARTY текстуры 5600, однотон 5100"
+   ],
+   "options": [
+    {
+     "variant": "Включить как LAMARTY текстуры 1 лист × 5600",
+     "source": "price_items id 303; площадь 2.47 м²",
+     "risk": "подтверждение состава технологом",
+     "status": "alternative",
+     "purchase_delta_rub": 5600.0,
+     "final_cash_delta_rub": 17780.0,
+     "final_noncash_delta_rub": 19558.0,
+     "component_deltas": {
+      "material": 5600.0
+     }
+    },
+    {
+     "variant": "Включить как LAMARTY однотон 1 лист × 5100",
+     "source": "price_items id 302; площадь 2.47 м²",
+     "risk": "подтверждение состава технологом",
+     "status": "alternative",
+     "purchase_delta_rub": 5100.0,
+     "final_cash_delta_rub": 16193.0,
+     "final_noncash_delta_rub": 17812.3,
+     "component_deltas": {
+      "material": 5100.0
+     }
+    }
+   ],
+   "recommended": "Включить как LAMARTY текстуры 1 лист × 5600",
+   "note": "Строки вне утверждённого реестра 168; решение технолога.",
+   "purchase_impact_min_rub": 5100.0,
+   "purchase_impact_max_rub": 5600.0,
+   "final_cash_impact_min_rub": 16193.0,
+   "final_cash_impact_max_rub": 17780.0
+  }
+ ],
+ "summary": {
+  "gaps": 10,
+  "with_local_options": 10,
+  "without_local_price": 0,
+  "note": "Все варианты — альтернативы; они не являются подтверждением технолога. Финансовое влияние рассчитано calculate_order."
+ },
+ "upper_bound_scenario": {
+  "basis": "A_max_plus_local_alternatives",
+  "note": "Верхняя диагностическая оценка: включает альтернативные материалы/фурнитуру A и по первому локальному варианту каждой оставшейся категории. Не является подтверждённой закупкой и не разрешает цену клиенту.",
+  "choices": [
+   {
+    "item": "ЛДСП\\Kronospan\\Kolekcja Global 20-21\\5500 SU Wiąz Szlachetny",
+    "variant": "LAMARTY текстуры 3 лист. × 5600 ₽",
+    "purchase_delta_rub": 16800.0
+   },
+   {
+    "item": "Тонкие цветные детали (Цвета\\Белый, Цвета\\Чёрный и др.)",
+    "variant": "5-мм детали (2.2438 м²) как стекло × 2230 ₽/м²",
+    "purchase_delta_rub": 5003.67
+   },
+   {
+    "item": "Тонкие цветные детали (Цвета\\Белый, Цвета\\Чёрный и др.)",
+    "variant": "Остальные тонкие (2.1403 м²) как крашеный МДФ, 1 лист",
+    "purchase_delta_rub": 10400.0
+   },
+   {
+    "item": "Профили GOLA / 80.G13.AL707",
+    "variant": "2 хлыста GOLA горизонтальный 3 м × 3550 ₽",
+    "purchase_delta_rub": 7100.0
+   },
+   {
+    "item": "Клипса на цоколь для Опоры мебельной пласмасовой",
+    "variant": "Комплект уголков/клипс для цоколя 1 набор × 250 ₽",
+    "purchase_delta_rub": 250.0
+   },
+   {
+    "item": "Сaмoрeз 3.5 х 15 мм",
+    "variant": "Прокси-цена 2 ₽/шт × 24",
+    "purchase_delta_rub": 48.0
+   },
+   {
+    "item": "Саморез 4х16",
+    "variant": "Прокси-цена 2 ₽/шт × 64",
+    "purchase_delta_rub": 128.0
+   },
+   {
+    "item": "Стоевая (8 строк PRO100 details.txt)",
+    "variant": "Включить как LAMARTY текстуры 1 лист × 5600",
+    "purchase_delta_rub": 5600.0
+   }
+  ],
+  "purchase_delta_rub": 45329.67,
+  "final_cash_delta_rub": 143925.67,
+  "final_noncash_delta_rub": 158318.23,
+  "component_deltas": {
+   "material": 32800.0,
+   "hardware": 12529.67
+  }
+ },
+ "A_purchase_known": 77017.35,
+ "A_final_cash": 258647.35,
+ "A_final_noncash": 283512.09
+}

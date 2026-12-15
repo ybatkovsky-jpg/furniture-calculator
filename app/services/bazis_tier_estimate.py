@@ -396,6 +396,7 @@ def _assign_panels(
                 issue(original, "material_identity_missing", ref)
                 panel["price_unmapped"] = True
                 continue
+            spec_basis = "original"
             chosen: dict | None = None
             source_kind = ""
             variant_material = panel.get("variant_material")
@@ -443,6 +444,7 @@ def _assign_panels(
                         items[chosen["id"]] = chosen
                         source_kind = "price_match"
                         match = match or {}
+                        spec_basis = str(match.get("spec_basis") or "original")
                         assignments_note = {
                             "design_material": original,
                             "constructive_material": chosen["name"],
@@ -450,6 +452,7 @@ def _assign_panels(
                             "price_thickness_mm": chosen.get("thickness_mm"),
                             "match_note": match.get("note"),
                             "match_source": "price_matches",
+                            "spec_basis": spec_basis,
                         }
                         if (
                             thickness is not None
@@ -500,6 +503,7 @@ def _assign_panels(
                         items[chosen["id"]] = chosen
                         source_kind = "price_match"
                         match = match or {}
+                        spec_basis = str(match.get("spec_basis") or "original")
                         assignments_note = {
                             "design_material": original,
                             "constructive_material": chosen["name"],
@@ -507,6 +511,7 @@ def _assign_panels(
                             "price_thickness_mm": chosen.get("thickness_mm"),
                             "match_note": match.get("note"),
                             "match_source": "price_matches",
+                            "spec_basis": spec_basis,
                         }
                 elif exact is None:
                     issue(original, "price_exists_unmapped" if any(
@@ -523,12 +528,14 @@ def _assign_panels(
                 panel["material_source"] = source_kind
                 panel["price_item_id"] = chosen["id"]
                 panel["price_article"] = chosen.get("article")
+                panel["spec_basis"] = spec_basis
                 assignment_row = {
                     "kind": "panel", "source": original, "role": role,
                     "source_ref": ref, "assignment": source_kind,
                     "price_item_id": chosen["id"], "article": chosen.get("article"),
                     "name": chosen["name"], "thickness_mm": chosen.get("thickness_mm"),
                     "unit": chosen.get("price_unit"),
+                    "spec_basis": spec_basis,
                 }
                 if source_kind == "price_match":
                     assignment_row.update(assignments_note)
@@ -637,6 +644,10 @@ def _assign_panels(
                     if edge.get("thickness_mm") is None:
                         edge["thickness_mm"] = thickness_e
                     edge["size_source"] = "price_match"
+                    edge_spec_basis = str(
+                        (edge_match or {}).get("spec_basis") or "original"
+                    )
+                    edge["spec_basis"] = edge_spec_basis
                     assignments.append({
                         "kind": "edge", "source": edge_name, "role": "edge",
                         "source_ref": edge_ref, "assignment": "price_match",
@@ -647,6 +658,7 @@ def _assign_panels(
                         "unit": item.get("price_unit"),
                         "match_note": (edge_match or {}).get("note"),
                         "match_source": "price_matches",
+                        "spec_basis": edge_spec_basis,
                     })
                     continue
                 if entry is None:

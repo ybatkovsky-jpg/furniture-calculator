@@ -177,6 +177,7 @@ def _identity(
     constructive_thickness_mm: float | None = None,
     source_unit: str | None = None,
     component_names: list[str] | None = None,
+    spec_basis: str = "original",
 ) -> dict:
     row = _row_by_id(catalog, item_id) if item_id is not None else None
     if item_id is not None and row is None:
@@ -215,6 +216,7 @@ def _identity(
         "status": status or "confirmed",
         "note": note,
         "component_names": list(component_names or []),
+        "spec_basis": spec_basis,
     }
 
 
@@ -252,6 +254,7 @@ def build_material_identities(
             ),
             constructive_thickness_mm=18,
             source_unit="лист",
+            spec_basis="alternative_thickness",
         ),
         _identity(
             "mat:ncs:hdf3", MATERIAL_NCS, "hdf", 3,
@@ -292,6 +295,7 @@ def build_material_identities(
             ),
             constructive_thickness_mm=18,
             source_unit="лист",
+            spec_basis="alternative_thickness",
         ),
         _identity(
             "mat:kronospan:hdf3", MATERIAL_KRONOSPAN, "hdf", 3,
@@ -310,6 +314,7 @@ def build_material_identities(
                 "действующий прайс: CAT-00012 EXTRAVERT 0,4*19 18 / м",
             ],
             source_unit="м",
+            spec_basis="alternative_edge_rule",
         ),
         _identity(
             "edge:body:08x19", "Кромка ПВХ 0,8×19 (корпус)", "edge", 0.8,
@@ -319,6 +324,7 @@ def build_material_identities(
                 "действующий прайс: CAT-00013 EXTRAVERT 0,8*19 32 / м",
             ],
             source_unit="м",
+            spec_basis="alternative_edge_rule",
         ),
         _identity(
             "edge:facade:1x22", "Кромка МДФ 1×22 (фасад)", "edge", 1.0,
@@ -329,6 +335,7 @@ def build_material_identities(
                 "действующий прайс: CAT-00034 EVO 1*22 45 / м",
             ],
             source_unit="м",
+            spec_basis="alternative_edge_rule",
         ),
         _identity(
             "hw:profile:80g12",
@@ -340,6 +347,7 @@ def build_material_identities(
                 "действующий прайс: CAT-00478 GOLA 3550 / шт",
             ],
             source_unit="шт",
+            spec_basis="alternative_substitution",
         ),
         _identity(
             "hw:handle:right", "Дверная ручка правая", "handles", None,
@@ -349,6 +357,7 @@ def build_material_identities(
                 "действующий прайс: CAT-00493 Ручка торцевая 550 / шт",
             ],
             source_unit="шт",
+            spec_basis="alternative_substitution",
         ),
         _identity(
             "hw:leg:kitchen", "ножка кухонная", "accessories", None,
@@ -359,6 +368,7 @@ def build_material_identities(
                 "действующий прайс: CAT-00524 Регулируемая опора 50 / шт",
             ],
             source_unit="шт",
+            spec_basis="alternative_substitution",
         ),
         _identity(
             "hw:wall_cam:80416",
@@ -371,6 +381,7 @@ def build_material_identities(
                 "действующий прайс: CAT-00525 Настенный подвес 120 / шт",
             ],
             source_unit="шт",
+            spec_basis="alternative_substitution",
         ),
         _identity(
             "hw:hinge:overlay", "петля накладная", "hinges", None,
@@ -389,6 +400,7 @@ def build_material_identities(
                 "по прошлой смете."
             ),
             source_unit="шт",
+            spec_basis="alternative_substitution",
         ),
         _identity(
             "hw:hinge:overlay35", "Петля накладная d=35", "hinges", None,
@@ -399,6 +411,7 @@ def build_material_identities(
             ],
             note="d=35 — стандартная чашка; бренд в PRO100 не указан.",
             source_unit="шт",
+            spec_basis="alternative_substitution",
         ),
         _identity(
             "hw:aventos:kit",
@@ -422,6 +435,7 @@ def build_material_identities(
                 "Подъемный механизм AVENTOS HK-XS: крепление фасада",
                 "Подъемный механизм AVENTOS HK-XS: крепление корпуса",
             ],
+            spec_basis="alternative_substitution",
         ),
         _identity(
             "hw:clip:plinth",
@@ -475,6 +489,7 @@ def build_material_identities(
             "grade": "confirmed",
             "confirmed_by": "project_evidence:REAL-KITCHEN-02",
             "note": "; ".join(identity["evidence"]),
+            "spec_basis": identity.get("spec_basis", "original"),
         })
     return {
         "schema_version": "real-kitchen-02-material-identities-1.0",

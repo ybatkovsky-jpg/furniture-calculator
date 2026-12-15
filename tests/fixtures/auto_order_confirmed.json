@@ -37,7 +37,7 @@
    "width": 700,
    "height": 720,
    "depth": 350,
-   "facades": {"count": 2, "type": "glass"},
+   "facades": {"count": 1, "type": "glass"},
    "drawers": {"count": 0}
   }
  ]

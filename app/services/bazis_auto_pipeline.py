@@ -148,7 +148,7 @@ def plan_order(
     *,
     catalog: dict[str, Any] | None = None,
     options_limit: int = 3,
-    strict_features: bool = False,
+    strict_features: bool = True,
 ) -> dict[str, Any]:
     """Подобрать конструкции для каждого подтверждённого модуля."""
     order_id = str(order.get("order_id") or "").strip()
@@ -236,8 +236,8 @@ def plan_order(
         "note": (
             "Собираются только точные библиотечные конструкции. "
             "Адаптация размеров вне опубликованной записи блокируется "
-            "до решения технолога. При strict_features проверяются "
-            "двери, ящики, полки, перегородки и стекло."
+            "до решения технолога. Проверяются двери, ящики, полки, "
+            "перегородки и стекло (strict_features)."
         ),
     }
 

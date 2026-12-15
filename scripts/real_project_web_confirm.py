@@ -16,6 +16,12 @@ from fastapi.testclient import TestClient
 
 from app.web.server import app
 
+SOURCE_IMAGES = {
+    "REAL-01": ("candidate_1.jpeg", "render"),
+    "REAL-02": ("source.png", "drawing"),
+    "REAL-03": ("source.jpg", "render"),
+}
+
 WEB_TYPES = {
     "lower_base": "lower_base",
     "lower_oven": "lower_base",
@@ -115,9 +121,6 @@ def main() -> int:
     )
     args = parser.parse_args()
     client = TestClient(app)
-    page = next(
-        (ROOT / "input_images").glob("*page-0001.jpg")
-    )
     for project_id in args.projects:
         folder = ROOT / "data/real_projects" / project_id
         confirmed = json.loads(
@@ -129,10 +132,13 @@ def main() -> int:
         raw = json.loads(
             recognition_path.read_text(encoding="utf-8")
         )["result"]["modules"]
+        source_name, domain = SOURCE_IMAGES[project_id]
+        page = folder / source_name
         with page.open("rb") as handle:
             analyze = client.post(
                 "/api/analyze",
                 files={"file": (page.name, handle, "image/jpeg")},
+                data={"mode": "structured", "domain": domain},
             )
         analyze_data = analyze.json()
         quote_id = analyze_data.get("quote_id")
@@ -141,6 +147,10 @@ def main() -> int:
                 f"{project_id}: Web не создал черновик — "
                 f"{analyze_data}"
             )
+        raw = (
+            (analyze_data.get("structured") or {}).get("modules")
+            or raw
+        )
         response = client.post(
             f"/api/recalc/{quote_id}",
             json={
@@ -160,6 +170,14 @@ def main() -> int:
             "analyze_quote_id": quote_id,
             "web_recalc_status": response.status_code,
             "web_recalc": data,
+            "web_analyze": {
+                "mode": analyze_data.get("mode"),
+                "zone": analyze_data.get("zone"),
+                "doors": analyze_data.get("doors"),
+                "drawers": analyze_data.get("drawers"),
+                "modules": len(analyze_data.get("modules") or []),
+                "flags": analyze_data.get("flags"),
+            },
             "corrections": corrections(raw, confirmed["modules"]),
         }
         (folder / "WEB_CONFIRM.json").write_text(
@@ -174,6 +192,7 @@ def main() -> int:
             "web_doors": data.get("doors"),
             "web_drawers": data.get("drawers"),
             "web_total_width_mm": data.get("total_width_mm"),
+            "web_analyze": report["web_analyze"],
             "corrections": {
                 key: value for key, value in report["corrections"].items()
                 if key != "rows"

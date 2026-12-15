@@ -49,6 +49,37 @@ def test_unconfirmed_recognition_cannot_start_automatic_assembly():
         raise AssertionError("неподтверждённый заказ должен блокироваться")
 
 
+def test_silent_substitution_is_blocked_until_manager_approves():
+    module = {
+        "id": "M1", "type": "lower_base",
+        "width": 700, "height": 820, "depth": 560,
+        "facades": {"count": 2, "type": "doors"},
+        "original_construction": "PRO100-CUSTOM",
+    }
+    blocked = plan_order({
+        "order_id": "SUBST-01", "confirmed": True,
+        "modules": [module],
+    })
+    assert blocked["buildable"] is False
+    assert blocked["modules"][0]["status"] == "blocked_substitution_not_approved"
+    assert blocked["modules"][0]["selected"] is None
+    assert "замена исходной конструкции" in blocked["blocking"][0]
+
+    approved = plan_order({
+        "order_id": "SUBST-01", "confirmed": True,
+        "modules": [{
+            **module,
+            "substitution_approved": True,
+            "substitution_reason": "подтверждено менеджером",
+        }],
+    })
+    assert approved["buildable"] is True
+    selected = approved["modules"][0]
+    assert selected["selected_construction_id"] == "L1"
+    assert selected["substitution"]["approved"] is True
+    assert selected["substitution"]["to"] == "L1"
+
+
 def test_confirmed_recognition_maps_types_to_universal_catalog():
     modules = [
         {"id": "M1", "type": "upper_base", "width": 700,

@@ -1,0 +1,88 @@
+{
+ "source": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\adapted\\L3_2drawers.b3d",
+ "output": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\adapted\\L3_2drawers_w700.b3d",
+ "requested": {
+  "width": 700.0,
+  "depth": null
+ },
+ "result": {
+  "status": "success",
+  "doorPanels": 0,
+  "before": {
+   "width": 600,
+   "depth": 586.0000000000001,
+   "height": 820,
+   "panels": 17
+  },
+  "actions": {
+   "dx": 100,
+   "dz": 0
+  },
+  "fasteners": {
+   "total": 0,
+   "moved": 0
+  },
+  "after": {
+   "width": 700,
+   "depth": 586.0000000000001,
+   "height": 820,
+   "panels": 17,
+   "changedPanels": 14,
+   "badHoles": 2,
+   "badHoleDetails": [
+    {
+     "panel": "Короб ящика Н120 — дно",
+     "fastener": "5x34",
+     "hole": [
+      592,
+      115.99999999999994,
+      500
+     ],
+     "panel_min": [
+      37,
+      143.49999999999994,
+      86
+     ],
+     "panel_max": [
+      663,
+      159.50000000000006,
+      560
+     ]
+    },
+    {
+     "panel": "Короб ящика Н120 — back",
+     "fastener": "5x34",
+     "hole": [
+      591.9999999999999,
+      116.00000000000004,
+      69.99999999999989
+     ],
+     "panel_min": [
+      37,
+      130.50000000000006,
+      70
+     ],
+     "panel_max": [
+      663,
+      250.50000000000006,
+      86
+     ]
+    }
+   ],
+   "needs_tech_review": true,
+   "production_ready": false,
+   "bounds": {
+    "min": [
+     0,
+     2.449212707644754e-14,
+     -10.000000000000004
+    ],
+    "max": [
+     700,
+     820,
+     576.0000000000001
+    ]
+   }
+  }
+ }
+}

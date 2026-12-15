@@ -50,18 +50,35 @@ function globalPos(f) {{
 try {{
   LoadModel(INPUTS["source"]);
   var panels = []; walkPanels(Model, panels);
-  var oldWidth = 0, oldDepth = 0, oldHeight = 0;
+  var minX = 1e9, minY = 1e9, minZ = 1e9;
+  var maxX = -1e9, maxY = -1e9, maxZ = -1e9;
   var rightX = -1;
+  var doorPanels = 0, drawerPanels = 0, drawerFronts = 0;
   for (var i = 0; i < panels.length; i++) {{
     var p = panels[i]; var name = String(p.Name);
-    if (/Фасад|Двер|Ящик/i.test(name)) {{
-      throw new Error("адаптация закрытого/ящичного корпуса не поддерживается");
+    if (/Ящик/i.test(name)) {{
+      drawerPanels++;
+      if (/Фасад ящика/i.test(name)) drawerFronts++;
     }}
-    oldWidth = Math.max(oldWidth, p.GabMax.x);
-    oldDepth = Math.max(oldDepth, p.GabMax.z);
-    oldHeight = Math.max(oldHeight, p.GabMax.y);
+    else if (/Фасад|Двер/i.test(name)) doorPanels++;
+    minX = Math.min(minX, p.GabMin.x); maxX = Math.max(maxX, p.GabMax.x);
+    minY = Math.min(minY, p.GabMin.y); maxY = Math.max(maxY, p.GabMax.y);
+    minZ = Math.min(minZ, p.GabMin.z); maxZ = Math.max(maxZ, p.GabMax.z);
     if (name.indexOf("Бок пр") >= 0) rightX = p.GabMax.x;
   }}
+  var oldWidth = maxX - minX;
+  var oldHeight = maxY - minY;
+  var oldDepth = maxZ - minZ;
+  if (drawerPanels > 0 && drawerFronts !== 2) {{
+    throw new Error("поддерживаются только двухъящичные корпуса");
+  }}
+  if (doorPanels > 0 && drawerPanels > 0) {{
+    throw new Error("смешанный корпус с дверями и ящиками не поддерживается");
+  }}
+  if (doorPanels > 0 && doorPanels !== 2) {{
+    throw new Error("поддерживаются только двухдверные корпуса");
+  }}
+  result.doorPanels = doorPanels;
   var dx = {f"{float(width)} - oldWidth" if width is not None else "0"};
   var dz = {f"{float(depth)} - oldDepth" if depth is not None else "0"};
   if (dx !== 0 && rightX < 0) throw new Error("не найдена правая боковина");
@@ -78,6 +95,17 @@ try {{
     var gp = globalPos(f);
     if (!gp) continue;
     var move = false;
+    var fname = String(f.Name || "");
+    var isHandle = /Ручка/i.test(fname);
+    if (dx !== 0 && isHandle) {{
+      var hx = drawerFronts > 0 ? dx / 2 : (gp.x < oldWidth / 2 ? dx / 4 : dx * 3 / 4);
+      try {{
+        f.TranslateGCS(NewVector(hx, 0, dz));
+        movedFasteners++;
+      }} catch (e) {{}}
+      continue;
+    }}
+    if (isHandle && dz === 0) continue;
     if (dx !== 0 && gp.x > rightX - 70) move = true;
     if (dz !== 0 && gp.z > oldDepth * 0.8) move = true;
     if (move) {{
@@ -95,16 +123,23 @@ try {{
     var oldMax = {{x: p.GabMax.x, y: p.GabMax.y, z: p.GabMax.z}};
     var gx = oldMax.x - oldMin.x, gy = oldMax.y - oldMin.y,
         gz = oldMax.z - oldMin.z;
+    var isDoor = !/Ящик/i.test(name) && /Фасад|Двер/i.test(name);
+    var isRightDoor = isDoor && name.indexOf("пр") >= 0;
     if (dx !== 0 && name.indexOf("Бок пр") >= 0) {{
+      p.TranslateGCS(NewVector(dx, 0, 0)); changed++; continue;
+    }}
+    if (dx !== 0 && /Короб ящика/i.test(name) && /боковина/i.test(name)
+        && oldMin.x > oldWidth / 2) {{
       p.TranslateGCS(NewVector(dx, 0, 0)); changed++; continue;
     }}
     var oldCmin = {{x: p.Contour.Min.x, y: p.Contour.Min.y}};
     var cw = p.ContourWidth, ch = p.ContourHeight;
     var newCw = cw, newCh = ch;
     var touched = false;
-    if (dx !== 0 && gx >= 100) {{
-      if (Math.abs(cw - gx) < Math.abs(ch - gx)) newCw += dx;
-      else newCh += dx;
+    if (dx !== 0 && (gx >= 100 || isDoor)) {{
+      var widthDelta = isDoor ? dx / 2 : dx;
+      if (Math.abs(cw - gx) < Math.abs(ch - gx)) newCw += widthDelta;
+      else newCh += widthDelta;
       touched = true;
     }}
     if (dz !== 0 && gz >= 100) {{
@@ -119,7 +154,8 @@ try {{
     }}
     var moveX = 0, moveZ = 0;
     if (dx !== 0 && touched) {{
-      moveX = oldMin.x - p.GabMin.x;
+      var desiredMinX = oldMin.x + (isRightDoor ? dx / 2 : 0);
+      moveX = desiredMinX - p.GabMin.x;
     }}
     if (dz !== 0) {{
       if (gz >= 100 && touched) {{
@@ -138,6 +174,7 @@ try {{
   var after = []; walkPanels(Model, after);
   var bounds = {{min: [1e9, 1e9, 1e9], max: [-1e9, -1e9, -1e9]}};
   var badHoles = 0;
+  var badHoleDetails = [];
   for (var i = 0; i < after.length; i++) {{
     var q = after[i];
     for (var a = 0; a < 3; a++) {{
@@ -156,6 +193,15 @@ try {{
               gp.y < q.GabMin.y - 1 || gp.y > q.GabMax.y + 1 ||
               gp.z < q.GabMin.z - 1 || gp.z > q.GabMax.z + 1) {{
             badHoles++;
+            if (badHoleDetails.length < 20) {{
+              badHoleDetails.push({{
+                panel: String(q.Name),
+                fastener: String(f.Name),
+                hole: [gp.x, gp.y, gp.z],
+                panel_min: [q.GabMin.x, q.GabMin.y, q.GabMin.z],
+                panel_max: [q.GabMax.x, q.GabMax.y, q.GabMax.z]
+              }});
+            }}
           }}
         }}
       }}
@@ -168,6 +214,9 @@ try {{
     panels: after.length,
     changedPanels: changed,
     badHoles: badHoles,
+    badHoleDetails: badHoleDetails,
+    needs_tech_review: badHoles > 0,
+    production_ready: badHoles === 0,
     bounds: bounds
   }};
   result.status = "success";

@@ -172,7 +172,40 @@ def plan_order(
             row for row in candidates if row["status"] == "adaptable"
         ]
         selected = exact[0] if exact else None
-        if selected is not None:
+        substitution = None
+        blocked_substitution = False
+        original_construction = (
+            module.get("original_construction")
+            or module.get("source_construction")
+        )
+        if (
+            selected is not None
+            and original_construction
+            and str(original_construction) != str(
+                selected.get("construction_id")
+            )
+        ):
+            if not module.get("substitution_approved"):
+                selected = None
+                blocked_substitution = True
+                status = "blocked_substitution_not_approved"
+                message = (
+                    f"модуль {module_id}: замена исходной конструкции "
+                    f"{original_construction!r} на библиотечную "
+                    f"{exact[0].get('construction_id')!r} не подтверждена"
+                )
+            else:
+                substitution = {
+                    "from": str(original_construction),
+                    "to": str(selected.get("construction_id")),
+                    "approved": True,
+                    "reason": str(
+                        module.get("substitution_reason") or ""
+                    ),
+                }
+        if blocked_substitution:
+            pass
+        elif selected is not None:
             status = "selected_exact"
             message = None
         elif adaptable:
@@ -222,6 +255,7 @@ def plan_order(
                 selected.get("feature_mismatches")
                 if selected else []
             ),
+            "substitution": substitution,
         })
     ready = bool(rows) and all(row["selected"] for row in rows)
     return {

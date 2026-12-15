@@ -1,0 +1,46 @@
+{
+ "source": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\adapted\\L3_2drawers.b3d",
+ "output": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\adapted\\L3_2drawers_d600.b3d",
+ "requested": {
+  "width": null,
+  "depth": 600.0
+ },
+ "result": {
+  "status": "success",
+  "doorPanels": 0,
+  "before": {
+   "width": 600,
+   "depth": 586.0000000000001,
+   "height": 820,
+   "panels": 17
+  },
+  "actions": {
+   "dx": 0,
+   "dz": 13.999999999999886
+  },
+  "fasteners": {
+   "total": 0,
+   "moved": 0
+  },
+  "after": {
+   "width": 600,
+   "depth": 600,
+   "height": 820,
+   "panels": 17,
+   "changedPanels": 13,
+   "badHoles": 0,
+   "bounds": {
+    "min": [
+     0,
+     2.449212707644755e-14,
+     -10.000000000000004
+    ],
+    "max": [
+     600,
+     820,
+     590
+    ]
+   }
+  }
+ }
+}

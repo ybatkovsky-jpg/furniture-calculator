@@ -125,6 +125,7 @@ def main() -> int:
             "web_confirm": {
                 "quote_id": web.get("analyze_quote_id"),
                 "status": web.get("web_recalc_status"),
+                "web_analyze": web.get("web_analyze"),
                 "ui_totals_diagnostic": web.get("web_totals"),
             },
         })

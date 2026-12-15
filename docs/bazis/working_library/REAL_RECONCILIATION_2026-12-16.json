@@ -1,0 +1,9422 @@
+{
+ "note": "Исходные деталировки и менеджерские сметы читаются локально; в отчёте только анонимные REAL-01…03. Суммы — закупка, не окончательная цена клиенту.",
+ "projects": [
+  {
+   "project_id": "REAL-01",
+   "independent_order_id": "ORDER_02",
+   "details": {
+    "original_panel_rows": 100,
+    "calculated_panel_rows": 95,
+    "original_piece_quantity": 191,
+    "calculated_piece_quantity": 95,
+    "matched_signature_groups": 0,
+    "matched_original_pieces": 0,
+    "matched_calculated_pieces": 0,
+    "unmatched_original_groups": 95,
+    "unmatched_calculated_groups": 29,
+    "nearest_within_5mm": 0,
+    "nearest_within_20mm": 0,
+    "original_panel_area_m2": 47.787,
+    "calculated_panel_area_m2": 25.53,
+    "matches": [],
+    "unmatched_original": [
+     {
+      "signature": [
+       "stone",
+       1163.0,
+       600.0,
+       3.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       1
+      ]
+     },
+     {
+      "signature": [
+       "stone",
+       1201.0,
+       600.0,
+       18.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       2
+      ]
+     },
+     {
+      "signature": [
+       "stone",
+       1200.0,
+       600.0,
+       3.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       7
+      ]
+     },
+     {
+      "signature": [
+       "stone",
+       600.0,
+       348.0,
+       3.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       8
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2059.0,
+       79.0,
+       14.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       10
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       520.0,
+       70.0,
+       14.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       11
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2059.0,
+       77.0,
+       14.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       12
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1162.0,
+       520.0,
+       5.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       13
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       687.0,
+       520.0,
+       5.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       14
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       702.0,
+       40.0,
+       8.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       15
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2059.0,
+       25.0,
+       8.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       16
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       699.0,
+       16.0,
+       8.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       17
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2059.0,
+       78.0,
+       14.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       18
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       515.0,
+       70.0,
+       14.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       19
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2059.0,
+       76.0,
+       14.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       20
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1162.0,
+       515.0,
+       5.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       21
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       687.0,
+       515.0,
+       5.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       22
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       695.0,
+       40.0,
+       8.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       23
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       694.0,
+       16.0,
+       8.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       24
+      ]
+     },
+     {
+      "signature": [
+       "stone",
+       1195.0,
+       582.0,
+       3.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       32
+      ]
+     },
+     {
+      "signature": [
+       "stone",
+       2111.0,
+       600.0,
+       18.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       33
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       594.0,
+       14.0,
+       10.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       34
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       953.0,
+       20.0,
+       10.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       35
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       981.0,
+       594.0,
+       6.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       36
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       526.0,
+       230.0,
+       16.0
+      ],
+      "original_quantity": 8,
+      "lines": [
+       45
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       526.0,
+       494.0,
+       16.0
+      ],
+      "original_quantity": 4,
+      "lines": [
+       46
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       526.0,
+       217.0,
+       16.0
+      ],
+      "original_quantity": 8,
+      "lines": [
+       47
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       560.0,
+       27.0,
+       16.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       48
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       820.0,
+       27.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       49
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       568.0,
+       300.0,
+       16.0
+      ],
+      "original_quantity": 12,
+      "lines": [
+       50,
+       103
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       598.0,
+       540.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       51
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       598.0,
+       560.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       52
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       577.0,
+       568.0,
+       16.0
+      ],
+      "original_quantity": 7,
+      "lines": [
+       53,
+       112
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       878.0,
+       300.0,
+       16.0
+      ],
+      "original_quantity": 4,
+      "lines": [
+       54,
+       106
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       832.0,
+       300.0,
+       16.0
+      ],
+      "original_quantity": 4,
+      "lines": [
+       55,
+       107
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1437.0,
+       337.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       56
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       661.0,
+       275.0,
+       16.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       57
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       681.0,
+       275.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       58
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       641.0,
+       275.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       59
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       780.0,
+       600.0,
+       3.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       60
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       584.0,
+       577.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       61
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       764.0,
+       558.0,
+       16.0
+      ],
+      "original_quantity": 4,
+      "lines": [
+       62
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       600.0,
+       558.0,
+       16.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       63
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       568.0,
+       62.0,
+       16.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       64
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1172.0,
+       150.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       65
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1204.0,
+       560.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       66
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       764.0,
+       560.0,
+       16.0
+      ],
+      "original_quantity": 5,
+      "lines": [
+       67,
+       69
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       418.0,
+       150.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       68
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       560.0,
+       450.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       70
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2470.0,
+       600.0,
+       16.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       71
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       407.0,
+       150.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       72
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       560.0,
+       439.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       73
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       352.0,
+       50.0,
+       16.0
+      ],
+      "original_quantity": 8,
+      "lines": [
+       74
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       725.0,
+       262.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       75
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       725.0,
+       257.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       76
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       704.0,
+       262.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       77
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       704.0,
+       257.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       78
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1845.0,
+       50.0,
+       16.0
+      ],
+      "original_quantity": 8,
+      "lines": [
+       79
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       980.0,
+       577.0,
+       3.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       80
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       607.0,
+       487.0,
+       3.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       81
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2370.0,
+       600.0,
+       3.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       82
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       980.0,
+       887.0,
+       3.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       83
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       980.0,
+       841.0,
+       3.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       84
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       284.0,
+       252.0,
+       3.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       85
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       597.0,
+       357.0,
+       19.0
+      ],
+      "original_quantity": 4,
+      "lines": [
+       86
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       747.0,
+       601.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       87
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       747.0,
+       447.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       88
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       597.0,
+       357.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       91
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       584.0,
+       100.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       92
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       2564.0,
+       95.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       93
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       747.0,
+       597.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       94
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       753.0,
+       30.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       95
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       747.0,
+       436.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       96
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       664.0,
+       95.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       97
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       867.0,
+       554.0,
+       12.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       98
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       598.0,
+       580.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       104
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       705.0,
+       275.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       108
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       684.0,
+       275.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       109
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2470.0,
+       577.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       116
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2354.0,
+       577.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       117
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       990.0,
+       320.0,
+       16.0
+      ],
+      "original_quantity": 10,
+      "lines": [
+       118
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       580.0,
+       497.0,
+       16.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       119
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       705.0,
+       262.0,
+       16.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       120
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       684.0,
+       262.0,
+       16.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       121
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       987.0,
+       597.0,
+       19.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       122
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2482.0,
+       75.0,
+       5.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       123
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2482.0,
+       58.0,
+       5.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       124
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       627.0,
+       494.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       125
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       987.0,
+       319.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       126
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       987.0,
+       533.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       127
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       987.0,
+       60.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       128
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       987.0,
+       426.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       129
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       987.0,
+       32.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       130
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       987.0,
+       402.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       131
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       304.0,
+       259.0,
+       19.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       132
+      ]
+     }
+    ],
+    "unmatched_calculated": [
+     {
+      "signature": [
+       "ldsp",
+       720.0,
+       350.0,
+       16.0
+      ],
+      "calculated_quantity": 8,
+      "rows": [
+       {
+        "module": "U1",
+        "product": "REAL-01 M1 — библиотечная конструкция",
+        "name": "ШВ Бок лв",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "U1",
+        "product": "REAL-01 M1 — библиотечная конструкция",
+        "name": "ШВ Бок пр",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "U1",
+        "product": "REAL-01 M2 — библиотечная конструкция",
+        "name": "ШВ Бок лв",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "U1",
+        "product": "REAL-01 M2 — библиотечная конструкция",
+        "name": "ШВ Бок пр",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M3 — библиотечная конструкция",
+        "name": "ШВ Бок лв",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M3 — библиотечная конструкция",
+        "name": "ШВ Бок пр",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M4 — библиотечная конструкция",
+        "name": "ШВ Бок лв",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M4 — библиотечная конструкция",
+        "name": "ШВ Бок пр",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       668.0,
+       350.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U1",
+        "product": "REAL-01 M1 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 668.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "U1",
+        "product": "REAL-01 M2 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 668.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       668.0,
+       326.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U1",
+        "product": "REAL-01 M1 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 668.0,
+        "short_mm": 326.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "U1",
+        "product": "REAL-01 M2 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 668.0,
+        "short_mm": 326.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "hdf",
+       702.0,
+       682.0,
+       3.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U1",
+        "product": "REAL-01 M1 — библиотечная конструкция",
+        "name": "ШВ Стенка",
+        "long_mm": 702.0,
+        "short_mm": 682.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       },
+       {
+        "module": "U1",
+        "product": "REAL-01 M2 — библиотечная конструкция",
+        "name": "ШВ Стенка",
+        "long_mm": 702.0,
+        "short_mm": 682.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       711.0,
+       691.0,
+       18.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U1",
+        "product": "REAL-01 M1 — библиотечная конструкция",
+        "name": "Витрина лв",
+        "long_mm": 711.0,
+        "short_mm": 691.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U1",
+        "product": "REAL-01 M2 — библиотечная конструкция",
+        "name": "Витрина лв",
+        "long_mm": 711.0,
+        "short_mm": 691.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "glass",
+       579.0,
+       559.0,
+       4.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U1",
+        "product": "REAL-01 M1 — библиотечная конструкция",
+        "name": "Стекло",
+        "long_mm": 579.0,
+        "short_mm": 559.0,
+        "thickness_mm": 4.0,
+        "quantity": 1,
+        "material": "Стекло 04мм\rGls/04",
+        "family": "glass"
+       },
+       {
+        "module": "U1",
+        "product": "REAL-01 M2 — библиотечная конструкция",
+        "name": "Стекло",
+        "long_mm": 579.0,
+        "short_mm": 559.0,
+        "thickness_mm": 4.0,
+        "quantity": 1,
+        "material": "Стекло 04мм\rGls/04",
+        "family": "glass"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "glass",
+       668.0,
+       320.0,
+       5.0
+      ],
+      "calculated_quantity": 6,
+      "rows": [
+       {
+        "module": "U1",
+        "product": "REAL-01 M1 — библиотечная конструкция",
+        "name": "ШВ Полка-стекло",
+        "long_mm": 668.0,
+        "short_mm": 320.0,
+        "thickness_mm": 5.0,
+        "quantity": 1,
+        "material": "Стекло 05мм\rGls/05",
+        "family": "glass"
+       },
+       {
+        "module": "U1",
+        "product": "REAL-01 M1 — библиотечная конструкция",
+        "name": "ШВ Полка-стекло",
+        "long_mm": 668.0,
+        "short_mm": 320.0,
+        "thickness_mm": 5.0,
+        "quantity": 1,
+        "material": "Стекло 05мм\rGls/05",
+        "family": "glass"
+       },
+       {
+        "module": "U1",
+        "product": "REAL-01 M1 — библиотечная конструкция",
+        "name": "ШВ Полка-стекло",
+        "long_mm": 668.0,
+        "short_mm": 320.0,
+        "thickness_mm": 5.0,
+        "quantity": 1,
+        "material": "Стекло 05мм\rGls/05",
+        "family": "glass"
+       },
+       {
+        "module": "U1",
+        "product": "REAL-01 M2 — библиотечная конструкция",
+        "name": "ШВ Полка-стекло",
+        "long_mm": 668.0,
+        "short_mm": 320.0,
+        "thickness_mm": 5.0,
+        "quantity": 1,
+        "material": "Стекло 05мм\rGls/05",
+        "family": "glass"
+       },
+       {
+        "module": "U1",
+        "product": "REAL-01 M2 — библиотечная конструкция",
+        "name": "ШВ Полка-стекло",
+        "long_mm": 668.0,
+        "short_mm": 320.0,
+        "thickness_mm": 5.0,
+        "quantity": 1,
+        "material": "Стекло 05мм\rGls/05",
+        "family": "glass"
+       },
+       {
+        "module": "U1",
+        "product": "REAL-01 M2 — библиотечная конструкция",
+        "name": "ШВ Полка-стекло",
+        "long_mm": 668.0,
+        "short_mm": 320.0,
+        "thickness_mm": 5.0,
+        "quantity": 1,
+        "material": "Стекло 05мм\rGls/05",
+        "family": "glass"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "calculated_quantity": 4,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-01 M3 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 1068.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M3 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 1068.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M4 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 1068.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M4 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 1068.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-01 M3 — библиотечная конструкция",
+        "name": "ШВ Стенка",
+        "long_mm": 1082.0,
+        "short_mm": 702.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M4 — библиотечная конструкция",
+        "name": "ШВ Стенка",
+        "long_mm": 1082.0,
+        "short_mm": 702.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-01 M3 — библиотечная конструкция",
+        "name": "ШВ Полка",
+        "long_mm": 700.0,
+        "short_mm": 310.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M4 — библиотечная конструкция",
+        "name": "ШВ Полка",
+        "long_mm": 700.0,
+        "short_mm": 310.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       717.0,
+       363.0,
+       18.0
+      ],
+      "calculated_quantity": 6,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-01 M3 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M3 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M3 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M4 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M4 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M4 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       688.0,
+       330.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-01 M3 — библиотечная конструкция",
+        "name": "ШВ Перегородка",
+        "long_mm": 688.0,
+        "short_mm": 330.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-01 M4 — библиотечная конструкция",
+        "name": "ШВ Перегородка",
+        "long_mm": 688.0,
+        "short_mm": 330.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       704.0,
+       560.0,
+       16.0
+      ],
+      "calculated_quantity": 12,
+      "rows": [
+       {
+        "module": "L1",
+        "product": "REAL-01 M5 — библиотечная конструкция",
+        "name": "ШН Бок лв",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M5 — библиотечная конструкция",
+        "name": "ШН Бок пр",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L2",
+        "product": "REAL-01 M6 — библиотечная конструкция",
+        "name": "ШН Бок лв",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L2",
+        "product": "REAL-01 M6 — библиотечная конструкция",
+        "name": "ШН Бок пр",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M7 — библиотечная конструкция",
+        "name": "ШН Бок лв",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M7 — библиотечная конструкция",
+        "name": "ШН Бок пр",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M8 — библиотечная конструкция",
+        "name": "ШН Бок лв",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M8 — библиотечная конструкция",
+        "name": "ШН Бок пр",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L4",
+        "product": "REAL-01 M9 — библиотечная конструкция",
+        "name": "ШН Бок лв",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L4",
+        "product": "REAL-01 M9 — библиотечная конструкция",
+        "name": "ШН Бок пр",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L2",
+        "product": "REAL-01 M10 — библиотечная конструкция",
+        "name": "ШН Бок лв",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L2",
+        "product": "REAL-01 M10 — библиотечная конструкция",
+        "name": "ШН Бок пр",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       700.0,
+       560.0,
+       16.0
+      ],
+      "calculated_quantity": 3,
+      "rows": [
+       {
+        "module": "L1",
+        "product": "REAL-01 M5 — библиотечная конструкция",
+        "name": "ШН Дно накл",
+        "long_mm": 700.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M7 — библиотечная конструкция",
+        "name": "ШН Дно накл",
+        "long_mm": 700.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M8 — библиотечная конструкция",
+        "name": "ШН Дно накл",
+        "long_mm": 700.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "calculated_quantity": 6,
+      "rows": [
+       {
+        "module": "L1",
+        "product": "REAL-01 M5 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 668.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M5 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 668.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M7 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 668.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M7 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 668.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M8 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 668.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M8 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 668.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "hdf",
+       710.0,
+       682.0,
+       3.0
+      ],
+      "calculated_quantity": 3,
+      "rows": [
+       {
+        "module": "L1",
+        "product": "REAL-01 M5 — библиотечная конструкция",
+        "name": "ШН Стенка",
+        "long_mm": 710.0,
+        "short_mm": 682.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M7 — библиотечная конструкция",
+        "name": "ШН Стенка",
+        "long_mm": 710.0,
+        "short_mm": 682.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M8 — библиотечная конструкция",
+        "name": "ШН Стенка",
+        "long_mm": 710.0,
+        "short_mm": 682.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       666.0,
+       520.0,
+       16.0
+      ],
+      "calculated_quantity": 3,
+      "rows": [
+       {
+        "module": "L1",
+        "product": "REAL-01 M5 — библиотечная конструкция",
+        "name": "ШН Полка",
+        "long_mm": 666.0,
+        "short_mm": 520.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M7 — библиотечная конструкция",
+        "name": "ШН Полка",
+        "long_mm": 666.0,
+        "short_mm": 520.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M8 — библиотечная конструкция",
+        "name": "ШН Полка",
+        "long_mm": 666.0,
+        "short_mm": 520.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       717.0,
+       347.0,
+       18.0
+      ],
+      "calculated_quantity": 6,
+      "rows": [
+       {
+        "module": "L1",
+        "product": "REAL-01 M5 — библиотечная конструкция",
+        "name": "ШН Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 347.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M5 — библиотечная конструкция",
+        "name": "ШН Дверь пр",
+        "long_mm": 717.0,
+        "short_mm": 347.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M7 — библиотечная конструкция",
+        "name": "ШН Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 347.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M7 — библиотечная конструкция",
+        "name": "ШН Дверь пр",
+        "long_mm": 717.0,
+        "short_mm": 347.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M8 — библиотечная конструкция",
+        "name": "ШН Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 347.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M8 — библиотечная конструкция",
+        "name": "ШН Дверь пр",
+        "long_mm": 717.0,
+        "short_mm": 347.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       700.0,
+       100.0,
+       16.0
+      ],
+      "calculated_quantity": 3,
+      "rows": [
+       {
+        "module": "L1",
+        "product": "REAL-01 M5 — библиотечная конструкция",
+        "name": "ШН Цоколь",
+        "long_mm": 700.0,
+        "short_mm": 100.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M7 — библиотечная конструкция",
+        "name": "ШН Цоколь",
+        "long_mm": 700.0,
+        "short_mm": 100.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-01 M8 — библиотечная конструкция",
+        "name": "ШН Цоколь",
+        "long_mm": 700.0,
+        "short_mm": 100.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       800.0,
+       560.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "L2",
+        "product": "REAL-01 M6 — библиотечная конструкция",
+        "name": "ШН Дно накл",
+        "long_mm": 800.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L2",
+        "product": "REAL-01 M10 — библиотечная конструкция",
+        "name": "ШН Дно накл",
+        "long_mm": 800.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       768.0,
+       80.0,
+       16.0
+      ],
+      "calculated_quantity": 4,
+      "rows": [
+       {
+        "module": "L2",
+        "product": "REAL-01 M6 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 768.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L2",
+        "product": "REAL-01 M6 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 768.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L2",
+        "product": "REAL-01 M10 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 768.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L2",
+        "product": "REAL-01 M10 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 768.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "hdf",
+       782.0,
+       710.0,
+       3.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "L2",
+        "product": "REAL-01 M6 — библиотечная конструкция",
+        "name": "ШН Стенка",
+        "long_mm": 782.0,
+        "short_mm": 710.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       },
+       {
+        "module": "L2",
+        "product": "REAL-01 M10 — библиотечная конструкция",
+        "name": "ШН Стенка",
+        "long_mm": 782.0,
+        "short_mm": 710.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       766.0,
+       520.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "L2",
+        "product": "REAL-01 M6 — библиотечная конструкция",
+        "name": "ШН Полка",
+        "long_mm": 766.0,
+        "short_mm": 520.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L2",
+        "product": "REAL-01 M10 — библиотечная конструкция",
+        "name": "ШН Полка",
+        "long_mm": 766.0,
+        "short_mm": 520.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       800.0,
+       100.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "L2",
+        "product": "REAL-01 M6 — библиотечная конструкция",
+        "name": "ШН Цоколь",
+        "long_mm": 800.0,
+        "short_mm": 100.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       },
+       {
+        "module": "L2",
+        "product": "REAL-01 M10 — библиотечная конструкция",
+        "name": "ШН Цоколь",
+        "long_mm": 800.0,
+        "short_mm": 100.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1000.0,
+       560.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "L4",
+        "product": "REAL-01 M9 — библиотечная конструкция",
+        "name": "ШН Дно накл",
+        "long_mm": 1000.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       968.0,
+       80.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "L4",
+        "product": "REAL-01 M9 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 968.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L4",
+        "product": "REAL-01 M9 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 968.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       968.0,
+       50.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "L4",
+        "product": "REAL-01 M9 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 968.0,
+        "short_mm": 50.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       717.0,
+       497.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "L4",
+        "product": "REAL-01 M9 — библиотечная конструкция",
+        "name": "ШН Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 497.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       },
+       {
+        "module": "L4",
+        "product": "REAL-01 M9 — библиотечная конструкция",
+        "name": "ШН Дверь пр",
+        "long_mm": 717.0,
+        "short_mm": 497.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       1000.0,
+       100.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "L4",
+        "product": "REAL-01 M9 — библиотечная конструкция",
+        "name": "ШН Цоколь",
+        "long_mm": 1000.0,
+        "short_mm": 100.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       }
+      ]
+     }
+    ],
+    "nearest_matches": [
+     {
+      "original_line": 97,
+      "original": [
+       "facade",
+       664.0,
+       95.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 22.0,
+      "exact": false
+     },
+     {
+      "original_line": 53,
+      "original": [
+       "ldsp",
+       577.0,
+       568.0,
+       16.0
+      ],
+      "calculated": [
+       "glass",
+       579.0,
+       559.0,
+       4.0
+      ],
+      "distance_mm": 23.0,
+      "exact": false
+     },
+     {
+      "original_line": 112,
+      "original": [
+       "ldsp",
+       577.0,
+       568.0,
+       16.0
+      ],
+      "calculated": [
+       "glass",
+       579.0,
+       559.0,
+       4.0
+      ],
+      "distance_mm": 23.0,
+      "exact": false
+     },
+     {
+      "original_line": 14,
+      "original": [
+       "ldsp",
+       687.0,
+       520.0,
+       5.0
+      ],
+      "calculated": [
+       "ldsp",
+       666.0,
+       520.0,
+       16.0
+      ],
+      "distance_mm": 32.0,
+      "exact": false
+     },
+     {
+      "original_line": 52,
+      "original": [
+       "ldsp",
+       598.0,
+       560.0,
+       16.0
+      ],
+      "calculated": [
+       "glass",
+       579.0,
+       559.0,
+       4.0
+      ],
+      "distance_mm": 32.0,
+      "exact": false
+     },
+     {
+      "original_line": 128,
+      "original": [
+       "facade",
+       987.0,
+       60.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       968.0,
+       50.0,
+       16.0
+      ],
+      "distance_mm": 32.0,
+      "exact": false
+     },
+     {
+      "original_line": 63,
+      "original": [
+       "ldsp",
+       600.0,
+       558.0,
+       16.0
+      ],
+      "calculated": [
+       "glass",
+       579.0,
+       559.0,
+       4.0
+      ],
+      "distance_mm": 34.0,
+      "exact": false
+     },
+     {
+      "original_line": 61,
+      "original": [
+       "ldsp",
+       584.0,
+       577.0,
+       16.0
+      ],
+      "calculated": [
+       "glass",
+       579.0,
+       559.0,
+       4.0
+      ],
+      "distance_mm": 35.0,
+      "exact": false
+     },
+     {
+      "original_line": 67,
+      "original": [
+       "ldsp",
+       764.0,
+       560.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       800.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 36.0,
+      "exact": false
+     },
+     {
+      "original_line": 69,
+      "original": [
+       "ldsp",
+       764.0,
+       560.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       800.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 36.0,
+      "exact": false
+     },
+     {
+      "original_line": 22,
+      "original": [
+       "ldsp",
+       687.0,
+       515.0,
+       5.0
+      ],
+      "calculated": [
+       "ldsp",
+       666.0,
+       520.0,
+       16.0
+      ],
+      "distance_mm": 37.0,
+      "exact": false
+     },
+     {
+      "original_line": 62,
+      "original": [
+       "ldsp",
+       764.0,
+       558.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       800.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 38.0,
+      "exact": false
+     },
+     {
+      "original_line": 108,
+      "original": [
+       "ldsp",
+       705.0,
+       275.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 40.0,
+      "exact": false
+     },
+     {
+      "original_line": 130,
+      "original": [
+       "facade",
+       987.0,
+       32.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       968.0,
+       50.0,
+       16.0
+      ],
+      "distance_mm": 40.0,
+      "exact": false
+     },
+     {
+      "original_line": 127,
+      "original": [
+       "facade",
+       987.0,
+       533.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       1000.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 43.0,
+      "exact": false
+     },
+     {
+      "original_line": 51,
+      "original": [
+       "ldsp",
+       598.0,
+       540.0,
+       16.0
+      ],
+      "calculated": [
+       "glass",
+       579.0,
+       559.0,
+       4.0
+      ],
+      "distance_mm": 50.0,
+      "exact": false
+     },
+     {
+      "original_line": 80,
+      "original": [
+       "ldsp",
+       980.0,
+       577.0,
+       3.0
+      ],
+      "calculated": [
+       "ldsp",
+       1000.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 50.0,
+      "exact": false
+     },
+     {
+      "original_line": 35,
+      "original": [
+       "ldsp",
+       953.0,
+       20.0,
+       10.0
+      ],
+      "calculated": [
+       "ldsp",
+       968.0,
+       50.0,
+       16.0
+      ],
+      "distance_mm": 51.0,
+      "exact": false
+     },
+     {
+      "original_line": 109,
+      "original": [
+       "ldsp",
+       684.0,
+       275.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 51.0,
+      "exact": false
+     },
+     {
+      "original_line": 77,
+      "original": [
+       "ldsp",
+       704.0,
+       262.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 52.0,
+      "exact": false
+     },
+     {
+      "original_line": 104,
+      "original": [
+       "ldsp",
+       598.0,
+       580.0,
+       16.0
+      ],
+      "calculated": [
+       "glass",
+       579.0,
+       559.0,
+       4.0
+      ],
+      "distance_mm": 52.0,
+      "exact": false
+     },
+     {
+      "original_line": 120,
+      "original": [
+       "ldsp",
+       705.0,
+       262.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 53.0,
+      "exact": false
+     },
+     {
+      "original_line": 122,
+      "original": [
+       "facade",
+       987.0,
+       597.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       1000.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 53.0,
+      "exact": false
+     },
+     {
+      "original_line": 58,
+      "original": [
+       "ldsp",
+       681.0,
+       275.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 54.0,
+      "exact": false
+     },
+     {
+      "original_line": 78,
+      "original": [
+       "ldsp",
+       704.0,
+       257.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 57.0,
+      "exact": false
+     },
+     {
+      "original_line": 57,
+      "original": [
+       "ldsp",
+       661.0,
+       275.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       326.0,
+       16.0
+      ],
+      "distance_mm": 58.0,
+      "exact": false
+     },
+     {
+      "original_line": 36,
+      "original": [
+       "ldsp",
+       981.0,
+       594.0,
+       6.0
+      ],
+      "calculated": [
+       "ldsp",
+       1000.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 63.0,
+      "exact": false
+     },
+     {
+      "original_line": 121,
+      "original": [
+       "ldsp",
+       684.0,
+       262.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 64.0,
+      "exact": false
+     },
+     {
+      "original_line": 95,
+      "original": [
+       "facade",
+       753.0,
+       30.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       768.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 68.0,
+      "exact": false
+     },
+     {
+      "original_line": 125,
+      "original": [
+       "ldsp",
+       627.0,
+       494.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       666.0,
+       520.0,
+       16.0
+      ],
+      "distance_mm": 68.0,
+      "exact": false
+     },
+     {
+      "original_line": 15,
+      "original": [
+       "ldsp",
+       702.0,
+       40.0,
+       8.0
+      ],
+      "calculated": [
+       "facade",
+       700.0,
+       100.0,
+       16.0
+      ],
+      "distance_mm": 70.0,
+      "exact": false
+     },
+     {
+      "original_line": 23,
+      "original": [
+       "ldsp",
+       695.0,
+       40.0,
+       8.0
+      ],
+      "calculated": [
+       "facade",
+       700.0,
+       100.0,
+       16.0
+      ],
+      "distance_mm": 73.0,
+      "exact": false
+     },
+     {
+      "original_line": 60,
+      "original": [
+       "ldsp",
+       780.0,
+       600.0,
+       3.0
+      ],
+      "calculated": [
+       "ldsp",
+       800.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 73.0,
+      "exact": false
+     },
+     {
+      "original_line": 75,
+      "original": [
+       "ldsp",
+       725.0,
+       262.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 73.0,
+      "exact": false
+     },
+     {
+      "original_line": 119,
+      "original": [
+       "ldsp",
+       580.0,
+       497.0,
+       16.0
+      ],
+      "calculated": [
+       "glass",
+       579.0,
+       559.0,
+       4.0
+      ],
+      "distance_mm": 75.0,
+      "exact": false
+     },
+     {
+      "original_line": 98,
+      "original": [
+       "ldsp",
+       867.0,
+       554.0,
+       12.0
+      ],
+      "calculated": [
+       "ldsp",
+       800.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 77.0,
+      "exact": false
+     },
+     {
+      "original_line": 59,
+      "original": [
+       "ldsp",
+       641.0,
+       275.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       326.0,
+       16.0
+      ],
+      "distance_mm": 78.0,
+      "exact": false
+     },
+     {
+      "original_line": 76,
+      "original": [
+       "ldsp",
+       725.0,
+       257.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 78.0,
+      "exact": false
+     },
+     {
+      "original_line": 86,
+      "original": [
+       "facade",
+       597.0,
+       357.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 81.0,
+      "exact": false
+     },
+     {
+      "original_line": 91,
+      "original": [
+       "ldsp",
+       597.0,
+       357.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 81.0,
+      "exact": false
+     },
+     {
+      "original_line": 8,
+      "original": [
+       "stone",
+       600.0,
+       348.0,
+       3.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 83.0,
+      "exact": false
+     },
+     {
+      "original_line": 88,
+      "original": [
+       "facade",
+       747.0,
+       447.0,
+       19.0
+      ],
+      "calculated": [
+       "facade",
+       717.0,
+       497.0,
+       16.0
+      ],
+      "distance_mm": 83.0,
+      "exact": false
+     },
+     {
+      "original_line": 94,
+      "original": [
+       "facade",
+       747.0,
+       597.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       704.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 83.0,
+      "exact": false
+     },
+     {
+      "original_line": 87,
+      "original": [
+       "facade",
+       747.0,
+       601.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       704.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 87.0,
+      "exact": false
+     },
+     {
+      "original_line": 17,
+      "original": [
+       "ldsp",
+       699.0,
+       16.0,
+       8.0
+      ],
+      "calculated": [
+       "facade",
+       700.0,
+       100.0,
+       16.0
+      ],
+      "distance_mm": 93.0,
+      "exact": false
+     },
+     {
+      "original_line": 49,
+      "original": [
+       "ldsp",
+       820.0,
+       27.0,
+       16.0
+      ],
+      "calculated": [
+       "facade",
+       800.0,
+       100.0,
+       16.0
+      ],
+      "distance_mm": 93.0,
+      "exact": false
+     },
+     {
+      "original_line": 96,
+      "original": [
+       "facade",
+       747.0,
+       436.0,
+       19.0
+      ],
+      "calculated": [
+       "facade",
+       717.0,
+       497.0,
+       16.0
+      ],
+      "distance_mm": 94.0,
+      "exact": false
+     },
+     {
+      "original_line": 24,
+      "original": [
+       "ldsp",
+       694.0,
+       16.0,
+       8.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 98.0,
+      "exact": false
+     },
+     {
+      "original_line": 81,
+      "original": [
+       "ldsp",
+       607.0,
+       487.0,
+       3.0
+      ],
+      "calculated": [
+       "glass",
+       579.0,
+       559.0,
+       4.0
+      ],
+      "distance_mm": 101.0,
+      "exact": false
+     },
+     {
+      "original_line": 92,
+      "original": [
+       "facade",
+       584.0,
+       100.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 107.0,
+      "exact": false
+     },
+     {
+      "original_line": 118,
+      "original": [
+       "ldsp",
+       990.0,
+       320.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 108.0,
+      "exact": false
+     },
+     {
+      "original_line": 126,
+      "original": [
+       "facade",
+       987.0,
+       319.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 115.0,
+      "exact": false
+     },
+     {
+      "original_line": 64,
+      "original": [
+       "ldsp",
+       568.0,
+       62.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 118.0,
+      "exact": false
+     },
+     {
+      "original_line": 50,
+      "original": [
+       "ldsp",
+       568.0,
+       300.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       326.0,
+       16.0
+      ],
+      "distance_mm": 126.0,
+      "exact": false
+     },
+     {
+      "original_line": 103,
+      "original": [
+       "ldsp",
+       568.0,
+       300.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       326.0,
+       16.0
+      ],
+      "distance_mm": 126.0,
+      "exact": false
+     },
+     {
+      "original_line": 46,
+      "original": [
+       "ldsp",
+       526.0,
+       494.0,
+       16.0
+      ],
+      "calculated": [
+       "glass",
+       579.0,
+       559.0,
+       4.0
+      ],
+      "distance_mm": 130.0,
+      "exact": false
+     },
+     {
+      "original_line": 131,
+      "original": [
+       "facade",
+       987.0,
+       402.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 136.0,
+      "exact": false
+     },
+     {
+      "original_line": 70,
+      "original": [
+       "ldsp",
+       560.0,
+       450.0,
+       16.0
+      ],
+      "calculated": [
+       "glass",
+       579.0,
+       559.0,
+       4.0
+      ],
+      "distance_mm": 140.0,
+      "exact": false
+     },
+     {
+      "original_line": 55,
+      "original": [
+       "ldsp",
+       832.0,
+       300.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 142.0,
+      "exact": false
+     },
+     {
+      "original_line": 107,
+      "original": [
+       "ldsp",
+       832.0,
+       300.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 142.0,
+      "exact": false
+     },
+     {
+      "original_line": 34,
+      "original": [
+       "ldsp",
+       594.0,
+       14.0,
+       10.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 146.0,
+      "exact": false
+     },
+     {
+      "original_line": 129,
+      "original": [
+       "facade",
+       987.0,
+       426.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       1000.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 150.0,
+      "exact": false
+     },
+     {
+      "original_line": 73,
+      "original": [
+       "ldsp",
+       560.0,
+       439.0,
+       16.0
+      ],
+      "calculated": [
+       "glass",
+       579.0,
+       559.0,
+       4.0
+      ],
+      "distance_mm": 151.0,
+      "exact": false
+     },
+     {
+      "original_line": 11,
+      "original": [
+       "ldsp",
+       520.0,
+       70.0,
+       14.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 160.0,
+      "exact": false
+     },
+     {
+      "original_line": 48,
+      "original": [
+       "ldsp",
+       560.0,
+       27.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 161.0,
+      "exact": false
+     },
+     {
+      "original_line": 19,
+      "original": [
+       "ldsp",
+       515.0,
+       70.0,
+       14.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 165.0,
+      "exact": false
+     },
+     {
+      "original_line": 1,
+      "original": [
+       "stone",
+       1163.0,
+       600.0,
+       3.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 183.0,
+      "exact": false
+     },
+     {
+      "original_line": 54,
+      "original": [
+       "ldsp",
+       878.0,
+       300.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 188.0,
+      "exact": false
+     },
+     {
+      "original_line": 106,
+      "original": [
+       "ldsp",
+       878.0,
+       300.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 188.0,
+      "exact": false
+     },
+     {
+      "original_line": 66,
+      "original": [
+       "ldsp",
+       1204.0,
+       560.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       1000.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 204.0,
+      "exact": false
+     },
+     {
+      "original_line": 13,
+      "original": [
+       "ldsp",
+       1162.0,
+       520.0,
+       5.0
+      ],
+      "calculated": [
+       "ldsp",
+       1000.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 213.0,
+      "exact": false
+     },
+     {
+      "original_line": 21,
+      "original": [
+       "ldsp",
+       1162.0,
+       515.0,
+       5.0
+      ],
+      "calculated": [
+       "ldsp",
+       1000.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 218.0,
+      "exact": false
+     },
+     {
+      "original_line": 7,
+      "original": [
+       "stone",
+       1200.0,
+       600.0,
+       3.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 220.0,
+      "exact": false
+     },
+     {
+      "original_line": 65,
+      "original": [
+       "ldsp",
+       1172.0,
+       150.0,
+       16.0
+      ],
+      "calculated": [
+       "facade",
+       1000.0,
+       100.0,
+       16.0
+      ],
+      "distance_mm": 222.0,
+      "exact": false
+     },
+     {
+      "original_line": 32,
+      "original": [
+       "stone",
+       1195.0,
+       582.0,
+       3.0
+      ],
+      "calculated": [
+       "ldsp",
+       1000.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 230.0,
+      "exact": false
+     },
+     {
+      "original_line": 2,
+      "original": [
+       "stone",
+       1201.0,
+       600.0,
+       18.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 236.0,
+      "exact": false
+     },
+     {
+      "original_line": 45,
+      "original": [
+       "ldsp",
+       526.0,
+       230.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       326.0,
+       16.0
+      ],
+      "distance_mm": 238.0,
+      "exact": false
+     },
+     {
+      "original_line": 84,
+      "original": [
+       "ldsp",
+       980.0,
+       841.0,
+       3.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 241.0,
+      "exact": false
+     },
+     {
+      "original_line": 47,
+      "original": [
+       "ldsp",
+       526.0,
+       217.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       326.0,
+       16.0
+      ],
+      "distance_mm": 251.0,
+      "exact": false
+     },
+     {
+      "original_line": 83,
+      "original": [
+       "ldsp",
+       980.0,
+       887.0,
+       3.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 287.0,
+      "exact": false
+     },
+     {
+      "original_line": 68,
+      "original": [
+       "ldsp",
+       418.0,
+       150.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 320.0,
+      "exact": false
+     },
+     {
+      "original_line": 72,
+      "original": [
+       "ldsp",
+       407.0,
+       150.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 331.0,
+      "exact": false
+     },
+     {
+      "original_line": 74,
+      "original": [
+       "ldsp",
+       352.0,
+       50.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 346.0,
+      "exact": false
+     },
+     {
+      "original_line": 56,
+      "original": [
+       "ldsp",
+       1437.0,
+       337.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 382.0,
+      "exact": false
+     },
+     {
+      "original_line": 132,
+      "original": [
+       "ldsp",
+       304.0,
+       259.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       326.0,
+       16.0
+      ],
+      "distance_mm": 434.0,
+      "exact": false
+     },
+     {
+      "original_line": 85,
+      "original": [
+       "ldsp",
+       284.0,
+       252.0,
+       3.0
+      ],
+      "calculated": [
+       "glass",
+       668.0,
+       320.0,
+       5.0
+      ],
+      "distance_mm": 454.0,
+      "exact": false
+     },
+     {
+      "original_line": 79,
+      "original": [
+       "ldsp",
+       1845.0,
+       50.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       968.0,
+       50.0,
+       16.0
+      ],
+      "distance_mm": 877.0,
+      "exact": false
+     },
+     {
+      "original_line": 10,
+      "original": [
+       "ldsp",
+       2059.0,
+       79.0,
+       14.0
+      ],
+      "calculated": [
+       "facade",
+       1000.0,
+       100.0,
+       16.0
+      ],
+      "distance_mm": 1082.0,
+      "exact": false
+     },
+     {
+      "original_line": 18,
+      "original": [
+       "ldsp",
+       2059.0,
+       78.0,
+       14.0
+      ],
+      "calculated": [
+       "facade",
+       1000.0,
+       100.0,
+       16.0
+      ],
+      "distance_mm": 1083.0,
+      "exact": false
+     },
+     {
+      "original_line": 12,
+      "original": [
+       "ldsp",
+       2059.0,
+       77.0,
+       14.0
+      ],
+      "calculated": [
+       "facade",
+       1000.0,
+       100.0,
+       16.0
+      ],
+      "distance_mm": 1084.0,
+      "exact": false
+     },
+     {
+      "original_line": 20,
+      "original": [
+       "ldsp",
+       2059.0,
+       76.0,
+       14.0
+      ],
+      "calculated": [
+       "facade",
+       1000.0,
+       100.0,
+       16.0
+      ],
+      "distance_mm": 1085.0,
+      "exact": false
+     },
+     {
+      "original_line": 16,
+      "original": [
+       "ldsp",
+       2059.0,
+       25.0,
+       8.0
+      ],
+      "calculated": [
+       "ldsp",
+       968.0,
+       50.0,
+       16.0
+      ],
+      "distance_mm": 1124.0,
+      "exact": false
+     },
+     {
+      "original_line": 33,
+      "original": [
+       "stone",
+       2111.0,
+       600.0,
+       18.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 1146.0,
+      "exact": false
+     },
+     {
+      "original_line": 117,
+      "original": [
+       "ldsp",
+       2354.0,
+       577.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       1000.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 1371.0,
+      "exact": false
+     },
+     {
+      "original_line": 82,
+      "original": [
+       "ldsp",
+       2370.0,
+       600.0,
+       3.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 1390.0,
+      "exact": false
+     },
+     {
+      "original_line": 116,
+      "original": [
+       "ldsp",
+       2470.0,
+       577.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       1000.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 1487.0,
+      "exact": false
+     },
+     {
+      "original_line": 71,
+      "original": [
+       "ldsp",
+       2470.0,
+       600.0,
+       16.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 1503.0,
+      "exact": false
+     },
+     {
+      "original_line": 123,
+      "original": [
+       "ldsp",
+       2482.0,
+       75.0,
+       5.0
+      ],
+      "calculated": [
+       "facade",
+       1000.0,
+       100.0,
+       16.0
+      ],
+      "distance_mm": 1518.0,
+      "exact": false
+     },
+     {
+      "original_line": 124,
+      "original": [
+       "ldsp",
+       2482.0,
+       58.0,
+       5.0
+      ],
+      "calculated": [
+       "ldsp",
+       968.0,
+       50.0,
+       16.0
+      ],
+      "distance_mm": 1533.0,
+      "exact": false
+     },
+     {
+      "original_line": 93,
+      "original": [
+       "facade",
+       2564.0,
+       95.0,
+       19.0
+      ],
+      "calculated": [
+       "facade",
+       1000.0,
+       100.0,
+       16.0
+      ],
+      "distance_mm": 1572.0,
+      "exact": false
+     }
+    ]
+   },
+   "financial": {
+    "original_total": 282559.0,
+    "calculated_total": 72787.66,
+    "total_delta": -209771.34,
+    "decomposition": {
+     "quantity_effect_matched": -1500.0,
+     "price_effect_matched": -240.0,
+     "materials_unmatched": -153102.34,
+     "hardware_unmatched": -48683.0,
+     "composition_equipment_other": -6246.0,
+     "residual_not_allocated": 0.0
+    },
+    "original_categories": {
+     "materials": 211226.0,
+     "hardware": 65087.0,
+     "other": 6246.0
+    },
+    "calculated_categories": {
+     "materials": 56383.66,
+     "hardware": 16404.0
+    },
+    "matched_items": [
+     {
+      "name": "хдф",
+      "original_quantity": 3.0,
+      "calculated_quantity": 2.0,
+      "original_unit_price": 1500.0,
+      "calculated_unit_price": 1380.0,
+      "quantity_effect": -1500.0,
+      "price_effect": -240.0,
+      "amount_delta": -1740.0
+     }
+    ],
+    "matched_original_amount": 4500.0,
+    "matched_calculated_amount": 2760.0
+   },
+   "independent": {
+    "manager_purchase": 282559.0,
+    "manager_cash": 941132.0,
+    "panel_rows": 113
+   },
+   "library": {
+    "purchase_known": 72787.66,
+    "diagnostic_cash": 245217.66,
+    "client_price_available": false
+   },
+   "library_substitutions": [
+    {
+     "module_id": "M1",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "U1",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M2",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "U1",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M3",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "U3",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M4",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "U3",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M5",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "L1",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M6",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "L2",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M7",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "L1",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M8",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "L1",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M9",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "L4",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M10",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "L2",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    }
+   ]
+  },
+  {
+   "project_id": "REAL-02",
+   "independent_order_id": "ORDER_03",
+   "details": {
+    "original_panel_rows": 74,
+    "calculated_panel_rows": 72,
+    "original_piece_quantity": 173,
+    "calculated_piece_quantity": 72,
+    "matched_signature_groups": 0,
+    "matched_original_pieces": 0,
+    "matched_calculated_pieces": 0,
+    "unmatched_original_groups": 70,
+    "unmatched_calculated_groups": 26,
+    "nearest_within_5mm": 0,
+    "nearest_within_20mm": 1,
+    "original_panel_area_m2": 49.36,
+    "calculated_panel_area_m2": 26.482,
+    "matches": [],
+    "unmatched_original": [
+     {
+      "signature": [
+       "stone",
+       1200.0,
+       598.0,
+       5.0
+      ],
+      "original_quantity": 4,
+      "lines": [
+       3
+      ]
+     },
+     {
+      "signature": [
+       "stone",
+       1819.0,
+       600.0,
+       20.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       5
+      ]
+     },
+     {
+      "signature": [
+       "stone",
+       1809.0,
+       650.0,
+       20.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       6
+      ]
+     },
+     {
+      "signature": [
+       "stone",
+       598.0,
+       69.0,
+       5.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       7
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       535.0,
+       230.0,
+       16.0
+      ],
+      "original_quantity": 6,
+      "lines": [
+       12
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       535.0,
+       100.0,
+       16.0
+      ],
+      "original_quantity": 12,
+      "lines": [
+       13
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       519.0,
+       503.0,
+       16.0
+      ],
+      "original_quantity": 9,
+      "lines": [
+       14
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       519.0,
+       217.0,
+       16.0
+      ],
+      "original_quantity": 6,
+      "lines": [
+       15
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       519.0,
+       87.0,
+       16.0
+      ],
+      "original_quantity": 12,
+      "lines": [
+       16
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       568.0,
+       300.0,
+       16.0
+      ],
+      "original_quantity": 12,
+      "lines": [
+       17,
+       57
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       457.0,
+       300.0,
+       16.0
+      ],
+      "original_quantity": 8,
+      "lines": [
+       18,
+       58
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       799.0,
+       300.0,
+       16.0
+      ],
+      "original_quantity": 4,
+      "lines": [
+       19,
+       59
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       300.0,
+       278.0,
+       16.0
+      ],
+      "original_quantity": 4,
+      "lines": [
+       20,
+       60
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       529.0,
+       176.0,
+       16.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       21
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       780.0,
+       600.0,
+       3.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       22
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       592.0,
+       440.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       23
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       592.0,
+       475.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       24
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       569.0,
+       568.0,
+       16.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       25
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       561.0,
+       63.0,
+       16.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       26
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       764.0,
+       568.0,
+       16.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       27
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       774.0,
+       659.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       28
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1209.0,
+       622.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       29
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       737.0,
+       546.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       30
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1177.0,
+       71.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       31
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1177.0,
+       101.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       32
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       774.0,
+       622.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       33
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       568.0,
+       150.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       34
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       764.0,
+       623.0,
+       16.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       35
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       623.0,
+       600.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       36
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       972.0,
+       577.0,
+       3.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       37
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       972.0,
+       466.0,
+       3.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       38
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       972.0,
+       808.0,
+       3.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       39
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       972.0,
+       287.0,
+       3.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       40
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1412.0,
+       565.0,
+       4.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       41
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2370.0,
+       185.0,
+       3.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       42
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       741.0,
+       596.0,
+       19.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       43
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       757.0,
+       589.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       44
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       741.0,
+       30.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       45
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       2642.0,
+       95.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       46
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       742.0,
+       588.0,
+       19.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       47
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       986.0,
+       588.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       48
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       2381.0,
+       521.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       49
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       747.0,
+       597.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       51
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       1949.0,
+       95.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       52
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       1628.0,
+       588.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       53
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       2390.0,
+       620.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       54
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       329.0,
+       20.0,
+       12.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       55
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       302.0,
+       20.0,
+       12.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       56
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       550.0,
+       176.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       61
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       559.0,
+       440.0,
+       16.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       62
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       559.0,
+       414.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       63
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       559.0,
+       475.0,
+       16.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       64
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       559.0,
+       448.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       65
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       559.0,
+       547.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       66
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       595.0,
+       559.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       67
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2364.0,
+       560.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       73
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2364.0,
+       610.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       74
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2480.0,
+       633.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       75
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       982.0,
+       320.0,
+       16.0
+      ],
+      "original_quantity": 14,
+      "lines": [
+       76
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2380.0,
+       570.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       77
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2480.0,
+       570.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       78
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       747.0,
+       51.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       79
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       979.0,
+       18.0,
+       20.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       80
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       979.0,
+       599.0,
+       19.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       81
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       979.0,
+       486.0,
+       19.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       82
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       979.0,
+       466.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       83
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       979.0,
+       361.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       84
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       979.0,
+       309.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       85
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       1635.0,
+       205.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       86
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       737.0,
+       205.0,
+       19.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       87
+      ]
+     }
+    ],
+    "unmatched_calculated": [
+     {
+      "signature": [
+       "ldsp",
+       704.0,
+       560.0,
+       16.0
+      ],
+      "calculated_quantity": 8,
+      "rows": [
+       {
+        "module": "L2",
+        "product": "REAL-02 M1 — библиотечная конструкция",
+        "name": "ШН Бок лв",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L2",
+        "product": "REAL-02 M1 — библиотечная конструкция",
+        "name": "ШН Бок пр",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M3 — библиотечная конструкция",
+        "name": "ШН Бок лв",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M3 — библиотечная конструкция",
+        "name": "ШН Бок пр",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M6 — библиотечная конструкция",
+        "name": "ШН Бок лв",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M6 — библиотечная конструкция",
+        "name": "ШН Бок пр",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M7 — библиотечная конструкция",
+        "name": "ШН Бок лв",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M7 — библиотечная конструкция",
+        "name": "ШН Бок пр",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       800.0,
+       560.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "L2",
+        "product": "REAL-02 M1 — библиотечная конструкция",
+        "name": "ШН Дно накл",
+        "long_mm": 800.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       768.0,
+       80.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "L2",
+        "product": "REAL-02 M1 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 768.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L2",
+        "product": "REAL-02 M1 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 768.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "hdf",
+       782.0,
+       710.0,
+       3.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "L2",
+        "product": "REAL-02 M1 — библиотечная конструкция",
+        "name": "ШН Стенка",
+        "long_mm": 782.0,
+        "short_mm": 710.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       766.0,
+       520.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "L2",
+        "product": "REAL-02 M1 — библиотечная конструкция",
+        "name": "ШН Полка",
+        "long_mm": 766.0,
+        "short_mm": 520.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       800.0,
+       100.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "L2",
+        "product": "REAL-02 M1 — библиотечная конструкция",
+        "name": "ШН Цоколь",
+        "long_mm": 800.0,
+        "short_mm": 100.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       720.0,
+       350.0,
+       16.0
+      ],
+      "calculated_quantity": 4,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-02 M2 — библиотечная конструкция",
+        "name": "ШВ Бок лв",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M2 — библиотечная конструкция",
+        "name": "ШВ Бок пр",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M5 — библиотечная конструкция",
+        "name": "ШВ Бок лв",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M5 — библиотечная конструкция",
+        "name": "ШВ Бок пр",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "calculated_quantity": 4,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-02 M2 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 1068.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M2 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 1068.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M5 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 1068.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M5 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 1068.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-02 M2 — библиотечная конструкция",
+        "name": "ШВ Стенка",
+        "long_mm": 1082.0,
+        "short_mm": 702.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M5 — библиотечная конструкция",
+        "name": "ШВ Стенка",
+        "long_mm": 1082.0,
+        "short_mm": 702.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-02 M2 — библиотечная конструкция",
+        "name": "ШВ Полка",
+        "long_mm": 700.0,
+        "short_mm": 310.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M5 — библиотечная конструкция",
+        "name": "ШВ Полка",
+        "long_mm": 700.0,
+        "short_mm": 310.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       717.0,
+       363.0,
+       18.0
+      ],
+      "calculated_quantity": 6,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-02 M2 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M2 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M2 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M5 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M5 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M5 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       688.0,
+       330.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-02 M2 — библиотечная конструкция",
+        "name": "ШВ Перегородка",
+        "long_mm": 688.0,
+        "short_mm": 330.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-02 M5 — библиотечная конструкция",
+        "name": "ШВ Перегородка",
+        "long_mm": 688.0,
+        "short_mm": 330.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       700.0,
+       560.0,
+       16.0
+      ],
+      "calculated_quantity": 3,
+      "rows": [
+       {
+        "module": "L1",
+        "product": "REAL-02 M3 — библиотечная конструкция",
+        "name": "ШН Дно накл",
+        "long_mm": 700.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M6 — библиотечная конструкция",
+        "name": "ШН Дно накл",
+        "long_mm": 700.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M7 — библиотечная конструкция",
+        "name": "ШН Дно накл",
+        "long_mm": 700.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "calculated_quantity": 6,
+      "rows": [
+       {
+        "module": "L1",
+        "product": "REAL-02 M3 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 668.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M3 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 668.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M6 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 668.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M6 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 668.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M7 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 668.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M7 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 668.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "hdf",
+       710.0,
+       682.0,
+       3.0
+      ],
+      "calculated_quantity": 3,
+      "rows": [
+       {
+        "module": "L1",
+        "product": "REAL-02 M3 — библиотечная конструкция",
+        "name": "ШН Стенка",
+        "long_mm": 710.0,
+        "short_mm": 682.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M6 — библиотечная конструкция",
+        "name": "ШН Стенка",
+        "long_mm": 710.0,
+        "short_mm": 682.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M7 — библиотечная конструкция",
+        "name": "ШН Стенка",
+        "long_mm": 710.0,
+        "short_mm": 682.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       666.0,
+       520.0,
+       16.0
+      ],
+      "calculated_quantity": 3,
+      "rows": [
+       {
+        "module": "L1",
+        "product": "REAL-02 M3 — библиотечная конструкция",
+        "name": "ШН Полка",
+        "long_mm": 666.0,
+        "short_mm": 520.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M6 — библиотечная конструкция",
+        "name": "ШН Полка",
+        "long_mm": 666.0,
+        "short_mm": 520.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M7 — библиотечная конструкция",
+        "name": "ШН Полка",
+        "long_mm": 666.0,
+        "short_mm": 520.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП Lamarty 16мм\rLDSP/16-Lamarty",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       717.0,
+       347.0,
+       18.0
+      ],
+      "calculated_quantity": 6,
+      "rows": [
+       {
+        "module": "L1",
+        "product": "REAL-02 M3 — библиотечная конструкция",
+        "name": "ШН Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 347.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M3 — библиотечная конструкция",
+        "name": "ШН Дверь пр",
+        "long_mm": 717.0,
+        "short_mm": 347.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M6 — библиотечная конструкция",
+        "name": "ШН Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 347.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M6 — библиотечная конструкция",
+        "name": "ШН Дверь пр",
+        "long_mm": 717.0,
+        "short_mm": 347.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M7 — библиотечная конструкция",
+        "name": "ШН Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 347.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M7 — библиотечная конструкция",
+        "name": "ШН Дверь пр",
+        "long_mm": 717.0,
+        "short_mm": 347.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       700.0,
+       100.0,
+       16.0
+      ],
+      "calculated_quantity": 3,
+      "rows": [
+       {
+        "module": "L1",
+        "product": "REAL-02 M3 — библиотечная конструкция",
+        "name": "ШН Цоколь",
+        "long_mm": 700.0,
+        "short_mm": 100.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M6 — библиотечная конструкция",
+        "name": "ШН Цоколь",
+        "long_mm": 700.0,
+        "short_mm": 100.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       },
+       {
+        "module": "L1",
+        "product": "REAL-02 M7 — библиотечная конструкция",
+        "name": "ШН Цоколь",
+        "long_mm": 700.0,
+        "short_mm": 100.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШП Бок лв",
+        "long_mm": 2354.0,
+        "short_mm": 600.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШП Бок пр",
+        "long_mm": 2354.0,
+        "short_mm": 600.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       700.0,
+       600.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШП Дно накл",
+        "long_mm": 700.0,
+        "short_mm": 600.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       668.0,
+       600.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШП Стяжка",
+        "long_mm": 668.0,
+        "short_mm": 600.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "hdf",
+       2352.0,
+       682.0,
+       3.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШП Стенка",
+        "long_mm": 2352.0,
+        "short_mm": 682.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       668.0,
+       580.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШП Стяжка",
+        "long_mm": 668.0,
+        "short_mm": 580.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШП Стяжка",
+        "long_mm": 668.0,
+        "short_mm": 580.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       666.0,
+       560.0,
+       16.0
+      ],
+      "calculated_quantity": 5,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШП Полка",
+        "long_mm": 666.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШП Полка",
+        "long_mm": 666.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШП Полка",
+        "long_mm": 666.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШП Полка",
+        "long_mm": 666.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШП Полка",
+        "long_mm": 666.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       700.0,
+       30.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШН Цоколь",
+        "long_mm": 700.0,
+        "short_mm": 30.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       2367.0,
+       697.0,
+       18.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-02 M4 — библиотечная конструкция",
+        "name": "ШП Дверь лв",
+        "long_mm": 2367.0,
+        "short_mm": 697.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       }
+      ]
+     }
+    ],
+    "nearest_matches": [
+     {
+      "original_line": 74,
+      "original": [
+       "ldsp",
+       2364.0,
+       610.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 20.0,
+      "exact": false
+     },
+     {
+      "original_line": 27,
+      "original": [
+       "ldsp",
+       764.0,
+       568.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       800.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 44.0,
+      "exact": false
+     },
+     {
+      "original_line": 45,
+      "original": [
+       "facade",
+       741.0,
+       30.0,
+       19.0
+      ],
+      "calculated": [
+       "facade",
+       700.0,
+       30.0,
+       16.0
+      ],
+      "distance_mm": 44.0,
+      "exact": false
+     },
+     {
+      "original_line": 36,
+      "original": [
+       "ldsp",
+       623.0,
+       600.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 45.0,
+      "exact": false
+     },
+     {
+      "original_line": 30,
+      "original": [
+       "ldsp",
+       737.0,
+       546.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       704.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 47.0,
+      "exact": false
+     },
+     {
+      "original_line": 43,
+      "original": [
+       "facade",
+       741.0,
+       596.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 48.0,
+      "exact": false
+     },
+     {
+      "original_line": 73,
+      "original": [
+       "ldsp",
+       2364.0,
+       560.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 50.0,
+      "exact": false
+     },
+     {
+      "original_line": 51,
+      "original": [
+       "facade",
+       747.0,
+       597.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 53.0,
+      "exact": false
+     },
+     {
+      "original_line": 79,
+      "original": [
+       "facade",
+       747.0,
+       51.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       768.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 53.0,
+      "exact": false
+     },
+     {
+      "original_line": 77,
+      "original": [
+       "ldsp",
+       2380.0,
+       570.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 56.0,
+      "exact": false
+     },
+     {
+      "original_line": 47,
+      "original": [
+       "facade",
+       742.0,
+       588.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 57.0,
+      "exact": false
+     },
+     {
+      "original_line": 54,
+      "original": [
+       "facade",
+       2390.0,
+       620.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 59.0,
+      "exact": false
+     },
+     {
+      "original_line": 44,
+      "original": [
+       "facade",
+       757.0,
+       589.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 71.0,
+      "exact": false
+     },
+     {
+      "original_line": 28,
+      "original": [
+       "ldsp",
+       774.0,
+       659.0,
+       16.0
+      ],
+      "calculated": [
+       "hdf",
+       782.0,
+       710.0,
+       3.0
+      ],
+      "distance_mm": 72.0,
+      "exact": false
+     },
+     {
+      "original_line": 67,
+      "original": [
+       "ldsp",
+       595.0,
+       559.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       666.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 72.0,
+      "exact": false
+     },
+     {
+      "original_line": 22,
+      "original": [
+       "ldsp",
+       780.0,
+       600.0,
+       3.0
+      ],
+      "calculated": [
+       "ldsp",
+       800.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 73.0,
+      "exact": false
+     },
+     {
+      "original_line": 35,
+      "original": [
+       "ldsp",
+       764.0,
+       623.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 87.0,
+      "exact": false
+     },
+     {
+      "original_line": 33,
+      "original": [
+       "ldsp",
+       774.0,
+       622.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       800.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 88.0,
+      "exact": false
+     },
+     {
+      "original_line": 7,
+      "original": [
+       "stone",
+       598.0,
+       69.0,
+       5.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 92.0,
+      "exact": false
+     },
+     {
+      "original_line": 84,
+      "original": [
+       "facade",
+       979.0,
+       361.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 103.0,
+      "exact": false
+     },
+     {
+      "original_line": 25,
+      "original": [
+       "ldsp",
+       569.0,
+       568.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       666.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 105.0,
+      "exact": false
+     },
+     {
+      "original_line": 19,
+      "original": [
+       "ldsp",
+       799.0,
+       300.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 109.0,
+      "exact": false
+     },
+     {
+      "original_line": 49,
+      "original": [
+       "facade",
+       2381.0,
+       521.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 109.0,
+      "exact": false
+     },
+     {
+      "original_line": 59,
+      "original": [
+       "ldsp",
+       799.0,
+       300.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 109.0,
+      "exact": false
+     },
+     {
+      "original_line": 76,
+      "original": [
+       "ldsp",
+       982.0,
+       320.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 116.0,
+      "exact": false
+     },
+     {
+      "original_line": 24,
+      "original": [
+       "ldsp",
+       592.0,
+       475.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       666.0,
+       520.0,
+       16.0
+      ],
+      "distance_mm": 119.0,
+      "exact": false
+     },
+     {
+      "original_line": 66,
+      "original": [
+       "ldsp",
+       559.0,
+       547.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       666.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 120.0,
+      "exact": false
+     },
+     {
+      "original_line": 26,
+      "original": [
+       "ldsp",
+       561.0,
+       63.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 124.0,
+      "exact": false
+     },
+     {
+      "original_line": 85,
+      "original": [
+       "facade",
+       979.0,
+       309.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 133.0,
+      "exact": false
+     },
+     {
+      "original_line": 17,
+      "original": [
+       "ldsp",
+       568.0,
+       300.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 142.0,
+      "exact": false
+     },
+     {
+      "original_line": 57,
+      "original": [
+       "ldsp",
+       568.0,
+       300.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 142.0,
+      "exact": false
+     },
+     {
+      "original_line": 87,
+      "original": [
+       "facade",
+       737.0,
+       205.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 145.0,
+      "exact": false
+     },
+     {
+      "original_line": 64,
+      "original": [
+       "ldsp",
+       559.0,
+       475.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       666.0,
+       520.0,
+       16.0
+      ],
+      "distance_mm": 152.0,
+      "exact": false
+     },
+     {
+      "original_line": 13,
+      "original": [
+       "ldsp",
+       535.0,
+       100.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 153.0,
+      "exact": false
+     },
+     {
+      "original_line": 23,
+      "original": [
+       "ldsp",
+       592.0,
+       440.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       666.0,
+       520.0,
+       16.0
+      ],
+      "distance_mm": 154.0,
+      "exact": false
+     },
+     {
+      "original_line": 16,
+      "original": [
+       "ldsp",
+       519.0,
+       87.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 156.0,
+      "exact": false
+     },
+     {
+      "original_line": 78,
+      "original": [
+       "ldsp",
+       2480.0,
+       570.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 156.0,
+      "exact": false
+     },
+     {
+      "original_line": 75,
+      "original": [
+       "ldsp",
+       2480.0,
+       633.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 159.0,
+      "exact": false
+     },
+     {
+      "original_line": 14,
+      "original": [
+       "ldsp",
+       519.0,
+       503.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       666.0,
+       520.0,
+       16.0
+      ],
+      "distance_mm": 164.0,
+      "exact": false
+     },
+     {
+      "original_line": 34,
+      "original": [
+       "ldsp",
+       568.0,
+       150.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 170.0,
+      "exact": false
+     },
+     {
+      "original_line": 40,
+      "original": [
+       "ldsp",
+       972.0,
+       287.0,
+       3.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 172.0,
+      "exact": false
+     },
+     {
+      "original_line": 65,
+      "original": [
+       "ldsp",
+       559.0,
+       448.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       666.0,
+       520.0,
+       16.0
+      ],
+      "distance_mm": 179.0,
+      "exact": false
+     },
+     {
+      "original_line": 62,
+      "original": [
+       "ldsp",
+       559.0,
+       440.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       666.0,
+       520.0,
+       16.0
+      ],
+      "distance_mm": 187.0,
+      "exact": false
+     },
+     {
+      "original_line": 37,
+      "original": [
+       "ldsp",
+       972.0,
+       577.0,
+       3.0
+      ],
+      "calculated": [
+       "ldsp",
+       800.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 202.0,
+      "exact": false
+     },
+     {
+      "original_line": 83,
+      "original": [
+       "facade",
+       979.0,
+       466.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 208.0,
+      "exact": false
+     },
+     {
+      "original_line": 63,
+      "original": [
+       "ldsp",
+       559.0,
+       414.0,
+       16.0
+      ],
+      "calculated": [
+       "facade",
+       717.0,
+       363.0,
+       18.0
+      ],
+      "distance_mm": 211.0,
+      "exact": false
+     },
+     {
+      "original_line": 61,
+      "original": [
+       "ldsp",
+       550.0,
+       176.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 214.0,
+      "exact": false
+     },
+     {
+      "original_line": 39,
+      "original": [
+       "ldsp",
+       972.0,
+       808.0,
+       3.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 216.0,
+      "exact": false
+     },
+     {
+      "original_line": 48,
+      "original": [
+       "facade",
+       986.0,
+       588.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       800.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 217.0,
+      "exact": false
+     },
+     {
+      "original_line": 29,
+      "original": [
+       "ldsp",
+       1209.0,
+       622.0,
+       16.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 220.0,
+      "exact": false
+     },
+     {
+      "original_line": 81,
+      "original": [
+       "facade",
+       979.0,
+       599.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       800.0,
+       560.0,
+       16.0
+      ],
+      "distance_mm": 221.0,
+      "exact": false
+     },
+     {
+      "original_line": 3,
+      "original": [
+       "stone",
+       1200.0,
+       598.0,
+       5.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 224.0,
+      "exact": false
+     },
+     {
+      "original_line": 38,
+      "original": [
+       "ldsp",
+       972.0,
+       466.0,
+       3.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 225.0,
+      "exact": false
+     },
+     {
+      "original_line": 82,
+      "original": [
+       "facade",
+       979.0,
+       486.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 228.0,
+      "exact": false
+     },
+     {
+      "original_line": 21,
+      "original": [
+       "ldsp",
+       529.0,
+       176.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       668.0,
+       80.0,
+       16.0
+      ],
+      "distance_mm": 235.0,
+      "exact": false
+     },
+     {
+      "original_line": 12,
+      "original": [
+       "ldsp",
+       535.0,
+       230.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 245.0,
+      "exact": false
+     },
+     {
+      "original_line": 18,
+      "original": [
+       "ldsp",
+       457.0,
+       300.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 253.0,
+      "exact": false
+     },
+     {
+      "original_line": 58,
+      "original": [
+       "ldsp",
+       457.0,
+       300.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 253.0,
+      "exact": false
+     },
+     {
+      "original_line": 80,
+      "original": [
+       "facade",
+       979.0,
+       18.0,
+       20.0
+      ],
+      "calculated": [
+       "facade",
+       800.0,
+       100.0,
+       16.0
+      ],
+      "distance_mm": 265.0,
+      "exact": false
+     },
+     {
+      "original_line": 15,
+      "original": [
+       "ldsp",
+       519.0,
+       217.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 274.0,
+      "exact": false
+     },
+     {
+      "original_line": 32,
+      "original": [
+       "ldsp",
+       1177.0,
+       101.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 358.0,
+      "exact": false
+     },
+     {
+      "original_line": 55,
+      "original": [
+       "ldsp",
+       329.0,
+       20.0,
+       12.0
+      ],
+      "calculated": [
+       "facade",
+       700.0,
+       30.0,
+       16.0
+      ],
+      "distance_mm": 385.0,
+      "exact": false
+     },
+     {
+      "original_line": 31,
+      "original": [
+       "ldsp",
+       1177.0,
+       71.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 388.0,
+      "exact": false
+     },
+     {
+      "original_line": 56,
+      "original": [
+       "ldsp",
+       302.0,
+       20.0,
+       12.0
+      ],
+      "calculated": [
+       "facade",
+       700.0,
+       30.0,
+       16.0
+      ],
+      "distance_mm": 412.0,
+      "exact": false
+     },
+     {
+      "original_line": 20,
+      "original": [
+       "ldsp",
+       300.0,
+       278.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 432.0,
+      "exact": false
+     },
+     {
+      "original_line": 60,
+      "original": [
+       "ldsp",
+       300.0,
+       278.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 432.0,
+      "exact": false
+     },
+     {
+      "original_line": 42,
+      "original": [
+       "ldsp",
+       2370.0,
+       185.0,
+       3.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 444.0,
+      "exact": false
+     },
+     {
+      "original_line": 41,
+      "original": [
+       "ldsp",
+       1412.0,
+       565.0,
+       4.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 468.0,
+      "exact": false
+     },
+     {
+      "original_line": 5,
+      "original": [
+       "stone",
+       1819.0,
+       600.0,
+       20.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 539.0,
+      "exact": false
+     },
+     {
+      "original_line": 6,
+      "original": [
+       "stone",
+       1809.0,
+       650.0,
+       20.0
+      ],
+      "calculated": [
+       "hdf",
+       2352.0,
+       682.0,
+       3.0
+      ],
+      "distance_mm": 592.0,
+      "exact": false
+     },
+     {
+      "original_line": 53,
+      "original": [
+       "facade",
+       1628.0,
+       588.0,
+       19.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 676.0,
+      "exact": false
+     },
+     {
+      "original_line": 86,
+      "original": [
+       "facade",
+       1635.0,
+       205.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 715.0,
+      "exact": false
+     },
+     {
+      "original_line": 46,
+      "original": [
+       "facade",
+       2642.0,
+       95.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 796.0,
+      "exact": false
+     },
+     {
+      "original_line": 52,
+      "original": [
+       "facade",
+       1949.0,
+       95.0,
+       19.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 913.0,
+      "exact": false
+     }
+    ]
+   },
+   "financial": {
+    "original_total": 353168.0,
+    "calculated_total": 65920.74,
+    "total_delta": -287247.26,
+    "decomposition": {
+     "quantity_effect_matched": -432.29,
+     "price_effect_matched": -239.97,
+     "materials_unmatched": -124872.0,
+     "hardware_unmatched": -147311.0,
+     "composition_equipment_other": -14392.0,
+     "residual_not_allocated": 0.0
+    },
+    "original_categories": {
+     "materials": 177372.0,
+     "hardware": 161404.0,
+     "equipment": 1701.0,
+     "other": 12691.0
+    },
+    "calculated_categories": {
+     "materials": 51827.74,
+     "hardware": 14093.0
+    },
+    "matched_items": [
+     {
+      "name": "extravert 0,4*19",
+      "original_quantity": 150.0,
+      "calculated_quantity": 125.98399999999975,
+      "original_unit_price": 18.0,
+      "calculated_unit_price": 18.0002,
+      "quantity_effect": -432.29,
+      "price_effect": 0.03,
+      "amount_delta": -432.26
+     },
+     {
+      "name": "хдф",
+      "original_quantity": 2.0,
+      "calculated_quantity": 2.0,
+      "original_unit_price": 1500.0,
+      "calculated_unit_price": 1380.0,
+      "quantity_effect": 0.0,
+      "price_effect": -240.0,
+      "amount_delta": -240.0
+     }
+    ],
+    "matched_original_amount": 5700.0,
+    "matched_calculated_amount": 5027.74
+   },
+   "independent": {
+    "manager_purchase": 353168.0,
+    "manager_cash": 1172191.0,
+    "panel_rows": 82
+   },
+   "library": {
+    "purchase_known": 65920.73999999999,
+    "diagnostic_cash": 223415.74,
+    "client_price_available": false
+   },
+   "library_substitutions": [
+    {
+     "module_id": "M1",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "L2",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M2",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "U3",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M3",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "L1",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M4",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "T1",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M5",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "U3",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M6",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "L1",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M7",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "L1",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    }
+   ]
+  },
+  {
+   "project_id": "REAL-03",
+   "independent_order_id": "ORDER_04",
+   "details": {
+    "original_panel_rows": 25,
+    "calculated_panel_rows": 61,
+    "original_piece_quantity": 48,
+    "calculated_piece_quantity": 61,
+    "matched_signature_groups": 0,
+    "matched_original_pieces": 0,
+    "matched_calculated_pieces": 0,
+    "unmatched_original_groups": 25,
+    "unmatched_calculated_groups": 24,
+    "nearest_within_5mm": 0,
+    "nearest_within_20mm": 0,
+    "original_panel_area_m2": 11.023,
+    "calculated_panel_area_m2": 19.857,
+    "matches": [],
+    "unmatched_original": [
+     {
+      "signature": [
+       "ldsp",
+       2000.0,
+       620.0,
+       10.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       3
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       50.0,
+       50.0,
+       10.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       4
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       780.0,
+       580.0,
+       20.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       19
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       2650.0,
+       500.0,
+       18.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       21
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       671.0,
+       251.0,
+       18.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       23
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       923.0,
+       100.0,
+       18.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       24
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       249.0,
+       245.0,
+       16.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       25
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2518.0,
+       249.0,
+       16.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       26
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       213.0,
+       202.0,
+       16.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       27
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       226.0,
+       213.0,
+       16.0
+      ],
+      "original_quantity": 3,
+      "lines": [
+       28
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       229.0,
+       213.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       29
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       340.0,
+       213.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       30
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       341.0,
+       213.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       31
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2518.0,
+       213.0,
+       4.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       32
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       1432.0,
+       213.0,
+       18.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       33
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       367.0,
+       142.0,
+       37.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       35
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       6.0,
+       4.0,
+       22.0
+      ],
+      "original_quantity": 14,
+      "lines": [
+       41
+      ]
+     },
+     {
+      "signature": [
+       "unknown",
+       330.0,
+       330.0,
+       3.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       44
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       682.0,
+       447.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       50
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       682.0,
+       417.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       51
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       874.0,
+       691.0,
+       3.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       52
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       682.0,
+       460.0,
+       16.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       53
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       884.0,
+       480.0,
+       16.0
+      ],
+      "original_quantity": 2,
+      "lines": [
+       55
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       926.0,
+       354.0,
+       18.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       56
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       926.0,
+       353.0,
+       18.0
+      ],
+      "original_quantity": 1,
+      "lines": [
+       57
+      ]
+     }
+    ],
+    "unmatched_calculated": [
+     {
+      "signature": [
+       "ldsp",
+       720.0,
+       350.0,
+       16.0
+      ],
+      "calculated_quantity": 4,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-03 M1 — библиотечная конструкция",
+        "name": "ШВ Бок лв",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M1 — библиотечная конструкция",
+        "name": "ШВ Бок пр",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M2 — библиотечная конструкция",
+        "name": "ШВ Бок лв",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M2 — библиотечная конструкция",
+        "name": "ШВ Бок пр",
+        "long_mm": 720.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "calculated_quantity": 4,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-03 M1 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 1068.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M1 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 1068.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M2 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 1068.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M2 — библиотечная конструкция",
+        "name": "ШВ Стяжка",
+        "long_mm": 1068.0,
+        "short_mm": 350.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-03 M1 — библиотечная конструкция",
+        "name": "ШВ Стенка",
+        "long_mm": 1082.0,
+        "short_mm": 702.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M2 — библиотечная конструкция",
+        "name": "ШВ Стенка",
+        "long_mm": 1082.0,
+        "short_mm": 702.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-03 M1 — библиотечная конструкция",
+        "name": "ШВ Полка",
+        "long_mm": 700.0,
+        "short_mm": 310.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M2 — библиотечная конструкция",
+        "name": "ШВ Полка",
+        "long_mm": 700.0,
+        "short_mm": 310.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       717.0,
+       363.0,
+       18.0
+      ],
+      "calculated_quantity": 6,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-03 M1 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M1 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M1 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M2 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M2 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M2 — библиотечная конструкция",
+        "name": "ШВ Дверь лв",
+        "long_mm": 717.0,
+        "short_mm": 363.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       688.0,
+       330.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "U3",
+        "product": "REAL-03 M1 — библиотечная конструкция",
+        "name": "ШВ Перегородка",
+        "long_mm": 688.0,
+        "short_mm": 330.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "U3",
+        "product": "REAL-03 M2 — библиотечная конструкция",
+        "name": "ШВ Перегородка",
+        "long_mm": 688.0,
+        "short_mm": 330.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       704.0,
+       560.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "ШН Бок лв",
+        "long_mm": 704.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       704.0,
+       550.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "ШН Бок пр",
+        "long_mm": 704.0,
+        "short_mm": 550.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       600.0,
+       560.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "ШН Дно накл",
+        "long_mm": 600.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       568.0,
+       80.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 568.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "ШН Планка",
+        "long_mm": 568.0,
+        "short_mm": 80.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "hdf",
+       710.0,
+       582.0,
+       3.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "ШН Стенка",
+        "long_mm": 710.0,
+        "short_mm": 582.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       490.0,
+       120.0,
+       16.0
+      ],
+      "calculated_quantity": 8,
+      "rows": [
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — боковина",
+        "long_mm": 490.0,
+        "short_mm": 120.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — боковина",
+        "long_mm": 490.0,
+        "short_mm": 120.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — боковина",
+        "long_mm": 490.0,
+        "short_mm": 120.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — боковина",
+        "long_mm": 490.0,
+        "short_mm": 120.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — боковина",
+        "long_mm": 490.0,
+        "short_mm": 120.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — боковина",
+        "long_mm": 490.0,
+        "short_mm": 120.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — боковина",
+        "long_mm": 490.0,
+        "short_mm": 120.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — боковина",
+        "long_mm": 490.0,
+        "short_mm": 120.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       526.0,
+       474.0,
+       16.0
+      ],
+      "calculated_quantity": 4,
+      "rows": [
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — дно",
+        "long_mm": 526.0,
+        "short_mm": 474.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — дно",
+        "long_mm": 526.0,
+        "short_mm": 474.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — дно",
+        "long_mm": 526.0,
+        "short_mm": 474.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — дно",
+        "long_mm": 526.0,
+        "short_mm": 474.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       526.0,
+       120.0,
+       16.0
+      ],
+      "calculated_quantity": 4,
+      "rows": [
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — back",
+        "long_mm": 526.0,
+        "short_mm": 120.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — back",
+        "long_mm": 526.0,
+        "short_mm": 120.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — back",
+        "long_mm": 526.0,
+        "short_mm": 120.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "Короб ящика Н120 — back",
+        "long_mm": 526.0,
+        "short_mm": 120.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       597.0,
+       177.0,
+       16.0
+      ],
+      "calculated_quantity": 4,
+      "rows": [
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "ШН Фасад ящика",
+        "long_mm": 597.0,
+        "short_mm": 177.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "ШН Фасад ящика",
+        "long_mm": 597.0,
+        "short_mm": 177.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "ШН Фасад ящика",
+        "long_mm": 597.0,
+        "short_mm": 177.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       },
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "ШН Фасад ящика",
+        "long_mm": 597.0,
+        "short_mm": 177.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       600.0,
+       100.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "L3",
+        "product": "REAL-03 M3 — библиотечная конструкция",
+        "name": "ШН Цоколь",
+        "long_mm": 600.0,
+        "short_mm": 100.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШП Бок лв",
+        "long_mm": 2354.0,
+        "short_mm": 600.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШП Бок пр",
+        "long_mm": 2354.0,
+        "short_mm": 600.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       700.0,
+       600.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШП Дно накл",
+        "long_mm": 700.0,
+        "short_mm": 600.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       668.0,
+       600.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШП Стяжка",
+        "long_mm": 668.0,
+        "short_mm": 600.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "hdf",
+       2352.0,
+       682.0,
+       3.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШП Стенка",
+        "long_mm": 2352.0,
+        "short_mm": 682.0,
+        "thickness_mm": 3.0,
+        "quantity": 1,
+        "material": "ЛДВП 03мм\rLDVP/03",
+        "family": "hdf"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       668.0,
+       580.0,
+       16.0
+      ],
+      "calculated_quantity": 2,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШП Стяжка",
+        "long_mm": 668.0,
+        "short_mm": 580.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШП Стяжка",
+        "long_mm": 668.0,
+        "short_mm": 580.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "ldsp",
+       666.0,
+       560.0,
+       16.0
+      ],
+      "calculated_quantity": 5,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШП Полка",
+        "long_mm": 666.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШП Полка",
+        "long_mm": 666.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШП Полка",
+        "long_mm": 666.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШП Полка",
+        "long_mm": 666.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       },
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШП Полка",
+        "long_mm": 666.0,
+        "short_mm": 560.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "ЛДСП 16мм\rLDSP/16",
+        "family": "ldsp"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       700.0,
+       30.0,
+       16.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШН Цоколь",
+        "long_mm": 700.0,
+        "short_mm": 30.0,
+        "thickness_mm": 16.0,
+        "quantity": 1,
+        "material": "Фасад 16мм\rF/16",
+        "family": "facade"
+       }
+      ]
+     },
+     {
+      "signature": [
+       "facade",
+       2367.0,
+       697.0,
+       18.0
+      ],
+      "calculated_quantity": 1,
+      "rows": [
+       {
+        "module": "T1",
+        "product": "REAL-03 M4 — библиотечная конструкция",
+        "name": "ШП Дверь лв",
+        "long_mm": 2367.0,
+        "short_mm": 697.0,
+        "thickness_mm": 18.0,
+        "quantity": 1,
+        "material": "Фасад 18мм\rF/18",
+        "family": "facade"
+       }
+      ]
+     }
+    ],
+    "nearest_matches": [
+     {
+      "original_line": 19,
+      "original": [
+       "facade",
+       780.0,
+       580.0,
+       20.0
+      ],
+      "calculated": [
+       "hdf",
+       710.0,
+       582.0,
+       3.0
+      ],
+      "distance_mm": 89.0,
+      "exact": false
+     },
+     {
+      "original_line": 23,
+      "original": [
+       "facade",
+       671.0,
+       251.0,
+       18.0
+      ],
+      "calculated": [
+       "ldsp",
+       700.0,
+       310.0,
+       16.0
+      ],
+      "distance_mm": 90.0,
+      "exact": false
+     },
+     {
+      "original_line": 51,
+      "original": [
+       "ldsp",
+       682.0,
+       417.0,
+       16.0
+      ],
+      "calculated": [
+       "facade",
+       717.0,
+       363.0,
+       18.0
+      ],
+      "distance_mm": 91.0,
+      "exact": false
+     },
+     {
+      "original_line": 53,
+      "original": [
+       "ldsp",
+       682.0,
+       460.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       704.0,
+       550.0,
+       16.0
+      ],
+      "distance_mm": 112.0,
+      "exact": false
+     },
+     {
+      "original_line": 50,
+      "original": [
+       "ldsp",
+       682.0,
+       447.0,
+       16.0
+      ],
+      "calculated": [
+       "facade",
+       717.0,
+       363.0,
+       18.0
+      ],
+      "distance_mm": 121.0,
+      "exact": false
+     },
+     {
+      "original_line": 57,
+      "original": [
+       "facade",
+       926.0,
+       353.0,
+       18.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 147.0,
+      "exact": false
+     },
+     {
+      "original_line": 56,
+      "original": [
+       "facade",
+       926.0,
+       354.0,
+       18.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 148.0,
+      "exact": false
+     },
+     {
+      "original_line": 35,
+      "original": [
+       "facade",
+       367.0,
+       142.0,
+       37.0
+      ],
+      "calculated": [
+       "ldsp",
+       490.0,
+       120.0,
+       16.0
+      ],
+      "distance_mm": 166.0,
+      "exact": false
+     },
+     {
+      "original_line": 52,
+      "original": [
+       "ldsp",
+       874.0,
+       691.0,
+       3.0
+      ],
+      "calculated": [
+       "hdf",
+       1082.0,
+       702.0,
+       3.0
+      ],
+      "distance_mm": 219.0,
+      "exact": false
+     },
+     {
+      "original_line": 31,
+      "original": [
+       "ldsp",
+       341.0,
+       213.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       490.0,
+       120.0,
+       16.0
+      ],
+      "distance_mm": 242.0,
+      "exact": false
+     },
+     {
+      "original_line": 30,
+      "original": [
+       "ldsp",
+       340.0,
+       213.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       490.0,
+       120.0,
+       16.0
+      ],
+      "distance_mm": 243.0,
+      "exact": false
+     },
+     {
+      "original_line": 55,
+      "original": [
+       "ldsp",
+       884.0,
+       480.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       704.0,
+       550.0,
+       16.0
+      ],
+      "distance_mm": 250.0,
+      "exact": false
+     },
+     {
+      "original_line": 24,
+      "original": [
+       "facade",
+       923.0,
+       100.0,
+       18.0
+      ],
+      "calculated": [
+       "facade",
+       700.0,
+       30.0,
+       16.0
+      ],
+      "distance_mm": 295.0,
+      "exact": false
+     },
+     {
+      "original_line": 44,
+      "original": [
+       "unknown",
+       330.0,
+       330.0,
+       3.0
+      ],
+      "calculated": [
+       "ldsp",
+       526.0,
+       474.0,
+       16.0
+      ],
+      "distance_mm": 353.0,
+      "exact": false
+     },
+     {
+      "original_line": 29,
+      "original": [
+       "ldsp",
+       229.0,
+       213.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       490.0,
+       120.0,
+       16.0
+      ],
+      "distance_mm": 354.0,
+      "exact": false
+     },
+     {
+      "original_line": 28,
+      "original": [
+       "ldsp",
+       226.0,
+       213.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       490.0,
+       120.0,
+       16.0
+      ],
+      "distance_mm": 357.0,
+      "exact": false
+     },
+     {
+      "original_line": 27,
+      "original": [
+       "ldsp",
+       213.0,
+       202.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       490.0,
+       120.0,
+       16.0
+      ],
+      "distance_mm": 359.0,
+      "exact": false
+     },
+     {
+      "original_line": 25,
+      "original": [
+       "ldsp",
+       249.0,
+       245.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       490.0,
+       120.0,
+       16.0
+      ],
+      "distance_mm": 366.0,
+      "exact": false
+     },
+     {
+      "original_line": 3,
+      "original": [
+       "ldsp",
+       2000.0,
+       620.0,
+       10.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 380.0,
+      "exact": false
+     },
+     {
+      "original_line": 21,
+      "original": [
+       "facade",
+       2650.0,
+       500.0,
+       18.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 398.0,
+      "exact": false
+     },
+     {
+      "original_line": 33,
+      "original": [
+       "facade",
+       1432.0,
+       213.0,
+       18.0
+      ],
+      "calculated": [
+       "ldsp",
+       1068.0,
+       350.0,
+       16.0
+      ],
+      "distance_mm": 503.0,
+      "exact": false
+     },
+     {
+      "original_line": 26,
+      "original": [
+       "ldsp",
+       2518.0,
+       249.0,
+       16.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 515.0,
+      "exact": false
+     },
+     {
+      "original_line": 4,
+      "original": [
+       "ldsp",
+       50.0,
+       50.0,
+       10.0
+      ],
+      "calculated": [
+       "ldsp",
+       490.0,
+       120.0,
+       16.0
+      ],
+      "distance_mm": 516.0,
+      "exact": false
+     },
+     {
+      "original_line": 32,
+      "original": [
+       "ldsp",
+       2518.0,
+       213.0,
+       4.0
+      ],
+      "calculated": [
+       "ldsp",
+       2354.0,
+       600.0,
+       16.0
+      ],
+      "distance_mm": 563.0,
+      "exact": false
+     },
+     {
+      "original_line": 41,
+      "original": [
+       "facade",
+       6.0,
+       4.0,
+       22.0
+      ],
+      "calculated": [
+       "ldsp",
+       490.0,
+       120.0,
+       16.0
+      ],
+      "distance_mm": 606.0,
+      "exact": false
+     }
+    ]
+   },
+   "financial": {
+    "original_total": 40780.0,
+    "calculated_total": 63143.7,
+    "total_delta": 22363.7,
+    "decomposition": {
+     "quantity_effect_matched": 0.0,
+     "price_effect_matched": 0.0,
+     "materials_unmatched": -2113.3,
+     "hardware_unmatched": 24477.0,
+     "composition_equipment_other": 0,
+     "residual_not_allocated": 0.0
+    },
+    "original_categories": {
+     "materials": 39900.0,
+     "hardware": 880.0
+    },
+    "calculated_categories": {
+     "materials": 37786.7,
+     "hardware": 25357.0
+    },
+    "matched_items": [],
+    "matched_original_amount": 0,
+    "matched_calculated_amount": 0
+   },
+   "independent": {
+    "manager_purchase": 40780.0,
+    "manager_cash": 149942.0,
+    "panel_rows": 36
+   },
+   "library": {
+    "purchase_known": 63143.7,
+    "diagnostic_cash": 214598.7,
+    "client_price_available": false
+   },
+   "library_substitutions": [
+    {
+     "module_id": "M1",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "U3",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M2",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "U3",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M3",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "L3",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    },
+    {
+     "module_id": "M4",
+     "original": "PRO100-original (точный ID в деталировке не сохранён)",
+     "selected_library": "T1",
+     "substitution_recorded": false,
+     "approved_in_input": null
+    }
+   ]
+  }
+ ]
+}

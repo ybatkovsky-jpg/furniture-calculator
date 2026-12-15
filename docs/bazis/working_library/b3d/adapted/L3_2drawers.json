@@ -1,0 +1,28 @@
+{
+ "source": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\L3_v6.b3d",
+ "output": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\docs\\bazis\\working_library\\b3d\\adapted\\L3_2drawers.b3d",
+ "result": {
+  "status": "success",
+  "frontsBefore": 4,
+  "remainingFronts": 2,
+  "remainingBoxes": 8,
+  "removedPanels": 10,
+  "remainingPanels": 17,
+  "deletedObjects": 2,
+  "movedHandles": 2,
+  "resized": [
+   {
+    "oldMinY": 641.5,
+    "oldMaxY": 818.5,
+    "newMinY": 461.49999999999994,
+    "newMaxY": 818.5
+   },
+   {
+    "oldMinY": 101.50000000000007,
+    "oldMaxY": 278.5000000000001,
+    "newMinY": 101.50000000000007,
+    "newMaxY": 458.5000000000001
+   }
+  ]
+ }
+}

@@ -130,6 +130,8 @@ def compare_profile_lengths(
             name = str(line.get("name") or "").casefold()
             if "профиль" not in name and "gola" not in name:
                 continue
+            if "стеклодержатель" in name or "108" in name:
+                continue
             if str(line.get("unit") or "").lower() in {"м", "m", "м.п."}:
                 b3d_m += float(line.get("quantity") or 0)
     return {

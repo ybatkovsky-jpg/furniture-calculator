@@ -1,0 +1,229 @@
+"""Proposal-only kitchen filling planner for pre-sale estimates.
+
+Visible fronts are immutable inputs, not an inferred construction. Hidden
+contents and hardware requirements are proposals, never production approvals.
+No CAD, database, network, pricing or financial policy dependency.
+"""
+from __future__ import annotations
+
+from collections import Counter
+from copy import deepcopy
+from math import isfinite
+from typing import Any
+
+RULE_VERSION = "kitchen-filling-v0.1"
+FRONT_KINDS = {"hinged", "lift", "drawer", "open", "appliance", "unknown"}
+MODULE_KINDS = {
+    "lower_base", "drawer_base", "upper_base", "penal", "lower_sink",
+    "lower_oven", "tall_fridge", "open", "corner", "unknown",
+}
+TECHNICAL = {"lower_oven", "tall_fridge"}
+DRAWER_PURPOSES = {
+    "shallow": ("cutlery", "utensils", "small_accessories"),
+    "deep": ("pots", "dry_goods", "large_utensils"),
+    "unknown": ("general_storage",),
+}
+CABINET_PURPOSES = {
+    "upper_base": ("dishes", "cups", "dry_goods"),
+    "lower_base": ("pots", "large_utensils", "dry_goods"),
+    "drawer_base": ("general_storage",),
+    "penal": ("dry_goods", "large_utensils", "seasonal_storage"),
+    "corner": ("large_utensils", "pots", "dry_goods"),
+    "open": ("display_storage",),
+}
+
+
+def _positive(value: Any) -> float | None:
+    if isinstance(value, bool):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return number if isfinite(number) and number > 0 else None
+
+
+def _identifier(value: Any, label: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{label} must be a non-empty string")
+    return value.strip()
+
+
+def _hinges(front: dict, policy: dict | None) -> dict:
+    """Two hinges only within an explicitly supplied manufacturer envelope."""
+    requirement = {
+        "kind": "hinge", "soft_close_required": True, "quantity": None,
+        "unit": "piece", "status": "needs_selection",
+    }
+    if policy:
+        limits = [_positive(policy.get(key)) for key in
+                  ("max_height_mm", "max_width_mm", "max_mass_kg")]
+        actual = [_positive(front.get(key)) for key in
+                  ("height_mm", "width_mm", "mass_kg")]
+        if (
+            policy.get("source") and policy.get("system_id")
+            and policy.get("soft_close") is True
+            and all(value is not None for value in limits + actual)
+            and all(a <= b for a, b in zip(actual, limits))
+        ):
+            requirement.update(
+                quantity=2, system_id=policy["system_id"],
+                source=policy["source"], status="proposed",
+            )
+    return requirement
+
+
+def _hardware(front: dict, policy: dict | None) -> list[dict]:
+    kind = front["kind"]
+    if kind == "hinged":
+        return [_hinges(front, policy)]
+    if kind == "lift":
+        gaslift = front.get("lift_system") == "gaslift"
+        return [{
+            "kind": "lift_system", "quantity": None, "unit": "set",
+            "system_hint": "gaslift" if gaslift else None,
+            "soft_close_required": not gaslift,
+            "separate_hinges_soft_close_required": not gaslift,
+            "status": "needs_selection",
+            "note": "Check mechanism/hinge compatibility and load; no assumed kit count.",
+        }]
+    if kind == "drawer":
+        return [{
+            "kind": "drawer_system", "quantity": 1, "unit": "set",
+            "soft_close_required": True, "status": "needs_selection",
+            "note": "Select compatible complete system; no component double-counting.",
+        }]
+    return []
+
+
+def propose_kitchen_filling(
+    modules: list[dict],
+    *,
+    hinge_policy: dict | None = None,
+    shelf_defaults: dict[str, int] | None = None,
+) -> dict:
+    """Create a deterministic proposal; one call represents ONE kitchen.
+
+    Input: explicit module IDs/kinds, dimensions (nullable), ordered visible
+    fronts with IDs/kinds. Drawer storage_class (shallow/deep/unknown) is a
+    user or rule-derived parameter, not inferred from a decorative front.
+    Optional purpose is a user override. Optional zone is a layout hint.
+    Shelf defaults must be provided by the caller from company rules.
+    Missing/unknown information stays unresolved. No price or release flag
+    can be authorized by this function.
+    """
+    if not isinstance(modules, list) or not modules:
+        raise ValueError("modules must be a non-empty list")
+    shelf_defaults = shelf_defaults or {}
+    for kind, count in shelf_defaults.items():
+        if kind not in MODULE_KINDS or type(count) is not int or count < 0:
+            raise ValueError("invalid shelf default")
+    rows = deepcopy(modules)
+    module_ids: set[str] = set()
+    front_ids: set[str] = set()
+    blockers: list[dict] = []
+    used: Counter[str] = Counter()
+    drawers: list[tuple[dict, dict]] = []
+    cabinet_candidates: list[dict] = []
+
+    for row in rows:
+        mid = _identifier(row.get("id"), "module id")
+        if mid in module_ids:
+            raise ValueError(f"duplicate module: {mid}")
+        module_ids.add(mid)
+        kind = row.get("kind")
+        if kind not in MODULE_KINDS:
+            raise ValueError(f"unsupported module kind: {kind}")
+        if kind == "unknown":
+            blockers.append({"module": mid, "field": "kind"})
+        for key in ("width_mm", "height_mm", "depth_mm"):
+            if _positive(row.get(key)) is None:
+                blockers.append({"module": mid, "field": key})
+        if not isinstance(row.get("fronts"), list):
+            raise ValueError(f"{mid}: explicit fronts list required")
+        proposal = {"status": "proposed", "shelves": None, "purpose": None}
+        row["filling_proposal"] = proposal
+        purpose = row.get("purpose")
+        if purpose:
+            proposal["purpose"] = _identifier(purpose, "module purpose")
+            proposal["purpose_source"] = "input_override"
+            used[purpose] += 1
+        if kind in TECHNICAL or kind == "lower_sink":
+            proposal["purpose"] = purpose or (
+                "appliance_space" if kind in TECHNICAL else "sink_services"
+            )
+            proposal["note"] = "No automatic storage or shelves in service space."
+        for front in row["fronts"]:
+            fid = _identifier(front.get("id"), "front id")
+            if fid in front_ids:
+                raise ValueError(f"duplicate front: {fid}")
+            front_ids.add(fid)
+            if front.get("kind") not in FRONT_KINDS:
+                raise ValueError(f"{fid}: invalid front kind")
+            if front["kind"] == "unknown":
+                blockers.append({"front": fid, "field": "kind"})
+            if front["kind"] in {"hinged", "lift", "drawer"}:
+                for key in ("width_mm", "height_mm"):
+                    if _positive(front.get(key)) is None:
+                        blockers.append({"front": fid, "field": key})
+            front["hardware_requirements"] = _hardware(front, hinge_policy)
+            if front["kind"] == "drawer":
+                if front.get("purpose"):
+                    explicit = _identifier(front["purpose"], "drawer purpose")
+                    used[explicit] += 1
+                    front["purpose_proposal"] = explicit
+                    front["purpose_source"] = "input_override"
+                elif kind in TECHNICAL or kind == "lower_sink":
+                    blockers.append({"front": fid, "field": "service_clearance"})
+                else:
+                    drawers.append((row, front))
+        storage_fronts = any(
+            f["kind"] in {"hinged", "lift", "open"} for f in row["fronts"]
+        ) or kind == "open"
+        if storage_fronts and kind not in TECHNICAL and kind != "lower_sink":
+            if kind in shelf_defaults:
+                proposal["shelves"] = shelf_defaults[kind]
+                proposal["shelf_source"] = "caller_company_default"
+            if not purpose:
+                cabinet_candidates.append(row)
+
+    # Stable, whole-kitchen allocation. A second shallow drawer is not
+    # automatically a second cutlery organizer. Deep drawers remain distinct.
+    drawers.sort(key=lambda pair: (
+        {"prep": 0, "cooking": 1}.get(pair[0].get("zone"), 2),
+        pair[0]["id"], pair[1]["id"],
+    ))
+    for row, front in drawers:
+        storage_class = front.get("storage_class") or "unknown"
+        if storage_class not in DRAWER_PURPOSES:
+            raise ValueError("invalid drawer storage_class")
+        choices = DRAWER_PURPOSES[storage_class]
+        if storage_class == "deep" and row.get("zone") != "cooking":
+            choices = ("dry_goods", "pots", "large_utensils")
+        purpose = next((p for p in choices if not used[p]), "general_storage")
+        used[purpose] += 1
+        front["purpose_proposal"] = purpose
+        front["purpose_source"] = RULE_VERSION
+        if storage_class == "unknown":
+            blockers.append({"front": front["id"], "field": "storage_class"})
+
+    for row in sorted(cabinet_candidates, key=lambda value: value["id"]):
+        choices = CABINET_PURPOSES.get(row["kind"], ("general_storage",))
+        purpose = next((p for p in choices if not used[p]), "general_storage")
+        used[purpose] += 1
+        row["filling_proposal"].update(
+            purpose=purpose, purpose_source=RULE_VERSION,
+        )
+
+    return {
+        "rule_version": RULE_VERSION,
+        "scope": "one_kitchen",
+        "status": "proposal_only",
+        "modules": rows,
+        "visible_front_count": len(front_ids),
+        "purpose_counts": dict(sorted(used.items())),
+        "unresolved": blockers,
+        "requires_manager_confirmation": True,
+        "client_price_allowed": False,
+        "production_ready": False,
+    }

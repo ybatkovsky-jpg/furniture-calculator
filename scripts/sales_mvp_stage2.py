@@ -885,8 +885,40 @@ def build_report(experiment: dict[str, Any]) -> str:
             f"{variant['final_cash']:,.2f} | {variant['final_noncash']:,.2f} | "
             f"{'да' if variant['can_issue_kp'] else 'нет'} |"
         )
+    lines += ["", "### Назначение ящиков L3", ""]
+    l3 = next(
+        module for module in experiment["reference"]["modules"]
+        if module["id"] == "L3"
+    )
+    for key in ("standard", "premium", "vip"):
+        variant = experiment["variants"][key]
+        purposes = [
+            f"{front['id']}: {front.get('purpose') or 'general_storage'}"
+            for front in l3["fronts"]
+        ]
+        lines.append(f"- **{variant['label']}**: " + "; ".join(purposes))
+    lines += ["", "### Механизмы и артикулы по вариантам", ""]
+    for key in ("standard", "premium", "vip"):
+        variant = experiment["variants"][key]
+        hardware = variant["selected_hardware"]
+        lines.append(f"**{variant['label']}**")
+        lines.append("")
+        lines.append("| Роль | Артикул | Наименование | Цена, ₽ |")
+        lines.append("|---|---|---|---:|")
+        for role in ("hinges", "glass_hinges", "drawers", "lift"):
+            item = hardware[role]
+            lines.append(
+                f"| {role} | {item.get('sku') or '—'} | {item.get('name')} | "
+                f"{float(item.get('price') or 0):,.2f} |"
+            )
+        lines.append("")
+        lines.append(
+            "Дополнительные позиции (лоток, сушка, поддон, LED, профиль, "
+            "GOLA) входят в строки `lines` JSON-отчёта; строки с количеством "
+            "без цены отсутствуют."
+        )
+        lines.append("")
     lines += [
-        "",
         "Назначение зон одинаково по смыслу и не подменяется текстом без "
         "фурнитуры: T1 — хранение у холодильника/сезонное; U1/U2 — чашки и "
         "посуда в витринах; U3 — сухие продукты; L1 — кастрюли; L2 — ниша "

@@ -1628,8 +1628,8 @@
     },
     "handle_mode": "gola"
    },
-   "filling_seconds": 0.0035,
-   "calc_seconds": 0.0285,
+   "filling_seconds": 0.0023,
+   "calc_seconds": 0.0201,
    "cost_price": 91289.48,
    "final_cash": 303961.48,
    "final_noncash": 333357.63,
@@ -2463,7 +2463,7 @@
     "handle_mode": "gola"
    },
    "filling_seconds": 0.0004,
-   "calc_seconds": 0.0042,
+   "calc_seconds": 0.0045,
    "cost_price": 117143.48,
    "final_cash": 386051.48,
    "final_noncash": 423656.63,
@@ -3299,7 +3299,7 @@
     "handle_mode": "gola"
    },
    "filling_seconds": 0.0004,
-   "calc_seconds": 0.0059,
+   "calc_seconds": 0.0043,
    "cost_price": 133304.98,
    "final_cash": 437362.98,
    "final_noncash": 480099.28,
@@ -3771,18 +3771,18 @@
   }
  },
  "timing": {
-  "script_total_seconds": 4.901,
+  "script_total_seconds": 3.265,
   "manual_input_seconds": null,
   "manual_input_note": "Время ручного ввода менеджера в этом прогоне не замерялось: эталон взят из уже подтверждённых артефактов; фиксируются только машинные этапы.",
   "filling_check_seconds": {
-   "standard": 0.0035,
+   "standard": 0.0023,
    "premium": 0.0004,
    "vip": 0.0004
   },
   "auto_calc_seconds": {
-   "standard": 0.0285,
-   "premium": 0.0042,
-   "vip": 0.0059
+   "standard": 0.0201,
+   "premium": 0.0045,
+   "vip": 0.0043
   }
  },
  "acceptance_limits": [

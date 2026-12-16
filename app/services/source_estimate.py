@@ -19,10 +19,12 @@ from app.services.bazis_working_library import (
 )
 from app.services.pricing_policy import load_policy_from_sqlite
 from app.services.source_construction import (
+    load_elements_report,
     load_source_panels,
     load_source_profiles,
     source_panel_tree,
 )
+from app.services.source_hardware_overlay import overlay_source_hardware
 
 
 def source_panel_estimate(
@@ -55,6 +57,14 @@ def source_panel_estimate(
     spec = library_tree_to_spec(
         tree, project_id, project_name=project_id
     )
+    elements_path = Path(details_path).with_name("elements.txt")
+    if elements_path.is_file():
+        overlay = overlay_source_hardware(
+            load_elements_report(elements_path),
+            spec.products,
+            source_profiles=load_source_profiles(details_path),
+        )
+        spec.products = overlay["products"]
     estimate = evaluate_library_spec(
         spec,
         catalog=catalog or load_project_catalog(

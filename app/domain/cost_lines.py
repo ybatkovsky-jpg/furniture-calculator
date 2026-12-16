@@ -829,6 +829,15 @@ def build_cost_lines(
     # P0-03: строка на КАЖДЫЙ элемент (дверь), а не одна на модуль.
     # Смешанное стекло (часть с ценой, часть без) больше не маскируется
     # ненулевым итогом: отсутствие цены хотя бы у одного элемента блокирует КП.
+    add(
+        "glass",
+        "Стеклянные полки",
+        quantities.glass_shelves_area_m2,
+        "м²",
+        price_book.get("glass_shelf", price_book.get("glass_m2")),
+        "price_book",
+        field="glass_shelves_area_m2",
+    )
     glass_items = glass_items or []
     breakdown = list(getattr(glass_calc, "breakdown", None) or [])
     if breakdown:

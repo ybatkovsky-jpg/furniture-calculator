@@ -846,6 +846,7 @@ def _dict_to_recognized_module(m: dict):
         facades=facades,
         drawers=drawers,
         shelves=shelves,
+        shelf_kind=m.get("shelf_kind"),
         partitions=max(0, _pick_int(m, ("partitions",), 0)),
         is_corner=bool(m.get("is_corner", False)),
         door_system=(str(m["door_system"]).lower() if m.get("door_system") else None),

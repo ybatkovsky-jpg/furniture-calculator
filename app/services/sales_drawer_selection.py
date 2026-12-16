@@ -46,15 +46,21 @@ def _height_from_name(name: str) -> float | None:
     return float(match.group(1)) if match else None
 
 
-def _is_soft_close(name: str) -> bool:
+def _soft_close_status(name: str, row: dict[str, Any]) -> str:
+    """Вернуть confirmed/unconfirmed/unsupported по явному источнику."""
     low = name.casefold()
-    excluded = any(token in low for token in (
+    if any(token in low for token in (
         "push", "tip on", "tip-on", "без доводчика", "p20",
         "внутренний", "под духовку",
-    ))
-    # У Boyard START/LEGRABOX доводчик является частью системы и не всегда
-    # повторяется в имени позиции; PUSH/TIP ON/без доводчика исключены выше.
-    return not excluded
+    )):
+        return "unsupported"
+    compatibility = row.get("compatibility") or {}
+    if isinstance(compatibility, dict) and compatibility.get("soft_close") is True:
+        return "confirmed"
+    if "доводчик" in low or "blumotion" in low:
+        return "confirmed"
+    # Отсутствие слов «без доводчика» НЕ подтверждает доводчик.
+    return "unconfirmed"
 
 
 def _catalog_candidates(catalog: dict[str, Any] | None = None) -> list[dict[str, Any]]:
@@ -75,7 +81,8 @@ def _catalog_candidates(catalog: dict[str, Any] | None = None) -> list[dict[str,
         if row.get("unit") not in {"шт", "компл"}:
             continue
         name = str(row.get("name") or "")
-        if not _is_soft_close(name):
+        soft_close_status = _soft_close_status(name, row)
+        if soft_close_status == "unsupported":
             continue
         height = _height_from_name(name)
         if height is None:
@@ -84,6 +91,7 @@ def _catalog_candidates(catalog: dict[str, Any] | None = None) -> list[dict[str,
             **row,
             "_height_mm": height,
             "_tier_rank": _tier_rank(name),
+            "_soft_close_status": soft_close_status,
         })
     return result
 
@@ -210,17 +218,31 @@ def select_drawer_systems(
                     "unit": selected.get("unit") or "шт",
                     "height_mm": selected["_height_mm"],
                     "status": "selected",
+                    "stage": "candidate_selected",
+                    "compatibility_status": "unconfirmed",
+                    "price_status": (
+                        "confirmed" if float(selected.get("unit_price") or 0) > 0
+                        else "unconfirmed"
+                    ),
+                    "stages": {
+                        "proposed": True,
+                        "candidate_selected": True,
+                        "compatibility_confirmed": False,
+                        "price_confirmed": float(selected.get("unit_price") or 0) > 0,
+                    },
                     "purpose": purpose,
                     "checks": {
                         "front_width_mm": width,
                         "front_height_mm": height,
                         "module_depth_mm": depth,
                         "max_box_height_mm": height - FRONT_HEIGHT_CLEARANCE_MM,
-                        "soft_close": True,
+                        "soft_close": selected["_soft_close_status"] == "confirmed",
+                        "soft_close_status": selected["_soft_close_status"],
                         "load_class": load_class,
                         "compatible_candidates": len(compatible),
                     },
                     "manufacturer_confirmation_required": True,
+                    "soft_close_status": selected["_soft_close_status"],
                     "reasons": reasons,
                 }
             else:
@@ -228,18 +250,29 @@ def select_drawer_systems(
                     "id": None, "sku": "", "name": None, "brand": None,
                     "price": 0.0, "unit": "шт", "height_mm": None,
                     "status": "unresolved", "purpose": purpose,
+                    "stage": "proposed",
+                    "compatibility_status": "unconfirmed",
+                    "price_status": "unconfirmed",
+                    "stages": {
+                        "proposed": True,
+                        "candidate_selected": False,
+                        "compatibility_confirmed": False,
+                        "price_confirmed": False,
+                    },
                     "checks": {
                         "front_width_mm": width,
                         "front_height_mm": height,
                         "module_depth_mm": depth,
                         "max_box_height_mm": height - FRONT_HEIGHT_CLEARANCE_MM,
-                        "soft_close": True,
+                        "soft_close": False,
+                        "soft_close_status": "unconfirmed",
                         "load_class": "high" if purpose in HIGH_LOAD_PURPOSES else (
                             "medium" if purpose in MEDIUM_LOAD_PURPOSES else "shallow"
                         ),
                         "compatible_candidates": 0,
                     },
                     "manufacturer_confirmation_required": True,
+                    "soft_close_status": "unconfirmed",
                     "reasons": reasons + [
                         (
                             "нет совместимой системы ящика в каталоге "

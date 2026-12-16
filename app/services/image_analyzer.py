@@ -58,6 +58,7 @@ class RecognizedModule:
     facades: dict[str, Any] | None = None
     drawers: dict[str, Any] | None = None
     shelves: int = 0
+    shelf_kind: str | None = None
     partitions: int = 0
     niches: int | None = None
     materials: list[str] = field(default_factory=list)

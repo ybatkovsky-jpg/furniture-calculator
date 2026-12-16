@@ -1,0 +1,2216 @@
+{
+ "schema_version": "sales-mvp-stage4-1.0",
+ "status": "diagnostic_experiment",
+ "project": "REAL-KITCHEN-02 (архивная кухня, смета P118)",
+ "import_arithmetic_check": {
+  "source": "stage3 scenario_a",
+  "renamed_role": "проверка импорта исторических строк и финансовой арифметики; не доказательство точности автоматического расчёта",
+  "cost_price": 123763.0,
+  "historical_self_cost": 123763.0,
+  "deviation_percent": 0.0
+ },
+ "independent_a": {
+  "status": "independent_automatic_calculation",
+  "configured_materials": {
+   "body": "ТОМЛЕСДРЕВ белый (кроме полок)",
+   "visible_shelves": "EXTRAVERT текстуры",
+   "facades": "EVOGLOSS 18 мм",
+   "hdf": "ХДФ 3 мм"
+  },
+  "design_material_assignment": [
+   {
+    "row_id": "PRO100-019",
+    "name": "",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 770,
+    "height_mm": 990,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-020",
+    "name": "",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 958,
+    "height_mm": 990,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-026",
+    "name": "Верх",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 540,
+    "height_mm": 598,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-027",
+    "name": "Верх",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 560,
+    "height_mm": 598,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-028",
+    "name": "Верх",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 568,
+    "height_mm": 300,
+    "quantity": 9
+   },
+   {
+    "row_id": "PRO100-029",
+    "name": "Верх",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 488,
+    "height_mm": 300,
+    "quantity": 3
+   },
+   {
+    "row_id": "PRO100-030",
+    "name": "Верх",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 560,
+    "height_mm": 27,
+    "quantity": 3
+   },
+   {
+    "row_id": "PRO100-031",
+    "name": "Верх",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 820,
+    "height_mm": 27,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-032",
+    "name": "Верх",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 468,
+    "height_mm": 300,
+    "quantity": 3
+   },
+   {
+    "row_id": "PRO100-033",
+    "name": "Верх",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 577,
+    "height_mm": 568,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-034",
+    "name": "ДВП",
+    "material": "hdf",
+    "reason": "задняя стенка/ДВП 3 мм — ХДФ",
+    "width_mm": 780,
+    "height_mm": 600,
+    "quantity": 2
+   },
+   {
+    "row_id": "PRO100-035",
+    "name": "Дно",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 577,
+    "height_mm": 600,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-036",
+    "name": "Дно",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 487,
+    "height_mm": 332,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-037",
+    "name": "Дно",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 487,
+    "height_mm": 244,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-038",
+    "name": "Дно",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 990,
+    "height_mm": 172,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-039",
+    "name": "ДСП",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 764,
+    "height_mm": 558,
+    "quantity": 4
+   },
+   {
+    "row_id": "PRO100-040",
+    "name": "ДСП",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 600,
+    "height_mm": 558,
+    "quantity": 2
+   },
+   {
+    "row_id": "PRO100-041",
+    "name": "ДСП",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 568,
+    "height_mm": 62,
+    "quantity": 2
+   },
+   {
+    "row_id": "PRO100-042",
+    "name": "ДСП",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 568,
+    "height_mm": 150,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-043",
+    "name": "ДСП",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 764,
+    "height_mm": 560,
+    "quantity": 6
+   },
+   {
+    "row_id": "PRO100-044",
+    "name": "ДСП",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 600,
+    "height_mm": 560,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-045",
+    "name": "ДСП",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 488,
+    "height_mm": 150,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-046",
+    "name": "ДСП",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 520,
+    "height_mm": 560,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-047",
+    "name": "ДСП",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 468,
+    "height_mm": 150,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-048",
+    "name": "ДСП",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 500,
+    "height_mm": 560,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-049",
+    "name": "ДСП",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 600,
+    "height_mm": 2470,
+    "quantity": 2
+   },
+   {
+    "row_id": "PRO100-050",
+    "name": "Задняя стенка ДВП",
+    "material": "hdf",
+    "reason": "задняя стенка/ДВП 3 мм — ХДФ",
+    "width_mm": 607,
+    "height_mm": 487,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-051",
+    "name": "Задняя стенка ДВП",
+    "material": "hdf",
+    "reason": "задняя стенка/ДВП 3 мм — ХДФ",
+    "width_mm": 980,
+    "height_mm": 577,
+    "quantity": 3
+   },
+   {
+    "row_id": "PRO100-052",
+    "name": "Задняя стенка ДВП",
+    "material": "hdf",
+    "reason": "задняя стенка/ДВП 3 мм — ХДФ",
+    "width_mm": 980,
+    "height_mm": 497,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-053",
+    "name": "Задняя стенка ДВП",
+    "material": "hdf",
+    "reason": "задняя стенка/ДВП 3 мм — ХДФ",
+    "width_mm": 980,
+    "height_mm": 477,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-054",
+    "name": "Задняя стенка ДВП",
+    "material": "hdf",
+    "reason": "задняя стенка/ДВП 3 мм — ХДФ",
+    "width_mm": 2370,
+    "height_mm": 600,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-055",
+    "name": "Крыша",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 990,
+    "height_mm": 182,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-056",
+    "name": "МДФ",
+    "material": "evogloss",
+    "reason": "фасадная/видимая деталь 19 мм — EVOGLOSS",
+    "width_mm": 597,
+    "height_mm": 357,
+    "quantity": 4
+   },
+   {
+    "row_id": "PRO100-057",
+    "name": "МДФ",
+    "material": "evogloss",
+    "reason": "фасадная/видимая деталь 19 мм — EVOGLOSS",
+    "width_mm": 747,
+    "height_mm": 597,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-058",
+    "name": "МДФ",
+    "material": "evogloss",
+    "reason": "фасадная/видимая деталь 19 мм — EVOGLOSS",
+    "width_mm": 747,
+    "height_mm": 517,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-059",
+    "name": "МДФ",
+    "material": "evogloss",
+    "reason": "фасадная/видимая деталь 19 мм — EVOGLOSS",
+    "width_mm": 747,
+    "height_mm": 497,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-060",
+    "name": "МДФ",
+    "material": "evogloss",
+    "reason": "фасадная/видимая деталь 19 мм — EVOGLOSS",
+    "width_mm": 95,
+    "height_mm": 2820,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-061",
+    "name": "МДФ",
+    "material": "evogloss",
+    "reason": "фасадная/видимая деталь 19 мм — EVOGLOSS",
+    "width_mm": 983,
+    "height_mm": 597,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-062",
+    "name": "МДФ",
+    "material": "evogloss",
+    "reason": "фасадная/видимая деталь 19 мм — EVOGLOSS",
+    "width_mm": 357,
+    "height_mm": 597,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-063",
+    "name": "МДФ",
+    "material": "evogloss",
+    "reason": "фасадная/видимая деталь 19 мм — EVOGLOSS",
+    "width_mm": 95,
+    "height_mm": 600,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-064",
+    "name": "Низ_паз_12",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 580,
+    "height_mm": 598,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-065",
+    "name": "Низ_паз_12",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 568,
+    "height_mm": 300,
+    "quantity": 3
+   },
+   {
+    "row_id": "PRO100-066",
+    "name": "Низ_паз_12",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 488,
+    "height_mm": 300,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-068",
+    "name": "Низ_паз_12",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 468,
+    "height_mm": 300,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-069",
+    "name": "Полка",
+    "material": "extravert",
+    "reason": "полка Kronospan 5500 — видимый текстильный декор Extravert",
+    "width_mm": 577,
+    "height_mm": 568,
+    "quantity": 6
+   },
+   {
+    "row_id": "PRO100-073",
+    "name": "Стойка",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 2354,
+    "height_mm": 577,
+    "quantity": 2
+   },
+   {
+    "row_id": "PRO100-074",
+    "name": "Стойка_паз_12",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 580,
+    "height_mm": 497,
+    "quantity": 2
+   },
+   {
+    "row_id": "PRO100-075",
+    "name": "Стойка_паз_12",
+    "material": "tomlesdrev",
+    "reason": "корпусная деталь 16 мм — ТОМЛЕСДРЕВ (историческая комплектация)",
+    "width_mm": 990,
+    "height_mm": 320,
+    "quantity": 10
+   },
+   {
+    "row_id": "PRO100-076",
+    "name": "Фасад",
+    "material": "evogloss",
+    "reason": "фасадная/видимая деталь 19 мм — EVOGLOSS",
+    "width_mm": 494,
+    "height_mm": 627,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-077",
+    "name": "Фасад",
+    "material": "evogloss",
+    "reason": "фасадная/видимая деталь 19 мм — EVOGLOSS",
+    "width_mm": 597,
+    "height_mm": 987,
+    "quantity": 3
+   },
+   {
+    "row_id": "PRO100-078",
+    "name": "Фасад",
+    "material": "evogloss",
+    "reason": "фасадная/видимая деталь 19 мм — EVOGLOSS",
+    "width_mm": 517,
+    "height_mm": 987,
+    "quantity": 1
+   },
+   {
+    "row_id": "PRO100-079",
+    "name": "Фасад",
+    "material": "evogloss",
+    "reason": "фасадная/видимая деталь 19 мм — EVOGLOSS",
+    "width_mm": 497,
+    "height_mm": 987,
+    "quantity": 1
+   }
+  ],
+  "excluded_details": [
+   {
+    "row_id": "PRO100-001",
+    "name": "",
+    "thickness_mm": 14.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-002",
+    "name": "",
+    "thickness_mm": 14.0,
+    "quantity": 3,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-003",
+    "name": "",
+    "thickness_mm": 14.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-004",
+    "name": "",
+    "thickness_mm": 5.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-005",
+    "name": "",
+    "thickness_mm": 5.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-006",
+    "name": "",
+    "thickness_mm": 8.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-007",
+    "name": "",
+    "thickness_mm": 8.0,
+    "quantity": 2,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-008",
+    "name": "",
+    "thickness_mm": 8.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-009",
+    "name": "",
+    "thickness_mm": 14.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-010",
+    "name": "",
+    "thickness_mm": 14.0,
+    "quantity": 3,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-011",
+    "name": "",
+    "thickness_mm": 14.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-012",
+    "name": "",
+    "thickness_mm": 5.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-013",
+    "name": "",
+    "thickness_mm": 5.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-014",
+    "name": "",
+    "thickness_mm": 8.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-015",
+    "name": "",
+    "thickness_mm": 8.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-016",
+    "name": "",
+    "thickness_mm": 10.0,
+    "quantity": 4,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-017",
+    "name": "",
+    "thickness_mm": 10.0,
+    "quantity": 4,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-018",
+    "name": "",
+    "thickness_mm": 6.0,
+    "quantity": 2,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-021",
+    "name": "80.G13.AL707 (профиль с 2-м закруглением)",
+    "thickness_mm": 600.0,
+    "quantity": 2,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-022",
+    "name": "80.G13.AL707 (профиль с 2-м закруглением)",
+    "thickness_mm": 568.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-067",
+    "name": "Низ_паз_12",
+    "thickness_mm": 1.0,
+    "quantity": 5,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-070",
+    "name": "Профиль GOLA в верхней модуль L-образный, Scilm",
+    "thickness_mm": 568.0,
+    "quantity": 3,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-071",
+    "name": "Профиль GOLA в верхней модуль L-образный, Scilm",
+    "thickness_mm": 488.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-072",
+    "name": "Профиль GOLA в верхней модуль L-образный, Scilm",
+    "thickness_mm": 468.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-080",
+    "name": "Фасад",
+    "thickness_mm": 5.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   },
+   {
+    "row_id": "PRO100-081",
+    "name": "Фасад",
+    "thickness_mm": 5.0,
+    "quantity": 1,
+    "reason": "тонкая/профильная/технологическая деталь вне основного раскроя"
+   }
+  ],
+  "covered_by_drawer_systems": [
+   {
+    "row_id": "PRO100-023",
+    "name": "Tandem_бок_фрезеровка",
+    "width_mm": 526,
+    "height_mm": 230,
+    "quantity": 8,
+    "covered_by": "drawer_systems"
+   },
+   {
+    "row_id": "PRO100-024",
+    "name": "Tandem_дно",
+    "width_mm": 494,
+    "height_mm": 526,
+    "quantity": 4,
+    "covered_by": "drawer_systems"
+   },
+   {
+    "row_id": "PRO100-025",
+    "name": "Tandem_Зад",
+    "width_mm": 526,
+    "height_mm": 217,
+    "quantity": 8,
+    "covered_by": "drawer_systems"
+   }
+  ],
+  "nesting": {
+   "tomlesdrev": {
+    "title": "ТОМЛЕСДРЕВ белый",
+    "sheet_mm": [
+     2800,
+     2070
+    ],
+    "grain_locked": false,
+    "parts": 33,
+    "parts_units": 71,
+    "area_m2": 22.853,
+    "sheets": 5,
+    "used_area_m2": 22.853,
+    "unplaced": []
+   },
+   "extravert": {
+    "title": "EXTRAVERT текстуры",
+    "sheet_mm": [
+     2800,
+     2070
+    ],
+    "grain_locked": true,
+    "parts": 1,
+    "parts_units": 6,
+    "area_m2": 1.966,
+    "sheets": 1,
+    "used_area_m2": 1.966,
+    "unplaced": []
+   },
+   "evogloss": {
+    "title": "EVOGLOSS 18мм",
+    "sheet_mm": [
+     2800,
+     1220
+    ],
+    "grain_locked": false,
+    "parts": 12,
+    "parts_units": 17,
+    "area_m2": 6.259,
+    "sheets": 3,
+    "used_area_m2": 5.991,
+    "unplaced": [
+     {
+      "name": "МДФ",
+      "width_mm": 95,
+      "height_mm": 2820,
+      "quantity": 1
+     }
+    ]
+   },
+   "hdf": {
+    "title": "ХДФ 3 мм",
+    "sheet_mm": [
+     2800,
+     2070
+    ],
+    "grain_locked": false,
+    "parts": 6,
+    "parts_units": 9,
+    "area_m2": 5.305,
+    "sheets": 2,
+    "used_area_m2": 5.304,
+    "unplaced": []
+   }
+  },
+  "edge_m": {
+   "tomlesdrev_0.8": 81.974,
+   "extravert_0.8": 6.87,
+   "evogloss_mdf_1.0": 45.346
+  },
+  "computed_quantities": {
+   "hinged_doors": 7,
+   "glass_doors": 2,
+   "lift_mechanisms": 1,
+   "drawer_fronts": 4,
+   "lower_width_m": 3.1,
+   "glass_width_m": 1.6,
+   "appliance_spaces": 2
+  },
+  "lines": [
+   {
+    "kind": "ldsp",
+    "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+    "quantity": 5,
+    "unit": "лист",
+    "unit_price": 3600.0,
+    "amount": 18000.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "автоматический раскрой 16 мм, без исторического числа листов"
+   },
+   {
+    "kind": "ldsp",
+    "name": "ЛДСП EXTRAVERT текстуры",
+    "quantity": 1,
+    "unit": "лист",
+    "unit_price": 6400.0,
+    "amount": 6400.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "полки — видимый декор; автоматический раскрой"
+   },
+   {
+    "kind": "facade",
+    "name": "Фасады EVOGLOSS 18мм",
+    "quantity": 3,
+    "unit": "лист",
+    "unit_price": 7000.0,
+    "amount": 21000.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "автоматический раскрой 19-мм деталей"
+   },
+   {
+    "kind": "hdf",
+    "name": "ХДФ (задние стенки)",
+    "quantity": 2,
+    "unit": "лист",
+    "unit_price": 1500.0,
+    "amount": 3000.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "автоматический раскрой 3-мм деталей"
+   },
+   {
+    "kind": "edge",
+    "name": "Кромка ТОМЛЕСДРЕВ 0,8 мм (2 торца)",
+    "quantity": 81.974,
+    "unit": "м",
+    "unit_price": 34.0,
+    "amount": 2787.12,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "геометрия: ширина + высота каждой детали"
+   },
+   {
+    "kind": "edge",
+    "name": "Кромка EXTRAVERT 0,8 мм (2 торца)",
+    "quantity": 6.87,
+    "unit": "м",
+    "unit_price": 32.0,
+    "amount": 219.84,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "геометрия: ширина + высота каждой детали"
+   },
+   {
+    "kind": "edge",
+    "name": "Кромка EVO 1 мм (периметр фасада)",
+    "quantity": 45.346,
+    "unit": "м",
+    "unit_price": 45.0,
+    "amount": 2040.57,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "геометрия: периметр каждой 19-мм детали"
+   },
+   {
+    "kind": "hinge",
+    "name": "Петля BOYARD EVO (3 на дверь)",
+    "quantity": 21,
+    "unit": "шт",
+    "unit_price": 165.0,
+    "amount": 3465.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "количество из числа распашных дверей"
+   },
+   {
+    "kind": "hinge",
+    "name": "Петля BLUM для алюм. рамки (3 на стеклянную дверь)",
+    "quantity": 6,
+    "unit": "шт",
+    "unit_price": 589.0,
+    "amount": 3534.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "количество из числа стеклянных дверей"
+   },
+   {
+    "kind": "drawer",
+    "name": "Ящик внутренний Innotech",
+    "quantity": 1,
+    "unit": "шт",
+    "unit_price": 3500.0,
+    "amount": 3500.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "верхний ящик для приборов"
+   },
+   {
+    "kind": "drawer",
+    "name": "Ящик Innotech стандартный",
+    "quantity": 1,
+    "unit": "шт",
+    "unit_price": 2400.0,
+    "amount": 2400.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "стандартный ящик"
+   },
+   {
+    "kind": "drawer",
+    "name": "Ящик Innotech для высоких фасадов",
+    "quantity": 1,
+    "unit": "шт",
+    "unit_price": 2400.0,
+    "amount": 2400.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "глубокий ящик"
+   },
+   {
+    "kind": "drawer",
+    "name": "Ящик Innotech для средних фасадов",
+    "quantity": 1,
+    "unit": "шт",
+    "unit_price": 2200.0,
+    "amount": 2200.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "ящик для средних фасадов"
+   },
+   {
+    "kind": "lift",
+    "name": "Подъёмный механизм (из каталога)",
+    "quantity": 1,
+    "unit": "шт",
+    "unit_price": 1829.0,
+    "amount": 1829.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "историческая смета не содержала строку подъёмника; цена текущего прайса"
+   },
+   {
+    "kind": "gola",
+    "name": "GOLA профиль горизонтальный 3 м",
+    "quantity": 2,
+    "unit": "шт",
+    "unit_price": 3550.0,
+    "amount": 7100.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "по ширине нижнего ряда; вертикальный профиль в исторической конфигурации не применялся"
+   },
+   {
+    "kind": "led",
+    "name": "Профиль для подсветки 3 м",
+    "quantity": 2,
+    "unit": "шт",
+    "unit_price": 1651.0,
+    "amount": 3302.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "рабочая зона + витрина"
+   },
+   {
+    "kind": "led",
+    "name": "Подсветка LED (бухта 5 м)",
+    "quantity": 1,
+    "unit": "шт",
+    "unit_price": 1820.0,
+    "amount": 1820.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "закупочная единица — бухта 5 м"
+   },
+   {
+    "kind": "led",
+    "name": "Блок питания",
+    "quantity": 2,
+    "unit": "шт",
+    "unit_price": 1171.0,
+    "amount": 2342.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "отдельный контур на витрину"
+   },
+   {
+    "kind": "led",
+    "name": "Датчик",
+    "quantity": 2,
+    "unit": "шт",
+    "unit_price": 1555.0,
+    "amount": 3110.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "отдельный контур на витрину"
+   },
+   {
+    "kind": "fastener",
+    "name": "Решётка вентиляции",
+    "quantity": 2,
+    "unit": "шт",
+    "unit_price": 1000.0,
+    "amount": 2000.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "ниши встроенной техники"
+   },
+   {
+    "kind": "fastener",
+    "name": "Регистрируемая опора",
+    "quantity": 18,
+    "unit": "шт",
+    "unit_price": 50.0,
+    "amount": 900.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "автоматический расчёт по нижним модулям"
+   },
+   {
+    "kind": "fastener",
+    "name": "Настенный подвес",
+    "quantity": 6,
+    "unit": "шт",
+    "unit_price": 120.0,
+    "amount": 720.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "автоматический расчёт по верхним модулям"
+   },
+   {
+    "kind": "fastener",
+    "name": "Конфирмат 7×50",
+    "quantity": 146,
+    "unit": "шт",
+    "unit_price": 2.0,
+    "amount": 292.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "автоматический расчёт по модулям"
+   },
+   {
+    "kind": "fastener",
+    "name": "Цоколь ПВХ 4 м",
+    "quantity": 1,
+    "unit": "шт",
+    "unit_price": 1500.0,
+    "amount": 1500.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "автоматический расчёт по нижнему ряду"
+   },
+   {
+    "kind": "cutlery_tray",
+    "name": "Лоток для столовых приборов",
+    "quantity": 1,
+    "unit": "шт",
+    "unit_price": 1500.0,
+    "amount": 1500.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "назначение верхнего ящика"
+   },
+   {
+    "kind": "drying_rack",
+    "name": "Сушка для посуды",
+    "quantity": 1,
+    "unit": "шт",
+    "unit_price": 2500.0,
+    "amount": 2500.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": ""
+   },
+   {
+    "kind": "hygienic_mat",
+    "name": "Гигиенический поддон",
+    "quantity": 1,
+    "unit": "шт",
+    "unit_price": 1700.0,
+    "amount": 1700.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": ""
+   },
+   {
+    "kind": "countertop",
+    "name": "Столешница ЛДСП",
+    "quantity": 1,
+    "unit": "шт",
+    "unit_price": 2500.0,
+    "amount": 2500.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "историческая конфигурация включает столешницу отдельной позицией"
+   },
+   {
+    "kind": "facade",
+    "name": "Алюминиевый фасад витрины (из архива P118)",
+    "quantity": 1,
+    "unit": "компл",
+    "unit_price": 20000.0,
+    "amount": 20000.0,
+    "sku": "",
+    "price_source": "archive_unit_price",
+    "note": "архивная строка закупки; для других заказов не применяется автоматически"
+   }
+  ],
+  "finance": {
+   "cost_price": 124061.53,
+   "final_cash": 408014.53,
+   "final_noncash": 447815.98,
+   "line_total": 124061.53,
+   "line_total_matches_cost_price": true,
+   "components": {
+    "ldsp": 24400.0,
+    "facade": 41000.0,
+    "hdf": 3000.0,
+    "edge": 5047.53,
+    "hinge": 6999.0,
+    "drawer": 10500.0,
+    "lift": 1829.0,
+    "gola": 7100.0,
+    "led": 10574.0,
+    "fastener": 5412.0,
+    "cutlery_tray": 1500.0,
+    "drying_rack": 2500.0,
+    "hygienic_mat": 1700.0,
+    "countertop": 2500.0
+   }
+  },
+  "historical_self_cost": 123763.0,
+  "deviation_percent": 0.24,
+  "within_5_percent": true,
+  "historical_cash": 421495.0,
+  "cash_deviation_percent": -3.2,
+  "historical_quantities_used_as_input": false
+ },
+ "three_orders": {
+  "kitchen": {
+   "room_type": "kitchen",
+   "zone_type": "Кухня",
+   "tier": "standard",
+   "external_params": [
+    {
+     "id": "K0_0",
+     "type": "lower_base",
+     "width": 600,
+     "height": 820,
+     "depth": 560,
+     "doors": 1,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 1,
+     "zone": "prep",
+     "opening": "hinged"
+    },
+    {
+     "id": "K0_1",
+     "type": "lower_base",
+     "width": 600,
+     "height": 820,
+     "depth": 560,
+     "doors": 1,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 1,
+     "zone": "prep",
+     "opening": "hinged"
+    },
+    {
+     "id": "K0_2",
+     "type": "lower_base",
+     "width": 600,
+     "height": 820,
+     "depth": 560,
+     "doors": 1,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 1,
+     "zone": "prep",
+     "opening": "hinged"
+    },
+    {
+     "id": "K0_3",
+     "type": "lower_base",
+     "width": 600,
+     "height": 820,
+     "depth": 560,
+     "doors": 1,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 1,
+     "zone": "prep",
+     "opening": "hinged"
+    },
+    {
+     "id": "K0_4",
+     "type": "lower_base",
+     "width": 600,
+     "height": 820,
+     "depth": 560,
+     "doors": 1,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 1,
+     "zone": "prep",
+     "opening": "hinged"
+    },
+    {
+     "id": "K1_0",
+     "type": "upper_base",
+     "width": 600,
+     "height": 720,
+     "depth": 300,
+     "doors": 1,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 1,
+     "zone": "prep",
+     "opening": "hinged"
+    },
+    {
+     "id": "K1_1",
+     "type": "upper_base",
+     "width": 600,
+     "height": 720,
+     "depth": 300,
+     "doors": 1,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 1,
+     "zone": "prep",
+     "opening": "hinged"
+    },
+    {
+     "id": "K1_2",
+     "type": "upper_base",
+     "width": 600,
+     "height": 720,
+     "depth": 300,
+     "doors": 1,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 1,
+     "zone": "prep",
+     "opening": "hinged"
+    },
+    {
+     "id": "K1_3",
+     "type": "upper_base",
+     "width": 600,
+     "height": 720,
+     "depth": 300,
+     "doors": 1,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 1,
+     "zone": "prep",
+     "opening": "hinged"
+    },
+    {
+     "id": "K1_4",
+     "type": "upper_base",
+     "width": 600,
+     "height": 720,
+     "depth": 300,
+     "doors": 1,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 1,
+     "zone": "prep",
+     "opening": "hinged"
+    },
+    {
+     "id": "K2_0",
+     "type": "penal",
+     "width": 600,
+     "height": 2100,
+     "depth": 560,
+     "doors": 2,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 2,
+     "zone": "prep",
+     "opening": "hinged",
+     "door_system": "hinged"
+    },
+    {
+     "id": "K2_1",
+     "type": "penal",
+     "width": 600,
+     "height": 2100,
+     "depth": 560,
+     "doors": 2,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 2,
+     "zone": "prep",
+     "opening": "hinged",
+     "door_system": "hinged"
+    }
+   ],
+   "purpose_counts": {
+    "cups": 1,
+    "dishes": 1,
+    "dry_goods": 1,
+    "general_storage": 6,
+    "large_utensils": 1,
+    "pots": 1,
+    "seasonal_storage": 1
+   },
+   "purposes": {
+    "K0_0": "pots",
+    "K0_1": "large_utensils",
+    "K0_2": "dry_goods",
+    "K0_3": "general_storage",
+    "K0_4": "general_storage",
+    "K1_0": "dishes",
+    "K1_1": "cups",
+    "K1_2": "general_storage",
+    "K1_3": "general_storage",
+    "K1_4": "general_storage",
+    "K2_0": "seasonal_storage",
+    "K2_1": "general_storage"
+   },
+   "unresolved": [],
+   "drawer_selections": {},
+   "cost_price": 100408.9,
+   "final_cash": 332915.9,
+   "missing_prices": [],
+   "can_issue_kp": false,
+   "lines": [
+    {
+     "kind": "ldsp",
+     "name": "ЛДСП LAMARTY однотон",
+     "quantity": 5.0,
+     "unit": "лист",
+     "unit_price": 5100.0,
+     "amount": 25500.0,
+     "sku": "CAT-00302",
+     "price_source": "selected"
+    },
+    {
+     "kind": "hdf",
+     "name": "ХДФ (задние стенки)",
+     "quantity": 2.0,
+     "unit": "лист",
+     "unit_price": 1380.0,
+     "amount": 2760.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка 0,4 мм (0.4 мм)",
+     "quantity": 151.0,
+     "unit": "м",
+     "unit_price": 17.5,
+     "amount": 2642.5,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка 0,8 мм (0.8 мм)",
+     "quantity": 44.0,
+     "unit": "м",
+     "unit_price": 34.0,
+     "amount": 1496.0,
+     "sku": "",
+     "price_source": "selected"
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка МДФ 1 мм (1 мм)",
+     "quantity": 59.0,
+     "unit": "м",
+     "unit_price": 45.0,
+     "amount": 2655.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "facade",
+     "name": "Фасады EVOGLOSS 18мм",
+     "quantity": 4.0,
+     "unit": "лист",
+     "unit_price": 6800.0,
+     "amount": 27200.0,
+     "sku": "CAT-00306",
+     "price_source": "selected"
+    },
+    {
+     "kind": "hinge",
+     "name": "Петли",
+     "quantity": 36.0,
+     "unit": "шт",
+     "unit_price": 357.0,
+     "amount": 12852.0,
+     "sku": "",
+     "price_source": "selected"
+    },
+    {
+     "kind": "gola",
+     "name": "GOLA горизонтальный (3 м)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 3550.0,
+     "amount": 3550.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "gola",
+     "name": "GOLA вертикальный (3 м)",
+     "quantity": 2.0,
+     "unit": "шт",
+     "unit_price": 1835.0,
+     "amount": 3670.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "led",
+     "name": "LED-лента",
+     "quantity": 2.1,
+     "unit": "м",
+     "unit_price": 364.0,
+     "amount": 764.4,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "led",
+     "name": "Профиль для подсветки (3 м)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1651.0,
+     "amount": 1651.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "led",
+     "name": "Блок питания LED",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1171.0,
+     "amount": 1171.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "led",
+     "name": "Датчик LED",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1555.0,
+     "amount": 1555.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "countertop",
+     "name": "Столешница",
+     "quantity": 3.52,
+     "unit": "м",
+     "unit_price": 2500.0,
+     "amount": 8800.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "fastener",
+     "name": "Конфирмат 7×50",
+     "quantity": 221.0,
+     "unit": "шт",
+     "unit_price": 2.0,
+     "amount": 442.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "fastener",
+     "name": "Регулируемая опора",
+     "quantity": 20.0,
+     "unit": "шт",
+     "unit_price": 50.0,
+     "amount": 1000.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "fastener",
+     "name": "Настенный подвес",
+     "quantity": 10.0,
+     "unit": "шт",
+     "unit_price": 120.0,
+     "amount": 1200.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "fastener",
+     "name": "Цоколь ПВХ (4 м)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1500.0,
+     "amount": 1500.0,
+     "sku": "",
+     "price_source": "price_book"
+    }
+   ],
+   "line_total": 100408.9
+  },
+  "wardrobe": {
+   "room_type": "wardrobe",
+   "zone_type": "Гардеробная",
+   "tier": "standard",
+   "external_params": [
+    {
+     "id": "W0_0",
+     "type": "penal",
+     "width": 2000,
+     "height": 2550,
+     "depth": 550,
+     "doors": 4,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 4,
+     "zone": "storage",
+     "opening": "hinged",
+     "door_system": "hinged"
+    }
+   ],
+   "purpose_counts": {
+    "hanging_long": 1
+   },
+   "purposes": {
+    "W0_0": "hanging_long"
+   },
+   "unresolved": [],
+   "drawer_selections": {},
+   "cost_price": 47540.5,
+   "final_cash": 165054.5,
+   "missing_prices": [],
+   "can_issue_kp": false,
+   "lines": [
+    {
+     "kind": "ldsp",
+     "name": "ЛДСП LAMARTY однотон",
+     "quantity": 3.0,
+     "unit": "лист",
+     "unit_price": 5100.0,
+     "amount": 15300.0,
+     "sku": "CAT-00302",
+     "price_source": "selected"
+    },
+    {
+     "kind": "hdf",
+     "name": "ХДФ (задние стенки)",
+     "quantity": 2.0,
+     "unit": "лист",
+     "unit_price": 1380.0,
+     "amount": 2760.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка 0,4 мм (0.4 мм)",
+     "quantity": 39.0,
+     "unit": "м",
+     "unit_price": 17.5,
+     "amount": 682.5,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка 0,8 мм (0.8 мм)",
+     "quantity": 17.0,
+     "unit": "м",
+     "unit_price": 34.0,
+     "amount": 578.0,
+     "sku": "",
+     "price_source": "selected"
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка МДФ 1 мм (1 мм)",
+     "quantity": 32.0,
+     "unit": "м",
+     "unit_price": 45.0,
+     "amount": 1440.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "facade",
+     "name": "Фасады EVOGLOSS 18мм",
+     "quantity": 2.0,
+     "unit": "лист",
+     "unit_price": 6800.0,
+     "amount": 13600.0,
+     "sku": "CAT-00306",
+     "price_source": "selected"
+    },
+    {
+     "kind": "hinge",
+     "name": "Петли",
+     "quantity": 16.0,
+     "unit": "шт",
+     "unit_price": 357.0,
+     "amount": 5712.0,
+     "sku": "",
+     "price_source": "selected"
+    },
+    {
+     "kind": "handle",
+     "name": "Ручки",
+     "quantity": 8.0,
+     "unit": "шт",
+     "unit_price": 550.0,
+     "amount": 4400.0,
+     "sku": "",
+     "price_source": "selected"
+    },
+    {
+     "kind": "fastener",
+     "name": "Конфирмат 7×50",
+     "quantity": 31.0,
+     "unit": "шт",
+     "unit_price": 2.0,
+     "amount": 62.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "rod",
+     "name": "Штанга круглая D25",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 407.0,
+     "amount": 407.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "rod",
+     "name": "Штанга прямоугольная (антискользящая)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 2599.0,
+     "amount": 2599.0,
+     "sku": "",
+     "price_source": "price_book"
+    }
+   ],
+   "line_total": 47540.5
+  },
+  "cabinet": {
+   "room_type": "storage",
+   "zone_type": "Кабинет",
+   "tier": "standard",
+   "external_params": [
+    {
+     "id": "C0_0",
+     "type": "penal",
+     "width": 1000,
+     "height": 2550,
+     "depth": 450,
+     "doors": 2,
+     "drawers": 0,
+     "open_sections": 0,
+     "shelves": 5,
+     "zone": "storage",
+     "opening": "hinged",
+     "door_system": "hinged"
+    }
+   ],
+   "purpose_counts": {
+    "documents": 1
+   },
+   "purposes": {
+    "C0_0": "documents"
+   },
+   "unresolved": [],
+   "drawer_selections": {},
+   "cost_price": 25128.0,
+   "final_cash": 93894.0,
+   "missing_prices": [],
+   "can_issue_kp": false,
+   "lines": [
+    {
+     "kind": "ldsp",
+     "name": "ЛДСП LAMARTY однотон",
+     "quantity": 2.0,
+     "unit": "лист",
+     "unit_price": 5100.0,
+     "amount": 10200.0,
+     "sku": "CAT-00302",
+     "price_source": "selected"
+    },
+    {
+     "kind": "hdf",
+     "name": "ХДФ (задние стенки)",
+     "quantity": 1.0,
+     "unit": "лист",
+     "unit_price": 1380.0,
+     "amount": 1380.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка 0,4 мм (0.4 мм)",
+     "quantity": 32.0,
+     "unit": "м",
+     "unit_price": 17.5,
+     "amount": 560.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка 0,8 мм (0.8 мм)",
+     "quantity": 10.0,
+     "unit": "м",
+     "unit_price": 34.0,
+     "amount": 340.0,
+     "sku": "",
+     "price_source": "selected"
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка МДФ 1 мм (1 мм)",
+     "quantity": 16.0,
+     "unit": "м",
+     "unit_price": 45.0,
+     "amount": 720.0,
+     "sku": "",
+     "price_source": "price_book"
+    },
+    {
+     "kind": "facade",
+     "name": "Фасады EVOGLOSS 18мм",
+     "quantity": 1.0,
+     "unit": "лист",
+     "unit_price": 6800.0,
+     "amount": 6800.0,
+     "sku": "CAT-00306",
+     "price_source": "selected"
+    },
+    {
+     "kind": "hinge",
+     "name": "Петли",
+     "quantity": 8.0,
+     "unit": "шт",
+     "unit_price": 357.0,
+     "amount": 2856.0,
+     "sku": "",
+     "price_source": "selected"
+    },
+    {
+     "kind": "handle",
+     "name": "Ручки",
+     "quantity": 4.0,
+     "unit": "шт",
+     "unit_price": 550.0,
+     "amount": 2200.0,
+     "sku": "",
+     "price_source": "selected"
+    },
+    {
+     "kind": "fastener",
+     "name": "Конфирмат 7×50",
+     "quantity": 36.0,
+     "unit": "шт",
+     "unit_price": 2.0,
+     "amount": 72.0,
+     "sku": "",
+     "price_source": "price_book"
+    }
+   ],
+   "line_total": 25128.0
+  }
+ },
+ "rational_reference": {
+  "cost_price": 116122.0,
+  "final_cash": 382807.0,
+  "missing_prices": [],
+  "unresolved": [
+   {
+    "front": "T1_lift",
+    "field": "hardware_selection"
+   },
+   {
+    "front": "L3_r1",
+    "field": "hardware_selection"
+   },
+   {
+    "front": "L3_r2",
+    "field": "hardware_selection"
+   },
+   {
+    "front": "L3_r3",
+    "field": "hardware_selection"
+   },
+   {
+    "front": "L3_r4",
+    "field": "hardware_selection"
+   }
+  ],
+  "drawer_selections": {
+   "L3_r1": {
+    "id": 417,
+    "sku": "CAT-00417",
+    "name": "Стандартный ящик тонкий СТАРТ h=116 мм для средних фасадов",
+    "brand": "BOYARD СТАРТ",
+    "price": 1910.0,
+    "unit": "шт",
+    "height_mm": 116.0,
+    "status": "selected",
+    "stage": "candidate_selected",
+    "compatibility_status": "unconfirmed",
+    "price_status": "confirmed",
+    "stages": {
+     "proposed": true,
+     "candidate_selected": true,
+     "compatibility_confirmed": false,
+     "price_confirmed": true
+    },
+    "purpose": "cutlery",
+    "checks": {
+     "front_width_mm": 594.0,
+     "front_height_mm": 176.2,
+     "module_depth_mm": 560.0,
+     "max_box_height_mm": 173.2,
+     "soft_close": false,
+     "soft_close_status": "unconfirmed",
+     "load_class": "shallow",
+     "compatible_candidates": 6
+    },
+    "manufacturer_confirmation_required": true,
+    "soft_close_status": "unconfirmed",
+    "reasons": []
+   },
+   "L3_r2": {
+    "id": 416,
+    "sku": "CAT-00416",
+    "name": "Стандартный ящик тонкий СТАРТ h=86 мм для низких фасадов",
+    "brand": "BOYARD СТАРТ",
+    "price": 1656.0,
+    "unit": "шт",
+    "height_mm": 86.0,
+    "status": "selected",
+    "stage": "candidate_selected",
+    "compatibility_status": "unconfirmed",
+    "price_status": "confirmed",
+    "stages": {
+     "proposed": true,
+     "candidate_selected": true,
+     "compatibility_confirmed": false,
+     "price_confirmed": true
+    },
+    "purpose": "utensils",
+    "checks": {
+     "front_width_mm": 594.0,
+     "front_height_mm": 176.2,
+     "module_depth_mm": 560.0,
+     "max_box_height_mm": 173.2,
+     "soft_close": false,
+     "soft_close_status": "unconfirmed",
+     "load_class": "shallow",
+     "compatible_candidates": 6
+    },
+    "manufacturer_confirmation_required": true,
+    "soft_close_status": "unconfirmed",
+    "reasons": []
+   },
+   "L3_r3": {
+    "id": 418,
+    "sku": "CAT-00418",
+    "name": "Стандартный ящик тонкий СТАРТ h=167 мм для высоких фасадов",
+    "brand": "BOYARD СТАРТ",
+    "price": 2250.0,
+    "unit": "шт",
+    "height_mm": 167.0,
+    "status": "selected",
+    "stage": "candidate_selected",
+    "compatibility_status": "unconfirmed",
+    "price_status": "confirmed",
+    "stages": {
+     "proposed": true,
+     "candidate_selected": true,
+     "compatibility_confirmed": false,
+     "price_confirmed": true
+    },
+    "purpose": "pots",
+    "checks": {
+     "front_width_mm": 594.0,
+     "front_height_mm": 176.2,
+     "module_depth_mm": 560.0,
+     "max_box_height_mm": 173.2,
+     "soft_close": false,
+     "soft_close_status": "unconfirmed",
+     "load_class": "high",
+     "compatible_candidates": 6
+    },
+    "manufacturer_confirmation_required": true,
+    "soft_close_status": "unconfirmed",
+    "reasons": []
+   },
+   "L3_r4": {
+    "id": 418,
+    "sku": "CAT-00418",
+    "name": "Стандартный ящик тонкий СТАРТ h=167 мм для высоких фасадов",
+    "brand": "BOYARD СТАРТ",
+    "price": 2250.0,
+    "unit": "шт",
+    "height_mm": 167.0,
+    "status": "selected",
+    "stage": "candidate_selected",
+    "compatibility_status": "unconfirmed",
+    "price_status": "confirmed",
+    "stages": {
+     "proposed": true,
+     "candidate_selected": true,
+     "compatibility_confirmed": false,
+     "price_confirmed": true
+    },
+    "purpose": "dry_goods",
+    "checks": {
+     "front_width_mm": 594.0,
+     "front_height_mm": 176.2,
+     "module_depth_mm": 560.0,
+     "max_box_height_mm": 173.2,
+     "soft_close": false,
+     "soft_close_status": "unconfirmed",
+     "load_class": "medium",
+     "compatible_candidates": 6
+    },
+    "manufacturer_confirmation_required": true,
+    "soft_close_status": "unconfirmed",
+    "reasons": []
+   }
+  },
+  "purpose_counts": {
+   "cups": 1,
+   "cutlery": 1,
+   "dishes": 1,
+   "dry_goods": 1,
+   "general_storage": 1,
+   "large_utensils": 1,
+   "pots": 1,
+   "utensils": 1
+  },
+  "lines": [
+   {
+    "kind": "ldsp",
+    "name": "ЛДСП LAMARTY однотон",
+    "quantity": 5.0,
+    "unit": "лист",
+    "unit_price": 5100.0,
+    "amount": 25500.0,
+    "sku": "CAT-00302"
+   },
+   {
+    "kind": "hdf",
+    "name": "ХДФ (задние стенки)",
+    "quantity": 2.0,
+    "unit": "лист",
+    "unit_price": 1380.0,
+    "amount": 2760.0,
+    "sku": ""
+   },
+   {
+    "kind": "edge",
+    "name": "Кромка 0,4 мм (0.4 мм)",
+    "quantity": 112.0,
+    "unit": "м",
+    "unit_price": 17.5,
+    "amount": 1960.0,
+    "sku": ""
+   },
+   {
+    "kind": "edge",
+    "name": "Кромка 0,8 мм (0.8 мм)",
+    "quantity": 47.0,
+    "unit": "м",
+    "unit_price": 34.0,
+    "amount": 1598.0,
+    "sku": ""
+   },
+   {
+    "kind": "edge",
+    "name": "Кромка МДФ 1 мм (1 мм)",
+    "quantity": 31.0,
+    "unit": "м",
+    "unit_price": 45.0,
+    "amount": 1395.0,
+    "sku": ""
+   },
+   {
+    "kind": "facade",
+    "name": "Фасады EVOGLOSS 18мм",
+    "quantity": 2.0,
+    "unit": "лист",
+    "unit_price": 6800.0,
+    "amount": 13600.0,
+    "sku": "CAT-00306"
+   },
+   {
+    "kind": "hinge",
+    "name": "Петли",
+    "quantity": 14.0,
+    "unit": "шт",
+    "unit_price": 357.0,
+    "amount": 4998.0,
+    "sku": ""
+   },
+   {
+    "kind": "hinge",
+    "name": "Петли для стеклянных фасадов",
+    "quantity": 6.0,
+    "unit": "шт",
+    "unit_price": 150.0,
+    "amount": 900.0,
+    "sku": "CAT-00115"
+   },
+   {
+    "kind": "drawer",
+    "name": "Стандартный ящик тонкий СТАРТ h=116 мм для средних фасадов",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 1910.0,
+    "amount": 1910.0,
+    "sku": "CAT-00417"
+   },
+   {
+    "kind": "drawer",
+    "name": "Стандартный ящик тонкий СТАРТ h=86 мм для низких фасадов",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 1656.0,
+    "amount": 1656.0,
+    "sku": "CAT-00416"
+   },
+   {
+    "kind": "drawer",
+    "name": "Стандартный ящик тонкий СТАРТ h=167 мм для высоких фасадов",
+    "quantity": 2.0,
+    "unit": "шт",
+    "unit_price": 2250.0,
+    "amount": 4500.0,
+    "sku": "CAT-00418"
+   },
+   {
+    "kind": "lift",
+    "name": "Подъёмник (lift)",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 1829.0,
+    "amount": 1829.0,
+    "sku": "CAT-00375"
+   },
+   {
+    "kind": "gola",
+    "name": "GOLA горизонтальный (3 м)",
+    "quantity": 2.0,
+    "unit": "шт",
+    "unit_price": 3550.0,
+    "amount": 7100.0,
+    "sku": ""
+   },
+   {
+    "kind": "gola",
+    "name": "GOLA вертикальный (3 м)",
+    "quantity": 2.0,
+    "unit": "шт",
+    "unit_price": 1835.0,
+    "amount": 3670.0,
+    "sku": ""
+   },
+   {
+    "kind": "led",
+    "name": "LED-лента",
+    "quantity": 5.0,
+    "unit": "м",
+    "unit_price": 364.0,
+    "amount": 1820.0,
+    "sku": ""
+   },
+   {
+    "kind": "led",
+    "name": "Профиль для подсветки (3 м)",
+    "quantity": 2.0,
+    "unit": "шт",
+    "unit_price": 1651.0,
+    "amount": 3302.0,
+    "sku": ""
+   },
+   {
+    "kind": "led",
+    "name": "Блок питания LED",
+    "quantity": 2.0,
+    "unit": "шт",
+    "unit_price": 1171.0,
+    "amount": 2342.0,
+    "sku": ""
+   },
+   {
+    "kind": "led",
+    "name": "Датчик LED",
+    "quantity": 2.0,
+    "unit": "шт",
+    "unit_price": 1555.0,
+    "amount": 3110.0,
+    "sku": ""
+   },
+   {
+    "kind": "fastener",
+    "name": "Конфирмат 7×50",
+    "quantity": 146.0,
+    "unit": "шт",
+    "unit_price": 2.0,
+    "amount": 292.0,
+    "sku": ""
+   },
+   {
+    "kind": "fastener",
+    "name": "Регулируемая опора",
+    "quantity": 18.0,
+    "unit": "шт",
+    "unit_price": 50.0,
+    "amount": 900.0,
+    "sku": ""
+   },
+   {
+    "kind": "fastener",
+    "name": "Настенный подвес",
+    "quantity": 6.0,
+    "unit": "шт",
+    "unit_price": 120.0,
+    "amount": 720.0,
+    "sku": ""
+   },
+   {
+    "kind": "fastener",
+    "name": "Цоколь ПВХ (4 м)",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 1500.0,
+    "amount": 1500.0,
+    "sku": ""
+   },
+   {
+    "kind": "fastener",
+    "name": "Решётка вентиляции",
+    "quantity": 2.0,
+    "unit": "шт",
+    "unit_price": 1000.0,
+    "amount": 2000.0,
+    "sku": ""
+   },
+   {
+    "kind": "cutlery_tray",
+    "name": "Лоток для столовых приборов",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 1200.0,
+    "amount": 1200.0,
+    "sku": ""
+   },
+   {
+    "kind": "drying_rack",
+    "name": "Сушка для посуды (alba)",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 3500.0,
+    "amount": 3500.0,
+    "sku": ""
+   },
+   {
+    "kind": "hygienic_mat",
+    "name": "Гигиенический поддон / коврик",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 2060.0,
+    "amount": 2060.0,
+    "sku": ""
+   },
+   {
+    "kind": "facade",
+    "name": "Алюминиевый фасад витрины (комплект: 2 стеклянные двери, 6 стеклянных полок, алюминиевые рамки)",
+    "quantity": 1.0,
+    "unit": "компл",
+    "unit_price": 20000.0,
+    "amount": 20000.0,
+    "sku": "ARCH-ALUM-SHOWCASE"
+   }
+  ],
+  "line_total": 116122.0,
+  "statuses": {
+   "proposed": "наполнение и требования предложены",
+   "candidate_selected": "кандидат с ценой выбран, но совместимость не подтверждена",
+   "compatibility_confirmed": false,
+   "price_confirmed": true,
+   "note": "неподтверждённые требования сохранены в unresolved; наличие цены у кандидата не является подтверждением"
+  }
+ },
+ "universal_checks": {
+  "three_orders_present": true,
+  "three_orders_no_missing": true,
+  "independent_a_line_total_matches": true,
+  "independent_a_within_5": true,
+  "aluminum_kit_not_global": true,
+  "unresolved_not_cleared_by_price": true
+ },
+ "timing": {
+  "script_total_seconds": 5.91
+ }
+}

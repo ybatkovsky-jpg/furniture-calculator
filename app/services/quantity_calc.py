@@ -198,6 +198,7 @@ class MaterialQuantities:
     # Столешница
     countertop_length_m: float = 0    # общая длина столешницы (м)
     countertop_depth_mm: int = 0      # глубина столешницы
+    glass_shelves_area_m2: float = 0  # стеклянные полки (отдельно от ЛДСП)
 
     # Крепёж
     confirmat_count: int = 0          # конфирматы 7×50
@@ -534,6 +535,14 @@ def calculate_quantities(
         )
         if getattr(module, "sales_explicit_shelves", False) and not (is_table or is_counter):
             shelf_count = max(0, module.shelves)
+        glass_shelf_count = 0
+        if str(getattr(module, "shelf_kind", None) or "").lower() == "glass":
+            glass_shelf_count = shelf_count
+            shelf_count = 0
+            q.glass_shelves_area_m2 += (
+                max(0.0, w_m - 0.032) * max(0.0, d_m - 0.030)
+                * glass_shelf_count * qty
+            )
         shelf_area      = w_m * d_m * shelf_count
 
         front_back_area = 2 * (w_m * h_m) if is_counter else 0.0

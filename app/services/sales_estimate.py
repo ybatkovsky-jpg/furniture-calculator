@@ -100,6 +100,9 @@ def to_engine_modules(modules: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "facades": {"count": hinged + lift} if hinged + lift else {"count": 0},
             "drawers": {"count": drawers} if drawers else {"count": 0},
             "shelves": 0 if shelves is None else int(shelves),
+            "shelf_kind": module.get("shelf_kind"),
+            "door_system": module.get("door_system"),
+            "handle_mode": module.get("handle_mode"),
             "has_glass": bool(module.get("kind") == "upper_glass"),
         })
     return result

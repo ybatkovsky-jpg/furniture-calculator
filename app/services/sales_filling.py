@@ -33,6 +33,50 @@ CABINET_PURPOSES = {
     "open": ("display_storage",),
 }
 
+ROOM_DRAWER_PURPOSES = {
+    "kitchen": DRAWER_PURPOSES,
+    "wardrobe": {
+        "shallow": ("socks", "accessories", "jewelry"),
+        "deep": ("sweaters", "linen", "shoes"),
+        "unknown": ("general_storage",),
+    },
+    "bathroom": {
+        "shallow": ("cosmetics", "accessories", "medicine"),
+        "deep": ("towels", "linen", "household"),
+        "unknown": ("general_storage",),
+    },
+    "storage": {
+        "shallow": ("stationery", "small_accessories", "tools"),
+        "deep": ("documents", "archives", "household"),
+        "unknown": ("general_storage",),
+    },
+}
+
+ROOM_CABINET_PURPOSES = {
+    "kitchen": CABINET_PURPOSES,
+    "wardrobe": {
+        "penal": ("hanging_long", "hanging_short", "shelves", "seasonal_storage"),
+        "wardrobe": (
+            "hanging_long", "hanging_short", "shelves", "seasonal_storage",
+        ),
+        "lower_base": ("shoes", "drawers", "household"),
+        "upper_base": ("seasonal_storage", "shelves"),
+        "open": ("display_storage", "shelves"),
+    },
+    "bathroom": {
+        "lower_base": ("towels", "cosmetics", "household"),
+        "upper_base": ("cosmetics", "towels", "medicine"),
+        "penal": ("towels", "linen", "cosmetics"),
+        "open": ("cosmetics", "towels"),
+    },
+    "storage": {
+        "penal": ("documents", "archives", "shelves", "household"),
+        "lower_base": ("household", "bulky", "documents"),
+        "upper_base": ("display_storage", "documents", "cups"),
+        "open": ("display_storage", "shelves"),
+    },
+}
+
 
 def _positive(value: Any) -> float | None:
     if isinstance(value, bool):
@@ -125,6 +169,7 @@ def propose_kitchen_filling(
     hinge_policy: dict | None = None,
     shelf_defaults: dict[str, int] | None = None,
     company_rules: dict | None = None,
+    room_type: str = "kitchen",
 ) -> dict:
     """Create a deterministic proposal; one call represents ONE kitchen.
 
@@ -138,6 +183,10 @@ def propose_kitchen_filling(
     """
     if not isinstance(modules, list) or not modules:
         raise ValueError("modules must be a non-empty list")
+    if room_type not in ROOM_DRAWER_PURPOSES:
+        raise ValueError(f"unsupported room_type: {room_type}")
+    drawer_purposes = ROOM_DRAWER_PURPOSES[room_type]
+    cabinet_purposes = ROOM_CABINET_PURPOSES[room_type]
     if company_rules is None:
         try:
             from app.services.sales_rules import company_filling_defaults
@@ -258,9 +307,9 @@ def propose_kitchen_filling(
     ))
     for row, front in drawers:
         storage_class = front.get("storage_class") or "unknown"
-        if storage_class not in DRAWER_PURPOSES:
+        if storage_class not in drawer_purposes:
             raise ValueError("invalid drawer storage_class")
-        choices = DRAWER_PURPOSES[storage_class]
+        choices = drawer_purposes[storage_class]
         if storage_class == "deep" and row.get("zone") != "cooking":
             choices = ("dry_goods", "pots", "large_utensils")
         purpose = next((p for p in choices if not used[p]), "general_storage")
@@ -271,7 +320,7 @@ def propose_kitchen_filling(
             blockers.append({"front": front["id"], "field": "storage_class"})
 
     for row in sorted(cabinet_candidates, key=lambda value: value["id"]):
-        choices = CABINET_PURPOSES.get(row["kind"], ("general_storage",))
+        choices = cabinet_purposes.get(row["kind"], ("general_storage",))
         purpose = next((p for p in choices if not used[p]), "general_storage")
         used[purpose] += 1
         row["filling_proposal"].update(

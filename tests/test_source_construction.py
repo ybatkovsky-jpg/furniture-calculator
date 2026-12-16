@@ -6,6 +6,7 @@ from app.services.source_construction import (
     load_elements_report,
     load_materials_report,
     load_source_panels,
+    load_source_profiles,
     source_panel_summary,
     source_panel_tree,
 )
@@ -60,3 +61,17 @@ def test_source_materials_and_elements_reports_are_parsed(tmp_path) -> None:
         {"name": "петля накладная", "quantity": 16.0},
         {"name": "саморез 4х16", "quantity": 64.0},
     ]
+
+
+def test_source_profile_rows_keep_length_and_section(tmp_path) -> None:
+    details = tmp_path / "details.txt"
+    details.write_text(
+        "Профиль GOLA в модуль\t18\t20\t568\t3\tЦвета\\Белый\n",
+        encoding="utf-8",
+    )
+    rows = load_source_profiles(details)
+    assert len(rows) == 1
+    assert rows[0]["length_mm"] == 568
+    assert rows[0]["quantity"] == 3
+    assert rows[0]["width_mm"] == 18
+    assert rows[0]["height_mm"] == 20

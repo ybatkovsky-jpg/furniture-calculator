@@ -124,6 +124,9 @@ def load_source_profiles(details_path: str | Path) -> list[dict[str, Any]]:
         rows.append({
             "line": line_number,
             "name": name,
+            "width_mm": round(dimensions[0], 2),
+            "height_mm": round(dimensions[1], 2),
+            "thickness_mm": round(dimensions[2], 2),
             "length_mm": round(max(dimensions), 2),
             "quantity": int(parsed.get("quantity") or 0),
             "material": str(parsed.get("material") or ""),

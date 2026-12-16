@@ -19,6 +19,7 @@ if str(ROOT) not in sys.path:
 
 from app.services.source_construction import (
     load_source_panels,
+    load_source_profiles,
     source_panel_tree,
 )
 from scripts.bazis_script_runner import run_script
@@ -99,6 +100,29 @@ def main() -> int:
     args = parser.parse_args()
     rows = load_source_panels(args.details)
     tree = source_panel_tree(rows, project_name=args.project_id)
+    for profile in load_source_profiles(args.details):
+        dimensions = sorted(
+            [
+                float(profile["width_mm"]),
+                float(profile["height_mm"]),
+                float(profile["thickness_mm"]),
+            ]
+        )
+        length = float(profile["length_mm"])
+        section_height = dimensions[-1] if length != dimensions[-1] else dimensions[-2]
+        section_thickness = dimensions[0]
+        for index in range(int(profile["quantity"])):
+            tree["panels"].append({
+                "index": len(tree["panels"]),
+                "name": profile["name"] or f"profile-{profile['line']}-{index}",
+                "material": profile["material"],
+                "w": length,
+                "h": section_height,
+                "t": section_thickness,
+                "source_line": profile["line"],
+                "source_material": profile["material"],
+                "source_quantity_index": index,
+            })
     panels = layout_panels(tree["panels"])
     if not panels:
         print("нет панелей")

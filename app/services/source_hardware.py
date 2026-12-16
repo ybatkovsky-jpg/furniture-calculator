@@ -11,7 +11,6 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
-
 _ROW = str.maketrans("", "", " \t\r\n")
 
 

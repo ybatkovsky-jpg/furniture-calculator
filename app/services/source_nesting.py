@@ -40,8 +40,8 @@ def nest_source_panels(rows: list[dict[str, Any]]) -> dict[str, Any]:
             module_id="SOURCE",
             name=str(row.get("name") or f"panel-{index}"),
             material=material,
-            width_mm=int(round(float(row["width_mm"]))),
-            height_mm=int(round(float(row["height_mm"]))),
+            width_mm=round(float(row["width_mm"])),
+            height_mm=round(float(row["height_mm"])),
             thickness_mm=float(row["thickness_mm"]),
             quantity=int(row["quantity"]),
         ))

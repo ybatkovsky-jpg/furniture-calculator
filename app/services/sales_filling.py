@@ -163,7 +163,7 @@ def propose_kitchen_filling(
 
     for row in rows:
         if not isinstance(row, dict):
-            raise ValueError("each module must be an object")
+            raise TypeError("each module must be an object")
         mid = _identifier(row.get("id"), "module id")
         row["id"] = mid
         if mid in module_ids:
@@ -178,7 +178,7 @@ def propose_kitchen_filling(
             if _positive(row.get(key)) is None:
                 blockers.append({"module": mid, "field": key})
         if not isinstance(row.get("fronts"), list):
-            raise ValueError(f"{mid}: explicit fronts list required")
+            raise TypeError(f"{mid}: explicit fronts list required")
         proposal = {"status": "proposed", "shelves": None, "purpose": None}
         row["filling_proposal"] = proposal
         purpose = row.get("purpose")
@@ -193,7 +193,7 @@ def propose_kitchen_filling(
             proposal["note"] = "No automatic storage or shelves in service space."
         for front in row["fronts"]:
             if not isinstance(front, dict):
-                raise ValueError(f"{mid}: each front must be an object")
+                raise TypeError(f"{mid}: each front must be an object")
             fid = _identifier(front.get("id"), "front id")
             front["id"] = fid
             if fid in front_ids:

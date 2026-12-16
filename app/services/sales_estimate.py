@@ -171,7 +171,7 @@ def estimate_sales_kitchen(
 
 __all__ = [
     "default_sales_selection",
-    "sales_contract_issues",
     "estimate_sales_kitchen",
+    "sales_contract_issues",
     "to_engine_modules",
 ]

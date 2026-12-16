@@ -1,0 +1,1285 @@
+{
+  "date": "2026-12-16",
+  "method": "reprocess_observation по сохранённым наблюдениям, без вызовов VLM",
+  "note": "Для пяти примеров альбома независимых меток координат и полного состава корпусов нет: локализация подтверждена только для E2E-03 по исходному SVG. Высоты/глубины примеров — стандартные допущения для сверки ширин, а не подтверждённые размеры.",
+  "e2e_03": {
+    "id": "e2e-03",
+    "labels": {
+      "width_mm": 4600,
+      "doors": 9,
+      "drawers": 4,
+      "carcasses": 6
+    },
+    "dimensions_input": {
+      "width_mm": 4600,
+      "height_mm": 2470,
+      "depth_mm": 600
+    },
+    "stages": {
+      "raw_observations": 8,
+      "parsed_observations": 8,
+      "explicit_carcasses": 0,
+      "unparsed": 0,
+      "grouped_into_carcasses": 6,
+      "children": 8,
+      "lost_after_grouping": 0,
+      "unaccounted": 0
+    },
+    "counts": {
+      "carcasses": 6,
+      "doors_model_raw": 7,
+      "doors_detected": 7,
+      "doors_label": 9,
+      "doors_delta": -2,
+      "drawers_model_raw": 3,
+      "drawers_detected": 3,
+      "drawers_label": 4,
+      "glass_objects": 2
+    },
+    "objects": [
+      {
+        "id": "C1",
+        "type": "lower_base",
+        "zone": "lower",
+        "bbox_pct": {
+          "x": 4.0,
+          "y": 61.0,
+          "w": 13.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "doors": 2,
+        "drawers": 0,
+        "niches": 0,
+        "appliances": 0,
+        "children": [
+          "door",
+          "door"
+        ]
+      },
+      {
+        "id": "C2",
+        "type": "lower_base",
+        "zone": "lower",
+        "bbox_pct": {
+          "x": 19.0,
+          "y": 61.0,
+          "w": 11.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "doors": 0,
+        "drawers": 3,
+        "niches": 0,
+        "appliances": 0,
+        "children": [
+          "drawer"
+        ]
+      },
+      {
+        "id": "C3",
+        "type": "lower_base",
+        "zone": "lower",
+        "bbox_pct": {
+          "x": 31.0,
+          "y": 61.0,
+          "w": 18.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "doors": 2,
+        "drawers": 0,
+        "niches": 0,
+        "appliances": 0,
+        "children": [
+          "door",
+          "door"
+        ]
+      },
+      {
+        "id": "C4",
+        "type": "lower_base",
+        "zone": "lower",
+        "bbox_pct": {
+          "x": 51.0,
+          "y": 61.0,
+          "w": 12.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "doors": 1,
+        "drawers": 0,
+        "niches": 0,
+        "appliances": 0,
+        "children": [
+          "glass"
+        ]
+      },
+      {
+        "id": "C5",
+        "type": "lower_base",
+        "zone": "lower",
+        "bbox_pct": {
+          "x": 66.0,
+          "y": 61.0,
+          "w": 16.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "doors": 1,
+        "drawers": 0,
+        "niches": 0,
+        "appliances": 0,
+        "children": [
+          "glass"
+        ]
+      },
+      {
+        "id": "C6",
+        "type": "penal",
+        "zone": "penal",
+        "bbox_pct": {
+          "x": 83.0,
+          "y": 21.0,
+          "w": 13.0,
+          "h": 59.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "doors": 1,
+        "drawers": 0,
+        "niches": 0,
+        "appliances": 0,
+        "children": [
+          "door"
+        ]
+      }
+    ],
+    "modules_mm": [
+      {
+        "type": "lower_base",
+        "width_mm": 722,
+        "height_mm": 850,
+        "depth_mm": 600,
+        "doors": 2,
+        "drawers": null,
+        "bbox_pct": {
+          "x": 4.0,
+          "y": 61.0,
+          "w": 13.0,
+          "h": 21.0,
+          "source": "facade_bbox",
+          "complete": true
+        }
+      },
+      {
+        "type": "lower_base",
+        "width_mm": 610,
+        "height_mm": 850,
+        "depth_mm": 600,
+        "doors": 0,
+        "drawers": 3,
+        "bbox_pct": {
+          "x": 19.0,
+          "y": 61.0,
+          "w": 11.0,
+          "h": 21.0,
+          "source": "facade_bbox",
+          "complete": true
+        }
+      },
+      {
+        "type": "lower_base",
+        "width_mm": 998,
+        "height_mm": 850,
+        "depth_mm": 600,
+        "doors": 2,
+        "drawers": null,
+        "bbox_pct": {
+          "x": 31.0,
+          "y": 61.0,
+          "w": 18.0,
+          "h": 21.0,
+          "source": "facade_bbox",
+          "complete": true
+        }
+      },
+      {
+        "type": "lower_base",
+        "width_mm": 665,
+        "height_mm": 850,
+        "depth_mm": 600,
+        "doors": 1,
+        "drawers": null,
+        "bbox_pct": {
+          "x": 51.0,
+          "y": 61.0,
+          "w": 12.0,
+          "h": 21.0,
+          "source": "facade_bbox",
+          "complete": true
+        }
+      },
+      {
+        "type": "lower_base",
+        "width_mm": 887,
+        "height_mm": 850,
+        "depth_mm": 600,
+        "doors": 1,
+        "drawers": null,
+        "bbox_pct": {
+          "x": 66.0,
+          "y": 61.0,
+          "w": 16.0,
+          "h": 21.0,
+          "source": "facade_bbox",
+          "complete": true
+        }
+      },
+      {
+        "type": "penal",
+        "width_mm": 720,
+        "height_mm": 2389,
+        "depth_mm": 600,
+        "doors": 1,
+        "drawers": null,
+        "bbox_pct": {
+          "x": 83.0,
+          "y": 21.0,
+          "w": 13.0,
+          "h": 59.0,
+          "source": "facade_bbox",
+          "complete": true
+        }
+      }
+    ],
+    "scale": {
+      "x_scale_mm_per_pct": 55.42168674698795,
+      "y_scale_mm_per_pct": 40.49180327868852,
+      "width_span_pct": 83.0
+    },
+    "unresolved": [],
+    "warnings": [],
+    "boundary_merges": 2,
+    "ground_truth_comparison": [
+      {
+        "id": "M1",
+        "expected_bbox_pct": {
+          "x": 4.152,
+          "w": 12.716,
+          "y": 59.34,
+          "h": 19.262
+        },
+        "detected_bbox_pct": {
+          "x": 4.0,
+          "y": 61.0,
+          "w": 13.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "delta_pct": {
+          "x": -0.152,
+          "w": 0.284,
+          "y": 1.66,
+          "h": 1.738
+        },
+        "expected_width_mm": 700,
+        "detected_width_mm": 722,
+        "expected_height_mm": 820,
+        "detected_height_mm": 850,
+        "expected_doors": 2,
+        "detected_doors": 2,
+        "expected_drawers": 0,
+        "detected_drawers": 0
+      },
+      {
+        "id": "M2",
+        "expected_bbox_pct": {
+          "x": 18.503,
+          "w": 10.9,
+          "y": 59.34,
+          "h": 19.262
+        },
+        "detected_bbox_pct": {
+          "x": 19.0,
+          "y": 61.0,
+          "w": 11.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "delta_pct": {
+          "x": 0.497,
+          "w": 0.1,
+          "y": 1.66,
+          "h": 1.738
+        },
+        "expected_width_mm": 600,
+        "detected_width_mm": 610,
+        "expected_height_mm": 820,
+        "detected_height_mm": 850,
+        "expected_doors": 0,
+        "detected_doors": 0,
+        "expected_drawers": 4,
+        "detected_drawers": 3
+      },
+      {
+        "id": "M3",
+        "expected_bbox_pct": {
+          "x": 31.038,
+          "w": 18.166,
+          "y": 59.34,
+          "h": 19.262
+        },
+        "detected_bbox_pct": {
+          "x": 31.0,
+          "y": 61.0,
+          "w": 18.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "delta_pct": {
+          "x": -0.038,
+          "w": -0.166,
+          "y": 1.66,
+          "h": 1.738
+        },
+        "expected_width_mm": 1000,
+        "detected_width_mm": 998,
+        "expected_height_mm": 820,
+        "detected_height_mm": 850,
+        "expected_doors": 2,
+        "detected_doors": 2,
+        "expected_drawers": 0,
+        "detected_drawers": 0
+      },
+      {
+        "id": "M4",
+        "expected_bbox_pct": {
+          "x": 50.839,
+          "w": 12.716,
+          "y": 61.689,
+          "h": 16.913
+        },
+        "detected_bbox_pct": {
+          "x": 51.0,
+          "y": 61.0,
+          "w": 12.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "delta_pct": {
+          "x": 0.161,
+          "w": -0.716,
+          "y": -0.689,
+          "h": 4.087
+        },
+        "expected_width_mm": 700,
+        "detected_width_mm": 665,
+        "expected_height_mm": 720,
+        "detected_height_mm": 850,
+        "expected_doors": 2,
+        "detected_doors": 1,
+        "expected_drawers": 0,
+        "detected_drawers": 0
+      },
+      {
+        "id": "M5",
+        "expected_bbox_pct": {
+          "x": 65.19,
+          "w": 16.349,
+          "y": 61.689,
+          "h": 16.913
+        },
+        "detected_bbox_pct": {
+          "x": 66.0,
+          "y": 61.0,
+          "w": 16.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "delta_pct": {
+          "x": 0.81,
+          "w": -0.349,
+          "y": -0.689,
+          "h": 4.087
+        },
+        "expected_width_mm": 900,
+        "detected_width_mm": 887,
+        "expected_height_mm": 720,
+        "detected_height_mm": 850,
+        "expected_doors": 2,
+        "detected_doors": 1,
+        "expected_drawers": 0,
+        "detected_drawers": 0
+      },
+      {
+        "id": "M6",
+        "expected_bbox_pct": {
+          "x": 83.175,
+          "w": 12.716,
+          "y": 20.582,
+          "h": 58.02
+        },
+        "detected_bbox_pct": {
+          "x": 83.0,
+          "y": 21.0,
+          "w": 13.0,
+          "h": 59.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "delta_pct": {
+          "x": -0.175,
+          "w": 0.284,
+          "y": 0.418,
+          "h": 0.98
+        },
+        "expected_width_mm": 700,
+        "detected_width_mm": 720,
+        "expected_height_mm": 2470,
+        "detected_height_mm": 2389,
+        "expected_doors": 1,
+        "detected_doors": 1,
+        "expected_drawers": 0,
+        "detected_drawers": 0
+      }
+    ]
+  },
+  "saved_examples": [
+    {
+      "id": "album-page-0001",
+      "labels": {
+        "width_mm": 1650,
+        "doors": 2,
+        "zone": "прихожая"
+      },
+      "dimensions_input": {
+        "width_mm": 1650.0,
+        "height_mm": 2500.0,
+        "depth_mm": 560.0
+      },
+      "stages": {
+        "raw_observations": 4,
+        "parsed_observations": 4,
+        "explicit_carcasses": 0,
+        "unparsed": 0,
+        "grouped_into_carcasses": 2,
+        "children": 4,
+        "lost_after_grouping": 0,
+        "unaccounted": 0
+      },
+      "counts": {
+        "carcasses": 2,
+        "doors_model_raw": 2,
+        "doors_detected": 2,
+        "doors_label": 2,
+        "doors_delta": 0,
+        "drawers_model_raw": 2,
+        "drawers_detected": 2,
+        "drawers_label": null,
+        "glass_objects": 0
+      },
+      "objects": [
+        {
+          "id": "C1",
+          "type": "penal",
+          "zone": "penal",
+          "bbox_pct": {
+            "x": 20.0,
+            "y": 34.0,
+            "w": 5.0,
+            "h": 6.0,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 0,
+          "drawers": 2,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "drawer",
+            "drawer"
+          ]
+        },
+        {
+          "id": "C2",
+          "type": "penal",
+          "zone": "penal",
+          "bbox_pct": {
+            "x": 25.0,
+            "y": 16.0,
+            "w": 10.0,
+            "h": 28.0,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 2,
+          "drawers": 0,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "door",
+            "door"
+          ]
+        }
+      ],
+      "modules_mm": [
+        {
+          "type": "penal",
+          "width_mm": 550,
+          "height_mm": 536,
+          "depth_mm": 560,
+          "doors": 0,
+          "drawers": 2,
+          "bbox_pct": {
+            "x": 20.0,
+            "y": 34.0,
+            "w": 5.0,
+            "h": 6.0,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        },
+        {
+          "type": "penal",
+          "width_mm": 1100,
+          "height_mm": 2500,
+          "depth_mm": 560,
+          "doors": 2,
+          "drawers": null,
+          "bbox_pct": {
+            "x": 25.0,
+            "y": 16.0,
+            "w": 10.0,
+            "h": 28.0,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        }
+      ],
+      "scale": {
+        "x_scale_mm_per_pct": 110.0,
+        "y_scale_mm_per_pct": 89.28571428571429,
+        "width_span_pct": 15.0
+      },
+      "unresolved": [],
+      "warnings": [],
+      "boundary_merges": 2
+    },
+    {
+      "id": "album-page-0002",
+      "labels": {
+        "width_mm": 4860,
+        "doors": 15,
+        "zone": "угловая кухня"
+      },
+      "dimensions_input": {
+        "width_mm": 4860.0,
+        "height_mm": 2500.0,
+        "depth_mm": 560.0
+      },
+      "stages": {
+        "raw_observations": 14,
+        "parsed_observations": 14,
+        "explicit_carcasses": 0,
+        "unparsed": 0,
+        "grouped_into_carcasses": 7,
+        "children": 14,
+        "lost_after_grouping": 0,
+        "unaccounted": 0
+      },
+      "counts": {
+        "carcasses": 7,
+        "doors_model_raw": 12,
+        "doors_detected": 12,
+        "doors_label": 15,
+        "doors_delta": -3,
+        "drawers_model_raw": 1,
+        "drawers_detected": 1,
+        "drawers_label": null,
+        "glass_objects": 0
+      },
+      "objects": [
+        {
+          "id": "C1",
+          "type": "lower_base",
+          "zone": "lower",
+          "bbox_pct": {
+            "x": 31.7,
+            "y": 29.2,
+            "w": 4.1,
+            "h": 7.0,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 1,
+          "drawers": 0,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "door"
+          ]
+        },
+        {
+          "id": "C2",
+          "type": "lower_base",
+          "zone": "lower",
+          "bbox_pct": {
+            "x": 36.9,
+            "y": 29.2,
+            "w": 15.2,
+            "h": 7.0,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 4,
+          "drawers": 0,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "door",
+            "door",
+            "door",
+            "door"
+          ]
+        },
+        {
+          "id": "C3",
+          "type": "open_unit",
+          "zone": "lower",
+          "bbox_pct": {
+            "x": 52.2,
+            "y": 29.2,
+            "w": 4.5,
+            "h": 7.0,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 0,
+          "drawers": 0,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "panel"
+          ]
+        },
+        {
+          "id": "C4",
+          "type": "lower_base",
+          "zone": "lower",
+          "bbox_pct": {
+            "x": 56.9,
+            "y": 29.2,
+            "w": 4.1,
+            "h": 7.0,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 0,
+          "drawers": 1,
+          "niches": 0,
+          "appliances": 1,
+          "children": [
+            "appliance"
+          ]
+        },
+        {
+          "id": "C5",
+          "type": "upper_base",
+          "zone": "upper",
+          "bbox_pct": {
+            "x": 36.9,
+            "y": 12.2,
+            "w": 17.5,
+            "h": 10.6,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 5,
+          "drawers": 0,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "door",
+            "door",
+            "door",
+            "door",
+            "door"
+          ]
+        },
+        {
+          "id": "C6",
+          "type": "upper_base",
+          "zone": "upper",
+          "bbox_pct": {
+            "x": 56.3,
+            "y": 12.2,
+            "w": 4.1,
+            "h": 10.6,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 1,
+          "drawers": 0,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "door"
+          ]
+        },
+        {
+          "id": "C7",
+          "type": "penal",
+          "zone": "penal",
+          "bbox_pct": {
+            "x": 62.3,
+            "y": 12.1,
+            "w": 1.9,
+            "h": 24.2,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 1,
+          "drawers": 0,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "door"
+          ]
+        }
+      ],
+      "modules_mm": [
+        {
+          "type": "lower_base",
+          "width_mm": 388,
+          "height_mm": 723,
+          "depth_mm": 560,
+          "doors": 1,
+          "drawers": null,
+          "bbox_pct": {
+            "x": 31.7,
+            "y": 29.2,
+            "w": 4.1,
+            "h": 7.0,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        },
+        {
+          "type": "lower_base",
+          "width_mm": 1438,
+          "height_mm": 723,
+          "depth_mm": 560,
+          "doors": 4,
+          "drawers": null,
+          "bbox_pct": {
+            "x": 36.9,
+            "y": 29.2,
+            "w": 15.2,
+            "h": 7.0,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        },
+        {
+          "type": "open_unit",
+          "width_mm": 425,
+          "height_mm": 723,
+          "depth_mm": 560,
+          "doors": 0,
+          "drawers": null,
+          "bbox_pct": {
+            "x": 52.2,
+            "y": 29.2,
+            "w": 4.5,
+            "h": 7.0,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        },
+        {
+          "type": "lower_base",
+          "width_mm": 388,
+          "height_mm": 723,
+          "depth_mm": 560,
+          "doors": 0,
+          "drawers": 1,
+          "bbox_pct": {
+            "x": 56.9,
+            "y": 29.2,
+            "w": 4.1,
+            "h": 7.0,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        },
+        {
+          "type": "upper_base",
+          "width_mm": 1656,
+          "height_mm": 1095,
+          "depth_mm": 560,
+          "doors": 5,
+          "drawers": null,
+          "bbox_pct": {
+            "x": 36.9,
+            "y": 12.2,
+            "w": 17.5,
+            "h": 10.6,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        },
+        {
+          "type": "upper_base",
+          "width_mm": 388,
+          "height_mm": 1095,
+          "depth_mm": 560,
+          "doors": 1,
+          "drawers": null,
+          "bbox_pct": {
+            "x": 56.3,
+            "y": 12.2,
+            "w": 4.1,
+            "h": 10.6,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        },
+        {
+          "type": "penal",
+          "width_mm": 180,
+          "height_mm": 2500,
+          "depth_mm": 560,
+          "doors": 1,
+          "drawers": null,
+          "bbox_pct": {
+            "x": 62.3,
+            "y": 12.1,
+            "w": 1.9,
+            "h": 24.2,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        }
+      ],
+      "scale": {
+        "x_scale_mm_per_pct": 94.55252918287937,
+        "y_scale_mm_per_pct": 103.30578512396696,
+        "width_span_pct": 51.400000000000006
+      },
+      "unresolved": [],
+      "warnings": [
+        "корпуса шире 1200 мм по геометрии наблюдений: [1438, 1656] — проверьте границы корпусов"
+      ],
+      "boundary_merges": 7
+    },
+    {
+      "id": "album-page-0004",
+      "labels": {
+        "width_mm": 1830,
+        "doors": 2,
+        "zone": "гостиная"
+      },
+      "dimensions_input": {
+        "width_mm": 1830.0,
+        "height_mm": 2500.0,
+        "depth_mm": 560.0
+      },
+      "stages": {
+        "raw_observations": 2,
+        "parsed_observations": 2,
+        "explicit_carcasses": 0,
+        "unparsed": 0,
+        "grouped_into_carcasses": 2,
+        "children": 2,
+        "lost_after_grouping": 0,
+        "unaccounted": 0
+      },
+      "counts": {
+        "carcasses": 2,
+        "doors_model_raw": 1,
+        "doors_detected": 1,
+        "doors_label": 2,
+        "doors_delta": -1,
+        "drawers_model_raw": 1,
+        "drawers_detected": 1,
+        "drawers_label": null,
+        "glass_objects": 0
+      },
+      "objects": [
+        {
+          "id": "C1",
+          "type": "lower_base",
+          "zone": "lower",
+          "bbox_pct": {
+            "x": 18.0,
+            "y": 19.0,
+            "w": 4.0,
+            "h": 3.0,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 1,
+          "drawers": 0,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "door"
+          ]
+        },
+        {
+          "id": "C2",
+          "type": "lower_base",
+          "zone": "lower",
+          "bbox_pct": {
+            "x": 22.0,
+            "y": 19.0,
+            "w": 4.0,
+            "h": 3.0,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 0,
+          "drawers": 1,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "drawer"
+          ]
+        }
+      ],
+      "modules_mm": [
+        {
+          "type": "lower_base",
+          "width_mm": 915,
+          "height_mm": 2500,
+          "depth_mm": 560,
+          "doors": 1,
+          "drawers": null,
+          "bbox_pct": {
+            "x": 18.0,
+            "y": 19.0,
+            "w": 4.0,
+            "h": 3.0,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        },
+        {
+          "type": "lower_base",
+          "width_mm": 915,
+          "height_mm": 2500,
+          "depth_mm": 560,
+          "doors": 0,
+          "drawers": 1,
+          "bbox_pct": {
+            "x": 22.0,
+            "y": 19.0,
+            "w": 4.0,
+            "h": 3.0,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        }
+      ],
+      "scale": {
+        "x_scale_mm_per_pct": 228.75,
+        "y_scale_mm_per_pct": 833.3333333333334,
+        "width_span_pct": 8.0
+      },
+      "unresolved": [],
+      "warnings": [],
+      "boundary_merges": 0
+    },
+    {
+      "id": "album-page-0010",
+      "labels": {
+        "width_mm": 1260,
+        "doors": null,
+        "zone": "ванная"
+      },
+      "dimensions_input": {
+        "width_mm": 1260.0,
+        "height_mm": 2500.0,
+        "depth_mm": 560.0
+      },
+      "stages": {
+        "raw_observations": 4,
+        "parsed_observations": 4,
+        "explicit_carcasses": 0,
+        "unparsed": 0,
+        "grouped_into_carcasses": 1,
+        "children": 4,
+        "lost_after_grouping": 0,
+        "unaccounted": 0
+      },
+      "counts": {
+        "carcasses": 1,
+        "doors_model_raw": 4,
+        "doors_detected": 4,
+        "doors_label": null,
+        "doors_delta": null,
+        "drawers_model_raw": 0,
+        "drawers_detected": 0,
+        "drawers_label": null,
+        "glass_objects": 0
+      },
+      "objects": [
+        {
+          "id": "C1",
+          "type": "penal",
+          "zone": "penal",
+          "bbox_pct": {
+            "x": 22.7,
+            "y": 11.6,
+            "w": 10.8,
+            "h": 29.4,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 4,
+          "drawers": 0,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "door",
+            "door",
+            "door",
+            "door"
+          ]
+        }
+      ],
+      "modules_mm": [
+        {
+          "type": "penal",
+          "width_mm": 1260,
+          "height_mm": 2500,
+          "depth_mm": 560,
+          "doors": 4,
+          "drawers": null,
+          "bbox_pct": {
+            "x": 22.7,
+            "y": 11.6,
+            "w": 10.8,
+            "h": 29.4,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        }
+      ],
+      "scale": {
+        "x_scale_mm_per_pct": 116.66666666666666,
+        "y_scale_mm_per_pct": 85.03401360544218,
+        "width_span_pct": 10.8
+      },
+      "unresolved": [],
+      "warnings": [
+        "корпуса шире 1200 мм по геометрии наблюдений: [1260] — проверьте границы корпусов"
+      ],
+      "boundary_merges": 4
+    },
+    {
+      "id": "album-page-0011",
+      "labels": {
+        "width_mm": 1581,
+        "doors": 3,
+        "zone": "ванная"
+      },
+      "dimensions_input": {
+        "width_mm": 1581.0,
+        "height_mm": 2500.0,
+        "depth_mm": 560.0
+      },
+      "stages": {
+        "raw_observations": 7,
+        "parsed_observations": 7,
+        "explicit_carcasses": 0,
+        "unparsed": 0,
+        "grouped_into_carcasses": 4,
+        "children": 7,
+        "lost_after_grouping": 0,
+        "unaccounted": 0
+      },
+      "counts": {
+        "carcasses": 4,
+        "doors_model_raw": 5,
+        "doors_detected": 5,
+        "doors_label": 3,
+        "doors_delta": 2,
+        "drawers_model_raw": 0,
+        "drawers_detected": 0,
+        "drawers_label": null,
+        "glass_objects": 0
+      },
+      "objects": [
+        {
+          "id": "C1",
+          "type": "upper_base",
+          "zone": "upper",
+          "bbox_pct": {
+            "x": 27.5,
+            "y": 11.5,
+            "w": 7.0,
+            "h": 9.0,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 1,
+          "drawers": 0,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "door"
+          ]
+        },
+        {
+          "id": "C2",
+          "type": "upper_base",
+          "zone": "upper",
+          "bbox_pct": {
+            "x": 37.0,
+            "y": 11.5,
+            "w": 9.3,
+            "h": 9.0,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 2,
+          "drawers": 0,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "door",
+            "door"
+          ]
+        },
+        {
+          "id": "C3",
+          "type": "penal",
+          "zone": "penal",
+          "bbox_pct": {
+            "x": 27.5,
+            "y": 20.5,
+            "w": 7.0,
+            "h": 25.9,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 0,
+          "drawers": 0,
+          "niches": 0,
+          "appliances": 2,
+          "children": [
+            "appliance",
+            "appliance"
+          ]
+        },
+        {
+          "id": "C4",
+          "type": "penal",
+          "zone": "penal",
+          "bbox_pct": {
+            "x": 37.0,
+            "y": 20.5,
+            "w": 9.3,
+            "h": 25.9,
+            "source": "observation_geometry",
+            "complete": true
+          },
+          "doors": 2,
+          "drawers": 0,
+          "niches": 0,
+          "appliances": 0,
+          "children": [
+            "door",
+            "door"
+          ]
+        }
+      ],
+      "modules_mm": [
+        {
+          "type": "upper_base",
+          "width_mm": 339,
+          "height_mm": 645,
+          "depth_mm": 560,
+          "doors": 1,
+          "drawers": null,
+          "bbox_pct": {
+            "x": 27.5,
+            "y": 11.5,
+            "w": 7.0,
+            "h": 9.0,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        },
+        {
+          "type": "upper_base",
+          "width_mm": 451,
+          "height_mm": 645,
+          "depth_mm": 560,
+          "doors": 2,
+          "drawers": null,
+          "bbox_pct": {
+            "x": 37.0,
+            "y": 11.5,
+            "w": 9.3,
+            "h": 9.0,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        },
+        {
+          "type": "penal",
+          "width_mm": 339,
+          "height_mm": 1855,
+          "depth_mm": 560,
+          "doors": 0,
+          "drawers": null,
+          "bbox_pct": {
+            "x": 27.5,
+            "y": 20.5,
+            "w": 7.0,
+            "h": 25.9,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        },
+        {
+          "type": "penal",
+          "width_mm": 451,
+          "height_mm": 1855,
+          "depth_mm": 560,
+          "doors": 2,
+          "drawers": null,
+          "bbox_pct": {
+            "x": 37.0,
+            "y": 20.5,
+            "w": 9.3,
+            "h": 25.9,
+            "source": "facade_bbox",
+            "complete": true
+          }
+        }
+      ],
+      "scale": {
+        "x_scale_mm_per_pct": 48.49693251533741,
+        "y_scale_mm_per_pct": 71.63323782234957,
+        "width_span_pct": 32.60000000000001
+      },
+      "unresolved": [],
+      "warnings": [],
+      "boundary_merges": 3
+    }
+  ]
+}

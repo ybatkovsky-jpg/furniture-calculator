@@ -995,6 +995,19 @@ async function submitOrder(){
     render(data);
   }catch(err){error.textContent=err.message||String(err)}finally{button.disabled=false}
 }
+function loadHandoff(){
+  let raw=null;
+  try{raw=sessionStorage.getItem('salesDraftModules');}catch(err){return false}
+  if(!raw)return false;
+  try{
+    const data=JSON.parse(raw);
+    if(!Array.isArray(data.modules)||!data.modules.length)return false;
+    replaceRows(data.modules);
+    try{sessionStorage.removeItem('salesDraftModules');}catch(err){}
+    document.getElementById('status').textContent='Состав передан из распознавания. Проверьте размеры и нажмите «Рассчитать 3 варианта».';
+    return true;
+  }catch(err){return false}
+}
 function render(data){
   const root=document.getElementById('results'); root.innerHTML='';
   for(const key of ['standard','premium','vip']){
@@ -1011,7 +1024,7 @@ function render(data){
     root.appendChild(card);
   }
 }
-addRow({type:'lower_base',width:600,height:820,depth:560,doors:2,drawers:0,shelves:1});
+if(!loadHandoff()) addRow({type:'lower_base',width:600,height:820,depth:560,doors:2,drawers:0,shelves:1});
 </script>
 </body>
 </html>"""

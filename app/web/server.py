@@ -124,6 +124,10 @@ from app.services.recognition_engine import (
     to_legacy_modules,
 )
 from app.services.recognition_hybrid import refine_prediction
+from app.services.recognition_replay import (
+    load_saved_observation,
+    reprocess_observation,
+)
 from app.services.recognition_twopass import run_two_pass
 from app.services.recognition_view import (
     analyze_view,
@@ -1597,6 +1601,20 @@ async function showRun(runId){
     if(data.error)panel.appendChild(el('p','Ошибка: '+data.error,'err'));
     root.appendChild(panel);
 
+    const replay=el('div','','panel');
+    replay.appendChild(el('h2','Повторная обработка сохранённых наблюдений'));
+    replay.appendChild(el('p','Укажите общий габарит — размеры будут пересчитаны без нового вызова модели. Размеры корпусов можно править перед передачей в параметрический калькулятор.','muted'));
+    const replayGrid=el('div');
+    replayGrid.innerHTML='<label>Ширина, мм<br><input id="rp_width" type="number" min="1" style="width:90px"></label> '+
+      '<label>Высота, мм<br><input id="rp_height" type="number" min="1" style="width:90px"></label> '+
+      '<label>Глубина, мм<br><input id="rp_depth" type="number" min="1" style="width:90px"></label> '+
+      '<button type="button" id="rp_go" onclick="reprocessRun(\''+runId+'\')">Обработать наблюдения</button>'+
+      '<span id="rp_status" class="muted"></span>';
+    replay.appendChild(replayGrid);
+    const rpError=el('div','','err');rpError.id='rp_error';replay.appendChild(rpError);
+    const rpResult=el('div');rpResult.id='rp_result';replay.appendChild(rpResult);
+    root.appendChild(replay);
+
     const images=el('div','','panel');
     images.appendChild(el('h2','Исходные и обработанные изображения'));
     const gallery=el('div','','gallery');
@@ -1685,6 +1703,79 @@ async function analyzeAndTrace(){
   }catch(err){error.textContent=err.message||String(err);status.textContent=''}
   finally{button.disabled=false}
 }
+let replayModules=[];
+function renderReplayTable(modules){
+  const box=document.getElementById('rp_result');box.innerHTML='';
+  replayModules=(modules||[]).map(m=>({...m}));
+  if(!replayModules.length){box.textContent='Корпуса не собраны: проверьте наблюдения и размеры.';return}
+  const table=el('table');
+  table.innerHTML='<thead><tr><th>Тип</th><th>Ш</th><th>В</th><th>Г</th><th>Двери</th><th>Ящики</th><th>Полки</th></tr></thead>';
+  const tbody=el('tbody');
+  replayModules.forEach((m,index)=>{
+    const tr=el('tr');
+    const fac=m.facades||{}, dr=m.drawers||{};
+    const values=[
+      ['type',m.type||'lower_base'],
+      ['width',m.width||0],
+      ['height',m.height||0],
+      ['depth',m.depth||0],
+      ['doors',fac.count||0],
+      ['drawers',dr.count||0],
+      ['shelves',m.shelves||0],
+    ];
+    for(const [field,value] of values){
+      const td=el('td');const input=el('input');
+      input.type=field==='type'?'text':'number';
+      input.value=value;input.style.width=field==='type'?'110px':'70px';
+      input.oninput=()=>{
+        if(field==='type')m.type=input.value;
+        else if(field==='doors')m.facades={...(m.facades||{}),count:Number(input.value)||0};
+        else if(field==='drawers')m.drawers={...((m.drawers||{})),count:Number(input.value)||0};
+        else m[field]=Number(input.value)||0;
+      };
+      td.appendChild(input);tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);box.appendChild(table);
+  const send=el('button','Передать в параметрический калькулятор');send.className='primary';
+  send.onclick=()=>{
+    const rows=replayModules.map(m=>{
+      const kind=m.type||'lower_base';
+      const glass=!!m.has_glass;
+      const type=kind==='upper_base'&&glass?'upper_glass':(
+        kind==='penal'||kind==='wardrobe'?'penal':(
+          kind==='open_unit'||kind==='shelf_unit'?'open':(
+            kind==='upper_base'?'upper_base':(kind==='drawer_base'?'drawer_base':'lower_base'))));
+      const doors=Number((m.facades||{}).count)||0;
+      const drawers=Number((m.drawers||{}).count)||0;
+      const row={type,width:Number(m.width)||0,height:Number(m.height)||0,depth:Number(m.depth)||0,
+        doors,drawers,opening:'hinged'};
+      if(doors&&drawers)row.drawer_stack_height=180;
+      return row;
+    });
+    sessionStorage.setItem('salesDraftModules',JSON.stringify({modules:rows}));
+    window.location='/sales';
+  };
+  box.appendChild(send);
+}
+async function reprocessRun(runId){
+  const error=document.getElementById('rp_error');error.textContent='';
+  const status=document.getElementById('rp_status');status.textContent='Обработка…';
+  const payload={
+    width_mm:Number(document.getElementById('rp_width').value),
+    height_mm:Number(document.getElementById('rp_height').value),
+    depth_mm:Number(document.getElementById('rp_depth').value),
+  };
+  try{
+    const response=await fetch('/api/recognition-diagnostics/runs/'+encodeURIComponent(runId)+'/reprocess',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.detail||JSON.stringify(data));
+    status.textContent='Получено объектов: '+(data.objects||[]).length+', корпусов: '+(data.modules||[]).length;
+    renderReplayTable(data.modules||[]);
+  }catch(err){error.textContent=err.message||String(err);status.textContent=''}
+}
 loadRuns();
 </script>
 </body>
@@ -1696,21 +1787,48 @@ async def recognition_diagnostics_page() -> str:
     return RECOGNITION_DIAGNOSTICS_HTML
 
 
+def _can_view_trace(manager: ManagerIdentity, trace: dict[str, Any]) -> bool:
+    """Трасса доступна владельцу; технолог видит все, prod без владельца — нет."""
+    if manager.role == "technologist":
+        return True
+    owner = str(trace.get("owner") or "").strip()
+    if owner:
+        return owner == manager.id
+    return not settings.is_production
+
+
+def _trace_for_manager(request: Request, run_id: str) -> tuple[Any, dict[str, Any]]:
+    manager = require_manager(request)
+    trace = load_recognition_run(run_id)
+    if trace is None:
+        raise HTTPException(404, "Трасса распознавания не найдена")
+    if not _can_view_trace(manager, trace):
+        raise HTTPException(403, "Нет доступа к диагностической трассе")
+    return manager, trace
+
+
 @app.get("/api/recognition-diagnostics/runs")
-async def recognition_diagnostics_runs() -> JSONResponse:
-    return JSONResponse({"runs": list_recognition_runs()})
+async def recognition_diagnostics_runs(request: Request) -> JSONResponse:
+    manager = require_manager(request)
+    return JSONResponse({
+        "runs": [
+            run for run in list_recognition_runs()
+            if _can_view_trace(manager, run)
+        ]
+    })
 
 
 @app.get("/api/recognition-diagnostics/runs/{run_id}")
-async def recognition_diagnostics_run(run_id: str) -> JSONResponse:
-    data = load_recognition_run(run_id)
-    if data is None:
-        raise HTTPException(404, "Трасса распознавания не найдена")
+async def recognition_diagnostics_run(run_id: str, request: Request) -> JSONResponse:
+    _, data = _trace_for_manager(request, run_id)
     return JSONResponse(data)
 
 
 @app.get("/recognition-diagnostics/runs/{run_id}/files/{filename:path}")
-async def recognition_diagnostics_file(run_id: str, filename: str) -> FileResponse:
+async def recognition_diagnostics_file(
+    run_id: str, filename: str, request: Request
+) -> FileResponse:
+    _, _trace = _trace_for_manager(request, run_id)
     directory = recognition_run_directory(run_id)
     if directory is None:
         raise HTTPException(404, "Трасса распознавания не найдена")
@@ -1720,6 +1838,69 @@ async def recognition_diagnostics_file(run_id: str, filename: str) -> FileRespon
     if not target.is_file():
         raise HTTPException(404, "Файл трассы не найден")
     return FileResponse(target)
+
+
+def _dimension_value(payload: dict[str, Any], keys: tuple[str, ...]) -> float | None:
+    for key in keys:
+        if key not in payload or payload.get(key) is None:
+            continue
+        value = payload.get(key)
+        if isinstance(value, bool):
+            raise HTTPException(400, f"{key}: ожидается число")
+        try:
+            number = float(value)
+        except (TypeError, ValueError) as exc:
+            raise HTTPException(400, f"{key}: ожидается число") from exc
+        if not (0 < number < 100000):
+            raise HTTPException(400, f"{key}: недопустимый размер")
+        return number
+    return None
+
+
+@app.post("/api/recognition-diagnostics/runs/{run_id}/reprocess")
+async def recognition_diagnostics_reprocess(
+    run_id: str, request: Request
+) -> JSONResponse:
+    """Пересобрать сохранённые наблюдения с ручными габаритами, без VLM."""
+    _, trace = _trace_for_manager(request, run_id)
+    directory = recognition_run_directory(run_id)
+    if directory is None:
+        raise HTTPException(404, "Трасса распознавания не найдена")
+    raw = load_saved_observation(directory)
+    if raw is None:
+        raise HTTPException(
+            400, "В трассе нет сохранённых наблюдений для повторной обработки"
+        )
+    try:
+        payload = await request.json()
+    except ValueError as exc:
+        raise HTTPException(400, "ожидается JSON") from exc
+    if not isinstance(payload, dict):
+        raise HTTPException(400, "ожидается объект")
+    overall = payload.get("overall") if isinstance(payload.get("overall"), dict) else {}
+    source = {**payload, **overall}
+    width = _dimension_value(source, ("width_mm", "width", "total_width_mm"))
+    height = _dimension_value(source, ("height_mm", "height", "total_height_mm"))
+    depth = _dimension_value(source, ("depth_mm", "depth"))
+    result = reprocess_observation(
+        raw,
+        width_mm=width,
+        height_mm=height,
+        depth_mm=depth,
+        zone_type=str(trace.get("zone_type") or raw.get("zone_type") or "") or None,
+    )
+    result["run_id"] = run_id
+    result["diagnostics_url"] = f"/recognition-diagnostics#run-{run_id}"
+    result["owner"] = str(trace.get("owner") or "")
+    result["source"] = trace.get("source")
+    try:
+        target = directory / "files" / "reprocessed.json"
+        target.write_text(
+            json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+    except OSError as exc:
+        logger.warning("Не удалось сохранить результат повторной обработки: %s", exc)
+    return JSONResponse(result)
 
 
 @app.post("/api/sales/quote")
@@ -1981,6 +2162,7 @@ async def _analyze_image_path(
         original_name=original_name or image_path.name,
         project_id=project_id,
         page_index=page_index,
+        owner=owner,
     )
     analyzer._active_trace = trace
     try:
@@ -3040,6 +3222,29 @@ INDEX_HTML = """<!doctype html>
     <div id="pages" class="pages"></div>
   </div>
 
+  <div id="dimensions-card" class="card hidden">
+    <h3 style="margin:0 0 4px;font-size:15px">Подтвердите общий габарит</h3>
+    <p class="muted" style="margin:0 0 8px">
+      Модель сохранила наблюдения, но на листе нет размерной линии.
+      Укажите общую ширину, высоту и глубину — программа пересоберёт корпуса
+      из сохранённых наблюдений без нового обращения к модели.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:10px">
+      <label class="muted">Общая ширина, мм<br>
+        <input id="dim_width" type="number" min="1" step="1" style="width:100%;padding:7px;border:1px solid #d6dce6;border-radius:7px"></label>
+      <label class="muted">Общая высота, мм<br>
+        <input id="dim_height" type="number" min="1" step="1" style="width:100%;padding:7px;border:1px solid #d6dce6;border-radius:7px"></label>
+      <label class="muted">Глубина, мм<br>
+        <input id="dim_depth" type="number" min="1" step="1" style="width:100%;padding:7px;border:1px solid #d6dce6;border-radius:7px"></label>
+    </div>
+    <p style="margin:10px 0 6px">
+      <button class="button" id="reprocess-draft">Обработать сохранённые наблюдения</button>
+      <span id="dimensions-status" class="muted"></span>
+    </p>
+    <div id="dimension-error" class="error hidden"></div>
+    <div id="dimension-objects" class="muted"></div>
+  </div>
+
   <div id="result" class="hidden">
     <div class="card">
       <div class="cards" id="kpi"></div>
@@ -3061,6 +3266,7 @@ INDEX_HTML = """<!doctype html>
         <button class="button secondary" id="add-module">+ Добавить модуль</button>
         <button class="button" id="recalc" style="background:#1d2330">Пересчитать</button>
         <button class="button" id="approve">Подтвердить состав</button>
+        <button class="button secondary" id="to-calculator">Передать в параметрический калькулятор</button>
         <span id="approval-status" class="muted"></span>
       </div>
       <button class="button" id="excel">Скачать Excel</button>
@@ -3127,6 +3333,8 @@ const pagesHint = document.getElementById('pages-hint');
 let quoteId = null;
 let projectId = null;
 let currentModules = [];
+let draftRunId = null;
+let draftMode = false;
 
 const TYPE_OPTIONS = [
   ["lower_base", "Нижняя база"], ["upper_base", "Верхний модуль"], ["penal", "Пенал"],
@@ -3169,6 +3377,127 @@ function collectModules() {
     facades: { count: Number(module.doors) || 0 },
     drawers: { count: Number(module.drawers) || 0 },
   }));
+}
+
+function rowFromModule(module) {
+  const facades = module.facades || {};
+  const drawers = module.drawers || {};
+  return {
+    type: module.type,
+    type_key: module.type_key || module.type,
+    width: Number(module.width) || 0,
+    depth: Number(module.depth) || 0,
+    height: Number(module.height) || 0,
+    quantity: Number(module.quantity) || 1,
+    doors: Number(facades.count) || Number(module.doors) || 0,
+    drawers: Number(drawers.count) || Number(module.drawers) || 0,
+    shelves: Number(module.shelves) || 0,
+    has_glass: !!module.has_glass,
+  };
+}
+
+function showDimensionObjects(draft) {
+  const box = document.getElementById('dimension-objects');
+  const objects = (draft && draft.objects) || [];
+  if (!objects.length) {
+    box.textContent = 'Наблюдения модели сохранены, но геометрических объектов не обнаружено.';
+    return;
+  }
+  const rows = objects.map(obj => {
+    const bbox = obj.bbox_pct || {};
+    const children = (obj.children || []).map(c => c.kind).join(', ');
+    return `<tr><td>${escapeHtml(obj.id || '')}</td>
+      <td>${escapeHtml(obj.type || '')}</td>
+      <td>${escapeHtml(obj.zone || '')}</td>
+      <td>${bbox.x ?? '—'} / ${bbox.w ?? '—'}%</td>
+      <td>${obj.door_count || 0} / ${obj.drawer_count || 0} / ${obj.niche_count || 0} / ${obj.appliance_count || 0}</td>
+      <td>${escapeHtml(children)}</td></tr>`;
+  }).join('');
+  box.innerHTML = `<table><thead><tr><th>Объект</th><th>Кандидат</th><th>Зона</th>
+    <th>X / W, %</th><th>Двери / ящики / ниши / техника</th><th>Дочерние элементы</th>
+    </tr></thead><tbody>${rows}</tbody></table>
+    <p class="muted">Границы корпусов определены по геометрии наблюдений; при вводе
+    габарита размеры появятся в миллиметрах. Состав можно править после обработки.</p>`;
+}
+
+function showDimensions(data) {
+  draftRunId = data.diagnostics_run_id || null;
+  const draft = data.unscaled_draft || {};
+  document.getElementById('dimensions-card').classList.remove('hidden');
+  document.getElementById('dimensions-status').textContent =
+    draftRunId ? ('Сохранённая трасса: ' + draftRunId) : 'Трасса не сохранена';
+  const error = document.getElementById('dimension-error');
+  error.classList.add('hidden');
+  error.textContent = '';
+  showDimensionObjects(draft);
+  status.classList.add('hidden');
+  result.classList.add('hidden');
+}
+
+function renderDraftResult(data) {
+  draftMode = true;
+  quoteId = null;
+  currentModules = (data.modules || []).map(rowFromModule);
+  renderModules();
+  const dimensions = data.dimensions || {};
+  const unresolved = data.unresolved || [];
+  document.getElementById('kpi').innerHTML = [
+    ['Ширина', (dimensions.width_mm || 0) + ' мм'],
+    ['Высота', (dimensions.height_mm || 0) + ' мм'],
+    ['Глубина', (dimensions.depth_mm || 0) + ' мм'],
+    ['Корпусов', currentModules.length],
+    ['Двери', currentModules.reduce((sum, m) => sum + Number(m.doors || 0), 0)],
+    ['Ящики', currentModules.reduce((sum, m) => sum + Number(m.drawers || 0), 0)],
+  ].map(([label, value]) => `<div class="kpi"><span>${label}</span><b>${value}</b></div>`).join('');
+  const flags = [...(data.warnings || []), ...(data.unresolved || []).map(
+    item => 'не подтверждено: ' + item
+  ), 'Результат пересобран из сохранённых наблюдений — подтвердите состав'];
+  document.getElementById('flags').innerHTML = flags.length
+    ? flags.map(f => `<div class="flag">⚠ ${escapeHtml(String(f))}</div>`).join('')
+    : '';
+  document.getElementById('dimensions-card').classList.remove('hidden');
+  document.getElementById('dimensions-status').textContent =
+    'Готово: ' + currentModules.length + ' объектов. Размеры можно править ниже.';
+  document.getElementById('recalc').classList.add('hidden');
+  document.getElementById('approve').classList.add('hidden');
+  document.getElementById('excel').classList.add('hidden');
+  document.getElementById('to-calculator').classList.remove('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  status.classList.add('hidden');
+  pagesCard.classList.add('hidden');
+}
+
+function salesType(module) {
+  const kind = module.type_key || module.type || 'lower_base';
+  if (kind === 'upper_base') return module.has_glass ? 'upper_glass' : 'upper_base';
+  if (kind === 'upper_glass') return 'upper_glass';
+  if (kind === 'penal' || kind === 'wardrobe' || kind === 'tall_cabinet') return 'penal';
+  if (kind === 'open' || kind === 'open_unit' || kind === 'shelf_unit') return 'open';
+  if (kind === 'lower_base' || kind === 'corner' || kind === 'tumbler' || kind === 'column') {
+    if (Number(module.doors || 0) === 0 && Number(module.drawers || 0) > 0) return 'drawer_base';
+    return 'lower_base';
+  }
+  return 'lower_base';
+}
+
+function passToCalculator() {
+  const modules = currentModules.map(module => {
+    const row = {
+      type: salesType(module),
+      width: Number(module.width) || 0,
+      height: Number(module.height) || 0,
+      depth: Number(module.depth) || 0,
+      doors: Number(module.doors) || 0,
+      drawers: Number(module.drawers) || 0,
+      opening: 'hinged',
+    };
+    if (row.doors && row.drawers) row.drawer_stack_height = 180;
+    if (module.shelves !== undefined && module.shelves !== '') row.shelves = Number(module.shelves) || 0;
+    return row;
+  });
+  if (!modules.length) { alert('Сначала получите состав'); return; }
+  sessionStorage.setItem('salesDraftModules', JSON.stringify({ modules }));
+  window.location = '/sales';
 }
 
 drop.addEventListener('click', () => fileInput.click());
@@ -3300,6 +3629,10 @@ async function analyzePage(id, pageIndex) {
     const data = await response.json();
     if (!response.ok) throw new Error(data.detail || 'Ошибка распознавания');
     if (!data.ok) {
+      if (data.recognition_status === 'needs_dimensions' && data.unscaled_draft) {
+        showDimensions(data);
+        return;
+      }
       status.classList.add('hidden');
       const questions = (data.questions || []).join('; ');
       errorBox.textContent = 'Не удалось получить состав: ' +
@@ -3317,6 +3650,7 @@ async function analyzePage(id, pageIndex) {
 }
 
 function render(data) {
+  draftMode = false;
   quoteId = data.quote_id;
   const totals = data.totals;
   document.getElementById('kpi').innerHTML = [
@@ -3344,6 +3678,10 @@ function render(data) {
 
   currentModules = (data.modules || []).map(m => ({ ...m }));
   renderModules();
+  document.getElementById('recalc').classList.remove('hidden');
+  document.getElementById('approve').classList.remove('hidden');
+  document.getElementById('excel').classList.remove('hidden');
+  document.getElementById('to-calculator').classList.remove('hidden');
   loadVersions();
 
   status.classList.add('hidden');
@@ -3499,12 +3837,51 @@ document.getElementById('kp-pdf').addEventListener('click', () =>
 document.getElementById('reset').addEventListener('click', () => {
   result.classList.add('hidden');
   pagesCard.classList.add('hidden');
+  document.getElementById('dimensions-card').classList.add('hidden');
   errorBox.classList.add('hidden');
   fileInput.value = '';
   quoteId = null;
   projectId = null;
+  draftRunId = null;
+  draftMode = false;
   currentModules = [];
 });
+document.getElementById('reprocess-draft').addEventListener('click', async () => {
+  const error = document.getElementById('dimension-error');
+  const statusBox = document.getElementById('dimensions-status');
+  error.classList.add('hidden');
+  error.textContent = '';
+  if (!draftRunId) { error.textContent = 'Нет сохранённой трассы для повторной обработки'; error.classList.remove('hidden'); return; }
+  const width = Number(document.getElementById('dim_width').value);
+  const height = Number(document.getElementById('dim_height').value);
+  const depth = Number(document.getElementById('dim_depth').value);
+  if (!(width > 0) || !(height > 0) || !(depth > 0)) {
+    error.textContent = 'Укажите положительные общую ширину, высоту и глубину';
+    error.classList.remove('hidden');
+    return;
+  }
+  const button = document.getElementById('reprocess-draft');
+  button.disabled = true;
+  statusBox.textContent = 'Пересобираю сохранённые наблюдения…';
+  try {
+    const response = await fetch('/api/recognition-diagnostics/runs/' + encodeURIComponent(draftRunId) + '/reprocess', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ width_mm: width, height_mm: height, depth_mm: depth }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || 'Не удалось пересобрать наблюдения');
+    showDimensionObjects({ objects: data.objects || [] });
+    renderDraftResult(data);
+  } catch (err) {
+    error.textContent = err.message || String(err);
+    error.classList.remove('hidden');
+    statusBox.textContent = '';
+  } finally {
+    button.disabled = false;
+  }
+});
+document.getElementById('to-calculator').addEventListener('click', passToCalculator);
 </script>
 </body>
 </html>

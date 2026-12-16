@@ -120,6 +120,7 @@ def list_runs(base: Path | None = None, limit: int = 100) -> list[dict[str, Any]
             "page_index": data.get("page_index"),
             "model": data.get("model"),
             "provider": data.get("provider"),
+            "owner": data.get("owner"),
             "prompt_version": data.get("prompt_version"),
             "stages": len(stages),
             "final_modules": len(modules),
@@ -255,6 +256,7 @@ class RecognitionTrace:
         original_name: str | None = None,
         project_id: str | None = None,
         page_index: int | None = None,
+        owner: str | None = None,
         base_dir: Path | None = None,
     ) -> None:
         stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S")
@@ -279,6 +281,7 @@ class RecognitionTrace:
             "original_name": original_name,
             "project_id": project_id,
             "page_index": page_index,
+            "owner": owner,
             "model": None,
             "provider": None,
             "prompt": None,

@@ -1,0 +1,392 @@
+{
+  "version": "2026-12-16",
+  "source": "сохранённые raw_observation из data/recognition_cache (без новых вызовов VLM)",
+  "examples": [
+    {
+      "id": "album-page-0001",
+      "labels": {
+        "width_mm": 1650,
+        "doors": 2,
+        "zone": "прихожая"
+      },
+      "image_key": "edba604d14e91953",
+      "prompt_version": "a1c92310",
+      "raw_observation": {
+        "zone_type": "Прихожая",
+        "facades": [
+          {
+            "zone": "penal",
+            "bbox_x_pct": 25,
+            "bbox_w_pct": 5,
+            "bbox_y_pct": 16,
+            "bbox_h_pct": 28,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "penal",
+            "bbox_x_pct": 30,
+            "bbox_w_pct": 5,
+            "bbox_y_pct": 16,
+            "bbox_h_pct": 28,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "penal",
+            "bbox_x_pct": 20,
+            "bbox_w_pct": 5,
+            "bbox_y_pct": 34,
+            "bbox_h_pct": 3,
+            "kind": "drawer",
+            "is_corner": false
+          },
+          {
+            "zone": "penal",
+            "bbox_x_pct": 20,
+            "bbox_w_pct": 5,
+            "bbox_y_pct": 37,
+            "bbox_h_pct": 3,
+            "kind": "drawer",
+            "is_corner": false
+          }
+        ],
+        "has_glass_facades": null,
+        "drawer_indices": [
+          3,
+          4
+        ],
+        "drawer_counts": null,
+        "total_width_mm": 1650,
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "album-page-0002",
+      "labels": {
+        "width_mm": 4860,
+        "doors": 15,
+        "zone": "угловая кухня"
+      },
+      "image_key": "2cc17ec4b1cc2900",
+      "prompt_version": "a1c92310",
+      "raw_observation": {
+        "zone_type": "Кухня",
+        "facades": [
+          {
+            "zone": "lower",
+            "bbox_x_pct": 31.7,
+            "bbox_w_pct": 4.1,
+            "bbox_y_pct": 29.2,
+            "bbox_h_pct": 7.0,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "lower",
+            "bbox_x_pct": 36.9,
+            "bbox_w_pct": 4.1,
+            "bbox_y_pct": 29.2,
+            "bbox_h_pct": 7.0,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "lower",
+            "bbox_x_pct": 41.1,
+            "bbox_w_pct": 4.1,
+            "bbox_y_pct": 29.2,
+            "bbox_h_pct": 7.0,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "lower",
+            "bbox_x_pct": 45.1,
+            "bbox_w_pct": 2.6,
+            "bbox_y_pct": 29.2,
+            "bbox_h_pct": 7.0,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "lower",
+            "bbox_x_pct": 48.0,
+            "bbox_w_pct": 4.1,
+            "bbox_y_pct": 29.2,
+            "bbox_h_pct": 7.0,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "lower",
+            "bbox_x_pct": 52.2,
+            "bbox_w_pct": 4.5,
+            "bbox_y_pct": 29.2,
+            "bbox_h_pct": 7.0,
+            "kind": "panel",
+            "is_corner": false
+          },
+          {
+            "zone": "lower",
+            "bbox_x_pct": 56.9,
+            "bbox_w_pct": 4.1,
+            "bbox_y_pct": 29.2,
+            "bbox_h_pct": 7.0,
+            "kind": "appliance",
+            "is_corner": false
+          },
+          {
+            "zone": "upper",
+            "bbox_x_pct": 36.9,
+            "bbox_w_pct": 4.1,
+            "bbox_y_pct": 12.2,
+            "bbox_h_pct": 10.6,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "upper",
+            "bbox_x_pct": 41.1,
+            "bbox_w_pct": 4.1,
+            "bbox_y_pct": 12.2,
+            "bbox_h_pct": 10.6,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "upper",
+            "bbox_x_pct": 45.1,
+            "bbox_w_pct": 4.3,
+            "bbox_y_pct": 12.2,
+            "bbox_h_pct": 10.6,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "upper",
+            "bbox_x_pct": 49.6,
+            "bbox_w_pct": 2.3,
+            "bbox_y_pct": 12.2,
+            "bbox_h_pct": 10.6,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "upper",
+            "bbox_x_pct": 52.0,
+            "bbox_w_pct": 2.4,
+            "bbox_y_pct": 12.2,
+            "bbox_h_pct": 10.6,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "upper",
+            "bbox_x_pct": 56.3,
+            "bbox_w_pct": 4.1,
+            "bbox_y_pct": 12.2,
+            "bbox_h_pct": 10.6,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "penal",
+            "bbox_x_pct": 62.3,
+            "bbox_w_pct": 1.9,
+            "bbox_y_pct": 12.1,
+            "bbox_h_pct": 24.2,
+            "kind": "door",
+            "is_corner": false
+          }
+        ],
+        "has_glass_facades": null,
+        "drawer_indices": [
+          7
+        ],
+        "drawer_counts": null,
+        "total_width_mm": 4860,
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "album-page-0004",
+      "labels": {
+        "width_mm": 1830,
+        "doors": 2,
+        "zone": "гостиная"
+      },
+      "image_key": "be6f6cbb0c2b6283",
+      "prompt_version": "a1c92310",
+      "raw_observation": {
+        "zone_type": "Гостиная",
+        "facades": [
+          {
+            "zone": "lower",
+            "bbox_x_pct": 18,
+            "bbox_w_pct": 4,
+            "bbox_y_pct": 19,
+            "bbox_h_pct": 3,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "lower",
+            "bbox_x_pct": 22,
+            "bbox_w_pct": 4,
+            "bbox_y_pct": 19,
+            "bbox_h_pct": 3,
+            "kind": "drawer",
+            "is_corner": false
+          }
+        ],
+        "has_glass_facades": null,
+        "drawer_indices": [
+          2
+        ],
+        "drawer_counts": null,
+        "total_width_mm": 1830,
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "album-page-0010",
+      "labels": {
+        "width_mm": 1260,
+        "doors": null,
+        "zone": "ванная"
+      },
+      "image_key": "7011c3a8ea48615f",
+      "prompt_version": "a1c92310",
+      "raw_observation": {
+        "zone_type": "Ванная",
+        "facades": [
+          {
+            "zone": "penal",
+            "bbox_x_pct": 22.7,
+            "bbox_w_pct": 7.8,
+            "bbox_y_pct": 11.6,
+            "bbox_h_pct": 14.1,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "penal",
+            "bbox_x_pct": 30.5,
+            "bbox_w_pct": 3.0,
+            "bbox_y_pct": 11.6,
+            "bbox_h_pct": 14.1,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "penal",
+            "bbox_x_pct": 22.7,
+            "bbox_w_pct": 7.8,
+            "bbox_y_pct": 25.7,
+            "bbox_h_pct": 15.3,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "penal",
+            "bbox_x_pct": 30.5,
+            "bbox_w_pct": 3.0,
+            "bbox_y_pct": 25.7,
+            "bbox_h_pct": 15.3,
+            "kind": "door",
+            "is_corner": false
+          }
+        ],
+        "has_glass_facades": null,
+        "drawer_indices": [],
+        "drawer_counts": null,
+        "total_width_mm": 1260,
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "album-page-0011",
+      "labels": {
+        "width_mm": 1581,
+        "doors": 3,
+        "zone": "ванная"
+      },
+      "image_key": "6b63a6277ba6f2d2",
+      "prompt_version": "0b88652f",
+      "raw_observation": {
+        "zone_type": "Ванная",
+        "facades": [
+          {
+            "zone": "upper",
+            "bbox_x_pct": 27.5,
+            "bbox_w_pct": 7.0,
+            "bbox_y_pct": 11.5,
+            "bbox_h_pct": 9.0,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "penal",
+            "bbox_x_pct": 27.5,
+            "bbox_w_pct": 7.0,
+            "bbox_y_pct": 20.5,
+            "bbox_h_pct": 12.9,
+            "kind": "appliance",
+            "is_corner": false
+          },
+          {
+            "zone": "penal",
+            "bbox_x_pct": 27.5,
+            "bbox_w_pct": 7.0,
+            "bbox_y_pct": 33.4,
+            "bbox_h_pct": 13.0,
+            "kind": "appliance",
+            "is_corner": false
+          },
+          {
+            "zone": "penal",
+            "bbox_x_pct": 37.0,
+            "bbox_w_pct": 4.7,
+            "bbox_y_pct": 20.5,
+            "bbox_h_pct": 25.9,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "penal",
+            "bbox_x_pct": 41.7,
+            "bbox_w_pct": 4.6,
+            "bbox_y_pct": 20.5,
+            "bbox_h_pct": 25.9,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "upper",
+            "bbox_x_pct": 37.0,
+            "bbox_w_pct": 4.7,
+            "bbox_y_pct": 11.5,
+            "bbox_h_pct": 9.0,
+            "kind": "door",
+            "is_corner": false
+          },
+          {
+            "zone": "upper",
+            "bbox_x_pct": 41.7,
+            "bbox_w_pct": 4.6,
+            "bbox_y_pct": 11.5,
+            "bbox_h_pct": 9.0,
+            "kind": "door",
+            "is_corner": false
+          }
+        ],
+        "has_glass_facades": null,
+        "drawer_indices": [],
+        "drawer_counts": null,
+        "total_width_mm": 1581,
+        "confidence": "high"
+      }
+    }
+  ]
+}

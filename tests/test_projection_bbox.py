@@ -21,12 +21,17 @@ def _facade(kind="door", x=0, y=10, w=20, h=40, width=600):
     )
 
 
-def test_non_door_elements_are_excluded() -> None:
+def test_non_door_elements_are_preserved_as_children() -> None:
     analyzer = GeminiImageAnalyzer()
     modules = analyzer._facades_to_modules(
         [_facade("door"), _facade("panel", x=20), _facade("niche", x=40)]
     )
-    assert len(modules) == 1
+    assert len(modules) == 3
+    children = [
+        child["kind"]
+        for module in modules for child in module.children
+    ]
+    assert children == ["door", "panel", "niche"]
 
 
 def test_full_bbox_is_kept() -> None:

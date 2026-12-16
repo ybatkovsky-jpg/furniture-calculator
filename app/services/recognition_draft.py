@@ -28,7 +28,7 @@ def build_unscaled_draft(data: dict[str, Any]) -> dict[str, Any]:
     raw_modules = data.get("modules")
     if not isinstance(raw_modules, list):
         raw_modules = []
-    return {
+    draft = {
         "status": "needs_dimensions",
         "scale_ok": False,
         "can_issue_kp": False,
@@ -47,6 +47,24 @@ def build_unscaled_draft(data: dict[str, Any]) -> dict[str, Any]:
         "unresolved": ["total_width_mm", "carcass_boundaries", "depth_mm"],
         "raw_observation": deepcopy(data),
     }
+    # Геометрия объектов не зависит от метрического масштаба: корпуса и
+    # дочерние элементы определяются уже здесь и не ждут размерной линии.
+    try:
+        from app.services.observation_grouping import group_raw_observation
+
+        groups, accounting = group_raw_observation(data)
+        draft["objects"] = []
+        for number, group in enumerate(groups, start=1):
+            item = group.as_draft()
+            item["id"] = f"C{number}"
+            item["width_mm"] = None
+            item["height_mm"] = None
+            item["depth_mm"] = None
+            draft["objects"].append(item)
+        draft["observation_accounting"] = accounting
+    except Exception:  # noqa: BLE001 — черновик важнее диагностики
+        draft["objects"] = []
+    return draft
 
 
 def confirmed_width(value: Any) -> float | None:

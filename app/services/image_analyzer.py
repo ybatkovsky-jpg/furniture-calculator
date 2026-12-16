@@ -27,7 +27,6 @@ from PIL import Image
 
 from app.config import settings
 from app.services import image_prep, recognition_cache
-from app.services.furniture_defaults import get_rules
 from app.services.projections import select_main_projection
 from app.services.recognition_draft import build_unscaled_draft, confirmed_width
 from app.services.recognition_protocol import door_count_of, scale_ok_meta
@@ -91,6 +90,10 @@ class RecognizedModule:
     sales_fronts: list[dict[str, Any]] | None = None
     sales_explicit_shelves: bool = False
     sales_filling_proposal: dict[str, Any] | None = None
+    # Дочерние наблюдения корпуса (двери, ящики, ниши, техника, панели).
+    # Модуль остаётся самостоятельным объектом, а фасады не теряются
+    # при фильтрации kind.
+    children: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass
@@ -1830,242 +1833,121 @@ class GeminiImageAnalyzer:
         allow_wide_carcass: bool = False,
         trace: Any = None,
     ) -> list[RecognizedModule]:
-        """
-        Python-группировка: отдельные дверцы → модули мебели.
+        """Собрать корпуса из наблюдений через геометрическую группировку.
 
-        Правила (P1-03):
-        - Дверцы, стоящие рядом по X (bbox_x_pct), одинаковой высоты и близкой
-          ширины (±30 мм) — ОДИН корпус: width = Σ ширин дверей, quantity=1,
-          facades.count=N. Раньше каждая дверь считалась отдельным корпусом
-          (quantity=N, facades.count=1): двухдверный шкаф давал +37% ЛДСП.
-        - Угловая дверца (is_corner) → модуль corner.
-        - Пенал → всегда отдельный модуль (не группируем).
-        - drawer_indices: индексы фасадов с ящиками (1-based);
-          drawer_counts: {индекс: число ящиков} — если модель его вернула.
+        Наблюдение элемента (дверь, стекло, ящик, ниша, техника, панель)
+        больше не отбрасывается: оно становится дочерним элементом корпуса.
+        Корпус самостоятелен; его границы определяются геометрией bbox и
+        подтверждёнными наблюдениями. Ширина корпуса — сумма/объединение
+        дочерних элементов, а не догадка по числу соседних дверей.
         """
         if not scaled_facades:
             return []
 
-        rules = get_rules(zone_type)
+        from app.services.observation_grouping import (
+            FrontObservation,
+            group_observations,
+        )
+        from app.services.recognition_replay import recognized_modules_from_groups
+
         glass_indices = glass_indices or set()
         drawer_indices = drawer_indices or set()
         drawer_counts = drawer_counts or {}
 
-        modules = []
-
-        def _module_bbox(items: list[tuple[int, Any]]) -> dict[str, Any]:
-            """Bbox модуля по фасадам: x/y/w/h из полного bbox фасадов."""
-            left = min(item[1].bbox_x_pct for item in items)
-            right = max(item[1].bbox_x_pct + item[1].bbox_w_pct for item in items)
-            tops = [item[1].bbox_y_pct for item in items]
-            bottoms = [
-                None
-                if item[1].bbox_y_pct is None or item[1].bbox_h_pct is None
-                else item[1].bbox_y_pct + item[1].bbox_h_pct
-                for item in items
-            ]
-            complete = all(value is not None for value in tops + bottoms)
-            return {
-                "x": round(left, 2),
-                "y": round(min(tops), 2) if complete else None,
-                "w": round(right - left, 2),
-                "h": round(max(bottoms) - min(tops), 2) if complete else None,
-                "source": "facade_bbox",
-                "complete": complete,
-            }
-
-        # Группируем по зонам
-        from collections import Counter
-
-        kind_counts = Counter(
-            str(getattr(sf, "element_kind", "door") or "door").lower()
-            for sf in scaled_facades
-        )
-        logger.info("Типы элементов: %s", dict(kind_counts))
-        by_zone = {}
-        for i, sf in enumerate(scaled_facades):
+        observations: list[FrontObservation] = []
+        for position, sf in enumerate(scaled_facades, start=1):
             kind = str(getattr(sf, "element_kind", "door") or "door").lower()
-            if kind not in {"door", "glass"}:
-                # Декоративные панели, ниши, техника и ящики не являются
-                # распашными дверями и не должны попадать в счёт дверей.
-                if trace is not None:
-                    try:
-                        trace.exclude(
-                            "facades_to_modules",
-                            f"элемент kind={kind} не является дверью/стеклом "
-                            "и исключён из группировки корпусов",
-                            {
-                                "zone": getattr(sf, "zone", None),
-                                "kind": kind,
-                                "width_mm": getattr(sf, "width_mm", None),
-                                "height_mm": getattr(sf, "height_mm", None),
-                                "bbox_x_pct": getattr(sf, "bbox_x_pct", None),
-                                "bbox_y_pct": getattr(sf, "bbox_y_pct", None),
-                                "bbox_w_pct": getattr(sf, "bbox_w_pct", None),
-                                "bbox_h_pct": getattr(sf, "bbox_h_pct", None),
-                            },
-                        )
-                    except Exception as exc:  # noqa: BLE001
-                        logger.warning("Не удалось записать исключение трассы: %s", exc)
-                continue
-            zone = sf.zone if sf.zone in ("lower", "upper", "penal") else "lower"
-            by_zone.setdefault(zone, []).append((i, sf))
+            if kind not in {
+                "door", "glass", "drawer", "niche", "appliance", "panel",
+            }:
+                # Неизвестный тип не теряем: это дочерний элемент/объект,
+                # который менеджер сможет переклассифицировать.
+                kind = "panel"
+            is_glass = position in glass_indices or kind == "glass"
+            drawer_count = 0
+            if position in drawer_indices or kind == "drawer":
+                try:
+                    drawer_count = max(1, int(drawer_counts.get(position, 1)))
+                except (TypeError, ValueError):
+                    drawer_count = 1
+            observations.append(FrontObservation(
+                index=position,
+                zone=getattr(sf, "zone", "lower"),
+                kind=kind,
+                bbox_x_pct=float(getattr(sf, "bbox_x_pct", 0.0) or 0.0),
+                bbox_w_pct=float(getattr(sf, "bbox_w_pct", 0.0) or 0.0),
+                bbox_y_pct=getattr(sf, "bbox_y_pct", None),
+                bbox_h_pct=getattr(sf, "bbox_h_pct", None),
+                width_mm=int(getattr(sf, "width_mm", 0) or 0),
+                height_mm=int(getattr(sf, "height_mm", 0) or 0),
+                is_glass=is_glass,
+                is_corner=bool(getattr(sf, "is_corner", False)),
+                drawer_count=drawer_count,
+            ))
 
-        for zone in ["lower", "upper", "penal"]:
-            zone_items = by_zone.get(zone, [])
-            if not zone_items:
-                continue
+        merges: list[dict[str, Any]] = []
+        groups = group_observations(observations, explained_merges=merges)
 
-            # Сортируем слева направо: группировка по X-смежности (P1-03).
-            zone_items.sort(key=lambda x: (x[1].bbox_x_pct, x[1].width_mm))
-
-            i = 0
-            while i < len(zone_items):
-                idx, sf = zone_items[i]
-
-                # Угловой → отдельный модуль (ТОЛЬКО по явному признаку модели:
-                # is_corner=true из JSON). Авто-эвристика «нижний фасад 800–1100мм
-                # = угол» УБРАНА — она превращала прямые тумбы/шкафы (две двери
-                # по ~900мм) в ложные «угловые модули» с глубиной = ширине.
-                is_corner = getattr(sf, 'is_corner', False)
-
-                if is_corner:
-                    modules.append(RecognizedModule(
-                        type="corner",
-                        width=sf.width_mm,
-                        depth=sf.width_mm,  # corner: квадратный
-                        height=sf.height_mm,
-                        quantity=1,
-                        is_corner=True,
-                        has_glass=(idx + 1) in glass_indices,
-                        facades={"count": 1, "type": "doors"},
-                        drawers={"count": 1} if (idx + 1) in drawer_indices else None,
-                        bbox=_module_bbox([(idx, sf)]),
-                        source="facade_bbox",
-                        needs_confirmation=True,
-                    ))
-                    i += 1
-                    continue
-
-                # Пенал → ВСЕГДА отдельный модуль (даже если несколько рядом)
-                if zone == "penal":
-                    modules.append(RecognizedModule(
-                        type="penal",
-                        width=sf.width_mm,
-                        depth=rules.default_depth_lower,  # глубина как у нижних баз
-                        height=sf.height_mm,
-                        quantity=1,
-                        has_glass=(idx + 1) in glass_indices,
-                        facades={"count": 1, "type": "doors"},
-                        bbox=_module_bbox([(idx, sf)]),
-                        source="facade_bbox",
-                        needs_confirmation=True,
-                    ))
-                    i += 1
-                    continue
-
-                # P1-03: соседние по X дверцы = один корпус с N фасадами.
-                # P1.2: не сливаем без подтверждения в корпус шире 1200 мм —
-                # ряд из 7 дверей по 600 мм иначе превращался в «шкаф 4200».
-                group = [(idx, sf)]
-                carcass_width = sf.width_mm
-                right_edge = sf.bbox_x_pct + sf.bbox_w_pct
-                capped = False
-                j = i + 1
-                while j < len(zone_items):
-                    jdx, jsf = zone_items[j]
-                    gap_pct = jsf.bbox_x_pct - right_edge
-                    same_height = abs(jsf.height_mm - sf.height_mm) <= 4
-                    similar_width = abs(jsf.width_mm - sf.width_mm) <= 30
-                    # 3% ширины листа — допуск на стык/пропил между дверями.
-                    if not (same_height and similar_width and gap_pct <= 3.0):
-                        break
-                    if (
-                        not allow_wide_carcass
-                        and carcass_width + jsf.width_mm > MAX_SINGLE_CARCASS_WIDTH_MM
-                    ):
-                        capped = True
-                        break
-                    group.append((jdx, jsf))
-                    carcass_width += jsf.width_mm
-                    right_edge = jsf.bbox_x_pct + jsf.bbox_w_pct
-                    j += 1
-
-                avg_height = sum(g[1].height_mm for g in group) // len(group)
-                any_glass = any((g[0] + 1) in glass_indices for g in group)
-                drawer_count = sum(
-                    int(drawer_counts.get(g[0] + 1, 1))
-                    for g in group
-                    if (g[0] + 1) in drawer_indices
+        # В трассу пишем полный учёт: каждый исходный элемент обязан
+        # остаться либо корпусом, либо дочерним элементом.
+        child_total = sum(len(group.children) for group in groups)
+        accounting = {
+            "input_observations": len(observations),
+            "carcasses": len(groups),
+            "children": child_total,
+            "lost_after_grouping": len(observations) - child_total,
+            "kinds": {
+                kind: sum(1 for item in observations if item.kind == kind)
+                for kind in sorted({item.kind for item in observations})
+            },
+            "groups": [group.as_draft() for group in groups],
+        }
+        if trace is not None:
+            try:
+                trace.stage(
+                    "observation_grouping",
+                    input_count=len(observations),
+                    output_count=len(groups),
+                    accounting=accounting,
+                    merges=merges,
+                )
+                for merge in merges:
+                    left = observations[merge["left"] - 1]
+                    right = observations[merge["right"] - 1]
+                    trace.merged(
+                        "observation_grouping",
+                        merge["reason"],
+                        [left.child_dict(), right.child_dict()],
+                    )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning(
+                    "Не удалось записать группировку наблюдений в трассу: %s",
+                    exc,
                 )
 
-                mtype = {"lower": "lower_base", "upper": "upper_base"}.get(zone, "lower_base")
-                depth = rules.default_depth_upper if zone == "upper" else rules.default_depth_lower
+        corrected_indices = {
+            position
+            for position, sf in enumerate(scaled_facades, start=1)
+            if getattr(sf, "corrected", False)
+        }
+        notes_by_group: dict[int, list[str]] = {}
+        for group_index, group in enumerate(groups):
+            notes: list[str] = []
+            if any(child.index in corrected_indices for child in group.children):
+                # Коррекция ширины уже отмечается в фасаде; переносим
+                # предупреждение только в корпус с исправленным элементом.
+                notes.append(
+                    "Ширина фасада была вне допустимого диапазона — "
+                    "скорректирована, проверьте размер"
+                )
+            notes_by_group[group_index] = notes
 
-                if len(group) > 1:
-                    logger.info(
-                        "🔗 P1-03: %s дверц(ы) по X-смежности → один корпус %d мм, "
-                        "фасадов %d",
-                        len(group), carcass_width, len(group),
-                    )
-                    if trace is not None:
-                        try:
-                            trace.merged(
-                                "facades_to_modules",
-                                "соседние двери по X-смежности объединены в один корпус",
-                                [
-                                    {
-                                        "zone": getattr(g[1], "zone", None),
-                                        "width_mm": getattr(g[1], "width_mm", None),
-                                        "bbox_x_pct": getattr(
-                                            g[1], "bbox_x_pct", None
-                                        ),
-                                        "bbox_w_pct": getattr(
-                                            g[1], "bbox_w_pct", None
-                                        ),
-                                    }
-                                    for g in group
-                                ],
-                                {
-                                    "type": mtype,
-                                    "width_mm": carcass_width,
-                                    "height_mm": avg_height,
-                                    "facades_count": len(group),
-                                },
-                            )
-                        except Exception as exc:  # noqa: BLE001
-                            logger.warning(
-                                "Не удалось записать объединение трассы: %s", exc
-                            )
-
-                corrected = any(getattr(g[1], "corrected", False) for g in group)
-                notes: list[str] = []
-                if corrected:
-                    notes.append(
-                        "Ширина фасада была вне допустимого диапазона — "
-                        "скорректирована, проверьте размер"
-                    )
-                if capped:
-                    notes.append(
-                        "ряд шире 1200 мм разделён на корпуса — подтвердите, "
-                        "если это один широкий корпус"
-                    )
-                modules.append(RecognizedModule(
-                    type=mtype,
-                    width=carcass_width,
-                    depth=depth,
-                    height=avg_height,
-                    quantity=1,
-                    has_glass=any_glass,
-                    facades={"count": len(group), "type": "glass" if any_glass else "doors"},
-                    drawers={"count": drawer_count} if drawer_count > 0 else None,
-                    bbox=_module_bbox(group),
-                    source="facade_bbox",
-                    needs_confirmation=True,
-                    notes="; ".join(notes) if notes else None,
-                ))
-
-                i = j
+        modules = recognized_modules_from_groups(
+            groups,
+            zone_type=zone_type,
+            allow_wide_carcass=allow_wide_carcass,
+            notes_by_group=notes_by_group,
+        )
 
         for module in modules:
             bbox = module.bbox or {}
@@ -2073,8 +1955,11 @@ class GeminiImageAnalyzer:
                 (
                     facade.projection_id
                     for facade in scaled_facades
-                    if abs(float(bbox.get("x") or -1) - facade.bbox_x_pct) <= 0.5
-                    and facade.width_mm <= module.width + 2
+                    if abs(
+                        float(bbox.get("x") or -1)
+                        - float(getattr(facade, "bbox_x_pct", -1) or -1)
+                    ) <= 0.5
+                    and getattr(facade, "width_mm", 0) <= module.width + 2
                 ),
                 None,
             )

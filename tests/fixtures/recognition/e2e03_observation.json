@@ -1,0 +1,91 @@
+{
+  "zone_type": "Кухня",
+  "materials": [],
+  "total_width_mm": 0,
+  "facades": [
+    {
+      "zone": "lower",
+      "bbox_x_pct": 4,
+      "bbox_w_pct": 6,
+      "bbox_y_pct": 61,
+      "bbox_h_pct": 21,
+      "kind": "door",
+      "is_corner": false
+    },
+    {
+      "zone": "lower",
+      "bbox_x_pct": 11,
+      "bbox_w_pct": 6,
+      "bbox_y_pct": 61,
+      "bbox_h_pct": 21,
+      "kind": "door",
+      "is_corner": false
+    },
+    {
+      "zone": "lower",
+      "bbox_x_pct": 19,
+      "bbox_w_pct": 11,
+      "bbox_y_pct": 61,
+      "bbox_h_pct": 21,
+      "kind": "drawer",
+      "is_corner": false
+    },
+    {
+      "zone": "lower",
+      "bbox_x_pct": 31,
+      "bbox_w_pct": 9,
+      "bbox_y_pct": 61,
+      "bbox_h_pct": 21,
+      "kind": "door",
+      "is_corner": false
+    },
+    {
+      "zone": "lower",
+      "bbox_x_pct": 40,
+      "bbox_w_pct": 9,
+      "bbox_y_pct": 61,
+      "bbox_h_pct": 21,
+      "kind": "door",
+      "is_corner": false
+    },
+    {
+      "zone": "lower",
+      "bbox_x_pct": 51,
+      "bbox_w_pct": 12,
+      "bbox_y_pct": 61,
+      "bbox_h_pct": 21,
+      "kind": "door",
+      "is_corner": false
+    },
+    {
+      "zone": "lower",
+      "bbox_x_pct": 66,
+      "bbox_w_pct": 16,
+      "bbox_y_pct": 61,
+      "bbox_h_pct": 21,
+      "kind": "door",
+      "is_corner": false
+    },
+    {
+      "zone": "penal",
+      "bbox_x_pct": 83,
+      "bbox_w_pct": 13,
+      "bbox_y_pct": 21,
+      "bbox_h_pct": 59,
+      "kind": "door",
+      "is_corner": false
+    }
+  ],
+  "has_glass_facades": [
+    6,
+    7
+  ],
+  "drawer_indices": [
+    3
+  ],
+  "drawer_counts": {
+    "3": 3
+  },
+  "confidence": "low",
+  "notes": "Комплектация comfort, фронтальный вид: 6 корпусов M1–M6. M1 — база с 2 распашными дверцами; M2 — база-ящичная (3 ящика); M3 — широкая база с 2 дверцами; M4 и M5 — витрины со стеклом (голубая заливка по легенде) и полками за стеклом; M6 — высокий пенал с полками. Размерных линий и подписей размеров на листе НЕТ, поэтому total_width_mm=0; оценочно по пропорциям общий габарит ~4200 мм (M1 ~600, M2 ~600, M3 ~1000, M4 ~600, M5 ~900, M6 ~700). высоты рядов не прочитаны (heights_mm не передаю). глубина не прочитана. не подтверждено: габаритная ширина, высоты рядов, глубины корпусов, декоры материалов, количество полок в M4/M5/M6."
+}

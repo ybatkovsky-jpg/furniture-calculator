@@ -55,3 +55,16 @@ def test_sales_manual_api_validates_dimensions(price_database):
         }],
     })
     assert response.status_code == 400
+
+
+def test_recognition_ui_exposes_dimensions_and_calculator_handoff():
+    checks = {
+        "/": ("dim_width", "dim_height", "dim_depth", "reprocess-draft", "to-calculator"),
+        "/recognition-diagnostics": ("rp_width", "rp_height", "rp_depth", "reprocessRun"),
+        "/sales": ("salesDraftModules",),
+    }
+    for path, markers in checks.items():
+        response = client.get(path)
+        assert response.status_code == 200, path
+        for marker in markers:
+            assert marker in response.text, (path, marker)

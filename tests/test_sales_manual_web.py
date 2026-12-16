@@ -15,7 +15,7 @@ def test_sales_manual_page_has_required_inputs():
     body = response.text
     for marker in (
         "room_type", "material", "type", "width", "height", "depth",
-        "doors", "drawers", "open_sections", "shelves", "opening",
+        "doors", "drawers", "drawer_stack_height", "shelves", "opening",
     ):
         assert marker in body
     assert "timer" in body

@@ -58,6 +58,7 @@ class CalculationResult:
     nesting: NestingResult | None = None
     # Этап 3: Part-раскрой и кромка по физическим деталям
     parts_nesting: NestingResult | None = None
+    facade_nesting: NestingResult | None = None
     parts_area_m2: float = 0.0
     parts_edge_totals: dict[str, float] = field(default_factory=dict)
     purchase: PurchaseList | None = None
@@ -320,6 +321,12 @@ def calculate_full_cost(
         sheet_sizes={"ЛДСП": (ldsp_sheet["width_mm"], ldsp_sheet["height_mm"])},
         grain_locked=result.grain_locked,
     )
+    from app.services.sales_facade_purchase import plan_sales_facade_sheets
+
+    facade_selection = (selected_materials or {}).get("facades")
+    facade_plan = plan_sales_facade_sheets(modules, facade_selection)
+    if facade_plan is not None:
+        result.facade_nesting = facade_plan.nesting
     result.purchase = build_purchase_list(
         result.parts_nesting,
         result.parts_edge_totals,
@@ -328,6 +335,17 @@ def calculate_full_cost(
         mdf_sheets=quantities.mdf_sheets,
         facades_area_m2=quantities.facades_area_m2,
     )
+    if facade_plan is not None:
+        result.purchase.lines = [
+            line for line in result.purchase.lines
+            if line.name not in {"Фасады", "Лист МДФ"}
+        ]
+        if isinstance(facade_selection, dict):
+            price = facade_selection.get("price", facade_selection.get("unit_price"))
+            result.purchase.add(
+                "Лист фасадного материала", "лист", facade_plan.nesting.sheets_count,
+                "sales_facade_nesting", float(price or 0),
+            )
     _apply_nesting_sheets(
         quantities,
         (
@@ -359,6 +377,8 @@ def calculate_full_cost(
         price_book=price_book,
         glass_calc=result.glass_calc,
         glass_items=glass_items,
+        facade_sheet_count=(facade_plan.nesting.sheets_count if facade_plan is not None else None),
+        facade_sheet_issues=(facade_plan.issues if facade_plan is not None else None),
     )
     result.lines = lines_result.lines
     result.warnings = list(quantities.warnings) + list(lines_result.warnings)

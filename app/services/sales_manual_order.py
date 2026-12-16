@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from math import isfinite
 from typing import Any
 
 from app.services.sales_drawer_selection import (
@@ -122,24 +123,27 @@ ZONE_BY_ROOM = {
 
 def _int(value: Any, label: str, *, minimum: int = 0) -> int:
     if isinstance(value, bool):
-        raise TypeError(f"{label}: ожидается целое число")
+        raise ValueError(f"{label}: ожидается целое число")
     try:
-        number = int(float(value))
+        raw = float(value)
+        if not isfinite(raw) or not raw.is_integer():
+            raise ValueError("not integer")
+        number = int(raw)
     except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"{label}: ожидается целое число") from exc
-    if number < minimum:
-        raise ValueError(f"{label}: значение меньше {minimum}")
+    if number < minimum or number > 100:
+        raise ValueError(f"{label}: допустимо от {minimum} до 100")
     return number
 
 
 def _positive(value: Any, label: str) -> float:
     if isinstance(value, bool):
-        raise TypeError(f"{label}: ожидается число")
+        raise ValueError(f"{label}: ожидается число")
     try:
         number = float(value)
     except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"{label}: ожидается число") from exc
-    if number <= 0 or number > 10000:
+    if not isfinite(number) or number <= 0 or number > 10000:
         raise ValueError(f"{label}: недопустимый размер")
     return number
 
@@ -151,10 +155,12 @@ def build_modules(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
     rows = payload.get("modules")
     if not isinstance(rows, list) or not rows:
         raise ValueError("добавьте хотя бы один модуль")
+    if len(rows) > 100:
+        raise ValueError("допустимо до 100 модулей за один расчёт")
     modules = []
     for index, row in enumerate(rows):
         if not isinstance(row, dict):
-            raise TypeError("модуль должен быть объектом")
+            raise ValueError("модуль должен быть объектом")
         kind = str(row.get("type") or "lower_base")
         if kind not in MODULE_TYPES:
             raise ValueError(f"неизвестный тип модуля: {kind}")
@@ -169,11 +175,33 @@ def build_modules(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
         if opening not in {"hinged", "gola", "push", "lift"}:
             raise ValueError(f"неизвестный способ открывания: {opening}")
         module_id = f"M{index + 1}"
-        effective_height = height - (100.0 if kind.startswith("lower") else 0.0)
+        # Manual input means carcass height, excluding feet and countertop.
+        # Mixed fronts share the envelope; never give both the full height.
+        effective_height = height
+        drawer_height = effective_height
+        door_height_available = effective_height
+        if open_sections:
+            raise ValueError(
+                f"{module_id}: открытые секции задавайте отдельным модулем "
+                "«Открытый модуль», а не числом полок"
+            )
+        if drawers and doors:
+            drawer_height = _positive(
+                row.get("drawer_stack_height"), f"{module_id}: высота блока ящиков"
+            )
+            door_height_available = effective_height - drawer_height - 3
+            if door_height_available <= 6:
+                raise ValueError(f"{module_id}: ящики не оставляют места дверям")
+        if kind == "open" and (doors or drawers):
+            raise ValueError(f"{module_id}: открытый модуль без дверей и ящиков")
+        if drawers and (drawer_height <= 3 * (drawers + 1) or width <= 6):
+            raise ValueError(f"{module_id}: недостаточно места для фасадов ящиков")
+        if doors and (width <= 3 * (doors + 1) or door_height_available <= 6):
+            raise ValueError(f"{module_id}: недостаточно места для дверей")
         fronts = []
         if drawers:
             gap = 3.0
-            part_height = (effective_height - gap * (drawers + 1)) / drawers
+            part_height = (drawer_height - gap * (drawers + 1)) / drawers
             for number in range(drawers):
                 fronts.append({
                     "id": f"{module_id}_r{number + 1}", "kind": "drawer",
@@ -184,7 +212,7 @@ def build_modules(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
         if doors:
             gap = 3.0
             door_width = (width - gap * (doors + 1)) / doors
-            door_height = effective_height - gap * 2
+            door_height = door_height_available - gap * 2
             front_kind = "lift" if opening == "lift" else "hinged"
             for number in range(doors):
                 front = {
@@ -201,7 +229,7 @@ def build_modules(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
             "zone": "sink" if kind == "lower_sink" else (
                 "cooking" if kind == "lower_oven" else "prep"
             ),
-            "shelves": shelves + open_sections,
+            "shelves": shelves,
             "fronts": fronts,
         }
         if kind == "upper_glass":
@@ -339,11 +367,12 @@ button.primary{background:#1f6feb;border-color:#1f6feb;color:white}
       <option value="lamarty_acrylic">LAMARTY + акриловые фасады</option>
     </select>
   </label>
+  <p class="muted">Ш, В, Г — размеры корпуса без ножек и столешницы. Для смешанного модуля укажите высоту блока ящиков. Открытые секции добавляйте отдельным модулем.</p>
   <p class="muted">Таймер заполнения: <b id="timer">0</b> с. Цель — до 10 минут.</p>
   <table>
     <thead><tr>
       <th>Тип модуля</th><th>Ш</th><th>В</th><th>Г</th><th>Двери</th><th>Ящики</th>
-      <th>Откр. секции</th><th>Полки</th><th>Открывание</th><th></th>
+      <th>Блок ящиков, мм</th><th>Полки</th><th>Открывание</th><th></th>
     </tr></thead>
     <tbody id="rows"></tbody>
   </table>
@@ -372,7 +401,7 @@ function addRow(v={}){
     <td><input class="depth" type="number" value="${v.depth||560}"></td>
     <td><input class="doors" type="number" min="0" value="${v.doors??1}"></td>
     <td><input class="drawers" type="number" min="0" value="${v.drawers??0}"></td>
-    <td><input class="open_sections" type="number" min="0" value="${v.open_sections??0}"></td>
+    <td><input class="drawer_stack_height" type="number" min="0" placeholder="если есть двери" value="${v.drawer_stack_height??''}"></td>
     <td><input class="shelves" type="number" min="0" value="${v.shelves??1}"></td>
     <td><select class="opening">
       <option value="hinged" ${opening==='hinged'?'selected':''}>Петли / ручки</option>
@@ -384,7 +413,7 @@ function addRow(v={}){
   document.getElementById('rows').appendChild(tr);
 }
 let started=performance.now();
-setInterval(()=>{document.getElementById('timer').textContent=Math.round((performance.now()-started)/1000)},500);
+let timerHandle=setInterval(()=>{document.getElementById('timer').textContent=Math.round((performance.now()-started)/1000)},500);
 function collect(){
   return Array.from(document.querySelectorAll('#rows tr')).map(tr=>({
     type:tr.querySelector('.type').value,
@@ -393,14 +422,14 @@ function collect(){
     depth:+tr.querySelector('.depth').value,
     doors:+tr.querySelector('.doors').value,
     drawers:+tr.querySelector('.drawers').value,
-    open_sections:+tr.querySelector('.open_sections').value,
+    drawer_stack_height:+tr.querySelector('.drawer_stack_height').value,
     shelves:+tr.querySelector('.shelves').value,
     opening:tr.querySelector('.opening').value
   }));
 }
 async function submitOrder(){
   const error=document.getElementById('error'); error.textContent='';
-  const startedSubmit=performance.now();
+  const button=document.getElementById('submitBtn'); button.disabled=true;
   try{
     const payload={room_type:document.getElementById('room_type').value,
       material:document.getElementById('material').value, modules:collect()};
@@ -408,9 +437,11 @@ async function submitOrder(){
     const data=await response.json();
     if(!response.ok) throw new Error(data.detail||JSON.stringify(data));
     const elapsed=Math.round((performance.now()-started)/1000);
+    clearInterval(timerHandle);
+    document.getElementById('timer').textContent=elapsed;
     document.getElementById('status').textContent=`Готово за ${elapsed} с. Таймер заполнения остановлен.`;
     render(data);
-  }catch(err){error.textContent=err.message||String(err)}
+  }catch(err){error.textContent=err.message||String(err)}finally{button.disabled=false}
 }
 function render(data){
   const root=document.getElementById('results'); root.innerHTML='';
@@ -423,7 +454,7 @@ function render(data){
       Безнал: ${v.final_noncash.toLocaleString('ru-RU')} ₽<br>
       Строк закупки: ${v.lines.length}; missing: ${v.missing_prices.length}<br>
       Наполнение: ${JSON.stringify(v.purpose_counts)}</p>
-      <p class="muted">Нерешённые требования: ${v.unresolved.length}</p>`;
+      <p class="muted">Предварительный расчёт. КП не утверждено.<br>Нерешённые требования: ${v.unresolved.length}</p>`;
     root.appendChild(card);
   }
 }

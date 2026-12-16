@@ -1,0 +1,160 @@
+{
+ "REAL-01": {
+  "categories": {
+   "fastener": {
+    "source": 60.0,
+    "b3d": 139.0
+   },
+   "fitting": {
+    "source": 0,
+    "b3d": 189.0
+   },
+   "handle": {
+    "source": 2.0,
+    "b3d": 16.0
+   },
+   "hanger": {
+    "source": 16.0,
+    "b3d": 8.0
+   },
+   "hinge": {
+    "source": 26.0,
+    "b3d": 32.0
+   },
+   "leg": {
+    "source": 36.0,
+    "b3d": 24.0
+   },
+   "lift": {
+    "source": 9.0,
+    "b3d": 0
+   },
+   "profile": {
+    "source": 3.0,
+    "b3d": 0
+   }
+  },
+  "missing_categories": [
+   "lift",
+   "profile"
+  ],
+  "shortfalls": [
+   {
+    "category": "hanger",
+    "missing": 8.0
+   },
+   {
+    "category": "leg",
+    "missing": 12.0
+   }
+  ],
+  "unmapped_source": [
+   {
+    "name": "Розетка 2 (тройная)",
+    "quantity": 3.0
+   },
+   {
+    "name": "Сaмoрeз 3.5 х 15 мм",
+    "quantity": 24.0
+   }
+  ],
+  "note": "Сверка по назначению фурнитуры; точные бренды и цены проверяются в закупочной спецификации."
+ },
+ "REAL-02": {
+  "categories": {
+   "fastener": {
+    "source": 64.0,
+    "b3d": 109.0
+   },
+   "fitting": {
+    "source": 0,
+    "b3d": 150.0
+   },
+   "handle": {
+    "source": 0,
+    "b3d": 14.0
+   },
+   "hanger": {
+    "source": 16.0,
+    "b3d": 4.0
+   },
+   "hinge": {
+    "source": 28.0,
+    "b3d": 29.0
+   },
+   "leg": {
+    "source": 50.0,
+    "b3d": 20.0
+   },
+   "profile": {
+    "source": 1.0,
+    "b3d": 0
+   }
+  },
+  "missing_categories": [
+   "profile"
+  ],
+  "shortfalls": [
+   {
+    "category": "hanger",
+    "missing": 12.0
+   },
+   {
+    "category": "leg",
+    "missing": 30.0
+   }
+  ],
+  "unmapped_source": [
+   {
+    "name": "512760",
+    "quantity": 1.0
+   },
+   {
+    "name": "Сaмoрeз 3.5 х 15 мм",
+    "quantity": 32.0
+   }
+  ],
+  "note": "Сверка по назначению фурнитуры; точные бренды и цены проверяются в закупочной спецификации."
+ },
+ "REAL-03": {
+  "categories": {
+   "drawer_slide": {
+    "source": 0,
+    "b3d": 4.0
+   },
+   "fastener": {
+    "source": 16.0,
+    "b3d": 48.0
+   },
+   "fitting": {
+    "source": 0,
+    "b3d": 107.0
+   },
+   "handle": {
+    "source": 0,
+    "b3d": 10.0
+   },
+   "hanger": {
+    "source": 2.0,
+    "b3d": 4.0
+   },
+   "hinge": {
+    "source": 4.0,
+    "b3d": 17.0
+   },
+   "leg": {
+    "source": 0,
+    "b3d": 8.0
+   }
+  },
+  "missing_categories": [],
+  "shortfalls": [],
+  "unmapped_source": [
+   {
+    "name": "кран проходной",
+    "quantity": 1.0
+   }
+  ],
+  "note": "Сверка по назначению фурнитуры; точные бренды и цены проверяются в закупочной спецификации."
+ }
+}

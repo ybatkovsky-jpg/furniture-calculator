@@ -1,0 +1,493 @@
+{
+  "date": "2026-12-16",
+  "prompt": {
+    "prompt_version": "unified-v2-2026-12-15",
+    "file_chars": 16838,
+    "embedded_chars": 16838,
+    "sync": true,
+    "file_sha256": "f8e35f88f9cb3123ee9ab30fc390bcea1e7fe6c83649aa8ee26392224bc8e8bf",
+    "embedded_sha256": "f8e35f88f9cb3123ee9ab30fc390bcea1e7fe6c83649aa8ee26392224bc8e8bf"
+  },
+  "saved_responses": {
+    "processed": 25,
+    "failed": 0,
+    "with_loss_after_grouping": 0,
+    "items": [
+      {
+        "source": "data\\recognition_diagnostics\\20261216T103113-cf38a251\\files\\parsed_response.json",
+        "ok": true,
+        "raw_facades": 8,
+        "parsed_observations": 8,
+        "carcasses": 6,
+        "children": 8,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 6,
+        "zones": [
+          "lower",
+          "penal"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\2cc17ec4b1cc2900_0b88652f_2c14a986.json",
+        "ok": true,
+        "raw_facades": 15,
+        "parsed_observations": 15,
+        "carcasses": 9,
+        "children": 15,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 9,
+        "zones": [
+          "lower",
+          "penal",
+          "upper"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\2cc17ec4b1cc2900_a1c92310_2c14a986.json",
+        "ok": true,
+        "raw_facades": 14,
+        "parsed_observations": 14,
+        "carcasses": 7,
+        "children": 14,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 7,
+        "zones": [
+          "lower",
+          "penal",
+          "upper"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\2cc17ec4b1cc2900_ea8d2f54_2c14a986.json",
+        "ok": true,
+        "raw_facades": 17,
+        "parsed_observations": 17,
+        "carcasses": 8,
+        "children": 17,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 8,
+        "zones": [
+          "lower",
+          "penal",
+          "upper"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\531f3dd52e910e69_604ffc27_2c14a986.json",
+        "ok": true,
+        "raw_facades": 19,
+        "parsed_observations": 19,
+        "carcasses": 10,
+        "children": 19,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 10,
+        "zones": [
+          "lower",
+          "upper"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\531f3dd52e910e69_a1c92310_2c14a986.json",
+        "ok": true,
+        "raw_facades": 13,
+        "parsed_observations": 13,
+        "carcasses": 8,
+        "children": 13,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 8,
+        "zones": [
+          "lower",
+          "upper"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\6b63a6277ba6f2d2_0b88652f_2c14a986.json",
+        "ok": true,
+        "raw_facades": 7,
+        "parsed_observations": 7,
+        "carcasses": 4,
+        "children": 7,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 4,
+        "zones": [
+          "penal",
+          "upper"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\7011c3a8ea48615f_0b88652f_2c14a986.json",
+        "ok": true,
+        "raw_facades": 4,
+        "parsed_observations": 4,
+        "carcasses": 2,
+        "children": 4,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 2,
+        "zones": [
+          "penal",
+          "upper"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\7011c3a8ea48615f_a1c92310_2c14a986.json",
+        "ok": true,
+        "raw_facades": 4,
+        "parsed_observations": 4,
+        "carcasses": 1,
+        "children": 4,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 1,
+        "zones": [
+          "penal"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\722b8a25fb7c7df4_604ffc27_2c14a986.json",
+        "ok": true,
+        "raw_facades": 13,
+        "parsed_observations": 13,
+        "carcasses": 5,
+        "children": 13,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 5,
+        "zones": [
+          "lower",
+          "penal",
+          "upper"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\722b8a25fb7c7df4_a1c92310_2c14a986.json",
+        "ok": true,
+        "raw_facades": 12,
+        "parsed_observations": 12,
+        "carcasses": 6,
+        "children": 12,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 6,
+        "zones": [
+          "lower",
+          "penal",
+          "upper"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\775dbbf5e23f428f_0b88652f_2c14a986.json",
+        "ok": true,
+        "raw_facades": 4,
+        "parsed_observations": 4,
+        "carcasses": 3,
+        "children": 4,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 3,
+        "zones": [
+          "penal"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\775dbbf5e23f428f_a1c92310_2c14a986.json",
+        "ok": true,
+        "raw_facades": 5,
+        "parsed_observations": 5,
+        "carcasses": 2,
+        "children": 5,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 2,
+        "zones": [
+          "penal"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\860cef08906e6844_0b88652f_2c14a986.json",
+        "ok": true,
+        "raw_facades": 3,
+        "parsed_observations": 3,
+        "carcasses": 2,
+        "children": 3,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 2,
+        "zones": [
+          "penal"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\860cef08906e6844_a1c92310_2c14a986.json",
+        "ok": true,
+        "raw_facades": 3,
+        "parsed_observations": 3,
+        "carcasses": 1,
+        "children": 3,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 1,
+        "zones": [
+          "penal"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\9e2e93bebdb421ec_3ee84a6e_2c14a986.json",
+        "ok": true,
+        "raw_facades": 5,
+        "parsed_observations": 5,
+        "carcasses": 5,
+        "children": 5,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 5,
+        "zones": [
+          "lower",
+          "penal",
+          "upper"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\be6f6cbb0c2b6283_0b88652f_2c14a986.json",
+        "ok": true,
+        "raw_facades": 2,
+        "parsed_observations": 2,
+        "carcasses": 2,
+        "children": 2,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 2,
+        "zones": [
+          "lower"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\be6f6cbb0c2b6283_a1c92310_2c14a986.json",
+        "ok": true,
+        "raw_facades": 2,
+        "parsed_observations": 2,
+        "carcasses": 2,
+        "children": 2,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 2,
+        "zones": [
+          "lower"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\edba604d14e91953_0b88652f_2c14a986.json",
+        "ok": true,
+        "raw_facades": 3,
+        "parsed_observations": 3,
+        "carcasses": 3,
+        "children": 3,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 3,
+        "zones": [
+          "penal"
+        ]
+      },
+      {
+        "source": "data\\recognition_cache\\edba604d14e91953_a1c92310_2c14a986.json",
+        "ok": true,
+        "raw_facades": 4,
+        "parsed_observations": 4,
+        "carcasses": 2,
+        "children": 4,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 2,
+        "zones": [
+          "penal"
+        ]
+      },
+      {
+        "source": "album-page-0001",
+        "ok": true,
+        "raw_facades": 4,
+        "parsed_observations": 4,
+        "carcasses": 2,
+        "children": 4,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 2,
+        "zones": [
+          "penal"
+        ]
+      },
+      {
+        "source": "album-page-0002",
+        "ok": true,
+        "raw_facades": 14,
+        "parsed_observations": 14,
+        "carcasses": 7,
+        "children": 14,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 7,
+        "zones": [
+          "lower",
+          "penal",
+          "upper"
+        ]
+      },
+      {
+        "source": "album-page-0004",
+        "ok": true,
+        "raw_facades": 2,
+        "parsed_observations": 2,
+        "carcasses": 2,
+        "children": 2,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 2,
+        "zones": [
+          "lower"
+        ]
+      },
+      {
+        "source": "album-page-0010",
+        "ok": true,
+        "raw_facades": 4,
+        "parsed_observations": 4,
+        "carcasses": 1,
+        "children": 4,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 1,
+        "zones": [
+          "penal"
+        ]
+      },
+      {
+        "source": "album-page-0011",
+        "ok": true,
+        "raw_facades": 7,
+        "parsed_observations": 7,
+        "carcasses": 4,
+        "children": 7,
+        "lost_after_grouping": 0,
+        "unaccounted": 0,
+        "objects": 4,
+        "zones": [
+          "penal",
+          "upper"
+        ]
+      }
+    ]
+  },
+  "legacy_cache_missing_index_fields": [
+    {
+      "file": "2cc17ec4b1cc2900_0b88652f_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "2cc17ec4b1cc2900_a1c92310_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "2cc17ec4b1cc2900_ea8d2f54_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "531f3dd52e910e69_604ffc27_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "531f3dd52e910e69_a1c92310_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "6b63a6277ba6f2d2_0b88652f_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "7011c3a8ea48615f_0b88652f_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "7011c3a8ea48615f_a1c92310_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "722b8a25fb7c7df4_604ffc27_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "722b8a25fb7c7df4_a1c92310_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "775dbbf5e23f428f_0b88652f_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "775dbbf5e23f428f_a1c92310_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "860cef08906e6844_0b88652f_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "860cef08906e6844_a1c92310_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "9e2e93bebdb421ec_3ee84a6e_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "be6f6cbb0c2b6283_0b88652f_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "be6f6cbb0c2b6283_a1c92310_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "edba604d14e91953_0b88652f_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    },
+    {
+      "file": "edba604d14e91953_a1c92310_2c14a986.json",
+      "has_glass_facades": false,
+      "drawer_counts": false
+    }
+  ],
+  "findings_fixed_in_7a": [
+    "cache save lost has_glass_facades and drawer_counts",
+    "drawer_counts silently clamped to 4",
+    "scale_calc forcibly replaced widths <200 to 250 and >1200 to 1000",
+    "two-level parser treated stray drawer_count on niches/panels as drawers",
+    "two-level crop padding could clip the top of a carcass",
+    "sales handoff lost fronts/glass/niches/appliances/opening and forced 180 mm"
+  ]
+}

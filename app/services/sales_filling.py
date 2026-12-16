@@ -12,7 +12,9 @@ from math import isfinite
 from typing import Any
 
 RULE_VERSION = "kitchen-filling-v0.1"
-FRONT_KINDS = {"hinged", "lift", "drawer", "open", "appliance", "unknown"}
+FRONT_KINDS = {
+    "hinged", "lift", "drawer", "open", "appliance", "unknown", "panel",
+}
 MODULE_KINDS = {
     "lower_base", "drawer_base", "upper_base", "penal", "lower_sink",
     "lower_oven", "tall_fridge", "upper_glass", "open", "corner", "unknown",

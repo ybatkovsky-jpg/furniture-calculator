@@ -103,7 +103,10 @@ def to_engine_modules(modules: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "shelf_kind": module.get("shelf_kind"),
             "door_system": module.get("door_system"),
             "handle_mode": module.get("handle_mode"),
-            "has_glass": bool(module.get("kind") == "upper_glass"),
+            "has_glass": bool(
+                module.get("kind") == "upper_glass"
+                or any(f.get("material") == "glass" for f in fronts)
+            ),
         })
     return result
 

@@ -94,16 +94,24 @@ def calculate_scaled_facades(
 
         width_mm = round(w_pct * scale)
 
-        # Валидация: ширина в разумных пределах. P2-06: коррекция не
-        # «молчаливая» — флаг corrected уходит в модуль и в notes результата.
+        # Валидация: ширину вне типичного диапазона НЕ подменяем числом:
+        # 1500 мм — это факт наблюдения, а не повод молча сделать 1000 мм.
+        # Флаг corrected уходит в модуль и в notes результата как вопрос
+        # менеджеру; фактическая ширина сохраняется.
         corrected = False
         if width_mm < 200:
-            logger.warning(f"Фасад {zone} слишком узкий ({width_mm}мм) → корректируем до 250мм")
-            width_mm = 250
+            logger.warning(
+                "Фасад %s уже типичного диапазона (%s мм) — оставляем без "
+                "принудительной замены, требуется подтверждение",
+                zone, width_mm,
+            )
             corrected = True
         elif width_mm > 1200:
-            logger.warning(f"Фасад {zone} слишком широкий ({width_mm}мм) → корректируем до 1000мм")
-            width_mm = 1000
+            logger.warning(
+                "Фасад %s шире типичного диапазона (%s мм) — оставляем без "
+                "принудительной замены, требуется подтверждение",
+                zone, width_mm,
+            )
             corrected = True
 
         height_mm = heights.get(zone, 716)
@@ -133,5 +141,4 @@ def calculate_scaled_facades(
             )
 
     return result
-
 

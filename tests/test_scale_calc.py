@@ -79,12 +79,13 @@ def test_uneven_widths():
     facades = [
         {"zone": "lower", "bbox_w_pct": 10},   # → 600мм
         {"zone": "lower", "bbox_w_pct": 15},   # → 900мм
-        {"zone": "lower", "bbox_w_pct": 25},   # → 1500мм (но >1200 → корректируется)
+        {"zone": "lower", "bbox_w_pct": 25},   # → 1500мм (не подменяется)
     ]
     result = calculate_scaled_facades(facades, total_width_mm=3000)
     assert result[0].width_mm == 600
     assert result[1].width_mm == 900
-    assert result[2].width_mm == 1000  # 1500 → корректировка до 1000
+    assert result[2].width_mm == 1500
+    assert result[2].corrected is True
 
 
 def test_scale_uses_only_lower_facades():
@@ -122,20 +123,22 @@ def test_no_lower_facades_uses_all_for_scale():
 # КОРРЕКТИРОВКА ГРАНИЦ (защита от гигантов/лилипутов)
 # ════════════════════════════════════════════════════════════════════
 
-def test_too_narrow_corrected_to_250():
-    """Ширина <200мм → корректируется до 250мм."""
+def test_too_narrow_is_flagged_not_replaced():
+    """Ширина <200мм сохраняется как есть, только флаг corrected."""
     # scale подобран так, чтобы 1% = 10мм → 15% = 150мм (<200 → 250)
     facades = [{"zone": "lower", "bbox_w_pct": 15}]  # 15% от total
     result = calculate_scaled_facades(facades, total_width_mm=100)  # scale=100/15≈6.67
-    # 15 × 6.67 = 100мм < 200 → 250
-    assert result[0].width_mm == 250
+    # 15 × 6.67 = 100мм < 200 → значение не подменяется
+    assert result[0].width_mm == 100
+    assert result[0].corrected is True
 
 
-def test_too_wide_corrected_to_1000():
-    """Ширина >1200мм → корректируется до 1000мм."""
+def test_too_wide_is_flagged_not_replaced():
+    """Ширина >1200мм сохраняется как есть, только флаг corrected."""
     facades = [{"zone": "lower", "bbox_w_pct": 50}]
     result = calculate_scaled_facades(facades, total_width_mm=3000)  # scale=60 → 3000мм
-    assert result[0].width_mm == 1000
+    assert result[0].width_mm == 3000
+    assert result[0].corrected is True
 
 
 def test_boundary_widths_not_corrected():

@@ -123,6 +123,9 @@ from app.services.recognition_engine import (
     analyze_structured,
     to_legacy_modules,
 )
+from app.services.recognition_handoff import (
+    recognition_modules_to_sales_rows,
+)
 from app.services.recognition_hybrid import refine_prediction
 from app.services.recognition_replay import (
     load_saved_observation,
@@ -1608,6 +1611,13 @@ async function showRun(runId){
     replayGrid.innerHTML='<label>Ширина, мм<br><input id="rp_width" type="number" min="1" style="width:90px"></label> '+
       '<label>Высота, мм<br><input id="rp_height" type="number" min="1" style="width:90px"></label> '+
       '<label>Глубина, мм<br><input id="rp_depth" type="number" min="1" style="width:90px"></label> '+
+      '<br><span class="muted">Привязки рядов (если известны):</span><br>'+
+      '<label>Ш нижнего <input id="rp_lower_width" type="number" min="1" style="width:70px"></label> '+
+      '<label>Ш верхнего <input id="rp_upper_width" type="number" min="1" style="width:70px"></label> '+
+      '<label>Ш пеналов <input id="rp_penal_width" type="number" min="1" style="width:70px"></label> '+
+      '<label>В нижнего <input id="rp_lower_height" type="number" min="1" style="width:70px"></label> '+
+      '<label>В верхнего <input id="rp_upper_height" type="number" min="1" style="width:70px"></label> '+
+      '<label>В пеналов <input id="rp_penal_height" type="number" min="1" style="width:70px"></label><br>'+
       '<button type="button" id="rp_go" onclick="reprocessRun(\''+runId+'\')">Обработать наблюдения</button>'+
       '<span id="rp_status" class="muted"></span>';
     replay.appendChild(replayGrid);
@@ -1704,9 +1714,11 @@ async function analyzeAndTrace(){
   finally{button.disabled=false}
 }
 let replayModules=[];
-function renderReplayTable(modules){
+let replaySalesRows=[];
+function renderReplayTable(modules,salesRows){
   const box=document.getElementById('rp_result');box.innerHTML='';
   replayModules=(modules||[]).map(m=>({...m}));
+  replaySalesRows=Array.isArray(salesRows)?JSON.parse(JSON.stringify(salesRows)):[];
   if(!replayModules.length){box.textContent='Корпуса не собраны: проверьте наблюдения и размеры.';return}
   const table=el('table');
   table.innerHTML='<thead><tr><th>Тип</th><th>Ш</th><th>В</th><th>Г</th><th>Двери</th><th>Ящики</th><th>Полки</th></tr></thead>';
@@ -1721,7 +1733,7 @@ function renderReplayTable(modules){
       ['depth',m.depth||0],
       ['doors',fac.count||0],
       ['drawers',dr.count||0],
-      ['shelves',m.shelves||0],
+      ['shelves',m.sales_explicit_shelves===true?(m.shelves??''):''],
     ];
     for(const [field,value] of values){
       const td=el('td');const input=el('input');
@@ -1740,7 +1752,23 @@ function renderReplayTable(modules){
   table.appendChild(tbody);box.appendChild(table);
   const send=el('button','Передать в параметрический калькулятор');send.className='primary';
   send.onclick=()=>{
-    const rows=replayModules.map(m=>{
+    const rows=replayModules.map((m,index)=>{
+      let row=null;
+      if(replaySalesRows.length===replayModules.length){
+        row={...JSON.parse(JSON.stringify(replaySalesRows[index]||{})),
+          width:Number(m.width)||0,height:Number(m.height)||0,depth:Number(m.depth)||0};
+        const doors=Number((m.facades||{}).count)||0;
+        const drawers=Number((m.drawers||{}).count)||0;
+        row.doors=doors;row.drawers=drawers;
+        if(Array.isArray(row.fronts)){
+          const fd=row.fronts.filter(f=>f.kind==='hinged'||f.kind==='lift').length;
+          const fr=row.fronts.filter(f=>f.kind==='drawer').length;
+          if(fd!==doors||fr!==drawers)delete row.fronts;
+        }
+        if(row.shelves===undefined||row.shelves===null)delete row.shelves;
+        if(m.sales_explicit_shelves===true&&m.shelves!==undefined)row.shelves=Number(m.shelves)||0;
+        return row;
+      }
       const kind=m.type||'lower_base';
       const glass=!!m.has_glass;
       const type=kind==='upper_base'&&glass?'upper_glass':(
@@ -1749,9 +1777,9 @@ function renderReplayTable(modules){
             kind==='upper_base'?'upper_base':(kind==='drawer_base'?'drawer_base':'lower_base'))));
       const doors=Number((m.facades||{}).count)||0;
       const drawers=Number((m.drawers||{}).count)||0;
-      const row={type,width:Number(m.width)||0,height:Number(m.height)||0,depth:Number(m.depth)||0,
+      row={type,width:Number(m.width)||0,height:Number(m.height)||0,depth:Number(m.depth)||0,
         doors,drawers,opening:'hinged'};
-      if(doors&&drawers)row.drawer_stack_height=180;
+      if(m.sales_explicit_shelves===true&&m.shelves!==undefined)row.shelves=Number(m.shelves)||0;
       return row;
     });
     sessionStorage.setItem('salesDraftModules',JSON.stringify({modules:rows}));
@@ -1762,10 +1790,17 @@ function renderReplayTable(modules){
 async function reprocessRun(runId){
   const error=document.getElementById('rp_error');error.textContent='';
   const status=document.getElementById('rp_status');status.textContent='Обработка…';
+  const num=id=>{const v=document.getElementById(id).value;return v===''?undefined:Number(v)};
   const payload={
-    width_mm:Number(document.getElementById('rp_width').value),
-    height_mm:Number(document.getElementById('rp_height').value),
-    depth_mm:Number(document.getElementById('rp_depth').value),
+    width_mm:num('rp_width'),
+    height_mm:num('rp_height'),
+    depth_mm:num('rp_depth'),
+    lower_width_mm:num('rp_lower_width'),
+    upper_width_mm:num('rp_upper_width'),
+    penal_width_mm:num('rp_penal_width'),
+    lower_height_mm:num('rp_lower_height'),
+    upper_height_mm:num('rp_upper_height'),
+    penal_height_mm:num('rp_penal_height'),
   };
   try{
     const response=await fetch('/api/recognition-diagnostics/runs/'+encodeURIComponent(runId)+'/reprocess',{
@@ -1773,7 +1808,7 @@ async function reprocessRun(runId){
     const data=await response.json();
     if(!response.ok)throw new Error(data.detail||JSON.stringify(data));
     status.textContent='Получено объектов: '+(data.objects||[]).length+', корпусов: '+(data.modules||[]).length;
-    renderReplayTable(data.modules||[]);
+    renderReplayTable(data.modules||[],data.sales_rows||[]);
   }catch(err){error.textContent=err.message||String(err);status.textContent=''}
 }
 loadRuns();
@@ -1882,12 +1917,46 @@ async def recognition_diagnostics_reprocess(
     width = _dimension_value(source, ("width_mm", "width", "total_width_mm"))
     height = _dimension_value(source, ("height_mm", "height", "total_height_mm"))
     depth = _dimension_value(source, ("depth_mm", "depth"))
+    row_widths: dict[str, float] = {}
+    row_heights: dict[str, float] = {}
+    for row in ("lower", "upper", "penal"):
+        nested_width = (
+            source.get("row_widths")
+            if isinstance(source.get("row_widths"), dict)
+            else {}
+        )
+        nested_height = (
+            source.get("row_heights")
+            if isinstance(source.get("row_heights"), dict)
+            else {}
+        )
+        width_value = _dimension_value(
+            {"value": source.get(f"{row}_width_mm")}, ("value",),
+        )
+        if width_value is None:
+            width_value = _dimension_value(nested_width, (row,))
+        if width_value is not None:
+            row_widths[row] = width_value
+        height_value = _dimension_value(
+            {"value": source.get(f"{row}_height_mm")}, ("value",),
+        )
+        if height_value is None:
+            height_value = _dimension_value(nested_height, (row,))
+        if height_value is not None:
+            row_heights[row] = height_value
     result = reprocess_observation(
         raw,
         width_mm=width,
         height_mm=height,
         depth_mm=depth,
+        row_widths=row_widths,
+        row_heights=row_heights,
         zone_type=str(trace.get("zone_type") or raw.get("zone_type") or "") or None,
+        row_overrides=(
+            payload.get("row_overrides")
+            if isinstance(payload.get("row_overrides"), dict)
+            else None
+        ),
     )
     result["run_id"] = run_id
     result["diagnostics_url"] = f"/recognition-diagnostics#run-{run_id}"
@@ -2291,6 +2360,7 @@ async def _analyze_image_path(
             "doors": int(meta.get("door_count") or 0),
             "drawers": int(meta.get("drawer_count") or 0),
             "modules": [_module_row(module) for module in modules],
+            "sales_rows": recognition_modules_to_sales_rows(module_dicts),
             "totals": {
                 "cost_price": (
                     round(result.cost_breakdown.cost_price) if result else 0
@@ -2377,6 +2447,7 @@ async def _analyze_image_path(
         "doors": int(meta.get("door_count") or 0),
         "drawers": int(meta.get("drawer_count") or 0),
         "modules": [_module_row(module) for module in modules],
+        "sales_rows": recognition_modules_to_sales_rows(module_dicts),
         "totals": {
             "cost_price": round(breakdown.cost_price),
             "subtotal": round(breakdown.subtotal),
@@ -3237,6 +3308,21 @@ INDEX_HTML = """<!doctype html>
       <label class="muted">Глубина, мм<br>
         <input id="dim_depth" type="number" min="1" step="1" style="width:100%;padding:7px;border:1px solid #d6dce6;border-radius:7px"></label>
     </div>
+    <p class="muted" style="margin:10px 0 4px">Привязки рядов — подтвердите отдельно, чтобы верхние витрины не получали высоту нижнего ряда:</p>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:10px">
+      <label class="muted">Ширина нижнего ряда, мм<br>
+        <input id="row_lower_width" type="number" min="1" step="1" style="width:100%;padding:7px;border:1px solid #d6dce6;border-radius:7px"></label>
+      <label class="muted">Ширина верхнего ряда, мм<br>
+        <input id="row_upper_width" type="number" min="1" step="1" style="width:100%;padding:7px;border:1px solid #d6dce6;border-radius:7px"></label>
+      <label class="muted">Ширина пеналов, мм<br>
+        <input id="row_penal_width" type="number" min="1" step="1" style="width:100%;padding:7px;border:1px solid #d6dce6;border-radius:7px"></label>
+      <label class="muted">Высота нижнего ряда, мм<br>
+        <input id="row_lower_height" type="number" min="1" step="1" style="width:100%;padding:7px;border:1px solid #d6dce6;border-radius:7px"></label>
+      <label class="muted">Высота верхнего ряда, мм<br>
+        <input id="row_upper_height" type="number" min="1" step="1" style="width:100%;padding:7px;border:1px solid #d6dce6;border-radius:7px"></label>
+      <label class="muted">Высота пеналов, мм<br>
+        <input id="row_penal_height" type="number" min="1" step="1" style="width:100%;padding:7px;border:1px solid #d6dce6;border-radius:7px"></label>
+    </div>
     <p style="margin:10px 0 6px">
       <button class="button" id="reprocess-draft">Обработать сохранённые наблюдения</button>
       <span id="dimensions-status" class="muted"></span>
@@ -3335,6 +3421,7 @@ let projectId = null;
 let currentModules = [];
 let draftRunId = null;
 let draftMode = false;
+let currentSalesRows = [];
 
 const TYPE_OPTIONS = [
   ["lower_base", "Нижняя база"], ["upper_base", "Верхний модуль"], ["penal", "Пенал"],
@@ -3391,8 +3478,10 @@ function rowFromModule(module) {
     quantity: Number(module.quantity) || 1,
     doors: Number(facades.count) || Number(module.doors) || 0,
     drawers: Number(drawers.count) || Number(module.drawers) || 0,
-    shelves: Number(module.shelves) || 0,
+    shelves: module.sales_explicit_shelves === true && module.shelves !== undefined
+      ? Number(module.shelves) : undefined,
     has_glass: !!module.has_glass,
+    sales_explicit_shelves: module.sales_explicit_shelves === true,
   };
 }
 
@@ -3438,6 +3527,8 @@ function renderDraftResult(data) {
   draftMode = true;
   quoteId = null;
   currentModules = (data.modules || []).map(rowFromModule);
+  currentSalesRows = Array.isArray(data.sales_rows)
+    ? JSON.parse(JSON.stringify(data.sales_rows)) : [];
   renderModules();
   const dimensions = data.dimensions || {};
   const unresolved = data.unresolved || [];
@@ -3481,20 +3572,53 @@ function salesType(module) {
 }
 
 function passToCalculator() {
-  const modules = currentModules.map(module => {
-    const row = {
-      type: salesType(module),
-      width: Number(module.width) || 0,
-      height: Number(module.height) || 0,
-      depth: Number(module.depth) || 0,
-      doors: Number(module.doors) || 0,
-      drawers: Number(module.drawers) || 0,
-      opening: 'hinged',
-    };
-    if (row.doors && row.drawers) row.drawer_stack_height = 180;
-    if (module.shelves !== undefined && module.shelves !== '') row.shelves = Number(module.shelves) || 0;
-    return row;
-  });
+  let modules;
+  if (currentSalesRows.length === currentModules.length) {
+    modules = currentModules.map((module, index) => {
+      const rich = JSON.parse(JSON.stringify(currentSalesRows[index] || {}));
+      const doors = Number(module.doors) || 0;
+      const drawers = Number(module.drawers) || 0;
+      const row = {
+        ...rich,
+        type: module.type_key || rich.type || salesType(module),
+        width: Number(module.width) || 0,
+        height: Number(module.height) || 0,
+        depth: Number(module.depth) || 0,
+        doors,
+        drawers,
+        opening: rich.opening || module.opening || 'hinged',
+      };
+      if (Array.isArray(rich.fronts)) {
+        const frontDoors = rich.fronts.filter(f => f.kind === 'hinged' || f.kind === 'lift').length;
+        const frontDrawers = rich.fronts.filter(f => f.kind === 'drawer').length;
+        if (frontDoors !== doors || frontDrawers !== drawers) {
+          delete row.fronts;
+        }
+      }
+      // Полки передаются только как подтверждённые, не подменяем нулём.
+      if (row.shelves === undefined || row.shelves === null) delete row.shelves;
+      if (module.sales_explicit_shelves === true && module.shelves !== undefined) {
+        row.shelves = Number(module.shelves) || 0;
+      }
+      return row;
+    });
+  } else {
+    modules = currentModules.map(module => {
+      const row = {
+        type: salesType(module),
+        width: Number(module.width) || 0,
+        height: Number(module.height) || 0,
+        depth: Number(module.depth) || 0,
+        doors: Number(module.doors) || 0,
+        drawers: Number(module.drawers) || 0,
+        opening: module.opening || 'hinged',
+      };
+      if (module.shelves !== undefined && module.shelves !== '' && module.shelves !== null) {
+        row.shelves = Number(module.shelves) || 0;
+      }
+      return row;
+    });
+  }
   if (!modules.length) { alert('Сначала получите состав'); return; }
   sessionStorage.setItem('salesDraftModules', JSON.stringify({ modules }));
   window.location = '/sales';
@@ -3677,6 +3801,8 @@ function render(data) {
     : '';
 
   currentModules = (data.modules || []).map(m => ({ ...m }));
+  currentSalesRows = Array.isArray(data.sales_rows)
+    ? JSON.parse(JSON.stringify(data.sales_rows)) : [];
   renderModules();
   document.getElementById('recalc').classList.remove('hidden');
   document.getElementById('approve').classList.remove('hidden');
@@ -3845,6 +3971,7 @@ document.getElementById('reset').addEventListener('click', () => {
   draftRunId = null;
   draftMode = false;
   currentModules = [];
+  currentSalesRows = [];
 });
 document.getElementById('reprocess-draft').addEventListener('click', async () => {
   const error = document.getElementById('dimension-error');
@@ -3852,11 +3979,21 @@ document.getElementById('reprocess-draft').addEventListener('click', async () =>
   error.classList.add('hidden');
   error.textContent = '';
   if (!draftRunId) { error.textContent = 'Нет сохранённой трассы для повторной обработки'; error.classList.remove('hidden'); return; }
-  const width = Number(document.getElementById('dim_width').value);
-  const height = Number(document.getElementById('dim_height').value);
-  const depth = Number(document.getElementById('dim_depth').value);
-  if (!(width > 0) || !(height > 0) || !(depth > 0)) {
-    error.textContent = 'Укажите положительные общую ширину, высоту и глубину';
+  const val = id => {
+    const raw = document.getElementById(id).value;
+    return raw === '' ? undefined : Number(raw);
+  };
+  const payload = {
+    width_mm: val('dim_width'), height_mm: val('dim_height'), depth_mm: val('dim_depth'),
+    lower_width_mm: val('row_lower_width'), upper_width_mm: val('row_upper_width'),
+    penal_width_mm: val('row_penal_width'),
+    lower_height_mm: val('row_lower_height'), upper_height_mm: val('row_upper_height'),
+    penal_height_mm: val('row_penal_height'),
+  };
+  const anyRowWidth = payload.lower_width_mm > 0 || payload.upper_width_mm > 0 || payload.penal_width_mm > 0;
+  const anyRowHeight = payload.lower_height_mm > 0 || payload.upper_height_mm > 0 || payload.penal_height_mm > 0;
+  if (!(payload.depth_mm > 0) || !(payload.width_mm > 0 || anyRowWidth) || !(payload.height_mm > 0 || anyRowHeight)) {
+    error.textContent = 'Укажите глубину и общую ширину/высоту (или привязки рядов)';
     error.classList.remove('hidden');
     return;
   }
@@ -3867,7 +4004,7 @@ document.getElementById('reprocess-draft').addEventListener('click', async () =>
     const response = await fetch('/api/recognition-diagnostics/runs/' + encodeURIComponent(draftRunId) + '/reprocess', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ width_mm: width, height_mm: height, depth_mm: depth }),
+      body: JSON.stringify(payload),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.detail || 'Не удалось пересобрать наблюдения');

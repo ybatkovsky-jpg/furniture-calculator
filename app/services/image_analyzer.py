@@ -1502,7 +1502,7 @@ class GeminiImageAnalyzer:
             if isinstance(raw_drawer_counts, dict):
                 for key, value in raw_drawer_counts.items():
                     try:
-                        drawer_counts[int(key)] = max(1, min(4, int(value)))
+                        drawer_counts[int(key)] = max(1, int(value))
                     except (TypeError, ValueError):
                         continue
             modules = self._facades_to_modules(
@@ -1653,10 +1653,18 @@ class GeminiImageAnalyzer:
                     raw={
                         "facades": data.get("facades") or [],
                         "drawer_indices": data.get("drawer_indices") or [],
-                        "glass": data.get("glass") or [],
+                        "drawer_counts": data.get("drawer_counts") or {},
+                        "has_glass_facades": (
+                            data.get("has_glass_facades")
+                            or data.get("glass")
+                            or []
+                        ),
+                        "heights_mm": data.get("heights_mm") or {},
                         "zone_type": data.get("zone_type"),
                         "total_width_mm": data.get("total_width_mm"),
                         "confidence": data.get("confidence"),
+                        "notes": data.get("notes") or "",
+                        "materials": data.get("materials") or [],
                     },
                 )
             except Exception as exc:  # noqa: BLE001
@@ -1937,8 +1945,8 @@ class GeminiImageAnalyzer:
                 # Коррекция ширины уже отмечается в фасаде; переносим
                 # предупреждение только в корпус с исправленным элементом.
                 notes.append(
-                    "Ширина фасада была вне допустимого диапазона — "
-                    "скорректирована, проверьте размер"
+                    "Ширина фасада вне типичного диапазона; значение "
+                    "сохранено как есть — проверьте размер"
                 )
             notes_by_group[group_index] = notes
 

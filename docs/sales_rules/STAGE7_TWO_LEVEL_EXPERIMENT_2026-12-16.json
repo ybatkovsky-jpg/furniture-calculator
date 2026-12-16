@@ -1,0 +1,1421 @@
+{
+  "date": "2026-12-16",
+  "image": "data\\recognition_diagnostics\\20261216T103113-cf38a251\\files\\source_page.png",
+  "model": "deepseek-flash",
+  "provider": "deepseek",
+  "max_requests": 6,
+  "requests": 6,
+  "total_tokens": 57968,
+  "cost": null,
+  "cost_note": "провайдер не вернул денежную стоимость; зафиксированы токены",
+  "plan": [
+    {
+      "group_index": 0,
+      "id": "C1",
+      "zone": "lower",
+      "bbox_pct": {
+        "x": 4.0,
+        "y": 61.0,
+        "w": 13.0,
+        "h": 21.0
+      },
+      "crop_box_px": [
+        29,
+        532,
+        214,
+        746
+      ],
+      "crop_path": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\stage7_two_level\\C1_crop.jpg",
+      "upscale": 3.5,
+      "child_count": 2
+    },
+    {
+      "group_index": 1,
+      "id": "C2",
+      "zone": "lower",
+      "bbox_pct": {
+        "x": 19.0,
+        "y": 61.0,
+        "w": 11.0,
+        "h": 21.0
+      },
+      "crop_box_px": [
+        202,
+        532,
+        364,
+        746
+      ],
+      "crop_path": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\stage7_two_level\\C2_crop.jpg",
+      "upscale": 3.5,
+      "child_count": 1
+    },
+    {
+      "group_index": 2,
+      "id": "C3",
+      "zone": "lower",
+      "bbox_pct": {
+        "x": 31.0,
+        "y": 61.0,
+        "w": 18.0,
+        "h": 21.0
+      },
+      "crop_box_px": [
+        341,
+        532,
+        584,
+        746
+      ],
+      "crop_path": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\stage7_two_level\\C3_crop.jpg",
+      "upscale": 3.16,
+      "child_count": 2
+    },
+    {
+      "group_index": 3,
+      "id": "C4",
+      "zone": "lower",
+      "bbox_pct": {
+        "x": 51.0,
+        "y": 61.0,
+        "w": 12.0,
+        "h": 21.0
+      },
+      "crop_box_px": [
+        572,
+        532,
+        746,
+        746
+      ],
+      "crop_path": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\stage7_two_level\\C4_crop.jpg",
+      "upscale": 3.5,
+      "child_count": 1
+    },
+    {
+      "group_index": 4,
+      "id": "C5",
+      "zone": "lower",
+      "bbox_pct": {
+        "x": 66.0,
+        "y": 61.0,
+        "w": 16.0,
+        "h": 21.0
+      },
+      "crop_box_px": [
+        746,
+        532,
+        965,
+        746
+      ],
+      "crop_path": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\stage7_two_level\\C5_crop.jpg",
+      "upscale": 3.5,
+      "child_count": 1
+    },
+    {
+      "group_index": 5,
+      "id": "C6",
+      "zone": "penal",
+      "bbox_pct": {
+        "x": 83.0,
+        "y": 21.0,
+        "w": 13.0,
+        "h": 59.0
+      },
+      "crop_box_px": [
+        942,
+        174,
+        1127,
+        729
+      ],
+      "crop_path": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\stage7_two_level\\C6_crop.jpg",
+      "upscale": 1.384,
+      "child_count": 1
+    }
+  ],
+  "crops": [
+    {
+      "group_index": 0,
+      "id": "C1",
+      "zone": "lower",
+      "bbox_pct": {
+        "x": 4.0,
+        "y": 61.0,
+        "w": 13.0,
+        "h": 21.0
+      },
+      "crop_box_px": [
+        29,
+        532,
+        214,
+        746
+      ],
+      "crop_path": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\stage7_two_level\\C1_crop.jpg",
+      "upscale": 3.5,
+      "child_count": 2,
+      "request_count": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 839,
+        "completion_tokens": 11549,
+        "total_tokens": 12388,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 11304
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 839
+      },
+      "cost": null,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "status_code": 200,
+      "response_id": "fd43f7f0-ee71-4c37-8d69-b6d87a64ccb0",
+      "finish_reason": "stop",
+      "row": "lower",
+      "module_type": "open_unit",
+      "mapped_count": 4,
+      "raw_facades_count": 4,
+      "pass2": {
+        "ok": true,
+        "row": "lower",
+        "module_type": "open_unit",
+        "facades": [
+          {
+            "zone": "lower",
+            "kind": "niche",
+            "bbox_x_pct": 4.141,
+            "bbox_y_pct": 61.0,
+            "bbox_w_pct": 6.273,
+            "bbox_h_pct": 6.575,
+            "is_corner": false,
+            "carcass_id": "C1",
+            "source_pass": 2,
+            "drawer_count": 0,
+            "opening": null
+          },
+          {
+            "zone": "lower",
+            "kind": "niche",
+            "bbox_x_pct": 10.622,
+            "bbox_y_pct": 61.0,
+            "bbox_w_pct": 6.225,
+            "bbox_h_pct": 6.575,
+            "is_corner": false,
+            "carcass_id": "C1",
+            "source_pass": 2,
+            "drawer_count": 0,
+            "opening": null
+          },
+          {
+            "zone": "lower",
+            "kind": "niche",
+            "bbox_x_pct": 4.141,
+            "bbox_y_pct": 68.03,
+            "bbox_w_pct": 6.273,
+            "bbox_h_pct": 8.258,
+            "is_corner": false,
+            "carcass_id": "C1",
+            "source_pass": 2,
+            "drawer_count": 0,
+            "opening": null
+          },
+          {
+            "zone": "lower",
+            "kind": "niche",
+            "bbox_x_pct": 10.622,
+            "bbox_y_pct": 68.03,
+            "bbox_w_pct": 6.225,
+            "bbox_h_pct": 8.258,
+            "is_corner": false,
+            "carcass_id": "C1",
+            "source_pass": 2,
+            "drawer_count": 0,
+            "opening": null
+          }
+        ],
+        "confidence": "medium",
+        "notes": "Открытый напольный модуль: центральная перегородка и полка образуют 4 ниши; внизу цоколь. Верх кадра обрезан.",
+        "raw_facades_count": 4,
+        "mapped_count": 4
+      }
+    },
+    {
+      "group_index": 1,
+      "id": "C2",
+      "zone": "lower",
+      "bbox_pct": {
+        "x": 19.0,
+        "y": 61.0,
+        "w": 11.0,
+        "h": 21.0
+      },
+      "crop_box_px": [
+        202,
+        532,
+        364,
+        746
+      ],
+      "crop_path": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\stage7_two_level\\C2_crop.jpg",
+      "upscale": 3.5,
+      "child_count": 1,
+      "request_count": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 803,
+        "completion_tokens": 3458,
+        "total_tokens": 4261,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3122
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 419
+      },
+      "cost": null,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "status_code": 200,
+      "response_id": "cc22379e-9948-444a-bd82-3846678ada8c",
+      "finish_reason": "stop",
+      "row": "lower",
+      "module_type": "lower_base",
+      "mapped_count": 5,
+      "raw_facades_count": 5,
+      "pass2": {
+        "ok": true,
+        "row": "lower",
+        "module_type": "lower_base",
+        "facades": [
+          {
+            "zone": "lower",
+            "kind": "drawer",
+            "bbox_x_pct": 19.0,
+            "bbox_y_pct": 61.0,
+            "bbox_w_pct": 10.414,
+            "bbox_h_pct": 3.176,
+            "is_corner": false,
+            "carcass_id": "C2",
+            "source_pass": 2,
+            "drawer_count": 1,
+            "opening": null
+          },
+          {
+            "zone": "lower",
+            "kind": "drawer",
+            "bbox_x_pct": 19.0,
+            "bbox_y_pct": 64.223,
+            "bbox_w_pct": 10.414,
+            "bbox_h_pct": 4.237,
+            "is_corner": false,
+            "carcass_id": "C2",
+            "source_pass": 2,
+            "drawer_count": 1,
+            "opening": null
+          },
+          {
+            "zone": "lower",
+            "kind": "drawer",
+            "bbox_x_pct": 19.0,
+            "bbox_y_pct": 68.58,
+            "bbox_w_pct": 10.414,
+            "bbox_h_pct": 4.357,
+            "is_corner": false,
+            "carcass_id": "C2",
+            "source_pass": 2,
+            "drawer_count": 1,
+            "opening": null
+          },
+          {
+            "zone": "lower",
+            "kind": "drawer",
+            "bbox_x_pct": 19.0,
+            "bbox_y_pct": 73.08,
+            "bbox_w_pct": 10.414,
+            "bbox_h_pct": 4.309,
+            "is_corner": false,
+            "carcass_id": "C2",
+            "source_pass": 2,
+            "drawer_count": 1,
+            "opening": null
+          },
+          {
+            "zone": "lower",
+            "kind": "panel",
+            "bbox_x_pct": 19.0,
+            "bbox_y_pct": 77.604,
+            "bbox_w_pct": 10.414,
+            "bbox_h_pct": 2.753,
+            "is_corner": false,
+            "carcass_id": "C2",
+            "source_pass": 2,
+            "drawer_count": 1,
+            "opening": null
+          }
+        ],
+        "confidence": "high",
+        "notes": "Нижний базовый корпус M2: четыре горизонтальных ящика, снизу цокольная панель; стекла и техники нет.",
+        "raw_facades_count": 5,
+        "mapped_count": 5
+      }
+    },
+    {
+      "group_index": 2,
+      "id": "C3",
+      "zone": "lower",
+      "bbox_pct": {
+        "x": 31.0,
+        "y": 61.0,
+        "w": 18.0,
+        "h": 21.0
+      },
+      "crop_box_px": [
+        341,
+        532,
+        584,
+        746
+      ],
+      "crop_path": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\stage7_two_level\\C3_crop.jpg",
+      "upscale": 3.16,
+      "child_count": 2,
+      "request_count": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 873,
+        "completion_tokens": 20781,
+        "total_tokens": 21654,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 20483
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 489
+      },
+      "cost": null,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "status_code": 200,
+      "response_id": "e73f0911-9398-45e8-9bc8-b4af4697bcde",
+      "finish_reason": "stop",
+      "row": "upper",
+      "module_type": "upper_base",
+      "mapped_count": 3,
+      "raw_facades_count": 3,
+      "pass2": {
+        "ok": true,
+        "row": "upper",
+        "module_type": "upper_base",
+        "facades": [
+          {
+            "zone": "upper",
+            "kind": "glass",
+            "bbox_x_pct": 31.0,
+            "bbox_y_pct": 61.0,
+            "bbox_w_pct": 9.051,
+            "bbox_h_pct": 15.982,
+            "is_corner": false,
+            "carcass_id": "C3",
+            "source_pass": 2,
+            "drawer_count": 0,
+            "opening": null
+          },
+          {
+            "zone": "upper",
+            "kind": "glass",
+            "bbox_x_pct": 40.051,
+            "bbox_y_pct": 61.0,
+            "bbox_w_pct": 8.949,
+            "bbox_h_pct": 15.982,
+            "is_corner": false,
+            "carcass_id": "C3",
+            "source_pass": 2,
+            "drawer_count": 0,
+            "opening": null
+          },
+          {
+            "zone": "upper",
+            "kind": "panel",
+            "bbox_x_pct": 31.0,
+            "bbox_y_pct": 76.982,
+            "bbox_w_pct": 18.0,
+            "bbox_h_pct": 1.676,
+            "is_corner": false,
+            "carcass_id": "C3",
+            "source_pass": 2,
+            "drawer_count": 0,
+            "opening": null
+          }
+        ],
+        "confidence": "high",
+        "notes": "Витринный корпус: две высокие стеклянные створки, за стеклом видны горизонтальные полки/элементы; внизу сплошная панель (карниз/цоколь).",
+        "raw_facades_count": 3,
+        "mapped_count": 3
+      }
+    },
+    {
+      "group_index": 3,
+      "id": "C4",
+      "zone": "lower",
+      "bbox_pct": {
+        "x": 51.0,
+        "y": 61.0,
+        "w": 12.0,
+        "h": 21.0
+      },
+      "crop_box_px": [
+        572,
+        532,
+        746,
+        746
+      ],
+      "crop_path": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\stage7_two_level\\C4_crop.jpg",
+      "upscale": 3.5,
+      "child_count": 1,
+      "request_count": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 821,
+        "completion_tokens": 8037,
+        "total_tokens": 8858,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7875
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 437
+      },
+      "cost": null,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "status_code": 200,
+      "response_id": "d89b02a7-cbeb-44ee-8b69-cfb5accc065d",
+      "finish_reason": "stop",
+      "row": "upper",
+      "module_type": "upper_base",
+      "mapped_count": 1,
+      "raw_facades_count": 1,
+      "pass2": {
+        "ok": true,
+        "row": "upper",
+        "module_type": "upper_base",
+        "facades": [
+          {
+            "zone": "upper",
+            "kind": "glass",
+            "bbox_x_pct": 52.115,
+            "bbox_y_pct": 63.817,
+            "bbox_w_pct": 10.16,
+            "bbox_h_pct": 15.081,
+            "is_corner": false,
+            "carcass_id": "C4",
+            "source_pass": 2,
+            "drawer_count": 0,
+            "opening": null
+          }
+        ],
+        "confidence": "medium",
+        "notes": "Навесной шкаф с одной стеклянной дверью; три горизонтальные линии внутри — полки витрины, а не фасады ящиков.",
+        "raw_facades_count": 1,
+        "mapped_count": 1
+      }
+    },
+    {
+      "group_index": 4,
+      "id": "C5",
+      "zone": "lower",
+      "bbox_pct": {
+        "x": 66.0,
+        "y": 61.0,
+        "w": 16.0,
+        "h": 21.0
+      },
+      "crop_box_px": [
+        746,
+        532,
+        965,
+        746
+      ],
+      "crop_path": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\stage7_two_level\\C5_crop.jpg",
+      "upscale": 3.5,
+      "child_count": 1,
+      "request_count": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 893,
+        "completion_tokens": 2977,
+        "total_tokens": 3870,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2848
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 509
+      },
+      "cost": null,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "status_code": 200,
+      "response_id": "199aa4ca-a879-4df9-8bc0-f6507e257fc7",
+      "finish_reason": "stop",
+      "row": "upper",
+      "module_type": "upper_base",
+      "mapped_count": 1,
+      "raw_facades_count": 1,
+      "pass2": {
+        "ok": true,
+        "row": "upper",
+        "module_type": "upper_base",
+        "facades": [
+          {
+            "zone": "upper",
+            "kind": "glass",
+            "bbox_x_pct": 66.0,
+            "bbox_y_pct": 61.543,
+            "bbox_w_pct": 15.602,
+            "bbox_h_pct": 20.457,
+            "is_corner": false,
+            "carcass_id": "C5",
+            "source_pass": 2,
+            "drawer_count": 0,
+            "opening": null
+          }
+        ],
+        "confidence": "medium",
+        "notes": "Верхний витринный корпус с одной стеклянной дверью; три горизонтальные линии внутри — полки/внутренние деления, а не фасады ящиков.",
+        "raw_facades_count": 1,
+        "mapped_count": 1
+      }
+    },
+    {
+      "group_index": 5,
+      "id": "C6",
+      "zone": "penal",
+      "bbox_pct": {
+        "x": 83.0,
+        "y": 21.0,
+        "w": 13.0,
+        "h": 59.0
+      },
+      "crop_box_px": [
+        942,
+        174,
+        1127,
+        729
+      ],
+      "crop_path": "D:\\БИЗНЕС\\ПРО МЕБЕЛЬ\\furniture-calculator\\temp\\stage7_two_level\\C6_crop.jpg",
+      "upscale": 1.384,
+      "child_count": 1,
+      "request_count": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 740,
+        "completion_tokens": 6197,
+        "total_tokens": 6937,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5725
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 356
+      },
+      "cost": null,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "status_code": 200,
+      "response_id": "2e0ac1e2-dcc3-41fa-84cb-46bf1e08cbdd",
+      "finish_reason": "stop",
+      "row": "penal",
+      "module_type": "open_unit",
+      "mapped_count": 8,
+      "raw_facades_count": 8,
+      "pass2": {
+        "ok": true,
+        "row": "penal",
+        "module_type": "open_unit",
+        "facades": [
+          {
+            "zone": "penal",
+            "kind": "niche",
+            "bbox_x_pct": 83.568,
+            "bbox_y_pct": 21.0,
+            "bbox_w_pct": 12.432,
+            "bbox_h_pct": 5.416,
+            "is_corner": false,
+            "carcass_id": "C6",
+            "source_pass": 2,
+            "drawer_count": 1,
+            "opening": null
+          },
+          {
+            "zone": "penal",
+            "kind": "niche",
+            "bbox_x_pct": 83.568,
+            "bbox_y_pct": 26.789,
+            "bbox_w_pct": 12.432,
+            "bbox_h_pct": 6.208,
+            "is_corner": false,
+            "carcass_id": "C6",
+            "source_pass": 2,
+            "drawer_count": 1,
+            "opening": null
+          },
+          {
+            "zone": "penal",
+            "kind": "niche",
+            "bbox_x_pct": 83.568,
+            "bbox_y_pct": 33.369,
+            "bbox_w_pct": 12.432,
+            "bbox_h_pct": 6.332,
+            "is_corner": false,
+            "carcass_id": "C6",
+            "source_pass": 2,
+            "drawer_count": 1,
+            "opening": null
+          },
+          {
+            "zone": "penal",
+            "kind": "niche",
+            "bbox_x_pct": 83.568,
+            "bbox_y_pct": 40.074,
+            "bbox_w_pct": 12.432,
+            "bbox_h_pct": 5.153,
+            "is_corner": false,
+            "carcass_id": "C6",
+            "source_pass": 2,
+            "drawer_count": 1,
+            "opening": null
+          },
+          {
+            "zone": "penal",
+            "kind": "niche",
+            "bbox_x_pct": 83.568,
+            "bbox_y_pct": 45.599,
+            "bbox_w_pct": 12.432,
+            "bbox_h_pct": 6.022,
+            "is_corner": false,
+            "carcass_id": "C6",
+            "source_pass": 2,
+            "drawer_count": 1,
+            "opening": null
+          },
+          {
+            "zone": "penal",
+            "kind": "niche",
+            "bbox_x_pct": 83.568,
+            "bbox_y_pct": 51.993,
+            "bbox_w_pct": 12.432,
+            "bbox_h_pct": 7.698,
+            "is_corner": false,
+            "carcass_id": "C6",
+            "source_pass": 2,
+            "drawer_count": 1,
+            "opening": null
+          },
+          {
+            "zone": "penal",
+            "kind": "niche",
+            "bbox_x_pct": 83.568,
+            "bbox_y_pct": 60.064,
+            "bbox_w_pct": 12.432,
+            "bbox_h_pct": 6.581,
+            "is_corner": false,
+            "carcass_id": "C6",
+            "source_pass": 2,
+            "drawer_count": 1,
+            "opening": null
+          },
+          {
+            "zone": "penal",
+            "kind": "niche",
+            "bbox_x_pct": 83.568,
+            "bbox_y_pct": 67.017,
+            "bbox_w_pct": 12.432,
+            "bbox_h_pct": 10.181,
+            "is_corner": false,
+            "carcass_id": "C6",
+            "source_pass": 2,
+            "drawer_count": 1,
+            "opening": null
+          }
+        ],
+        "confidence": "medium",
+        "notes": "Высокий узкий открытый стеллаж/пенал на цоколе; видны 8 открытых секций, разделённых полками; стекла, дверец и ящиков не видно.",
+        "raw_facades_count": 8,
+        "mapped_count": 8
+      }
+    }
+  ],
+  "before": {
+    "label": "pass1",
+    "status": "ready",
+    "carcasses": 6,
+    "doors": 7,
+    "drawers": 3,
+    "modules": [
+      {
+        "type": "lower_base",
+        "width_mm": 722,
+        "height_mm": 820,
+        "doors": 2,
+        "drawers": null,
+        "has_glass": false
+      },
+      {
+        "type": "lower_base",
+        "width_mm": 610,
+        "height_mm": 820,
+        "doors": 0,
+        "drawers": 3,
+        "has_glass": false
+      },
+      {
+        "type": "lower_base",
+        "width_mm": 998,
+        "height_mm": 820,
+        "doors": 2,
+        "drawers": null,
+        "has_glass": false
+      },
+      {
+        "type": "lower_base",
+        "width_mm": 665,
+        "height_mm": 820,
+        "doors": 1,
+        "drawers": null,
+        "has_glass": true
+      },
+      {
+        "type": "lower_base",
+        "width_mm": 887,
+        "height_mm": 820,
+        "doors": 1,
+        "drawers": null,
+        "has_glass": true
+      },
+      {
+        "type": "penal",
+        "width_mm": 720,
+        "height_mm": 2470,
+        "doors": 1,
+        "drawers": null,
+        "has_glass": false
+      }
+    ],
+    "objects": [
+      {
+        "id": "C1",
+        "zone": "lower",
+        "bbox_pct": {
+          "x": 4.0,
+          "y": 61.0,
+          "w": 13.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "doors": 2,
+        "drawers": 0,
+        "children": 2
+      },
+      {
+        "id": "C2",
+        "zone": "lower",
+        "bbox_pct": {
+          "x": 19.0,
+          "y": 61.0,
+          "w": 11.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "doors": 0,
+        "drawers": 3,
+        "children": 1
+      },
+      {
+        "id": "C3",
+        "zone": "lower",
+        "bbox_pct": {
+          "x": 31.0,
+          "y": 61.0,
+          "w": 18.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "doors": 2,
+        "drawers": 0,
+        "children": 2
+      },
+      {
+        "id": "C4",
+        "zone": "lower",
+        "bbox_pct": {
+          "x": 51.0,
+          "y": 61.0,
+          "w": 12.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "doors": 1,
+        "drawers": 0,
+        "children": 1
+      },
+      {
+        "id": "C5",
+        "zone": "lower",
+        "bbox_pct": {
+          "x": 66.0,
+          "y": 61.0,
+          "w": 16.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "doors": 1,
+        "drawers": 0,
+        "children": 1
+      },
+      {
+        "id": "C6",
+        "zone": "penal",
+        "bbox_pct": {
+          "x": 83.0,
+          "y": 21.0,
+          "w": 13.0,
+          "h": 59.0,
+          "source": "observation_geometry",
+          "complete": true
+        },
+        "doors": 1,
+        "drawers": 0,
+        "children": 1
+      }
+    ]
+  },
+  "after": {
+    "label": "pass1+pass2",
+    "status": "ready",
+    "carcasses": 6,
+    "doors": 9,
+    "drawers": 4,
+    "modules": [
+      {
+        "type": "lower_base",
+        "width_mm": 745,
+        "height_mm": 820,
+        "doors": 2,
+        "drawers": null,
+        "has_glass": false
+      },
+      {
+        "type": "lower_base",
+        "width_mm": 631,
+        "height_mm": 820,
+        "doors": 0,
+        "drawers": 4,
+        "has_glass": false
+      },
+      {
+        "type": "upper_base",
+        "width_mm": 1032,
+        "height_mm": 720,
+        "doors": 2,
+        "drawers": null,
+        "has_glass": true
+      },
+      {
+        "type": "upper_base",
+        "width_mm": 689,
+        "height_mm": 720,
+        "doors": 2,
+        "drawers": null,
+        "has_glass": true
+      },
+      {
+        "type": "upper_base",
+        "width_mm": 918,
+        "height_mm": 720,
+        "doors": 2,
+        "drawers": null,
+        "has_glass": true
+      },
+      {
+        "type": "penal",
+        "width_mm": 746,
+        "height_mm": 2470,
+        "doors": 1,
+        "drawers": null,
+        "has_glass": false
+      }
+    ],
+    "objects": [
+      {
+        "id": "C1",
+        "zone": "lower",
+        "bbox_pct": {
+          "x": 4.0,
+          "y": 61.0,
+          "w": 13.0,
+          "h": 21.0,
+          "source": "confirmed_carcass",
+          "complete": true
+        },
+        "doors": 2,
+        "drawers": 0,
+        "children": 2
+      },
+      {
+        "id": "C2",
+        "zone": "lower",
+        "bbox_pct": {
+          "x": 19.0,
+          "y": 61.0,
+          "w": 11.0,
+          "h": 21.0,
+          "source": "confirmed_carcass",
+          "complete": true
+        },
+        "doors": 0,
+        "drawers": 4,
+        "children": 5
+      },
+      {
+        "id": "C3",
+        "zone": "upper",
+        "bbox_pct": {
+          "x": 31.0,
+          "y": 61.0,
+          "w": 18.0,
+          "h": 21.0,
+          "source": "confirmed_carcass",
+          "complete": true
+        },
+        "doors": 2,
+        "drawers": 0,
+        "children": 3
+      },
+      {
+        "id": "C4",
+        "zone": "upper",
+        "bbox_pct": {
+          "x": 51.0,
+          "y": 61.0,
+          "w": 12.0,
+          "h": 21.0,
+          "source": "confirmed_carcass",
+          "complete": true
+        },
+        "doors": 2,
+        "drawers": 0,
+        "children": 2
+      },
+      {
+        "id": "C5",
+        "zone": "upper",
+        "bbox_pct": {
+          "x": 66.0,
+          "y": 61.0,
+          "w": 16.0,
+          "h": 21.0,
+          "source": "confirmed_carcass",
+          "complete": true
+        },
+        "doors": 2,
+        "drawers": 0,
+        "children": 2
+      },
+      {
+        "id": "C6",
+        "zone": "penal",
+        "bbox_pct": {
+          "x": 83.0,
+          "y": 21.0,
+          "w": 13.0,
+          "h": 59.0,
+          "source": "confirmed_carcass",
+          "complete": true
+        },
+        "doors": 1,
+        "drawers": 0,
+        "children": 1
+      }
+    ]
+  },
+  "raw_observation": {
+    "zone_type": "Кухня",
+    "materials": [],
+    "total_width_mm": 0,
+    "confidence": "low",
+    "notes": "Комплектация comfort, фронтальный вид: 6 корпусов M1–M6. M1 — база с 2 распашными дверцами; M2 — база-ящичная (3 ящика); M3 — широкая база с 2 дверцами; M4 и M5 — витрины со стеклом (голубая заливка по легенде) и полками за стеклом; M6 — высокий пенал с полками. Размерных линий и подписей размеров на листе НЕТ, поэтому total_width_mm=0; оценочно по пропорциям общий габарит ~4200 мм (M1 ~600, M2 ~600, M3 ~1000, M4 ~600, M5 ~900, M6 ~700). высоты рядов не прочитаны (heights_mm не передаю). глубина не прочитана. не подтверждено: габаритная ширина, высоты рядов, глубины корпусов, декоры материалов, количество полок в M4/M5/M6.",
+    "facades": [
+      {
+        "zone": "lower",
+        "kind": "door",
+        "bbox_x_pct": 4.0,
+        "bbox_y_pct": 61.0,
+        "bbox_w_pct": 6.0,
+        "bbox_h_pct": 21.0,
+        "is_corner": false,
+        "carcass_id": "C1",
+        "source_pass": 1,
+        "drawer_count": 0,
+        "is_glass": false,
+        "opening": null
+      },
+      {
+        "zone": "lower",
+        "kind": "door",
+        "bbox_x_pct": 11.0,
+        "bbox_y_pct": 61.0,
+        "bbox_w_pct": 6.0,
+        "bbox_h_pct": 21.0,
+        "is_corner": false,
+        "carcass_id": "C1",
+        "source_pass": 1,
+        "drawer_count": 0,
+        "is_glass": false,
+        "opening": null
+      },
+      {
+        "zone": "lower",
+        "kind": "drawer",
+        "bbox_x_pct": 19.0,
+        "bbox_y_pct": 61.0,
+        "bbox_w_pct": 10.414,
+        "bbox_h_pct": 3.176,
+        "is_corner": false,
+        "carcass_id": "C2",
+        "source_pass": 2,
+        "drawer_count": 1,
+        "opening": null
+      },
+      {
+        "zone": "lower",
+        "kind": "drawer",
+        "bbox_x_pct": 19.0,
+        "bbox_y_pct": 64.223,
+        "bbox_w_pct": 10.414,
+        "bbox_h_pct": 4.237,
+        "is_corner": false,
+        "carcass_id": "C2",
+        "source_pass": 2,
+        "drawer_count": 1,
+        "opening": null
+      },
+      {
+        "zone": "lower",
+        "kind": "drawer",
+        "bbox_x_pct": 19.0,
+        "bbox_y_pct": 68.58,
+        "bbox_w_pct": 10.414,
+        "bbox_h_pct": 4.357,
+        "is_corner": false,
+        "carcass_id": "C2",
+        "source_pass": 2,
+        "drawer_count": 1,
+        "opening": null
+      },
+      {
+        "zone": "lower",
+        "kind": "drawer",
+        "bbox_x_pct": 19.0,
+        "bbox_y_pct": 73.08,
+        "bbox_w_pct": 10.414,
+        "bbox_h_pct": 4.309,
+        "is_corner": false,
+        "carcass_id": "C2",
+        "source_pass": 2,
+        "drawer_count": 1,
+        "opening": null
+      },
+      {
+        "zone": "lower",
+        "kind": "panel",
+        "bbox_x_pct": 19.0,
+        "bbox_y_pct": 77.604,
+        "bbox_w_pct": 10.414,
+        "bbox_h_pct": 2.753,
+        "is_corner": false,
+        "carcass_id": "C2",
+        "source_pass": 2,
+        "drawer_count": 1,
+        "opening": null
+      },
+      {
+        "zone": "upper",
+        "kind": "glass",
+        "bbox_x_pct": 31.0,
+        "bbox_y_pct": 61.0,
+        "bbox_w_pct": 9.051,
+        "bbox_h_pct": 15.982,
+        "is_corner": false,
+        "carcass_id": "C3",
+        "source_pass": 2,
+        "drawer_count": 0,
+        "opening": null
+      },
+      {
+        "zone": "upper",
+        "kind": "glass",
+        "bbox_x_pct": 40.051,
+        "bbox_y_pct": 61.0,
+        "bbox_w_pct": 8.949,
+        "bbox_h_pct": 15.982,
+        "is_corner": false,
+        "carcass_id": "C3",
+        "source_pass": 2,
+        "drawer_count": 0,
+        "opening": null
+      },
+      {
+        "zone": "upper",
+        "kind": "panel",
+        "bbox_x_pct": 31.0,
+        "bbox_y_pct": 76.982,
+        "bbox_w_pct": 18.0,
+        "bbox_h_pct": 1.676,
+        "is_corner": false,
+        "carcass_id": "C3",
+        "source_pass": 2,
+        "drawer_count": 0,
+        "opening": null
+      },
+      {
+        "zone": "upper",
+        "kind": "glass",
+        "bbox_x_pct": 52.115,
+        "bbox_y_pct": 63.817,
+        "bbox_w_pct": 10.16,
+        "bbox_h_pct": 15.081,
+        "is_corner": false,
+        "carcass_id": "C4",
+        "source_pass": 2,
+        "drawer_count": 0,
+        "opening": null
+      },
+      {
+        "zone": "upper",
+        "kind": "glass",
+        "bbox_x_pct": 66.0,
+        "bbox_y_pct": 61.543,
+        "bbox_w_pct": 15.602,
+        "bbox_h_pct": 20.457,
+        "is_corner": false,
+        "carcass_id": "C5",
+        "source_pass": 2,
+        "drawer_count": 0,
+        "opening": null
+      },
+      {
+        "zone": "penal",
+        "kind": "door",
+        "bbox_x_pct": 83.0,
+        "bbox_y_pct": 21.0,
+        "bbox_w_pct": 13.0,
+        "bbox_h_pct": 59.0,
+        "is_corner": false,
+        "carcass_id": "C6",
+        "source_pass": 1,
+        "drawer_count": 0,
+        "is_glass": false,
+        "opening": null
+      }
+    ],
+    "has_glass_facades": [
+      8,
+      9,
+      11,
+      12
+    ],
+    "drawer_indices": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "drawer_counts": {
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1
+    },
+    "confirmed_carcasses": [
+      {
+        "id": "C1",
+        "type": "lower_base",
+        "zone": "lower",
+        "bbox": {
+          "x": 4.0,
+          "y": 61.0,
+          "w": 13.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        }
+      },
+      {
+        "id": "C2",
+        "type": "lower_base",
+        "zone": "lower",
+        "bbox": {
+          "x": 19.0,
+          "y": 61.0,
+          "w": 11.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        }
+      },
+      {
+        "id": "C3",
+        "type": "upper_base",
+        "zone": "upper",
+        "bbox": {
+          "x": 31.0,
+          "y": 61.0,
+          "w": 18.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        }
+      },
+      {
+        "id": "C4",
+        "type": "upper_base",
+        "zone": "upper",
+        "bbox": {
+          "x": 51.0,
+          "y": 61.0,
+          "w": 12.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        }
+      },
+      {
+        "id": "C5",
+        "type": "upper_base",
+        "zone": "upper",
+        "bbox": {
+          "x": 66.0,
+          "y": 61.0,
+          "w": 16.0,
+          "h": 21.0,
+          "source": "observation_geometry",
+          "complete": true
+        }
+      },
+      {
+        "id": "C6",
+        "type": "penal",
+        "zone": "penal",
+        "bbox": {
+          "x": 83.0,
+          "y": 21.0,
+          "w": 13.0,
+          "h": 59.0,
+          "source": "observation_geometry",
+          "complete": true
+        }
+      }
+    ],
+    "two_level_sources": [
+      {
+        "id": "C1",
+        "used_pass2": false,
+        "source": "pass1_fallback",
+        "children": 2
+      },
+      {
+        "id": "C2",
+        "used_pass2": true,
+        "source": "pass2",
+        "children": 5
+      },
+      {
+        "id": "C3",
+        "used_pass2": true,
+        "source": "pass2",
+        "children": 3
+      },
+      {
+        "id": "C4",
+        "used_pass2": true,
+        "source": "pass2",
+        "children": 1
+      },
+      {
+        "id": "C5",
+        "used_pass2": true,
+        "source": "pass2",
+        "children": 1
+      },
+      {
+        "id": "C6",
+        "used_pass2": false,
+        "source": "pass1_fallback",
+        "children": 1
+      }
+    ],
+    "pass1_facades_count": 8
+  },
+  "offline_replay": {
+    "note": "Ответы второго прохода переобработаны локально: исправлен разбор drawer_count у ниш/панелей и конфликт pass1/pass2; новых вызовов API не было.",
+    "sources": [
+      {
+        "id": "C1",
+        "used_pass2": false,
+        "source": "pass1_fallback",
+        "children": 2
+      },
+      {
+        "id": "C2",
+        "used_pass2": true,
+        "source": "pass2",
+        "children": 5
+      },
+      {
+        "id": "C3",
+        "used_pass2": true,
+        "source": "pass2",
+        "children": 3
+      },
+      {
+        "id": "C4",
+        "used_pass2": true,
+        "source": "pass2",
+        "children": 1
+      },
+      {
+        "id": "C5",
+        "used_pass2": true,
+        "source": "pass2",
+        "children": 1
+      },
+      {
+        "id": "C6",
+        "used_pass2": false,
+        "source": "pass1_fallback",
+        "children": 1
+      }
+    ],
+    "facades": 13
+  }
+}

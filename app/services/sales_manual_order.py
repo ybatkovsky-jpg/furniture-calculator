@@ -209,6 +209,15 @@ MODULE_TYPES = {
     "lower_sink": "lower_sink",
     "lower_oven": "lower_oven",
     "open": "open",
+    "corner": "corner",
+}
+
+FRONT_KINDS = {"hinged", "lift", "drawer", "open", "appliance", "unknown", "panel"}
+FRONT_ALIASES = {
+    "door": "hinged",
+    "glass": "hinged",
+    "niche": "open",
+    "panel": "panel",
 }
 
 ZONE_BY_ROOM = {
@@ -356,9 +365,11 @@ def generate_module_rows(payload: dict[str, Any]) -> tuple[list[dict[str, Any]],
                 "zone": zone,
             }
             if drawers and doors:
-                row["drawer_stack_height"] = _overall_value(
-                    payload, "drawer_stack_height", 180
+                drawer_stack_height = _overall_value(
+                    payload, "drawer_stack_height"
                 )
+                if drawer_stack_height is not None:
+                    row["drawer_stack_height"] = drawer_stack_height
             if explicit_shelves is not None:
                 row["shelves"] = explicit_shelves
             rows.append(row)
@@ -404,6 +415,56 @@ def build_modules(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
     return modules, room_type
 
 
+def _explicit_fronts(
+    raw_fronts: list[Any],
+    module_id: str,
+    row_opening: str,
+) -> list[dict[str, Any]]:
+    fronts: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for position, raw in enumerate(raw_fronts, start=1):
+        if not isinstance(raw, dict):
+            raise ValueError(  # noqa: TRY004
+                f"{module_id}: фасад должен быть объектом"
+            )
+        raw_kind = str(raw.get("kind") or raw.get("type") or "hinged").lower()
+        kind = FRONT_ALIASES.get(raw_kind, raw_kind)
+        if kind not in FRONT_KINDS:
+            raise ValueError(f"{module_id}: неизвестный тип фасада: {raw_kind}")
+        front = deepcopy(raw)
+        front_id = str(raw.get("id") or f"{module_id}_f{position}")
+        if front_id in seen:
+            raise ValueError(f"{module_id}: повтор фасада: {front_id}")
+        seen.add(front_id)
+        front["id"] = front_id
+        front["kind"] = kind
+        if raw_kind == "glass" and not front.get("material"):
+            front["material"] = "glass"
+        for key in ("width_mm", "height_mm"):
+            value = raw.get(key)
+            if value is not None:
+                number = _positive(value, f"{module_id}: размер фасада")
+                front[key] = round(number, 1)
+            else:
+                front.pop(key, None)
+                if kind in {"hinged", "lift", "drawer"}:
+                    raise ValueError(
+                        f"{module_id}: у фасада {front_id} не указан {key}"
+                    )
+        front_opening = str(
+            raw.get("opening") or row_opening or "hinged"
+        ).lower()
+        if front_opening not in {"hinged", "gola", "push", "lift"}:
+            raise ValueError(
+                f"{module_id}: неизвестный способ открывания: {front_opening}"
+            )
+        if kind == "hinged" and front_opening == "lift":
+            front["kind"] = "lift"
+        front["opening"] = front_opening
+        fronts.append(front)
+    return fronts
+
+
 def _build_modules_with_meta(
     payload: dict[str, Any],
 ) -> tuple[list[dict[str, Any]], str, list[str]]:
@@ -422,7 +483,7 @@ def _build_modules_with_meta(
     modules = []
     for index, row in enumerate(rows):
         if not isinstance(row, dict):
-            raise ValueError("модуль должен быть объектом")  # noqa: TRY004
+            raise TypeError("модуль должен быть объектом")
         kind = str(row.get("type") or "lower_base")
         if kind not in MODULE_TYPES:
             raise ValueError(f"неизвестный тип модуля: {kind}")
@@ -439,55 +500,85 @@ def _build_modules_with_meta(
         opening = str(row.get("opening") or "hinged")
         if opening not in {"hinged", "gola", "push", "lift"}:
             raise ValueError(f"неизвестный способ открывания: {opening}")
-        module_id = f"M{index + 1}"
-        # Manual input means carcass height, excluding feet and countertop.
-        # Mixed fronts share the envelope; never give both the full height.
-        effective_height = height
-        drawer_height = effective_height
-        door_height_available = effective_height
+        module_id = str(row.get("id") or f"M{index + 1}")
+        raw_fronts = row.get("fronts")
+        explicit_fronts = isinstance(raw_fronts, list) and bool(raw_fronts)
+        fronts: list[dict[str, Any]] = []
         if open_sections:
             raise ValueError(
                 f"{module_id}: открытые секции задавайте отдельным модулем "
                 "«Открытый модуль», а не числом полок"
             )
-        if drawers and doors:
-            drawer_height = _positive(
-                row.get("drawer_stack_height"), f"{module_id}: высота блока ящиков"
+        if explicit_fronts:
+            # Готовый список фасадов из распознавания: сохраняем типы,
+            # размеры, стекло, ниши, технику и неизвестный способ открывания.
+            fronts = _explicit_fronts(raw_fronts, module_id, opening)
+            doors = sum(
+                1 for front in fronts
+                if front.get("kind") in {"hinged", "lift"}
             )
-            door_height_available = effective_height - drawer_height - 3
-            if door_height_available <= 6:
-                raise ValueError(f"{module_id}: ящики не оставляют места дверям")
-        if kind == "open" and (doors or drawers):
-            raise ValueError(f"{module_id}: открытый модуль без дверей и ящиков")
-        if drawers and (drawer_height <= 3 * (drawers + 1) or width <= 6):
-            raise ValueError(f"{module_id}: недостаточно места для фасадов ящиков")
-        if doors and (width <= 3 * (doors + 1) or door_height_available <= 6):
-            raise ValueError(f"{module_id}: недостаточно места для дверей")
-        fronts = []
-        if drawers:
-            gap = 3.0
-            part_height = (drawer_height - gap * (drawers + 1)) / drawers
-            for number in range(drawers):
-                fronts.append({
-                    "id": f"{module_id}_r{number + 1}", "kind": "drawer",
-                    "width_mm": round(width - 6, 1),
-                    "height_mm": round(part_height, 1),
-                    "storage_class": "shallow" if number == 0 else "deep",
-                })
-        if doors:
-            gap = 3.0
-            door_width = (width - gap * (doors + 1)) / doors
-            door_height = door_height_available - gap * 2
-            front_kind = "lift" if opening == "lift" else "hinged"
-            for number in range(doors):
-                front = {
-                    "id": f"{module_id}_d{number + 1}", "kind": front_kind,
-                    "width_mm": round(door_width, 1),
-                    "height_mm": round(door_height, 1),
-                }
-                if kind == "upper_glass":
-                    front["material"] = "glass"
-                fronts.append(front)
+            drawers = sum(
+                1 for front in fronts if front.get("kind") == "drawer"
+            )
+            if kind == "open" and (
+                doors or drawers
+                or any(front.get("kind") != "open" for front in fronts)
+            ):
+                raise ValueError(
+                    f"{module_id}: открытый модуль без дверей и ящиков"
+                )
+        else:
+            # Ручной ввод по агрегированным «дверям/ящикам».
+            effective_height = height
+            drawer_height = effective_height
+            door_height_available = effective_height
+            if drawers and doors:
+                # Высоту блока ящиков нельзя угадывать: 180 мм — только
+                # явно подтверждённое значение, иначе ошибка.
+                drawer_height = _positive(
+                    row.get("drawer_stack_height"),
+                    f"{module_id}: высота блока ящиков",
+                )
+                door_height_available = effective_height - drawer_height - 3
+                if door_height_available <= 6:
+                    raise ValueError(
+                        f"{module_id}: ящики не оставляют места дверям"
+                    )
+            if kind == "open" and (doors or drawers):
+                raise ValueError(
+                    f"{module_id}: открытый модуль без дверей и ящиков"
+                )
+            if drawers and (drawer_height <= 3 * (drawers + 1) or width <= 6):
+                raise ValueError(
+                    f"{module_id}: недостаточно места для фасадов ящиков"
+                )
+            if doors and (width <= 3 * (doors + 1) or door_height_available <= 6):
+                raise ValueError(f"{module_id}: недостаточно места для дверей")
+            if drawers:
+                gap = 3.0
+                part_height = (drawer_height - gap * (drawers + 1)) / drawers
+                for number in range(drawers):
+                    fronts.append({
+                        "id": f"{module_id}_r{number + 1}", "kind": "drawer",
+                        "width_mm": round(width - 6, 1),
+                        "height_mm": round(part_height, 1),
+                        "storage_class": "shallow" if number == 0 else "deep",
+                    })
+            if doors:
+                gap = 3.0
+                door_width = (width - gap * (doors + 1)) / doors
+                door_height = door_height_available - gap * 2
+                front_kind = "lift" if opening == "lift" else "hinged"
+                for number in range(doors):
+                    front = {
+                        "id": f"{module_id}_d{number + 1}",
+                        "kind": front_kind,
+                        "width_mm": round(door_width, 1),
+                        "height_mm": round(door_height, 1),
+                    }
+                    if kind == "upper_glass":
+                        front["material"] = "glass"
+                    fronts.append(front)
         module = {
             "id": module_id, "kind": kind,
             "width_mm": width, "height_mm": height, "depth_mm": depth,
@@ -500,13 +591,19 @@ def _build_modules_with_meta(
             module["shelves"] = shelves
         if kind == "upper_glass":
             module["shelf_kind"] = "glass"
-        if room_type == "wardrobe":
+        door_system = str(row.get("door_system") or "").strip()
+        if door_system in {"hinged", "sliding"}:
+            module["door_system"] = door_system
+        elif room_type == "wardrobe":
             module["door_system"] = "hinged"
         if opening in {"gola", "push"}:
             module["handle_mode"] = opening
+        if row.get("niches") is not None:
+            module["niches"] = _int(row.get("niches"), "ниши")
+        if row.get("appliances") is not None:
+            module["appliances"] = _int(row.get("appliances"), "техника")
         modules.append(module)
     return modules, room_type, warnings
-
 
 def _selection(material_key: str, tier: str) -> tuple[dict, dict, dict, dict]:
     if material_key not in MATERIALS:
@@ -741,6 +838,13 @@ def estimate_manual_order(payload: dict[str, Any]) -> dict[str, Any]:
                 for module in filling["modules"]
             },
             "drawer_selections": selections,
+            # Явные фасады и результаты предложения наполнения сохраняются
+            # в ответе: типы, размеры, стекло, ниши, техника, открывание.
+            "modules": filling["modules"],
+            "shelves_unknown": [
+                module["id"] for module in filling["modules"]
+                if (module.get("filling_proposal") or {}).get("shelves") is None
+            ],
             "materials_used": {
                 role: {
                     "id": item.get("id"),
@@ -854,7 +958,7 @@ button.primary{background:#1f6feb;border-color:#1f6feb;color:white}
     <label>Дверей в пенале<br><input id="o_doors_penal" type="number" min="0" value="2"></label>
     <label>Ящиков в нижней<br><input id="o_drawers_lower" type="number" min="0" value="0"></label>
     <label>Ящиков в верхней<br><input id="o_drawers_upper" type="number" min="0" value="0"></label>
-    <label>Высота блока ящиков<br><input id="o_drawer_stack_height" type="number" min="0" value="180"></label>
+    <label>Высота блока ящиков<br><input id="o_drawer_stack_height" type="number" min="0" placeholder="подтвердите"></label>
   </div>
   <p><button type="button" onclick="buildFromOverall()">Собрать модули по габаритам</button></p>
   <p class="muted">Ш, В, Г — размеры корпуса без ножек и столешницы. Для смешанного модуля укажите высоту блока ящиков. Открытые секции добавляйте отдельным модулем.</p>
@@ -879,10 +983,12 @@ const MODULE_TYPES = [
   ["lower_base","Нижняя база"],["drawer_base","База с ящиками"],
   ["upper_base","Верхний шкаф"],["upper_glass","Верхний стеклянный"],
   ["penal","Пенал / шкаф"],["lower_sink","Тумба под мойку"],
-  ["lower_oven","Тумба под духовку"],["open","Открытый модуль"]
+  ["lower_oven","Тумба под духовку"],["open","Открытый модуль"],
+  ["corner","Угловой модуль"]
 ];
 function addRow(v={}){
   const tr=document.createElement('tr');
+  tr._rich=v.fronts?JSON.parse(JSON.stringify(v)):null;
   const types=MODULE_TYPES.map(([k,l])=>`<option value="${k}" ${v.type===k?'selected':''}>${l}</option>`).join('');
   const opening=v.opening||'hinged';
   tr.innerHTML=`<td><select class="type">${types}</select></td>
@@ -905,17 +1011,37 @@ function addRow(v={}){
 let started=performance.now();
 let timerHandle=setInterval(()=>{document.getElementById('timer').textContent=Math.round((performance.now()-started)/1000)},500);
 function collect(){
-  return Array.from(document.querySelectorAll('#rows tr')).map(tr=>({
-    type:tr.querySelector('.type').value,
-    width:+tr.querySelector('.width').value,
-    height:+tr.querySelector('.height').value,
-    depth:+tr.querySelector('.depth').value,
-    doors:+tr.querySelector('.doors').value,
-    drawers:+tr.querySelector('.drawers').value,
-    ...(tr.querySelector('.drawer_stack_height').value!==''?{drawer_stack_height:+tr.querySelector('.drawer_stack_height').value}:{}),
-    ...(tr.querySelector('.shelves').value!==''?{shelves:+tr.querySelector('.shelves').value}:{}),
-    opening:tr.querySelector('.opening').value
-  }));
+  return Array.from(document.querySelectorAll('#rows tr')).map(tr=>{
+    const row={
+      type:tr.querySelector('.type').value,
+      width:+tr.querySelector('.width').value,
+      height:+tr.querySelector('.height').value,
+      depth:+tr.querySelector('.depth').value,
+      doors:+tr.querySelector('.doors').value,
+      drawers:+tr.querySelector('.drawers').value,
+      ...(tr.querySelector('.drawer_stack_height').value!==''?{drawer_stack_height:+tr.querySelector('.drawer_stack_height').value}:{}),
+      ...(tr.querySelector('.shelves').value!==''?{shelves:+tr.querySelector('.shelves').value}:{}),
+      opening:tr.querySelector('.opening').value
+    };
+    if(tr._rich){
+      const rich=tr._rich;
+      for(const key of ['id','niches','appliances','source_type','source_module_id','has_glass','door_system','handle_mode']){
+        if(rich[key]!==undefined)row[key]=rich[key];
+      }
+      if(Array.isArray(rich.fronts)){
+        const richDoors=rich.fronts.filter(f=>f.kind==='hinged'||f.kind==='lift').length;
+        const richDrawers=rich.fronts.filter(f=>f.kind==='drawer').length;
+        if(richDoors===row.doors&&richDrawers===row.drawers){
+          row.fronts=rich.fronts;
+        }else{
+          // Пользователь изменил количество дверей/ящиков: явные
+          // фасады больше не соответствуют вводу, не подменяем их молча.
+          row._fronts_stale=true;
+        }
+      }
+    }
+    return row;
+  });
 }
 function replaceRows(rows){
   const body=document.getElementById('rows');body.innerHTML='';

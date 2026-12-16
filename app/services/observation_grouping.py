@@ -71,6 +71,9 @@ class FrontObservation:
     is_glass: bool = False
     is_corner: bool = False
     drawer_count: int = 0
+    carcass_id: str | None = None
+    opening: str | None = None
+    synthetic: bool = False
 
     def __post_init__(self) -> None:
         self.zone = _normalized_zone(self.zone)
@@ -116,6 +119,9 @@ class FrontObservation:
             "height_mm": self.height_mm or None,
             "is_glass": bool(self.is_glass),
             "drawer_count": int(self.drawer_count or 0),
+            "carcass_id": self.carcass_id,
+            "opening": self.opening,
+            "synthetic": bool(self.synthetic),
         }
 
 
@@ -489,6 +495,14 @@ def _observation_from_dict(
         is_glass=is_glass,
         is_corner=bool(item.get("is_corner", False)),
         drawer_count=drawer_count,
+        carcass_id=(
+            str(item.get("carcass_id") or item.get("parent_id"))
+            if item.get("carcass_id") or item.get("parent_id") else None
+        ),
+        opening=(
+            str(item.get("opening") or item.get("handle_mode") or "").strip().lower()
+            or None
+        ),
     )
 
 
@@ -659,8 +673,26 @@ def group_observations(
         if root_a != root_b:
             parent[root_b] = root_a
 
+    # Наблюдения второго прохода уже привязаны к подтверждённому корпусу
+    # (carcass_id/parent_id): их границы не пересчитываются эвристикой шва.
+    by_carcass: dict[str, list[FrontObservation]] = {}
+    for item in remaining:
+        if item.carcass_id:
+            by_carcass.setdefault(item.carcass_id, []).append(item)
+    for linked in by_carcass.values():
+        for item in linked[1:]:
+            union(linked[0].index, item.index)
+
     for i, first in enumerate(remaining):
         for second in remaining[i + 1:]:
+            if (
+                first.carcass_id
+                and second.carcass_id
+                and first.carcass_id != second.carcass_id
+            ):
+                continue
+            if first.carcass_id and first.carcass_id == second.carcass_id:
+                continue
             if not _can_join(first, second):
                 continue
             union(first.index, second.index)

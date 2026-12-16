@@ -11,8 +11,8 @@ def test_scale_correction_sets_flag():
     wide = calculate_scaled_facades(
         [{"zone": "lower", "bbox_x_pct": 0, "bbox_w_pct": 1}], 3000
     )[0]
-    assert narrow.corrected is True and narrow.width_mm == 250
-    assert wide.corrected is True and wide.width_mm == 1000
+    assert narrow.corrected is True and narrow.width_mm == 100
+    assert wide.corrected is True and wide.width_mm == 3000
 
 
 def test_module_note_goes_to_result_notes():

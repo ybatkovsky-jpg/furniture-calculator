@@ -100,6 +100,37 @@ def load_source_panels(details_path: str | Path) -> list[dict[str, Any]]:
     return rows
 
 
+def load_source_profiles(details_path: str | Path) -> list[dict[str, Any]]:
+    """Профили PRO100 (GOLA и т.п.) не проходят фильтр толщины панелей."""
+    path = Path(details_path)
+    rows: list[dict[str, Any]] = []
+    if not path.is_file():
+        return rows
+    for line_number, line in enumerate(
+        path.read_text(encoding="utf-8", errors="replace").splitlines(),
+        start=1,
+    ):
+        parsed = parse_details_line(line.lstrip("\ufeff"))
+        if not parsed:
+            continue
+        name = str(parsed.get("name") or "").strip()
+        if "профиль" not in name.casefold() and "gola" not in name.casefold():
+            continue
+        dimensions = [
+            float(parsed.get("width_mm") or 0),
+            float(parsed.get("height_mm") or 0),
+            float(parsed.get("thickness_mm") or 0),
+        ]
+        rows.append({
+            "line": line_number,
+            "name": name,
+            "length_mm": round(max(dimensions), 2),
+            "quantity": int(parsed.get("quantity") or 0),
+            "material": str(parsed.get("material") or ""),
+        })
+    return rows
+
+
 def load_materials_report(path: str | Path) -> list[dict[str, Any]]:
     """PRO100 materials.txt: материал, количество, единица."""
     target = Path(path)

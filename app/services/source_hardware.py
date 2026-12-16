@@ -114,4 +114,35 @@ def compare_hardware(
     }
 
 
-__all__ = ["compare_hardware"]
+def compare_profile_lengths(
+    source_profiles: list[dict[str, Any]],
+    products: list[dict[str, Any]],
+) -> dict[str, Any]:
+    source_m = sum(
+        float(row.get("length_mm") or 0) * float(row.get("quantity") or 0)
+        for row in source_profiles
+    ) / 1000
+    b3d_m = 0.0
+    for product in products:
+        for line in product.get("extra_materials") or []:
+            if not isinstance(line, dict):
+                continue
+            name = str(line.get("name") or "").casefold()
+            if "профиль" not in name and "gola" not in name:
+                continue
+            if str(line.get("unit") or "").lower() in {"м", "m", "м.п."}:
+                b3d_m += float(line.get("quantity") or 0)
+    return {
+        "source_m": round(source_m, 4),
+        "b3d_m": round(b3d_m, 4),
+        "delta_m": round(b3d_m - source_m, 4),
+        "source_rows": source_profiles,
+        "note": (
+            "Исходные профили — штуки с длиной из PRO100; B3D — длина "
+            "профильных линий в метрах. Разные бренды/назначения требуют "
+            "проверки технологом."
+        ),
+    }
+
+
+__all__ = ["compare_hardware", "compare_profile_lengths"]

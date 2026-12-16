@@ -10,8 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.services.source_construction import load_elements_report
-from app.services.source_hardware import compare_hardware
+from app.services.source_construction import (
+    load_elements_report,
+    load_source_profiles,
+)
+from app.services.source_hardware import (
+    compare_hardware,
+    compare_profile_lengths,
+)
 
 REPORTS = {
     "REAL-01": "Кухня Истомина 23 УГЛОВАЯ",
@@ -34,6 +40,12 @@ def main() -> int:
         )
         products = order["estimate"]["specification"]["products"]
         result[project_id] = compare_hardware(source, products)
+        result[project_id]["profiles"] = compare_profile_lengths(
+            load_source_profiles(
+                ROOT / "docs/pro100_reports" / report_name / "details.txt"
+            ),
+            products,
+        )
     target = (
         ROOT / "docs/bazis/working_library/source"
         / "SOURCE_HARDWARE_RECONCILIATION_2026-12-16.json"

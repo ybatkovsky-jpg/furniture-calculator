@@ -850,7 +850,7 @@ def calculate_quantities(
                     if kind != "hinged":
                         continue
                     q.hinges_count += hinges_per_door(
-                        fh, brand=hinge_brand_key, door_weight_kg=None
+                        fh, hinge_brand_key, None
                     ) * qty
                 q.hinge_brand = hinge_brand_key
 

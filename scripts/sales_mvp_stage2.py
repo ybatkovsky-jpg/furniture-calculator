@@ -327,13 +327,14 @@ def parse_historical() -> dict[str, Any]:
             continue
         numbers = [float(value) for value in row
                    if isinstance(value, (int, float))]
+        if section == "РАСЧЁТ СТОИМОСТИ":
+            if numbers:
+                cost_block[str(values[0]).strip()] = numbers[-1]
+            continue
         if len(numbers) < 2:
             continue
         qty, amount = numbers[-2], numbers[-1]
         label = str(values[0]).strip()
-        if section == "РАСЧЁТ СТОИМОСТИ":
-            cost_block[label] = amount
-            continue
         if amount > 0:
             lines.append({
                 "row": row_index, "section": section, "label": label,

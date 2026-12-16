@@ -373,6 +373,16 @@ def calculate_full_cost(
         )
     result.sheets_calc.total_sheets = quantities.ldsp_sheets
     result.sheets_calc.total_area_m2 = round(quantities.ldsp_area_m2, 3)
+    if (options or {}).get("edge_round_m"):
+        for field_name in (
+            "edge_04_m", "edge_08_m", "edge_2_m", "edge_mdf_1mm_m",
+        ):
+            value = float(getattr(quantities, field_name, 0.0) or 0.0)
+            if value > 0:
+                setattr(quantities, field_name, float(math.ceil(value)))
+    if (options or {}).get("led_round_coil") and quantities.led_strip_m > 0:
+        # Закупочная единица LED-ленты — бухта 5 м.
+        quantities.led_strip_m = float(math.ceil(quantities.led_strip_m / 5) * 5)
 
     # 5. Полный CostBreakdown: каждая позиция — строка с ценой и источником
     # (P0-02). Кромка берётся из quantities, edge_calc больше не участвует.
@@ -386,6 +396,63 @@ def calculate_full_cost(
         facade_sheet_count=(facade_plan.nesting.sheets_count if facade_plan is not None else None),
         facade_sheet_issues=(facade_plan.issues if facade_plan is not None else None),
     )
+    sales_purchase = (options or {}).get("sales_purchase")
+    sales_glass_replaced = False
+    if isinstance(sales_purchase, dict):
+        replace_kinds = {
+            str(kind) for kind in (sales_purchase.get("replace_kinds") or [])
+        }
+        if sales_purchase.get("replace_all"):
+            lines_result.lines = []
+            sales_glass_replaced = True
+        elif replace_kinds:
+            lines_result.lines = [
+                line for line in lines_result.lines
+                if line.kind not in replace_kinds
+            ]
+            sales_glass_replaced = "glass" in replace_kinds
+        for spec in sales_purchase.get("extra_lines") or []:
+            if not isinstance(spec, dict):
+                continue
+            quantity = float(spec.get("quantity") or 0.0)
+            if quantity <= 0:
+                continue
+            unit_price = float(
+                spec.get("unit_price", spec.get("price", 0.0)) or 0.0
+            )
+            lines_result.lines.append(CostLine(
+                kind=str(spec.get("kind") or "other"),
+                name=str(spec.get("name") or ""),
+                quantity=quantity,
+                unit=str(spec.get("unit") or "шт"),
+                unit_price=unit_price,
+                amount=round(quantity * unit_price, 2),
+                price_source=str(spec.get("price_source") or "archive"),
+                note=str(spec.get("note") or ""),
+                field=spec.get("field"),
+                sku=str(spec.get("sku") or ""),
+                price_item_id=(
+                    spec.get("price_item_id")
+                    if isinstance(spec.get("price_item_id"), int) else None
+                ),
+                purchase_unit=str(spec.get("purchase_unit") or spec.get("unit") or "шт"),
+                purchase_quantity=quantity,
+            ))
+        lines_result.missing = [
+            f"{line.name} ({line.quantity:g} {line.unit})"
+            for line in lines_result.lines
+            if line.price_source == "missing" or line.unit_price <= 0
+        ]
+        lines_result.handles_missing = any(
+            line.kind == "handle" and line.price_source == "missing"
+            for line in lines_result.lines
+        )
+        result.purchase = PurchaseList()
+        for line in lines_result.lines:
+            result.purchase.add(
+                line.name, line.unit, line.quantity,
+                line.price_source, line.unit_price,
+            )
     result.lines = lines_result.lines
     result.warnings = list(quantities.warnings) + list(lines_result.warnings)
     result.missing_prices = list(lines_result.missing)
@@ -473,7 +540,10 @@ def calculate_full_cost(
         + totals.get("push_open", 0.0) + totals.get("lift", 0.0),
         2,
     )
-    result.glass_cost = round(totals.get("glass", result.glass_cost), 2)
+    result.glass_cost = round(
+        totals.get("glass", 0.0 if sales_glass_replaced else result.glass_cost),
+        2,
+    )
     result.lighting_cost = round(totals.get("led", 0.0), 2)
     result.countertop_cost = round(totals.get("countertop", 0.0), 2)
     # P1-09: штанги, сушки, лотки, бутылочницы, гигиенические поддоны —

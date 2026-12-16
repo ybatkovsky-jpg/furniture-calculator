@@ -180,6 +180,8 @@ class MaterialQuantities:
     drawers_count: int = 0
     drawer_system: str = "Tandembox"  # Tandembox / Legrabox / Boyard Start
     drawers_internal_count: int = 0   # внутренние ящики (для столовых приборов)
+    # Opt-in sales: индивидуально выбранные системы ящиков (по фронам).
+    drawer_systems: list[dict] = field(default_factory=list)
 
     # Gola — вертикальные и горизонтальные
     gola_vertical_m: float = 0     # вертикальные профиля (межмодульные)
@@ -202,6 +204,7 @@ class MaterialQuantities:
     adjustable_feet: int = 0          # регулируемые опоры
     wall_mounts: int = 0              # настенные подвесы
     plinth_strips: int = 0            # планки цоколя ПВХ (4м)
+    ventilation_grille_count: int = 0 # решётки вентиляции техники
 
     # Штанги (для гардеробных)
     rods_round_count: int = 0         # штанги круглые D25
@@ -886,6 +889,38 @@ def calculate_quantities(
                 and front.get("purpose_proposal") == "cutlery"
             )
             q.cutlery_tray_count += cutlery * qty
+            # P0-02 sales: каждая система ящиков выбирается под свой фронт.
+            for front in sales_fronts_raw:
+                if not isinstance(front, dict) or front.get("kind") != "drawer":
+                    continue
+                system = front.get("selected_drawer_system")
+                if not isinstance(system, dict) or not system.get("price"):
+                    continue
+                key = (
+                    system.get("id"), system.get("sku"),
+                    system.get("name"), system.get("price"),
+                )
+                existing = next(
+                    (row for row in q.drawer_systems if (
+                        row.get("id"), row.get("sku"),
+                        row.get("name"), row.get("price"),
+                    ) == key),
+                    None,
+                )
+                if existing is None:
+                    row = dict(system)
+                    row["quantity"] = float(qty)
+                    q.drawer_systems.append(row)
+                else:
+                    existing["quantity"] += float(qty)
+        proposal = getattr(module, "sales_filling_proposal", None)
+        if (
+            isinstance(sales_fronts_raw, list)
+            and isinstance(proposal, dict)
+            and proposal.get("purpose") == "appliance_space"
+        ):
+            # Вентиляционные решётки — для ниш встроенной техники.
+            q.ventilation_grille_count += 1 * qty
 
         # Счётчики для Gola, столешницы, крепежа
         if module.type == "lower_base":
@@ -1027,6 +1062,15 @@ def calculate_quantities(
     # Если spec уже добавил LED — не дублируем блоки питания/датчики.
     if auto_led and rules.auto_gola and not has_spec and q.led_strip_m == 0:
         q.led_strip_m = lower_modules_width * 0.7
+        glass_width_m = sum(
+            (m.width / 1000) * max(m.quantity, 1)
+            for m in modules
+            if getattr(m, "has_glass", False)
+            and getattr(m, "sales_fronts", None)
+        )
+        if glass_width_m > 0:
+            # Отдельная линия подсветки витрины — второй контур.
+            q.led_strip_m += glass_width_m
         if q.led_strip_m > 0:
             q.led_profile_count = max(1, math.ceil(q.led_strip_m / 3))
             led_watt = q.led_strip_m * 9.6 * 1.2  # мощность с запасом 20%
@@ -1034,6 +1078,10 @@ def calculate_quantities(
                 q.led_power_supply = max(1, math.ceil(led_watt / 100))
             if q.led_sensor == 0:
                 q.led_sensor = 1
+            if glass_width_m > 0:
+                # Витрина — отдельный контур питания и датчика.
+                q.led_power_supply += 1
+                q.led_sensor += 1
 
     # ── P1-07: GOLA/push/lift — без накладных ручек ──
     if q.handle_mode != "handles":

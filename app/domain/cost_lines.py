@@ -548,16 +548,29 @@ def build_cost_lines(
         selection=glass_hinges,
     )
 
-    add(
-        "drawer",
-        "Ящики",
-        quantities.drawers_count,
-        "шт",
-        _drawer_unit_price(selected_hardware.get("drawers")),
-        "selected",
-        field=_drawer_field(quantities.drawer_system),
-        selection=selected_hardware.get("drawers"),
-    )
+    if quantities.drawer_systems:
+        for system in quantities.drawer_systems:
+            add(
+                "drawer",
+                str(system.get("name") or "Ящик"),
+                float(system.get("quantity") or 0),
+                "шт",
+                _to_float(system.get("price")) or None,
+                "selected",
+                field="drawers_sales_per_front",
+                selection=system,
+            )
+    else:
+        add(
+            "drawer",
+            "Ящики",
+            quantities.drawers_count,
+            "шт",
+            _drawer_unit_price(selected_hardware.get("drawers")),
+            "selected",
+            field=_drawer_field(quantities.drawer_system),
+            selection=selected_hardware.get("drawers"),
+        )
 
     handles_sel = selected_hardware.get("handles")
     handles_price = _price_from(handles_sel)
@@ -716,6 +729,15 @@ def build_cost_lines(
         price_book.get("plinth"),
         "price_book",
         field="plinth_strips",
+    )
+    add(
+        "fastener",
+        "Решётка вентиляции",
+        quantities.ventilation_grille_count,
+        "шт",
+        price_book.get("ventilation_grille"),
+        "price_book",
+        field="ventilation_grille",
     )
 
     # ── Комплектующие, которые раньше были только в Excel (P1-09) ──────

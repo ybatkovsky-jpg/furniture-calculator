@@ -3,6 +3,7 @@
  "pages": [
   {
    "id": "album-page-0001",
+   "split": "train",
    "classes": {
     "module": {
      "f1": 1.0,
@@ -26,6 +27,7 @@
   },
   {
    "id": "album-page-0004",
+   "split": "val",
    "classes": {
     "module": {
      "f1": 1.0,
@@ -49,6 +51,7 @@
   },
   {
    "id": "album-page-0005",
+   "split": "train",
    "classes": {
     "module": {
      "f1": 0.0,
@@ -72,6 +75,7 @@
   },
   {
    "id": "album-page-0006",
+   "split": "train",
    "classes": {
     "module": {
      "f1": 1.0,
@@ -95,6 +99,7 @@
   },
   {
    "id": "album-page-0008",
+   "split": "train",
    "classes": {
     "module": {
      "f1": 0.0,
@@ -118,6 +123,7 @@
   },
   {
    "id": "album-page-0009",
+   "split": "test",
    "classes": {
     "module": {
      "f1": 0.0,
@@ -141,6 +147,7 @@
   },
   {
    "id": "album-page-0012",
+   "split": "test",
    "classes": {
     "module": {
      "f1": 1.0,
@@ -164,36 +171,74 @@
   }
  ],
  "classes": {
-  "module": {
-   "tp": 4,
-   "fp": 0,
-   "fn": 1,
-   "pages": 5,
-   "gt": 5,
-   "precision": 1.0,
-   "recall": 0.8,
-   "f1": 0.8889
+  "classes": {
+   "module": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "pages": 5,
+    "gt": 5,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.8889
+   },
+   "door": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 3,
+    "pages": 3,
+    "gt": 6,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6667
+   },
+   "drawer": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 1,
+    "pages": 3,
+    "gt": 7,
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231
+   }
   },
-  "door": {
-   "tp": 3,
-   "fp": 0,
-   "fn": 3,
-   "pages": 3,
-   "gt": 6,
-   "precision": 1.0,
-   "recall": 0.5,
-   "f1": 0.6667
-  },
-  "drawer": {
-   "tp": 6,
-   "fp": 0,
-   "fn": 1,
-   "pages": 3,
-   "gt": 7,
-   "precision": 1.0,
-   "recall": 0.8571,
-   "f1": 0.9231
-  }
+  "macro_f1": 0.8262
  },
- "macro_f1": 0.8262
+ "macro_f1": 0.8262,
+ "independent_test": {
+  "classes": {
+   "module": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "pages": 2,
+    "gt": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6667
+   },
+   "door": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "pages": 2,
+    "gt": 4,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4
+   },
+   "drawer": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "pages": 1,
+    "gt": 1,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   }
+  },
+  "macro_f1": 0.5333
+ }
 }

@@ -49,6 +49,10 @@ def main() -> int:
         key: {"tp": 0, "fp": 0, "fn": 0, "pages": 0, "gt": 0}
         for key in CLASSES
     }
+    test_totals = {
+        key: {"tp": 0, "fp": 0, "fn": 0, "pages": 0, "gt": 0}
+        for key in CLASSES
+    }
     pages = []
     for task in load_tasks():
         annotation = load_annotation(task["id"])
@@ -90,7 +94,11 @@ def main() -> int:
         result = match_boxes(
             predicted, expected, classes=CLASSES
         )
-        page_row = {"id": task["id"], "classes": {}}
+        page_row = {
+            "id": task["id"],
+            "split": task.get("split"),
+            "classes": {},
+        }
         for key in CLASSES:
             stats = result["classes"][key]
             page_row["classes"][key] = {
@@ -103,27 +111,43 @@ def main() -> int:
             totals[key]["gt"] += stats["tp"] + stats["fn"]
             if stats["tp"] + stats["fn"] > 0:
                 totals[key]["pages"] += 1
+            if task.get("split") == "test":
+                test_totals[key]["tp"] += stats["tp"]
+                test_totals[key]["fp"] += stats["fp"]
+                test_totals[key]["fn"] += stats["fn"]
+                test_totals[key]["gt"] += stats["tp"] + stats["fn"]
+                if stats["tp"] + stats["fn"] > 0:
+                    test_totals[key]["pages"] += 1
         pages.append(page_row)
-    class_report = {}
-    for key, stats in totals.items():
-        tp, fp, fn = stats["tp"], stats["fp"], stats["fn"]
-        precision = tp / (tp + fp) if tp + fp else None
-        recall = tp / (tp + fn) if tp + fn else None
-        f1 = (
-            2 * precision * recall / (precision + recall)
-            if precision is not None and recall is not None
-            and precision + recall else None
-        )
-        class_report[key] = {
-            **stats,
-            "precision": round(precision, 4) if precision is not None else None,
-            "recall": round(recall, 4) if recall is not None else None,
-            "f1": round(f1, 4) if f1 is not None else None,
+
+    def build_report(bucket: dict[str, dict[str, int]]) -> dict[str, Any]:
+        class_report = {}
+        for key, stats in bucket.items():
+            tp, fp, fn = stats["tp"], stats["fp"], stats["fn"]
+            precision = tp / (tp + fp) if tp + fp else None
+            recall = tp / (tp + fn) if tp + fn else None
+            f1 = (
+                2 * precision * recall / (precision + recall)
+                if precision is not None and recall is not None
+                and precision + recall else None
+            )
+            class_report[key] = {
+                **stats,
+                "precision": round(precision, 4) if precision is not None else None,
+                "recall": round(recall, 4) if recall is not None else None,
+                "f1": round(f1, 4) if f1 is not None else None,
+            }
+        values = [
+            row["f1"] for row in class_report.values()
+            if row["f1"] is not None
+        ]
+        return {
+            "classes": class_report,
+            "macro_f1": round(sum(values) / len(values), 4) if values else None,
         }
-    f1_values = [
-        row["f1"] for row in class_report.values()
-        if row["f1"] is not None
-    ]
+
+    class_report = build_report(totals)
+    test_report = build_report(test_totals)
     report = {
         "note": (
             "Объектный F1 по bbox-разметке Web, включая независимые "
@@ -133,15 +157,17 @@ def main() -> int:
         ),
         "pages": pages,
         "classes": class_report,
-        "macro_f1": (
-            round(sum(f1_values) / len(f1_values), 4) if f1_values else None
-        ),
+        "macro_f1": build_report(totals)["macro_f1"],
+        "independent_test": test_report,
     }
     OUT.write_text(
         json.dumps(report, ensure_ascii=False, indent=1),
         encoding="utf-8",
     )
-    print(json.dumps(report["classes"], ensure_ascii=False, indent=1))
+    print(json.dumps({
+        "classes": report["classes"],
+        "independent_test": report["independent_test"],
+    }, ensure_ascii=False, indent=1))
     return 0
 
 

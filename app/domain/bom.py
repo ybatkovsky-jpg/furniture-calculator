@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from app.domain.parts import Part, build_module_parts
+from app.domain.parts import Part, build_module_parts, sales_front_dimensions
 
 SAW_KERF_MM = 4  # припуск на пропил, как в quantity_calc
 BACK_PANEL_THICKNESS_MM = 3.0
@@ -172,6 +172,18 @@ def build_module_bom(module: dict, module_id: str | None = None) -> ModuleBOM:
         facades_raw.get("type") or ""
     ).lower() == "glass":
         facade_type = "Стекло"
+    explicit = sales_front_dimensions(module.get("sales_fronts"))
+    if module.get("has_glass") or facade_type == "Стекло":
+        explicit = None
+    if explicit is not None:
+        for index, (kind, fw, fh) in enumerate(explicit, 1):
+            source = "drawer" if kind == "drawer" else "facade"
+            result.lines.append(BOMLine(
+                f"Фасад {index}", facade_type, fw, fh, 1,
+                thickness_mm=MDF_THICKNESS_MM, source=source,
+                edge_m=round(2 * (fw + fh) / 1000, 3),
+            ))
+        return result
     facade_count = facade_count_raw
     if facade_count:
         if construction:

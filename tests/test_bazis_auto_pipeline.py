@@ -132,7 +132,10 @@ def test_actual_assembly_detailing_comes_from_extracted_b3d():
     assert result["detailing_source"] == "assembled_b3d_tree"
     assert result["client_price_allowed"] is False
     assert result["b3d_file"].endswith(".b3d")
-    assert (ROOT / "docs/bazis/working_library" / result["b3d_file"]).is_file()
+    assert (
+        ROOT / "docs/bazis/working_library"
+        / result["b3d_file"].replace("\\", "/")
+    ).is_file()
     assert set(trees) == {"M1", "M2", "M3", "M4"}
     geometry = result["geometry"]
     assert geometry["total_panels"] == 61

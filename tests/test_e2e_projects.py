@@ -9,6 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 ORDERS = ROOT / "docs/bazis/working_library/orders"
 
 
+def _path(value: str) -> Path:
+    return Path(str(value).replace("\\", "/"))
+
+
 def _load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -42,9 +46,11 @@ def test_three_e2e_projects_are_ok_and_measured():
         )
         for key in ("b3d_file", "tree_file", "visualization_file"):
             assert result[key]
-            assert (ROOT / "docs/bazis/working_library" / result[key]).is_file()
+            assert (
+                ROOT / "docs/bazis/working_library" / _path(result[key])
+            ).is_file()
         for key in ("library_records", "raw_b3d_trees"):
-            assert (ROOT / result["primary_documents"][key]).is_file()
+            assert (ROOT / _path(result["primary_documents"][key])).is_file()
         assert result["timings"]["total"] > 0
         assert result["timings"]["assembly"] > 0
         assert result["timings"]["tree_extraction"] > 0

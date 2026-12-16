@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from app.services.bazis_real_kitchen_a import (
     estimate_contour_a,
     load_detail_registry,
@@ -22,6 +24,10 @@ from app.services.pricing_policy import coerce_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs" / "bazis" / "real_kitchen_02"
+pytestmark = pytest.mark.skipif(
+    not (ROOT / "data" / "furniture.db").is_file(),
+    reason="рабочая БД не входит в CI",
+)
 
 
 def test_original_a_excludes_thickness_hardware_and_edge_substitutions():

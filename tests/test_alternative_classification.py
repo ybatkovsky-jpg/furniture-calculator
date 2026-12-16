@@ -16,6 +16,12 @@ from app.services.bazis_working_library import (
 from app.services.pricing_policy import load_policy_from_sqlite
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+pytestmark = pytest.mark.skipif(
+    not (ROOT / "data" / "furniture.db").is_file(),
+    reason="рабочая БД не входит в CI",
+)
+
 
 def test_alternative_order_classifies_alternative_lines_separately():
     raw = json.loads(

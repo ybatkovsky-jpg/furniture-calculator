@@ -5,6 +5,8 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
+import pytest
+
 from app.services.bazis_real_kitchen_a import estimate_contour_a
 from app.services.bazis_real_kitchen_classification import (
     CATEGORIES,
@@ -18,6 +20,9 @@ from app.services.pricing_policy import coerce_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "furniture.db"
+pytestmark = pytest.mark.skipif(
+    not DB.is_file(), reason="рабочая БД не входит в CI"
+)
 
 
 def _identities():

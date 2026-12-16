@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from app.services.bazis_real_kitchen_a import (
@@ -23,6 +25,12 @@ from app.services.bazis_real_kitchen_materials import (
     load_project_catalog,
 )
 from app.services.pricing_policy import coerce_policy
+
+ROOT = Path(__file__).resolve().parents[1]
+pytestmark = pytest.mark.skipif(
+    not (ROOT / "data" / "furniture.db").is_file(),
+    reason="рабочая БД не входит в CI",
+)
 
 
 def test_five_acceptance_cards_are_not_approved_without_technologist():

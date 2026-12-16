@@ -9,6 +9,11 @@ ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/bazis/working_library/orders/E2E-01"
 
 
+def _library_file(value: str) -> Path:
+    """Путь из артефакта: в JSON встречаются обратные слэши Windows."""
+    return ROOT / "docs/bazis/working_library" / str(value).replace("\\", "/")
+
+
 def _load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -27,7 +32,7 @@ def test_three_editable_configurations_from_one_order():
     assert len(set(cash)) == 3
     articles = set()
     for row in configurations:
-        path = ROOT / "docs/bazis/working_library" / row["file"]
+        path = _library_file(row["file"])
         assert path.is_file()
         config = _load(path)
         assert config["editable"] is True
@@ -54,12 +59,12 @@ def test_blender_scene_uses_real_tiers_and_panels():
     blender = result["blender"]
     assert blender["previews"]
     assert set(blender["previews"]) == {"base", "standard", "comfort"}
-    assert (ROOT / "docs/bazis/working_library" / blender["blend_file"]).is_file()
+    assert _library_file(blender["blend_file"]).is_file()
     assert (
-        ROOT / "docs/bazis/working_library" / blender["geometry_file"]
+        _library_file(blender["geometry_file"])
     ).is_file()
     geometry = _load(
-        ROOT / "docs/bazis/working_library" / blender["geometry_file"]
+        _library_file(blender["geometry_file"])
     )
     assert geometry["layout"] == "visual_rows"
     assert len(geometry["modules"]) == 4
@@ -69,10 +74,7 @@ def test_blender_scene_uses_real_tiers_and_panels():
         article_map = geometry["tiers"][tier]["articles"]
         assert article_map["ldsp"]["article"]
         assert article_map["facades_18"]["article"]
-        preview = (
-            ROOT / "docs/bazis/working_library"
-            / blender["previews"][tier]
-        )
+        preview = _library_file(blender["previews"][tier])
         assert preview.is_file()
         assert preview.stat().st_size > 10_000
 
@@ -82,8 +84,8 @@ def test_client_kp_has_variants_composition_prices_and_payment_terms():
 
     result = _load(FOLDER / "E2E-01_CLIENT_KP_RESULT.json")
     kp = result["client_kp"]
-    pdf_path = ROOT / "docs/bazis/working_library" / kp["pdf"]
-    docx_path = ROOT / "docs/bazis/working_library" / kp["docx"]
+    pdf_path = _library_file(kp["pdf"])
+    docx_path = _library_file(kp["docx"])
     assert pdf_path.is_file()
     assert docx_path.is_file()
     assert pdf_path.stat().st_size > 50_000

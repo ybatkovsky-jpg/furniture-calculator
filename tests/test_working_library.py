@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import copy
 import json
+from pathlib import Path
 
 import pytest
 
@@ -76,6 +77,8 @@ def hashlib_sha(path) -> str:
 
 
 def test_bazis_articles_are_matched_to_commercial_price_not_demo_prices():
+    if not (Path("data/furniture.db")).is_file():
+        pytest.skip("рабочая БД не входит в CI")
     matches = library_price_matches()
     by_source = {item["source_name"]: item for item in matches}
     assert by_source["ЛДСП Lamarty 16мм\rLDSP/16-Lamarty"]["price_item_id"] == 302
@@ -537,9 +540,13 @@ def test_technology_audit_and_configuration_snapshots_are_content_addressed():
         assert snapshot["snapshot_hash"] == entry["snapshot_hash"]
         visual = LIBRARY_DIR / entry["visualization_file"]
         assert visual.read_text(encoding="utf-8").lstrip().startswith("<svg")
-        assert hashlib.sha256(visual.read_bytes()).hexdigest() == (
-            entry["visualization_sha256"]
-        )
+        raw = visual.read_bytes()
+        hashes = {
+            hashlib.sha256(raw).hexdigest(),
+            hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest(),
+            hashlib.sha256(raw.replace(b"\n", b"\r\n")).hexdigest(),
+        }
+        assert entry["visualization_sha256"] in hashes
 
 
 def test_nine_alternative_sources_are_documented_without_becoming_confirmed():

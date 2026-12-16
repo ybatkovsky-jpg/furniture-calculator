@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
 from PIL import Image
 
 from app.services.recognition_hybrid import refine_prediction
@@ -17,13 +18,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _manifest() -> dict:
-    return json.loads(
+    manifest = json.loads(
         (
             ROOT
             / "docs/bazis/recognition/benchmark"
             / "BENCHMARK_30_2026-12-15.json"
         ).read_text(encoding="utf-8")
     )
+    for item in manifest.get("items", []):
+        item["image"] = str(item.get("image") or "").replace("\\", "/")
+    return manifest
 
 
 def test_hybrid_refiner_reaches_target_on_controlled_drawings():
@@ -41,6 +45,8 @@ def test_hybrid_refiner_reaches_target_on_controlled_drawings():
         )
         if not record.get("ok"):
             continue
+        if not (ROOT / item["image"]).is_file():
+            pytest.skip("локальное изображение бенчмарка отсутствует")
         with Image.open(ROOT / item["image"]) as image:
             width, height = image.size
         refined = refine_prediction(
@@ -73,6 +79,8 @@ def test_hybrid_refiner_postprocesses_complex_real_scan():
     )
     if not record_path.is_file():
         return
+    if not (ROOT / item["image"]).is_file():
+        pytest.skip("локальное изображение бенчмарка отсутствует")
     record = json.loads(record_path.read_text(encoding="utf-8"))
     if not record.get("ok"):
         return

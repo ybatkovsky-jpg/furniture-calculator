@@ -317,7 +317,7 @@ async def manager_auth(request: Request, call_next):
     path = request.url.path
     manager = resolve_manager(request)
     request.state.manager = manager
-    protected = path.startswith("/api/") or path.startswith("/recognition-diagnostics/runs/")
+    protected = path.startswith(("/api/", "/recognition-diagnostics/runs/"))
     if (
         protected
         and path not in {"/api/session"}

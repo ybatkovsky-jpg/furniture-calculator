@@ -20,6 +20,8 @@ def test_annotation_page_and_tasks_are_available() -> None:
     assert page.status_code == 200
     assert "bbox-разметка реальных чертежей" in page.text
     assert "Выгрузить спорные" in page.text
+    assert "Распознать выбранную проекцию" in page.text
+    assert "form.append('view_bbox'" in page.text
     tasks = client.get("/api/annotation/tasks")
     assert tasks.status_code == 200
     rows = tasks.json()["tasks"]

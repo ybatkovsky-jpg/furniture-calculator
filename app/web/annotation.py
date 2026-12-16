@@ -189,6 +189,7 @@ button.danger { color: #b42318; }
       <button id="zoomOut">−</button><button id="zoomIn">+</button>
       <button id="save" class="primary">Сохранить разметку</button>
       <button id="exportDisputed">Выгрузить спорные</button>
+      <button id="recognizeView">Распознать выбранную проекцию</button>
       <span id="splitBadge" class="badge"></span>
     </div>
     <div class="view">
@@ -377,6 +378,28 @@ $('exportDisputed').onclick = async () => {
     $('status').textContent = response.ok
       ? `Спорных элементов выгружено: ${data.items}`
       : `Ошибка: ${data.detail || response.status}`;
+  } catch (error) { $('status').textContent = `Ошибка: ${error.message}`; }
+};
+$('recognizeView').onclick = async () => {
+  if (!currentTask || !currentTask.scope_bbox_px) {
+    $('status').textContent = 'Для этого листа не задана область проекции';
+    return;
+  }
+  try {
+    $('status').textContent = 'Распознаю выбранную проекцию…';
+    const image = await fetch(currentTask.image_url).then(r => r.blob());
+    const form = new FormData();
+    form.append('file', image, `${currentTask.id}.png`);
+    form.append('mode', 'structured');
+    form.append('domain', 'drawing');
+    form.append('view_bbox', currentTask.scope_bbox_px.join(','));
+    const response = await fetch('/api/analyze', {method: 'POST', body: form});
+    const data = await response.json();
+    if (!response.ok) {
+      $('status').textContent = `Ошибка распознавания: ${data.detail || response.status}`;
+      return;
+    }
+    $('status').textContent = `Проекция: модулей ${data.modules?.length || 0}, дверей ${data.doors || 0}, ящиков ${data.drawers || 0}, quote ${data.quote_id || '—'}`;
   } catch (error) { $('status').textContent = `Ошибка: ${error.message}`; }
 };
 api('/api/annotation/tasks').then(data => { tasks = data.tasks || []; renderTasks(); })

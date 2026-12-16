@@ -457,6 +457,11 @@ def calculate_full_cost(
     result.warnings = list(quantities.warnings) + list(lines_result.warnings)
     result.missing_prices = list(lines_result.missing)
     result.can_issue_kp = lines_result.can_issue_kp
+    if isinstance(sales_purchase, dict):
+        reason = "Ручная замена закупочных строк: только диагностический расчёт"
+        result.can_issue_kp = False
+        result.blocking_reasons.append(reason)
+        result.warnings.append(reason)
     if result.missing_prices:
         result.blocking_reasons.extend(result.missing_prices)
     result.price_book = dict(price_book or {})

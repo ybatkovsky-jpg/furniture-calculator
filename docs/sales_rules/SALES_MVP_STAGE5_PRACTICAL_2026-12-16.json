@@ -1020,7 +1020,7 @@
         "standard_cost_deviation_from_stage4_percent": 10.08,
         "detailization_used_only_for_verification": true
       },
-      "elapsed_s": 2.6968
+      "elapsed_s": 3.1463
     },
     "wardrobe": {
       "title": "Шкаф большой под одежду 2000×550 H2550",
@@ -1680,7 +1680,7 @@
         "standard_cost_deviation_from_stage4_percent": 3.39,
         "detailization_used_only_for_verification": true
       },
-      "elapsed_s": 0.0837
+      "elapsed_s": 0.0898
     },
     "cabinet": {
       "title": "Шкаф для бумаг 1000×450 H2550",
@@ -2267,7 +2267,7 @@
         "standard_cost_deviation_from_stage4_percent": 2.84,
         "detailization_used_only_for_verification": true
       },
-      "elapsed_s": 0.082
+      "elapsed_s": 0.1441
     }
   },
   "checks": {
@@ -2278,5 +2278,5 @@
     "no_missing_prices": true,
     "prices_from_current_price_list": true
   },
-  "script_elapsed_s": 2.864
+  "script_elapsed_s": 3.383
 }

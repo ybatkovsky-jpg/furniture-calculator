@@ -170,6 +170,36 @@ def _hardware_item(
             return item
     return deepcopy(fallback) if fallback else None
 
+
+def _normalized_name(value: Any) -> str:
+    return re.sub(r"\s+", " ", str(value or "").casefold()).strip()
+
+
+def _current_hardware_catalog() -> dict[str, Any]:
+    """Каталог фурнитуры с ценами, подтверждёнными текущим прайсом."""
+    from app.services.sales_rules import load_hardware_catalog
+
+    catalog = deepcopy(load_hardware_catalog())
+    active = {row.get("id"): row for row in _price_rows()}
+    for row in catalog.get("rows") or []:
+        if not isinstance(row, dict):
+            continue
+        db_row = active.get(row.get("id"))
+        same_name = (
+            db_row is not None
+            and _normalized_name(db_row.get("name"))
+            == _normalized_name(row.get("name"))
+        )
+        if same_name:
+            row["unit_price"] = float(db_row.get("unit_price") or 0)
+            row["article"] = db_row.get("sku") or row.get("article") or ""
+            row["unit"] = db_row.get("price_unit") or row.get("unit") or "шт"
+            row["source"] = "data/furniture.db:price_items (read-only current)"
+        else:
+            row["unit_price"] = 0.0
+            row["price_status"] = "not confirmed in current price list"
+    return catalog
+
 MODULE_TYPES = {
     "lower_base": "lower_base",
     "drawer_base": "drawer_base",
@@ -674,10 +704,13 @@ def estimate_manual_order(payload: dict[str, Any]) -> dict[str, Any]:
     modules, room_type, layout_warnings = _build_modules_with_meta(payload)
     material_key = str(payload.get("material") or "lamarty_evogloss")
     zone_type = ZONE_BY_ROOM[room_type]
+    hardware_catalog = _current_hardware_catalog()
     variants = {}
     for tier in ("standard", "premium", "vip"):
         filling = propose_kitchen_filling(deepcopy(modules), room_type=room_type)
-        selections = select_drawer_systems(filling["modules"], tier=tier)
+        selections = select_drawer_systems(
+            filling["modules"], tier=tier, catalog=hardware_catalog
+        )
         apply_drawer_selections(filling["modules"], selections)
         materials, hardware, price_book, options = _selection(material_key, tier)
         result = estimate_sales_kitchen(

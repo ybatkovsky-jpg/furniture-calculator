@@ -11,6 +11,7 @@ from app.services.sales_manual_order import (
     estimate_manual_order,
     parse_order_text,
 )
+from app.services import sales_manual_order as manual_order
 from app.web.server import app
 
 client = TestClient(app)
@@ -117,3 +118,29 @@ def test_sales_page_has_text_and_voice_ready_controls():
         "o_lower_count", "special_wishes", "buildFromOverall",
     ):
         assert marker in body
+
+
+def test_drawer_catalog_price_is_refreshed_from_current_price_list(monkeypatch):
+    original = manual_order._current_hardware_catalog()
+    row = next(
+        item for item in original["rows"]
+        if item.get("category") == "Ящики"
+        and item.get("is_complete_kit")
+    )
+    monkeypatch.setattr(
+        manual_order,
+        "_price_rows",
+        lambda: [{
+            "id": row["id"],
+            "name": row["name"],
+            "unit_price": 12345.0,
+            "price_unit": row.get("unit") or "шт",
+            "sku": row.get("article") or "",
+        }],
+    )
+    refreshed = manual_order._current_hardware_catalog()
+    target = next(
+        item for item in refreshed["rows"] if item["id"] == row["id"]
+    )
+    assert target["unit_price"] == 12345.0
+    assert "current" in target["source"]

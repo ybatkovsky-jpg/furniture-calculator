@@ -674,5 +674,5 @@ $env:PYTHONIOENCODING='utf-8'; .\.venv\Scripts\python.exe scripts\check_phases.p
   но `total_width_mm=0` (нет размерной линии) → ранний выход до
   `scale_facades`/`_facades_to_modules`; отчёт
   `docs/sales_rules/RECOGNITION_DIAGNOSTICS_2026-12-16.md`.
-- Проверка 2026-12-16 (финальный прогон): `pytest` **1520 passed, 1 skipped**,
+- Проверка 2026-12-16 (финальный прогон): `pytest` **1521 passed, 1 skipped**,
   покрытие **74,62 %** (`pytest-cov`), `ruff check app` — чисто.

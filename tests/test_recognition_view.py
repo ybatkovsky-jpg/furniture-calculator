@@ -47,6 +47,7 @@ def test_view_uses_reserve_model_for_missing_bottom_drawer(
                 "result": {
                     "modules": [{
                         "class": "wardrobe",
+                        "confidence": 0.6,
                         "bbox_pct": [0, 0, 100, 100],
                         "doors": [{"bbox_pct": [0, 0, 50, 70]}],
                         "drawers": [{"bbox_pct": [0, 98, 100, 2]}],
@@ -55,8 +56,9 @@ def test_view_uses_reserve_model_for_missing_bottom_drawer(
             }
         return {
             "result": {
-                "modules": [{
-                    "class": "wardrobe",
+                    "modules": [{
+                        "class": "wardrobe",
+                        "confidence": 0.9,
                     "bbox_pct": [0, 0, 100, 100],
                     "doors": [],
                     "drawers": [{"bbox_pct": [0, 70, 100, 30]}],

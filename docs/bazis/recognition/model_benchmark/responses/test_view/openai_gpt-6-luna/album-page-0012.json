@@ -3,7 +3,7 @@
  "domain": "drawing",
  "prompt_version": "b0f04965",
  "result": {
-  "sheet_type": "render",
+  "sheet_type": "technical_drawing",
   "zone_type": "другое",
   "total_width_mm": null,
   "width_source": "unknown",
@@ -12,11 +12,11 @@
    {
     "id": "M1",
     "class": "tall_cabinet",
-    "purpose": "Высокий шкаф с верхними дверями, ящиком и нижней дверью",
+    "purpose": "высокий шкаф",
     "bbox_pct": [
-     23.901,
+     23.826,
      13.826,
-     7.368,
+     7.519,
      33.495
     ],
     "width_mm": null,
@@ -25,10 +25,10 @@
     "doors": [
      {
       "bbox_pct": [
-       23.901,
-       15.165,
-       3.684,
-       10.048
+       24.066,
+       15.735,
+       3.541,
+       13.733
       ],
       "opening": "hinged",
       "glass": false,
@@ -36,21 +36,10 @@
      },
      {
       "bbox_pct": [
-       27.585,
-       15.165,
-       3.609,
-       10.048
-      ],
-      "opening": "hinged",
-      "glass": false,
-      "count": 1
-     },
-     {
-      "bbox_pct": [
-       23.901,
-       27.223,
-       7.368,
-       20.097
+       27.608,
+       15.735,
+       3.541,
+       13.733
       ],
       "opening": "hinged",
       "glass": false,
@@ -60,10 +49,10 @@
     "drawers": [
      {
       "bbox_pct": [
-       23.976,
-       25.214,
-       7.218,
-       2.01
+       24.066,
+       29.501,
+       7.083,
+       2.445
       ],
       "count": 1
      }
@@ -72,43 +61,45 @@
     "niches": [],
     "partitions": [],
     "materials": [
-     "Древесный декор",
-     "Синяя отделка фасада ящика"
+     "ДСП под дерево",
+     "Синий фасад/рамка"
     ],
     "equipment": [],
-    "confidence": 0.78,
+    "confidence": 0.9,
     "unconfirmed": [
-     "depth",
-     "exact_materials",
-     "internal_structure"
+     "width_mm",
+     "height_mm",
+     "depth_mm",
+     "shelves",
+     "materials"
     ]
    }
   ],
   "equipment": [],
   "decor": [],
   "materials": [
-   "Древесный декор",
-   "Синяя отделка фасада ящика"
+   "ДСП текстура дерева",
+   "Синий матовый материал"
   ],
-  "notes": "Размеры и глубина не указаны. Внутреннее наполнение корпуса не видно.",
-  "confidence": 0.78
+  "notes": "Размеры на чертеже не указаны, глубина и высота неизвестны.",
+  "confidence": 0.9
  },
  "usage": {
-  "total_tokens": 2817,
-  "prompt_tokens": 1655,
+  "total_tokens": 2879,
+  "prompt_tokens": 2239,
   "prompt_tokens_details": {
    "cache_write_tokens": 0,
-   "cached_tokens": 1655
+   "cached_tokens": 2239
   },
-  "completion_tokens": 1162,
+  "completion_tokens": 640,
   "completion_tokens_details": {
-   "reasoning_tokens": 711,
-   "text_tokens": 451
+   "reasoning_tokens": 258,
+   "text_tokens": 382
   },
-  "cost": 0.0647555314445
+  "cost": 0.0371042530521
  },
  "finish_reason": "stop",
- "raw_text": "{\n  \"sheet_type\": \"render\",\n  \"zone_type\": \"другое\",\n  \"total_width_mm\": null,\n  \"width_source\": \"unknown\",\n  \"dimension_chains\": [],\n  \"modules\": [\n    {\n      \"id\": \"M1\",\n      \"class\": \"tall_cabinet\",\n      \"purpose\": \"Высокий шкаф с верхними дверями, ящиком и нижней дверью\",\n      \"bbox_pct\": [1, 0, 98, 100],\n      \"width_mm\": null,\n      \"height_mm\": null,\n      \"depth_mm\": null,\n      \"doors\": [\n        {\n          \"bbox_pct\": [1, 4, 49, 30],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        },\n        {\n          \"bbox_pct\": [50, 4, 48, 30],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        },\n        {\n          \"bbox_pct\": [1, 40, 98, 60],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        }\n      ],\n      \"drawers\": [\n        {\n          \"bbox_pct\": [2, 34, 96, 6],\n          \"count\": 1\n        }\n      ],\n      \"shelves\": [],\n      \"niches\": [],\n      \"partitions\": [],\n      \"materials\": [\"Древесный декор\", \"Синяя отделка фасада ящика\"],\n      \"equipment\": [],\n      \"confidence\": 0.78,\n      \"unconfirmed\": [\"depth\", \"exact_materials\", \"internal_structure\"]\n    }\n  ],\n  \"equipment\": [],\n  \"decor\": [],\n  \"materials\": [\"Древесный декор\", \"Синяя отделка фасада ящика\"],\n  \"notes\": \"Размеры и глубина не указаны. Внутреннее наполнение корпуса не видно.\",\n  \"confidence\": 0.78\n}",
+ "raw_text": "{\"sheet_type\":\"photo\",\"zone_type\":\"другое\",\"total_width_mm\":null,\"width_source\":\"unknown\",\"dimension_chains\":[],\"modules\":[{\"id\":\"M1\",\"class\":\"tall_cabinet\",\"purpose\":\"Высокий шкаф с верхними распашными дверями, фасадом ящика и нижней дверью\",\"bbox_pct\":[1,0,98,100],\"width_mm\":null,\"height_mm\":null,\"depth_mm\":null,\"doors\":[{\"bbox_pct\":[1,5,49,40],\"opening\":\"hinged\",\"glass\":false,\"count\":1},{\"bbox_pct\":[50,5,49,40],\"opening\":\"hinged\",\"glass\":false,\"count\":1},{\"bbox_pct\":[2,54,96,46],\"opening\":\"hinged\",\"glass\":false,\"count\":1}],\"drawers\":[{\"bbox_pct\":[2,45,96,8],\"count\":1}],\"shelves\":[],\"niches\":[],\"partitions\":[],\"materials\":[\"древесный декор корпуса и фасадов, оттенок серо-бежевый\",\"сине-серый фасад ящика\"],\"equipment\":[],\"confidence\":0.77,\"unconfirmed\":[\"width\",\"height\",\"depth\",\"opening_direction\",\"materials\"]}],\"equipment\":[],\"decor\":[],\"materials\":[\"древесный декор, точный материал и артикул не указаны\",\"сине-серый декор фасада ящика\"],\"notes\":\"Фронтальная фотография без размеров и бокового вида. Пунктирные диагонали на верхних фасадах выглядят как вспомогательная разметка, а не конструктивные элементы. Верхняя горизонтальная полоса может относиться к соседнему элементу или окружению; состав шкафа по изображению не подтверждён.\",\"confidence\":0.72}",
  "view_scope_bbox_px": [
   1182,
   485,
@@ -116,5 +107,5 @@
   1175
  ],
  "view_crop": "temp\\album-page-0012_front_crop.png",
- "view_reserve_used": false
+ "view_reserve_used": true
 }

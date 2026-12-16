@@ -71,6 +71,15 @@ def _drop_noise_drawers(result: dict[str, Any]) -> None:
             module["drawers"] = cleaned
 
 
+def _average_confidence(result: dict[str, Any]) -> float:
+    values = [
+        float(module.get("confidence") or 0.0)
+        for module in result.get("modules") or []
+        if isinstance(module, dict)
+    ]
+    return sum(values) / len(values) if values else 0.0
+
+
 def crop_view(
     image_path: str | Path,
     scope_bbox_px: list[float],
@@ -110,13 +119,8 @@ def analyze_view(
     )
     _drop_noise_drawers(result)
     reserve_used = False
-    modules = result.get("modules") or []
-    primary_drawers = sum(
-        len(module.get("drawers") or [])
-        for module in modules
-        if isinstance(module, dict)
-    )
-    if reserve_model and primary_drawers == 0 and len(modules) == 1:
+    primary_confidence = _average_confidence(result)
+    if reserve_model and primary_confidence < 0.85:
         reserve_response = analyze_structured(
             crop, domain=domain, model=reserve_model
         )
@@ -125,26 +129,11 @@ def analyze_view(
             scope_bbox_px,
             page_size,
         )
-        reserve_modules = reserve_result.get("modules") or []
-        if len(reserve_modules) == 1:
-            module = modules[0]
-            module_bbox = module.get("bbox_pct") or [0, 0, 0, 0]
-            drawers = [
-                drawer for drawer in (
-                    reserve_modules[0].get("drawers") or []
-                )
-                if isinstance(drawer, dict)
-                and float((drawer.get("bbox_pct") or [0, 0, 0, 0])[3])
-                <= float(module_bbox[3]) * 0.35
-                and float((drawer.get("bbox_pct") or [0, 0, 0, 0])[2])
-                >= float(module_bbox[2]) * 0.50
-                and float((drawer.get("bbox_pct") or [0, 0, 0, 0])[1])
-                + float((drawer.get("bbox_pct") or [0, 0, 0, 0])[3])
-                >= float(module_bbox[1]) + float(module_bbox[3]) * 0.55
-            ]
-            if drawers:
-                module["drawers"] = drawers
-                reserve_used = True
+        _drop_noise_drawers(reserve_result)
+        reserve_confidence = _average_confidence(reserve_result)
+        if reserve_confidence > primary_confidence:
+            result = reserve_result
+            reserve_used = True
     return {
         **response,
         "result": result,

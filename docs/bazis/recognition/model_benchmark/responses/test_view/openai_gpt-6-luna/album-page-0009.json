@@ -12,19 +12,19 @@
     "axis": "width",
     "value_mm": 625,
     "source": "dimension_line",
-    "confidence": 0.98
+    "confidence": 1.0
    }
   ],
   "modules": [
    {
     "id": "M1",
     "class": "wardrobe",
-    "purpose": "Шкаф с двумя верхними фасадами и нижней секцией",
+    "purpose": "Шкаф с распашными фасадами и ящиком",
     "bbox_pct": [
      24.652,
-     43.425,
+     43.187,
      4.132,
-     22.851
+     23.803
     ],
     "width_mm": 625,
     "height_mm": null,
@@ -33,9 +33,9 @@
      {
       "bbox_pct": [
        24.652,
-       43.425,
+       43.187,
        2.066,
-       16.9
+       16.662
       ],
       "opening": "hinged",
       "glass": false,
@@ -44,20 +44,9 @@
      {
       "bbox_pct": [
        26.718,
-       43.425,
+       43.187,
        2.066,
-       16.9
-      ],
-      "opening": "hinged",
-      "glass": false,
-      "count": 1
-     },
-     {
-      "bbox_pct": [
-       24.694,
-       60.325,
-       4.05,
-       4.761
+       16.662
       ],
       "opening": "hinged",
       "glass": false,
@@ -68,9 +57,9 @@
      {
       "bbox_pct": [
        24.652,
-       61.039,
+       59.849,
        4.132,
-       4.761
+       7.141
       ],
       "count": 1
      }
@@ -80,40 +69,37 @@
     "partitions": [],
     "materials": [],
     "equipment": [],
-    "confidence": 0.68,
+    "confidence": 0.9,
     "unconfirmed": [
-     "height",
-     "depth",
-     "materials",
-     "назначение нижнего фасада"
+     "height_mm",
+     "depth_mm",
+     "shelves",
+     "materials"
     ]
    }
   ],
   "equipment": [],
   "decor": [],
   "materials": [],
-  "notes": "На фронтальном виде указана ширина 625 мм. Нижняя горизонтальная полоса принята за цоколь; назначение крупного нижнего фасада требует подтверждения.",
-  "confidence": 0.68
+  "notes": "Высота и глубина не указаны на чертеже.",
+  "confidence": 0.9
  },
  "usage": {
-  "total_tokens": 2425,
-  "prompt_tokens": 1349,
+  "total_tokens": 3006,
+  "prompt_tokens": 2239,
   "prompt_tokens_details": {
    "cache_write_tokens": 0,
-   "cache_write_tokens_details": {
-    "ttl_12h_tokens": 0,
-    "ttl_30m_tokens": 1346
-   },
-   "cached_tokens": 1349
+   "cached_tokens": 2239
   },
-  "completion_tokens": 1076,
+  "completion_tokens": 767,
   "completion_tokens_details": {
-   "reasoning_tokens": 630
+   "reasoning_tokens": 348,
+   "text_tokens": 419
   },
-  "cost": 0.0597640834011
+  "cost": 0.04398564581710001
  },
  "finish_reason": "stop",
- "raw_text": "{\n  \"sheet_type\": \"technical_drawing\",\n  \"zone_type\": \"другое\",\n  \"total_width_mm\": 625,\n  \"width_source\": \"dimension_line\",\n  \"dimension_chains\": [\n    {\n      \"axis\": \"width\",\n      \"value_mm\": 625,\n      \"source\": \"dimension_line\",\n      \"confidence\": 0.98\n    }\n  ],\n  \"modules\": [\n    {\n      \"id\": \"M1\",\n      \"class\": \"wardrobe\",\n      \"purpose\": \"Шкаф с двумя верхними фасадами и нижней секцией\",\n      \"bbox_pct\": [0, 1, 100, 96],\n      \"width_mm\": 625,\n      \"height_mm\": null,\n      \"depth_mm\": null,\n      \"doors\": [\n        {\n          \"bbox_pct\": [0, 1, 50, 71],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        },\n        {\n          \"bbox_pct\": [50, 1, 50, 71],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        },\n        {\n          \"bbox_pct\": [1, 72, 98, 20],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        }\n      ],\n      \"drawers\": [],\n      \"shelves\": [],\n      \"niches\": [],\n      \"partitions\": [],\n      \"materials\": [],\n      \"equipment\": [],\n      \"confidence\": 0.68,\n      \"unconfirmed\": [\"height\", \"depth\", \"materials\", \"назначение нижнего фасада\"]\n    }\n  ],\n  \"equipment\": [],\n  \"decor\": [],\n  \"materials\": [],\n  \"notes\": \"На фронтальном виде указана ширина 625 мм. Нижняя горизонтальная полоса принята за цоколь; назначение крупного нижнего фасада требует подтверждения.\",\n  \"confidence\": 0.68\n}",
+ "raw_text": "{\n  \"sheet_type\": \"technical_drawing\",\n  \"zone_type\": \"другое\",\n  \"total_width_mm\": 625,\n  \"width_source\": \"dimension_line\",\n  \"dimension_chains\": [\n    {\n      \"axis\": \"width\",\n      \"value_mm\": 625,\n      \"source\": \"dimension_line\",\n      \"confidence\": 0.98\n    }\n  ],\n  \"modules\": [\n    {\n      \"id\": \"M1\",\n      \"class\": \"cabinet_body\",\n      \"purpose\": \"шкаф с парными распашными фасадами и нижней секцией\",\n      \"bbox_pct\": [0, 0.8, 100, 98.4],\n      \"width_mm\": 625,\n      \"height_mm\": null,\n      \"depth_mm\": null,\n      \"doors\": [\n        {\n          \"bbox_pct\": [1, 1, 49, 72.5],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        },\n        {\n          \"bbox_pct\": [50, 1, 49, 72.5],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        }\n      ],\n      \"drawers\": [],\n      \"shelves\": [],\n      \"niches\": [],\n      \"partitions\": [],\n      \"materials\": [],\n      \"equipment\": [],\n      \"confidence\": 0.72,\n      \"unconfirmed\": [\"height\", \"depth\", \"lower_section_function\", \"materials\"]\n    }\n  ],\n  \"equipment\": [],\n  \"decor\": [],\n  \"materials\": [],\n  \"notes\": \"На главном фронтальном виде указана ширина 625 мм. Пунктирные диагонали, вероятно, показывают направление открывания фасадов. Нижняя секция разделена горизонтальными линиями; назначение её фасадов неясно.\",\n  \"confidence\": 0.72}",
  "view_scope_bbox_px": [
   1223,
   1515,

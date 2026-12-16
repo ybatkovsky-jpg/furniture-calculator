@@ -262,7 +262,7 @@ def build_module_parts(
     shelves = max(0, _int(module.get("shelves")))
     drawers = _count(module.get("drawers"))
     facades = _count(module.get("facades"))
-    if shelves == 0 and module_type in ("lower_base", "upper_base") and not (
+    if shelves == 0 and not module.get("sales_explicit_shelves") and module_type in ("lower_base", "upper_base") and not (
         drawers > 0 and facades == 0
     ):
         shelves = 1

@@ -84,6 +84,9 @@ class RecognizedModule:
     needs_confirmation: bool = False
     uncertain_fields: list[str] = field(default_factory=list)
     notes: str | None = None  # предупреждения по модулю (например, коррекция ширины)
+    # Opt-in sales estimate: preserve separate front sizes and explicit zero shelves.
+    sales_fronts: list[dict[str, Any]] | None = None
+    sales_explicit_shelves: bool = False
 
 
 @dataclass

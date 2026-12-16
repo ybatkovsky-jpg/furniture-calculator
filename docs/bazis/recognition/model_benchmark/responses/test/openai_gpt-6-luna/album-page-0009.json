@@ -1,0 +1,294 @@
+{
+ "model": "openai/gpt-6-luna",
+ "domain": "drawing",
+ "prompt_version": "b0f04965",
+ "result": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Детская",
+  "total_width_mm": 2000,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 2000,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "height",
+    "value_mm": 2493,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "depth",
+    "value_mm": 600,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "depth",
+    "value_mm": 1200,
+    "source": "dimension_line",
+    "confidence": 0.98
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "shelf_unit",
+    "purpose": "Открытая секция хранения над рабочим столом",
+    "bbox_pct": [
+     79.3,
+     12.5,
+     8.1,
+     20.7
+    ],
+    "width_mm": 600,
+    "height_mm": 2493,
+    "depth_mm": 600,
+    "doors": [],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       79.6,
+       17.0,
+       7.6,
+       0.5
+      ],
+      "glass": false
+     },
+     {
+      "bbox_pct": [
+       79.6,
+       21.5,
+       7.6,
+       0.5
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [
+     {
+      "bbox_pct": [
+       79.4,
+       13.0,
+       7.8,
+       3.8
+      ]
+     },
+     {
+      "bbox_pct": [
+       79.4,
+       17.5,
+       7.8,
+       3.8
+      ]
+     },
+     {
+      "bbox_pct": [
+       79.4,
+       22.0,
+       7.8,
+       3.5
+      ]
+     }
+    ],
+    "partitions": [],
+    "materials": [
+     "ЛДСП AU/U540 ST9 Деним голубой"
+    ],
+    "equipment": [],
+    "confidence": 0.78,
+    "unconfirmed": [
+     "точное внутреннее деление"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "wardrobe",
+    "purpose": "Закрытая секция шкафа",
+    "bbox_pct": [
+     87.3,
+     12.5,
+     13.7,
+     32.2
+    ],
+    "width_mm": 1400,
+    "height_mm": 2493,
+    "depth_mm": 600,
+    "doors": [
+     {
+      "bbox_pct": [
+       87.5,
+       15.0,
+       4.4,
+       28.7
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       91.9,
+       15.0,
+       4.4,
+       28.7
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       96.3,
+       15.0,
+       4.3,
+       28.7
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "Vanilla Matt, плита EMDWAY",
+     "Фасады, мебельная закладная"
+    ],
+    "equipment": [],
+    "confidence": 0.73,
+    "unconfirmed": [
+     "внутреннее наполнение"
+    ]
+   },
+   {
+    "id": "M3",
+    "class": "other",
+    "purpose": "Рабочая столешница с опорной боковиной",
+    "bbox_pct": [
+     71.0,
+     22.0,
+     17.8,
+     12.0
+    ],
+    "width_mm": 1400,
+    "height_mm": null,
+    "depth_mm": 1200,
+    "doors": [],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "ЛДСП AU/U540 ST9 Деним голубой"
+    ],
+    "equipment": [],
+    "confidence": 0.77,
+    "unconfirmed": [
+     "высота"
+    ]
+   },
+   {
+    "id": "M4",
+    "class": "wardrobe",
+    "purpose": "Отдельный узкий шкаф с нижней нишей",
+    "bbox_pct": [
+     77.4,
+     46.2,
+     7.7,
+     34.5
+    ],
+    "width_mm": 625,
+    "height_mm": 2493,
+    "depth_mm": 450,
+    "doors": [
+     {
+      "bbox_pct": [
+       77.7,
+       49.0,
+       3.7,
+       20.8
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       81.4,
+       49.0,
+       3.5,
+       20.8
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       77.7,
+       74.2,
+       6.8,
+       0.6
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [
+     {
+      "bbox_pct": [
+       77.7,
+       70.0,
+       6.8,
+       4.0
+      ]
+     }
+    ],
+    "partitions": [],
+    "materials": [
+     "ЛДСП AU/U540 ST9 Деним голубой",
+     "Vanilla Matt, плита EMDWAY"
+    ],
+    "equipment": [],
+    "confidence": 0.7,
+    "unconfirmed": [
+     "внутреннее наполнение"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "ЛДСП AU/U540 ST9 Деним голубой",
+   "Vanilla Matt, плита EMDWAY",
+   "Условное обозначение ХДФ"
+  ],
+  "notes": "На листе показаны основной комплект с рабочей зоной и отдельный узкий шкаф. Габариты отдельных корпусов прочитаны по размерным линиям; точная конфигурация внутреннего наполнения требует проверки по видам и спецификации.",
+  "confidence": 0.75
+ },
+ "usage": {
+  "total_tokens": 4030,
+  "prompt_tokens": 2239,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1791,
+  "completion_tokens_details": {
+   "reasoning_tokens": 331,
+   "text_tokens": 1460
+  },
+  "cost": 0.121307575766
+ },
+ "finish_reason": "stop",
+ "raw_text": "{\n  \"sheet_type\": \"technical_drawing\",\n  \"zone_type\": \"Детская\",\n  \"total_width_mm\": 2000,\n  \"width_source\": \"dimension_line\",\n  \"dimension_chains\": [\n    {\n      \"axis\": \"width\",\n      \"value_mm\": 2000,\n      \"source\": \"dimension_line\",\n      \"confidence\": 0.99\n    },\n    {\n      \"axis\": \"height\",\n      \"value_mm\": 2493,\n      \"source\": \"dimension_line\",\n      \"confidence\": 0.99\n    },\n    {\n      \"axis\": \"depth\",\n      \"value_mm\": 600,\n      \"source\": \"dimension_line\",\n      \"confidence\": 0.98\n    },\n    {\n      \"axis\": \"depth\",\n      \"value_mm\": 1200,\n      \"source\": \"dimension_line\",\n      \"confidence\": 0.98\n    }\n  ],\n  \"modules\": [\n    {\n      \"id\": \"M1\",\n      \"class\": \"shelf_unit\",\n      \"purpose\": \"Открытая секция хранения над рабочим столом\",\n      \"bbox_pct\": [79.3, 12.5, 8.1, 20.7],\n      \"width_mm\": 600,\n      \"height_mm\": 2493,\n      \"depth_mm\": 600,\n      \"doors\": [],\n      \"drawers\": [],\n      \"shelves\": [\n        {\n          \"bbox_pct\": [79.6, 17.0, 7.6, 0.5],\n          \"glass\": false\n        },\n        {\n          \"bbox_pct\": [79.6, 21.5, 7.6, 0.5],\n          \"glass\": false\n        }\n      ],\n      \"niches\": [\n        {\n          \"bbox_pct\": [79.4, 13.0, 7.8, 3.8]\n        },\n        {\n          \"bbox_pct\": [79.4, 17.5, 7.8, 3.8]\n        },\n        {\n          \"bbox_pct\": [79.4, 22.0, 7.8, 3.5]\n        }\n      ],\n      \"partitions\": [],\n      \"materials\": [\"ЛДСП AU/U540 ST9 Деним голубой\"],\n      \"equipment\": [],\n      \"confidence\": 0.78,\n      \"unconfirmed\": [\"точное внутреннее деление\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"class\": \"wardrobe\",\n      \"purpose\": \"Закрытая секция шкафа\",\n      \"bbox_pct\": [87.3, 12.5, 13.7, 32.2],\n      \"width_mm\": 1400,\n      \"height_mm\": 2493,\n      \"depth_mm\": 600,\n      \"doors\": [\n        {\n          \"bbox_pct\": [87.5, 15.0, 4.4, 28.7],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        },\n        {\n          \"bbox_pct\": [91.9, 15.0, 4.4, 28.7],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        },\n        {\n          \"bbox_pct\": [96.3, 15.0, 4.3, 28.7],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        }\n      ],\n      \"drawers\": [],\n      \"shelves\": [],\n      \"niches\": [],\n      \"partitions\": [],\n      \"materials\": [\"Vanilla Matt, плита EMDWAY\", \"Фасады, мебельная закладная\"],\n      \"equipment\": [],\n      \"confidence\": 0.73,\n      \"unconfirmed\": [\"внутреннее наполнение\"]\n    },\n    {\n      \"id\": \"M3\",\n      \"class\": \"other\",\n      \"purpose\": \"Рабочая столешница с опорной боковиной\",\n      \"bbox_pct\": [71.0, 22.0, 17.8, 12.0],\n      \"width_mm\": 1400,\n      \"height_mm\": null,\n      \"depth_mm\": 1200,\n      \"doors\": [],\n      \"drawers\": [],\n      \"shelves\": [],\n      \"niches\": [],\n      \"partitions\": [],\n      \"materials\": [\"ЛДСП AU/U540 ST9 Деним голубой\"],\n      \"equipment\": [],\n      \"confidence\": 0.77,\n      \"unconfirmed\": [\"высота\"]\n    },\n    {\n      \"id\": \"M4\",\n      \"class\": \"wardrobe\",\n      \"purpose\": \"Отдельный узкий шкаф с нижней нишей\",\n      \"bbox_pct\": [77.4, 46.2, 7.7, 34.5],\n      \"width_mm\": 625,\n      \"height_mm\": 2493,\n      \"depth_mm\": 450,\n      \"doors\": [\n        {\n          \"bbox_pct\": [77.7, 49.0, 3.7, 20.8],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        },\n        {\n          \"bbox_pct\": [81.4, 49.0, 3.5, 20.8],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        }\n      ],\n      \"drawers\": [],\n      \"shelves\": [\n        {\n          \"bbox_pct\": [77.7, 74.2, 6.8, 0.6],\n          \"glass\": false\n        }\n      ],\n      \"niches\": [\n        {\n          \"bbox_pct\": [77.7, 70.0, 6.8, 4.0]\n        }\n      ],\n      \"partitions\": [],\n      \"materials\": [\"ЛДСП AU/U540 ST9 Деним голубой\", \"Vanilla Matt, плита EMDWAY\"],\n      \"equipment\": [],\n      \"confidence\": 0.7,\n      \"unconfirmed\": [\"внутреннее наполнение\"]\n    }\n  ],\n  \"equipment\": [],\n  \"decor\": [],\n  \"materials\": [\"ЛДСП AU/U540 ST9 Деним голубой\", \"Vanilla Matt, плита EMDWAY\", \"Условное обозначение ХДФ\"],\n  \"notes\": \"На листе показаны основной комплект с рабочей зоной и отдельный узкий шкаф. Габариты отдельных корпусов прочитаны по размерным линиям; точная конфигурация внутреннего наполнения требует проверки по видам и спецификации.\",\n  \"confidence\": 0.75}"
+}

@@ -1,0 +1,63 @@
+{
+ "task_id": "album-page-0009",
+ "image": "input_images/Альбом чертежей Рокоссовского-59-79_page-0009.jpg",
+ "split": "test",
+ "scope": "front_elevation",
+ "classes": [
+  "module",
+  "door",
+  "drawer"
+ ],
+ "labels": [
+  {
+   "class": "module",
+   "bbox": [
+    1223.0,
+    1515.0,
+    205.0,
+    835.0
+   ],
+   "disputed": false,
+   "comment": "",
+   "source": "web_annotation"
+  },
+  {
+   "class": "door",
+   "bbox": [
+    1228.0,
+    1520.0,
+    98.0,
+    590.0
+   ],
+   "disputed": false,
+   "comment": "",
+   "source": "web_annotation"
+  },
+  {
+   "class": "door",
+   "bbox": [
+    1326.0,
+    1520.0,
+    99.0,
+    590.0
+   ],
+   "disputed": false,
+   "comment": "",
+   "source": "web_annotation"
+  },
+  {
+   "class": "drawer",
+   "bbox": [
+    1228.0,
+    2115.0,
+    195.0,
+    165.0
+   ],
+   "disputed": false,
+   "comment": "",
+   "source": "web_annotation"
+  }
+ ],
+ "annotator": "local",
+ "updated_at": "2026-12-16T00:22:31.024076+00:00"
+}

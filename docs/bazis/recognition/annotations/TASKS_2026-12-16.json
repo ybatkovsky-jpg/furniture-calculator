@@ -167,7 +167,12 @@
     "door",
     "drawer"
    ],
-   "scope_bbox_px": null
+   "scope_bbox_px": [
+    1223,
+    1515,
+    205,
+    835
+   ]
   },
   {
    "id": "album-page-0012",

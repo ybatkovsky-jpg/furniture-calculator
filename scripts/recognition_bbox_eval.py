@@ -63,12 +63,13 @@ def main() -> int:
         if not response_path.is_file():
             continue
         record = json.loads(response_path.read_text(encoding="utf-8"))
-        if not record.get("ok") or not record.get("prediction"):
+        prediction = record.get("prediction") or record.get("result")
+        if not record.get("ok", bool(prediction)) or not prediction:
             continue
         with Image.open(ROOT / str(task["image"]).replace("\\", "/")) as image:
             width, height = image.size
         prediction = refine_prediction(
-            record["prediction"], ROOT / str(task["image"]).replace("\\", "/")
+            prediction, ROOT / str(task["image"]).replace("\\", "/")
         )
         predicted = _predicted_objects(prediction, width, height)
         scope = task.get("scope_bbox_px")
@@ -125,10 +126,10 @@ def main() -> int:
     ]
     report = {
         "note": (
-            "Объектный F1 по bbox-разметке Web. В выборку входит "
-            "независимый test-лист 0012; 0009 ещё не размечен. "
-            "Это не подмена счётного F1; классы ограничены "
-            "module/door/drawer."
+            "Объектный F1 по bbox-разметке Web, включая независимые "
+            "test-листы 0009 (нижняя фронтальная проекция) и 0012 "
+            "(верхняя фронтальная проекция). Это не подмена счётного "
+            "F1; классы ограничены module/door/drawer."
         ),
         "pages": pages,
         "classes": class_report,

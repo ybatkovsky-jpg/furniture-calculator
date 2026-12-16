@@ -15,7 +15,7 @@ RULE_VERSION = "kitchen-filling-v0.1"
 FRONT_KINDS = {"hinged", "lift", "drawer", "open", "appliance", "unknown"}
 MODULE_KINDS = {
     "lower_base", "drawer_base", "upper_base", "penal", "lower_sink",
-    "lower_oven", "tall_fridge", "open", "corner", "unknown",
+    "lower_oven", "tall_fridge", "upper_glass", "open", "corner", "unknown",
 }
 TECHNICAL = {"lower_oven", "tall_fridge"}
 DRAWER_PURPOSES = {
@@ -25,6 +25,7 @@ DRAWER_PURPOSES = {
 }
 CABINET_PURPOSES = {
     "upper_base": ("dishes", "cups", "dry_goods"),
+    "upper_glass": ("dishes", "cups", "dry_goods"),
     "lower_base": ("pots", "large_utensils", "dry_goods"),
     "drawer_base": ("general_storage",),
     "penal": ("dry_goods", "large_utensils", "seasonal_storage"),
@@ -50,12 +51,34 @@ def _identifier(value: Any, label: str) -> str:
 
 
 def _hinges(front: dict, policy: dict | None) -> dict:
-    """Two hinges only within an explicitly supplied manufacturer envelope."""
+    """Количество петель по правилу компании или явному конверту нагрузки."""
     requirement = {
         "kind": "hinge", "soft_close_required": True, "quantity": None,
         "unit": "piece", "status": "needs_selection",
     }
     if policy:
+        bands = policy.get("height_bands")
+        height = _positive(front.get("height_mm"))
+        if bands and height is not None:
+            for band in bands:
+                if not isinstance(band, dict):
+                    continue
+                max_height = _positive(band.get("max_height_mm"))
+                if max_height is None or height <= max_height:
+                    requirement.update(
+                        quantity=int(band.get("quantity") or 0) or None,
+                        system_id=policy.get("system_id"),
+                        source=policy.get("source"),
+                        status="proposed",
+                        soft_close_required=bool(
+                            policy.get("soft_close", True)
+                        ),
+                        manufacturer_confirmation_required=bool(
+                            policy.get("requires_manufacturer_confirmation")
+                        ),
+                    )
+                    break
+            return requirement
         limits = [_positive(policy.get(key)) for key in
                   ("max_height_mm", "max_width_mm", "max_mass_kg")]
         actual = [_positive(front.get(key)) for key in
@@ -101,6 +124,7 @@ def propose_kitchen_filling(
     *,
     hinge_policy: dict | None = None,
     shelf_defaults: dict[str, int] | None = None,
+    company_rules: dict | None = None,
 ) -> dict:
     """Create a deterministic proposal; one call represents ONE kitchen.
 
@@ -114,6 +138,17 @@ def propose_kitchen_filling(
     """
     if not isinstance(modules, list) or not modules:
         raise ValueError("modules must be a non-empty list")
+    if company_rules is None:
+        try:
+            from app.services.sales_rules import company_filling_defaults
+
+            company_rules = company_filling_defaults()
+        except (ImportError, OSError, ValueError):
+            company_rules = {}
+    if hinge_policy is None:
+        hinge_policy = company_rules.get("hinge_policy")
+    if shelf_defaults is None:
+        shelf_defaults = company_rules.get("shelf_defaults") or {}
     shelf_defaults = shelf_defaults or {}
     for kind, count in shelf_defaults.items():
         if kind not in MODULE_KINDS or type(count) is not int or count < 0:
@@ -235,6 +270,10 @@ def propose_kitchen_filling(
 
     return {
         "rule_version": RULE_VERSION,
+        "company_rules_version": (
+            company_rules.get("rules_version")
+            if isinstance(company_rules, dict) else None
+        ),
         "scope": "one_kitchen",
         "status": "proposal_only",
         "modules": rows,

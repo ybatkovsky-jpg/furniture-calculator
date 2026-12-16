@@ -1,0 +1,764 @@
+{
+ "schema_version": "sales-technology-rules-1.0",
+ "generated_at": "2026-12-16T05:55:43.443175+00:00",
+ "branch": "feature/sales-estimation-mvp",
+ "scope": "pre-sale kitchen estimate; no B3D required",
+ "sources": [
+  "data/furniture.db:price_items (read-only)",
+  "docs/pro100_reports/*/details.txt,elements.txt",
+  "docs/bazis/working_library/raw/final_all_modules.json",
+  "app/services/bazis_variant_construction.py::hinge_count_for_door",
+  "app/services/furniture_defaults.py::FurnitureRules",
+  "owner premium standard: soft-close hinged fronts, gaslift exception"
+ ],
+ "hinge_policy": {
+  "source": "app/services/bazis_variant_construction.py:34-40; existing production variant rule",
+  "soft_close": true,
+  "system_id": "124",
+  "system_name": "Петля Hettich накладная с доводчиком",
+  "system_price": 357.0,
+  "system_source": "data/furniture.db:price_items id=124",
+  "height_bands": [
+   {
+    "max_height_mm": 900,
+    "quantity": 2
+   },
+   {
+    "max_height_mm": 1200,
+    "quantity": 3
+   },
+   {
+    "max_height_mm": null,
+    "quantity": 4
+   }
+  ],
+  "manufacturer_limits": null,
+  "requires_manufacturer_confirmation": true,
+  "legacy_alternative": "scripts/technological_reference.py uses 900/1600; not selected because newer variant rule uses 900/1200",
+  "archive_examples": [
+   "Кухня AGT 384: 5 фасадов 1267 мм и 20 петель в PRO100",
+   "Кухня: 7 фасадов 439-615 мм и 14 петель"
+  ]
+ },
+ "shelf_defaults": {
+  "lower_base": 1,
+  "upper_base": 1,
+  "drawer_base": 0,
+  "upper_glass": 3,
+  "penal": 5,
+  "source": "docs/bazis/working_library/raw/final_all_modules.json: L1/L2=1, L3=0, U1/U2=3 стекло, U3=1, T1=5",
+  "note": "Явно заданное значение (включая 0) важнее default."
+ },
+ "drawer_policy": {
+  "one_complete_system_per_confirmed_drawer_front": true,
+  "complete_categories": [
+   "Ящики"
+  ],
+  "guide_categories": [
+   "Направляющие"
+  ],
+  "do_not_add_guides_when_complete_system_selected": true,
+  "soft_close_required": true,
+  "source": "owner premium standard + data/furniture.db",
+  "price_catalog": "docs/sales_rules/PRICE_HARDWARE_SYSTEMS_2026-12-16.json"
+ },
+ "lift_policy": {
+  "soft_close_required": true,
+  "gaslift_exception": true,
+  "gaslift_article": "274",
+  "gaslift_name": "газлифты",
+  "gaslift_price": 250.0,
+  "complete_kit_categories": [
+   "Подъёмники",
+   "Петли"
+  ],
+  "source": "owner premium standard + data/furniture.db",
+  "note": "Не считать количество подъёмников без выбранной системы."
+ },
+ "module_services": {
+  "lower_sink": "sink_services",
+  "lower_oven": "appliance_space",
+  "tall_fridge": "appliance_space",
+  "source": "app/services/sales_filling.py"
+ },
+ "filling_policy": {
+  "one_kitchen_scope": true,
+  "one_primary_cutlery_organizer": true,
+  "deep_drawers_in_cooking_zone": "cooking_storage",
+  "hidden_content_is_proposal_only": true,
+  "source": "app/services/sales_filling.py + owner standard"
+ },
+ "archive_evidence": [
+  {
+   "project": "Кухня Полина",
+   "source_details": "docs/pro100_reports/Кухня Полина/details.txt",
+   "source_elements": "docs/pro100_reports/Кухня Полина/elements.txt",
+   "source_hinges": 29.0,
+   "hinge_elements": [
+    {
+     "name": "петля накладная",
+     "quantity": 14.0
+    },
+    {
+     "name": "Петля накладная d=35",
+     "quantity": 15.0
+    }
+   ],
+   "named_facade_rows": [
+    {
+     "name": "Верх",
+     "width_mm": 868.0,
+     "height_mm": 310.0,
+     "quantity": 2
+    },
+    {
+     "name": "Верх",
+     "width_mm": 283.0,
+     "height_mm": 308.0,
+     "quantity": 3
+    },
+    {
+     "name": "Верх",
+     "width_mm": 267.0,
+     "height_mm": 310.0,
+     "quantity": 1
+    },
+    {
+     "name": "Верх",
+     "width_mm": 267.0,
+     "height_mm": 303.0,
+     "quantity": 1
+    },
+    {
+     "name": "Дно",
+     "width_mm": 633.0,
+     "height_mm": 300.0,
+     "quantity": 1
+    },
+    {
+     "name": "Дно",
+     "width_mm": 268.0,
+     "height_mm": 550.0,
+     "quantity": 1
+    },
+    {
+     "name": "Дно",
+     "width_mm": 509.0,
+     "height_mm": 300.0,
+     "quantity": 1
+    },
+    {
+     "name": "Задняя стенка ДВП",
+     "width_mm": 599.0,
+     "height_mm": 877.0,
+     "quantity": 1
+    },
+    {
+     "name": "Задняя стенка ДВП",
+     "width_mm": 601.0,
+     "height_mm": 547.0,
+     "quantity": 1
+    },
+    {
+     "name": "Задняя стенка ДВП",
+     "width_mm": 529.0,
+     "height_mm": 547.0,
+     "quantity": 1
+    },
+    {
+     "name": "Задняя стенка ДВП",
+     "width_mm": 527.0,
+     "height_mm": 877.0,
+     "quantity": 1
+    },
+    {
+     "name": "Зеркало",
+     "width_mm": 2575.0,
+     "height_mm": 968.0,
+     "quantity": 2
+    },
+    {
+     "name": "Крыша",
+     "width_mm": 665.0,
+     "height_mm": 300.0,
+     "quantity": 1
+    },
+    {
+     "name": "Крыша",
+     "width_mm": 300.0,
+     "height_mm": 550.0,
+     "quantity": 1
+    },
+    {
+     "name": "Крыша",
+     "width_mm": 541.0,
+     "height_mm": 300.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 597.0,
+     "height_mm": 357.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 747.0,
+     "height_mm": 597.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 747.0,
+     "height_mm": 592.0,
+     "quantity": 1
+    },
+    {
+     "name": "Низ_паз_12",
+     "width_mm": 868.0,
+     "height_mm": 311.0,
+     "quantity": 2
+    },
+    {
+     "name": "Низ_паз_12",
+     "width_mm": 538.0,
+     "height_mm": 309.0,
+     "quantity": 1
+    },
+    {
+     "name": "Низ_паз_12",
+     "width_mm": 283.0,
+     "height_mm": 309.0,
+     "quantity": 1
+    },
+    {
+     "name": "Полка",
+     "width_mm": 268.0,
+     "height_mm": 547.0,
+     "quantity": 1
+    },
+    {
+     "name": "Стоевая",
+     "width_mm": 704.0,
+     "height_mm": 300.0,
+     "quantity": 4
+    },
+    {
+     "name": "Стоевая",
+     "width_mm": 704.0,
+     "height_mm": 550.0,
+     "quantity": 2
+    },
+    {
+     "name": "Стойка_паз_12",
+     "width_mm": 609.0,
+     "height_mm": 331.0,
+     "quantity": 2
+    },
+    {
+     "name": "Стойка_паз_12",
+     "width_mm": 588.0,
+     "height_mm": 329.0,
+     "quantity": 1
+    },
+    {
+     "name": "Стойка_паз_12",
+     "width_mm": 611.0,
+     "height_mm": 329.0,
+     "quantity": 1
+    },
+    {
+     "name": "Стойка_паз_12",
+     "width_mm": 539.0,
+     "height_mm": 329.0,
+     "quantity": 2
+    },
+    {
+     "name": "Стойка_паз_12",
+     "width_mm": 537.0,
+     "height_mm": 331.0,
+     "quantity": 2
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 446.0,
+     "height_mm": 606.0,
+     "quantity": 2
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 312.0,
+     "height_mm": 611.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 267.0,
+     "height_mm": 611.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 312.0,
+     "height_mm": 539.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 267.0,
+     "height_mm": 539.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 446.0,
+     "height_mm": 534.0,
+     "quantity": 2
+    }
+   ],
+   "facade_rows_note": "В PRO100 фасады могут называться пусто, «МДФ» или «Фасад»; строки фасадов не равны числу дверей без проверки.",
+   "manager": {
+    "ldsp": 12.0,
+    "edge": 362.0,
+    "hinges": 40.0,
+    "hinge_sets": 1.0,
+    "hinges_physical": 45.0,
+    "hdf": 3.0,
+    "cost_price": 127558.0,
+    "cash": 429294.0,
+    "noncash": 485102.22
+   }
+  },
+  {
+   "project": "Кухня Истомина 23 УГЛОВАЯ",
+   "source_details": "docs/pro100_reports/Кухня Истомина 23 УГЛОВАЯ/details.txt",
+   "source_elements": "docs/pro100_reports/Кухня Истомина 23 УГЛОВАЯ/elements.txt",
+   "source_hinges": 26.0,
+   "hinge_elements": [
+    {
+     "name": "петля накладная",
+     "quantity": 12.0
+    },
+    {
+     "name": "Петля накладная d=35",
+     "quantity": 14.0
+    }
+   ],
+   "named_facade_rows": [
+    {
+     "name": "МДФ",
+     "width_mm": 597.0,
+     "height_mm": 357.0,
+     "quantity": 4
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 747.0,
+     "height_mm": 601.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 747.0,
+     "height_mm": 447.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 747.0,
+     "height_mm": 597.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 747.0,
+     "height_mm": 436.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 597.0,
+     "height_mm": 987.0,
+     "quantity": 3
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 319.0,
+     "height_mm": 987.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 533.0,
+     "height_mm": 987.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 426.0,
+     "height_mm": 987.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 402.0,
+     "height_mm": 987.0,
+     "quantity": 1
+    }
+   ],
+   "facade_rows_note": "В PRO100 фасады могут называться пусто, «МДФ» или «Фасад»; строки фасадов не равны числу дверей без проверки.",
+   "manager": {
+    "ldsp": 7.0,
+    "edge": 325.0,
+    "hinges": 24.0,
+    "hinge_sets": null,
+    "hinges_physical": 24.0,
+    "hdf": 3.0,
+    "cost_price": 282559.0,
+    "cash": 941132.0,
+    "noncash": 1063479.16
+   }
+  },
+  {
+   "project": "Кухня со скрытыми ящиками",
+   "source_details": "docs/pro100_reports/Кухня со скрытыми ящиками/details.txt",
+   "source_elements": "docs/pro100_reports/Кухня со скрытыми ящиками/elements.txt",
+   "source_hinges": 28.0,
+   "hinge_elements": [
+    {
+     "name": "петля накладная",
+     "quantity": 16.0
+    },
+    {
+     "name": "Петля накладная d=35",
+     "quantity": 12.0
+    }
+   ],
+   "named_facade_rows": [
+    {
+     "name": "МДФ",
+     "width_mm": 596.0,
+     "height_mm": 741.0,
+     "quantity": 3
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 757.0,
+     "height_mm": 589.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 742.0,
+     "height_mm": 588.0,
+     "quantity": 2
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 986.0,
+     "height_mm": 588.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 2381.0,
+     "height_mm": 521.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 747.0,
+     "height_mm": 597.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 1628.0,
+     "height_mm": 588.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 2390.0,
+     "height_mm": 620.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 599.0,
+     "height_mm": 979.0,
+     "quantity": 3
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 486.0,
+     "height_mm": 979.0,
+     "quantity": 2
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 466.0,
+     "height_mm": 979.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 361.0,
+     "height_mm": 979.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 309.0,
+     "height_mm": 979.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 205.0,
+     "height_mm": 1635.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 205.0,
+     "height_mm": 737.0,
+     "quantity": 1
+    }
+   ],
+   "facade_rows_note": "В PRO100 фасады могут называться пусто, «МДФ» или «Фасад»; строки фасадов не равны числу дверей без проверки.",
+   "manager": {
+    "ldsp": 5.0,
+    "edge": 482.0,
+    "hinges": 30.0,
+    "hinge_sets": 1.0,
+    "hinges_physical": 35.0,
+    "hdf": 8.0,
+    "cost_price": 353168.0,
+    "cash": 1172191.0,
+    "noncash": 1324575.83
+   }
+  },
+  {
+   "project": "Кухня AGT 384",
+   "source_details": "docs/pro100_reports/Кухня AGT 384/details.txt",
+   "source_elements": "docs/pro100_reports/Кухня AGT 384/elements.txt",
+   "source_hinges": 20.0,
+   "hinge_elements": [
+    {
+     "name": "петля накладная",
+     "quantity": 9.0
+    },
+    {
+     "name": "Петля накладная d=35",
+     "quantity": 11.0
+    }
+   ],
+   "named_facade_rows": [
+    {
+     "name": "МДФ",
+     "width_mm": 747.0,
+     "height_mm": 447.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 401.0,
+     "height_mm": 747.0,
+     "quantity": 2
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 747.0,
+     "height_mm": 357.0,
+     "quantity": 2
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 597.0,
+     "height_mm": 357.0,
+     "quantity": 4
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 604.0,
+     "height_mm": 352.0,
+     "quantity": 1
+    },
+    {
+     "name": "Полка",
+     "width_mm": 468.0,
+     "height_mm": 421.0,
+     "quantity": 5
+    },
+    {
+     "name": "Полка",
+     "width_mm": 468.0,
+     "height_mm": 427.0,
+     "quantity": 2
+    },
+    {
+     "name": "Полка",
+     "width_mm": 564.0,
+     "height_mm": 568.0,
+     "quantity": 1
+    },
+    {
+     "name": "Полка",
+     "width_mm": 567.0,
+     "height_mm": 568.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 405.0,
+     "height_mm": 1267.0,
+     "quantity": 4
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 408.0,
+     "height_mm": 1267.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 1000.0,
+     "height_mm": 497.0,
+     "quantity": 1
+    },
+    {
+     "name": "Фасад",
+     "width_mm": 748.0,
+     "height_mm": 497.0,
+     "quantity": 1
+    }
+   ],
+   "facade_rows_note": "В PRO100 фасады могут называться пусто, «МДФ» или «Фасад»; строки фасадов не равны числу дверей без проверки.",
+   "manager": {
+    "ldsp": 5.0,
+    "edge": 452.0,
+    "hinges": 29.0,
+    "hinge_sets": null,
+    "hinges_physical": 29.0,
+    "hdf": 6.0,
+    "cost_price": 175108.0,
+    "cash": 589514.0,
+    "noncash": 666150.82
+   }
+  },
+  {
+   "project": "Кухня без верхних шкафов с витриной",
+   "source_details": "docs/pro100_reports/Кухня без верхних шкафов с витриной/details.txt",
+   "source_elements": "docs/pro100_reports/Кухня без верхних шкафов с витриной/elements.txt",
+   "source_hinges": 22.0,
+   "hinge_elements": [
+    {
+     "name": "Петля накладная d=35",
+     "quantity": 18.0
+    },
+    {
+     "name": "Петля под фальшпанель d=35",
+     "quantity": 2.0
+    },
+    {
+     "name": "петля равнолежащая",
+     "quantity": 2.0
+    }
+   ],
+   "named_facade_rows": [
+    {
+     "name": "МДФ",
+     "width_mm": 1056.0,
+     "height_mm": 597.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 505.0,
+     "height_mm": 597.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 732.0,
+     "height_mm": 597.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 747.0,
+     "height_mm": 597.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 747.0,
+     "height_mm": 504.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 497.0,
+     "height_mm": 335.0,
+     "quantity": 2
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 597.0,
+     "height_mm": 335.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 747.0,
+     "height_mm": 497.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 880.0,
+     "height_mm": 557.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 656.0,
+     "height_mm": 557.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 505.0,
+     "height_mm": 557.0,
+     "quantity": 1
+    },
+    {
+     "name": "МДФ",
+     "width_mm": 729.0,
+     "height_mm": 557.0,
+     "quantity": 1
+    }
+   ],
+   "facade_rows_note": "В PRO100 фасады могут называться пусто, «МДФ» или «Фасад»; строки фасадов не равны числу дверей без проверки.",
+   "manager": {
+    "ldsp": 6.0,
+    "edge": 422.0,
+    "hinges": 17.0,
+    "hinge_sets": 1.0,
+    "hinges_physical": 22.0,
+    "hdf": 2.0,
+    "cost_price": 144604.0,
+    "cash": 489695.0,
+    "noncash": 553355.35
+   }
+  }
+ ],
+ "hardware_catalog_rows": 174,
+ "complete_kit_rows": 61,
+ "unconfirmed": [
+  "manufacturer max door mass/height for selected hinge",
+  "complete drawer system width/load compatibility",
+  "lift mechanism load/weight compatibility"
+ ]
+}

@@ -87,6 +87,7 @@ class RecognizedModule:
     # Opt-in sales estimate: preserve separate front sizes and explicit zero shelves.
     sales_fronts: list[dict[str, Any]] | None = None
     sales_explicit_shelves: bool = False
+    sales_filling_proposal: dict[str, Any] | None = None
 
 
 @dataclass

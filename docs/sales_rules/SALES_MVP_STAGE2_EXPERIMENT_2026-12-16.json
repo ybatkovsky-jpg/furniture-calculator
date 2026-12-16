@@ -1,0 +1,3793 @@
+{
+ "schema_version": "sales-mvp-stage2-1.0",
+ "status": "diagnostic_experiment",
+ "project": "REAL-KITCHEN-02 (архивная кухня, смета P118)",
+ "reference": {
+  "schema_version": "sales-reference-kitchen-1.0",
+  "project": "REAL-KITCHEN-02 (архивная кухня, смета P118)",
+  "status": "external_configuration_confirmed",
+  "sources": [
+   "КП 29.06: полная визуализация кухни",
+   "PRO100 details.txt/elements.txt: габариты деталей и фурнитура",
+   "кухня бюджетный.xlsx, лист «Кухня P118 »: историческая смета 2026-06-29",
+   "app/services/bazis_real_kitchen.py: подтверждённая компоновка и допущения"
+  ],
+  "scope_note": "Внешняя геометрия восстановлена по КП/визуализации, PRO100 и подтверждению менеджера. Она не получена из VLM-распознавания. Техника и столешница — контекст, вне мебельной цены.",
+  "modules": [
+   {
+    "id": "T1",
+    "name": "Высокий блок холодильника",
+    "kind": "tall_fridge",
+    "location": {
+     "zone": "высокий ряд",
+     "x_mm": 0,
+     "y_mm": 0.0
+    },
+    "width_mm": 700,
+    "height_mm": 2470,
+    "depth_mm": 600,
+    "shelves": 1,
+    "shelf_kind": "ldsp",
+    "appliance": "встраиваемый холодильник (контекст, не в цене)",
+    "purpose": "fridge_storage",
+    "evidence": "PRO100: стойка 600×2470; визуализация; общий ряд 3800",
+    "confidence": "reconstructed_from_visualization_and_pro100",
+    "fronts": [
+     {
+      "id": "T1_lift",
+      "kind": "lift",
+      "width_mm": 694,
+      "height_mm": 567.0,
+      "opening": "lift_up"
+     }
+    ]
+   },
+   {
+    "id": "U1",
+    "name": "Верхняя витрина левая",
+    "kind": "upper_glass",
+    "location": {
+     "zone": "верхний ряд",
+     "x_mm": 700,
+     "y_mm": 1500
+    },
+    "width_mm": 700,
+    "height_mm": 720,
+    "depth_mm": 350,
+    "shelves": 3,
+    "shelf_kind": "glass",
+    "appliance": null,
+    "purpose": "cups",
+    "evidence": "подтверждено менеджером: 700×720×350",
+    "confidence": "confirmed",
+    "fronts": [
+     {
+      "id": "U1_d1",
+      "kind": "hinged",
+      "width_mm": 694.0,
+      "height_mm": 714,
+      "opening": "swing",
+      "material": "glass"
+     }
+    ]
+   },
+   {
+    "id": "U2",
+    "name": "Верхняя витрина правая",
+    "kind": "upper_glass",
+    "location": {
+     "zone": "верхний ряд",
+     "x_mm": 1800,
+     "y_mm": 1500
+    },
+    "width_mm": 900,
+    "height_mm": 720,
+    "depth_mm": 350,
+    "shelves": 3,
+    "shelf_kind": "glass",
+    "appliance": null,
+    "purpose": "dishes",
+    "evidence": "подтверждено менеджером: 900×720×350",
+    "confidence": "confirmed",
+    "fronts": [
+     {
+      "id": "U2_d1",
+      "kind": "hinged",
+      "width_mm": 894.0,
+      "height_mm": 714,
+      "opening": "swing",
+      "material": "glass"
+     }
+    ]
+   },
+   {
+    "id": "U3",
+    "name": "Верхний шкаф правый",
+    "kind": "upper",
+    "location": {
+     "zone": "верхний ряд",
+     "x_mm": 2700,
+     "y_mm": 1500
+    },
+    "width_mm": 1100,
+    "height_mm": 720,
+    "depth_mm": 350,
+    "shelves": 2,
+    "shelf_kind": "ldsp",
+    "appliance": null,
+    "purpose": "dry_goods",
+    "evidence": "полная визуализация; остаток ряда 3800",
+    "confidence": "reconstructed_from_visualization_and_pro100",
+    "fronts": [
+     {
+      "id": "U3_d1",
+      "kind": "hinged",
+      "width_mm": 362.7,
+      "height_mm": 714,
+      "opening": "swing",
+      "material": "mdf"
+     },
+     {
+      "id": "U3_d2",
+      "kind": "hinged",
+      "width_mm": 362.7,
+      "height_mm": 714,
+      "opening": "swing",
+      "material": "mdf"
+     },
+     {
+      "id": "U3_d3",
+      "kind": "hinged",
+      "width_mm": 362.7,
+      "height_mm": 714,
+      "opening": "swing",
+      "material": "mdf"
+     }
+    ]
+   },
+   {
+    "id": "L1",
+    "name": "Нижняя база левая",
+    "kind": "lower",
+    "location": {
+     "zone": "нижний ряд",
+     "x_mm": 700,
+     "y_mm": 0.0
+    },
+    "width_mm": 700,
+    "height_mm": 820,
+    "depth_mm": 560,
+    "shelves": 1,
+    "shelf_kind": "ldsp",
+    "appliance": null,
+    "purpose": "pots",
+    "evidence": "подтверждено менеджером: 700×820×560",
+    "confidence": "confirmed",
+    "fronts": [
+     {
+      "id": "L1_d1",
+      "kind": "hinged",
+      "width_mm": 345.5,
+      "height_mm": 714,
+      "opening": "swing",
+      "material": "mdf"
+     },
+     {
+      "id": "L1_d2",
+      "kind": "hinged",
+      "width_mm": 345.5,
+      "height_mm": 714,
+      "opening": "swing",
+      "material": "mdf"
+     }
+    ]
+   },
+   {
+    "id": "L2",
+    "name": "Нижняя база с духовкой",
+    "kind": "lower_oven",
+    "location": {
+     "zone": "нижний ряд",
+     "x_mm": 1400,
+     "y_mm": 0.0
+    },
+    "width_mm": 800,
+    "height_mm": 820,
+    "depth_mm": 560,
+    "shelves": 0,
+    "shelf_kind": "ldsp",
+    "appliance": "духовой шкаф (контекст, не в цене)",
+    "purpose": "oven_appliance_space",
+    "evidence": "подтверждено менеджером: 800×820×560; техника — контекст",
+    "confidence": "confirmed",
+    "fronts": []
+   },
+   {
+    "id": "L3",
+    "name": "Нижняя база с ящиками",
+    "kind": "lower_drawers",
+    "location": {
+     "zone": "нижний ряд",
+     "x_mm": 2200,
+     "y_mm": 0.0
+    },
+    "width_mm": 600,
+    "height_mm": 820,
+    "depth_mm": 560,
+    "shelves": 0,
+    "shelf_kind": "ldsp",
+    "appliance": null,
+    "purpose": "drawer_storage",
+    "evidence": "4 короба Tandem 526 мм + визуализация; уточнение к 800",
+    "confidence": "confirmed",
+    "fronts": [
+     {
+      "id": "L3_r1",
+      "kind": "drawer",
+      "width_mm": 594,
+      "height_mm": 176.2,
+      "opening": "pull_out",
+      "storage_class": "shallow",
+      "purpose": "cutlery"
+     },
+     {
+      "id": "L3_r2",
+      "kind": "drawer",
+      "width_mm": 594,
+      "height_mm": 176.2,
+      "opening": "pull_out",
+      "storage_class": "deep",
+      "purpose": "utensils"
+     },
+     {
+      "id": "L3_r3",
+      "kind": "drawer",
+      "width_mm": 594,
+      "height_mm": 176.2,
+      "opening": "pull_out",
+      "storage_class": "deep",
+      "purpose": "pots"
+     },
+     {
+      "id": "L3_r4",
+      "kind": "drawer",
+      "width_mm": 594,
+      "height_mm": 176.2,
+      "opening": "pull_out",
+      "storage_class": "deep",
+      "purpose": "dry_goods"
+     }
+    ]
+   },
+   {
+    "id": "L4",
+    "name": "Нижняя база под мойку",
+    "kind": "lower_sink",
+    "location": {
+     "zone": "нижний ряд",
+     "x_mm": 2800,
+     "y_mm": 0.0
+    },
+    "width_mm": 1000,
+    "height_mm": 820,
+    "depth_mm": 560,
+    "shelves": 1,
+    "shelf_kind": "ldsp",
+    "appliance": null,
+    "purpose": "sink_cleaning",
+    "evidence": "полная визуализация; столешница 990 из PRO100",
+    "confidence": "reconstructed_from_visualization_and_pro100",
+    "fronts": [
+     {
+      "id": "L4_d1",
+      "kind": "hinged",
+      "width_mm": 495.5,
+      "height_mm": 714,
+      "opening": "swing",
+      "material": "mdf"
+     },
+     {
+      "id": "L4_d2",
+      "kind": "hinged",
+      "width_mm": 495.5,
+      "height_mm": 714,
+      "opening": "swing",
+      "material": "mdf"
+     }
+    ]
+   }
+  ]
+ },
+ "historical": {
+  "available": true,
+  "source": "обезличенная историческая смета из локального архива, лист «Кухня P118 »",
+  "sheet": "Кухня P118 ",
+  "lines": [
+   {
+    "row": 7,
+    "section": "ЛДСП",
+    "label": "EXTRAVERT",
+    "quantity": 1.0,
+    "amount": 6400.0
+   },
+   {
+    "row": 10,
+    "section": "ЛДСП",
+    "label": "ТОМЛЕСДРЕВ",
+    "quantity": 4.0,
+    "amount": 14400.0
+   },
+   {
+    "row": 13,
+    "section": "КРОМКА К ЛДСП",
+    "label": "EGGER 0,8*19",
+    "quantity": 100.0,
+    "amount": 3400.0
+   },
+   {
+    "row": 17,
+    "section": "КРОМКА К ЛДСП",
+    "label": "EXTRAVERT 0,8*19",
+    "quantity": 100.0,
+    "amount": 3200.0
+   },
+   {
+    "row": 25,
+    "section": "ХДФ",
+    "label": "ХДФ",
+    "quantity": 2.0,
+    "amount": 3000.0
+   },
+   {
+    "row": 28,
+    "section": "ПЛИТНЫЙ",
+    "label": "EVOGLOSS 18мм  декоры различаются ценой",
+    "quantity": 3.0,
+    "amount": 21000.0
+   },
+   {
+    "row": 42,
+    "section": "КРОМКА К МДФ",
+    "label": "EVO 1*22",
+    "quantity": 100.0,
+    "amount": 4500.0
+   },
+   {
+    "row": 133,
+    "section": "АЛЮМИНИЕВЫЙ ФАСАД",
+    "label": "АЛЮМИНИЕВЫЙ ФАСАД",
+    "quantity": 1.0,
+    "amount": 20000.0
+   },
+   {
+    "row": 144,
+    "section": "ПЕТЛИ BOYARD",
+    "label": "Петля EVO Ф/П 180°, 45° (с пружиной, без пружины)",
+    "quantity": 27.0,
+    "amount": 4455.0
+   },
+   {
+    "row": 158,
+    "section": "ПЕТЛИ BLUM",
+    "label": "Петля Блюм для узкой алюм. Рамки (только без пружины) черная",
+    "quantity": 6.0,
+    "amount": 3534.0
+   },
+   {
+    "row": 186,
+    "section": "ЯЩИКИ HETTICH",
+    "label": "Ящик внутренний Innotech Atira (c доводчиком)",
+    "quantity": 1.0,
+    "amount": 3500.0
+   },
+   {
+    "row": 187,
+    "section": "ЯЩИКИ HETTICH",
+    "label": "Ящик стандартный для низких фасадов Innotech Atira (c доводчиком)",
+    "quantity": 2.0,
+    "amount": 4800.0
+   },
+   {
+    "row": 188,
+    "section": "ЯЩИКИ HETTICH",
+    "label": "Ящик с 1м релингом для средних фасадов Innotech Atira (c доводчиком)",
+    "quantity": 1.0,
+    "amount": 2200.0
+   },
+   {
+    "row": 306,
+    "section": "ДЛИННОМЕРЫ",
+    "label": "GOLA профиль горизонтальный 3 м (C,L)",
+    "quantity": 2.0,
+    "amount": 7100.0
+   },
+   {
+    "row": 308,
+    "section": "ДЛИННОМЕРЫ",
+    "label": "Цоколь ПВХ Rehau  4м",
+    "quantity": 1.0,
+    "amount": 1500.0
+   },
+   {
+    "row": 324,
+    "section": "ПОДСВЕТКА",
+    "label": "Профиль для подсветки (Хлыст 3 м)",
+    "quantity": 2.0,
+    "amount": 3302.0
+   },
+   {
+    "row": 325,
+    "section": "ПОДСВЕТКА",
+    "label": "Подсветка LED (Бухта 5м)",
+    "quantity": 1.0,
+    "amount": 1820.0
+   },
+   {
+    "row": 326,
+    "section": "ПОДСВЕТКА",
+    "label": "Блок питания",
+    "quantity": 2.0,
+    "amount": 2342.0
+   },
+   {
+    "row": 327,
+    "section": "ПОДСВЕТКА",
+    "label": "Датчик",
+    "quantity": 2.0,
+    "amount": 3110.0
+   },
+   {
+    "row": 333,
+    "section": "комплектующие к шкафам",
+    "label": "решетка вентиляции",
+    "quantity": 2.0,
+    "amount": 2000.0
+   },
+   {
+    "row": 336,
+    "section": "КУХОННЫЙ СТАНДАРТ",
+    "label": "Лоток для столовых приборов пластиковый подрезной \n(ящик шириной до 900мм)",
+    "quantity": 1.0,
+    "amount": 1500.0
+   },
+   {
+    "row": 341,
+    "section": "КУХОННЫЙ СТАНДАРТ",
+    "label": "Сушка в верхнюю базу Боярд, с рамкой (База шириной до 900мм)",
+    "quantity": 1.0,
+    "amount": 2500.0
+   },
+   {
+    "row": 343,
+    "section": "КУХОННЫЙ СТАНДАРТ",
+    "label": "Гигиенический поддон (шириной до 900мм)",
+    "quantity": 1.0,
+    "amount": 1700.0
+   },
+   {
+    "row": 345,
+    "section": "ОТ ПОДРЯДЧИКОВ",
+    "label": "Столешница ЛДСП",
+    "quantity": 1.0,
+    "amount": 2500.0
+   }
+  ],
+  "materials": 78400.0,
+  "hardware": 45363.0,
+  "self_cost": 123763.0,
+  "cost_block": {
+   "ЗАМЕР": 2500.0,
+   "ДОСТАВКА": 10000.0
+  },
+  "split_basis": "материалы: ЛДСП, кромка, ХДФ, плитный МДФ, алюминивый фасад, столешница; фурнитура: петли, ящики, GOLA/цоколь, LED, комплектующие, кухонный стандарт"
+ },
+ "historical_comparable_estimate": {
+  "cost_price": 86738.95,
+  "final_cash": 289513.95,
+  "lines": [
+   {
+    "kind": "ldsp",
+    "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+    "quantity": 5.0,
+    "unit": "лист",
+    "unit_price": 3600.0,
+    "amount": 18000.0,
+    "price_source": "selected",
+    "sku": "",
+    "price_item_id": 304,
+    "missing": false
+   },
+   {
+    "kind": "hdf",
+    "name": "ХДФ (задние стенки)",
+    "quantity": 2.0,
+    "unit": "лист",
+    "unit_price": 1500.0,
+    "amount": 3000.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "edge",
+    "name": "Кромка 0,4 мм (0.4 мм)",
+    "quantity": 112.0,
+    "unit": "м",
+    "unit_price": 17.5,
+    "amount": 1960.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "edge",
+    "name": "Кромка 0,8 мм (0.8 мм)",
+    "quantity": 47.0,
+    "unit": "м",
+    "unit_price": 34.0,
+    "amount": 1598.0,
+    "price_source": "selected",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "edge",
+    "name": "Кромка МДФ 1 мм (1 мм)",
+    "quantity": 31.0,
+    "unit": "м",
+    "unit_price": 45.0,
+    "amount": 1395.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "facade",
+    "name": "Фасады EVOGLOSS 18мм",
+    "quantity": 2.792,
+    "unit": "м²",
+    "unit_price": 2049.18,
+    "amount": 5721.31,
+    "price_source": "selected",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "hinge",
+    "name": "Петли FIRMAX",
+    "quantity": 14.0,
+    "unit": "шт",
+    "unit_price": 165.0,
+    "amount": 2310.0,
+    "price_source": "selected",
+    "sku": "",
+    "price_item_id": 110,
+    "missing": false
+   },
+   {
+    "kind": "hinge",
+    "name": "Петли для стеклянных фасадов",
+    "quantity": 6.0,
+    "unit": "шт",
+    "unit_price": 589.0,
+    "amount": 3534.0,
+    "price_source": "selected",
+    "sku": "",
+    "price_item_id": 363,
+    "missing": false
+   },
+   {
+    "kind": "drawer",
+    "name": "Ящики",
+    "quantity": 4.0,
+    "unit": "шт",
+    "unit_price": 2625.0,
+    "amount": 10500.0,
+    "price_source": "selected",
+    "sku": "",
+    "price_item_id": 379,
+    "missing": false
+   },
+   {
+    "kind": "lift",
+    "name": "Подъёмник (lift)",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 1829.0,
+    "amount": 1829.0,
+    "price_source": "selected",
+    "sku": "",
+    "price_item_id": 366,
+    "missing": false
+   },
+   {
+    "kind": "gola",
+    "name": "GOLA горизонтальный (3 м)",
+    "quantity": 2.0,
+    "unit": "шт",
+    "unit_price": 3550.0,
+    "amount": 7100.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "gola",
+    "name": "GOLA вертикальный (3 м)",
+    "quantity": 2.0,
+    "unit": "шт",
+    "unit_price": 1835.0,
+    "amount": 3670.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "led",
+    "name": "LED-лента",
+    "quantity": 2.17,
+    "unit": "м",
+    "unit_price": 364.0,
+    "amount": 789.88,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "led",
+    "name": "Профиль для подсветки (3 м)",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 1651.0,
+    "amount": 1651.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "led",
+    "name": "Блок питания LED",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 1171.0,
+    "amount": 1171.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "led",
+    "name": "Датчик LED",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 1555.0,
+    "amount": 1555.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "countertop",
+    "name": "Столешница",
+    "quantity": 3.575,
+    "unit": "м",
+    "unit_price": 2500.0,
+    "amount": 8937.5,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "fastener",
+    "name": "Конфирмат 7×50",
+    "quantity": 172.0,
+    "unit": "шт",
+    "unit_price": 2.0,
+    "amount": 344.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "fastener",
+    "name": "Регулируемая опора",
+    "quantity": 18.0,
+    "unit": "шт",
+    "unit_price": 50.0,
+    "amount": 900.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "fastener",
+    "name": "Настенный подвес",
+    "quantity": 6.0,
+    "unit": "шт",
+    "unit_price": 120.0,
+    "amount": 720.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "fastener",
+    "name": "Цоколь ПВХ (4 м)",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 1500.0,
+    "amount": 1500.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "cutlery_tray",
+    "name": "Лоток для столовых приборов",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 1500.0,
+    "amount": 1500.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "drying_rack",
+    "name": "Сушка для посуды (alba)",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 2500.0,
+    "amount": 2500.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "hygienic_mat",
+    "name": "Гигиенический поддон / коврик",
+    "quantity": 1.0,
+    "unit": "шт",
+    "unit_price": 1700.0,
+    "amount": 1700.0,
+    "price_source": "price_book",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "glass",
+    "name": "Стекло (clear)",
+    "quantity": 0.5,
+    "unit": "м²",
+    "unit_price": 2500.0,
+    "amount": 1247.63,
+    "price_source": "included",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   },
+   {
+    "kind": "glass",
+    "name": "Стекло (clear)",
+    "quantity": 0.643,
+    "unit": "м²",
+    "unit_price": 2500.0,
+    "amount": 1605.63,
+    "price_source": "included",
+    "sku": "",
+    "price_item_id": null,
+    "missing": false
+   }
+  ],
+  "missing_prices": [],
+  "can_issue_kp": false
+ },
+ "reconciliation": [
+  {
+   "group": "countertop",
+   "historical_sections": [
+    "ОТ ПОДРЯДЧИКОВ"
+   ],
+   "historical_labels": [
+    "Столешница ЛДСП"
+   ],
+   "historical_quantity": 1.0,
+   "historical_amount": 2500.0,
+   "engine_kind": "countertop",
+   "engine_lines": [
+    "Столешница"
+   ],
+   "engine_amount": 8937.5,
+   "delta": 6437.5,
+   "cause": "движок считает столешницу по погонным метрам, история — одной позицией"
+  },
+  {
+   "group": "cutlery_tray",
+   "historical_sections": [
+    "КУХОННЫЙ СТАНДАРТ"
+   ],
+   "historical_labels": [
+    "Лоток для столовых приборов пластиковый подрезной \n(ящик шириной до 900мм)"
+   ],
+   "historical_quantity": 1.0,
+   "historical_amount": 1500.0,
+   "engine_kind": "cutlery_tray",
+   "engine_lines": [
+    "Лоток для столовых приборов"
+   ],
+   "engine_amount": 1500.0,
+   "delta": 0.0,
+   "cause": "выбранный артикул лотка/цена"
+  },
+  {
+   "group": "drawer",
+   "historical_sections": [
+    "ЯЩИКИ HETTICH"
+   ],
+   "historical_labels": [
+    "Ящик внутренний Innotech Atira (c доводчиком)",
+    "Ящик стандартный для низких фасадов Innotech Atira (c доводчиком)",
+    "Ящик с 1м релингом для средних фасадов Innotech Atira (c доводчиком)"
+   ],
+   "historical_quantity": 4.0,
+   "historical_amount": 10500.0,
+   "engine_kind": "drawer",
+   "engine_lines": [
+    "Ящики"
+   ],
+   "engine_amount": 10500.0,
+   "delta": 0.0,
+   "cause": "движок ставит одну цену системы на все 4 ящика; в истории разные высоты/цены"
+  },
+  {
+   "group": "drying_rack",
+   "historical_sections": [
+    "КУХОННЫЙ СТАНДАРТ"
+   ],
+   "historical_labels": [
+    "Сушка в верхнюю базу Боярд, с рамкой (База шириной до 900мм)"
+   ],
+   "historical_quantity": 1.0,
+   "historical_amount": 2500.0,
+   "engine_kind": "drying_rack",
+   "engine_lines": [
+    "Сушка для посуды (alba)"
+   ],
+   "engine_amount": 2500.0,
+   "delta": 0.0,
+   "cause": "выбранный артикул сушки/цена"
+  },
+  {
+   "group": "edge:ldsp",
+   "historical_sections": [
+    "КРОМКА К ЛДСП"
+   ],
+   "historical_labels": [
+    "EGGER 0,8*19",
+    "EXTRAVERT 0,8*19"
+   ],
+   "historical_quantity": 200.0,
+   "historical_amount": 6600.0,
+   "engine_kind": "edge",
+   "engine_lines": [
+    "Кромка 0,4 мм (0.4 мм)",
+    "Кромка 0,8 мм (0.8 мм)"
+   ],
+   "engine_amount": 3558.0,
+   "delta": -3042.0,
+   "cause": "движок считает кромку геометрически по толщинам, а не круглыми метрами"
+  },
+  {
+   "group": "edge:mdf",
+   "historical_sections": [
+    "КРОМКА К МДФ"
+   ],
+   "historical_labels": [
+    "EVO 1*22"
+   ],
+   "historical_quantity": 100.0,
+   "historical_amount": 4500.0,
+   "engine_kind": "edge",
+   "engine_lines": [
+    "Кромка МДФ 1 мм (1 мм)"
+   ],
+   "engine_amount": 1395.0,
+   "delta": -3105.0,
+   "cause": "движок считает кромку фасадов геометрически, а не нормативом 100 м"
+  },
+  {
+   "group": "facade:aluminum",
+   "historical_sections": [
+    "АЛЮМИНИЕВЫЙ ФАСАД"
+   ],
+   "historical_labels": [
+    "АЛЮМИНИЕВЫЙ ФАСАД"
+   ],
+   "historical_quantity": 1.0,
+   "historical_amount": 20000.0,
+   "engine_kind": null,
+   "engine_lines": [],
+   "engine_amount": 0,
+   "delta": -20000.0,
+   "cause": "не сопоставлено: в смете движка нет строки"
+  },
+  {
+   "group": "facade:mdf",
+   "historical_sections": [
+    "ПЛИТНЫЙ"
+   ],
+   "historical_labels": [
+    "EVOGLOSS 18мм  декоры различаются ценой"
+   ],
+   "historical_quantity": 3.0,
+   "historical_amount": 21000.0,
+   "engine_kind": "facade",
+   "engine_lines": [
+    "Фасады EVOGLOSS 18мм"
+   ],
+   "engine_amount": 5721.31,
+   "delta": -15278.69,
+   "cause": "историческая смета округляет МДФ до целых листов; движок — по площади фасадов"
+  },
+  {
+   "group": "gola",
+   "historical_sections": [
+    "ДЛИННОМЕРЫ"
+   ],
+   "historical_labels": [
+    "GOLA профиль горизонтальный 3 м (C,L)"
+   ],
+   "historical_quantity": 2.0,
+   "historical_amount": 7100.0,
+   "engine_kind": "gola",
+   "engine_lines": [
+    "GOLA горизонтальный (3 м)",
+    "GOLA вертикальный (3 м)"
+   ],
+   "engine_amount": 10770.0,
+   "delta": 3670.0,
+   "cause": "движок добавляет вертикальный GOLA на высокий блок"
+  },
+  {
+   "group": "hdf",
+   "historical_sections": [
+    "ХДФ"
+   ],
+   "historical_labels": [
+    "ХДФ"
+   ],
+   "historical_quantity": 2.0,
+   "historical_amount": 3000.0,
+   "engine_kind": "hdf",
+   "engine_lines": [
+    "ХДФ (задние стенки)"
+   ],
+   "engine_amount": 3000.0,
+   "delta": 0.0,
+   "cause": "цена/число листов ХДФ"
+  },
+  {
+   "group": "hinge:glass",
+   "historical_sections": [
+    "ПЕТЛИ BLUM"
+   ],
+   "historical_labels": [
+    "Петля Блюм для узкой алюм. Рамки (только без пружины) черная"
+   ],
+   "historical_quantity": 6.0,
+   "historical_amount": 3534.0,
+   "engine_kind": "hinge",
+   "engine_lines": [
+    "Петли для стеклянных фасадов"
+   ],
+   "engine_amount": 3534.0,
+   "delta": 0.0,
+   "cause": "петли стеклянной витрины: состав/цена"
+  },
+  {
+   "group": "hinge:standard",
+   "historical_sections": [
+    "ПЕТЛИ BOYARD"
+   ],
+   "historical_labels": [
+    "Петля EVO Ф/П 180°, 45° (с пружиной, без пружины)"
+   ],
+   "historical_quantity": 27.0,
+   "historical_amount": 4455.0,
+   "engine_kind": "hinge",
+   "engine_lines": [
+    "Петли FIRMAX"
+   ],
+   "engine_amount": 2310.0,
+   "delta": -2145.0,
+   "cause": "норма петель на дверь (2 вместо 3 в истории) и/или бренд/цена"
+  },
+  {
+   "group": "hygienic_mat",
+   "historical_sections": [
+    "КУХОННЫЙ СТАНДАРТ"
+   ],
+   "historical_labels": [
+    "Гигиенический поддон (шириной до 900мм)"
+   ],
+   "historical_quantity": 1.0,
+   "historical_amount": 1700.0,
+   "engine_kind": "hygienic_mat",
+   "engine_lines": [
+    "Гигиенический поддон / коврик"
+   ],
+   "engine_amount": 1700.0,
+   "delta": 0.0,
+   "cause": "выбранный артикул поддона/цена"
+  },
+  {
+   "group": "ldsp:extravert",
+   "historical_sections": [
+    "ЛДСП"
+   ],
+   "historical_labels": [
+    "EXTRAVERT"
+   ],
+   "historical_quantity": 1.0,
+   "historical_amount": 6400.0,
+   "engine_kind": null,
+   "engine_lines": [],
+   "engine_amount": 0,
+   "delta": -6400.0,
+   "cause": "не сопоставлено: в смете движка нет строки"
+  },
+  {
+   "group": "ldsp:томлесдрев",
+   "historical_sections": [
+    "ЛДСП"
+   ],
+   "historical_labels": [
+    "ТОМЛЕСДРЕВ"
+   ],
+   "historical_quantity": 4.0,
+   "historical_amount": 14400.0,
+   "engine_kind": "ldsp",
+   "engine_lines": [
+    "ЛДСП ТОМЛЕСДРЕВ белый"
+   ],
+   "engine_amount": 18000.0,
+   "delta": 3600.0,
+   "cause": "выбран другой материал ЛДСП или иное число листов"
+  },
+  {
+   "group": "led:power",
+   "historical_sections": [
+    "ПОДСВЕТКА"
+   ],
+   "historical_labels": [
+    "Блок питания"
+   ],
+   "historical_quantity": 2.0,
+   "historical_amount": 2342.0,
+   "engine_kind": "led",
+   "engine_lines": [
+    "Блок питания LED"
+   ],
+   "engine_amount": 1171.0,
+   "delta": -1171.0,
+   "cause": "число блоков питания: авто-расчёт 1 против 2 в истории"
+  },
+  {
+   "group": "led:profile",
+   "historical_sections": [
+    "ПОДСВЕТКА"
+   ],
+   "historical_labels": [
+    "Профиль для подсветки (Хлыст 3 м)"
+   ],
+   "historical_quantity": 2.0,
+   "historical_amount": 3302.0,
+   "engine_kind": "led",
+   "engine_lines": [
+    "Профиль для подсветки (3 м)"
+   ],
+   "engine_amount": 1651.0,
+   "delta": -1651.0,
+   "cause": "число профилей подсветки: 1 по расчёту 0,7 длины против 2 в истории"
+  },
+  {
+   "group": "led:sensor",
+   "historical_sections": [
+    "ПОДСВЕТКА"
+   ],
+   "historical_labels": [
+    "Датчик"
+   ],
+   "historical_quantity": 2.0,
+   "historical_amount": 3110.0,
+   "engine_kind": "led",
+   "engine_lines": [
+    "Датчик LED"
+   ],
+   "engine_amount": 1555.0,
+   "delta": -1555.0,
+   "cause": "число датчиков: авто-расчёт 1 против 2 в истории"
+  },
+  {
+   "group": "led:strip",
+   "historical_sections": [
+    "ПОДСВЕТКА"
+   ],
+   "historical_labels": [
+    "Подсветка LED (Бухта 5м)"
+   ],
+   "historical_quantity": 1.0,
+   "historical_amount": 1820.0,
+   "engine_kind": "led",
+   "engine_lines": [
+    "LED-лента"
+   ],
+   "engine_amount": 789.88,
+   "delta": -1030.12,
+   "cause": "лента считается от 0,7 длины нижних баз, а не целой бухтой 5 м"
+  },
+  {
+   "group": "plinth",
+   "historical_sections": [
+    "ДЛИННОМЕРЫ"
+   ],
+   "historical_labels": [
+    "Цоколь ПВХ Rehau  4м"
+   ],
+   "historical_quantity": 1.0,
+   "historical_amount": 1500.0,
+   "engine_kind": "fastener",
+   "engine_lines": [
+    "Цоколь ПВХ (4 м)"
+   ],
+   "engine_amount": 1500.0,
+   "delta": 0.0,
+   "cause": "цоколь по длине/нормативу"
+  },
+  {
+   "group": "ventilation",
+   "historical_sections": [
+    "комплектующие к шкафам"
+   ],
+   "historical_labels": [
+    "решетка вентиляции"
+   ],
+   "historical_quantity": 2.0,
+   "historical_amount": 2000.0,
+   "engine_kind": null,
+   "engine_lines": [],
+   "engine_amount": 0,
+   "delta": -2000.0,
+   "cause": "не сопоставлено: в смете движка нет строки"
+  },
+  {
+   "group": "engine:lift",
+   "historical_sections": [],
+   "historical_labels": [],
+   "historical_quantity": 0.0,
+   "historical_amount": 0.0,
+   "engine_kind": "lift",
+   "engine_lines": [
+    "Подъёмник (lift)"
+   ],
+   "engine_amount": 1829.0,
+   "delta": 1829.0,
+   "cause": "добавлено движком: в исторической смете строки нет"
+  },
+  {
+   "group": "engine:fastener",
+   "historical_sections": [],
+   "historical_labels": [],
+   "historical_quantity": 0.0,
+   "historical_amount": 0.0,
+   "engine_kind": "fastener",
+   "engine_lines": [
+    "Конфирмат 7×50"
+   ],
+   "engine_amount": 344.0,
+   "delta": 344.0,
+   "cause": "добавлено движком: в исторической смете строки нет"
+  },
+  {
+   "group": "engine:fastener",
+   "historical_sections": [],
+   "historical_labels": [],
+   "historical_quantity": 0.0,
+   "historical_amount": 0.0,
+   "engine_kind": "fastener",
+   "engine_lines": [
+    "Регулируемая опора"
+   ],
+   "engine_amount": 900.0,
+   "delta": 900.0,
+   "cause": "добавлено движком: в исторической смете строки нет"
+  },
+  {
+   "group": "engine:fastener",
+   "historical_sections": [],
+   "historical_labels": [],
+   "historical_quantity": 0.0,
+   "historical_amount": 0.0,
+   "engine_kind": "fastener",
+   "engine_lines": [
+    "Настенный подвес"
+   ],
+   "engine_amount": 720.0,
+   "delta": 720.0,
+   "cause": "добавлено движком: в исторической смете строки нет"
+  },
+  {
+   "group": "engine:glass",
+   "historical_sections": [],
+   "historical_labels": [],
+   "historical_quantity": 0.0,
+   "historical_amount": 0.0,
+   "engine_kind": "glass",
+   "engine_lines": [
+    "Стекло (clear)"
+   ],
+   "engine_amount": 1247.63,
+   "delta": 1247.63,
+   "cause": "добавлено движком: в исторической смете строки нет"
+  },
+  {
+   "group": "engine:glass",
+   "historical_sections": [],
+   "historical_labels": [],
+   "historical_quantity": 0.0,
+   "historical_amount": 0.0,
+   "engine_kind": "glass",
+   "engine_lines": [
+    "Стекло (clear)"
+   ],
+   "engine_amount": 1605.63,
+   "delta": 1605.63,
+   "cause": "добавлено движком: в исторической смете строки нет"
+  }
+ ],
+ "variants": {
+  "standard": {
+   "variant": "standard",
+   "label": "Стандарт",
+   "description": "Базовый премиальный стандарт: доводчики, GOLA, LED, DTC",
+   "reference": [
+    {
+     "id": "T1",
+     "name": "Высокий блок холодильника",
+     "kind": "tall_fridge",
+     "location": {
+      "zone": "высокий ряд",
+      "x_mm": 0,
+      "y_mm": 0.0
+     },
+     "width_mm": 700,
+     "height_mm": 2470,
+     "depth_mm": 600,
+     "shelves": 1,
+     "shelf_kind": "ldsp",
+     "appliance": "встраиваемый холодильник (контекст, не в цене)",
+     "purpose": "fridge_storage",
+     "evidence": "PRO100: стойка 600×2470; визуализация; общий ряд 3800",
+     "confidence": "reconstructed_from_visualization_and_pro100",
+     "fronts": [
+      {
+       "id": "T1_lift",
+       "kind": "lift",
+       "width_mm": 694,
+       "height_mm": 567.0,
+       "opening": "lift_up"
+      }
+     ]
+    },
+    {
+     "id": "U1",
+     "name": "Верхняя витрина левая",
+     "kind": "upper_glass",
+     "location": {
+      "zone": "верхний ряд",
+      "x_mm": 700,
+      "y_mm": 1500
+     },
+     "width_mm": 700,
+     "height_mm": 720,
+     "depth_mm": 350,
+     "shelves": 3,
+     "shelf_kind": "glass",
+     "appliance": null,
+     "purpose": "cups",
+     "evidence": "подтверждено менеджером: 700×720×350",
+     "confidence": "confirmed",
+     "fronts": [
+      {
+       "id": "U1_d1",
+       "kind": "hinged",
+       "width_mm": 694.0,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "glass"
+      }
+     ]
+    },
+    {
+     "id": "U2",
+     "name": "Верхняя витрина правая",
+     "kind": "upper_glass",
+     "location": {
+      "zone": "верхний ряд",
+      "x_mm": 1800,
+      "y_mm": 1500
+     },
+     "width_mm": 900,
+     "height_mm": 720,
+     "depth_mm": 350,
+     "shelves": 3,
+     "shelf_kind": "glass",
+     "appliance": null,
+     "purpose": "dishes",
+     "evidence": "подтверждено менеджером: 900×720×350",
+     "confidence": "confirmed",
+     "fronts": [
+      {
+       "id": "U2_d1",
+       "kind": "hinged",
+       "width_mm": 894.0,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "glass"
+      }
+     ]
+    },
+    {
+     "id": "U3",
+     "name": "Верхний шкаф правый",
+     "kind": "upper",
+     "location": {
+      "zone": "верхний ряд",
+      "x_mm": 2700,
+      "y_mm": 1500
+     },
+     "width_mm": 1100,
+     "height_mm": 720,
+     "depth_mm": 350,
+     "shelves": 2,
+     "shelf_kind": "ldsp",
+     "appliance": null,
+     "purpose": "dry_goods",
+     "evidence": "полная визуализация; остаток ряда 3800",
+     "confidence": "reconstructed_from_visualization_and_pro100",
+     "fronts": [
+      {
+       "id": "U3_d1",
+       "kind": "hinged",
+       "width_mm": 362.7,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      },
+      {
+       "id": "U3_d2",
+       "kind": "hinged",
+       "width_mm": 362.7,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      },
+      {
+       "id": "U3_d3",
+       "kind": "hinged",
+       "width_mm": 362.7,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      }
+     ]
+    },
+    {
+     "id": "L1",
+     "name": "Нижняя база левая",
+     "kind": "lower",
+     "location": {
+      "zone": "нижний ряд",
+      "x_mm": 700,
+      "y_mm": 0.0
+     },
+     "width_mm": 700,
+     "height_mm": 820,
+     "depth_mm": 560,
+     "shelves": 1,
+     "shelf_kind": "ldsp",
+     "appliance": null,
+     "purpose": "pots",
+     "evidence": "подтверждено менеджером: 700×820×560",
+     "confidence": "confirmed",
+     "fronts": [
+      {
+       "id": "L1_d1",
+       "kind": "hinged",
+       "width_mm": 345.5,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      },
+      {
+       "id": "L1_d2",
+       "kind": "hinged",
+       "width_mm": 345.5,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      }
+     ]
+    },
+    {
+     "id": "L2",
+     "name": "Нижняя база с духовкой",
+     "kind": "lower_oven",
+     "location": {
+      "zone": "нижний ряд",
+      "x_mm": 1400,
+      "y_mm": 0.0
+     },
+     "width_mm": 800,
+     "height_mm": 820,
+     "depth_mm": 560,
+     "shelves": 0,
+     "shelf_kind": "ldsp",
+     "appliance": "духовой шкаф (контекст, не в цене)",
+     "purpose": "oven_appliance_space",
+     "evidence": "подтверждено менеджером: 800×820×560; техника — контекст",
+     "confidence": "confirmed",
+     "fronts": []
+    },
+    {
+     "id": "L3",
+     "name": "Нижняя база с ящиками",
+     "kind": "lower_drawers",
+     "location": {
+      "zone": "нижний ряд",
+      "x_mm": 2200,
+      "y_mm": 0.0
+     },
+     "width_mm": 600,
+     "height_mm": 820,
+     "depth_mm": 560,
+     "shelves": 0,
+     "shelf_kind": "ldsp",
+     "appliance": null,
+     "purpose": "drawer_storage",
+     "evidence": "4 короба Tandem 526 мм + визуализация; уточнение к 800",
+     "confidence": "confirmed",
+     "fronts": [
+      {
+       "id": "L3_r1",
+       "kind": "drawer",
+       "width_mm": 594,
+       "height_mm": 176.2,
+       "opening": "pull_out",
+       "storage_class": "shallow",
+       "purpose": "cutlery"
+      },
+      {
+       "id": "L3_r2",
+       "kind": "drawer",
+       "width_mm": 594,
+       "height_mm": 176.2,
+       "opening": "pull_out",
+       "storage_class": "deep",
+       "purpose": "utensils"
+      },
+      {
+       "id": "L3_r3",
+       "kind": "drawer",
+       "width_mm": 594,
+       "height_mm": 176.2,
+       "opening": "pull_out",
+       "storage_class": "deep",
+       "purpose": "pots"
+      },
+      {
+       "id": "L3_r4",
+       "kind": "drawer",
+       "width_mm": 594,
+       "height_mm": 176.2,
+       "opening": "pull_out",
+       "storage_class": "deep",
+       "purpose": "dry_goods"
+      }
+     ]
+    },
+    {
+     "id": "L4",
+     "name": "Нижняя база под мойку",
+     "kind": "lower_sink",
+     "location": {
+      "zone": "нижний ряд",
+      "x_mm": 2800,
+      "y_mm": 0.0
+     },
+     "width_mm": 1000,
+     "height_mm": 820,
+     "depth_mm": 560,
+     "shelves": 1,
+     "shelf_kind": "ldsp",
+     "appliance": null,
+     "purpose": "sink_cleaning",
+     "evidence": "полная визуализация; столешница 990 из PRO100",
+     "confidence": "reconstructed_from_visualization_and_pro100",
+     "fronts": [
+      {
+       "id": "L4_d1",
+       "kind": "hinged",
+       "width_mm": 495.5,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      },
+      {
+       "id": "L4_d2",
+       "kind": "hinged",
+       "width_mm": 495.5,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      }
+     ]
+    }
+   ],
+   "filling": {
+    "rule_version": "kitchen-filling-v0.1",
+    "purpose_counts": {
+     "cups": 1,
+     "cutlery": 1,
+     "dishes": 1,
+     "drawer_storage": 1,
+     "dry_goods": 2,
+     "fridge_storage": 1,
+     "oven_appliance_space": 1,
+     "pots": 2,
+     "sink_cleaning": 1,
+     "utensils": 1
+    },
+    "unresolved": [
+     {
+      "front": "T1_lift",
+      "field": "hardware_selection"
+     },
+     {
+      "front": "L3_r1",
+      "field": "hardware_selection"
+     },
+     {
+      "front": "L3_r2",
+      "field": "hardware_selection"
+     },
+     {
+      "front": "L3_r3",
+      "field": "hardware_selection"
+     },
+     {
+      "front": "L3_r4",
+      "field": "hardware_selection"
+     }
+    ],
+    "requires_manager_confirmation": true
+   },
+   "selected_hardware": {
+    "hinges": {
+     "id": 124,
+     "sku": "CAT-00124",
+     "brand": "HETTICH",
+     "name": "Петля Hettich накладная с доводчиком",
+     "price": 357.0
+    },
+    "glass_hinges": {
+     "id": 115,
+     "sku": "CAT-00115",
+     "brand": "BOYARD",
+     "name": "Петля Боярд для узкой алюм. Рамки (с доводчиком)",
+     "price": 150.0
+    },
+    "drawers": {
+     "id": 418,
+     "sku": "CAT-00418",
+     "brand": "BOYARD",
+     "name": "Стандартный ящик тонкий СТАРТ h=167 мм",
+     "price": 2250.0
+    },
+    "lift": {
+     "id": 375,
+     "sku": "CAT-00375",
+     "brand": "DTC",
+     "name": "Подъемник DTC Top Stay SE (HK-XS) 2 рычага + 2 петли",
+     "price": 1829.0
+    },
+    "handles": {
+     "id": 493,
+     "sku": "CAT-00493",
+     "name": "Ручка торцевая",
+     "price": 550.0
+    },
+    "handle_mode": "gola"
+   },
+   "filling_seconds": 0.0035,
+   "calc_seconds": 0.0285,
+   "cost_price": 91289.48,
+   "final_cash": 303961.48,
+   "final_noncash": 333357.63,
+   "can_issue_kp": false,
+   "blocking_reasons": [
+    "Sales MVP: предварительная смета, подтверждение КП недоступно",
+    "Не подтверждено: T1_lift: hardware_selection",
+    "Не подтверждено: L3_r1: hardware_selection",
+    "Не подтверждено: L3_r2: hardware_selection",
+    "Не подтверждено: L3_r3: hardware_selection",
+    "Не подтверждено: L3_r4: hardware_selection",
+    "T1: подъёмные фасады требуют отдельной спецификации механизма",
+    "T1: специальная конструкция не проверена в сметном адаптере",
+    "U1: ограничения производителя петель не подтверждены",
+    "U2: ограничения производителя петель не подтверждены",
+    "U3: ограничения производителя петель не подтверждены",
+    "L1: ограничения производителя петель не подтверждены",
+    "L2: специальная конструкция не проверена в сметном адаптере",
+    "L3: комплектность и размеры системы ящика требуют проверки",
+    "L3: органайзер требует конкретного артикула и строки закупки",
+    "L4: ограничения производителя петель не подтверждены",
+    "L4: специальная конструкция не проверена в сметном адаптере"
+   ],
+   "warnings": [
+    "Кромка: бренд EGGER не совпадает с ЛДСП LAMARTY — проверьте, не подставлена ли кромка только из-за наличия цены",
+    "Sales MVP: предварительная смета, подтверждение КП недоступно",
+    "Не подтверждено: T1_lift: hardware_selection",
+    "Не подтверждено: L3_r1: hardware_selection",
+    "Не подтверждено: L3_r2: hardware_selection",
+    "Не подтверждено: L3_r3: hardware_selection",
+    "Не подтверждено: L3_r4: hardware_selection",
+    "T1: подъёмные фасады требуют отдельной спецификации механизма",
+    "T1: специальная конструкция не проверена в сметном адаптере",
+    "U1: ограничения производителя петель не подтверждены",
+    "U2: ограничения производителя петель не подтверждены",
+    "U3: ограничения производителя петель не подтверждены",
+    "L1: ограничения производителя петель не подтверждены",
+    "L2: специальная конструкция не проверена в сметном адаптере",
+    "L3: комплектность и размеры системы ящика требуют проверки",
+    "L3: органайзер требует конкретного артикула и строки закупки",
+    "L4: ограничения производителя петель не подтверждены",
+    "L4: специальная конструкция не проверена в сметном адаптере"
+   ],
+   "missing_prices": [],
+   "completeness": {
+    "ok": true,
+    "issues": [
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 0
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 0
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 1
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 2
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 3
+     },
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 4
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 4
+     },
+     {
+      "code": "open_niche_assumed",
+      "severity": "assumption",
+      "message": "модуль без фасадов — открытая ниша/полки, требуется подтверждение",
+      "module_index": 5
+     },
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 5
+     },
+     {
+      "code": "open_niche_assumed",
+      "severity": "assumption",
+      "message": "модуль без фасадов — открытая ниша/полки, требуется подтверждение",
+      "module_index": 6
+     },
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 6
+     },
+     {
+      "code": "drawer_series_data_missing",
+      "severity": "needs_confirmation",
+      "message": "паспортная ширина/нагрузка системы ящиков не заданы — совместимость нельзя подтвердить",
+      "module_index": 6
+     },
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 7
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 7
+     }
+    ],
+    "blocking": 0,
+    "assumptions": 2,
+    "sales_status": "proposal_only",
+    "sales_contract_issues": [
+     "Не подтверждено: T1_lift: hardware_selection",
+     "Не подтверждено: L3_r1: hardware_selection",
+     "Не подтверждено: L3_r2: hardware_selection",
+     "Не подтверждено: L3_r3: hardware_selection",
+     "Не подтверждено: L3_r4: hardware_selection",
+     "T1: подъёмные фасады требуют отдельной спецификации механизма",
+     "T1: специальная конструкция не проверена в сметном адаптере",
+     "U1: ограничения производителя петель не подтверждены",
+     "U2: ограничения производителя петель не подтверждены",
+     "U3: ограничения производителя петель не подтверждены",
+     "L1: ограничения производителя петель не подтверждены",
+     "L2: специальная конструкция не проверена в сметном адаптере",
+     "L3: комплектность и размеры системы ящика требуют проверки",
+     "L3: органайзер требует конкретного артикула и строки закупки",
+     "L4: ограничения производителя петель не подтверждены",
+     "L4: специальная конструкция не проверена в сметном адаптере"
+    ]
+   },
+   "lines": [
+    {
+     "kind": "ldsp",
+     "name": "ЛДСП LAMARTY однотон",
+     "quantity": 5.0,
+     "unit": "лист",
+     "unit_price": 5100.0,
+     "amount": 25500.0,
+     "price_source": "selected",
+     "sku": "CAT-00302",
+     "price_item_id": 302,
+     "missing": false
+    },
+    {
+     "kind": "hdf",
+     "name": "ХДФ (задние стенки)",
+     "quantity": 2.0,
+     "unit": "лист",
+     "unit_price": 1380.0,
+     "amount": 2760.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка 0,4 мм (0.4 мм)",
+     "quantity": 112.0,
+     "unit": "м",
+     "unit_price": 17.5,
+     "amount": 1960.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка 0,8 мм (0.8 мм)",
+     "quantity": 47.0,
+     "unit": "м",
+     "unit_price": 34.0,
+     "amount": 1598.0,
+     "price_source": "selected",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка МДФ 1 мм (1 мм)",
+     "quantity": 31.0,
+     "unit": "м",
+     "unit_price": 45.0,
+     "amount": 1395.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "facade",
+     "name": "Фасады EVOGLOSS 18мм",
+     "quantity": 2.792,
+     "unit": "м²",
+     "unit_price": 1990.63,
+     "amount": 5557.84,
+     "price_source": "selected",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "hinge",
+     "name": "Петли HETTICH",
+     "quantity": 14.0,
+     "unit": "шт",
+     "unit_price": 357.0,
+     "amount": 4998.0,
+     "price_source": "selected",
+     "sku": "CAT-00124",
+     "price_item_id": 124,
+     "missing": false
+    },
+    {
+     "kind": "hinge",
+     "name": "Петли для стеклянных фасадов",
+     "quantity": 6.0,
+     "unit": "шт",
+     "unit_price": 150.0,
+     "amount": 900.0,
+     "price_source": "selected",
+     "sku": "CAT-00115",
+     "price_item_id": 115,
+     "missing": false
+    },
+    {
+     "kind": "drawer",
+     "name": "Ящики",
+     "quantity": 4.0,
+     "unit": "шт",
+     "unit_price": 2250.0,
+     "amount": 9000.0,
+     "price_source": "selected",
+     "sku": "CAT-00418",
+     "price_item_id": 418,
+     "missing": false
+    },
+    {
+     "kind": "lift",
+     "name": "Подъёмник (lift)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1829.0,
+     "amount": 1829.0,
+     "price_source": "selected",
+     "sku": "CAT-00375",
+     "price_item_id": 375,
+     "missing": false
+    },
+    {
+     "kind": "gola",
+     "name": "GOLA горизонтальный (3 м)",
+     "quantity": 2.0,
+     "unit": "шт",
+     "unit_price": 3550.0,
+     "amount": 7100.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "gola",
+     "name": "GOLA вертикальный (3 м)",
+     "quantity": 2.0,
+     "unit": "шт",
+     "unit_price": 1835.0,
+     "amount": 3670.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "led",
+     "name": "LED-лента",
+     "quantity": 2.17,
+     "unit": "м",
+     "unit_price": 364.0,
+     "amount": 789.88,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "led",
+     "name": "Профиль для подсветки (3 м)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1651.0,
+     "amount": 1651.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "led",
+     "name": "Блок питания LED",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1171.0,
+     "amount": 1171.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "led",
+     "name": "Датчик LED",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1555.0,
+     "amount": 1555.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "countertop",
+     "name": "Столешница",
+     "quantity": 3.575,
+     "unit": "м",
+     "unit_price": 2500.0,
+     "amount": 8937.5,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "fastener",
+     "name": "Конфирмат 7×50",
+     "quantity": 172.0,
+     "unit": "шт",
+     "unit_price": 2.0,
+     "amount": 344.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "fastener",
+     "name": "Регулируемая опора",
+     "quantity": 18.0,
+     "unit": "шт",
+     "unit_price": 50.0,
+     "amount": 900.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "fastener",
+     "name": "Настенный подвес",
+     "quantity": 6.0,
+     "unit": "шт",
+     "unit_price": 120.0,
+     "amount": 720.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "fastener",
+     "name": "Цоколь ПВХ (4 м)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1500.0,
+     "amount": 1500.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "cutlery_tray",
+     "name": "Лоток для столовых приборов",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1200.0,
+     "amount": 1200.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "drying_rack",
+     "name": "Сушка для посуды (alba)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1700.0,
+     "amount": 1700.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "hygienic_mat",
+     "name": "Гигиенический поддон / коврик",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1700.0,
+     "amount": 1700.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "glass",
+     "name": "Стекло (clear)",
+     "quantity": 0.5,
+     "unit": "м²",
+     "unit_price": 2500.0,
+     "amount": 1247.63,
+     "price_source": "included",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "glass",
+     "name": "Стекло (clear)",
+     "quantity": 0.643,
+     "unit": "м²",
+     "unit_price": 2500.0,
+     "amount": 1605.63,
+     "price_source": "included",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    }
+   ]
+  },
+  "premium": {
+   "variant": "premium",
+   "label": "Премиум",
+   "description": "Blum и Avantech You, AVENTOS HK-XS, расширенные полки",
+   "reference": [
+    {
+     "id": "T1",
+     "name": "Высокий блок холодильника",
+     "kind": "tall_fridge",
+     "location": {
+      "zone": "высокий ряд",
+      "x_mm": 0,
+      "y_mm": 0.0
+     },
+     "width_mm": 700,
+     "height_mm": 2470,
+     "depth_mm": 600,
+     "shelves": 2,
+     "shelf_kind": "ldsp",
+     "appliance": "встраиваемый холодильник (контекст, не в цене)",
+     "purpose": "fridge_storage",
+     "evidence": "PRO100: стойка 600×2470; визуализация; общий ряд 3800",
+     "confidence": "reconstructed_from_visualization_and_pro100",
+     "fronts": [
+      {
+       "id": "T1_lift",
+       "kind": "lift",
+       "width_mm": 694,
+       "height_mm": 567.0,
+       "opening": "lift_up"
+      }
+     ]
+    },
+    {
+     "id": "U1",
+     "name": "Верхняя витрина левая",
+     "kind": "upper_glass",
+     "location": {
+      "zone": "верхний ряд",
+      "x_mm": 700,
+      "y_mm": 1500
+     },
+     "width_mm": 700,
+     "height_mm": 720,
+     "depth_mm": 350,
+     "shelves": 3,
+     "shelf_kind": "glass",
+     "appliance": null,
+     "purpose": "cups",
+     "evidence": "подтверждено менеджером: 700×720×350",
+     "confidence": "confirmed",
+     "fronts": [
+      {
+       "id": "U1_d1",
+       "kind": "hinged",
+       "width_mm": 694.0,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "glass"
+      }
+     ]
+    },
+    {
+     "id": "U2",
+     "name": "Верхняя витрина правая",
+     "kind": "upper_glass",
+     "location": {
+      "zone": "верхний ряд",
+      "x_mm": 1800,
+      "y_mm": 1500
+     },
+     "width_mm": 900,
+     "height_mm": 720,
+     "depth_mm": 350,
+     "shelves": 3,
+     "shelf_kind": "glass",
+     "appliance": null,
+     "purpose": "dishes",
+     "evidence": "подтверждено менеджером: 900×720×350",
+     "confidence": "confirmed",
+     "fronts": [
+      {
+       "id": "U2_d1",
+       "kind": "hinged",
+       "width_mm": 894.0,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "glass"
+      }
+     ]
+    },
+    {
+     "id": "U3",
+     "name": "Верхний шкаф правый",
+     "kind": "upper",
+     "location": {
+      "zone": "верхний ряд",
+      "x_mm": 2700,
+      "y_mm": 1500
+     },
+     "width_mm": 1100,
+     "height_mm": 720,
+     "depth_mm": 350,
+     "shelves": 3,
+     "shelf_kind": "ldsp",
+     "appliance": null,
+     "purpose": "dry_goods",
+     "evidence": "полная визуализация; остаток ряда 3800",
+     "confidence": "reconstructed_from_visualization_and_pro100",
+     "fronts": [
+      {
+       "id": "U3_d1",
+       "kind": "hinged",
+       "width_mm": 362.7,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      },
+      {
+       "id": "U3_d2",
+       "kind": "hinged",
+       "width_mm": 362.7,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      },
+      {
+       "id": "U3_d3",
+       "kind": "hinged",
+       "width_mm": 362.7,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      }
+     ]
+    },
+    {
+     "id": "L1",
+     "name": "Нижняя база левая",
+     "kind": "lower",
+     "location": {
+      "zone": "нижний ряд",
+      "x_mm": 700,
+      "y_mm": 0.0
+     },
+     "width_mm": 700,
+     "height_mm": 820,
+     "depth_mm": 560,
+     "shelves": 2,
+     "shelf_kind": "ldsp",
+     "appliance": null,
+     "purpose": "pots",
+     "evidence": "подтверждено менеджером: 700×820×560",
+     "confidence": "confirmed",
+     "fronts": [
+      {
+       "id": "L1_d1",
+       "kind": "hinged",
+       "width_mm": 345.5,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      },
+      {
+       "id": "L1_d2",
+       "kind": "hinged",
+       "width_mm": 345.5,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      }
+     ]
+    },
+    {
+     "id": "L2",
+     "name": "Нижняя база с духовкой",
+     "kind": "lower_oven",
+     "location": {
+      "zone": "нижний ряд",
+      "x_mm": 1400,
+      "y_mm": 0.0
+     },
+     "width_mm": 800,
+     "height_mm": 820,
+     "depth_mm": 560,
+     "shelves": 0,
+     "shelf_kind": "ldsp",
+     "appliance": "духовой шкаф (контекст, не в цене)",
+     "purpose": "oven_appliance_space",
+     "evidence": "подтверждено менеджером: 800×820×560; техника — контекст",
+     "confidence": "confirmed",
+     "fronts": []
+    },
+    {
+     "id": "L3",
+     "name": "Нижняя база с ящиками",
+     "kind": "lower_drawers",
+     "location": {
+      "zone": "нижний ряд",
+      "x_mm": 2200,
+      "y_mm": 0.0
+     },
+     "width_mm": 600,
+     "height_mm": 820,
+     "depth_mm": 560,
+     "shelves": 0,
+     "shelf_kind": "ldsp",
+     "appliance": null,
+     "purpose": "drawer_storage",
+     "evidence": "4 короба Tandem 526 мм + визуализация; уточнение к 800",
+     "confidence": "confirmed",
+     "fronts": [
+      {
+       "id": "L3_r1",
+       "kind": "drawer",
+       "width_mm": 594,
+       "height_mm": 176.2,
+       "opening": "pull_out",
+       "storage_class": "shallow",
+       "purpose": "cutlery"
+      },
+      {
+       "id": "L3_r2",
+       "kind": "drawer",
+       "width_mm": 594,
+       "height_mm": 176.2,
+       "opening": "pull_out",
+       "storage_class": "deep",
+       "purpose": "small_accessories"
+      },
+      {
+       "id": "L3_r3",
+       "kind": "drawer",
+       "width_mm": 594,
+       "height_mm": 176.2,
+       "opening": "pull_out",
+       "storage_class": "deep",
+       "purpose": "pots"
+      },
+      {
+       "id": "L3_r4",
+       "kind": "drawer",
+       "width_mm": 594,
+       "height_mm": 176.2,
+       "opening": "pull_out",
+       "storage_class": "deep",
+       "purpose": "dry_goods"
+      }
+     ]
+    },
+    {
+     "id": "L4",
+     "name": "Нижняя база под мойку",
+     "kind": "lower_sink",
+     "location": {
+      "zone": "нижний ряд",
+      "x_mm": 2800,
+      "y_mm": 0.0
+     },
+     "width_mm": 1000,
+     "height_mm": 820,
+     "depth_mm": 560,
+     "shelves": 2,
+     "shelf_kind": "ldsp",
+     "appliance": null,
+     "purpose": "sink_cleaning",
+     "evidence": "полная визуализация; столешница 990 из PRO100",
+     "confidence": "reconstructed_from_visualization_and_pro100",
+     "fronts": [
+      {
+       "id": "L4_d1",
+       "kind": "hinged",
+       "width_mm": 495.5,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      },
+      {
+       "id": "L4_d2",
+       "kind": "hinged",
+       "width_mm": 495.5,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      }
+     ]
+    }
+   ],
+   "filling": {
+    "rule_version": "kitchen-filling-v0.1",
+    "purpose_counts": {
+     "cups": 1,
+     "cutlery": 1,
+     "dishes": 1,
+     "drawer_storage": 1,
+     "dry_goods": 2,
+     "fridge_storage": 1,
+     "oven_appliance_space": 1,
+     "pots": 2,
+     "sink_cleaning": 1,
+     "small_accessories": 1
+    },
+    "unresolved": [
+     {
+      "front": "T1_lift",
+      "field": "hardware_selection"
+     },
+     {
+      "front": "L3_r1",
+      "field": "hardware_selection"
+     },
+     {
+      "front": "L3_r2",
+      "field": "hardware_selection"
+     },
+     {
+      "front": "L3_r3",
+      "field": "hardware_selection"
+     },
+     {
+      "front": "L3_r4",
+      "field": "hardware_selection"
+     }
+    ],
+    "requires_manager_confirmation": true
+   },
+   "selected_hardware": {
+    "hinges": {
+     "id": 357,
+     "sku": "CAT-00357",
+     "brand": "BLUM",
+     "name": "Петля Блюм накладная 110°",
+     "price": 490.0
+    },
+    "glass_hinges": {
+     "id": 363,
+     "sku": "CAT-00363",
+     "brand": "BLUM",
+     "name": "Петля Блюм для узкой алюм. Рамки черная",
+     "price": 589.0
+    },
+    "drawers": {
+     "id": 388,
+     "sku": "CAT-00388",
+     "brand": "BLUM",
+     "name": "Ящик Avantech You высота 187мм (с доводчиком)",
+     "price": 6254.0
+    },
+    "lift": {
+     "id": 366,
+     "sku": "CAT-00366",
+     "brand": "BLUM",
+     "name": "Поворотный подъемник HK-XS (2 рычага) с доводчиком",
+     "price": 3869.0
+    },
+    "handles": {
+     "id": 493,
+     "sku": "CAT-00493",
+     "name": "Ручка торцевая",
+     "price": 550.0
+    },
+    "handle_mode": "gola"
+   },
+   "filling_seconds": 0.0004,
+   "calc_seconds": 0.0042,
+   "cost_price": 117143.48,
+   "final_cash": 386051.48,
+   "final_noncash": 423656.63,
+   "can_issue_kp": false,
+   "blocking_reasons": [
+    "Sales MVP: предварительная смета, подтверждение КП недоступно",
+    "Не подтверждено: T1_lift: hardware_selection",
+    "Не подтверждено: L3_r1: hardware_selection",
+    "Не подтверждено: L3_r2: hardware_selection",
+    "Не подтверждено: L3_r3: hardware_selection",
+    "Не подтверждено: L3_r4: hardware_selection",
+    "T1: подъёмные фасады требуют отдельной спецификации механизма",
+    "T1: специальная конструкция не проверена в сметном адаптере",
+    "U1: ограничения производителя петель не подтверждены",
+    "U2: ограничения производителя петель не подтверждены",
+    "U3: ограничения производителя петель не подтверждены",
+    "L1: ограничения производителя петель не подтверждены",
+    "L2: специальная конструкция не проверена в сметном адаптере",
+    "L3: комплектность и размеры системы ящика требуют проверки",
+    "L3: органайзер требует конкретного артикула и строки закупки",
+    "L4: ограничения производителя петель не подтверждены",
+    "L4: специальная конструкция не проверена в сметном адаптере"
+   ],
+   "warnings": [
+    "Кромка: бренд EGGER не совпадает с ЛДСП LAMARTY — проверьте, не подставлена ли кромка только из-за наличия цены",
+    "Sales MVP: предварительная смета, подтверждение КП недоступно",
+    "Не подтверждено: T1_lift: hardware_selection",
+    "Не подтверждено: L3_r1: hardware_selection",
+    "Не подтверждено: L3_r2: hardware_selection",
+    "Не подтверждено: L3_r3: hardware_selection",
+    "Не подтверждено: L3_r4: hardware_selection",
+    "T1: подъёмные фасады требуют отдельной спецификации механизма",
+    "T1: специальная конструкция не проверена в сметном адаптере",
+    "U1: ограничения производителя петель не подтверждены",
+    "U2: ограничения производителя петель не подтверждены",
+    "U3: ограничения производителя петель не подтверждены",
+    "L1: ограничения производителя петель не подтверждены",
+    "L2: специальная конструкция не проверена в сметном адаптере",
+    "L3: комплектность и размеры системы ящика требуют проверки",
+    "L3: органайзер требует конкретного артикула и строки закупки",
+    "L4: ограничения производителя петель не подтверждены",
+    "L4: специальная конструкция не проверена в сметном адаптере"
+   ],
+   "missing_prices": [],
+   "completeness": {
+    "ok": true,
+    "issues": [
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 0
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 0
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 1
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 2
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 3
+     },
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 4
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 4
+     },
+     {
+      "code": "open_niche_assumed",
+      "severity": "assumption",
+      "message": "модуль без фасадов — открытая ниша/полки, требуется подтверждение",
+      "module_index": 5
+     },
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 5
+     },
+     {
+      "code": "open_niche_assumed",
+      "severity": "assumption",
+      "message": "модуль без фасадов — открытая ниша/полки, требуется подтверждение",
+      "module_index": 6
+     },
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 6
+     },
+     {
+      "code": "drawer_series_data_missing",
+      "severity": "needs_confirmation",
+      "message": "паспортная ширина/нагрузка системы ящиков не заданы — совместимость нельзя подтвердить",
+      "module_index": 6
+     },
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 7
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 7
+     }
+    ],
+    "blocking": 0,
+    "assumptions": 2,
+    "sales_status": "proposal_only",
+    "sales_contract_issues": [
+     "Не подтверждено: T1_lift: hardware_selection",
+     "Не подтверждено: L3_r1: hardware_selection",
+     "Не подтверждено: L3_r2: hardware_selection",
+     "Не подтверждено: L3_r3: hardware_selection",
+     "Не подтверждено: L3_r4: hardware_selection",
+     "T1: подъёмные фасады требуют отдельной спецификации механизма",
+     "T1: специальная конструкция не проверена в сметном адаптере",
+     "U1: ограничения производителя петель не подтверждены",
+     "U2: ограничения производителя петель не подтверждены",
+     "U3: ограничения производителя петель не подтверждены",
+     "L1: ограничения производителя петель не подтверждены",
+     "L2: специальная конструкция не проверена в сметном адаптере",
+     "L3: комплектность и размеры системы ящика требуют проверки",
+     "L3: органайзер требует конкретного артикула и строки закупки",
+     "L4: ограничения производителя петель не подтверждены",
+     "L4: специальная конструкция не проверена в сметном адаптере"
+    ]
+   },
+   "lines": [
+    {
+     "kind": "ldsp",
+     "name": "ЛДСП LAMARTY однотон",
+     "quantity": 5.0,
+     "unit": "лист",
+     "unit_price": 5100.0,
+     "amount": 25500.0,
+     "price_source": "selected",
+     "sku": "CAT-00302",
+     "price_item_id": 302,
+     "missing": false
+    },
+    {
+     "kind": "hdf",
+     "name": "ХДФ (задние стенки)",
+     "quantity": 2.0,
+     "unit": "лист",
+     "unit_price": 1380.0,
+     "amount": 2760.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка 0,4 мм (0.4 мм)",
+     "quantity": 120.0,
+     "unit": "м",
+     "unit_price": 17.5,
+     "amount": 2100.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка 0,8 мм (0.8 мм)",
+     "quantity": 51.0,
+     "unit": "м",
+     "unit_price": 34.0,
+     "amount": 1734.0,
+     "price_source": "selected",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка МДФ 1 мм (1 мм)",
+     "quantity": 31.0,
+     "unit": "м",
+     "unit_price": 45.0,
+     "amount": 1395.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "facade",
+     "name": "Фасады EVOGLOSS 18мм",
+     "quantity": 2.792,
+     "unit": "м²",
+     "unit_price": 1990.63,
+     "amount": 5557.84,
+     "price_source": "selected",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "hinge",
+     "name": "Петли BLUM",
+     "quantity": 14.0,
+     "unit": "шт",
+     "unit_price": 490.0,
+     "amount": 6860.0,
+     "price_source": "selected",
+     "sku": "CAT-00357",
+     "price_item_id": 357,
+     "missing": false
+    },
+    {
+     "kind": "hinge",
+     "name": "Петли для стеклянных фасадов",
+     "quantity": 6.0,
+     "unit": "шт",
+     "unit_price": 589.0,
+     "amount": 3534.0,
+     "price_source": "selected",
+     "sku": "CAT-00363",
+     "price_item_id": 363,
+     "missing": false
+    },
+    {
+     "kind": "drawer",
+     "name": "Ящики",
+     "quantity": 4.0,
+     "unit": "шт",
+     "unit_price": 6254.0,
+     "amount": 25016.0,
+     "price_source": "selected",
+     "sku": "CAT-00388",
+     "price_item_id": 388,
+     "missing": false
+    },
+    {
+     "kind": "lift",
+     "name": "Подъёмник (lift)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 3869.0,
+     "amount": 3869.0,
+     "price_source": "selected",
+     "sku": "CAT-00366",
+     "price_item_id": 366,
+     "missing": false
+    },
+    {
+     "kind": "gola",
+     "name": "GOLA горизонтальный (3 м)",
+     "quantity": 2.0,
+     "unit": "шт",
+     "unit_price": 3550.0,
+     "amount": 7100.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "gola",
+     "name": "GOLA вертикальный (3 м)",
+     "quantity": 2.0,
+     "unit": "шт",
+     "unit_price": 1835.0,
+     "amount": 3670.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "led",
+     "name": "LED-лента",
+     "quantity": 2.17,
+     "unit": "м",
+     "unit_price": 364.0,
+     "amount": 789.88,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "led",
+     "name": "Профиль для подсветки (3 м)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1651.0,
+     "amount": 1651.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "led",
+     "name": "Блок питания LED",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1171.0,
+     "amount": 1171.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "led",
+     "name": "Датчик LED",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1555.0,
+     "amount": 1555.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "countertop",
+     "name": "Столешница",
+     "quantity": 3.575,
+     "unit": "м",
+     "unit_price": 2500.0,
+     "amount": 8937.5,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "fastener",
+     "name": "Конфирмат 7×50",
+     "quantity": 185.0,
+     "unit": "шт",
+     "unit_price": 2.0,
+     "amount": 370.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "fastener",
+     "name": "Регулируемая опора",
+     "quantity": 18.0,
+     "unit": "шт",
+     "unit_price": 50.0,
+     "amount": 900.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "fastener",
+     "name": "Настенный подвес",
+     "quantity": 6.0,
+     "unit": "шт",
+     "unit_price": 120.0,
+     "amount": 720.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "fastener",
+     "name": "Цоколь ПВХ (4 м)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1500.0,
+     "amount": 1500.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "cutlery_tray",
+     "name": "Лоток для столовых приборов",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 2400.0,
+     "amount": 2400.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "drying_rack",
+     "name": "Сушка для посуды (alba)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 3500.0,
+     "amount": 3500.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "hygienic_mat",
+     "name": "Гигиенический поддон / коврик",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1700.0,
+     "amount": 1700.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "glass",
+     "name": "Стекло (clear)",
+     "quantity": 0.5,
+     "unit": "м²",
+     "unit_price": 2500.0,
+     "amount": 1247.63,
+     "price_source": "included",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "glass",
+     "name": "Стекло (clear)",
+     "quantity": 0.643,
+     "unit": "м²",
+     "unit_price": 2500.0,
+     "amount": 1605.63,
+     "price_source": "included",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    }
+   ]
+  },
+  "vip": {
+   "variant": "vip",
+   "label": "VIP",
+   "description": "Blum LEGRABOX, AVENTOS HK top, максимальное наполнение",
+   "reference": [
+    {
+     "id": "T1",
+     "name": "Высокий блок холодильника",
+     "kind": "tall_fridge",
+     "location": {
+      "zone": "высокий ряд",
+      "x_mm": 0,
+      "y_mm": 0.0
+     },
+     "width_mm": 700,
+     "height_mm": 2470,
+     "depth_mm": 600,
+     "shelves": 3,
+     "shelf_kind": "ldsp",
+     "appliance": "встраиваемый холодильник (контекст, не в цене)",
+     "purpose": "fridge_storage",
+     "evidence": "PRO100: стойка 600×2470; визуализация; общий ряд 3800",
+     "confidence": "reconstructed_from_visualization_and_pro100",
+     "fronts": [
+      {
+       "id": "T1_lift",
+       "kind": "lift",
+       "width_mm": 694,
+       "height_mm": 567.0,
+       "opening": "lift_up"
+      }
+     ]
+    },
+    {
+     "id": "U1",
+     "name": "Верхняя витрина левая",
+     "kind": "upper_glass",
+     "location": {
+      "zone": "верхний ряд",
+      "x_mm": 700,
+      "y_mm": 1500
+     },
+     "width_mm": 700,
+     "height_mm": 720,
+     "depth_mm": 350,
+     "shelves": 3,
+     "shelf_kind": "glass",
+     "appliance": null,
+     "purpose": "cups",
+     "evidence": "подтверждено менеджером: 700×720×350",
+     "confidence": "confirmed",
+     "fronts": [
+      {
+       "id": "U1_d1",
+       "kind": "hinged",
+       "width_mm": 694.0,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "glass"
+      }
+     ]
+    },
+    {
+     "id": "U2",
+     "name": "Верхняя витрина правая",
+     "kind": "upper_glass",
+     "location": {
+      "zone": "верхний ряд",
+      "x_mm": 1800,
+      "y_mm": 1500
+     },
+     "width_mm": 900,
+     "height_mm": 720,
+     "depth_mm": 350,
+     "shelves": 3,
+     "shelf_kind": "glass",
+     "appliance": null,
+     "purpose": "dishes",
+     "evidence": "подтверждено менеджером: 900×720×350",
+     "confidence": "confirmed",
+     "fronts": [
+      {
+       "id": "U2_d1",
+       "kind": "hinged",
+       "width_mm": 894.0,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "glass"
+      }
+     ]
+    },
+    {
+     "id": "U3",
+     "name": "Верхний шкаф правый",
+     "kind": "upper",
+     "location": {
+      "zone": "верхний ряд",
+      "x_mm": 2700,
+      "y_mm": 1500
+     },
+     "width_mm": 1100,
+     "height_mm": 720,
+     "depth_mm": 350,
+     "shelves": 4,
+     "shelf_kind": "ldsp",
+     "appliance": null,
+     "purpose": "dry_goods",
+     "evidence": "полная визуализация; остаток ряда 3800",
+     "confidence": "reconstructed_from_visualization_and_pro100",
+     "fronts": [
+      {
+       "id": "U3_d1",
+       "kind": "hinged",
+       "width_mm": 362.7,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      },
+      {
+       "id": "U3_d2",
+       "kind": "hinged",
+       "width_mm": 362.7,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      },
+      {
+       "id": "U3_d3",
+       "kind": "hinged",
+       "width_mm": 362.7,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      }
+     ]
+    },
+    {
+     "id": "L1",
+     "name": "Нижняя база левая",
+     "kind": "lower",
+     "location": {
+      "zone": "нижний ряд",
+      "x_mm": 700,
+      "y_mm": 0.0
+     },
+     "width_mm": 700,
+     "height_mm": 820,
+     "depth_mm": 560,
+     "shelves": 3,
+     "shelf_kind": "ldsp",
+     "appliance": null,
+     "purpose": "pots",
+     "evidence": "подтверждено менеджером: 700×820×560",
+     "confidence": "confirmed",
+     "fronts": [
+      {
+       "id": "L1_d1",
+       "kind": "hinged",
+       "width_mm": 345.5,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      },
+      {
+       "id": "L1_d2",
+       "kind": "hinged",
+       "width_mm": 345.5,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      }
+     ]
+    },
+    {
+     "id": "L2",
+     "name": "Нижняя база с духовкой",
+     "kind": "lower_oven",
+     "location": {
+      "zone": "нижний ряд",
+      "x_mm": 1400,
+      "y_mm": 0.0
+     },
+     "width_mm": 800,
+     "height_mm": 820,
+     "depth_mm": 560,
+     "shelves": 0,
+     "shelf_kind": "ldsp",
+     "appliance": "духовой шкаф (контекст, не в цене)",
+     "purpose": "oven_appliance_space",
+     "evidence": "подтверждено менеджером: 800×820×560; техника — контекст",
+     "confidence": "confirmed",
+     "fronts": []
+    },
+    {
+     "id": "L3",
+     "name": "Нижняя база с ящиками",
+     "kind": "lower_drawers",
+     "location": {
+      "zone": "нижний ряд",
+      "x_mm": 2200,
+      "y_mm": 0.0
+     },
+     "width_mm": 600,
+     "height_mm": 820,
+     "depth_mm": 560,
+     "shelves": 0,
+     "shelf_kind": "ldsp",
+     "appliance": null,
+     "purpose": "drawer_storage",
+     "evidence": "4 короба Tandem 526 мм + визуализация; уточнение к 800",
+     "confidence": "confirmed",
+     "fronts": [
+      {
+       "id": "L3_r1",
+       "kind": "drawer",
+       "width_mm": 594,
+       "height_mm": 176.2,
+       "opening": "pull_out",
+       "storage_class": "shallow",
+       "purpose": "cutlery"
+      },
+      {
+       "id": "L3_r2",
+       "kind": "drawer",
+       "width_mm": 594,
+       "height_mm": 176.2,
+       "opening": "pull_out",
+       "storage_class": "deep",
+       "purpose": "small_accessories"
+      },
+      {
+       "id": "L3_r3",
+       "kind": "drawer",
+       "width_mm": 594,
+       "height_mm": 176.2,
+       "opening": "pull_out",
+       "storage_class": "deep",
+       "purpose": "cookware"
+      },
+      {
+       "id": "L3_r4",
+       "kind": "drawer",
+       "width_mm": 594,
+       "height_mm": 176.2,
+       "opening": "pull_out",
+       "storage_class": "deep",
+       "purpose": "pantry_stock"
+      }
+     ]
+    },
+    {
+     "id": "L4",
+     "name": "Нижняя база под мойку",
+     "kind": "lower_sink",
+     "location": {
+      "zone": "нижний ряд",
+      "x_mm": 2800,
+      "y_mm": 0.0
+     },
+     "width_mm": 1000,
+     "height_mm": 820,
+     "depth_mm": 560,
+     "shelves": 3,
+     "shelf_kind": "ldsp",
+     "appliance": null,
+     "purpose": "sink_cleaning",
+     "evidence": "полная визуализация; столешница 990 из PRO100",
+     "confidence": "reconstructed_from_visualization_and_pro100",
+     "fronts": [
+      {
+       "id": "L4_d1",
+       "kind": "hinged",
+       "width_mm": 495.5,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      },
+      {
+       "id": "L4_d2",
+       "kind": "hinged",
+       "width_mm": 495.5,
+       "height_mm": 714,
+       "opening": "swing",
+       "material": "mdf"
+      }
+     ]
+    }
+   ],
+   "filling": {
+    "rule_version": "kitchen-filling-v0.1",
+    "purpose_counts": {
+     "cookware": 1,
+     "cups": 1,
+     "cutlery": 1,
+     "dishes": 1,
+     "drawer_storage": 1,
+     "dry_goods": 1,
+     "fridge_storage": 1,
+     "oven_appliance_space": 1,
+     "pantry_stock": 1,
+     "pots": 1,
+     "sink_cleaning": 1,
+     "small_accessories": 1
+    },
+    "unresolved": [
+     {
+      "front": "T1_lift",
+      "field": "hardware_selection"
+     },
+     {
+      "front": "L3_r1",
+      "field": "hardware_selection"
+     },
+     {
+      "front": "L3_r2",
+      "field": "hardware_selection"
+     },
+     {
+      "front": "L3_r3",
+      "field": "hardware_selection"
+     },
+     {
+      "front": "L3_r4",
+      "field": "hardware_selection"
+     }
+    ],
+    "requires_manager_confirmation": true
+   },
+   "selected_hardware": {
+    "hinges": {
+     "id": 357,
+     "sku": "CAT-00357",
+     "brand": "BLUM",
+     "name": "Петля Блюм накладная 110°",
+     "price": 490.0
+    },
+    "glass_hinges": {
+     "id": 363,
+     "sku": "CAT-00363",
+     "brand": "BLUM",
+     "name": "Петля Блюм для узкой алюм. Рамки черная",
+     "price": 589.0
+    },
+    "drawers": {
+     "id": 406,
+     "sku": "CAT-00406",
+     "brand": "BLUM",
+     "name": "Ящик LEGRABOX 193 мм",
+     "price": 9200.0
+    },
+    "lift": {
+     "id": 371,
+     "sku": "CAT-00371",
+     "brand": "BLUM",
+     "name": "Поворотный подъемник HK top с доводчиком",
+     "price": 7600.0
+    },
+    "handles": {
+     "id": 493,
+     "sku": "CAT-00493",
+     "name": "Ручка торцевая",
+     "price": 550.0
+    },
+    "handle_mode": "gola"
+   },
+   "filling_seconds": 0.0004,
+   "calc_seconds": 0.0059,
+   "cost_price": 133304.98,
+   "final_cash": 437362.98,
+   "final_noncash": 480099.28,
+   "can_issue_kp": false,
+   "blocking_reasons": [
+    "Sales MVP: предварительная смета, подтверждение КП недоступно",
+    "Не подтверждено: T1_lift: hardware_selection",
+    "Не подтверждено: L3_r1: hardware_selection",
+    "Не подтверждено: L3_r2: hardware_selection",
+    "Не подтверждено: L3_r3: hardware_selection",
+    "Не подтверждено: L3_r4: hardware_selection",
+    "T1: подъёмные фасады требуют отдельной спецификации механизма",
+    "T1: специальная конструкция не проверена в сметном адаптере",
+    "U1: ограничения производителя петель не подтверждены",
+    "U2: ограничения производителя петель не подтверждены",
+    "U3: ограничения производителя петель не подтверждены",
+    "L1: ограничения производителя петель не подтверждены",
+    "L2: специальная конструкция не проверена в сметном адаптере",
+    "L3: комплектность и размеры системы ящика требуют проверки",
+    "L3: органайзер требует конкретного артикула и строки закупки",
+    "L4: ограничения производителя петель не подтверждены",
+    "L4: специальная конструкция не проверена в сметном адаптере"
+   ],
+   "warnings": [
+    "Кромка: бренд EGGER не совпадает с ЛДСП LAMARTY — проверьте, не подставлена ли кромка только из-за наличия цены",
+    "Sales MVP: предварительная смета, подтверждение КП недоступно",
+    "Не подтверждено: T1_lift: hardware_selection",
+    "Не подтверждено: L3_r1: hardware_selection",
+    "Не подтверждено: L3_r2: hardware_selection",
+    "Не подтверждено: L3_r3: hardware_selection",
+    "Не подтверждено: L3_r4: hardware_selection",
+    "T1: подъёмные фасады требуют отдельной спецификации механизма",
+    "T1: специальная конструкция не проверена в сметном адаптере",
+    "U1: ограничения производителя петель не подтверждены",
+    "U2: ограничения производителя петель не подтверждены",
+    "U3: ограничения производителя петель не подтверждены",
+    "L1: ограничения производителя петель не подтверждены",
+    "L2: специальная конструкция не проверена в сметном адаптере",
+    "L3: комплектность и размеры системы ящика требуют проверки",
+    "L3: органайзер требует конкретного артикула и строки закупки",
+    "L4: ограничения производителя петель не подтверждены",
+    "L4: специальная конструкция не проверена в сметном адаптере"
+   ],
+   "missing_prices": [],
+   "completeness": {
+    "ok": true,
+    "issues": [
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 0
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 0
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 1
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 2
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 3
+     },
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 4
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 4
+     },
+     {
+      "code": "open_niche_assumed",
+      "severity": "assumption",
+      "message": "модуль без фасадов — открытая ниша/полки, требуется подтверждение",
+      "module_index": 5
+     },
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 5
+     },
+     {
+      "code": "open_niche_assumed",
+      "severity": "assumption",
+      "message": "модуль без фасадов — открытая ниша/полки, требуется подтверждение",
+      "module_index": 6
+     },
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 6
+     },
+     {
+      "code": "drawer_series_data_missing",
+      "severity": "needs_confirmation",
+      "message": "паспортная ширина/нагрузка системы ящиков не заданы — совместимость нельзя подтвердить",
+      "module_index": 6
+     },
+     {
+      "code": "back_wall_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "задняя стенка не подтверждена исходными данными",
+      "module_index": 7
+     },
+     {
+      "code": "hinge_count_unconfirmed",
+      "severity": "needs_confirmation",
+      "message": "количество установленных петель не подтверждено (расчётное значение не считается подтверждением)",
+      "module_index": 7
+     }
+    ],
+    "blocking": 0,
+    "assumptions": 2,
+    "sales_status": "proposal_only",
+    "sales_contract_issues": [
+     "Не подтверждено: T1_lift: hardware_selection",
+     "Не подтверждено: L3_r1: hardware_selection",
+     "Не подтверждено: L3_r2: hardware_selection",
+     "Не подтверждено: L3_r3: hardware_selection",
+     "Не подтверждено: L3_r4: hardware_selection",
+     "T1: подъёмные фасады требуют отдельной спецификации механизма",
+     "T1: специальная конструкция не проверена в сметном адаптере",
+     "U1: ограничения производителя петель не подтверждены",
+     "U2: ограничения производителя петель не подтверждены",
+     "U3: ограничения производителя петель не подтверждены",
+     "L1: ограничения производителя петель не подтверждены",
+     "L2: специальная конструкция не проверена в сметном адаптере",
+     "L3: комплектность и размеры системы ящика требуют проверки",
+     "L3: органайзер требует конкретного артикула и строки закупки",
+     "L4: ограничения производителя петель не подтверждены",
+     "L4: специальная конструкция не проверена в сметном адаптере"
+    ]
+   },
+   "lines": [
+    {
+     "kind": "ldsp",
+     "name": "ЛДСП LAMARTY однотон",
+     "quantity": 5.0,
+     "unit": "лист",
+     "unit_price": 5100.0,
+     "amount": 25500.0,
+     "price_source": "selected",
+     "sku": "CAT-00302",
+     "price_item_id": 302,
+     "missing": false
+    },
+    {
+     "kind": "hdf",
+     "name": "ХДФ (задние стенки)",
+     "quantity": 2.0,
+     "unit": "лист",
+     "unit_price": 1380.0,
+     "amount": 2760.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка 0,4 мм (0.4 мм)",
+     "quantity": 127.0,
+     "unit": "м",
+     "unit_price": 17.5,
+     "amount": 2222.5,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка 0,8 мм (0.8 мм)",
+     "quantity": 55.0,
+     "unit": "м",
+     "unit_price": 34.0,
+     "amount": 1870.0,
+     "price_source": "selected",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "edge",
+     "name": "Кромка МДФ 1 мм (1 мм)",
+     "quantity": 31.0,
+     "unit": "м",
+     "unit_price": 45.0,
+     "amount": 1395.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "facade",
+     "name": "Фасады EVOGLOSS 18мм",
+     "quantity": 2.792,
+     "unit": "м²",
+     "unit_price": 1990.63,
+     "amount": 5557.84,
+     "price_source": "selected",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "hinge",
+     "name": "Петли BLUM",
+     "quantity": 14.0,
+     "unit": "шт",
+     "unit_price": 490.0,
+     "amount": 6860.0,
+     "price_source": "selected",
+     "sku": "CAT-00357",
+     "price_item_id": 357,
+     "missing": false
+    },
+    {
+     "kind": "hinge",
+     "name": "Петли для стеклянных фасадов",
+     "quantity": 6.0,
+     "unit": "шт",
+     "unit_price": 589.0,
+     "amount": 3534.0,
+     "price_source": "selected",
+     "sku": "CAT-00363",
+     "price_item_id": 363,
+     "missing": false
+    },
+    {
+     "kind": "drawer",
+     "name": "Ящики",
+     "quantity": 4.0,
+     "unit": "шт",
+     "unit_price": 9200.0,
+     "amount": 36800.0,
+     "price_source": "selected",
+     "sku": "CAT-00406",
+     "price_item_id": 406,
+     "missing": false
+    },
+    {
+     "kind": "lift",
+     "name": "Подъёмник (lift)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 7600.0,
+     "amount": 7600.0,
+     "price_source": "selected",
+     "sku": "CAT-00371",
+     "price_item_id": 371,
+     "missing": false
+    },
+    {
+     "kind": "gola",
+     "name": "GOLA горизонтальный (3 м)",
+     "quantity": 2.0,
+     "unit": "шт",
+     "unit_price": 3550.0,
+     "amount": 7100.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "gola",
+     "name": "GOLA вертикальный (3 м)",
+     "quantity": 2.0,
+     "unit": "шт",
+     "unit_price": 1835.0,
+     "amount": 3670.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "led",
+     "name": "LED-лента",
+     "quantity": 2.17,
+     "unit": "м",
+     "unit_price": 364.0,
+     "amount": 789.88,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "led",
+     "name": "Профиль для подсветки (3 м)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1651.0,
+     "amount": 1651.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "led",
+     "name": "Блок питания LED",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1171.0,
+     "amount": 1171.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "led",
+     "name": "Датчик LED",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1555.0,
+     "amount": 1555.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "countertop",
+     "name": "Столешница",
+     "quantity": 3.575,
+     "unit": "м",
+     "unit_price": 2500.0,
+     "amount": 8937.5,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "fastener",
+     "name": "Конфирмат 7×50",
+     "quantity": 199.0,
+     "unit": "шт",
+     "unit_price": 2.0,
+     "amount": 398.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "fastener",
+     "name": "Регулируемая опора",
+     "quantity": 18.0,
+     "unit": "шт",
+     "unit_price": 50.0,
+     "amount": 900.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "fastener",
+     "name": "Настенный подвес",
+     "quantity": 6.0,
+     "unit": "шт",
+     "unit_price": 120.0,
+     "amount": 720.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "fastener",
+     "name": "Цоколь ПВХ (4 м)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 1500.0,
+     "amount": 1500.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "cutlery_tray",
+     "name": "Лоток для столовых приборов",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 2400.0,
+     "amount": 2400.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "drying_rack",
+     "name": "Сушка для посуды (alba)",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 3500.0,
+     "amount": 3500.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "hygienic_mat",
+     "name": "Гигиенический поддон / коврик",
+     "quantity": 1.0,
+     "unit": "шт",
+     "unit_price": 2060.0,
+     "amount": 2060.0,
+     "price_source": "price_book",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "glass",
+     "name": "Стекло (clear)",
+     "quantity": 0.5,
+     "unit": "м²",
+     "unit_price": 2500.0,
+     "amount": 1247.63,
+     "price_source": "included",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    },
+    {
+     "kind": "glass",
+     "name": "Стекло (clear)",
+     "quantity": 0.643,
+     "unit": "м²",
+     "unit_price": 2500.0,
+     "amount": 1605.63,
+     "price_source": "included",
+     "sku": "",
+     "price_item_id": null,
+     "missing": false
+    }
+   ]
+  }
+ },
+ "timing": {
+  "script_total_seconds": 4.901,
+  "manual_input_seconds": null,
+  "manual_input_note": "Время ручного ввода менеджера в этом прогоне не замерялось: эталон взят из уже подтверждённых артефактов; фиксируются только машинные этапы.",
+  "filling_check_seconds": {
+   "standard": 0.0035,
+   "premium": 0.0004,
+   "vip": 0.0004
+  },
+  "auto_calc_seconds": {
+   "standard": 0.0285,
+   "premium": 0.0042,
+   "vip": 0.0059
+  }
+ },
+ "acceptance_limits": [
+  "Движок не выпускает КП: sales_status=proposal_only и остаются неподтверждённые требования производителя/технолога.",
+  "Механизмы подъёма и стеклянные петли требуют подтверждения совместимости по требованиям производителя.",
+  "Каждая позиция с ненулевым количеством должна иметь строку; строки без цены помечены missing и блокируют КП."
+ ]
+}

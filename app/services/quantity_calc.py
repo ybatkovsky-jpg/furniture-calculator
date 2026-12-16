@@ -175,6 +175,7 @@ class MaterialQuantities:
     # Фурнитура
     hinges_count: int = 0
     hinge_brand: str = "FIRMAX"   # FIRMAX / BLUM / HETTICH
+    glass_hinges_count: int = 0   # петли для стеклянных фасадов в алюм. рамке
 
     drawers_count: int = 0
     drawer_system: str = "Tandembox"  # Tandembox / Legrabox / Boyard Start
@@ -188,6 +189,7 @@ class MaterialQuantities:
 
     # LED
     led_strip_m: float = 0
+    led_profile_count: int = 0
     led_power_supply: int = 0
     led_sensor: int = 0
 
@@ -574,7 +576,8 @@ def calculate_quantities(
             )
         )
 
-        explicit_fronts = sales_front_dimensions(getattr(module, "sales_fronts", None))
+        sales_dims = sales_front_dimensions(getattr(module, "sales_fronts", None))
+        explicit_fronts = sales_dims
         if facade_is_glass:
             explicit_fronts = None
         # Кромка фасадов (видимая со всех сторон).
@@ -722,9 +725,18 @@ def calculate_quantities(
             q.gola_horizontal_m += (module.width / 1000) * qty
             if module.type in ("penal", "column", "wardrobe", "tall_cabinet"):
                 q.gola_vertical_m += (module.height / 1000) * qty
-        if module_handle_mode == "lift" and has_doors:
+        if module_handle_mode == "lift" and has_doors and sales_dims is None:
             # Подъёмник — один на модуль (верхние базы/антресоли).
             q.lift_mechanism_count += 1 * qty
+        if sales_dims is not None:
+            # Opt-in sales estimate: подъёмный фасад — отдельный механизм,
+            # а не распашная дверь с петлями.
+            lift_fronts = sum(1 for kind, _w, _h in sales_dims if kind == "lift")
+            if lift_fronts == 0 and module_handle_mode == "lift":
+                lift_fronts = sum(
+                    1 for kind, _w, _h in sales_dims if kind == "hinged"
+                )
+            q.lift_mechanism_count += lift_fronts * qty
 
         # ── Ручки: двери + ящики (P1-04) ──
         # На раздвижные створки обычные накладные ручки не ставят — профиль-ручка
@@ -739,8 +751,13 @@ def calculate_quantities(
             and not is_sliding_module
             and module.type in HINGED_MODULE_TYPES
         ):
-            if module.facades and module.facades.get("count", 0) > 0:
-                fc = module.facades.get("count", 1)
+            if sales_dims is not None:
+                fc = sum(1 for kind, _w, _h in sales_dims if kind == "hinged")
+            elif module.facades and module.facades.get("count", 0) > 0:
+                fc = int(module.facades.get("count", 1))
+            else:
+                fc = 0
+            if fc > 0:
                 for _ in range(fc):
                     if module.height <= rules.handles_tall_threshold_mm:
                         q.handles_count += rules.handles_short_door * qty
@@ -782,6 +799,7 @@ def calculate_quantities(
                 and not has_drawers_only
                 and not is_appliance_penal
                 and module.facades
+                and sales_dims is None
             ):
                 facade_count = module.facades.get("count", 1)
                 # Высота двери = высота модуля: facades.count описывает двери РЯДОМ
@@ -810,6 +828,32 @@ def calculate_quantities(
                 )
                 q.hinge_brand = hinge_brand_key
 
+        # Opt-in sales estimate: петли считаются по фактическим размерам
+        # каждой распашной двери; подъёмные и ящичные фасады петель не
+        # получают. Стеклянная витрина использует отдельные петли рамки.
+        if (
+            sales_dims is not None
+            and module.type in HINGED_MODULE_TYPES
+            and module_handle_mode != "lift"
+            and not is_sliding_module
+        ):
+            hinge_brand_key = (hinge_brand or DEFAULT_HINGE_BRAND).upper()
+            if facade_is_glass:
+                glass_doors = sum(
+                    1 for kind, _w, _h in sales_dims if kind == "hinged"
+                )
+                # Исторический расчёт P118: 6 петель на 2 стеклянные витрины.
+                q.glass_hinges_count += 3 * glass_doors * qty
+                q.hinge_brand = hinge_brand_key
+            else:
+                for kind, _fw, fh in sales_dims:
+                    if kind != "hinged":
+                        continue
+                    q.hinges_count += hinges_per_door(
+                        fh, brand=hinge_brand_key, door_weight_kg=None
+                    ) * qty
+                q.hinge_brand = hinge_brand_key
+
         # P1-07: push-to-open — механизм на каждую петлю (цена отдельной
         # позицией; без неё строка missing и КП блокируется).
         if module_handle_mode == "push" and has_doors:
@@ -830,6 +874,18 @@ def calculate_quantities(
                     q.drawer_system = "Tandembox"
                 else:
                     q.drawer_system = "Boyard Start"
+
+        # Органайзер столовых приборов из подтверждённого наполнения:
+        # назначение ящика не остаётся текстом, а попадает в закупку.
+        sales_fronts_raw = getattr(module, "sales_fronts", None)
+        if isinstance(sales_fronts_raw, list):
+            cutlery = sum(
+                1
+                for front in sales_fronts_raw
+                if isinstance(front, dict)
+                and front.get("purpose_proposal") == "cutlery"
+            )
+            q.cutlery_tray_count += cutlery * qty
 
         # Счётчики для Gola, столешницы, крепежа
         if module.type == "lower_base":
@@ -972,6 +1028,7 @@ def calculate_quantities(
     if auto_led and rules.auto_gola and not has_spec and q.led_strip_m == 0:
         q.led_strip_m = lower_modules_width * 0.7
         if q.led_strip_m > 0:
+            q.led_profile_count = max(1, math.ceil(q.led_strip_m / 3))
             led_watt = q.led_strip_m * 9.6 * 1.2  # мощность с запасом 20%
             if q.led_power_supply == 0:
                 q.led_power_supply = max(1, math.ceil(led_watt / 100))
@@ -1014,6 +1071,8 @@ def calculate_quantities(
                 q.drying_rack_count = 1
                 q.drying_rack_type = "alba"
                 q.suggestions.append("💧 Рекомендация: сушка для посуды в верхнюю базу")
+            if q.has_sink and q.hygienic_mat_count == 0:
+                q.hygienic_mat_count = 1
 
         has_upper = any(m.type == "upper_base" for m in modules)
         has_lower = any(m.type == "lower_base" for m in modules)

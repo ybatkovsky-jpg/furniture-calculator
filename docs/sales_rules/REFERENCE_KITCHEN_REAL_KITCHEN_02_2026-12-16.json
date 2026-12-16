@@ -1,0 +1,296 @@
+{
+ "schema_version": "sales-reference-kitchen-1.0",
+ "project": "REAL-KITCHEN-02 (архивная кухня, смета P118)",
+ "status": "external_configuration_confirmed",
+ "sources": [
+  "КП 29.06: полная визуализация кухни",
+  "PRO100 details.txt/elements.txt: габариты деталей и фурнитура",
+  "кухня бюджетный.xlsx, лист «Кухня P118 »: историческая смета 2026-06-29",
+  "app/services/bazis_real_kitchen.py: подтверждённая компоновка и допущения"
+ ],
+ "scope_note": "Внешняя геометрия восстановлена по КП/визуализации, PRO100 и подтверждению менеджера. Она не получена из VLM-распознавания. Техника и столешница — контекст, вне мебельной цены.",
+ "modules": [
+  {
+   "id": "T1",
+   "name": "Высокий блок холодильника",
+   "kind": "tall_fridge",
+   "location": {
+    "zone": "высокий ряд",
+    "x_mm": 0,
+    "y_mm": 0.0
+   },
+   "width_mm": 700,
+   "height_mm": 2470,
+   "depth_mm": 600,
+   "shelves": 1,
+   "shelf_kind": "ldsp",
+   "appliance": "встраиваемый холодильник (контекст, не в цене)",
+   "purpose": "fridge_storage",
+   "evidence": "PRO100: стойка 600×2470; визуализация; общий ряд 3800",
+   "confidence": "reconstructed_from_visualization_and_pro100",
+   "fronts": [
+    {
+     "id": "T1_lift",
+     "kind": "lift",
+     "width_mm": 694,
+     "height_mm": 567.0,
+     "opening": "lift_up"
+    }
+   ]
+  },
+  {
+   "id": "U1",
+   "name": "Верхняя витрина левая",
+   "kind": "upper_glass",
+   "location": {
+    "zone": "верхний ряд",
+    "x_mm": 700,
+    "y_mm": 1500
+   },
+   "width_mm": 700,
+   "height_mm": 720,
+   "depth_mm": 350,
+   "shelves": 3,
+   "shelf_kind": "glass",
+   "appliance": null,
+   "purpose": "cups",
+   "evidence": "подтверждено менеджером: 700×720×350",
+   "confidence": "confirmed",
+   "fronts": [
+    {
+     "id": "U1_d1",
+     "kind": "hinged",
+     "width_mm": 694.0,
+     "height_mm": 714,
+     "opening": "swing",
+     "material": "glass"
+    }
+   ]
+  },
+  {
+   "id": "U2",
+   "name": "Верхняя витрина правая",
+   "kind": "upper_glass",
+   "location": {
+    "zone": "верхний ряд",
+    "x_mm": 1800,
+    "y_mm": 1500
+   },
+   "width_mm": 900,
+   "height_mm": 720,
+   "depth_mm": 350,
+   "shelves": 3,
+   "shelf_kind": "glass",
+   "appliance": null,
+   "purpose": "dishes",
+   "evidence": "подтверждено менеджером: 900×720×350",
+   "confidence": "confirmed",
+   "fronts": [
+    {
+     "id": "U2_d1",
+     "kind": "hinged",
+     "width_mm": 894.0,
+     "height_mm": 714,
+     "opening": "swing",
+     "material": "glass"
+    }
+   ]
+  },
+  {
+   "id": "U3",
+   "name": "Верхний шкаф правый",
+   "kind": "upper",
+   "location": {
+    "zone": "верхний ряд",
+    "x_mm": 2700,
+    "y_mm": 1500
+   },
+   "width_mm": 1100,
+   "height_mm": 720,
+   "depth_mm": 350,
+   "shelves": 2,
+   "shelf_kind": "ldsp",
+   "appliance": null,
+   "purpose": "dry_goods",
+   "evidence": "полная визуализация; остаток ряда 3800",
+   "confidence": "reconstructed_from_visualization_and_pro100",
+   "fronts": [
+    {
+     "id": "U3_d1",
+     "kind": "hinged",
+     "width_mm": 362.7,
+     "height_mm": 714,
+     "opening": "swing",
+     "material": "mdf"
+    },
+    {
+     "id": "U3_d2",
+     "kind": "hinged",
+     "width_mm": 362.7,
+     "height_mm": 714,
+     "opening": "swing",
+     "material": "mdf"
+    },
+    {
+     "id": "U3_d3",
+     "kind": "hinged",
+     "width_mm": 362.7,
+     "height_mm": 714,
+     "opening": "swing",
+     "material": "mdf"
+    }
+   ]
+  },
+  {
+   "id": "L1",
+   "name": "Нижняя база левая",
+   "kind": "lower",
+   "location": {
+    "zone": "нижний ряд",
+    "x_mm": 700,
+    "y_mm": 0.0
+   },
+   "width_mm": 700,
+   "height_mm": 820,
+   "depth_mm": 560,
+   "shelves": 1,
+   "shelf_kind": "ldsp",
+   "appliance": null,
+   "purpose": "pots",
+   "evidence": "подтверждено менеджером: 700×820×560",
+   "confidence": "confirmed",
+   "fronts": [
+    {
+     "id": "L1_d1",
+     "kind": "hinged",
+     "width_mm": 345.5,
+     "height_mm": 714,
+     "opening": "swing",
+     "material": "mdf"
+    },
+    {
+     "id": "L1_d2",
+     "kind": "hinged",
+     "width_mm": 345.5,
+     "height_mm": 714,
+     "opening": "swing",
+     "material": "mdf"
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "name": "Нижняя база с духовкой",
+   "kind": "lower_oven",
+   "location": {
+    "zone": "нижний ряд",
+    "x_mm": 1400,
+    "y_mm": 0.0
+   },
+   "width_mm": 800,
+   "height_mm": 820,
+   "depth_mm": 560,
+   "shelves": 0,
+   "shelf_kind": "ldsp",
+   "appliance": "духовой шкаф (контекст, не в цене)",
+   "purpose": "oven_appliance_space",
+   "evidence": "подтверждено менеджером: 800×820×560; техника — контекст",
+   "confidence": "confirmed",
+   "fronts": []
+  },
+  {
+   "id": "L3",
+   "name": "Нижняя база с ящиками",
+   "kind": "lower_drawers",
+   "location": {
+    "zone": "нижний ряд",
+    "x_mm": 2200,
+    "y_mm": 0.0
+   },
+   "width_mm": 600,
+   "height_mm": 820,
+   "depth_mm": 560,
+   "shelves": 0,
+   "shelf_kind": "ldsp",
+   "appliance": null,
+   "purpose": "drawer_storage",
+   "evidence": "4 короба Tandem 526 мм + визуализация; уточнение к 800",
+   "confidence": "confirmed",
+   "fronts": [
+    {
+     "id": "L3_r1",
+     "kind": "drawer",
+     "width_mm": 594,
+     "height_mm": 176.2,
+     "opening": "pull_out",
+     "storage_class": "shallow",
+     "purpose": "cutlery"
+    },
+    {
+     "id": "L3_r2",
+     "kind": "drawer",
+     "width_mm": 594,
+     "height_mm": 176.2,
+     "opening": "pull_out",
+     "storage_class": "deep",
+     "purpose": "utensils"
+    },
+    {
+     "id": "L3_r3",
+     "kind": "drawer",
+     "width_mm": 594,
+     "height_mm": 176.2,
+     "opening": "pull_out",
+     "storage_class": "deep",
+     "purpose": "pots"
+    },
+    {
+     "id": "L3_r4",
+     "kind": "drawer",
+     "width_mm": 594,
+     "height_mm": 176.2,
+     "opening": "pull_out",
+     "storage_class": "deep",
+     "purpose": "dry_goods"
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "name": "Нижняя база под мойку",
+   "kind": "lower_sink",
+   "location": {
+    "zone": "нижний ряд",
+    "x_mm": 2800,
+    "y_mm": 0.0
+   },
+   "width_mm": 1000,
+   "height_mm": 820,
+   "depth_mm": 560,
+   "shelves": 1,
+   "shelf_kind": "ldsp",
+   "appliance": null,
+   "purpose": "sink_cleaning",
+   "evidence": "полная визуализация; столешница 990 из PRO100",
+   "confidence": "reconstructed_from_visualization_and_pro100",
+   "fronts": [
+    {
+     "id": "L4_d1",
+     "kind": "hinged",
+     "width_mm": 495.5,
+     "height_mm": 714,
+     "opening": "swing",
+     "material": "mdf"
+    },
+    {
+     "id": "L4_d2",
+     "kind": "hinged",
+     "width_mm": 495.5,
+     "height_mm": 714,
+     "opening": "swing",
+     "material": "mdf"
+    }
+   ]
+  }
+ ]
+}

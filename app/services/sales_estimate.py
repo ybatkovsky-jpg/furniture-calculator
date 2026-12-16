@@ -134,6 +134,7 @@ def estimate_sales_kitchen(
     price_book: dict | None = None,
     zone_type: str = "Кухня",
     filling: dict | None = None,
+    options: dict | None = None,
 ) -> CalculationResult:
     if filling is None:
         filling = propose_kitchen_filling(modules)
@@ -151,6 +152,7 @@ def estimate_sales_kitchen(
         [],
         zone_type=zone_type,
         price_book=price_book,
+        options=options,
     )
     issues = sales_contract_issues(filling)
     # This MVP has no authenticated release workflow and does not yet price

@@ -236,6 +236,16 @@ def propose_kitchen_filling(
                 blockers.append({"module": mid, "field": "shelves"})
             if not purpose:
                 cabinet_candidates.append(row)
+        elif (
+            storage_fronts
+            and kind == "lower_sink"
+            and type(row.get("shelves")) is int
+            and row["shelves"] >= 0
+        ):
+            # Явно заданная полка в мойке — факт проекта, а не авто-догадка:
+            # служба мойки сама по себе полки не получает (см. тест).
+            proposal["shelves"] = row["shelves"]
+            proposal["shelf_source"] = "input_override"
 
     # Stable, whole-kitchen allocation. A second shallow drawer is not
     # automatically a second cutlery organizer. Deep drawers remain distinct.

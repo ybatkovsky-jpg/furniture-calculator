@@ -522,6 +522,20 @@ def build_cost_lines(
         field=_hinge_field(hinges),
         selection=hinges,
     )
+    glass_hinges = selected_hardware.get("glass_hinges")
+    glass_hinges_price = _price_from(glass_hinges)
+    if glass_hinges_price is None:
+        glass_hinges_price = price_book.get("glass_hinge")
+    add(
+        "hinge",
+        "Петли для стеклянных фасадов",
+        quantities.glass_hinges_count,
+        "шт",
+        glass_hinges_price,
+        "selected" if _price_from(glass_hinges) is not None else "price_book",
+        field="glass_hinges_count",
+        selection=glass_hinges,
+    )
 
     add(
         "drawer",
@@ -575,13 +589,16 @@ def build_cost_lines(
         price_book.get("push_hinge"),
         "price_book",
     )
+    lift_selection = selected_hardware.get("lift")
+    lift_price = _price_from(lift_selection)
     add(
         "lift",
         "Подъёмник (lift)",
         quantities.lift_mechanism_count,
         "шт",
-        price_book.get("lift_mechanism"),
-        "price_book",
+        lift_price if lift_price is not None else price_book.get("lift_mechanism"),
+        "selected" if lift_price is not None else "price_book",
+        selection=lift_selection,
     )
 
     # ── GOLA / LED (кухня) ─────────────────────────────────────────
@@ -612,6 +629,15 @@ def build_cost_lines(
         price_book.get("led_strip"),
         "price_book",
         field="led_strip_5m",
+    )
+    add(
+        "led",
+        "Профиль для подсветки (3 м)",
+        quantities.led_profile_count,
+        "шт",
+        price_book.get("led_profile"),
+        "price_book",
+        field="led_profile_3m",
     )
     add(
         "led",

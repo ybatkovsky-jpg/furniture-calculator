@@ -127,7 +127,10 @@ def propose_kitchen_filling(
     cabinet_candidates: list[dict] = []
 
     for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("each module must be an object")
         mid = _identifier(row.get("id"), "module id")
+        row["id"] = mid
         if mid in module_ids:
             raise ValueError(f"duplicate module: {mid}")
         module_ids.add(mid)
@@ -154,7 +157,10 @@ def propose_kitchen_filling(
             )
             proposal["note"] = "No automatic storage or shelves in service space."
         for front in row["fronts"]:
+            if not isinstance(front, dict):
+                raise ValueError(f"{mid}: each front must be an object")
             fid = _identifier(front.get("id"), "front id")
+            front["id"] = fid
             if fid in front_ids:
                 raise ValueError(f"duplicate front: {fid}")
             front_ids.add(fid)
@@ -167,6 +173,8 @@ def propose_kitchen_filling(
                     if _positive(front.get(key)) is None:
                         blockers.append({"front": fid, "field": key})
             front["hardware_requirements"] = _hardware(front, hinge_policy)
+            if any(r["status"] == "needs_selection" for r in front["hardware_requirements"]):
+                blockers.append({"front": fid, "field": "hardware_selection"})
             if front["kind"] == "drawer":
                 if front.get("purpose"):
                     explicit = _identifier(front["purpose"], "drawer purpose")
@@ -181,16 +189,26 @@ def propose_kitchen_filling(
             f["kind"] in {"hinged", "lift", "open"} for f in row["fronts"]
         ) or kind == "open"
         if storage_fronts and kind not in TECHNICAL and kind != "lower_sink":
-            if kind in shelf_defaults:
+            if type(row.get("shelves")) is int and row["shelves"] >= 0:
+                proposal["shelves"] = row["shelves"]
+                proposal["shelf_source"] = "input_override"
+            elif kind in shelf_defaults and not any(
+                f["kind"] == "drawer" for f in row["fronts"]
+            ):
                 proposal["shelves"] = shelf_defaults[kind]
                 proposal["shelf_source"] = "caller_company_default"
+            else:
+                blockers.append({"module": mid, "field": "shelves"})
             if not purpose:
                 cabinet_candidates.append(row)
 
     # Stable, whole-kitchen allocation. A second shallow drawer is not
     # automatically a second cutlery organizer. Deep drawers remain distinct.
     drawers.sort(key=lambda pair: (
-        {"prep": 0, "cooking": 1}.get(pair[0].get("zone"), 2),
+        0 if (pair[1].get("storage_class") == "shallow" and
+              pair[0].get("zone") == "prep") or (
+              pair[1].get("storage_class") == "deep" and
+              pair[0].get("zone") == "cooking") else 1,
         pair[0]["id"], pair[1]["id"],
     ))
     for row, front in drawers:

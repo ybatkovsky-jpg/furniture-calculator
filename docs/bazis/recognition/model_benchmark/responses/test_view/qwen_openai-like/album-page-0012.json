@@ -1,0 +1,38 @@
+{
+ "model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "domain": "drawing",
+ "prompt_version": "b0f04965",
+ "result": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "другое",
+  "total_width_mm": null,
+  "width_source": "unknown",
+  "dimension_chains": [],
+  "modules": [],
+  "equipment": [],
+  "decor": [],
+  "materials": [],
+  "notes": "Отсутствуют размерные линии, спецификация, виды. Невозможно определить тип мебели, габариты, компоновку.",
+  "confidence": 0.1
+ },
+ "usage": {
+  "total_tokens": 1836,
+  "prompt_tokens": 1714,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": null
+  },
+  "completion_tokens": 122,
+  "completion_tokens_details": null,
+  "cost": 0.0487831144424
+ },
+ "finish_reason": "stop",
+ "raw_text": "{\n  \"sheet_type\": \"technical_drawing\",\n  \"zone_type\": \"другое\",\n  \"total_width_mm\": null,\n  \"width_source\": \"unknown\",\n  \"dimension_chains\": [],\n  \"modules\": [],\n  \"equipment\": [],\n  \"decor\": [],\n  \"materials\": [],\n  \"notes\": \"Отсутствуют размерные линии, спецификация, виды. Невозможно определить тип мебели, габариты, компоновку.\",\n  \"confidence\": 0.1\n}",
+ "view_scope_bbox_px": [
+  1182,
+  485,
+  373,
+  1175
+ ],
+ "view_crop": "temp\\album-page-0012_qwen_crop.png"
+}

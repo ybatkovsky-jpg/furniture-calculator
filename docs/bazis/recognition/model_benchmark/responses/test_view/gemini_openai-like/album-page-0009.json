@@ -1,0 +1,107 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "domain": "drawing",
+ "prompt_version": "b0f04965",
+ "result": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "другое",
+  "total_width_mm": 625,
+  "width_source": "stated_in_text",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 625,
+    "source": "text",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "wardrobe",
+    "purpose": "шкаф с распашными фасадами и ящиком",
+    "bbox_pct": [
+     24.652,
+     43.187,
+     4.132,
+     23.803
+    ],
+    "width_mm": 625,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       24.652,
+       43.187,
+       2.066,
+       17.852
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       26.718,
+       43.187,
+       2.066,
+       17.852
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [
+     {
+      "bbox_pct": [
+       24.652,
+       61.039,
+       4.132,
+       5.951
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.9,
+    "unconfirmed": [
+     "height_mm",
+     "depth_mm",
+     "shelves",
+     "materials"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [],
+  "notes": "Высота и глубина не указаны на чертеже",
+  "confidence": 0.9
+ },
+ "usage": {
+  "total_tokens": 2786,
+  "prompt_tokens": 2293,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 493,
+  "cost": 0.1422606039725
+ },
+ "finish_reason": "stop",
+ "raw_text": "{\n  \"sheet_type\": \"technical_drawing\",\n  \"zone_type\": \"другое\",\n  \"total_width_mm\": 625,\n  \"width_source\": \"stated_in_text\",\n  \"dimension_chains\": [\n    {\n      \"axis\": \"width\",\n      \"value_mm\": 625,\n      \"source\": \"text\",\n      \"confidence\": 1.0\n    }\n  ],\n  \"modules\": [\n    {\n      \"id\": \"M1\",\n      \"class\": \"wardrobe\",\n      \"purpose\": \"шкаф с распашными фасадами и ящиком\",\n      \"bbox_pct\": [0, 0, 100, 100],\n      \"width_mm\": 625,\n      \"height_mm\": null,\n      \"depth_mm\": null,\n      \"doors\": [\n        {\n          \"bbox_pct\": [0, 0, 50, 75],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        },\n        {\n          \"bbox_pct\": [50, 0, 50, 75],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        }\n      ],\n      \"drawers\": [\n        {\n          \"bbox_pct\": [0, 75, 100, 25],\n          \"count\": 1\n        }\n      ],\n      \"shelves\": [],\n      \"niches\": [],\n      \"partitions\": [],\n      \"materials\": [],\n      \"equipment\": [],\n      \"confidence\": 0.9,\n      \"unconfirmed\": [\n        \"height_mm\",\n        \"depth_mm\",\n        \"shelves\",\n        \"materials\"\n      ]\n    }\n  ],\n  \"equipment\": [],\n  \"decor\": [],\n  \"materials\": [],\n  \"notes\": \"Высота и глубина не указаны на чертеже\",\n  \"confidence\": 0.9\n}",
+ "view_scope_bbox_px": [
+  1223,
+  1515,
+  205,
+  835
+ ],
+ "view_crop": "temp\\album-page-0009_gemini_crop.png"
+}

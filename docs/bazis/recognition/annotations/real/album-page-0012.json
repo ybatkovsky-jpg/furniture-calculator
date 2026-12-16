@@ -44,8 +44,20 @@
    "disputed": false,
    "comment": "",
    "source": "web_annotation"
+  },
+  {
+   "class": "drawer",
+   "bbox": [
+    1190.0,
+    1005.0,
+    358.0,
+    90.0
+   ],
+   "disputed": false,
+   "comment": "Синяя вставка на фронтальной проекции: уточнена по границам заливки.",
+   "source": "web_annotation"
   }
  ],
  "annotator": "local",
- "updated_at": "2026-12-16T00:16:59.772359+00:00"
+ "updated_at": "2026-12-16T01:05:45.920617+00:00"
 }

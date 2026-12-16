@@ -165,7 +165,7 @@
      "f1": 0.0,
      "tp": 0,
      "fp": 0,
-     "fn": 0
+     "fn": 1
     }
    }
   }
@@ -195,17 +195,17 @@
    "drawer": {
     "tp": 6,
     "fp": 0,
-    "fn": 1,
-    "pages": 3,
-    "gt": 7,
+    "fn": 2,
+    "pages": 4,
+    "gt": 8,
     "precision": 1.0,
-    "recall": 0.8571,
-    "f1": 0.9231
+    "recall": 0.75,
+    "f1": 0.8571
    }
   },
-  "macro_f1": 0.8262
+  "macro_f1": 0.8042
  },
- "macro_f1": 0.8262,
+ "macro_f1": 0.8042,
  "independent_test": {
   "classes": {
    "module": {
@@ -231,9 +231,9 @@
    "drawer": {
     "tp": 0,
     "fp": 0,
-    "fn": 1,
-    "pages": 1,
-    "gt": 1,
+    "fn": 2,
+    "pages": 2,
+    "gt": 2,
     "precision": null,
     "recall": 0.0,
     "f1": 0.0

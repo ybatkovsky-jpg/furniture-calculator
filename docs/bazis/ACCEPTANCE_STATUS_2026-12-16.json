@@ -224,7 +224,7 @@
        "f1": 0.0,
        "tp": 0,
        "fp": 0,
-       "fn": 0
+       "fn": 1
       }
      }
     }
@@ -254,17 +254,17 @@
      "drawer": {
       "tp": 6,
       "fp": 0,
-      "fn": 1,
-      "pages": 3,
-      "gt": 7,
+      "fn": 2,
+      "pages": 4,
+      "gt": 8,
       "precision": 1.0,
-      "recall": 0.8571,
-      "f1": 0.9231
+      "recall": 0.75,
+      "f1": 0.8571
      }
     },
-    "macro_f1": 0.8262
+    "macro_f1": 0.8042
    },
-   "macro_f1": 0.8262,
+   "macro_f1": 0.8042,
    "independent_test": {
     "classes": {
      "module": {
@@ -290,9 +290,9 @@
      "drawer": {
       "tp": 0,
       "fp": 0,
-      "fn": 1,
-      "pages": 1,
-      "gt": 1,
+      "fn": 2,
+      "pages": 2,
+      "gt": 2,
       "precision": null,
       "recall": 0.0,
       "f1": 0.0
@@ -316,16 +316,16 @@
        "fn": 0
       },
       "door": {
-       "f1": 1.0,
+       "f1": 0.8,
        "tp": 2,
-       "fp": 0,
+       "fp": 1,
        "fn": 0
       },
       "drawer": {
-       "f1": 0.0,
-       "tp": 0,
+       "f1": 1.0,
+       "tp": 1,
        "fp": 0,
-       "fn": 1
+       "fn": 0
       }
      }
     },
@@ -349,7 +349,7 @@
        "f1": 0.0,
        "tp": 0,
        "fp": 1,
-       "fn": 0
+       "fn": 1
       }
      }
     }
@@ -368,28 +368,28 @@
      },
      "door": {
       "tp": 4,
-      "fp": 1,
+      "fp": 2,
       "fn": 0,
       "pages": 2,
       "gt": 4,
-      "precision": 0.8,
+      "precision": 0.6667,
       "recall": 1.0,
-      "f1": 0.8889
+      "f1": 0.8
      },
      "drawer": {
-      "tp": 0,
+      "tp": 1,
       "fp": 1,
       "fn": 1,
-      "pages": 1,
-      "gt": 1,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0
+      "pages": 2,
+      "gt": 2,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
      }
     },
-    "macro_f1": 0.6296
+    "macro_f1": 0.7667
    },
-   "macro_f1": 0.6296,
+   "macro_f1": 0.7667,
    "independent_test": {
     "classes": {
      "module": {
@@ -404,26 +404,26 @@
      },
      "door": {
       "tp": 4,
-      "fp": 1,
+      "fp": 2,
       "fn": 0,
       "pages": 2,
       "gt": 4,
-      "precision": 0.8,
+      "precision": 0.6667,
       "recall": 1.0,
-      "f1": 0.8889
+      "f1": 0.8
      },
      "drawer": {
-      "tp": 0,
+      "tp": 1,
       "fp": 1,
       "fn": 1,
-      "pages": 1,
-      "gt": 1,
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1": 0.0
+      "pages": 2,
+      "gt": 2,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
      }
     },
-    "macro_f1": 0.6296
+    "macro_f1": 0.7667
    },
    "mode": "view_crop"
   },

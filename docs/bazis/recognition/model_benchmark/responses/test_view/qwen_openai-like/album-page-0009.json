@@ -1,0 +1,45 @@
+{
+ "model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "domain": "drawing",
+ "prompt_version": "b0f04965",
+ "result": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "другое",
+  "total_width_mm": 625,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 625,
+    "source": "dimension_line",
+    "confidence": 1.0
+   }
+  ],
+  "modules": [],
+  "equipment": [],
+  "decor": [],
+  "materials": [],
+  "notes": "На чертеже отсутствуют детали мебели: корпуса, двери, ящики, полки, техника. Присутствует только размерная линия 625 мм и условные линии, не позволяющие идентифицировать конструкцию.",
+  "confidence": 0.1
+ },
+ "usage": {
+  "total_tokens": 1619,
+  "prompt_tokens": 1426,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": null
+  },
+  "completion_tokens": 193,
+  "completion_tokens_details": null,
+  "cost": 0.0493119521856
+ },
+ "finish_reason": "stop",
+ "raw_text": "{\n  \"sheet_type\": \"technical_drawing\",\n  \"zone_type\": \"другое\",\n  \"total_width_mm\": 625,\n  \"width_source\": \"dimension_line\",\n  \"dimension_chains\": [\n    {\n      \"axis\": \"width\",\n      \"value_mm\": 625,\n      \"source\": \"dimension_line\",\n      \"confidence\": 1.0\n    }\n  ],\n  \"modules\": [],\n  \"equipment\": [],\n  \"decor\": [],\n  \"materials\": [],\n  \"notes\": \"На чертеже отсутствуют детали мебели: корпуса, двери, ящики, полки, техника. Присутствует только размерная линия 625 мм и условные линии, не позволяющие идентифицировать конструкцию.\",\n  \"confidence\": 0.1\n}",
+ "view_scope_bbox_px": [
+  1223,
+  1515,
+  205,
+  835
+ ],
+ "view_crop": "temp\\album-page-0009_qwen_crop.png"
+}

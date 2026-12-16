@@ -526,6 +526,8 @@ def calculate_quantities(
             if module.type in ("lower_base", "upper_base") and not drawers_only
             else 0,
         )
+        if getattr(module, "sales_explicit_shelves", False) and not (is_table or is_counter):
+            shelf_count = max(0, module.shelves)
         shelf_area      = w_m * d_m * shelf_count
 
         front_back_area = 2 * (w_m * h_m) if is_counter else 0.0

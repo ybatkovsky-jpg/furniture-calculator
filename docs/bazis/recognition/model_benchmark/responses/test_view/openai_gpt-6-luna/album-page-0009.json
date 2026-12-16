@@ -1,0 +1,100 @@
+{
+ "model": "openai/gpt-6-luna",
+ "domain": "drawing",
+ "prompt_version": "b0f04965",
+ "result": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Гардеробная",
+  "total_width_mm": 625,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 625,
+    "source": "dimension_line",
+    "confidence": 0.99
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "wardrobe",
+    "purpose": "Шкаф с двумя распашными фасадами",
+    "bbox_pct": [
+     24.652,
+     43.377,
+     4.132,
+     23.089
+    ],
+    "width_mm": 625,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       24.694,
+       43.377,
+       2.025,
+       17.09
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       26.718,
+       43.377,
+       2.025,
+       17.09
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [],
+    "equipment": [],
+    "confidence": 0.74,
+    "unconfirmed": [
+     "height",
+     "depth",
+     "materials",
+     "lower_section_configuration"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [],
+  "notes": "На фронтальном виде указан размер ширины 625 мм. Высота и глубина не читаются. Ниже двух основных фасадов показана отдельная нижняя секция без однозначно различимых фасадов.",
+  "confidence": 0.74
+ },
+ "usage": {
+  "total_tokens": 2952,
+  "prompt_tokens": 2239,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 2239
+  },
+  "completion_tokens": 713,
+  "completion_tokens_details": {
+   "reasoning_tokens": 303,
+   "text_tokens": 410
+  },
+  "cost": 0.0410596992871
+ },
+ "finish_reason": "stop",
+ "raw_text": "{\n  \"sheet_type\": \"technical_drawing\",\n  \"zone_type\": \"Гардеробная\",\n  \"total_width_mm\": 625,\n  \"width_source\": \"dimension_line\",\n  \"dimension_chains\": [\n    {\n      \"axis\": \"width\",\n      \"value_mm\": 625,\n      \"source\": \"dimension_line\",\n      \"confidence\": 0.99\n    }\n  ],\n  \"modules\": [\n    {\n      \"id\": \"M1\",\n      \"class\": \"wardrobe\",\n      \"purpose\": \"Шкаф с двумя распашными фасадами\",\n      \"bbox_pct\": [0, 0.8, 100, 97.0],\n      \"width_mm\": 625,\n      \"height_mm\": null,\n      \"depth_mm\": null,\n      \"doors\": [\n        {\n          \"bbox_pct\": [1, 0.8, 49, 71.8],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        },\n        {\n          \"bbox_pct\": [50, 0.8, 49, 71.8],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        }\n      ],\n      \"drawers\": [],\n      \"shelves\": [],\n      \"niches\": [],\n      \"partitions\": [],\n      \"materials\": [],\n      \"equipment\": [],\n      \"confidence\": 0.74,\n      \"unconfirmed\": [\"height\", \"depth\", \"materials\", \"lower_section_configuration\"]\n    }\n  ],\n  \"equipment\": [],\n  \"decor\": [],\n  \"materials\": [],\n  \"notes\": \"На фронтальном виде указан размер ширины 625 мм. Высота и глубина не читаются. Ниже двух основных фасадов показана отдельная нижняя секция без однозначно различимых фасадов.\",\n  \"confidence\": 0.74}",
+ "view_scope_bbox_px": [
+  1223,
+  1515,
+  205,
+  835
+ ],
+ "view_crop": "temp\\album-page-0009_front_crop.png"
+}

@@ -236,9 +236,10 @@
     "gt": 1,
     "precision": null,
     "recall": 0.0,
-    "f1": null
+    "f1": 0.0
    }
   },
-  "macro_f1": 0.5333
- }
+  "macro_f1": 0.3556
+ },
+ "mode": "full_page"
 }

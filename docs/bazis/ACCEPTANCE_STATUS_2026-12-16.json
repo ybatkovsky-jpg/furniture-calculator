@@ -295,11 +295,137 @@
       "gt": 1,
       "precision": null,
       "recall": 0.0,
-      "f1": null
+      "f1": 0.0
      }
     },
-    "macro_f1": 0.5333
-   }
+    "macro_f1": 0.3556
+   },
+   "mode": "full_page"
+  },
+  "real_bbox_view_crop": {
+   "note": "Объектный F1 по bbox-разметке Web, включая независимые test-листы 0009 (нижняя фронтальная проекция) и 0012 (верхняя фронтальная проекция). Это не подмена счётного F1; классы ограничены module/door/drawer.",
+   "pages": [
+    {
+     "id": "album-page-0009",
+     "split": "test",
+     "classes": {
+      "module": {
+       "f1": 1.0,
+       "tp": 1,
+       "fp": 0,
+       "fn": 0
+      },
+      "door": {
+       "f1": 1.0,
+       "tp": 2,
+       "fp": 0,
+       "fn": 0
+      },
+      "drawer": {
+       "f1": 0.0,
+       "tp": 0,
+       "fp": 0,
+       "fn": 1
+      }
+     }
+    },
+    {
+     "id": "album-page-0012",
+     "split": "test",
+     "classes": {
+      "module": {
+       "f1": 1.0,
+       "tp": 1,
+       "fp": 0,
+       "fn": 0
+      },
+      "door": {
+       "f1": 0.8,
+       "tp": 2,
+       "fp": 1,
+       "fn": 0
+      },
+      "drawer": {
+       "f1": 0.0,
+       "tp": 0,
+       "fp": 1,
+       "fn": 0
+      }
+     }
+    }
+   ],
+   "classes": {
+    "classes": {
+     "module": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pages": 2,
+      "gt": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "door": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 0,
+      "pages": 2,
+      "gt": 4,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8889
+     },
+     "drawer": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "pages": 1,
+      "gt": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    },
+    "macro_f1": 0.6296
+   },
+   "macro_f1": 0.6296,
+   "independent_test": {
+    "classes": {
+     "module": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pages": 2,
+      "gt": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "door": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 0,
+      "pages": 2,
+      "gt": 4,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8889
+     },
+     "drawer": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "pages": 1,
+      "gt": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    },
+    "macro_f1": 0.6296
+   },
+   "mode": "view_crop"
   },
   "real_bbox_target_confirmed": false,
   "reason": "На 10 реальных страницах нет bbox-разметки объектов; F1 на контрольных листах нельзя переносить на реальные альбомы без независимой разметки."

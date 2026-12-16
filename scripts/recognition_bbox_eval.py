@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from collections import defaultdict
@@ -32,6 +33,10 @@ OUT = (
     ROOT / "docs/bazis/recognition/annotations"
     / "REAL_BBOX_EVAL_2026-12-16.json"
 )
+OUT_VIEW = (
+    ROOT / "docs/bazis/recognition/annotations"
+    / "REAL_BBOX_EVAL_VIEW_2026-12-16.json"
+)
 CLASSES = ("module", "door", "drawer")
 
 
@@ -45,6 +50,9 @@ def _inside(rect: list[float], scope: list[float]) -> bool:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--view", action="store_true")
+    args = parser.parse_args()
     totals = {
         key: {"tp": 0, "fp": 0, "fn": 0, "pages": 0, "gt": 0}
         for key in CLASSES
@@ -64,6 +72,13 @@ def main() -> int:
                 ROOT / "docs/bazis/recognition/model_benchmark/responses"
                 / "test/openai_gpt-6-luna" / f"{task['id']}.json"
             )
+        if args.view:
+            response_path = (
+                ROOT / "docs/bazis/recognition/model_benchmark/responses"
+                / "test_view/openai_gpt-6-luna" / f"{task['id']}.json"
+            )
+            if not response_path.is_file():
+                continue
         if not response_path.is_file():
             continue
         record = json.loads(response_path.read_text(encoding="utf-8"))
@@ -126,11 +141,12 @@ def main() -> int:
             tp, fp, fn = stats["tp"], stats["fp"], stats["fn"]
             precision = tp / (tp + fp) if tp + fp else None
             recall = tp / (tp + fn) if tp + fn else None
-            f1 = (
-                2 * precision * recall / (precision + recall)
-                if precision is not None and recall is not None
-                and precision + recall else None
-            )
+            if tp + fp + fn == 0:
+                f1 = None
+            elif precision is not None and recall is not None and precision + recall:
+                f1 = 2 * precision * recall / (precision + recall)
+            else:
+                f1 = 0.0
             class_report[key] = {
                 **stats,
                 "precision": round(precision, 4) if precision is not None else None,
@@ -160,7 +176,9 @@ def main() -> int:
         "macro_f1": build_report(totals)["macro_f1"],
         "independent_test": test_report,
     }
-    OUT.write_text(
+    target = OUT_VIEW if args.view else OUT
+    report["mode"] = "view_crop" if args.view else "full_page"
+    target.write_text(
         json.dumps(report, ensure_ascii=False, indent=1),
         encoding="utf-8",
     )

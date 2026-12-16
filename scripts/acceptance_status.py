@@ -45,6 +45,10 @@ def main() -> int:
             "docs/bazis/recognition/annotations"
             "/REAL_BBOX_EVAL_2026-12-16.json"
         ),
+        "real_bbox_view_crop": _load(
+            "docs/bazis/recognition/annotations"
+            "/REAL_BBOX_EVAL_VIEW_2026-12-16.json"
+        ),
         "real_bbox_target_confirmed": False,
         "reason": (
             "На 10 реальных страницах нет bbox-разметки объектов; "

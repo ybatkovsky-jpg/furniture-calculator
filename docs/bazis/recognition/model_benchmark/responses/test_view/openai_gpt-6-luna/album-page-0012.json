@@ -1,0 +1,121 @@
+{
+ "model": "openai/gpt-6-luna",
+ "domain": "drawing",
+ "prompt_version": "b0f04965",
+ "result": {
+  "sheet_type": "render",
+  "zone_type": "другое",
+  "total_width_mm": null,
+  "width_source": "unknown",
+  "dimension_chains": [],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "tall_cabinet",
+    "purpose": "Высокий шкаф с верхними дверями, ящиком и нижним фасадом",
+    "bbox_pct": [
+     23.901,
+     13.826,
+     7.368,
+     33.495
+    ],
+    "width_mm": null,
+    "height_mm": null,
+    "depth_mm": null,
+    "doors": [
+     {
+      "bbox_pct": [
+       23.901,
+       15.5,
+       3.609,
+       12.728
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       27.585,
+       15.5,
+       3.609,
+       12.728
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       23.976,
+       30.908,
+       7.218,
+       16.412
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 1
+     }
+    ],
+    "drawers": [
+     {
+      "bbox_pct": [
+       23.976,
+       28.228,
+       7.218,
+       2.68
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "древесный декор",
+     "синий фасад ящика"
+    ],
+    "equipment": [],
+    "confidence": 0.78,
+    "unconfirmed": [
+     "width",
+     "height",
+     "depth",
+     "materials",
+     "opening"
+    ]
+   }
+  ],
+  "equipment": [],
+  "decor": [],
+  "materials": [
+   "древесный декор",
+   "синий фасад ящика"
+  ],
+  "notes": "Размеры и точные материалы не указаны. Пунктирные диагонали на верхних фасадах интерпретированы как условные линии чертежа.",
+  "confidence": 0.78
+ },
+ "usage": {
+  "total_tokens": 2422,
+  "prompt_tokens": 1671,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 1671
+  },
+  "completion_tokens": 751,
+  "completion_tokens_details": {
+   "reasoning_tokens": 286,
+   "text_tokens": 465
+  },
+  "cost": 0.0425031662419
+ },
+ "finish_reason": "stop",
+ "raw_text": "{\n  \"sheet_type\": \"render\",\n  \"zone_type\": \"другое\",\n  \"total_width_mm\": null,\n  \"width_source\": \"unknown\",\n  \"dimension_chains\": [],\n  \"modules\": [\n    {\n      \"id\": \"M1\",\n      \"class\": \"tall_cabinet\",\n      \"purpose\": \"Высокий шкаф с верхними дверями, ящиком и нижним фасадом\",\n      \"bbox_pct\": [1, 0, 98, 100],\n      \"width_mm\": null,\n      \"height_mm\": null,\n      \"depth_mm\": null,\n      \"doors\": [\n        {\n          \"bbox_pct\": [1, 5, 48, 38],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        },\n        {\n          \"bbox_pct\": [50, 5, 48, 38],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        },\n        {\n          \"bbox_pct\": [2, 51, 96, 49],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 1\n        }\n      ],\n      \"drawers\": [\n        {\n          \"bbox_pct\": [2, 43, 96, 8],\n          \"count\": 1\n        }\n      ],\n      \"shelves\": [],\n      \"niches\": [],\n      \"partitions\": [],\n      \"materials\": [\"древесный декор\", \"синий фасад ящика\"],\n      \"equipment\": [],\n      \"confidence\": 0.78,\n      \"unconfirmed\": [\"width\", \"height\", \"depth\", \"materials\", \"opening\"]\n    }\n  ],\n  \"equipment\": [],\n  \"decor\": [],\n  \"materials\": [\"древесный декор\", \"синий фасад ящика\"],\n  \"notes\": \"Размеры и точные материалы не указаны. Пунктирные диагонали на верхних фасадах интерпретированы как условные линии чертежа.\",\n  \"confidence\": 0.78\n}",
+ "view_scope_bbox_px": [
+  1182,
+  485,
+  373,
+  1175
+ ],
+ "view_crop": "temp\\album-page-0012_front_crop.png"
+}

@@ -327,6 +327,12 @@ def calculate_full_cost(
     facade_plan = plan_sales_facade_sheets(modules, facade_selection)
     if facade_plan is not None:
         result.facade_nesting = facade_plan.nesting
+        if not facade_plan.issues and abs(
+            facade_plan.nesting.used_area_m2 - quantities.facades_area_m2
+        ) > 0.002:
+            facade_plan.issues.append(
+                "Листовые фасады: площадь раскроя не совпадает с расчётной площадью"
+            )
     result.purchase = build_purchase_list(
         result.parts_nesting,
         result.parts_edge_totals,

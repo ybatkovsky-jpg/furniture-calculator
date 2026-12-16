@@ -1,0 +1,323 @@
+{
+ "schema_version": "sales-mvp-experiment-1.0",
+ "status": "first_pilot_not_final_acceptance",
+ "note": "Сценарий A: внешние параметры из КП + агрегаты книги менеджера; B: сырой прошлый VLM-прогон КП. Цены и финансовая политика не менялись; скрытое наполнение — предложение.",
+ "manager_time_measured": false,
+ "manager_time_note": "Время менеджера не замерялось; фиксируется число действий B→A и время расчётного скрипта.",
+ "kitchens": [
+  {
+   "id": "K01",
+   "project": "Кухня Полина",
+   "sources": {
+    "kp": "КП Полина от 16.05.2026.pdf",
+    "manager_book": "Расчет с кухней 16.05.xlsx",
+    "manager_sheet": "кухня лдсп еггер 16.05"
+   },
+   "manager": {
+    "hinges": 40.0,
+    "drawers": 7.0,
+    "cash": 429294.0,
+    "kp_cash": 495000
+   },
+   "manager_actions_transition_B_to_A": 13,
+   "scenarios": [
+    {
+     "scenario": "A_manager",
+     "modules": 10,
+     "doors": 20,
+     "drawers": 7,
+     "unresolved": 14,
+     "purposes": {
+      "cups": 1,
+      "dishes": 1,
+      "dry_goods": 1,
+      "general_storage": 11,
+      "large_utensils": 1,
+      "pots": 1,
+      "seasonal_storage": 1
+     },
+     "cost_price": 198861.14,
+     "final_cash": 645508.14,
+     "can_issue_kp": true,
+     "final_kp_allowed": false,
+     "missing_prices": [],
+     "manager_actions_to_match_A": 0,
+     "seconds": 0.022
+    },
+    {
+     "scenario": "B_ai",
+     "modules": 10,
+     "doors": 10,
+     "drawers": 4,
+     "unresolved": 8,
+     "purposes": {
+      "cups": 1,
+      "dishes": 1,
+      "dry_goods": 1,
+      "general_storage": 8,
+      "large_utensils": 1,
+      "pots": 1,
+      "seasonal_storage": 1
+     },
+     "cost_price": 142990.84,
+     "final_cash": 468117.84,
+     "can_issue_kp": true,
+     "final_kp_allowed": false,
+     "missing_prices": [],
+     "manager_actions_to_match_A": 13,
+     "seconds": 0.005
+    }
+   ]
+  },
+  {
+   "id": "K02",
+   "project": "Кухня Истомина 23 УГЛОВАЯ",
+   "sources": {
+    "kp": "коммерческое предложение по мебели от 29.06.pdf",
+    "manager_book": "кухня бюджетный.xlsx",
+    "manager_sheet": "Кухня ЛКР"
+   },
+   "manager": {
+    "hinges": 24.0,
+    "drawers": 13.0,
+    "cash": 941132.0,
+    "kp_cash": 446200
+   },
+   "manager_actions_transition_B_to_A": 19,
+   "scenarios": [
+    {
+     "scenario": "A_manager",
+     "modules": 6,
+     "doors": 12,
+     "drawers": 13,
+     "unresolved": 26,
+     "purposes": {
+      "cups": 1,
+      "dishes": 1,
+      "dry_goods": 1,
+      "general_storage": 14,
+      "large_utensils": 1,
+      "pots": 1
+     },
+     "cost_price": 167011.38,
+     "final_cash": 544384.38,
+     "can_issue_kp": true,
+     "final_kp_allowed": false,
+     "missing_prices": [],
+     "manager_actions_to_match_A": 0,
+     "seconds": 0.004
+    },
+    {
+     "scenario": "B_ai",
+     "modules": 6,
+     "doors": 6,
+     "drawers": 0,
+     "unresolved": 0,
+     "purposes": {
+      "cups": 1,
+      "dishes": 1,
+      "dry_goods": 1,
+      "general_storage": 1,
+      "large_utensils": 1,
+      "pots": 1
+     },
+     "cost_price": 61808.68,
+     "final_cash": 210358.68,
+     "can_issue_kp": true,
+     "final_kp_allowed": false,
+     "missing_prices": [],
+     "manager_actions_to_match_A": 19,
+     "seconds": 0.003
+    }
+   ]
+  },
+  {
+   "id": "K03",
+   "project": "Кухня со скрытыми ящиками",
+   "sources": {
+    "kp": "КП Виктор и Юлия ЖК Дежнев.pdf",
+    "manager_book": "Расчет на всю кваритру.xlsx",
+    "manager_sheet": "Кухня ETERNO+BLUM"
+   },
+   "manager": {
+    "hinges": 30.0,
+    "drawers": 25.0,
+    "cash": 1172191.0,
+    "kp_cash": 1325000
+   },
+   "manager_actions_transition_B_to_A": 18,
+   "scenarios": [
+    {
+     "scenario": "A_manager",
+     "modules": 9,
+     "doors": 15,
+     "drawers": 25,
+     "unresolved": 50,
+     "purposes": {
+      "cups": 1,
+      "dishes": 1,
+      "dry_goods": 1,
+      "general_storage": 29,
+      "large_utensils": 1,
+      "pots": 1
+     },
+     "cost_price": 265427.34,
+     "final_cash": 856859.34,
+     "can_issue_kp": true,
+     "final_kp_allowed": false,
+     "missing_prices": [],
+     "manager_actions_to_match_A": 0,
+     "seconds": 0.005
+    },
+    {
+     "scenario": "B_ai",
+     "modules": 9,
+     "doors": 10,
+     "drawers": 12,
+     "unresolved": 24,
+     "purposes": {
+      "cups": 1,
+      "dishes": 1,
+      "dry_goods": 1,
+      "general_storage": 16,
+      "large_utensils": 1,
+      "pots": 1
+     },
+     "cost_price": 165474.04,
+     "final_cash": 539502.04,
+     "can_issue_kp": true,
+     "final_kp_allowed": false,
+     "missing_prices": [],
+     "manager_actions_to_match_A": 18,
+     "seconds": 0.004
+    }
+   ]
+  },
+  {
+   "id": "K04",
+   "project": "Кухня AGT 384",
+   "sources": {
+    "kp": "КП ЖК Графит Иван от 19.03.26г.pdf",
+    "manager_book": "Расчет кухни.xlsx",
+    "manager_sheet": "Кухня ЛДСП + МДФ бюджетная"
+   },
+   "manager": {
+    "hinges": 29.0,
+    "drawers": 13.0,
+    "cash": 589514.0,
+    "kp_cash": 589000
+   },
+   "manager_actions_transition_B_to_A": 19,
+   "scenarios": [
+    {
+     "scenario": "A_manager",
+     "modules": 9,
+     "doors": 15,
+     "drawers": 13,
+     "unresolved": 26,
+     "purposes": {
+      "cups": 1,
+      "dishes": 1,
+      "dry_goods": 1,
+      "general_storage": 16,
+      "large_utensils": 1,
+      "pots": 1,
+      "seasonal_storage": 1
+     },
+     "cost_price": 221274.38,
+     "final_cash": 716672.38,
+     "can_issue_kp": true,
+     "final_kp_allowed": false,
+     "missing_prices": [],
+     "manager_actions_to_match_A": 0,
+     "seconds": 0.005
+    },
+    {
+     "scenario": "B_ai",
+     "modules": 9,
+     "doors": 9,
+     "drawers": 0,
+     "unresolved": 0,
+     "purposes": {
+      "cups": 1,
+      "dishes": 1,
+      "dry_goods": 1,
+      "general_storage": 3,
+      "large_utensils": 1,
+      "pots": 1,
+      "seasonal_storage": 1
+     },
+     "cost_price": 97529.68,
+     "final_cash": 323773.68,
+     "can_issue_kp": true,
+     "final_kp_allowed": false,
+     "missing_prices": [],
+     "manager_actions_to_match_A": 19,
+     "seconds": 0.005
+    }
+   ]
+  },
+  {
+   "id": "K05",
+   "project": "Кухня без верхних шкафов с витриной",
+   "sources": {
+    "kp": "КП Кухня Галина и Дмитрий 01.04.2026г.pdf",
+    "manager_book": "Расчет кухонь.xlsx",
+    "manager_sheet": "Кухня ЛДСП EGGER+ПВХ с вер (3)"
+   },
+   "manager": {
+    "hinges": 17.0,
+    "drawers": 13.0,
+    "cash": 489695.0,
+    "kp_cash": 371890
+   },
+   "manager_actions_transition_B_to_A": 15,
+   "scenarios": [
+    {
+     "scenario": "A_manager",
+     "modules": 7,
+     "doors": 9,
+     "drawers": 13,
+     "unresolved": 26,
+     "purposes": {
+      "cups": 1,
+      "dishes": 1,
+      "dry_goods": 1,
+      "general_storage": 14,
+      "large_utensils": 1,
+      "pots": 1
+     },
+     "cost_price": 175697.1,
+     "final_cash": 571962.1,
+     "can_issue_kp": true,
+     "final_kp_allowed": false,
+     "missing_prices": [],
+     "manager_actions_to_match_A": 0,
+     "seconds": 0.004
+    },
+    {
+     "scenario": "B_ai",
+     "modules": 7,
+     "doors": 11,
+     "drawers": 0,
+     "unresolved": 0,
+     "purposes": {
+      "cups": 1,
+      "dishes": 1,
+      "dry_goods": 1,
+      "general_storage": 2,
+      "large_utensils": 1,
+      "pots": 1
+     },
+     "cost_price": 83054.1,
+     "final_cash": 277814.1,
+     "can_issue_kp": true,
+     "final_kp_allowed": false,
+     "missing_prices": [],
+     "manager_actions_to_match_A": 15,
+     "seconds": 0.003
+    }
+   ]
+  }
+ ]
+}

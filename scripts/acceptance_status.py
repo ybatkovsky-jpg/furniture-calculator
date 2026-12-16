@@ -23,13 +23,19 @@ def main() -> int:
         .get("objects", {})
         .get("macro_f1")
     )
+    annotation_dir = ROOT / "docs/bazis/recognition/annotations/real"
+    labeled_pages = 0
+    for path in annotation_dir.glob("*.json"):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if record.get("labels"):
+            labeled_pages += 1
     recognition = {
         "controlled_hybrid_macro_f1": hybrid_f1,
         "controlled_target_0_90": bool(
             hybrid_f1 is not None and hybrid_f1 >= 0.90
         ),
         "real_pages_total": 10,
-        "real_pages_with_bbox_labels": 0,
+        "real_pages_with_bbox_labels": labeled_pages,
         "real_count_f1": _load(
             "docs/bazis/recognition/model_benchmark"
             "/REAL_COUNT_F1_2026-12-16.json"
@@ -39,7 +45,8 @@ def main() -> int:
         "real_count_note": (
             "macro 0,92 только по трём классам с положительным эталоном "
             "(двери/модули/ящики); двери 0,760, полки/ниши без "
-            "положительных эталонов, bbox-разметки нет."
+            "положительных эталонов; bbox-разметка есть на "
+            f"{labeled_pages} листах, но выборка для приёмки мала."
         ),
         "real_bbox_pilot": _load(
             "docs/bazis/recognition/annotations"
@@ -51,9 +58,9 @@ def main() -> int:
         ),
         "real_bbox_target_confirmed": False,
         "reason": (
-            "На 10 реальных страницах нет bbox-разметки объектов; "
-            "F1 на контрольных листах нельзя переносить на реальные "
-            "альбомы без независимой разметки."
+            f"bbox-разметка есть на {labeled_pages} реальных листах, "
+            "включая два независимых test; выборка мала, а полный "
+            "лист без выбора проекции всё ещё даёт низкий F1."
         ),
     }
     alternative = _load(
@@ -109,9 +116,9 @@ def main() -> int:
         },
         "overall_complete": False,
         "blocking": [
-            "реальный bbox-эталон и подтверждённый F1 на реальных листах",
+            "расширение независимого bbox-эталона реальных листов",
             "реальный счётный F1 дверей 0,760 (модули 1,000, ящики 1,000) "
-            "и отсутствие bbox-разметки требуют улучшения/проверки",
+            "требует улучшения/проверки",
             "подтверждённые цены поставщика для 5–9 missing-позиций "
             "(альтернативные цены не разблокируют КП)",
             "сопоставимый состав/исходные конструкции для отклонения ≤5 %",

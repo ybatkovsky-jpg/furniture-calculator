@@ -317,8 +317,9 @@ async def manager_auth(request: Request, call_next):
     path = request.url.path
     manager = resolve_manager(request)
     request.state.manager = manager
+    protected = path.startswith("/api/") or path.startswith("/recognition-diagnostics/runs/")
     if (
-        path.startswith("/api/")
+        protected
         and path not in {"/api/session"}
         and settings.is_production
         and not settings.manager_tokens
@@ -328,7 +329,7 @@ async def manager_auth(request: Request, call_next):
             status_code=503,
         )
     if (
-        path.startswith("/api/")
+        protected
         and path not in {"/api/session"}
         and manager is None
     ):
@@ -2000,13 +2001,18 @@ async def _analyze_image_path(
     meta.update(diagnostics)
 
     if not modules:
+        draft = meta.get("unscaled_draft")
+        status = "needs_dimensions" if draft else "empty"
         trace.finalize(
-            modules=[], meta=meta, status="empty",
+            modules=[], meta=meta, status=status,
             confidence=confidence, zone_type=zone_type,
         )
         flags = list(meta.get("quality_flags") or [])
         return {
             "ok": False,
+            "recognition_status": status,
+            "unscaled_draft": draft,
+            "can_issue_kp": False,
             "reason": flags[0] if flags else "модули не найдены",
             "flags": flags,
             "quality_score": meta.get("quality_score"),

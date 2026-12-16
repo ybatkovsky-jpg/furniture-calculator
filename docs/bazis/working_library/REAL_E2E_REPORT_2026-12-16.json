@@ -41,16 +41,16 @@
     "modules_before": 8,
     "modules_after": 10,
     "changed_modules": 10,
-    "changed_fields": 65
+    "changed_fields": 62
    },
    "web_confirm": {
-    "quote_id": "8e867bfdf46c4d01b65b33f77ae36a53",
+    "quote_id": "7fa22b03f0254a37a01f33c5c5dd1b79",
     "status": 200,
     "web_analyze": {
      "mode": "structured",
      "zone": "Кухня",
      "doors": 9,
-     "drawers": 1,
+     "drawers": 0,
      "modules": 8,
      "flags": [
       "Модуль #1 (penal): не найдена ширина",
@@ -148,43 +148,31 @@
     "panels_delta": -10
    },
    "manual_corrections": {
-    "modules_before": 10,
+    "modules_before": 5,
     "modules_after": 7,
-    "changed_modules": 10,
-    "changed_fields": 65
+    "changed_modules": 7,
+    "changed_fields": 50
    },
    "web_confirm": {
-    "quote_id": "91f9d27d09754ee7926dc6c7b6b5e248",
+    "quote_id": "52d3353a52054ddaaf9aa55f5cf12eb8",
     "status": 200,
     "web_analyze": {
      "mode": "structured",
      "zone": "Кухня",
-     "doors": 8,
+     "doors": 7,
      "drawers": 2,
-     "modules": 10,
+     "modules": 5,
      "flags": [
       "Модуль #1 (upper_base): не найдена глубина",
-      "Модуль #2 (upper_base): не найдена глубина",
-      "Модуль #3 (upper_base): не найдена глубина",
-      "Модуль #4 (upper_base): не найдена глубина",
-      "Модуль #5 (upper_base): не найдена глубина",
-      "Модуль #6 (penal): не найдена глубина",
-      "Модуль #6 (penal): не найдена высота",
-      "Модуль #7 (lower_base): не найдена глубина",
-      "Модуль #8 (lower_base): не найдена глубина",
-      "Модуль #9 (lower_base): не найдена глубина",
-      "Модуль #10 (penal): не найдена глубина",
+      "Модуль #2 (penal): не найдена глубина",
+      "Модуль #3 (lower_base): не найдена глубина",
+      "Модуль #4 (lower_base): не найдена глубина",
+      "Модуль #5 (penal): не найдена глубина",
       "Укажите глубину модуля #1 (upper_base)",
-      "Укажите глубину модуля #2 (upper_base)",
-      "Укажите глубину модуля #3 (upper_base)",
-      "Укажите глубину модуля #4 (upper_base)",
-      "Укажите глубину модуля #5 (upper_base)",
-      "Укажите глубину модуля #6 (penal)",
-      "Укажите высоту модуля #6 (penal)",
-      "Укажите глубину модуля #7 (lower_base)",
-      "Укажите глубину модуля #8 (lower_base)",
-      "Укажите глубину модуля #9 (lower_base)",
-      "Укажите глубину модуля #10 (penal)"
+      "Укажите глубину модуля #2 (penal)",
+      "Укажите глубину модуля #3 (lower_base)",
+      "Укажите глубину модуля #4 (lower_base)",
+      "Укажите глубину модуля #5 (penal)"
      ]
     },
     "ui_totals_diagnostic": {
@@ -238,7 +226,7 @@
     "changed_fields": 27
    },
    "web_confirm": {
-    "quote_id": "0323585b7feb424fb8b33c121b7da098",
+    "quote_id": "a60408e03efd45059d3866bee1daa296",
     "status": 200,
     "web_analyze": {
      "mode": "structured",

@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+from math import isfinite
 from typing import Any
 
 SAW_KERF_MM = 4
@@ -102,6 +103,35 @@ def _count(value: Any) -> int:
     if isinstance(value, list):
         return len(value)
     return max(0, _int(value))
+
+
+def sales_front_dimensions(raw: Any) -> list[tuple[str, int, int]] | None:
+    """Explicit front sizes for sales estimates; None means unresolved.
+
+    No guessed equal subdivisions. Only the supported front types contribute
+    furniture facade dimensions; equipment and open areas do not.
+    """
+    if not isinstance(raw, list):
+        return None
+    result = []
+    for front in raw:
+        if not isinstance(front, dict):
+            return None
+        kind = front.get("kind")
+        if kind in {"open", "appliance"}:
+            continue
+        if kind not in {"hinged", "lift", "drawer"}:
+            return None
+        try:
+            if isinstance(front.get("width_mm"), bool) or isinstance(front.get("height_mm"), bool):
+                return None
+            width, height = float(front["width_mm"]), float(front["height_mm"])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            return None
+        if not (isfinite(width) and isfinite(height) and width >= 1 and height >= 1):
+            return None
+        result.append((kind, round(width), round(height)))
+    return result
 
 
 def _edges(
@@ -332,18 +362,24 @@ def build_module_parts(
     if isinstance(facades_raw, dict):
         facade_type = str(facades_raw.get("material") or facades_raw.get("type") or "МДФ")
         facade_is_glass = str(facades_raw.get("type") or "").lower() == "glass"
+    explicit = sales_front_dimensions(module.get("sales_fronts"))
+    if module.get("has_glass") or facade_is_glass:
+        explicit = None  # mixed glass requires a separate material specification
+    door_dims = [(w, h) for kind, w, h in explicit or [] if kind in {"hinged", "lift"}]
+    drawer_dims = [(w, h) for kind, w, h in explicit or [] if kind == "drawer"]
     if facades:
         door_w = max(1, (width - 3 * facades) // facades)
         door_h = max(1, height - 4)
         for index in range(facades):
+            fw, fh = door_dims[index] if len(door_dims) == facades else (door_w, door_h)
             parts.append(
                 _part(
                     module,
                     suffix=f"facade-{index + 1}",
                     name=f"Фасад {index + 1}",
                     material="Стекло" if facade_is_glass else facade_type,
-                    width_mm=door_w,
-                    height_mm=door_h,
+                    width_mm=fw,
+                    height_mm=fh,
                     thickness_mm=4.0 if facade_is_glass else MDF_THICKNESS_MM,
                     visible_sides=() if facade_is_glass else ("front", "back", "left", "right"),
                     edge_mm=1.0 if "мдф" in facade_type.lower() else EDGE_VISIBLE_MM,
@@ -355,6 +391,8 @@ def build_module_parts(
         drawer_h = max(1, (height - 3 * drawers) // drawers)
         box_h = max(1, drawer_h - 20)
         for index in range(drawers):
+            fw, fh = drawer_dims[index] if len(drawer_dims) == drawers else (max(1, width - 3), drawer_h)
+            box_h = max(1, fh - 20)
             # Готовый ящик — покупная фурнитура, а не деталь ЛДСП.
             # Корпус ящика добавляем только по явному запросу технолога.
             if module.get("drawer_boxes"):
@@ -396,8 +434,8 @@ def build_module_parts(
                     suffix=f"drawer-{index + 1}-facade",
                     name=f"Фасад ящика {index + 1}",
                     material=facade_type,
-                    width_mm=max(1, width - 3),
-                    height_mm=drawer_h,
+                    width_mm=fw,
+                    height_mm=fh,
                     visible_sides=("front", "back", "left", "right"),
                     source_rule="drawer_facade",
                 )

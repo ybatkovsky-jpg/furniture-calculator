@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
+from math import isfinite
 from typing import Any
 
 from app.services.calc_engine import CalculationResult, calculate_full_cost
@@ -26,6 +28,53 @@ ENGINE_TYPES = {
 }
 
 
+def _front_area(front: dict) -> float | None:
+    try:
+        if isinstance(front.get("width_mm"), bool) or isinstance(front.get("height_mm"), bool):
+            return None
+        w, h = float(front["width_mm"]), float(front["height_mm"])
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None
+    if not (isfinite(w) and isfinite(h) and w > 0 and h > 0):
+        return None
+    return w * h / 1_000_000
+
+
+def sales_contract_issues(filling: dict) -> list[str]:
+    """Explain gaps; a legacy diagnostic price is never a release approval."""
+    issues = [
+        f"Не подтверждено: {item.get('module') or item.get('front')}: {item.get('field')}"
+        for item in filling.get("unresolved") or []
+    ]
+    for module in filling.get("modules") or []:
+        mid = module.get("id")
+        fronts = [
+            f for f in module.get("fronts") or []
+            if f.get("kind") in {"hinged", "lift", "drawer"}
+        ]
+        if any(f.get("kind") == "lift" for f in fronts):
+            issues.append(f"{mid}: подъёмные фасады требуют отдельной спецификации механизма")
+        if any(f.get("kind") == "drawer" for f in fronts):
+            issues.append(f"{mid}: комплектность и размеры системы ящика требуют проверки")
+        if any(f.get("purpose_proposal") == "cutlery" for f in fronts):
+            issues.append(f"{mid}: органайзер требует конкретного артикула и строки закупки")
+        if any(
+            req.get("manufacturer_confirmation_required")
+            for f in fronts for req in f.get("hardware_requirements") or []
+        ):
+            issues.append(f"{mid}: ограничения производителя петель не подтверждены")
+        areas = [_front_area(f) for f in fronts]
+        if any(area is None for area in areas):
+            issues.append(f"{mid}: размеры фасадов неполны")
+        elif fronts and module.get("kind") != "corner":
+            envelope = _front_area(module)
+            if envelope is not None and sum(areas) > envelope + 1e-9:
+                issues.append(f"{mid}: суммарная площадь фасадов превышает площадь корпуса")
+        if module.get("kind") in {"lower_sink", "lower_oven", "tall_fridge", "open", "unknown", "corner"}:
+            issues.append(f"{mid}: специальная конструкция не проверена в сметном адаптере")
+    return list(dict.fromkeys(issues))
+
+
 def to_engine_modules(modules: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Перевести modules из sales_filling в схему calc_engine."""
     result = []
@@ -37,6 +86,10 @@ def to_engine_modules(modules: list[dict[str, Any]]) -> list[dict[str, Any]]:
         proposal = module.get("filling_proposal") or {}
         shelves = proposal.get("shelves")
         result.append({
+            "id": module.get("id"),
+            "sales_fronts": deepcopy(fronts),
+            "sales_filling_proposal": deepcopy(proposal),
+            "sales_explicit_shelves": shelves is not None,
             "type": ENGINE_TYPES.get(
                 str(module.get("kind")), "lower_base"
             ),
@@ -91,7 +144,7 @@ def estimate_sales_kitchen(
         selected_materials = selected_materials or default_materials
         selected_hardware = selected_hardware or default_hardware
         price_book = price_book or default_price_book
-    return calculate_full_cost(
+    result = calculate_full_cost(
         to_engine_modules(filling["modules"]),
         selected_materials,
         selected_hardware,
@@ -99,10 +152,26 @@ def estimate_sales_kitchen(
         zone_type=zone_type,
         price_book=price_book,
     )
+    issues = sales_contract_issues(filling)
+    # This MVP has no authenticated release workflow and does not yet price
+    # every requirement. A diagnostic estimate must never authorize a KP.
+    reason = "Sales MVP: предварительная смета, подтверждение КП недоступно"
+    result.can_issue_kp = False
+    result.blocking_reasons = list(dict.fromkeys(
+        [*result.blocking_reasons, reason, *issues]
+    ))
+    result.warnings = list(dict.fromkeys([*result.warnings, reason, *issues]))
+    result.completeness = {
+        **result.completeness,
+        "sales_status": "proposal_only",
+        "sales_contract_issues": issues,
+    }
+    return result
 
 
 __all__ = [
     "default_sales_selection",
+    "sales_contract_issues",
     "estimate_sales_kitchen",
     "to_engine_modules",
 ]

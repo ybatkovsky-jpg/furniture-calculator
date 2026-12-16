@@ -181,7 +181,12 @@
     "door",
     "drawer"
    ],
-   "scope_bbox_px": null
+   "scope_bbox_px": [
+    1182,
+    485,
+    373,
+    1175
+   ]
   }
  ]
 }

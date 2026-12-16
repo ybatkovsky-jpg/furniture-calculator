@@ -1,0 +1,203 @@
+{
+ "model": "openai/gpt-6-luna",
+ "domain": "drawing",
+ "prompt_version": "b0f04965",
+ "result": {
+  "sheet_type": "technical_drawing",
+  "zone_type": "Ванная",
+  "total_width_mm": 800,
+  "width_source": "dimension_line",
+  "dimension_chains": [
+   {
+    "axis": "width",
+    "value_mm": 800,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "height",
+    "value_mm": 2493,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "depth",
+    "value_mm": 216,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "width",
+    "value_mm": 815,
+    "source": "dimension_line",
+    "confidence": 0.99
+   },
+   {
+    "axis": "height",
+    "value_mm": 450,
+    "source": "dimension_line",
+    "confidence": 0.98
+   },
+   {
+    "axis": "depth",
+    "value_mm": 450,
+    "source": "dimension_line",
+    "confidence": 0.97
+   }
+  ],
+  "modules": [
+   {
+    "id": "M1",
+    "class": "tall_cabinet",
+    "purpose": "Шкаф над инсталляцией",
+    "bbox_pct": [
+     23.8,
+     12.8,
+     7.8,
+     35.4
+    ],
+    "width_mm": 800,
+    "height_mm": 2493,
+    "depth_mm": 216,
+    "doors": [
+     {
+      "bbox_pct": [
+       24.0,
+       15.8,
+       3.6,
+       13.4
+      ],
+      "opening": "hinged",
+      "glass": false,
+      "count": 2
+     }
+    ],
+    "drawers": [],
+    "shelves": [
+     {
+      "bbox_pct": [
+       24.0,
+       29.2,
+       7.2,
+       2.7
+      ],
+      "glass": false
+     }
+    ],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый",
+     "AU/U502 ST9 Синий дымчатый"
+    ],
+    "equipment": [],
+    "confidence": 0.94,
+    "unconfirmed": [
+     "внутреннее наполнение за фасадами",
+     "способ открывания фасадов"
+    ]
+   },
+   {
+    "id": "M2",
+    "class": "dresser",
+    "purpose": "Тумба под раковину с двумя ящиками",
+    "bbox_pct": [
+     35.3,
+     70.3,
+     5.4,
+     7.4
+    ],
+    "width_mm": 815,
+    "height_mm": 450,
+    "depth_mm": 450,
+    "doors": [],
+    "drawers": [
+     {
+      "bbox_pct": [
+       35.4,
+       70.7,
+       5.3,
+       3.3
+      ],
+      "count": 1
+     },
+     {
+      "bbox_pct": [
+       35.4,
+       74.1,
+       5.3,
+       3.2
+      ],
+      "count": 1
+     }
+    ],
+    "shelves": [],
+    "niches": [],
+    "partitions": [],
+    "materials": [
+     "H3146 ST19 Дуб Лоренцо бежево-серый",
+     "AU/U502 ST9 Синий дымчатый"
+    ],
+    "equipment": [
+     {
+      "class": "sink",
+      "bbox_pct": [
+       35.4,
+       69.4,
+       7.8,
+       6.1
+      ]
+     }
+    ],
+    "confidence": 0.97,
+    "unconfirmed": []
+   }
+  ],
+  "equipment": [
+   {
+    "class": "sink",
+    "bbox_pct": [
+     35.4,
+     69.4,
+     7.8,
+     6.1
+    ],
+    "module_id": "M2"
+   }
+  ],
+  "decor": [
+   {
+    "class": "decorative_panel",
+    "bbox_pct": [
+     24.0,
+     32.0,
+     7.2,
+     16.0
+    ],
+    "module_id": "M1"
+   }
+  ],
+  "materials": [
+   "AU/U502 ST9 Синий дымчатый — видимая полка",
+   "H3146 ST19 Дуб Лоренцо бежево-серый — каркас, мебельная закладная, фасады"
+  ],
+  "notes": "На листе показаны отдельные изделия: шкаф над инсталляцией 800×2493×216 мм и тумба под раковину 815×450×450 мм. Нижняя панель шкафа показана с кнопкой инсталляции; мебельным фасадом не обозначена. Зеркало и унитаз в состав мебели не включены.",
+  "confidence": 0.95
+ },
+ "usage": {
+  "total_tokens": 3676,
+  "prompt_tokens": 2239,
+  "prompt_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "completion_tokens": 1437,
+  "completion_tokens_details": {
+   "reasoning_tokens": 348,
+   "text_tokens": 1089
+  },
+  "cost": 0.102126370736
+ },
+ "finish_reason": "stop",
+ "raw_text": "{\n  \"sheet_type\": \"technical_drawing\",\n  \"zone_type\": \"Ванная\",\n  \"total_width_mm\": 800,\n  \"width_source\": \"dimension_line\",\n  \"dimension_chains\": [\n    {\n      \"axis\": \"width\",\n      \"value_mm\": 800,\n      \"source\": \"dimension_line\",\n      \"confidence\": 0.99\n    },\n    {\n      \"axis\": \"height\",\n      \"value_mm\": 2493,\n      \"source\": \"dimension_line\",\n      \"confidence\": 0.99\n    },\n    {\n      \"axis\": \"depth\",\n      \"value_mm\": 216,\n      \"source\": \"dimension_line\",\n      \"confidence\": 0.98\n    },\n    {\n      \"axis\": \"width\",\n      \"value_mm\": 815,\n      \"source\": \"dimension_line\",\n      \"confidence\": 0.99\n    },\n    {\n      \"axis\": \"height\",\n      \"value_mm\": 450,\n      \"source\": \"dimension_line\",\n      \"confidence\": 0.98\n    },\n    {\n      \"axis\": \"depth\",\n      \"value_mm\": 450,\n      \"source\": \"dimension_line\",\n      \"confidence\": 0.97\n    }\n  ],\n  \"modules\": [\n    {\n      \"id\": \"M1\",\n      \"class\": \"tall_cabinet\",\n      \"purpose\": \"Шкаф над инсталляцией\",\n      \"bbox_pct\": [23.8, 12.8, 7.8, 35.4],\n      \"width_mm\": 800,\n      \"height_mm\": 2493,\n      \"depth_mm\": 216,\n      \"doors\": [\n        {\n          \"bbox_pct\": [24.0, 15.8, 3.6, 13.4],\n          \"opening\": \"hinged\",\n          \"glass\": false,\n          \"count\": 2\n        }\n      ],\n      \"drawers\": [],\n      \"shelves\": [\n        {\n          \"bbox_pct\": [24.0, 29.2, 7.2, 2.7],\n          \"glass\": false\n        }\n      ],\n      \"niches\": [],\n      \"partitions\": [],\n      \"materials\": [\"H3146 ST19 Дуб Лоренцо бежево-серый\", \"AU/U502 ST9 Синий дымчатый\"],\n      \"equipment\": [],\n      \"confidence\": 0.94,\n      \"unconfirmed\": [\"внутреннее наполнение за фасадами\", \"способ открывания фасадов\"]\n    },\n    {\n      \"id\": \"M2\",\n      \"class\": \"dresser\",\n      \"purpose\": \"Тумба под раковину с двумя ящиками\",\n      \"bbox_pct\": [35.3, 70.3, 5.4, 7.4],\n      \"width_mm\": 815,\n      \"height_mm\": 450,\n      \"depth_mm\": 450,\n      \"doors\": [],\n      \"drawers\": [\n        {\n          \"bbox_pct\": [35.4, 70.7, 5.3, 3.3],\n          \"count\": 1\n        },\n        {\n          \"bbox_pct\": [35.4, 74.1, 5.3, 3.2],\n          \"count\": 1\n        }\n      ],\n      \"shelves\": [],\n      \"niches\": [],\n      \"partitions\": [],\n      \"materials\": [\"H3146 ST19 Дуб Лоренцо бежево-серый\", \"AU/U502 ST9 Синий дымчатый\"],\n      \"equipment\": [\n        {\n          \"class\": \"sink\",\n          \"bbox_pct\": [35.4, 69.4, 7.8, 6.1]\n        }\n      ],\n      \"confidence\": 0.97,\n      \"unconfirmed\": []\n    }\n  ],\n  \"equipment\": [\n    {\n      \"class\": \"sink\",\n      \"bbox_pct\": [35.4, 69.4, 7.8, 6.1],\n      \"module_id\": \"M2\"\n    }\n  ],\n  \"decor\": [\n    {\n      \"class\": \"decorative_panel\",\n      \"bbox_pct\": [24.0, 32.0, 7.2, 16.0],\n      \"module_id\": \"M1\"\n    }\n  ],\n  \"materials\": [\n    \"AU/U502 ST9 Синий дымчатый — видимая полка\",\n    \"H3146 ST19 Дуб Лоренцо бежево-серый — каркас, мебельная закладная, фасады\"\n  ],\n  \"notes\": \"На листе показаны отдельные изделия: шкаф над инсталляцией 800×2493×216 мм и тумба под раковину 815×450×450 мм. Нижняя панель шкафа показана с кнопкой инсталляции; мебельным фасадом не обозначена. Зеркало и унитаз в состав мебели не включены.\",\n  \"confidence\": 0.95}"
+}

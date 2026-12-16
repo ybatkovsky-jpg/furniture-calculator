@@ -56,6 +56,11 @@ def main() -> int:
             continue
         response_path = RESP / f"{task['id']}.json"
         if not response_path.is_file():
+            response_path = (
+                ROOT / "docs/bazis/recognition/model_benchmark/responses"
+                / "test/openai_gpt-6-luna" / f"{task['id']}.json"
+            )
+        if not response_path.is_file():
             continue
         record = json.loads(response_path.read_text(encoding="utf-8"))
         if not record.get("ok") or not record.get("prediction"):
@@ -120,9 +125,10 @@ def main() -> int:
     ]
     report = {
         "note": (
-            "Объектный F1 по bbox-разметке Web на train/val-листах; "
-            "test-листы 0009/0012 ещё не размечены. Это не подмена "
-            "счётного F1; классы ограничены module/door/drawer."
+            "Объектный F1 по bbox-разметке Web. В выборку входит "
+            "независимый test-лист 0012; 0009 ещё не размечен. "
+            "Это не подмена счётного F1; классы ограничены "
+            "module/door/drawer."
         ),
         "pages": pages,
         "classes": class_report,

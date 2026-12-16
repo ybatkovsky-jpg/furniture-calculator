@@ -106,6 +106,18 @@ from app.services.quote_approval import (
     build_approval,
 )
 from app.services.recognition_cache import module_to_dict
+from app.services.recognition_diagnostics import (
+    RecognitionTrace,
+)
+from app.services.recognition_diagnostics import (
+    list_runs as list_recognition_runs,
+)
+from app.services.recognition_diagnostics import (
+    load_run as load_recognition_run,
+)
+from app.services.recognition_diagnostics import (
+    run_directory as recognition_run_directory,
+)
 from app.services.recognition_engine import (
     PRIMARY_MODEL,
     analyze_structured,
@@ -121,6 +133,8 @@ from app.services.recognition_view import (
 from app.services.sales_manual_order import (
     SALES_MANUAL_HTML,
     estimate_manual_order,
+    generate_module_rows,
+    parse_order_text,
 )
 from app.services.template_filler import fill_template_from_quote
 from app.services.web_quote_store import load_web_quote, save_web_quote
@@ -1497,6 +1511,216 @@ async def sales_manual_page() -> str:
     return SALES_MANUAL_HTML
 
 
+RECOGNITION_DIAGNOSTICS_HTML = """<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Диагностика распознавания — ПРО МЕБЕЛЬ</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:24px;background:#f5f6f8;color:#1f2937}
+h1{font-size:22px}h2{font-size:17px;margin-top:0}
+.panel{background:white;border:1px solid #d7dce3;border-radius:8px;padding:16px;margin-bottom:16px}
+.muted{color:#6b7280;font-size:12px}.err{color:#b91c1c;white-space:pre-wrap}
+button{padding:7px 12px;border:1px solid #c7ced8;border-radius:6px;background:white;cursor:pointer}
+button.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e5e7eb;padding:6px;text-align:left;font-size:13px}
+pre{background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px;overflow:auto;max-height:360px;font-size:12px}
+.run{cursor:pointer}.run:hover{background:#f1f5f9}
+.gallery{display:flex;flex-wrap:wrap;gap:10px}.gallery figure{margin:0;max-width:300px}
+.gallery img{max-width:100%;border:1px solid #d7dce3;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+details{margin:6px 0}summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Диагностика распознавания</h1>
+<div class="panel">
+  <p>Каждый запуск распознавания из Web сохраняет исходную страницу, изображения,
+  промпт, сырые ответы API, stages постобработки, причины исключений и итоговую разметку.</p>
+  <input id="file" type="file" accept=".jpg,.jpeg,.png,.webp,.bmp">
+  <button class="primary" id="analyzeBtn" onclick="analyzeAndTrace()">Распознать и сохранить трассу</button>
+  <div id="uploadStatus" class="muted"></div>
+  <div id="uploadError" class="err"></div>
+</div>
+<div class="panel">
+  <h2>Запуски</h2>
+  <div id="runs">Загрузка…</div>
+</div>
+<div id="detail"></div>
+<script>
+const filesUrl=(id,name)=>`/recognition-diagnostics/runs/${encodeURIComponent(id)}/files/${name}`;
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function jsonBox(obj){const p=el('pre');p.textContent=JSON.stringify(obj,null,2);return p}
+async function loadRuns(){
+  const root=document.getElementById('runs');
+  try{
+    const response=await fetch('/api/recognition-diagnostics/runs');
+    const data=await response.json();
+    root.innerHTML='';
+    if(!data.runs||!data.runs.length){root.textContent='Запусков пока нет.';return}
+    const table=el('table');
+    table.innerHTML='<thead><tr><th>Запуск</th><th>Статус</th><th>Модель</th><th>Этапов</th><th>Модулей</th><th>Время, с</th></tr></thead>';
+    const tbody=el('tbody');
+    for(const run of data.runs){
+      const tr=el('tr');tr.className='run';tr.id='run-'+run.run_id;
+      tr.onclick=()=>showRun(run.run_id);
+      const cells=[
+        run.run_id+' '+(run.source||''),
+        run.status||'',
+        run.model||run.provider||'',
+        String(run.stages??''),
+        String(run.final_modules??''),
+        String(run.elapsed_s??''),
+      ];
+      for(const value of cells){const td=el('td',value);tr.appendChild(td)}
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);root.appendChild(table);
+  }catch(err){root.textContent='Не удалось загрузить запуски: '+err}
+}
+async function showRun(runId){
+  const root=document.getElementById('detail');root.innerHTML='Загрузка трассы…';
+  try{
+    const response=await fetch(`/api/recognition-diagnostics/runs/${encodeURIComponent(runId)}`);
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.detail||JSON.stringify(data));
+    root.innerHTML='';
+    const panel=el('div','','panel');
+    panel.appendChild(el('h2','Трасса '+runId));
+    const summary=el('div');
+    summary.innerHTML=`<b>Статус:</b> ${data.status||''} · <b>Время:</b> ${data.elapsed_s??'—'} с ·
+      <b>Стоимость:</b> ${data.cost??'провайдер не вернул'} ·
+      <b>Модель:</b> ${data.model||'—'} (${data.provider||'—'})<br>
+      <span class="muted">prompt: ${data.prompt_version||'—'} · sha256: ${data.prompt_sha256||'—'}</span>`;
+    panel.appendChild(summary);
+    if(data.error)panel.appendChild(el('p','Ошибка: '+data.error,'err'));
+    root.appendChild(panel);
+
+    const images=el('div','','panel');
+    images.appendChild(el('h2','Исходные и обработанные изображения'));
+    const gallery=el('div','','gallery');
+    for(const image of data.images||[]){
+      const fig=el('figure');
+      const img=el('img');img.src=filesUrl(runId,image.name);img.alt=image.role||image.name;
+      fig.appendChild(img);
+      fig.appendChild(el('figcaption',`${image.role||''} ${image.width_px||'?'}×${image.height_px||'?'}`, 'muted'));
+      gallery.appendChild(fig);
+    }
+    images.appendChild(gallery);
+    if(data.source_document){
+      const link=el('a','Исходный документ: '+data.source_document.name);
+      link.href=filesUrl(runId,data.source_document.file);link.target='_blank';
+      images.appendChild(link);
+    }
+    const promptWrap=el('div');
+    promptWrap.appendChild(el('p','Полный промпт'));
+    if(data.prompts&&data.prompts.length){
+      for(const prompt of data.prompts){
+        const block=el('details');
+        block.appendChild(el('summary',`pass ${prompt.pass} · ${prompt.version||''} · ${prompt.sha256||''}`));
+        if(prompt.file){
+          const link=el('a','файл промпта');
+          link.href=filesUrl(runId,prompt.file);link.target='_blank';
+          block.appendChild(link);
+        }
+        block.appendChild(jsonBox(prompt.text||''));
+        promptWrap.appendChild(block);
+      }
+    } else if(data.prompt){
+      promptWrap.appendChild(jsonBox({prompt:data.prompt,version:data.prompt_version,sha256:data.prompt_sha256}));
+      const promptLink=el('a','файл prompt.txt');
+      promptLink.href=filesUrl(runId,'files/prompt.txt');promptLink.target='_blank';
+      promptWrap.appendChild(promptLink);
+    }
+    images.appendChild(promptWrap);
+    root.appendChild(images);
+
+    const objects=el('div','','panel');
+    objects.appendChild(el('h2','Итоговые объекты и координаты'));
+    objects.appendChild(jsonBox(data.final_modules||[]));
+    if(data.overlay&&data.overlay.file){
+      const overlay=el('img');overlay.src=filesUrl(runId,data.overlay.file);
+      overlay.style.maxWidth='100%';overlay.alt='Итоговая разметка';
+      objects.appendChild(overlay);
+    }
+    root.appendChild(objects);
+
+    const events=el('div','','panel');
+    events.appendChild(el('h2','Исключённые, объединённые и изменённые объекты'));
+    events.appendChild(jsonBox(data.events||[]));
+    root.appendChild(events);
+
+    const api=el('div','','panel');
+    api.appendChild(el('h2','Ответы API, модель и стоимость'));
+    api.appendChild(jsonBox(data.api||[]));
+    root.appendChild(api);
+
+    const stages=el('div','','panel');
+    stages.appendChild(el('h2','Этапы парсинга и постобработки'));
+    for(const stage of data.stages||[]){
+      const details=el('details');
+      const summary=el('summary',`${stage.index}. ${stage.name} · pass ${stage.pass} · ${stage.elapsed_s} с`);
+      details.appendChild(summary);
+      details.appendChild(jsonBox(stage));
+      stages.appendChild(details);
+    }
+    root.appendChild(stages);
+  }catch(err){root.innerHTML='';root.appendChild(el('p','Не удалось загрузить трассу: '+err,'err'))}
+}
+async function analyzeAndTrace(){
+  const error=document.getElementById('uploadError');error.textContent='';
+  const status=document.getElementById('uploadStatus');status.textContent='Распознавание…';
+  const input=document.getElementById('file');
+  if(!input.files.length){error.textContent='Выберите изображение';status.textContent='';return}
+  const button=document.getElementById('analyzeBtn');button.disabled=true;
+  try{
+    const form=new FormData();form.append('file',input.files[0]);
+    const response=await fetch('/api/analyze',{method:'POST',body:form});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.detail||JSON.stringify(data));
+    status.textContent='Готово. Трасса: '+(data.diagnostics_run_id||'не создана');
+    await loadRuns();
+    if(data.diagnostics_run_id) await showRun(data.diagnostics_run_id);
+  }catch(err){error.textContent=err.message||String(err);status.textContent=''}
+  finally{button.disabled=false}
+}
+loadRuns();
+</script>
+</body>
+</html>"""
+
+
+@app.get("/recognition-diagnostics", response_class=HTMLResponse)
+async def recognition_diagnostics_page() -> str:
+    return RECOGNITION_DIAGNOSTICS_HTML
+
+
+@app.get("/api/recognition-diagnostics/runs")
+async def recognition_diagnostics_runs() -> JSONResponse:
+    return JSONResponse({"runs": list_recognition_runs()})
+
+
+@app.get("/api/recognition-diagnostics/runs/{run_id}")
+async def recognition_diagnostics_run(run_id: str) -> JSONResponse:
+    data = load_recognition_run(run_id)
+    if data is None:
+        raise HTTPException(404, "Трасса распознавания не найдена")
+    return JSONResponse(data)
+
+
+@app.get("/recognition-diagnostics/runs/{run_id}/files/{filename:path}")
+async def recognition_diagnostics_file(run_id: str, filename: str) -> FileResponse:
+    directory = recognition_run_directory(run_id)
+    if directory is None:
+        raise HTTPException(404, "Трасса распознавания не найдена")
+    target = (directory / filename).resolve()
+    if directory.resolve() not in target.parents and target != directory.resolve():
+        raise HTTPException(403, "Некорректный файл трассы")
+    if not target.is_file():
+        raise HTTPException(404, "Файл трассы не найден")
+    return FileResponse(target)
+
+
 @app.post("/api/sales/quote")
 async def sales_manual_quote(request: Request) -> JSONResponse:
     try:
@@ -1507,6 +1731,35 @@ async def sales_manual_quote(request: Request) -> JSONResponse:
         raise HTTPException(status_code=400, detail="ожидается объект")
     try:
         return JSONResponse(estimate_manual_order(payload))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/sales/parse-text")
+async def sales_manual_parse_text(request: Request) -> JSONResponse:
+    try:
+        payload = await request.json()
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="ожидается JSON") from exc
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="ожидается объект")
+    try:
+        return JSONResponse(parse_order_text(str(payload.get("text") or "")))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/sales/params")
+async def sales_manual_params(request: Request) -> JSONResponse:
+    try:
+        payload = await request.json()
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="ожидается JSON") from exc
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="ожидается объект")
+    try:
+        rows, warnings = generate_module_rows(payload)
+        return JSONResponse({"modules": rows, "layout_warnings": warnings})
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -1716,28 +1969,57 @@ async def _analyze_image_path(
     project_id: str | None = None,
     page_index: int = 0,
     pages_total: int = 1,
+    source_document: Path | None = None,
+    original_name: str | None = None,
 ) -> dict[str, Any]:
     """Распознать одну страницу и посчитать смету; без HTTP-обёртки."""
     analyzer = GeminiImageAnalyzer()
+    trace = RecognitionTrace(
+        source_path=image_path,
+        source_document=source_document,
+        original_name=original_name or image_path.name,
+        project_id=project_id,
+        page_index=page_index,
+    )
+    analyzer._active_trace = trace
     try:
         modules, zone_type, _materials, confidence, meta = await analyzer.analyze_page(
             image_path, return_meta=True
         )
     except Exception as exc:
+        trace.finalize(status="error", error=f"{type(exc).__name__}: {exc}")
         logger.exception("Распознавание не удалось")
         raise HTTPException(502, f"Распознавание не удалось: {exc}") from exc
     finally:
         await analyzer.close()
+    meta = dict(meta or {})
+    diagnostics = {
+        "diagnostics_run_id": trace.run_id,
+        "diagnostics_url": f"/recognition-diagnostics#run-{trace.run_id}",
+    }
+    meta.update(diagnostics)
 
     if not modules:
+        trace.finalize(
+            modules=[], meta=meta, status="empty",
+            confidence=confidence, zone_type=zone_type,
+        )
         flags = list(meta.get("quality_flags") or [])
         return {
             "ok": False,
             "reason": flags[0] if flags else "модули не найдены",
             "flags": flags,
             "quality_score": meta.get("quality_score"),
+            **diagnostics,
         }
 
+    trace.finalize(
+        modules=[module_to_dict(module) for module in modules],
+        meta=meta,
+        status="completed",
+        confidence=confidence,
+        zone_type=zone_type,
+    )
     validation = validate_modules(
         modules,
         page_index=page_index,
@@ -1840,10 +2122,11 @@ async def _analyze_image_path(
             "missing_prices": (
                 list(result.missing_prices or []) if result else []
             ),
-            "quality_score": meta.get("quality_score"),
-            "project_id": project_id,
-            "page_index": page_index,
-            "pages_total": pages_total,
+        "quality_score": meta.get("quality_score"),
+        "project_id": project_id,
+        "page_index": page_index,
+        "pages_total": pages_total,
+        **diagnostics,
         }
 
     materials, hardware = default_materials()
@@ -1922,6 +2205,7 @@ async def _analyze_image_path(
         payload["project_id"] = project_id
         payload["page_index"] = page_index
         payload["pages_total"] = pages_total
+    payload.update(diagnostics)
     return payload
 
 
@@ -1952,12 +2236,21 @@ async def analyze_project_page(
             400,
             "Страница не отрендерена. Загрузите PDF заново или выберите другую страницу",
         )
+    source_document = next(
+        (
+            Path(item) for item in project.source_files
+            if Path(item).is_file()
+        ),
+        None,
+    )
     data = await _analyze_image_path(
         Path(page.image_path),
         owner=require_manager(request).id,
         project_id=project_id,
         page_index=page_index,
         pages_total=len(project.pages),
+        source_document=source_document,
+        original_name=project.original_filename,
     )
     if data.get("ok"):
         project.status = (
@@ -2130,7 +2423,8 @@ async def analyze(
         )
     else:
         data = await _analyze_image_path(
-            temp_path, owner=require_manager(request).id
+            temp_path,
+            owner=require_manager(request).id,
         )
     return JSONResponse(data)
 
@@ -2676,6 +2970,7 @@ INDEX_HTML = """<!doctype html>
   header { background:#1d2330; color:#fff; padding:18px 28px; }
   header h1 { margin:0; font-size:18px; font-weight:600; letter-spacing:.2px; }
   header span { color:#9aa4b5; font-size:13px; margin-left:10px; }
+  header nav { margin-top:10px; } header nav a { color:#cfe0ff; margin-right:16px; font-size:13px; }
   main { max-width:980px; margin:26px auto; padding:0 20px; }
   .drop { background:#fff; border:2px dashed #c3cad6; border-radius:12px; padding:34px;
           text-align:center; transition:.15s; cursor:pointer; }
@@ -2719,7 +3014,9 @@ INDEX_HTML = """<!doctype html>
 </style>
 </head>
 <body>
-<header><h1>ПРО МЕБЕЛЬ<span>расчёт по чертежу</span></h1></header>
+<header><h1>ПРО МЕБЕЛЬ<span>расчёт по чертежу</span></h1>
+  <nav><a href="/sales">Ручной калькулятор</a><a href="/recognition-diagnostics">Диагностика распознавания</a></nav>
+</header>
 <main>
   <div id="drop" class="drop">
     <p><strong>Перетащите чертёж сюда</strong></p>

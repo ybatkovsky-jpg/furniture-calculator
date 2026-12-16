@@ -17,6 +17,7 @@ import base64
 import io
 import json
 import logging
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -1013,6 +1014,7 @@ class GeminiImageAnalyzer:
         image_path: str | Path,
         return_meta: bool = False,
         hint: str | None = None,
+        trace: Any = None,
     ) -> tuple[Any, ...]:
         """
         Единый анализ страницы чертежа.
@@ -1036,9 +1038,23 @@ class GeminiImageAnalyzer:
         """
         # Переспрос с уточнением — отдельная версия промпта (и отдельный кэш).
         self._kind_correction = False
+        if trace is None:
+            trace = getattr(self, "_active_trace", None)
         prompt_text = UNIFIED_PROMPT_V2
         if hint:
             prompt_text = f"{UNIFIED_PROMPT_V2}\n\nУТОЧНЕНИЕ: {hint}"
+        if trace is not None:
+            try:
+                trace.begin_pass(hint)
+                trace.set_prompt(prompt_text, version=PROMPT_VERSION)
+                trace.stage(
+                    "input",
+                    image_path=str(image_path),
+                    image_name=Path(image_path).name,
+                    hint=hint,
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("Не удалось записать вход трассы: %s", exc)
 
         # Повторяемость: тот же лист + тот же промпт → тот же результат.
         # Модель при temperature=0 всё равно «плывёт» (16 → 19 → 17 дверей),
@@ -1056,6 +1072,23 @@ class GeminiImageAnalyzer:
             modules = self._reclassify_tall_modules(modules)
             annotate_modules(modules)
             zone_cached = payload.get("zone_type")
+            if trace is not None:
+                try:
+                    trace.stage(
+                        "cache_hit",
+                        cache_file=recognition_cache.cache_path(
+                            image_path, prompt_text
+                        ).name,
+                        raw_facades=(cached.get("raw_observation") or {}).get(
+                            "facades"
+                        )
+                        or [],
+                        reconstructed_modules=payload.get("modules") or [],
+                        zone_type=zone_cached,
+                        total_width_mm=payload.get("total_width_mm"),
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("Не удалось записать cache-hit трассы: %s", exc)
 
             # Кэш тоже может содержать многоракурсный ответ — проверяем и
             # переспрашиваем (результат переспроса кэшируется отдельно).
@@ -1069,7 +1102,8 @@ class GeminiImageAnalyzer:
             ):
                 logger.info("Кэш с переполненным покрытием — переспрос по виду спереди")
                 return await self.analyze_page(
-                    image_path, return_meta=return_meta, hint=FRONT_VIEW_HINT
+                    image_path, return_meta=return_meta,
+                    hint=FRONT_VIEW_HINT, trace=trace,
                 )
             if return_meta:
                 meta = self._build_meta(
@@ -1087,6 +1121,17 @@ class GeminiImageAnalyzer:
             "🎯 Единый анализ: "
             + ", ".join(f"{provider}:{model}" for provider, model in targets)
         )
+        if trace is not None:
+            try:
+                trace.stage(
+                    "targets",
+                    targets=[
+                        {"provider": provider, "model": model}
+                        for provider, model in targets
+                    ],
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("Не удалось записать цели трассы: %s", exc)
 
         try:
             client = await self._get_client()
@@ -1108,6 +1153,18 @@ class GeminiImageAnalyzer:
             if abs(getattr(self, "_image_skew", 0.0)) > image_prep.SKEW_WARN_DEG:
                 image = image_prep.deskew(image, self._image_skew)
                 logger.info("Выровнен наклон %.1f°", self._image_skew)
+            if trace is not None:
+                try:
+                    trace.stage(
+                        "image_prep",
+                        skew_deg=getattr(self, "_image_skew", 0.0),
+                        image_flags=list(getattr(self, "_image_flags", []) or []),
+                        original_size_px=[
+                            int(image.width), int(image.height),
+                        ],
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("Не удалось записать подготовку изображения: %s", exc)
             from PIL import ImageEnhance, ImageFilter
             enhancer = ImageEnhance.Contrast(image)
             image = enhancer.enhance(1.3)
@@ -1123,6 +1180,29 @@ class GeminiImageAnalyzer:
             buffer = io.BytesIO()
             image.save(buffer, format='JPEG', quality=85)
             image_base64 = base64.b64encode(buffer.getvalue()).decode('utf-8')
+            if trace is not None:
+                try:
+                    trace.stage(
+                        "model_input",
+                        processed_size_px=[int(image.width), int(image.height)],
+                        resized_from=[
+                            int(Image.open(image_path).width),
+                            int(Image.open(image_path).height),
+                        ],
+                        jpeg_quality=85,
+                        image_sha256=__import__("hashlib").sha256(
+                            buffer.getvalue()
+                        ).hexdigest(),
+                        prompt_chars=len(prompt_text),
+                        prompt_version=PROMPT_VERSION,
+                    )
+                    trace.save_image(image, "processed_page.jpg", role="processed_page")
+                    trace.save_bytes(
+                        buffer.getvalue(), "image_sent_to_model.jpg",
+                        role="image_sent_to_model",
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("Не удалось записать модель-вход трассы: %s", exc)
 
             messages = [{
                 "role": "user",
@@ -1136,11 +1216,34 @@ class GeminiImageAnalyzer:
 
             # Запрос с фолбэком по провайдерам: упавший/пустой провайдер
             # пропускается, а не обнуляет весь расчёт.
-            response_text = await self._unified_request(client, targets, messages)
+            response_text = await self._unified_request(
+                client, targets, messages, trace=trace
+            )
 
             # Парсим JSON
             cleaned = self._extract_json(response_text)
             data = json.loads(cleaned)
+            if trace is not None:
+                try:
+                    trace.stage(
+                        "parse_response",
+                        raw_text_chars=len(response_text),
+                        raw_facades=data.get("facades") or [],
+                        raw_facades_count=len(data.get("facades") or []),
+                        raw_modules=data.get("modules") or [],
+                        raw_modules_count=len(data.get("modules") or []),
+                        drawer_indices=data.get("drawer_indices") or [],
+                        glass_indices=data.get("has_glass_facades") or [],
+                        heights_mm=data.get("heights_mm") or {},
+                        zone_type=data.get("zone_type"),
+                        total_width_mm=data.get("total_width_mm"),
+                        confidence=data.get("confidence"),
+                        notes=data.get("notes"),
+                    )
+                    trace.save_json(data, "parsed_response.json")
+                    trace.save_text(response_text, "raw_api_response.txt")
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("Не удалось записать парсинг трассы: %s", exc)
 
             total_width_mm = data.get("total_width_mm", 0)
             facades_data = data.get("facades", [])
@@ -1164,6 +1267,12 @@ class GeminiImageAnalyzer:
             # на цифрах: 1581↔2581, 1830↔3000). При уверенном OCR-прочтении,
             # расходящемся с ответом модели, total_width_mm заменяется на OCR.
             if settings.ocr_dimensions_enabled and total_width_mm > 0 and facades_data:
+                total_width_before_ocr = total_width_mm
+                ocr_candidates = []
+                ocr_width = None
+                ocr_conf = 0.0
+                ocr_trustworthy = False
+                ocr_applied = False
                 try:
                     from app.services.dim_ocr import (
                         extract_dimension_numbers,
@@ -1190,8 +1299,23 @@ class GeminiImageAnalyzer:
                             f"(модель давала {total_width_mm})"
                         )
                         total_width_mm = ocr_width
+                        ocr_applied = True
                 except Exception:
                     logger.debug("OCR габарита не удался — используем ответ модели", exc_info=True)
+                if trace is not None:
+                    try:
+                        trace.stage(
+                            "ocr_width",
+                            before_mm=total_width_before_ocr,
+                            after_mm=total_width_mm,
+                            candidates=ocr_candidates,
+                            selected_width_mm=ocr_width,
+                            confidence=ocr_conf,
+                            trustworthy=ocr_trustworthy,
+                            applied=ocr_applied,
+                        )
+                    except Exception as exc:  # noqa: BLE001
+                        logger.warning("Не удалось записать OCR трассы: %s", exc)
 
             # Габарит не может быть меньше самого широкого модуля: на 3D-рендере
             # OCR принял глубину 600 за ширину, а модель вернула модуль 2000.
@@ -1226,6 +1350,18 @@ class GeminiImageAnalyzer:
                     upper_height_mm=_plausible_height(heights_mm.get("upper")),
                     penal_height_mm=_plausible_height(heights_mm.get("penal")),
                 )
+                if trace is not None:
+                    try:
+                        trace.stage(
+                            "scale_facades",
+                            total_width_mm=total_width_mm,
+                            input_count=len(facades_data),
+                            output_count=len(scaled_facades),
+                            heights_mm=heights_mm,
+                            facades=scaled_facades,
+                        )
+                    except Exception as exc:  # noqa: BLE001
+                        logger.warning("Не удалось записать масштаб трассы: %s", exc)
                 logger.info(
                     f"📏 Масштаб: {len(scaled_facades)} дверей с вычисленными размерами"
                 )
@@ -1234,6 +1370,34 @@ class GeminiImageAnalyzer:
                 corrected_doors = correct_missing_doors(
                     scaled_facades, int(data.get("door_count") or 0)
                 )
+                if trace is not None:
+                    try:
+                        trace.stage(
+                            "correct_missing_doors",
+                            corrected=corrected_doors,
+                            facades=scaled_facades,
+                        )
+                        for facade in scaled_facades:
+                            if getattr(facade, "corrected", False):
+                                trace.changed(
+                                    "scale_facades",
+                                    "ширина фасада вне допустимого диапазона",
+                                    {
+                                        "zone": getattr(facade, "zone", None),
+                                        "bbox_x_pct": getattr(
+                                            facade, "bbox_x_pct", None
+                                        ),
+                                        "bbox_w_pct": getattr(
+                                            facade, "bbox_w_pct", None
+                                        ),
+                                    },
+                                    {
+                                        "width_mm": getattr(facade, "width_mm", None),
+                                        "corrected": True,
+                                    },
+                                )
+                    except Exception as exc:  # noqa: BLE001
+                        logger.warning("Не удалось записать коррекцию трассы: %s", exc)
                 self._kind_correction = corrected_doors > 0
                 if corrected_doors:
                     logger.warning(
@@ -1247,6 +1411,32 @@ class GeminiImageAnalyzer:
                     scaled_facades, total_width_mm
                 )
                 self._projection = projection
+                if trace is not None:
+                    try:
+                        trace.stage(
+                            "select_main_projection",
+                            total_width_mm=total_width_mm,
+                            input_widths=projection.get("widths_mm"),
+                            chosen=projection.get("chosen"),
+                            clusters=projection.get("clusters"),
+                            reason=projection.get("reason"),
+                            kept_facades=scaled_facades,
+                            kept_count=len(scaled_facades),
+                            dropped_zones=projection.get("dropped_zones"),
+                        )
+                        dropped = projection.get("dropped_observations") or []
+                        if dropped:
+                            trace.event(
+                                "excluded",
+                                stage="select_main_projection",
+                                reason=(
+                                    "фасад относится к невыбранной проекции "
+                                    "многоракурсного листа"
+                                ),
+                                objects=dropped,
+                            )
+                    except Exception as exc:  # noqa: BLE001
+                        logger.warning("Не удалось записать проекции трассы: %s", exc)
                 if projection.get("clusters", 1) > 1:
                     logger.info(
                         "🗂 Проекций %s: %s",
@@ -1254,6 +1444,19 @@ class GeminiImageAnalyzer:
                     )
             elif total_width_mm <= 0:
                 logger.warning("Габарит не найден — вернусь к стандартным размерам")
+                if trace is not None:
+                    try:
+                        trace.stage(
+                            "abort_no_width",
+                            total_width_mm=total_width_mm,
+                            raw_facades_count=len(facades_data),
+                            reason=(
+                                "габарит не найден (total_width_mm<=0): "
+                                "модули не масштабируются и не группируются"
+                            ),
+                        )
+                    except Exception as exc:  # noqa: BLE001
+                        logger.warning("Не удалось записать остановку трассы: %s", exc)
                 if return_meta:
                     return [], zone_type, materials, "low", self._build_meta(
                         [], total_width_mm, heights_mm, zone_type
@@ -1262,6 +1465,16 @@ class GeminiImageAnalyzer:
 
             if not scaled_facades:
                 logger.warning("Не удалось вычислить размеры — вернусь к стандартным")
+                if trace is not None:
+                    try:
+                        trace.stage(
+                            "abort_no_scaled_facades",
+                            total_width_mm=total_width_mm,
+                            raw_facades_count=len(facades_data),
+                            reason="масштабирование не дало ни одного фасада",
+                        )
+                    except Exception as exc:  # noqa: BLE001
+                        logger.warning("Не удалось записать остановку трассы: %s", exc)
                 if return_meta:
                     return [], zone_type, materials, "low", self._build_meta(
                         [], total_width_mm, heights_mm, zone_type
@@ -1284,7 +1497,18 @@ class GeminiImageAnalyzer:
                 glass_indices,
                 drawer_indices,
                 drawer_counts,
+                trace=trace,
             )
+            if trace is not None:
+                try:
+                    trace.stage(
+                        "facades_to_modules",
+                        input_count=len(scaled_facades),
+                        output_count=len(modules),
+                        modules=modules,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("Не удалось записать группировку трассы: %s", exc)
             page_id = Path(image_path).stem
             from app.services.template_selector import select_template
 
@@ -1306,10 +1530,39 @@ class GeminiImageAnalyzer:
                 from app.services.module_matcher import apply_best
 
                 apply_best(module)
+            if trace is not None:
+                try:
+                    trace.stage(
+                        "template_and_library_match",
+                        output_count=len(modules),
+                        modules=modules,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("Не удалось записать шаблоны трассы: %s", exc)
             from app.services.projection_dedup import deduplicate_modules
 
-            modules = deduplicate_modules(modules)
+            modules = deduplicate_modules(modules, trace=trace)
+            if trace is not None:
+                try:
+                    trace.stage(
+                        "deduplicate",
+                        output_count=len(modules),
+                        modules=modules,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("Не удалось записать дедупликацию трассы: %s", exc)
             annotate_modules(modules)
+            if trace is not None:
+                try:
+                    trace.stage(
+                        "annotate_uncertainty",
+                        output_count=len(modules),
+                        modules=modules,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning(
+                        "Не удалось записать неопределённости трассы: %s", exc
+                    )
 
             if not modules:
                 fallback = recognition_cache.load_previous_nonempty(
@@ -1396,7 +1649,47 @@ class GeminiImageAnalyzer:
                 logger.warning("Не удалось сохранить кэш распознавания: %s", exc)
 
             self._notes = str(data.get("notes") or "")
+            before_reclassify = [
+                {
+                    "type": getattr(module, "type", None),
+                    "width": getattr(module, "width", None),
+                    "height": getattr(module, "height", None),
+                }
+                for module in modules
+            ]
             modules = self._reclassify_tall_modules(modules)
+            if trace is not None:
+                try:
+                    changed = [
+                        {
+                            "index": index,
+                            "before": before,
+                            "after": {
+                                "type": getattr(module, "type", None),
+                                "width": getattr(module, "width", None),
+                                "height": getattr(module, "height", None),
+                            },
+                        }
+                        for index, (before, module) in enumerate(
+                            zip(before_reclassify, modules, strict=False)
+                        )
+                        if before.get("type") != getattr(module, "type", None)
+                    ]
+                    trace.stage(
+                        "reclassify_tall_modules",
+                        input_count=len(before_reclassify),
+                        output_count=len(modules),
+                        changed=changed,
+                    )
+                    for item in changed:
+                        trace.changed(
+                            "reclassify_tall_modules",
+                            "высокий модуль ≥1800 мм переклассифицирован в penal",
+                            item["before"],
+                            item["after"],
+                        )
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("Не удалось записать переклассификацию: %s", exc)
 
             # Если ширины модулей не сходятся с габаритом (перебор >110 %) —
             # это многоракурсный лист: переспрашиваем, ограничив вид спереди.
@@ -1409,7 +1702,8 @@ class GeminiImageAnalyzer:
             ):
                 logger.info("Многоракурсный лист — переспрос только по виду спереди")
                 return await self.analyze_page(
-                    image_path, return_meta=return_meta, hint=FRONT_VIEW_HINT
+                    image_path, return_meta=return_meta,
+                    hint=FRONT_VIEW_HINT, trace=trace,
                 )
 
             if return_meta:
@@ -1523,6 +1817,7 @@ class GeminiImageAnalyzer:
         drawer_indices: set | None = None,
         drawer_counts: dict | None = None,
         allow_wide_carcass: bool = False,
+        trace: Any = None,
     ) -> list[RecognizedModule]:
         """
         Python-группировка: отдельные дверцы → модули мебели.
@@ -1582,6 +1877,25 @@ class GeminiImageAnalyzer:
             if kind not in {"door", "glass"}:
                 # Декоративные панели, ниши, техника и ящики не являются
                 # распашными дверями и не должны попадать в счёт дверей.
+                if trace is not None:
+                    try:
+                        trace.exclude(
+                            "facades_to_modules",
+                            f"элемент kind={kind} не является дверью/стеклом "
+                            "и исключён из группировки корпусов",
+                            {
+                                "zone": getattr(sf, "zone", None),
+                                "kind": kind,
+                                "width_mm": getattr(sf, "width_mm", None),
+                                "height_mm": getattr(sf, "height_mm", None),
+                                "bbox_x_pct": getattr(sf, "bbox_x_pct", None),
+                                "bbox_y_pct": getattr(sf, "bbox_y_pct", None),
+                                "bbox_w_pct": getattr(sf, "bbox_w_pct", None),
+                                "bbox_h_pct": getattr(sf, "bbox_h_pct", None),
+                            },
+                        )
+                    except Exception as exc:  # noqa: BLE001
+                        logger.warning("Не удалось записать исключение трассы: %s", exc)
                 continue
             zone = sf.zone if sf.zone in ("lower", "upper", "penal") else "lower"
             by_zone.setdefault(zone, []).append((i, sf))
@@ -1683,6 +1997,35 @@ class GeminiImageAnalyzer:
                         "фасадов %d",
                         len(group), carcass_width, len(group),
                     )
+                    if trace is not None:
+                        try:
+                            trace.merged(
+                                "facades_to_modules",
+                                "соседние двери по X-смежности объединены в один корпус",
+                                [
+                                    {
+                                        "zone": getattr(g[1], "zone", None),
+                                        "width_mm": getattr(g[1], "width_mm", None),
+                                        "bbox_x_pct": getattr(
+                                            g[1], "bbox_x_pct", None
+                                        ),
+                                        "bbox_w_pct": getattr(
+                                            g[1], "bbox_w_pct", None
+                                        ),
+                                    }
+                                    for g in group
+                                ],
+                                {
+                                    "type": mtype,
+                                    "width_mm": carcass_width,
+                                    "height_mm": avg_height,
+                                    "facades_count": len(group),
+                                },
+                            )
+                        except Exception as exc:  # noqa: BLE001
+                            logger.warning(
+                                "Не удалось записать объединение трассы: %s", exc
+                            )
 
                 corrected = any(getattr(g[1], "corrected", False) for g in group)
                 notes: list[str] = []
@@ -1918,6 +2261,7 @@ class GeminiImageAnalyzer:
         targets: list[tuple],
         messages: list,
         max_retries: int = 2,
+        trace: Any = None,
     ) -> str:
         """Запрос к первому живому провайдеру; возвращает текст ответа.
 
@@ -1944,6 +2288,21 @@ class GeminiImageAnalyzer:
             request_timeout = 900.0 if provider == "local" else 180.0
 
             for attempt in range(max_retries + 1):
+                api_index = None
+                attempt_started = time.perf_counter()
+                response_recorded = False
+                response = None
+                if trace is not None:
+                    try:
+                        api_index = trace.record_api_request(
+                            provider=provider,
+                            model=model,
+                            url=url,
+                            attempt=attempt,
+                            body=body,
+                        )
+                    except Exception as exc:  # noqa: BLE001
+                        logger.warning("Не удалось записать API-запрос трассы: %s", exc)
                 try:
                     response = await client.post(
                         url, headers=headers, json=body, timeout=request_timeout
@@ -1954,6 +2313,28 @@ class GeminiImageAnalyzer:
                             f"🎯 {provider}: HTTP {response.status_code}, повтор "
                             f"{attempt + 1}/{max_retries} через {delay:.0f}с"
                         )
+                        if trace is not None and api_index is not None:
+                            try:
+                                try:
+                                    raw_body: Any = response.json()
+                                except ValueError:
+                                    raw_body = response.text
+                                trace.record_api_response(
+                                    index=api_index,
+                                    provider=provider,
+                                    model=model,
+                                    status_code=response.status_code,
+                                    raw_body=raw_body,
+                                    elapsed_s=round(
+                                        time.perf_counter() - attempt_started, 4
+                                    ),
+                                    error=f"HTTP {response.status_code} — повтор",
+                                )
+                                response_recorded = True
+                            except Exception as exc:  # noqa: BLE001
+                                logger.warning(
+                                    "Не удалось записать retry-ответ трассы: %s", exc
+                                )
                         await asyncio.sleep(delay)
                         continue
 
@@ -1968,6 +2349,25 @@ class GeminiImageAnalyzer:
                         )
                     logger.info(f"🎯 Ответ получен: {provider} ({model})")
                     usage = data.get("usage") or {}
+                    if trace is not None and api_index is not None:
+                        try:
+                            trace.record_api_response(
+                                index=api_index,
+                                provider=provider,
+                                model=model,
+                                status_code=response.status_code,
+                                raw_body=data,
+                                text=text,
+                                usage=usage,
+                                elapsed_s=round(
+                                    time.perf_counter() - attempt_started, 4
+                                ),
+                            )
+                            response_recorded = True
+                        except Exception as exc:  # noqa: BLE001
+                            logger.warning(
+                                "Не удалось записать ответ API трассы: %s", exc
+                            )
                     if usage:
                         logger.info(
                             "🎯 AI usage: prompt=%s completion=%s total=%s prompt_version=%s",
@@ -1980,6 +2380,35 @@ class GeminiImageAnalyzer:
 
                 except Exception as e:  # noqa: BLE001
                     last_error = e
+                    if (
+                        trace is not None
+                        and api_index is not None
+                        and not response_recorded
+                    ):
+                        try:
+                            trace.record_api_response(
+                                index=api_index,
+                                provider=provider,
+                                model=model,
+                                status_code=(
+                                    response.status_code
+                                    if response is not None
+                                    else None
+                                ),
+                                raw_body=(
+                                    response.text
+                                    if response is not None
+                                    else None
+                                ),
+                                elapsed_s=round(
+                                    time.perf_counter() - attempt_started, 4
+                                ),
+                                error=f"{type(e).__name__}: {str(e)[:500]}",
+                            )
+                        except Exception as exc:  # noqa: BLE001
+                            logger.warning(
+                                "Не удалось записать ошибку API трассы: %s", exc
+                            )
                     retryable = _is_retryable_error(e)
                     if retryable and attempt < max_retries:
                         delay = _retry_delay(attempt)

@@ -28,7 +28,9 @@ def _iou(a: dict[str, Any], b: dict[str, Any]) -> float:
 
 
 def deduplicate_modules(
-    modules: list[RecognizedModule], threshold: float = 0.8
+    modules: list[RecognizedModule],
+    threshold: float = 0.8,
+    trace: Any = None,
 ) -> list[RecognizedModule]:
     """Схлопнуть одинаковые модули с совпадающим bbox."""
     result: list[RecognizedModule] = []
@@ -57,6 +59,20 @@ def deduplicate_modules(
         if duplicate is None:
             result.append(module)
         else:
+            if trace is not None:
+                try:
+                    trace.exclude(
+                        "deduplicate_modules",
+                        "совпадает bbox/тип/размеры с уже оставленным модулем — "
+                        "повтор проекции, количество не суммировано",
+                        module,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    import logging
+
+                    logging.getLogger(__name__).warning(
+                        "Не удалось записать дубль трассы: %s", exc
+                    )
             # Это повторное изображение того же изделия, а не второе изделие:
             # quantity НЕ увеличиваем.
             duplicate.needs_confirmation = True

@@ -1,0 +1,2282 @@
+{
+  "schema_version": "sales-mvp-stage5-1.0",
+  "status": "practical_calculator_check",
+  "note": "Вход — внешние параметры; готовая деталировка/исторические строки использованы только для сверки. Рабочая БД не изменялась.",
+  "orders": {
+    "kitchen": {
+      "title": "Кухонный гарнитур 3000×1700 H2550",
+      "room_type": "kitchen",
+      "zone_type": "kitchen",
+      "material": "LAMARTY однотон + EVOGLOSS 18 мм",
+      "input": {
+        "external_parameters_only": true,
+        "overall": {
+          "width": 3000,
+          "height": 2550,
+          "lower_count": 5,
+          "lower_width": 600,
+          "lower_height": 820,
+          "lower_depth": 560,
+          "upper_count": 5,
+          "upper_width": 600,
+          "upper_height": 720,
+          "upper_depth": 300,
+          "penal_count": 2,
+          "penal_width": 600,
+          "penal_height": 2100,
+          "penal_depth": 560,
+          "doors_lower": 1,
+          "doors_upper": 1,
+          "doors_penal": 2
+        },
+        "special_wishes": "без ручек (GOLA)",
+        "ready_details_used_as_input": false
+      },
+      "price_source": "current_price_list",
+      "layout_warnings": [],
+      "modules": [
+        {
+          "id": "M1",
+          "kind": "lower_base",
+          "width_mm": 600.0,
+          "height_mm": 820.0,
+          "depth_mm": 560.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M1_d1",
+              "kind": "hinged",
+              "width_mm": 594.0,
+              "height_mm": 814.0
+            }
+          ],
+          "handle_mode": "gola"
+        },
+        {
+          "id": "M2",
+          "kind": "lower_base",
+          "width_mm": 600.0,
+          "height_mm": 820.0,
+          "depth_mm": 560.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M2_d1",
+              "kind": "hinged",
+              "width_mm": 594.0,
+              "height_mm": 814.0
+            }
+          ],
+          "handle_mode": "gola"
+        },
+        {
+          "id": "M3",
+          "kind": "lower_base",
+          "width_mm": 600.0,
+          "height_mm": 820.0,
+          "depth_mm": 560.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M3_d1",
+              "kind": "hinged",
+              "width_mm": 594.0,
+              "height_mm": 814.0
+            }
+          ],
+          "handle_mode": "gola"
+        },
+        {
+          "id": "M4",
+          "kind": "lower_base",
+          "width_mm": 600.0,
+          "height_mm": 820.0,
+          "depth_mm": 560.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M4_d1",
+              "kind": "hinged",
+              "width_mm": 594.0,
+              "height_mm": 814.0
+            }
+          ],
+          "handle_mode": "gola"
+        },
+        {
+          "id": "M5",
+          "kind": "lower_base",
+          "width_mm": 600.0,
+          "height_mm": 820.0,
+          "depth_mm": 560.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M5_d1",
+              "kind": "hinged",
+              "width_mm": 594.0,
+              "height_mm": 814.0
+            }
+          ],
+          "handle_mode": "gola"
+        },
+        {
+          "id": "M6",
+          "kind": "upper_base",
+          "width_mm": 600.0,
+          "height_mm": 720.0,
+          "depth_mm": 300.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M6_d1",
+              "kind": "hinged",
+              "width_mm": 594.0,
+              "height_mm": 714.0
+            }
+          ],
+          "handle_mode": "gola"
+        },
+        {
+          "id": "M7",
+          "kind": "upper_base",
+          "width_mm": 600.0,
+          "height_mm": 720.0,
+          "depth_mm": 300.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M7_d1",
+              "kind": "hinged",
+              "width_mm": 594.0,
+              "height_mm": 714.0
+            }
+          ],
+          "handle_mode": "gola"
+        },
+        {
+          "id": "M8",
+          "kind": "upper_base",
+          "width_mm": 600.0,
+          "height_mm": 720.0,
+          "depth_mm": 300.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M8_d1",
+              "kind": "hinged",
+              "width_mm": 594.0,
+              "height_mm": 714.0
+            }
+          ],
+          "handle_mode": "gola"
+        },
+        {
+          "id": "M9",
+          "kind": "upper_base",
+          "width_mm": 600.0,
+          "height_mm": 720.0,
+          "depth_mm": 300.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M9_d1",
+              "kind": "hinged",
+              "width_mm": 594.0,
+              "height_mm": 714.0
+            }
+          ],
+          "handle_mode": "gola"
+        },
+        {
+          "id": "M10",
+          "kind": "upper_base",
+          "width_mm": 600.0,
+          "height_mm": 720.0,
+          "depth_mm": 300.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M10_d1",
+              "kind": "hinged",
+              "width_mm": 594.0,
+              "height_mm": 714.0
+            }
+          ],
+          "handle_mode": "gola"
+        },
+        {
+          "id": "M11",
+          "kind": "penal",
+          "width_mm": 600.0,
+          "height_mm": 2100.0,
+          "depth_mm": 560.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M11_d1",
+              "kind": "hinged",
+              "width_mm": 295.5,
+              "height_mm": 2094.0
+            },
+            {
+              "id": "M11_d2",
+              "kind": "hinged",
+              "width_mm": 295.5,
+              "height_mm": 2094.0
+            }
+          ],
+          "handle_mode": "gola"
+        },
+        {
+          "id": "M12",
+          "kind": "penal",
+          "width_mm": 600.0,
+          "height_mm": 2100.0,
+          "depth_mm": 560.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M12_d1",
+              "kind": "hinged",
+              "width_mm": 295.5,
+              "height_mm": 2094.0
+            },
+            {
+              "id": "M12_d2",
+              "kind": "hinged",
+              "width_mm": 295.5,
+              "height_mm": 2094.0
+            }
+          ],
+          "handle_mode": "gola"
+        }
+      ],
+      "module_count": 12,
+      "variants": {
+        "standard": {
+          "label": "Стандарт",
+          "cost_price": 110533.9,
+          "final_cash": 365064.9,
+          "final_noncash": 400571.39,
+          "can_issue_kp": false,
+          "missing_prices": [],
+          "blocking_reasons": [
+            "Sales MVP: предварительная смета, подтверждение КП недоступно",
+            "M1: ограничения производителя петель не подтверждены",
+            "M2: ограничения производителя петель не подтверждены",
+            "M3: ограничения производителя петель не подтверждены",
+            "M4: ограничения производителя петель не подтверждены",
+            "M5: ограничения производителя петель не подтверждены",
+            "M6: ограничения производителя петель не подтверждены",
+            "M7: ограничения производителя петель не подтверждены",
+            "M8: ограничения производителя петель не подтверждены",
+            "M9: ограничения производителя петель не подтверждены",
+            "M10: ограничения производителя петель не подтверждены",
+            "M11: ограничения производителя петель не подтверждены",
+            "M12: ограничения производителя петель не подтверждены"
+          ],
+          "unresolved": [],
+          "purpose_counts": {
+            "cups": 1,
+            "dishes": 1,
+            "dry_goods": 1,
+            "general_storage": 7,
+            "large_utensils": 1,
+            "pots": 1
+          },
+          "purposes": {
+            "M1": "pots",
+            "M2": "general_storage",
+            "M3": "general_storage",
+            "M4": "general_storage",
+            "M5": "general_storage",
+            "M6": "cups",
+            "M7": "general_storage",
+            "M8": "general_storage",
+            "M9": "general_storage",
+            "M10": "dishes",
+            "M11": "dry_goods",
+            "M12": "large_utensils"
+          },
+          "drawer_selections": {},
+          "materials_used": {
+            "ldsp": {
+              "id": 302,
+              "name": "LAMARTY однотон",
+              "price": 5100.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "facades": {
+              "id": 306,
+              "name": "EVOGLOSS 18мм",
+              "price": 6800.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "edge": {
+              "id": 9,
+              "name": "EGGER 0,8*19",
+              "price": 34.0,
+              "unit": "м",
+              "sku": ""
+            }
+          },
+          "hardware_used": {
+            "hinges": {
+              "id": 124,
+              "name": "Петля Hettich накладная с доводчиком",
+              "price": 357.0,
+              "sku": ""
+            },
+            "drawers": {
+              "id": 386,
+              "name": "Ящик стандартный для низких фасадов Avantech You высота 101мм (с доводчиком)",
+              "price": 4875.0,
+              "sku": null
+            },
+            "handles": {
+              "id": 493,
+              "name": "Ручка торцевая",
+              "price": 550.0,
+              "sku": ""
+            },
+            "lift": {
+              "id": 375,
+              "name": "Подъемник DTC Top Stay SE (HK-XS) 2 рычага + 2 петли с доводчиком",
+              "price": 1829.0,
+              "sku": ""
+            },
+            "glass_hinges": {
+              "id": 113,
+              "name": "Петля Боярд для узкой алюм. Рамки (только с доводчиком) черная, никель",
+              "price": 170.0,
+              "sku": ""
+            }
+          },
+          "lines": [
+            {
+              "kind": "ldsp",
+              "name": "ЛДСП LAMARTY однотон",
+              "quantity": 6.0,
+              "unit": "лист",
+              "unit_price": 5100.0,
+              "amount": 30600.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hdf",
+              "name": "ХДФ (задние стенки)",
+              "quantity": 2.0,
+              "unit": "лист",
+              "unit_price": 1380.0,
+              "amount": 2760.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,4 мм (0.4 мм)",
+              "quantity": 164.0,
+              "unit": "м",
+              "unit_price": 17.5,
+              "amount": 2870.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,8 мм (0.8 мм)",
+              "quantity": 48.0,
+              "unit": "м",
+              "unit_price": 34.0,
+              "amount": 1632.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка МДФ 1 мм (1 мм)",
+              "quantity": 60.0,
+              "unit": "м",
+              "unit_price": 45.0,
+              "amount": 2700.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "facade",
+              "name": "Фасады EVOGLOSS 18мм",
+              "quantity": 4.0,
+              "unit": "лист",
+              "unit_price": 6800.0,
+              "amount": 27200.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hinge",
+              "name": "Петли HETTICH",
+              "quantity": 40.0,
+              "unit": "шт",
+              "unit_price": 357.0,
+              "amount": 14280.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "gola",
+              "name": "GOLA горизонтальный (3 м)",
+              "quantity": 3.0,
+              "unit": "шт",
+              "unit_price": 3550.0,
+              "amount": 10650.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "gola",
+              "name": "GOLA вертикальный (3 м)",
+              "quantity": 2.0,
+              "unit": "шт",
+              "unit_price": 1835.0,
+              "amount": 3670.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "countertop",
+              "name": "Столешница",
+              "quantity": 3.52,
+              "unit": "м",
+              "unit_price": 2834.63,
+              "amount": 9977.9,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "fastener",
+              "name": "Конфирмат 7×50",
+              "quantity": 247.0,
+              "unit": "шт",
+              "unit_price": 2.0,
+              "amount": 494.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "fastener",
+              "name": "Регулируемая опора",
+              "quantity": 20.0,
+              "unit": "шт",
+              "unit_price": 50.0,
+              "amount": 1000.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "fastener",
+              "name": "Настенный подвес",
+              "quantity": 10.0,
+              "unit": "шт",
+              "unit_price": 120.0,
+              "amount": 1200.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "fastener",
+              "name": "Цоколь ПВХ (4 м)",
+              "quantity": 1.0,
+              "unit": "шт",
+              "unit_price": 1500.0,
+              "amount": 1500.0,
+              "sku": "",
+              "price_source": "price_book"
+            }
+          ],
+          "line_total": 110533.9,
+          "lines_match": true
+        },
+        "premium": {
+          "label": "Премиум",
+          "cost_price": 115853.9,
+          "final_cash": 381954.9,
+          "final_noncash": 419150.39,
+          "can_issue_kp": false,
+          "missing_prices": [],
+          "blocking_reasons": [
+            "Sales MVP: предварительная смета, подтверждение КП недоступно",
+            "M1: ограничения производителя петель не подтверждены",
+            "M2: ограничения производителя петель не подтверждены",
+            "M3: ограничения производителя петель не подтверждены",
+            "M4: ограничения производителя петель не подтверждены",
+            "M5: ограничения производителя петель не подтверждены",
+            "M6: ограничения производителя петель не подтверждены",
+            "M7: ограничения производителя петель не подтверждены",
+            "M8: ограничения производителя петель не подтверждены",
+            "M9: ограничения производителя петель не подтверждены",
+            "M10: ограничения производителя петель не подтверждены",
+            "M11: ограничения производителя петель не подтверждены",
+            "M12: ограничения производителя петель не подтверждены"
+          ],
+          "unresolved": [],
+          "purpose_counts": {
+            "cups": 1,
+            "dishes": 1,
+            "dry_goods": 1,
+            "general_storage": 7,
+            "large_utensils": 1,
+            "pots": 1
+          },
+          "purposes": {
+            "M1": "pots",
+            "M2": "general_storage",
+            "M3": "general_storage",
+            "M4": "general_storage",
+            "M5": "general_storage",
+            "M6": "cups",
+            "M7": "general_storage",
+            "M8": "general_storage",
+            "M9": "general_storage",
+            "M10": "dishes",
+            "M11": "dry_goods",
+            "M12": "large_utensils"
+          },
+          "drawer_selections": {},
+          "materials_used": {
+            "ldsp": {
+              "id": 302,
+              "name": "LAMARTY однотон",
+              "price": 5100.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "facades": {
+              "id": 306,
+              "name": "EVOGLOSS 18мм",
+              "price": 6800.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "edge": {
+              "id": 9,
+              "name": "EGGER 0,8*19",
+              "price": 34.0,
+              "unit": "м",
+              "sku": ""
+            }
+          },
+          "hardware_used": {
+            "hinges": {
+              "id": 357,
+              "name": "Петля Блюм накладная 110°",
+              "price": 490.0,
+              "sku": ""
+            },
+            "drawers": {
+              "id": 386,
+              "name": "Ящик стандартный для низких фасадов Avantech You высота 101мм (с доводчиком)",
+              "price": 4875.0,
+              "sku": null
+            },
+            "handles": {
+              "id": 493,
+              "name": "Ручка торцевая",
+              "price": 550.0,
+              "sku": ""
+            },
+            "lift": {
+              "id": 366,
+              "name": "Поворотный подъемник HK-XS (2 рычага)\n(для средних фасадов) с доводчиком (для алюм +900)",
+              "price": 3869.0,
+              "sku": ""
+            },
+            "glass_hinges": {
+              "id": 113,
+              "name": "Петля Боярд для узкой алюм. Рамки (только с доводчиком) черная, никель",
+              "price": 170.0,
+              "sku": ""
+            }
+          },
+          "lines": [
+            {
+              "kind": "ldsp",
+              "name": "ЛДСП LAMARTY однотон",
+              "quantity": 6.0,
+              "unit": "лист",
+              "unit_price": 5100.0,
+              "amount": 30600.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hdf",
+              "name": "ХДФ (задние стенки)",
+              "quantity": 2.0,
+              "unit": "лист",
+              "unit_price": 1380.0,
+              "amount": 2760.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,4 мм (0.4 мм)",
+              "quantity": 164.0,
+              "unit": "м",
+              "unit_price": 17.5,
+              "amount": 2870.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,8 мм (0.8 мм)",
+              "quantity": 48.0,
+              "unit": "м",
+              "unit_price": 34.0,
+              "amount": 1632.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка МДФ 1 мм (1 мм)",
+              "quantity": 60.0,
+              "unit": "м",
+              "unit_price": 45.0,
+              "amount": 2700.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "facade",
+              "name": "Фасады EVOGLOSS 18мм",
+              "quantity": 4.0,
+              "unit": "лист",
+              "unit_price": 6800.0,
+              "amount": 27200.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hinge",
+              "name": "Петли BLUM",
+              "quantity": 40.0,
+              "unit": "шт",
+              "unit_price": 490.0,
+              "amount": 19600.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "gola",
+              "name": "GOLA горизонтальный (3 м)",
+              "quantity": 3.0,
+              "unit": "шт",
+              "unit_price": 3550.0,
+              "amount": 10650.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "gola",
+              "name": "GOLA вертикальный (3 м)",
+              "quantity": 2.0,
+              "unit": "шт",
+              "unit_price": 1835.0,
+              "amount": 3670.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "countertop",
+              "name": "Столешница",
+              "quantity": 3.52,
+              "unit": "м",
+              "unit_price": 2834.63,
+              "amount": 9977.9,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "fastener",
+              "name": "Конфирмат 7×50",
+              "quantity": 247.0,
+              "unit": "шт",
+              "unit_price": 2.0,
+              "amount": 494.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "fastener",
+              "name": "Регулируемая опора",
+              "quantity": 20.0,
+              "unit": "шт",
+              "unit_price": 50.0,
+              "amount": 1000.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "fastener",
+              "name": "Настенный подвес",
+              "quantity": 10.0,
+              "unit": "шт",
+              "unit_price": 120.0,
+              "amount": 1200.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "fastener",
+              "name": "Цоколь ПВХ (4 м)",
+              "quantity": 1.0,
+              "unit": "шт",
+              "unit_price": 1500.0,
+              "amount": 1500.0,
+              "sku": "",
+              "price_source": "price_book"
+            }
+          ],
+          "line_total": 115853.9,
+          "lines_match": true
+        },
+        "vip": {
+          "label": "VIP",
+          "cost_price": 135253.9,
+          "final_cash": 443551.9,
+          "final_noncash": 486907.09,
+          "can_issue_kp": false,
+          "missing_prices": [],
+          "blocking_reasons": [
+            "Sales MVP: предварительная смета, подтверждение КП недоступно",
+            "M1: ограничения производителя петель не подтверждены",
+            "M2: ограничения производителя петель не подтверждены",
+            "M3: ограничения производителя петель не подтверждены",
+            "M4: ограничения производителя петель не подтверждены",
+            "M5: ограничения производителя петель не подтверждены",
+            "M6: ограничения производителя петель не подтверждены",
+            "M7: ограничения производителя петель не подтверждены",
+            "M8: ограничения производителя петель не подтверждены",
+            "M9: ограничения производителя петель не подтверждены",
+            "M10: ограничения производителя петель не подтверждены",
+            "M11: ограничения производителя петель не подтверждены",
+            "M12: ограничения производителя петель не подтверждены"
+          ],
+          "unresolved": [],
+          "purpose_counts": {
+            "cups": 1,
+            "dishes": 1,
+            "dry_goods": 1,
+            "general_storage": 7,
+            "large_utensils": 1,
+            "pots": 1
+          },
+          "purposes": {
+            "M1": "pots",
+            "M2": "general_storage",
+            "M3": "general_storage",
+            "M4": "general_storage",
+            "M5": "general_storage",
+            "M6": "cups",
+            "M7": "general_storage",
+            "M8": "general_storage",
+            "M9": "general_storage",
+            "M10": "dishes",
+            "M11": "dry_goods",
+            "M12": "large_utensils"
+          },
+          "drawer_selections": {},
+          "materials_used": {
+            "ldsp": {
+              "id": 302,
+              "name": "LAMARTY однотон",
+              "price": 5100.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "facades": {
+              "id": 306,
+              "name": "EVOGLOSS 18мм",
+              "price": 6800.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "edge": {
+              "id": 9,
+              "name": "EGGER 0,8*19",
+              "price": 34.0,
+              "unit": "м",
+              "sku": ""
+            }
+          },
+          "hardware_used": {
+            "hinges": {
+              "id": 361,
+              "name": "Петля Блюм 155°",
+              "price": 975.0,
+              "sku": ""
+            },
+            "drawers": {
+              "id": 386,
+              "name": "Ящик стандартный для низких фасадов Avantech You высота 101мм (с доводчиком)",
+              "price": 4875.0,
+              "sku": null
+            },
+            "handles": {
+              "id": 493,
+              "name": "Ручка торцевая",
+              "price": 550.0,
+              "sku": ""
+            },
+            "lift": {
+              "id": 371,
+              "name": "Поворотный подъемник HK top \n(для больших тяжелых фасадов) с доводчиком (+1800 для алюм)",
+              "price": 7600.0,
+              "sku": ""
+            },
+            "glass_hinges": {
+              "id": 113,
+              "name": "Петля Боярд для узкой алюм. Рамки (только с доводчиком) черная, никель",
+              "price": 170.0,
+              "sku": ""
+            }
+          },
+          "lines": [
+            {
+              "kind": "ldsp",
+              "name": "ЛДСП LAMARTY однотон",
+              "quantity": 6.0,
+              "unit": "лист",
+              "unit_price": 5100.0,
+              "amount": 30600.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hdf",
+              "name": "ХДФ (задние стенки)",
+              "quantity": 2.0,
+              "unit": "лист",
+              "unit_price": 1380.0,
+              "amount": 2760.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,4 мм (0.4 мм)",
+              "quantity": 164.0,
+              "unit": "м",
+              "unit_price": 17.5,
+              "amount": 2870.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,8 мм (0.8 мм)",
+              "quantity": 48.0,
+              "unit": "м",
+              "unit_price": 34.0,
+              "amount": 1632.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка МДФ 1 мм (1 мм)",
+              "quantity": 60.0,
+              "unit": "м",
+              "unit_price": 45.0,
+              "amount": 2700.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "facade",
+              "name": "Фасады EVOGLOSS 18мм",
+              "quantity": 4.0,
+              "unit": "лист",
+              "unit_price": 6800.0,
+              "amount": 27200.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hinge",
+              "name": "Петли BLUM",
+              "quantity": 40.0,
+              "unit": "шт",
+              "unit_price": 975.0,
+              "amount": 39000.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "gola",
+              "name": "GOLA горизонтальный (3 м)",
+              "quantity": 3.0,
+              "unit": "шт",
+              "unit_price": 3550.0,
+              "amount": 10650.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "gola",
+              "name": "GOLA вертикальный (3 м)",
+              "quantity": 2.0,
+              "unit": "шт",
+              "unit_price": 1835.0,
+              "amount": 3670.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "countertop",
+              "name": "Столешница",
+              "quantity": 3.52,
+              "unit": "м",
+              "unit_price": 2834.63,
+              "amount": 9977.9,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "fastener",
+              "name": "Конфирмат 7×50",
+              "quantity": 247.0,
+              "unit": "шт",
+              "unit_price": 2.0,
+              "amount": 494.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "fastener",
+              "name": "Регулируемая опора",
+              "quantity": 20.0,
+              "unit": "шт",
+              "unit_price": 50.0,
+              "amount": 1000.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "fastener",
+              "name": "Настенный подвес",
+              "quantity": 10.0,
+              "unit": "шт",
+              "unit_price": 120.0,
+              "amount": 1200.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "fastener",
+              "name": "Цоколь ПВХ (4 м)",
+              "quantity": 1.0,
+              "unit": "шт",
+              "unit_price": 1500.0,
+              "amount": 1500.0,
+              "sku": "",
+              "price_source": "price_book"
+            }
+          ],
+          "line_total": 135253.9,
+          "lines_match": true
+        }
+      },
+      "checks": {
+        "standard": {
+          "line_total": 110533.9,
+          "lines_match": true,
+          "missing_prices": [],
+          "can_issue_kp": false
+        },
+        "premium": {
+          "line_total": 115853.9,
+          "lines_match": true,
+          "missing_prices": [],
+          "can_issue_kp": false
+        },
+        "vip": {
+          "line_total": 135253.9,
+          "lines_match": true,
+          "missing_prices": [],
+          "can_issue_kp": false
+        }
+      },
+      "verification": {
+        "historical_kp_total_rub": 375000,
+        "historical_kp_unit_rub": 375000,
+        "previous_stage4_cost_rub": 100408.9,
+        "standard_cost_deviation_from_stage4_percent": 10.08,
+        "detailization_used_only_for_verification": true
+      },
+      "elapsed_s": 2.6968
+    },
+    "wardrobe": {
+      "title": "Шкаф большой под одежду 2000×550 H2550",
+      "room_type": "wardrobe",
+      "zone_type": "wardrobe",
+      "material": "LAMARTY однотон + EVOGLOSS 18 мм",
+      "input": {
+        "external_parameters_only": true,
+        "overall": {
+          "width": 2000,
+          "height": 2550,
+          "lower_count": 0,
+          "upper_count": 0,
+          "penal_count": 1,
+          "penal_width": 2000,
+          "penal_height": 2550,
+          "penal_depth": 550,
+          "doors_penal": 4,
+          "opening_penal": "hinged"
+        },
+        "special_wishes": "штанга для длинной одежды",
+        "ready_details_used_as_input": false
+      },
+      "price_source": "current_price_list",
+      "layout_warnings": [],
+      "modules": [
+        {
+          "id": "M1",
+          "kind": "penal",
+          "width_mm": 2000.0,
+          "height_mm": 2550.0,
+          "depth_mm": 550.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M1_d1",
+              "kind": "hinged",
+              "width_mm": 496.2,
+              "height_mm": 2544.0
+            },
+            {
+              "id": "M1_d2",
+              "kind": "hinged",
+              "width_mm": 496.2,
+              "height_mm": 2544.0
+            },
+            {
+              "id": "M1_d3",
+              "kind": "hinged",
+              "width_mm": 496.2,
+              "height_mm": 2544.0
+            },
+            {
+              "id": "M1_d4",
+              "kind": "hinged",
+              "width_mm": 496.2,
+              "height_mm": 2544.0
+            }
+          ],
+          "door_system": "hinged"
+        }
+      ],
+      "module_count": 1,
+      "variants": {
+        "standard": {
+          "label": "Стандарт",
+          "cost_price": 49150.5,
+          "final_cash": 170168.5,
+          "final_noncash": 186185.35,
+          "can_issue_kp": false,
+          "missing_prices": [],
+          "blocking_reasons": [
+            "Sales MVP: предварительная смета, подтверждение КП недоступно",
+            "M1: ограничения производителя петель не подтверждены"
+          ],
+          "unresolved": [],
+          "purpose_counts": {
+            "hanging_long": 1
+          },
+          "purposes": {
+            "M1": "hanging_long"
+          },
+          "drawer_selections": {},
+          "materials_used": {
+            "ldsp": {
+              "id": 302,
+              "name": "LAMARTY однотон",
+              "price": 5100.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "facades": {
+              "id": 306,
+              "name": "EVOGLOSS 18мм",
+              "price": 6800.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "edge": {
+              "id": 9,
+              "name": "EGGER 0,8*19",
+              "price": 34.0,
+              "unit": "м",
+              "sku": ""
+            }
+          },
+          "hardware_used": {
+            "hinges": {
+              "id": 124,
+              "name": "Петля Hettich накладная с доводчиком",
+              "price": 357.0,
+              "sku": ""
+            },
+            "drawers": {
+              "id": 386,
+              "name": "Ящик стандартный для низких фасадов Avantech You высота 101мм (с доводчиком)",
+              "price": 4875.0,
+              "sku": null
+            },
+            "handles": {
+              "id": 493,
+              "name": "Ручка торцевая",
+              "price": 550.0,
+              "sku": ""
+            },
+            "lift": {
+              "id": 375,
+              "name": "Подъемник DTC Top Stay SE (HK-XS) 2 рычага + 2 петли с доводчиком",
+              "price": 1829.0,
+              "sku": ""
+            },
+            "glass_hinges": {
+              "id": 113,
+              "name": "Петля Боярд для узкой алюм. Рамки (только с доводчиком) черная, никель",
+              "price": 170.0,
+              "sku": ""
+            }
+          },
+          "lines": [
+            {
+              "kind": "ldsp",
+              "name": "ЛДСП LAMARTY однотон",
+              "quantity": 3.0,
+              "unit": "лист",
+              "unit_price": 5100.0,
+              "amount": 15300.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hdf",
+              "name": "ХДФ (задние стенки)",
+              "quantity": 2.0,
+              "unit": "лист",
+              "unit_price": 1380.0,
+              "amount": 2760.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,4 мм (0.4 мм)",
+              "quantity": 43.0,
+              "unit": "м",
+              "unit_price": 17.5,
+              "amount": 752.5,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,8 мм (0.8 мм)",
+              "quantity": 20.0,
+              "unit": "м",
+              "unit_price": 34.0,
+              "amount": 680.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка МДФ 1 мм (1 мм)",
+              "quantity": 32.0,
+              "unit": "м",
+              "unit_price": 45.0,
+              "amount": 1440.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "facade",
+              "name": "Фасады EVOGLOSS 18мм",
+              "quantity": 2.0,
+              "unit": "лист",
+              "unit_price": 6800.0,
+              "amount": 13600.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hinge",
+              "name": "Петли HETTICH",
+              "quantity": 20.0,
+              "unit": "шт",
+              "unit_price": 357.0,
+              "amount": 7140.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "handle",
+              "name": "Ручки",
+              "quantity": 8.0,
+              "unit": "шт",
+              "unit_price": 550.0,
+              "amount": 4400.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "fastener",
+              "name": "Конфирмат 7×50",
+              "quantity": 36.0,
+              "unit": "шт",
+              "unit_price": 2.0,
+              "amount": 72.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "rod",
+              "name": "Штанга круглая D25",
+              "quantity": 1.0,
+              "unit": "шт",
+              "unit_price": 407.0,
+              "amount": 407.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "rod",
+              "name": "Штанга прямоугольная (антискользящая)",
+              "quantity": 1.0,
+              "unit": "шт",
+              "unit_price": 2599.0,
+              "amount": 2599.0,
+              "sku": "",
+              "price_source": "price_book"
+            }
+          ],
+          "line_total": 49150.5,
+          "lines_match": true
+        },
+        "premium": {
+          "label": "Премиум",
+          "cost_price": 51810.5,
+          "final_cash": 178614.5,
+          "final_noncash": 195475.95,
+          "can_issue_kp": false,
+          "missing_prices": [],
+          "blocking_reasons": [
+            "Sales MVP: предварительная смета, подтверждение КП недоступно",
+            "M1: ограничения производителя петель не подтверждены"
+          ],
+          "unresolved": [],
+          "purpose_counts": {
+            "hanging_long": 1
+          },
+          "purposes": {
+            "M1": "hanging_long"
+          },
+          "drawer_selections": {},
+          "materials_used": {
+            "ldsp": {
+              "id": 302,
+              "name": "LAMARTY однотон",
+              "price": 5100.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "facades": {
+              "id": 306,
+              "name": "EVOGLOSS 18мм",
+              "price": 6800.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "edge": {
+              "id": 9,
+              "name": "EGGER 0,8*19",
+              "price": 34.0,
+              "unit": "м",
+              "sku": ""
+            }
+          },
+          "hardware_used": {
+            "hinges": {
+              "id": 357,
+              "name": "Петля Блюм накладная 110°",
+              "price": 490.0,
+              "sku": ""
+            },
+            "drawers": {
+              "id": 386,
+              "name": "Ящик стандартный для низких фасадов Avantech You высота 101мм (с доводчиком)",
+              "price": 4875.0,
+              "sku": null
+            },
+            "handles": {
+              "id": 493,
+              "name": "Ручка торцевая",
+              "price": 550.0,
+              "sku": ""
+            },
+            "lift": {
+              "id": 366,
+              "name": "Поворотный подъемник HK-XS (2 рычага)\n(для средних фасадов) с доводчиком (для алюм +900)",
+              "price": 3869.0,
+              "sku": ""
+            },
+            "glass_hinges": {
+              "id": 113,
+              "name": "Петля Боярд для узкой алюм. Рамки (только с доводчиком) черная, никель",
+              "price": 170.0,
+              "sku": ""
+            }
+          },
+          "lines": [
+            {
+              "kind": "ldsp",
+              "name": "ЛДСП LAMARTY однотон",
+              "quantity": 3.0,
+              "unit": "лист",
+              "unit_price": 5100.0,
+              "amount": 15300.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hdf",
+              "name": "ХДФ (задние стенки)",
+              "quantity": 2.0,
+              "unit": "лист",
+              "unit_price": 1380.0,
+              "amount": 2760.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,4 мм (0.4 мм)",
+              "quantity": 43.0,
+              "unit": "м",
+              "unit_price": 17.5,
+              "amount": 752.5,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,8 мм (0.8 мм)",
+              "quantity": 20.0,
+              "unit": "м",
+              "unit_price": 34.0,
+              "amount": 680.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка МДФ 1 мм (1 мм)",
+              "quantity": 32.0,
+              "unit": "м",
+              "unit_price": 45.0,
+              "amount": 1440.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "facade",
+              "name": "Фасады EVOGLOSS 18мм",
+              "quantity": 2.0,
+              "unit": "лист",
+              "unit_price": 6800.0,
+              "amount": 13600.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hinge",
+              "name": "Петли BLUM",
+              "quantity": 20.0,
+              "unit": "шт",
+              "unit_price": 490.0,
+              "amount": 9800.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "handle",
+              "name": "Ручки",
+              "quantity": 8.0,
+              "unit": "шт",
+              "unit_price": 550.0,
+              "amount": 4400.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "fastener",
+              "name": "Конфирмат 7×50",
+              "quantity": 36.0,
+              "unit": "шт",
+              "unit_price": 2.0,
+              "amount": 72.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "rod",
+              "name": "Штанга круглая D25",
+              "quantity": 1.0,
+              "unit": "шт",
+              "unit_price": 407.0,
+              "amount": 407.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "rod",
+              "name": "Штанга прямоугольная (антискользящая)",
+              "quantity": 1.0,
+              "unit": "шт",
+              "unit_price": 2599.0,
+              "amount": 2599.0,
+              "sku": "",
+              "price_source": "price_book"
+            }
+          ],
+          "line_total": 51810.5,
+          "lines_match": true
+        },
+        "vip": {
+          "label": "VIP",
+          "cost_price": 61510.5,
+          "final_cash": 209412.5,
+          "final_noncash": 229353.75,
+          "can_issue_kp": false,
+          "missing_prices": [],
+          "blocking_reasons": [
+            "Sales MVP: предварительная смета, подтверждение КП недоступно",
+            "M1: ограничения производителя петель не подтверждены"
+          ],
+          "unresolved": [],
+          "purpose_counts": {
+            "hanging_long": 1
+          },
+          "purposes": {
+            "M1": "hanging_long"
+          },
+          "drawer_selections": {},
+          "materials_used": {
+            "ldsp": {
+              "id": 302,
+              "name": "LAMARTY однотон",
+              "price": 5100.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "facades": {
+              "id": 306,
+              "name": "EVOGLOSS 18мм",
+              "price": 6800.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "edge": {
+              "id": 9,
+              "name": "EGGER 0,8*19",
+              "price": 34.0,
+              "unit": "м",
+              "sku": ""
+            }
+          },
+          "hardware_used": {
+            "hinges": {
+              "id": 361,
+              "name": "Петля Блюм 155°",
+              "price": 975.0,
+              "sku": ""
+            },
+            "drawers": {
+              "id": 386,
+              "name": "Ящик стандартный для низких фасадов Avantech You высота 101мм (с доводчиком)",
+              "price": 4875.0,
+              "sku": null
+            },
+            "handles": {
+              "id": 493,
+              "name": "Ручка торцевая",
+              "price": 550.0,
+              "sku": ""
+            },
+            "lift": {
+              "id": 371,
+              "name": "Поворотный подъемник HK top \n(для больших тяжелых фасадов) с доводчиком (+1800 для алюм)",
+              "price": 7600.0,
+              "sku": ""
+            },
+            "glass_hinges": {
+              "id": 113,
+              "name": "Петля Боярд для узкой алюм. Рамки (только с доводчиком) черная, никель",
+              "price": 170.0,
+              "sku": ""
+            }
+          },
+          "lines": [
+            {
+              "kind": "ldsp",
+              "name": "ЛДСП LAMARTY однотон",
+              "quantity": 3.0,
+              "unit": "лист",
+              "unit_price": 5100.0,
+              "amount": 15300.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hdf",
+              "name": "ХДФ (задние стенки)",
+              "quantity": 2.0,
+              "unit": "лист",
+              "unit_price": 1380.0,
+              "amount": 2760.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,4 мм (0.4 мм)",
+              "quantity": 43.0,
+              "unit": "м",
+              "unit_price": 17.5,
+              "amount": 752.5,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,8 мм (0.8 мм)",
+              "quantity": 20.0,
+              "unit": "м",
+              "unit_price": 34.0,
+              "amount": 680.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка МДФ 1 мм (1 мм)",
+              "quantity": 32.0,
+              "unit": "м",
+              "unit_price": 45.0,
+              "amount": 1440.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "facade",
+              "name": "Фасады EVOGLOSS 18мм",
+              "quantity": 2.0,
+              "unit": "лист",
+              "unit_price": 6800.0,
+              "amount": 13600.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hinge",
+              "name": "Петли BLUM",
+              "quantity": 20.0,
+              "unit": "шт",
+              "unit_price": 975.0,
+              "amount": 19500.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "handle",
+              "name": "Ручки",
+              "quantity": 8.0,
+              "unit": "шт",
+              "unit_price": 550.0,
+              "amount": 4400.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "fastener",
+              "name": "Конфирмат 7×50",
+              "quantity": 36.0,
+              "unit": "шт",
+              "unit_price": 2.0,
+              "amount": 72.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "rod",
+              "name": "Штанга круглая D25",
+              "quantity": 1.0,
+              "unit": "шт",
+              "unit_price": 407.0,
+              "amount": 407.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "rod",
+              "name": "Штанга прямоугольная (антискользящая)",
+              "quantity": 1.0,
+              "unit": "шт",
+              "unit_price": 2599.0,
+              "amount": 2599.0,
+              "sku": "",
+              "price_source": "price_book"
+            }
+          ],
+          "line_total": 61510.5,
+          "lines_match": true
+        }
+      },
+      "checks": {
+        "standard": {
+          "line_total": 49150.5,
+          "lines_match": true,
+          "missing_prices": [],
+          "can_issue_kp": false
+        },
+        "premium": {
+          "line_total": 51810.5,
+          "lines_match": true,
+          "missing_prices": [],
+          "can_issue_kp": false
+        },
+        "vip": {
+          "line_total": 61510.5,
+          "lines_match": true,
+          "missing_prices": [],
+          "can_issue_kp": false
+        }
+      },
+      "verification": {
+        "historical_kp_total_rub": 159000,
+        "historical_kp_unit_rub": 159000,
+        "previous_stage4_cost_rub": 47540.5,
+        "standard_cost_deviation_from_stage4_percent": 3.39,
+        "detailization_used_only_for_verification": true
+      },
+      "elapsed_s": 0.0837
+    },
+    "cabinet": {
+      "title": "Шкаф для бумаг 1000×450 H2550",
+      "room_type": "storage",
+      "zone_type": "storage",
+      "material": "LAMARTY однотон + EVOGLOSS 18 мм",
+      "input": {
+        "external_parameters_only": true,
+        "overall": {
+          "width": 1000,
+          "height": 2550,
+          "lower_count": 0,
+          "upper_count": 0,
+          "penal_count": 1,
+          "penal_width": 1000,
+          "penal_height": 2550,
+          "penal_depth": 450,
+          "doors_penal": 2,
+          "opening_penal": "hinged"
+        },
+        "special_wishes": "хранение документов",
+        "ready_details_used_as_input": false
+      },
+      "price_source": "current_price_list",
+      "layout_warnings": [],
+      "modules": [
+        {
+          "id": "M1",
+          "kind": "penal",
+          "width_mm": 1000.0,
+          "height_mm": 2550.0,
+          "depth_mm": 450.0,
+          "zone": "prep",
+          "fronts": [
+            {
+              "id": "M1_d1",
+              "kind": "hinged",
+              "width_mm": 495.5,
+              "height_mm": 2544.0
+            },
+            {
+              "id": "M1_d2",
+              "kind": "hinged",
+              "width_mm": 495.5,
+              "height_mm": 2544.0
+            }
+          ]
+        }
+      ],
+      "module_count": 1,
+      "variants": {
+        "standard": {
+          "label": "Стандарт",
+          "cost_price": 25842.0,
+          "final_cash": 96162.0,
+          "final_noncash": 104778.2,
+          "can_issue_kp": false,
+          "missing_prices": [],
+          "blocking_reasons": [
+            "Sales MVP: предварительная смета, подтверждение КП недоступно",
+            "M1: ограничения производителя петель не подтверждены"
+          ],
+          "unresolved": [],
+          "purpose_counts": {
+            "documents": 1
+          },
+          "purposes": {
+            "M1": "documents"
+          },
+          "drawer_selections": {},
+          "materials_used": {
+            "ldsp": {
+              "id": 302,
+              "name": "LAMARTY однотон",
+              "price": 5100.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "facades": {
+              "id": 306,
+              "name": "EVOGLOSS 18мм",
+              "price": 6800.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "edge": {
+              "id": 9,
+              "name": "EGGER 0,8*19",
+              "price": 34.0,
+              "unit": "м",
+              "sku": ""
+            }
+          },
+          "hardware_used": {
+            "hinges": {
+              "id": 124,
+              "name": "Петля Hettich накладная с доводчиком",
+              "price": 357.0,
+              "sku": ""
+            },
+            "drawers": {
+              "id": 386,
+              "name": "Ящик стандартный для низких фасадов Avantech You высота 101мм (с доводчиком)",
+              "price": 4875.0,
+              "sku": null
+            },
+            "handles": {
+              "id": 493,
+              "name": "Ручка торцевая",
+              "price": 550.0,
+              "sku": ""
+            },
+            "lift": {
+              "id": 375,
+              "name": "Подъемник DTC Top Stay SE (HK-XS) 2 рычага + 2 петли с доводчиком",
+              "price": 1829.0,
+              "sku": ""
+            },
+            "glass_hinges": {
+              "id": 113,
+              "name": "Петля Боярд для узкой алюм. Рамки (только с доводчиком) черная, никель",
+              "price": 170.0,
+              "sku": ""
+            }
+          },
+          "lines": [
+            {
+              "kind": "ldsp",
+              "name": "ЛДСП LAMARTY однотон",
+              "quantity": 2.0,
+              "unit": "лист",
+              "unit_price": 5100.0,
+              "amount": 10200.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hdf",
+              "name": "ХДФ (задние стенки)",
+              "quantity": 1.0,
+              "unit": "лист",
+              "unit_price": 1380.0,
+              "amount": 1380.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,4 мм (0.4 мм)",
+              "quantity": 32.0,
+              "unit": "м",
+              "unit_price": 17.5,
+              "amount": 560.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,8 мм (0.8 мм)",
+              "quantity": 10.0,
+              "unit": "м",
+              "unit_price": 34.0,
+              "amount": 340.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка МДФ 1 мм (1 мм)",
+              "quantity": 16.0,
+              "unit": "м",
+              "unit_price": 45.0,
+              "amount": 720.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "facade",
+              "name": "Фасады EVOGLOSS 18мм",
+              "quantity": 1.0,
+              "unit": "лист",
+              "unit_price": 6800.0,
+              "amount": 6800.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hinge",
+              "name": "Петли HETTICH",
+              "quantity": 10.0,
+              "unit": "шт",
+              "unit_price": 357.0,
+              "amount": 3570.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "handle",
+              "name": "Ручки",
+              "quantity": 4.0,
+              "unit": "шт",
+              "unit_price": 550.0,
+              "amount": 2200.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "fastener",
+              "name": "Конфирмат 7×50",
+              "quantity": 36.0,
+              "unit": "шт",
+              "unit_price": 2.0,
+              "amount": 72.0,
+              "sku": "",
+              "price_source": "price_book"
+            }
+          ],
+          "line_total": 25842.0,
+          "lines_match": true
+        },
+        "premium": {
+          "label": "Премиум",
+          "cost_price": 27172.0,
+          "final_cash": 100387.0,
+          "final_noncash": 109425.7,
+          "can_issue_kp": false,
+          "missing_prices": [],
+          "blocking_reasons": [
+            "Sales MVP: предварительная смета, подтверждение КП недоступно",
+            "M1: ограничения производителя петель не подтверждены"
+          ],
+          "unresolved": [],
+          "purpose_counts": {
+            "documents": 1
+          },
+          "purposes": {
+            "M1": "documents"
+          },
+          "drawer_selections": {},
+          "materials_used": {
+            "ldsp": {
+              "id": 302,
+              "name": "LAMARTY однотон",
+              "price": 5100.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "facades": {
+              "id": 306,
+              "name": "EVOGLOSS 18мм",
+              "price": 6800.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "edge": {
+              "id": 9,
+              "name": "EGGER 0,8*19",
+              "price": 34.0,
+              "unit": "м",
+              "sku": ""
+            }
+          },
+          "hardware_used": {
+            "hinges": {
+              "id": 357,
+              "name": "Петля Блюм накладная 110°",
+              "price": 490.0,
+              "sku": ""
+            },
+            "drawers": {
+              "id": 386,
+              "name": "Ящик стандартный для низких фасадов Avantech You высота 101мм (с доводчиком)",
+              "price": 4875.0,
+              "sku": null
+            },
+            "handles": {
+              "id": 493,
+              "name": "Ручка торцевая",
+              "price": 550.0,
+              "sku": ""
+            },
+            "lift": {
+              "id": 366,
+              "name": "Поворотный подъемник HK-XS (2 рычага)\n(для средних фасадов) с доводчиком (для алюм +900)",
+              "price": 3869.0,
+              "sku": ""
+            },
+            "glass_hinges": {
+              "id": 113,
+              "name": "Петля Боярд для узкой алюм. Рамки (только с доводчиком) черная, никель",
+              "price": 170.0,
+              "sku": ""
+            }
+          },
+          "lines": [
+            {
+              "kind": "ldsp",
+              "name": "ЛДСП LAMARTY однотон",
+              "quantity": 2.0,
+              "unit": "лист",
+              "unit_price": 5100.0,
+              "amount": 10200.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hdf",
+              "name": "ХДФ (задние стенки)",
+              "quantity": 1.0,
+              "unit": "лист",
+              "unit_price": 1380.0,
+              "amount": 1380.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,4 мм (0.4 мм)",
+              "quantity": 32.0,
+              "unit": "м",
+              "unit_price": 17.5,
+              "amount": 560.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,8 мм (0.8 мм)",
+              "quantity": 10.0,
+              "unit": "м",
+              "unit_price": 34.0,
+              "amount": 340.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка МДФ 1 мм (1 мм)",
+              "quantity": 16.0,
+              "unit": "м",
+              "unit_price": 45.0,
+              "amount": 720.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "facade",
+              "name": "Фасады EVOGLOSS 18мм",
+              "quantity": 1.0,
+              "unit": "лист",
+              "unit_price": 6800.0,
+              "amount": 6800.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hinge",
+              "name": "Петли BLUM",
+              "quantity": 10.0,
+              "unit": "шт",
+              "unit_price": 490.0,
+              "amount": 4900.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "handle",
+              "name": "Ручки",
+              "quantity": 4.0,
+              "unit": "шт",
+              "unit_price": 550.0,
+              "amount": 2200.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "fastener",
+              "name": "Конфирмат 7×50",
+              "quantity": 36.0,
+              "unit": "шт",
+              "unit_price": 2.0,
+              "amount": 72.0,
+              "sku": "",
+              "price_source": "price_book"
+            }
+          ],
+          "line_total": 27172.0,
+          "lines_match": true
+        },
+        "vip": {
+          "label": "VIP",
+          "cost_price": 32022.0,
+          "final_cash": 115785.0,
+          "final_noncash": 126363.5,
+          "can_issue_kp": false,
+          "missing_prices": [],
+          "blocking_reasons": [
+            "Sales MVP: предварительная смета, подтверждение КП недоступно",
+            "M1: ограничения производителя петель не подтверждены"
+          ],
+          "unresolved": [],
+          "purpose_counts": {
+            "documents": 1
+          },
+          "purposes": {
+            "M1": "documents"
+          },
+          "drawer_selections": {},
+          "materials_used": {
+            "ldsp": {
+              "id": 302,
+              "name": "LAMARTY однотон",
+              "price": 5100.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "facades": {
+              "id": 306,
+              "name": "EVOGLOSS 18мм",
+              "price": 6800.0,
+              "unit": "лист",
+              "sku": ""
+            },
+            "edge": {
+              "id": 9,
+              "name": "EGGER 0,8*19",
+              "price": 34.0,
+              "unit": "м",
+              "sku": ""
+            }
+          },
+          "hardware_used": {
+            "hinges": {
+              "id": 361,
+              "name": "Петля Блюм 155°",
+              "price": 975.0,
+              "sku": ""
+            },
+            "drawers": {
+              "id": 386,
+              "name": "Ящик стандартный для низких фасадов Avantech You высота 101мм (с доводчиком)",
+              "price": 4875.0,
+              "sku": null
+            },
+            "handles": {
+              "id": 493,
+              "name": "Ручка торцевая",
+              "price": 550.0,
+              "sku": ""
+            },
+            "lift": {
+              "id": 371,
+              "name": "Поворотный подъемник HK top \n(для больших тяжелых фасадов) с доводчиком (+1800 для алюм)",
+              "price": 7600.0,
+              "sku": ""
+            },
+            "glass_hinges": {
+              "id": 113,
+              "name": "Петля Боярд для узкой алюм. Рамки (только с доводчиком) черная, никель",
+              "price": 170.0,
+              "sku": ""
+            }
+          },
+          "lines": [
+            {
+              "kind": "ldsp",
+              "name": "ЛДСП LAMARTY однотон",
+              "quantity": 2.0,
+              "unit": "лист",
+              "unit_price": 5100.0,
+              "amount": 10200.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hdf",
+              "name": "ХДФ (задние стенки)",
+              "quantity": 1.0,
+              "unit": "лист",
+              "unit_price": 1380.0,
+              "amount": 1380.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,4 мм (0.4 мм)",
+              "quantity": 32.0,
+              "unit": "м",
+              "unit_price": 17.5,
+              "amount": 560.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка 0,8 мм (0.8 мм)",
+              "quantity": 10.0,
+              "unit": "м",
+              "unit_price": 34.0,
+              "amount": 340.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "edge",
+              "name": "Кромка МДФ 1 мм (1 мм)",
+              "quantity": 16.0,
+              "unit": "м",
+              "unit_price": 45.0,
+              "amount": 720.0,
+              "sku": "",
+              "price_source": "price_book"
+            },
+            {
+              "kind": "facade",
+              "name": "Фасады EVOGLOSS 18мм",
+              "quantity": 1.0,
+              "unit": "лист",
+              "unit_price": 6800.0,
+              "amount": 6800.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "hinge",
+              "name": "Петли BLUM",
+              "quantity": 10.0,
+              "unit": "шт",
+              "unit_price": 975.0,
+              "amount": 9750.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "handle",
+              "name": "Ручки",
+              "quantity": 4.0,
+              "unit": "шт",
+              "unit_price": 550.0,
+              "amount": 2200.0,
+              "sku": "",
+              "price_source": "selected"
+            },
+            {
+              "kind": "fastener",
+              "name": "Конфирмат 7×50",
+              "quantity": 36.0,
+              "unit": "шт",
+              "unit_price": 2.0,
+              "amount": 72.0,
+              "sku": "",
+              "price_source": "price_book"
+            }
+          ],
+          "line_total": 32022.0,
+          "lines_match": true
+        }
+      },
+      "checks": {
+        "standard": {
+          "line_total": 25842.0,
+          "lines_match": true,
+          "missing_prices": [],
+          "can_issue_kp": false
+        },
+        "premium": {
+          "line_total": 27172.0,
+          "lines_match": true,
+          "missing_prices": [],
+          "can_issue_kp": false
+        },
+        "vip": {
+          "line_total": 32022.0,
+          "lines_match": true,
+          "missing_prices": [],
+          "can_issue_kp": false
+        }
+      },
+      "verification": {
+        "historical_kp_total_rub": 270000,
+        "historical_kp_unit_rub": 54000,
+        "previous_stage4_cost_rub": 25128.0,
+        "standard_cost_deviation_from_stage4_percent": 2.84,
+        "detailization_used_only_for_verification": true
+      },
+      "elapsed_s": 0.082
+    }
+  },
+  "checks": {
+    "three_real_orders": true,
+    "external_parameters_only": true,
+    "all_variants_have_purchase_lines": true,
+    "all_line_totals_match_cost": true,
+    "no_missing_prices": true,
+    "prices_from_current_price_list": true
+  },
+  "script_elapsed_s": 2.864
+}

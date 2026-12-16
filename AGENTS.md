@@ -654,3 +654,25 @@ $env:PYTHONIOENCODING='utf-8'; .\.venv\Scripts\python.exe scripts\check_phases.p
 | `AGENTS.md` (этот файл) | направление, правила, проверенные факты |
 | `prompts/unified.txt` | правила распознавания чертежа (эталон промпта) |
 | `tests/` | `calc_engine`, `quantity_calc`, hinge parity, `dim_ocr`, провайдеры и др. |
+
+---
+
+## 10. SALES MVP, этап 5 — 2026-12-16
+
+- Параметрический калькулятор: `app/services/sales_manual_order.py` —
+  общие габариты/ряды → внешние модули, текст естественным языком,
+  голосовой hook в Web, три варианта; цены материалов/фурнитуры читаются
+  из активного прайса `data/furniture.db` (read-only), не из констант.
+- Web: `/sales` (общие параметры, текст, таблица модулей),
+  `/recognition-diagnostics` (запуски, этапы, сырые ответы, overlay).
+- Трассы: `data/recognition_diagnostics/<run_id>/trace.json` +
+  `files/`/`images/`; основной конвейер только наблюдается.
+- Этап 5: `scripts/sales_mvp_stage5.py` →
+  `docs/sales_rules/SALES_MVP_STAGE5_REPORT_2026-12-16.md`; три архивных
+  заказа из внешних параметров, missing=0, суммы строк сходятся.
+- Диагностика шестимодульного листа E2E-03: модель описала 6 корпусов,
+  но `total_width_mm=0` (нет размерной линии) → ранний выход до
+  `scale_facades`/`_facades_to_modules`; отчёт
+  `docs/sales_rules/RECOGNITION_DIAGNOSTICS_2026-12-16.md`.
+- Проверка 2026-12-16 (финальный прогон): `pytest` **1520 passed, 1 skipped**,
+  покрытие **74,62 %** (`pytest-cov`), `ruff check app` — чисто.

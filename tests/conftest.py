@@ -75,11 +75,17 @@ command.upgrade(_alembic, "head")
 def _isolated_database_paths():
     """Все модульные DB_PATH указывают на копию, а не на рабочую базу."""
     from app.services import kp_variants, price_match_store
+    from app.services import recognition_diagnostics
     from app.web import server
 
     monkeypatch = pytest.MonkeyPatch()
     for module in (server, kp_variants, price_match_store):
         monkeypatch.setattr(module, "DB_PATH", _SESSION_DB)
+    monkeypatch.setattr(
+        recognition_diagnostics,
+        "TRACE_DIR",
+        _SESSION_DIR / "recognition_diagnostics",
+    )
     yield
     monkeypatch.undo()
     shutil.rmtree(_SESSION_DIR, ignore_errors=True)

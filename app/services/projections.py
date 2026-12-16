@@ -104,7 +104,24 @@ def select_main_projection(
             "projection_id": f"cluster-{index}",
             "zone": _zone(facade),
             "width_mm": _field(facade, "width_mm"),
+            "height_mm": _field(facade, "height_mm"),
             "bbox_x_pct": _field(facade, "bbox_x_pct"),
+            "bbox_y_pct": (
+                getattr(facade, "bbox_y_pct", None)
+                if not isinstance(facade, dict)
+                else facade.get("bbox_y_pct")
+            ),
+            "bbox_w_pct": _field(facade, "bbox_w_pct"),
+            "bbox_h_pct": (
+                getattr(facade, "bbox_h_pct", None)
+                if not isinstance(facade, dict)
+                else facade.get("bbox_h_pct")
+            ),
+            "kind": (
+                getattr(facade, "element_kind", None)
+                if not isinstance(facade, dict)
+                else facade.get("kind")
+            ),
             "is_corner": bool(_field(facade, "is_corner")),
         }
         for index, cluster in enumerate(clusters)
@@ -246,4 +263,3 @@ def mark_duplicate_projection_rooms(rooms: list[Any]) -> list[Any]:
                     main.projection_warnings.append(message)
                     plan.projection_warnings.append(message)
     return rooms
-

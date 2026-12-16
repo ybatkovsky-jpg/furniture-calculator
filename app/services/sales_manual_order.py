@@ -6,8 +6,11 @@
 
 from __future__ import annotations
 
+import re
+import sqlite3
 from copy import deepcopy
 from math import isfinite
+from pathlib import Path
 from typing import Any
 
 from app.services.sales_drawer_selection import (
@@ -23,84 +26,149 @@ from app.services.sales_filling import propose_kitchen_filling
 TIERS = {
     "standard": {
         "label": "Стандарт",
-        "hinges": {
-            "id": 124, "sku": "CAT-00124", "brand": "HETTICH",
-            "name": "Петля Hettich накладная с доводчиком", "price": 357.0,
-        },
-        "lift": {
-            "id": 375, "sku": "CAT-00375", "brand": "DTC",
-            "name": "Подъемник DTC Top Stay SE (HK-XS) 2 рычага",
-            "price": 1829.0,
-        },
+        "hinges": (("Петли",), ("HETTICH", "накладная")),
+        "lift": (("Петли",), ("DTC", "Top Stay", "2 рычага")),
     },
     "premium": {
         "label": "Премиум",
-        "hinges": {
-            "id": 357, "sku": "CAT-00357", "brand": "BLUM",
-            "name": "Петля Блюм накладная 110°", "price": 490.0,
-        },
-        "lift": {
-            "id": 366, "sku": "CAT-00366", "brand": "BLUM",
-            "name": "Поворотный подъемник HK-XS 2 рычага с доводчиком",
-            "price": 3869.0,
-        },
+        "hinges": (("Петли",), ("Блюм", "накладная", "110")),
+        "lift": (("Подъёмники",), ("HK-XS", "2 рычага", "с доводчиком")),
     },
     "vip": {
         "label": "VIP",
-        "hinges": {
-            "id": 361, "sku": "CAT-00361", "brand": "BLUM",
-            "name": "Петля Блюм 155°", "price": 975.0,
-        },
-        "lift": {
-            "id": 371, "sku": "CAT-00371", "brand": "BLUM",
-            "name": "Поворотный подъемник HK top с доводчиком",
-            "price": 7600.0,
-        },
+        "hinges": (("Петли",), ("Блюм", "155")),
+        "lift": (("Подъёмники",), ("HK top", "с доводчиком")),
     },
 }
 
 MATERIALS = {
     "lamarty_evogloss": {
         "label": "LAMARTY однотон + EVOGLOSS 18 мм",
-        "ldsp": {
-            "id": 302, "sku": "CAT-00302", "name": "LAMARTY однотон",
-            "price": 5100.0, "price_unit": "лист", "brand": "LAMARTY",
-            "thickness_mm": 16, "sheet_width_mm": 2800, "sheet_height_mm": 2070,
-        },
-        "facades": {
-            "id": 306, "sku": "CAT-00306", "name": "EVOGLOSS 18мм",
-            "price": 6800.0, "price_unit": "лист",
-            "sheet_width_mm": 2800, "sheet_height_mm": 1220,
-            "grain_locked": False,
-        },
+        "ldsp": (("ЛДСП",), ("LAMARTY", "однотон")),
+        "facades": (("МДФ плиты", "Фасады"), ("EVOGLOSS", "18")),
+        "edge": (("Кромка",), ("EGGER", "0,8")),
     },
     "tomlesdrev_evogloss": {
         "label": "ТОМЛЕСДРЕВ белый + EVOGLOSS 18 мм",
-        "ldsp": {
-            "id": 304, "sku": "CAT-00304", "name": "ТОМЛЕСДРЕВ белый",
-            "price": 3600.0, "price_unit": "лист", "brand": "ТОМЛЕСДРЕВ",
-            "thickness_mm": 16, "sheet_width_mm": 2800, "sheet_height_mm": 2070,
-        },
-        "facades": {
-            "id": 306, "sku": "CAT-00306", "name": "EVOGLOSS 18мм",
-            "price": 6800.0, "price_unit": "лист",
-            "sheet_width_mm": 2800, "sheet_height_mm": 1220,
-            "grain_locked": False,
-        },
+        "ldsp": (("ЛДСП",), ("ТОМЛЕСДРЕВ",)),
+        "facades": (("МДФ плиты", "Фасады"), ("EVOGLOSS", "18")),
+        "edge": (("Кромка",), ("EGGER", "0,8")),
     },
     "lamarty_acrylic": {
         "label": "LAMARTY однотон + акриловые фасады",
-        "ldsp": {
-            "id": 302, "sku": "CAT-00302", "name": "LAMARTY однотон",
-            "price": 5100.0, "price_unit": "лист", "brand": "LAMARTY",
-            "thickness_mm": 16, "sheet_width_mm": 2800, "sheet_height_mm": 2070,
-        },
-        "facades": {
-            "id": 0, "sku": "", "name": "ФАСАДЫ АКРИЛОВЫЕ 18ММ МАТОВЫЙ",
-            "price": 6300.0, "price_unit": "м²",
-        },
+        "ldsp": (("ЛДСП",), ("LAMARTY", "однотон")),
+        "facades": (("Фасады",), ("АКРИЛОВЫЕ", "18", "МАТОВЫЙ")),
+        "edge": (("Кромка",), ("EGGER", "0,8")),
     },
 }
+
+# Форматы листов — технологические характеристики, а не цены. Цены всегда
+# берутся из активных строк прайса; если в строке прайса формат не заполнен,
+# подставляем подтверждённый формат бренда.
+MATERIAL_FORMATS = {
+    "LAMARTY": (2800, 2070, 16),
+    "ТОМЛЕСДРЕВ": (2800, 2070, 16),
+    "EGGER": (2750, 1830, 16),
+}
+FACADE_SHEET_FORMAT = (2800, 1220)
+
+
+def _price_rows() -> list[dict[str, Any]]:
+    """Активные позиции действующего прайса (только чтение)."""
+    from app.web import server
+
+    path = Path(server.DB_PATH)
+    if not path.is_file():
+        return []
+    connection = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    connection.row_factory = sqlite3.Row
+    try:
+        rows = connection.execute(
+            "select id, sku, name, category, brand, unit_price, price_unit, "
+            "thickness_mm, sheet_width_mm, sheet_height_mm "
+            "from price_items where is_active=1 and unit_price is not null "
+            "and unit_price > 0 order by id"
+        ).fetchall()
+    except sqlite3.Error:
+        return []
+    finally:
+        connection.close()
+    return [dict(row) for row in rows]
+
+
+def _item_from_row(row: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "id": row.get("id"),
+        "sku": row.get("sku") or "",
+        "name": row.get("name") or "",
+        "brand": row.get("brand"),
+        "price": float(row.get("unit_price") or 0),
+        "price_unit": row.get("price_unit") or "шт",
+        "thickness_mm": row.get("thickness_mm"),
+        "sheet_width_mm": row.get("sheet_width_mm"),
+        "sheet_height_mm": row.get("sheet_height_mm"),
+    }
+
+
+def _find_price_item(
+    categories: tuple[str, ...],
+    name_terms: tuple[str, ...],
+    *,
+    unit: str | None = None,
+    rows: list[dict[str, Any]] | None = None,
+) -> dict[str, Any] | None:
+    """Найти позицию прайса по категории и словам в названии."""
+    source = rows if rows is not None else _price_rows()
+    lowered = [term.casefold() for term in name_terms]
+    allowed_categories = {category.casefold() for category in categories}
+    for row in source:
+        if str(row.get("category") or "").casefold() not in allowed_categories:
+            continue
+        name = str(row.get("name") or "").casefold()
+        if any(term not in name for term in lowered):
+            continue
+        if unit and str(row.get("price_unit") or "").casefold() != unit.casefold():
+            continue
+        return _item_from_row(row)
+    return None
+
+
+def _with_material_formats(role: str, item: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not item:
+        return None
+    if role == "ldsp":
+        brand = str(item.get("brand") or item.get("name") or "").upper()
+        for key, (width, height, thickness) in MATERIAL_FORMATS.items():
+            if key in brand:
+                if not item.get("thickness_mm"):
+                    item["thickness_mm"] = thickness
+                if not item.get("sheet_width_mm"):
+                    item["sheet_width_mm"] = width
+                if not item.get("sheet_height_mm"):
+                    item["sheet_height_mm"] = height
+                break
+        if not item.get("sheet_width_mm") or not item.get("sheet_height_mm"):
+            item["sheet_width_mm"] = 2800
+            item["sheet_height_mm"] = 2070
+        if not item.get("thickness_mm"):
+            item["thickness_mm"] = 16
+    if role == "facades" and item.get("price_unit") == "лист":
+        if not item.get("sheet_width_mm") or not item.get("sheet_height_mm"):
+            item["sheet_width_mm"], item["sheet_height_mm"] = FACADE_SHEET_FORMAT
+        item.setdefault("grain_locked", False)
+    return item
+
+
+def _hardware_item(
+    spec: tuple[tuple[str, ...], tuple[str, ...]] | None,
+    rows: list[dict[str, Any]],
+    fallback: dict[str, Any] | None,
+) -> dict[str, Any] | None:
+    if spec:
+        item = _find_price_item(spec[0], spec[1], rows=rows)
+        if item:
+            return item
+    return deepcopy(fallback) if fallback else None
 
 MODULE_TYPES = {
     "lower_base": "lower_base",
@@ -123,7 +191,7 @@ ZONE_BY_ROOM = {
 
 def _int(value: Any, label: str, *, minimum: int = 0) -> int:
     if isinstance(value, bool):
-        raise ValueError(f"{label}: ожидается целое число")
+        raise ValueError(f"{label}: ожидается целое число")  # noqa: TRY004
     try:
         raw = float(value)
         if not isfinite(raw) or not raw.is_integer():
@@ -138,7 +206,7 @@ def _int(value: Any, label: str, *, minimum: int = 0) -> int:
 
 def _positive(value: Any, label: str) -> float:
     if isinstance(value, bool):
-        raise ValueError(f"{label}: ожидается число")
+        raise ValueError(f"{label}: ожидается число")  # noqa: TRY004
     try:
         number = float(value)
     except (TypeError, ValueError, OverflowError) as exc:
@@ -148,19 +216,183 @@ def _positive(value: Any, label: str) -> float:
     return number
 
 
+def _overall_value(payload: dict[str, Any], key: str, default: Any = None) -> Any:
+    overall = payload.get("overall")
+    if isinstance(overall, dict) and key in overall and overall[key] is not None:
+        return overall[key]
+    if payload.get(key) is not None:
+        return payload.get(key)
+    return default
+
+
+def _wish_handle_mode(payload: dict[str, Any]) -> str | None:
+    text = str(payload.get("special_wishes") or "").casefold()
+    if any(token in text for token in ("без ручек", "скрыт", "gola", "гола")):
+        return "gola"
+    if any(token in text for token in ("push", "пуш", "нажатие")):
+        return "push"
+    if any(token in text for token in ("подъем", "подъём", "лифт")):
+        return "lift"
+    return None
+
+
+def generate_module_rows(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
+    """Собрать внешние модули из общих габаритов и количества корпусов.
+
+    Пустые поля не выдумываются: если размер группы не задан, ширина
+    распределяется из общего габарита; если нет и габарита — ошибка.
+    Наполнение (полки, назначения) не задаётся, его предложит
+    `propose_kitchen_filling` по технологическим правилам компании.
+    """
+    rows: list[dict[str, Any]] = []
+    warnings: list[str] = []
+    total_width = _overall_value(payload, "width")
+    if total_width is not None:
+        total_width = _positive(total_width, "общая ширина")
+    total_height = _overall_value(payload, "height")
+    if total_height is not None:
+        total_height = _positive(total_height, "общая высота")
+    general_depth = _overall_value(payload, "depth")
+    if general_depth is not None:
+        general_depth = _positive(general_depth, "глубина")
+    wish_mode = _wish_handle_mode(payload)
+    room_type = str(payload.get("room_type") or "kitchen")
+
+    def group(
+        prefix: str,
+        *,
+        count_key: str,
+        width_key: str,
+        height_key: str,
+        depth_key: str,
+        doors_key: str,
+        drawers_key: str,
+        shelves_key: str,
+        type_key: str,
+        default_type: str,
+        default_height: float,
+        default_depth: float,
+        opening_key: str,
+        zone: str,
+    ) -> None:
+        count = _int(_overall_value(payload, count_key, 0), count_key)
+        if not count:
+            return
+        explicit_width = _overall_value(payload, width_key)
+        if explicit_width is not None:
+            width = _positive(explicit_width, width_key)
+        elif total_width:
+            width = round(total_width / count, 1)
+        else:
+            raise ValueError(
+                f"{prefix}: укажите ширину модуля ({width_key}) или общую ширину"
+            )
+        explicit_height = _overall_value(payload, height_key)
+        if explicit_height is not None:
+            height = _positive(explicit_height, height_key)
+        else:
+            height = default_height
+        explicit_depth = _overall_value(payload, depth_key)
+        if explicit_depth is not None:
+            depth = _positive(explicit_depth, depth_key)
+        elif general_depth:
+            depth = general_depth if general_depth <= 800 else default_depth
+            if general_depth > 800:
+                warnings.append(
+                    f"{prefix}: общая глубина {general_depth:g} мм выглядит как "
+                    f"габарит помещения; для корпуса принято {default_depth:g} мм"
+                )
+        else:
+            depth = default_depth
+        doors = _int(_overall_value(payload, doors_key, 1), doors_key)
+        drawers = _int(_overall_value(payload, drawers_key, 0), drawers_key)
+        opening = (
+            _overall_value(payload, opening_key)
+            or wish_mode
+            or _overall_value(payload, "opening")
+            or "hinged"
+        )
+        kind = str(_overall_value(payload, type_key) or default_type)
+        explicit_shelves = _overall_value(payload, shelves_key)
+        for _ in range(count):
+            row: dict[str, Any] = {
+                "type": kind,
+                "width": width,
+                "height": height,
+                "depth": depth,
+                "doors": doors,
+                "drawers": drawers,
+                "opening": str(opening),
+                "zone": zone,
+            }
+            if drawers and doors:
+                row["drawer_stack_height"] = _overall_value(
+                    payload, "drawer_stack_height", 180
+                )
+            if explicit_shelves is not None:
+                row["shelves"] = explicit_shelves
+            rows.append(row)
+
+    lower_height = _overall_value(payload, "lower_height", 820)
+    upper_height = _overall_value(payload, "upper_height", 720)
+    penal_height = _overall_value(payload, "penal_height")
+    if penal_height is None:
+        penal_height = (
+            total_height
+            if total_height and room_type != "kitchen"
+            else 2100
+        )
+    group(
+        "нижние базы", count_key="lower_count", width_key="lower_width",
+        height_key="lower_height", depth_key="lower_depth",
+        doors_key="doors_lower", drawers_key="drawers_lower",
+        shelves_key="shelves_lower", type_key="lower_type",
+        default_type="lower_base", default_height=float(lower_height),
+        default_depth=560.0, opening_key="opening_lower", zone="prep",
+    )
+    group(
+        "верхние базы", count_key="upper_count", width_key="upper_width",
+        height_key="upper_height", depth_key="upper_depth",
+        doors_key="doors_upper", drawers_key="drawers_upper",
+        shelves_key="shelves_upper", type_key="upper_type",
+        default_type="upper_base", default_height=float(upper_height),
+        default_depth=350.0, opening_key="opening_upper", zone="storage",
+    )
+    group(
+        "пеналы", count_key="penal_count", width_key="penal_width",
+        height_key="penal_height", depth_key="penal_depth",
+        doors_key="doors_penal", drawers_key="drawers_penal",
+        shelves_key="shelves_penal", type_key="penal_type",
+        default_type="penal", default_height=float(penal_height),
+        default_depth=560.0, opening_key="opening_penal", zone="storage",
+    )
+    return rows, warnings
+
+
 def build_modules(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
+    modules, room_type, _warnings = _build_modules_with_meta(payload)
+    return modules, room_type
+
+
+def _build_modules_with_meta(
+    payload: dict[str, Any],
+) -> tuple[list[dict[str, Any]], str, list[str]]:
     room_type = str(payload.get("room_type") or "kitchen")
     if room_type not in ZONE_BY_ROOM:
         raise ValueError("неизвестный тип помещения")
     rows = payload.get("modules")
     if not isinstance(rows, list) or not rows:
-        raise ValueError("добавьте хотя бы один модуль")
+        rows, warnings = generate_module_rows(payload)
+        if not rows:
+            raise ValueError("добавьте хотя бы один модуль или общие габариты")
+    else:
+        warnings = []
     if len(rows) > 100:
         raise ValueError("допустимо до 100 модулей за один расчёт")
     modules = []
     for index, row in enumerate(rows):
         if not isinstance(row, dict):
-            raise ValueError("модуль должен быть объектом")
+            raise ValueError("модуль должен быть объектом")  # noqa: TRY004
         kind = str(row.get("type") or "lower_base")
         if kind not in MODULE_TYPES:
             raise ValueError(f"неизвестный тип модуля: {kind}")
@@ -170,7 +402,10 @@ def build_modules(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
         doors = _int(row.get("doors", 0), "двери")
         drawers = _int(row.get("drawers", 0), "ящики")
         open_sections = _int(row.get("open_sections", 0), "открытые секции")
-        shelves = _int(row.get("shelves", 0), "полки")
+        raw_shelves = row.get("shelves")
+        shelves = (
+            _int(raw_shelves, "полки") if raw_shelves is not None else None
+        )
         opening = str(row.get("opening") or "hinged")
         if opening not in {"hinged", "gola", "push", "lift"}:
             raise ValueError(f"неизвестный способ открывания: {opening}")
@@ -229,9 +464,10 @@ def build_modules(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
             "zone": "sink" if kind == "lower_sink" else (
                 "cooking" if kind == "lower_oven" else "prep"
             ),
-            "shelves": shelves,
             "fronts": fronts,
         }
+        if shelves is not None:
+            module["shelves"] = shelves
         if kind == "upper_glass":
             module["shelf_kind"] = "glass"
         if room_type == "wardrobe":
@@ -239,49 +475,203 @@ def build_modules(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
         if opening in {"gola", "push"}:
             module["handle_mode"] = opening
         modules.append(module)
-    return modules, room_type
+    return modules, room_type, warnings
 
 
 def _selection(material_key: str, tier: str) -> tuple[dict, dict, dict, dict]:
     if material_key not in MATERIALS:
         raise ValueError("неизвестный материал")
     choice = MATERIALS[material_key]
-    _, hardware, price_book = default_sales_selection()
-    materials = {
-        "ldsp": deepcopy(choice["ldsp"]),
-        "facades": deepcopy(choice["facades"]),
-        "edge": {
-            "id": 9, "sku": "CAT-00009", "name": "EGGER 0,8*19",
-            "price": 34.0, "price_unit": "м", "brand": "EGGER",
-        },
-    }
-    price_book = dict(price_book)
-    price_book.update({
-        "hdf": 1380.0, "countertop": 2500.0,
-        "led_strip": 364.0, "led_power": 1171.0, "led_sensor": 1555.0,
-        "led_profile": 1651.0, "gola_horizontal": 3550.0,
-        "gola_vertical": 1835.0, "plinth": 1500.0,
-        "ventilation_grille": 1000.0, "glass_shelf": 2500.0,
-    })
+    rows = _price_rows()
+    fallback_materials, fallback_hardware, price_book = default_sales_selection()
+    materials: dict[str, Any] = {}
+    for role in ("ldsp", "facades", "edge"):
+        spec = choice.get(role)
+        item = None
+        if spec:
+            item = _find_price_item(spec[0], spec[1], rows=rows)
+        if item is None:
+            item = deepcopy(fallback_materials.get(role))
+        item = _with_material_formats(role, item)
+        if item:
+            materials[role] = item
+
+    hardware = dict(fallback_hardware)
     spec = TIERS[tier]
-    hardware = dict(hardware)
-    hardware["hinges"] = deepcopy(spec["hinges"])
-    hardware["lift"] = deepcopy(spec["lift"])
-    hardware.setdefault("glass_hinges", {
-        "id": 115, "sku": "CAT-00115", "brand": "BOYARD",
-        "name": "Петля Боярд для узкой алюм. Рамки (с доводчиком)",
-        "price": 150.0,
-    })
-    hardware.setdefault("handles", {
-        "id": 493, "sku": "CAT-00493", "name": "Ручка торцевая",
-        "price": 550.0,
-    })
+    hinges = _hardware_item(spec["hinges"], rows, hardware.get("hinges"))
+    if hinges:
+        hardware["hinges"] = hinges
+    lift = _hardware_item(spec["lift"], rows, hardware.get("lift"))
+    if lift:
+        hardware["lift"] = lift
+    glass = _find_price_item(
+        ("Петли",), ("алюм", "Рамки", "доводчик"), rows=rows
+    )
+    if glass:
+        hardware["glass_hinges"] = glass
+    handles = _find_price_item(("Ручки",), ("Ручка",), rows=rows)
+    if handles:
+        hardware["handles"] = handles
     options = {"edge_round_m": True, "led_round_coil": True}
     return materials, hardware, price_book, options
 
 
+def parse_order_text(text: str) -> dict[str, Any]:
+    """Превратить заказ, написанный естественным языком, в параметры формы.
+
+    Поддерживаются русские фразы вида: «кухня 3000×2550, глубина 560;
+    5 нижних по 600 с 2 дверями; 5 верхних по 600; 2 пенала по 600;
+    материал LAMARTY; пожелание: без ручек». Неизвестные фрагменты не
+    выбрасываются: они сохраняются в `special_wishes` для менеджера.
+    """
+    raw = str(text or "").strip()
+    if not raw:
+        raise ValueError("введите текст заказа")
+    low = raw.casefold()
+    if any(token in low for token in ("гардероб", "шкаф для одежды")):
+        room_type = "wardrobe"
+    elif any(token in low for token in ("ванная", "санузел", "с/у")):
+        room_type = "bathroom"
+    elif any(token in low for token in ("шкаф", "кабинет", "хранени", "стеллаж")):
+        room_type = "storage"
+    else:
+        room_type = "kitchen"
+    if "томлесдрев" in low:
+        material = "tomlesdrev_evogloss"
+    elif "акрил" in low:
+        material = "lamarty_acrylic"
+    else:
+        material = "lamarty_evogloss"
+
+    overall: dict[str, Any] = {}
+    match = re.search(
+        r"(\d{3,4})\s*(?:x|х|×|\*|\bна\b)\s*(\d{3,4})"
+        r"(?:\s*(?:x|х|×|\*|\bна\b)\s*(\d{3,4}))?",
+        raw,
+        re.IGNORECASE,
+    )
+    if match:
+        overall["width"] = int(match.group(1))
+        overall["height"] = int(match.group(2))
+        if match.group(3):
+            overall["depth"] = int(match.group(3))
+
+    def labeled(label_pattern: str, key: str) -> None:
+        found = re.search(
+            label_pattern + r"\s*[:=]?\s*(\d{3,4})", raw, re.IGNORECASE
+        )
+        if found:
+            overall[key] = int(found.group(1))
+
+    labeled(r"(?:ширин[а-я]*|шириной|\bш\b)", "width")
+    labeled(r"(?:высот[а-я]*|высотой|\bв\b)", "height")
+    labeled(r"(?:глубин[а-я]*|глубиной|\bг\b)", "depth")
+
+    group_patterns = {
+        "lower": r"нижн|тумб|баз[аы]\s+под\s+мойк|мойк",
+        "upper": r"верхн|навесн|антресол",
+        "penal": r"пенал|высок[а-я]*\s+шкаф|шкаф",
+    }
+    key_by_group = {
+        "lower": {
+            "count": "lower_count", "width": "lower_width",
+            "height": "lower_height", "depth": "lower_depth",
+            "doors": "doors_lower", "drawers": "drawers_lower",
+            "shelves": "shelves_lower", "opening": "opening_lower",
+        },
+        "upper": {
+            "count": "upper_count", "width": "upper_width",
+            "height": "upper_height", "depth": "upper_depth",
+            "doors": "doors_upper", "drawers": "drawers_upper",
+            "shelves": "shelves_upper", "opening": "opening_upper",
+        },
+        "penal": {
+            "count": "penal_count", "width": "penal_width",
+            "height": "penal_height", "depth": "penal_depth",
+            "doors": "doors_penal", "drawers": "drawers_penal",
+            "shelves": "shelves_penal", "opening": "opening_penal",
+        },
+    }
+    clauses = [part.strip() for part in re.split(r"[;\n]+", raw) if part.strip()]
+    for clause in clauses:
+        clause_low = clause.casefold()
+        for group, pattern in group_patterns.items():
+            if not re.search(pattern, clause_low):
+                continue
+            keys = key_by_group[group]
+            # «5 нижних по 600», «1 пенал по 2000», «3 верхних шкафа по 800»
+            pair = re.search(
+                r"(\d+)\s+[^;]*?\bпо\s*(\d{3,4})", clause, re.IGNORECASE
+            )
+            if pair:
+                overall[keys["count"]] = int(pair.group(1))
+                overall[keys["width"]] = int(pair.group(2))
+            else:
+                count_only = re.search(
+                    r"(\d+)\s*(?:шт\.?\s*)?(?:"
+                    + pattern + r")", clause, re.IGNORECASE
+                )
+                if count_only:
+                    overall[keys["count"]] = int(count_only.group(1))
+                width_only = re.search(
+                    r"(?:по|ширин[а-я]*|шириной)\s*(\d{3,4})",
+                    clause, re.IGNORECASE,
+                )
+                if width_only:
+                    overall[keys["width"]] = int(width_only.group(1))
+            for field, field_pattern in (
+                ("doors", r"(\d+)\s*(?:двер|створ)"),
+                ("drawers", r"(\d+)\s*ящик"),
+                ("shelves", r"(\d+)\s*полк"),
+                ("height", r"(?:высот[а-я]*|высотой)\s*(\d{3,4})"),
+                ("depth", r"(?:глубин[а-я]*|глубиной)\s*(\d{3,4})"),
+            ):
+                found = re.search(field_pattern, clause, re.IGNORECASE)
+                if found:
+                    overall[keys[field]] = int(found.group(1))
+            if "gola" in clause_low or "гола" in clause_low:
+                overall[keys["opening"]] = "gola"
+            elif "push" in clause_low or "пуш" in clause_low or "нажатие" in clause_low:
+                overall[keys["opening"]] = "push"
+            elif "подъем" in clause_low or "подъём" in clause_low or "лифт" in clause_low:
+                overall[keys["opening"]] = "lift"
+            break
+
+    wishes_match = re.search(
+        r"(?:пожелани[ея]|особые(?:\s+пожелания)?|примечани[ея])\s*[:\-]\s*(.+)$",
+        raw,
+        re.IGNORECASE | re.DOTALL,
+    )
+    special_wishes = wishes_match.group(1).strip() if wishes_match else ""
+    parsed: dict[str, Any] = {
+        "room_type": room_type,
+        "material": material,
+        "overall": overall,
+        "special_wishes": special_wishes,
+        "source_text": raw,
+    }
+    rows, warnings = generate_module_rows(parsed)
+    parsed["modules"] = rows
+    parsed["layout_warnings"] = warnings
+    return parsed
+
+
+def _merge_text_payload(payload: dict[str, Any]) -> dict[str, Any]:
+    if payload.get("modules"):
+        return payload
+    text = str(payload.get("text") or "").strip()
+    if not text:
+        return payload
+    parsed = parse_order_text(text)
+    for key in ("room_type", "material", "special_wishes"):
+        if payload.get(key):
+            parsed[key] = payload[key]
+    return parsed
+
+
 def estimate_manual_order(payload: dict[str, Any]) -> dict[str, Any]:
-    modules, room_type = build_modules(payload)
+    payload = _merge_text_payload(payload)
+    modules, room_type, layout_warnings = _build_modules_with_meta(payload)
     material_key = str(payload.get("material") or "lamarty_evogloss")
     zone_type = ZONE_BY_ROOM[room_type]
     variants = {}
@@ -318,6 +708,26 @@ def estimate_manual_order(payload: dict[str, Any]) -> dict[str, Any]:
                 for module in filling["modules"]
             },
             "drawer_selections": selections,
+            "materials_used": {
+                role: {
+                    "id": item.get("id"),
+                    "name": item.get("name"),
+                    "price": item.get("price"),
+                    "unit": item.get("price_unit"),
+                    "sku": item.get("sku"),
+                }
+                for role, item in materials.items()
+            },
+            "hardware_used": {
+                role: {
+                    "id": item.get("id"),
+                    "name": item.get("name"),
+                    "price": item.get("price"),
+                    "sku": item.get("sku"),
+                }
+                for role, item in hardware.items()
+                if isinstance(item, dict)
+            },
             "lines": lines,
             "line_total": round(sum(line["amount"] for line in lines), 2),
             "lines_match": abs(
@@ -328,6 +738,15 @@ def estimate_manual_order(payload: dict[str, Any]) -> dict[str, Any]:
     return {
         "room_type": room_type,
         "material": MATERIALS[material_key]["label"],
+        "material_key": material_key,
+        "overall": (
+            payload.get("overall")
+            if isinstance(payload.get("overall"), dict)
+            else {}
+        ),
+        "special_wishes": str(payload.get("special_wishes") or ""),
+        "layout_warnings": layout_warnings,
+        "price_source": "current_price_list",
         "modules": modules,
         "variants": variants,
     }
@@ -343,6 +762,7 @@ body{font-family:system-ui,Arial,sans-serif;margin:24px;background:#f5f6f8;color
 h1{font-size:22px}.panel{background:white;border:1px solid #d7dce3;border-radius:8px;padding:16px;margin-bottom:16px}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e5e7eb;padding:6px;text-align:left;font-size:13px}
 input,select{padding:5px;font-size:13px}input[type=number]{width:70px}
+textarea{width:100%;min-height:70px;padding:8px;font-size:13px;box-sizing:border-box}
 button{padding:7px 12px;border:1px solid #c7ced8;border-radius:6px;background:white;cursor:pointer}
 button.primary{background:#1f6feb;border-color:#1f6feb;color:white}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:white;border:1px solid #d7dce3;border-radius:8px;padding:12px}
@@ -351,6 +771,16 @@ button.primary{background:#1f6feb;border-color:#1f6feb;color:white}
 </head>
 <body>
 <h1>Ручной ввод заказа — три расчёта</h1>
+<div class="panel">
+  <h2 style="font-size:17px;margin-top:0">Заказ текстом или голосом</h2>
+  <p class="muted">Например: «кухня 3000×2550, глубина 560; 5 нижних по 600 с 2 дверями; 5 верхних по 600; 2 пенала по 600 с 2 дверями; материал LAMARTY; пожелание: без ручек».</p>
+  <textarea id="order_text" placeholder="Опишите заказ обычными словами…"></textarea>
+  <p>
+    <button type="button" onclick="parseText()">Разобрать текст</button>
+    <button type="button" onclick="startVoiceInput()" id="voiceBtn">🎙 Голос</button>
+    <span class="muted" id="voiceHint">Голосовой ввод подключается через браузер; текст можно исправить перед расчётом.</span>
+  </p>
+</div>
 <div class="panel">
   <label>Тип помещения:
     <select id="room_type">
@@ -367,6 +797,33 @@ button.primary{background:#1f6feb;border-color:#1f6feb;color:white}
       <option value="lamarty_acrylic">LAMARTY + акриловые фасады</option>
     </select>
   </label>
+  <h2 style="font-size:17px;margin-bottom:4px">Общие параметры и ряды</h2>
+  <p class="muted">Задайте габарит и количество корпусов — система соберёт модули, а полки и назначения предложит по технологическим правилам компании. Ш, В, Г модулей — размеры корпуса без ножек и столешницы.</p>
+  <div class="grid" style="display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:8px">
+    <label>Общая ширина, мм<br><input id="o_width" type="number" value="3000"></label>
+    <label>Общая высота, мм<br><input id="o_height" type="number" value="2550"></label>
+    <label>Глубина корпуса, мм<br><input id="o_depth" type="number" value="560"></label>
+    <label>Особые пожелания<br><input id="special_wishes" type="text" placeholder="без ручек, подсветка…" style="width:100%"></label>
+    <label>Нижних баз, шт<br><input id="o_lower_count" type="number" min="0" value="5"></label>
+    <label>Ширина нижней, мм<br><input id="o_lower_width" type="number" min="0" value="600"></label>
+    <label>Высота нижней, мм<br><input id="o_lower_height" type="number" min="0" value="820"></label>
+    <label>Глубина нижней, мм<br><input id="o_lower_depth" type="number" min="0" value="560"></label>
+    <label>Верхних баз, шт<br><input id="o_upper_count" type="number" min="0" value="5"></label>
+    <label>Ширина верхней, мм<br><input id="o_upper_width" type="number" min="0" value="600"></label>
+    <label>Высота верхней, мм<br><input id="o_upper_height" type="number" min="0" value="720"></label>
+    <label>Глубина верхней, мм<br><input id="o_upper_depth" type="number" min="0" value="350"></label>
+    <label>Пеналов, шт<br><input id="o_penal_count" type="number" min="0" value="0"></label>
+    <label>Ширина пенала, мм<br><input id="o_penal_width" type="number" min="0" value="600"></label>
+    <label>Высота пенала, мм<br><input id="o_penal_height" type="number" min="0" value="2100"></label>
+    <label>Глубина пенала, мм<br><input id="o_penal_depth" type="number" min="0" value="560"></label>
+    <label>Дверей в нижней<br><input id="o_doors_lower" type="number" min="0" value="1"></label>
+    <label>Дверей в верхней<br><input id="o_doors_upper" type="number" min="0" value="1"></label>
+    <label>Дверей в пенале<br><input id="o_doors_penal" type="number" min="0" value="2"></label>
+    <label>Ящиков в нижней<br><input id="o_drawers_lower" type="number" min="0" value="0"></label>
+    <label>Ящиков в верхней<br><input id="o_drawers_upper" type="number" min="0" value="0"></label>
+    <label>Высота блока ящиков<br><input id="o_drawer_stack_height" type="number" min="0" value="180"></label>
+  </div>
+  <p><button type="button" onclick="buildFromOverall()">Собрать модули по габаритам</button></p>
   <p class="muted">Ш, В, Г — размеры корпуса без ножек и столешницы. Для смешанного модуля укажите высоту блока ящиков. Открытые секции добавляйте отдельным модулем.</p>
   <p class="muted">Таймер заполнения: <b id="timer">0</b> с. Цель — до 10 минут.</p>
   <table>
@@ -402,7 +859,7 @@ function addRow(v={}){
     <td><input class="doors" type="number" min="0" value="${v.doors??1}"></td>
     <td><input class="drawers" type="number" min="0" value="${v.drawers??0}"></td>
     <td><input class="drawer_stack_height" type="number" min="0" placeholder="если есть двери" value="${v.drawer_stack_height??''}"></td>
-    <td><input class="shelves" type="number" min="0" value="${v.shelves??1}"></td>
+    <td><input class="shelves" type="number" min="0" value="${v.shelves??''}"></td>
     <td><select class="opening">
       <option value="hinged" ${opening==='hinged'?'selected':''}>Петли / ручки</option>
       <option value="gola" ${opening==='gola'?'selected':''}>GOLA</option>
@@ -422,17 +879,79 @@ function collect(){
     depth:+tr.querySelector('.depth').value,
     doors:+tr.querySelector('.doors').value,
     drawers:+tr.querySelector('.drawers').value,
-    drawer_stack_height:+tr.querySelector('.drawer_stack_height').value,
-    shelves:+tr.querySelector('.shelves').value,
+    ...(tr.querySelector('.drawer_stack_height').value!==''?{drawer_stack_height:+tr.querySelector('.drawer_stack_height').value}:{}),
+    ...(tr.querySelector('.shelves').value!==''?{shelves:+tr.querySelector('.shelves').value}:{}),
     opening:tr.querySelector('.opening').value
   }));
+}
+function replaceRows(rows){
+  const body=document.getElementById('rows');body.innerHTML='';
+  for(const row of rows) addRow(row);
+}
+function overallPayload(){
+  const num=id=>{const v=document.getElementById(id).value;return v===''?undefined:+v};
+  return {
+    room_type:document.getElementById('room_type').value,
+    material:document.getElementById('material').value,
+    special_wishes:document.getElementById('special_wishes').value,
+    overall:{
+      width:num('o_width'),height:num('o_height'),depth:num('o_depth'),
+      lower_count:num('o_lower_count'),lower_width:num('o_lower_width'),
+      lower_height:num('o_lower_height'),lower_depth:num('o_lower_depth'),
+      upper_count:num('o_upper_count'),upper_width:num('o_upper_width'),
+      upper_height:num('o_upper_height'),upper_depth:num('o_upper_depth'),
+      penal_count:num('o_penal_count'),penal_width:num('o_penal_width'),
+      penal_height:num('o_penal_height'),penal_depth:num('o_penal_depth'),
+      doors_lower:num('o_doors_lower'),doors_upper:num('o_doors_upper'),
+      doors_penal:num('o_doors_penal'),drawers_lower:num('o_drawers_lower'),
+      drawers_upper:num('o_drawers_upper'),
+      drawer_stack_height:num('o_drawer_stack_height')
+    }
+  };
+}
+function applyParsed(data){
+  const set=(id,value)=>{if(value!==undefined&&value!==null)document.getElementById(id).value=value};
+  set('room_type',data.room_type);set('material',data.material);
+  set('special_wishes',data.special_wishes);
+  const o=data.overall||{};
+  for(const key of Object.keys(o)){const el=document.getElementById('o_'+key);if(el)el.value=o[key]}
+  replaceRows(data.modules||[]);
+}
+async function parseText(){
+  const error=document.getElementById('error');error.textContent='';
+  const text=document.getElementById('order_text').value;
+  try{
+    const response=await fetch('/api/sales/parse-text',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.detail||JSON.stringify(data));
+    applyParsed(data);
+    document.getElementById('status').textContent='Текст разобран. Проверьте параметры и нажмите «Рассчитать 3 варианта».';
+  }catch(err){error.textContent=err.message||String(err)}
+}
+async function buildFromOverall(){
+  const error=document.getElementById('error');error.textContent='';
+  try{
+    const response=await fetch('/api/sales/params',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(overallPayload())});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.detail||JSON.stringify(data));
+    replaceRows(data.modules||[]);
+    document.getElementById('status').textContent='Модули собраны по габаритам. Полки и назначения будут предложены по правилам компании.';
+  }catch(err){error.textContent=err.message||String(err)}
+}
+function startVoiceInput(){
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Recognition){document.getElementById('voiceHint').textContent='Голосовой ввод недоступен в этом браузере — введите текст вручную.';return}
+  const recognition=new Recognition();recognition.lang='ru-RU';recognition.interimResults=false;
+  recognition.onresult=event=>{document.getElementById('order_text').value=event.results[0][0].transcript};
+  recognition.onerror=event=>{document.getElementById('voiceHint').textContent='Голосовой ввод: '+event.error};
+  document.getElementById('voiceHint').textContent='Слушаю…';
+  recognition.start();
 }
 async function submitOrder(){
   const error=document.getElementById('error'); error.textContent='';
   const button=document.getElementById('submitBtn'); button.disabled=true;
   try{
-    const payload={room_type:document.getElementById('room_type').value,
-      material:document.getElementById('material').value, modules:collect()};
+    const payload={...overallPayload(), modules:collect()};
     const response=await fetch('/api/sales/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     const data=await response.json();
     if(!response.ok) throw new Error(data.detail||JSON.stringify(data));
@@ -453,7 +972,8 @@ function render(data){
       Наличные: ${v.final_cash.toLocaleString('ru-RU')} ₽<br>
       Безнал: ${v.final_noncash.toLocaleString('ru-RU')} ₽<br>
       Строк закупки: ${v.lines.length}; missing: ${v.missing_prices.length}<br>
-      Наполнение: ${JSON.stringify(v.purpose_counts)}</p>
+      Наполнение: ${JSON.stringify(v.purpose_counts)}<br>
+      Материалы из прайса: ${Object.entries(v.materials_used||{}).map(([k,x])=>`${k}: ${x.name} (${x.price} ₽/${x.unit})`).join('; ')}</p>
       <p class="muted">Предварительный расчёт. КП не утверждено.<br>Нерешённые требования: ${v.unresolved.length}</p>`;
     root.appendChild(card);
   }

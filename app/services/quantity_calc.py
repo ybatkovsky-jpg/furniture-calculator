@@ -31,6 +31,7 @@ from dataclasses import dataclass, field
 
 logger = logging.getLogger(__name__)
 
+from app.domain.parts import sales_front_dimensions
 from app.services.furniture_defaults import get_rules
 from app.services.hardware_calc import (
     DEFAULT_HINGE_BRAND,
@@ -573,6 +574,9 @@ def calculate_quantities(
             )
         )
 
+        explicit_fronts = sales_front_dimensions(getattr(module, "sales_fronts", None))
+        if facade_is_glass:
+            explicit_fronts = None
         # Кромка фасадов (видимая со всех сторон).
         # P2-08: если фасад плитный МДФ (EMDIWAY/EVOGLOSS/AGT…), его периметр
         # уходит в кромку МДФ 1 мм ниже. Раньше он одновременно попадал
@@ -600,6 +604,18 @@ def calculate_quantities(
                 # корпуса не меняются.
                 total_perimeter += facade_perimeter * qty
 
+        if explicit_fronts is not None and not mat_props.get("mdf_needs_edge", False):
+            # Replace the count-only door perimeter, then add all physical fronts.
+            old_perimeter = 0.0
+            if facades_n > 0:
+                old_perimeter = 2 * (
+                    (module.height - 4) / 1000
+                    + (module.width / facades_n - 3) / 1000
+                ) * facades_n
+            new_perimeter = sum(2 * (w + h) / 1000 for _, w, h in explicit_fronts)
+            visible_per_module += new_perimeter - old_perimeter
+            total_perimeter += (new_perimeter - old_perimeter) * qty
+
         visible_total = visible_per_module * qty
         premium_total = 0  # 2мм не используется по умолчанию
 
@@ -618,65 +634,79 @@ def calculate_quantities(
         q.edge_visible_m  += visible_total * EDGE_OVERLAP
         q.edge_premium_m  += premium_total * EDGE_OVERLAP
 
-        # ── КРОМКА МДФ (1мм) — для плитного МДФ ──
-        if (
-            mat_props.get("mdf_needs_edge", False)
-            and module.facades
-            and module.facades.get("count", 0) > 0
-            and not facade_is_glass
-        ):
-            fc = module.facades.get("count", 1)
-            fh = (module.height - 4) / 1000
-            fw = (module.width / fc - 3) / 1000
-            facade_perimeter = (2 * fh + 2 * fw) * fc * qty
-            # Высокие фасады >2000мм → 2мм кромка.
-            # Сырой метраж копится в edge_2_m и УЧИТЫВАЕТСЯ в финальном
-            # распределении (edge_2_m = ceil(premium) + ceil(edge_2_m)), см. ниже.
-            if module.height > 2000:
-                q.edge_2_m += facade_perimeter * EDGE_OVERLAP
-            else:
-                q.edge_mdf_1mm_m += facade_perimeter * EDGE_OVERLAP
-        else:
-            q.mdf_facade_needs_edge = False
-
-        # ── Фасады (кроме стеклянных: они считаются строкой «Стекло») ──
-        if (
-            module.facades
-            and module.facades.get("count", 0) > 0
-            and not facade_is_glass
-        ):
-            facade_count = module.facades.get("count", 1)
-            facade_h_m = (module.height - 4) / 1000   # зазор 4мм
-            facade_w_m = (module.width / facade_count - 3) / 1000  # зазор 3мм
-            q.facades_area_m2 += facade_w_m * facade_h_m * facade_count * qty
-
-        # ── Фасады ящиков (P1.7): это тоже фасады, а не только фурнитура ──
-        drawer_count_for_facade = (
-            int(module.drawers.get("count") or 0)
-            if isinstance(module.drawers, dict)
-            else 0
-        )
-        if drawer_count_for_facade > 0:
-            front_h_m = (
-                module.height - 3 * drawer_count_for_facade
-            ) / drawer_count_for_facade / 1000
-            front_w_m = (module.width - 3) / 1000
-            drawer_front_area = front_w_m * front_h_m * drawer_count_for_facade * qty
-            q.facades_area_m2 += drawer_front_area
+        if explicit_fronts is not None:
+            # Individual front areas are the same in quantity pricing and BOM.
+            area = sum(w * h for _, w, h in explicit_fronts) / 1_000_000 * qty
+            q.facades_area_m2 += area
             if mat_props["facade_type"] == "pvh":
-                q.pvc_film_m2 += drawer_front_area
+                q.pvc_film_m2 += area
+            if mat_props.get("mdf_needs_edge", False):
+                for _, w, h in explicit_fronts:
+                    perimeter = 2 * (w + h) / 1000 * qty * EDGE_OVERLAP
+                    if h > 2000:
+                        q.edge_2_m += perimeter
+                    else:
+                        q.edge_mdf_1mm_m += perimeter
+        else:
+            # ── КРОМКА МДФ (1мм) — для плитного МДФ ──
+            if (
+                mat_props.get("mdf_needs_edge", False)
+                and module.facades
+                and module.facades.get("count", 0) > 0
+                and not facade_is_glass
+            ):
+                fc = module.facades.get("count", 1)
+                fh = (module.height - 4) / 1000
+                fw = (module.width / fc - 3) / 1000
+                facade_perimeter = (2 * fh + 2 * fw) * fc * qty
+                # Высокие фасады >2000мм → 2мм кромка.
+                # Сырой метраж копится в edge_2_m и УЧИТЫВАЕТСЯ в финальном
+                # распределении (edge_2_m = ceil(premium) + ceil(edge_2_m)), см. ниже.
+                if module.height > 2000:
+                    q.edge_2_m += facade_perimeter * EDGE_OVERLAP
+                else:
+                    q.edge_mdf_1mm_m += facade_perimeter * EDGE_OVERLAP
+            else:
+                q.mdf_facade_needs_edge = False
 
-        # ── Плёнка ПВХ (если фасады IVEGO) ──
-        if (
-            mat_props["facade_type"] == "pvh"
-            and module.facades
-            and module.facades.get("count", 0) > 0
-            and not facade_is_glass
-        ):
-            facade_count = module.facades.get("count", 1)
-            facade_h_m = (module.height - 4) / 1000
-            facade_w_m = (module.width / facade_count - 3) / 1000
-            q.pvc_film_m2 += facade_w_m * facade_h_m * facade_count * qty
+            # ── Фасады (кроме стеклянных: они считаются строкой «Стекло») ──
+            if (
+                module.facades
+                and module.facades.get("count", 0) > 0
+                and not facade_is_glass
+            ):
+                facade_count = module.facades.get("count", 1)
+                facade_h_m = (module.height - 4) / 1000   # зазор 4мм
+                facade_w_m = (module.width / facade_count - 3) / 1000  # зазор 3мм
+                q.facades_area_m2 += facade_w_m * facade_h_m * facade_count * qty
+
+            # ── Фасады ящиков (P1.7): это тоже фасады, а не только фурнитура ──
+            drawer_count_for_facade = (
+                int(module.drawers.get("count") or 0)
+                if isinstance(module.drawers, dict)
+                else 0
+            )
+            if drawer_count_for_facade > 0:
+                front_h_m = (
+                    module.height - 3 * drawer_count_for_facade
+                ) / drawer_count_for_facade / 1000
+                front_w_m = (module.width - 3) / 1000
+                drawer_front_area = front_w_m * front_h_m * drawer_count_for_facade * qty
+                q.facades_area_m2 += drawer_front_area
+                if mat_props["facade_type"] == "pvh":
+                    q.pvc_film_m2 += drawer_front_area
+
+            # ── Плёнка ПВХ (если фасады IVEGO) ──
+            if (
+                mat_props["facade_type"] == "pvh"
+                and module.facades
+                and module.facades.get("count", 0) > 0
+                and not facade_is_glass
+            ):
+                facade_count = module.facades.get("count", 1)
+                facade_h_m = (module.height - 4) / 1000
+                facade_w_m = (module.width / facade_count - 3) / 1000
+                q.pvc_film_m2 += facade_w_m * facade_h_m * facade_count * qty
 
         # ── P1-07: способ открывания ──
         module_handle_mode = str(

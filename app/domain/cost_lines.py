@@ -284,6 +284,8 @@ def build_cost_lines(
     price_book: dict[str, float] | None = None,
     glass_calc: GlassCalculation | None = None,
     glass_items: list | None = None,
+    facade_sheet_count: int | None = None,
+    facade_sheet_issues: list[str] | None = None,
 ) -> CostLineResult:
     """Собрать полный набор строк себестоимости из количеств."""
     result = CostLineResult()
@@ -457,7 +459,16 @@ def build_cost_lines(
     facade_name = (
         f"Фасады {facades.get('name', '') if isinstance(facades, dict) else ''}"
     ).strip()
-    if facade_price and facade_unit in {"лист", "шт"}:
+    if facade_sheet_count is not None:
+        add(
+            "facade", facade_name, facade_sheet_count, "лист",
+            facade_price, "selected", field=_facade_field(facades),
+            selection=facades,
+        )
+        for issue in facade_sheet_issues or []:
+            result.missing.append(issue)
+            result.warnings.append(issue)
+    elif facade_price and facade_unit in {"лист", "шт"}:
         # P1-05: цена за лист, а расход фасада — в м². Пересчитываем через
         # формат листа из позиции прайса. Без формата — missing и блок КП,
         # а не молчаливый ноль или «примерно».

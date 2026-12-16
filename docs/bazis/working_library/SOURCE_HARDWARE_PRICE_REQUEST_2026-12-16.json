@@ -61,12 +61,24 @@
    "confirmation_status": "требуется счёт/подтверждение поставщика"
   },
   {
-   "source": "80.G12.AL707 (профиль с 1-м закруглением)",
+   "source": "80.G13.AL707 (профиль с 2-м закруглением)",
    "category": "profile",
-   "unit": "шт",
-   "REAL-01": 3.0,
-   "REAL-02": 1.0,
+   "unit": "м",
+   "REAL-01": 3.846,
+   "REAL-02": 0.0,
    "REAL-03": 0.0,
+   "supplier_article": "",
+   "supplier_unit_price": "",
+   "supplier_invoice": "",
+   "confirmation_status": "требуется счёт/подтверждение поставщика"
+  },
+  {
+   "source": "Профиль GOLA в верхней модуль L-образный, Scilm",
+   "category": "profile",
+   "unit": "м",
+   "REAL-01": 0.0,
+   "REAL-02": 3.871,
+   "REAL-03": 0.682,
    "supplier_article": "",
    "supplier_unit_price": "",
    "supplier_invoice": "",

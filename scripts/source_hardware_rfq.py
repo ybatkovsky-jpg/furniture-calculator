@@ -12,7 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.services.source_construction import load_elements_report
+from app.services.source_construction import (
+    load_elements_report,
+    load_source_profiles,
+)
 from app.services.source_hardware_overlay import overlay_source_hardware
 
 REPORTS = {
@@ -28,6 +31,9 @@ def build_rows() -> list[dict]:
         source = load_elements_report(
             ROOT / "docs/pro100_reports" / report_name / "elements.txt"
         )
+        profiles = load_source_profiles(
+            ROOT / "docs/pro100_reports" / report_name / "details.txt"
+        )
         order = json.loads(
             (
                 ROOT / "docs/bazis/working_library/orders"
@@ -37,13 +43,14 @@ def build_rows() -> list[dict]:
         overlay = overlay_source_hardware(
             source,
             order["estimate"]["specification"]["products"],
+            source_profiles=profiles,
         )
         for row in overlay["added"]:
             key = row["name"]
             target = by_name.setdefault(key, {
                 "source": key,
                 "category": row["category"],
-                "unit": "шт",
+                "unit": "м" if row["category"] == "profile" else "шт",
                 **{project: 0.0 for project in REPORTS},
                 "supplier_article": "",
                 "supplier_unit_price": "",

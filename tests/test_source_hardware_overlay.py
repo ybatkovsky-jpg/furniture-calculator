@@ -61,3 +61,26 @@ def test_reconcile_trims_excess_and_adds_missing_source_hardware() -> None:
     assert result["added"][0]["quantity"] == 1
     lines = result["products"][0]["extra_materials"]
     assert any(line.get("unit") == "м" for line in lines)
+
+
+def test_overlay_adds_missing_profile_length_in_metres() -> None:
+    products = [{
+        "extra_materials": [
+            {"name": "Профиль-ручка", "quantity": 1.0, "unit": "м"},
+        ],
+    }]
+    result = overlay_source_hardware(
+        [],
+        products,
+        source_profiles=[{
+            "name": "Профиль GOLA",
+            "length_mm": 682,
+            "quantity": 2,
+        }],
+    )
+    assert result["added"] == [{
+        "category": "profile",
+        "name": "Профиль GOLA",
+        "quantity": 0.364,
+    }]
+    assert result["products"][0]["extra_materials"][-1]["unit"] == "м"

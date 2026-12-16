@@ -15,12 +15,14 @@ from typing import Any
 from app.services.source_hardware import (
     _category,
     compare_hardware,
+    compare_profile_lengths,
 )
 
 
 def overlay_source_hardware(
     source_elements: list[dict[str, Any]],
     products: list[dict[str, Any]],
+    source_profiles: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     comparison = compare_hardware(source_elements, products)
     by_category: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -38,6 +40,8 @@ def overlay_source_hardware(
 
     for shortfall in comparison["shortfalls"]:
         category = shortfall["category"]
+        if category == "profile":
+            continue
         if category in comparison["missing_categories"]:
             continue
         missing = float(shortfall["missing"])
@@ -65,6 +69,8 @@ def overlay_source_hardware(
             "quantity": missing,
         })
     for category in comparison["missing_categories"]:
+        if category == "profile":
+            continue
         for element in by_category.get(category) or []:
             name = str(element.get("name") or category)
             quantity = float(element.get("quantity") or 0)
@@ -87,6 +93,30 @@ def overlay_source_hardware(
                 "category": category,
                 "name": name,
                 "quantity": quantity,
+            })
+    if source_profiles:
+        profiles = compare_profile_lengths(source_profiles, updated)
+        profile_missing = float(profiles["source_m"]) - float(profiles["b3d_m"])
+        if profile_missing > 0.001:
+            element = source_profiles[0]
+            name = str(element.get("name") or "Профиль")
+            target_lines.append({
+                "name": f"{name} (PRO100)",
+                "code": "PRO100-profile",
+                "quantity": round(profile_missing, 4),
+                "unit": "м",
+                "price": None,
+                "object_count": 0,
+                "purchase_verified": False,
+                "quantity_verified": True,
+                "quantity_status": "source_pro100",
+                "quantity_basis": "source_profile_length_minus_library_b3d",
+                "source": "pro100_details",
+            })
+            added.append({
+                "category": "profile",
+                "name": name,
+                "quantity": round(profile_missing, 4),
             })
     return {"products": updated, "added": added}
 

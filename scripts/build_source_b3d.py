@@ -85,8 +85,14 @@ def build_script(panels: list[dict], output_path: str) -> str:
         "}\n"
         f"SaveModel({output_json});\n"
         f"LoadModel({output_json});\n"
-        "var all=[]; walkPanels(Model,all);\n"
+        "var all=[]; walkPanels(Model,all); var area=0;\n"
+        "for(var j=0;j<all.length;j++){"
+        "  var w=0,h=0;"
+        "  try{w=all[j].ContourWidth||0;h=all[j].ContourHeight||0;}catch(e){}"
+        "  area+=w*h;"
+        "}\n"
         "result.panel_count=all.length;\n"
+        "result.area_m2=area/1000000;\n"
         "result.status='success';\n"
         "} catch(e){ result.status='error'; result.error=String(e); }\n"
     )
@@ -136,6 +142,23 @@ def main() -> int:
     )
     if result.get("status") != "success":
         print(result)
+        return 1
+    expected_count = len(panels)
+    expected_area = sum(
+        float(panel["w"]) * float(panel["h"])
+        for panel in panels
+    ) / 1_000_000
+    if int(result.get("panel_count") or 0) != expected_count:
+        print(
+            "B3D содержит", result.get("panel_count"),
+            "элементов вместо", expected_count,
+        )
+        return 1
+    if abs(float(result.get("area_m2") or 0) - expected_area) > 0.001:
+        print(
+            "Площадь B3D", result.get("area_m2"),
+            "не совпала с исходной", round(expected_area, 4),
+        )
         return 1
     destination = Path(args.output)
     destination.parent.mkdir(parents=True, exist_ok=True)

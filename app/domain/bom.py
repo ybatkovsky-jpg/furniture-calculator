@@ -136,6 +136,7 @@ def build_module_bom(module: dict, module_id: str | None = None) -> ModuleBOM:
     # P2-10: «только ящики» — без полки по умолчанию (как в quantity_calc).
     if (
         shelves == 0
+        and not module.get("sales_explicit_shelves")
         and module_type in ("lower_base", "upper_base")
         and not module.get("appliance")
         and not (drawer_count_raw > 0 and facade_count_raw == 0)

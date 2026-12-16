@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from app.services.source_hardware_overlay import overlay_source_hardware
+from app.services.source_hardware_overlay import (
+    overlay_source_hardware,
+    reconcile_source_hardware,
+)
 
 
 def test_overlay_adds_missing_source_hardware_once() -> None:
@@ -29,3 +32,32 @@ def test_overlay_adds_missing_source_hardware_once() -> None:
         for line in lines
         if line.get("source") == "pro100_elements"
     )
+
+
+def test_reconcile_trims_excess_and_adds_missing_source_hardware() -> None:
+    source = [
+        {"name": "петля накладная", "quantity": 4},
+        {"name": "Подъемный механизм AVENTOS", "quantity": 1},
+    ]
+    products = [{
+        "extra_materials": [
+            {"name": "Петля накладная", "quantity": 6, "unit": "шт"},
+            {"name": "Ручка-скоба", "quantity": 3, "unit": "шт"},
+            {"name": "Профиль-ручка", "quantity": 2, "unit": "м"},
+        ],
+    }]
+    result = reconcile_source_hardware(source, products)
+    assert result["reduced"] == [{
+        "category": "hinge",
+        "name": "Петля накладная",
+        "quantity": 2.0,
+    }]
+    assert result["removed"] == [{
+        "category": "handle",
+        "name": "Ручка-скоба",
+        "quantity": 3.0,
+    }]
+    assert result["added"][0]["category"] == "lift"
+    assert result["added"][0]["quantity"] == 1
+    lines = result["products"][0]["extra_materials"]
+    assert any(line.get("unit") == "м" for line in lines)

@@ -91,4 +91,109 @@ def overlay_source_hardware(
     return {"products": updated, "added": added}
 
 
-__all__ = ["overlay_source_hardware"]
+def reconcile_source_hardware(
+    source_elements: list[dict[str, Any]],
+    products: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Привести штучную фурнитуру B3D к количеству исходных elements.txt.
+
+    Длина профилей в метрах не укорачивается: у PRO100 и B3D разные
+    единицы, для них нужна отдельная проверка. Все изменения возвращаются
+    в отчёте, цены не назначаются.
+    """
+    source_counts: dict[str, float] = defaultdict(float)
+    source_by_category: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for element in source_elements:
+        category = _category(str(element.get("name") or ""))
+        if not category:
+            continue
+        quantity = float(element.get("quantity") or 0)
+        source_counts[category] += quantity
+        source_by_category[category].append(element)
+
+    updated = copy.deepcopy(products)
+    removed: list[dict[str, Any]] = []
+    reduced: list[dict[str, Any]] = []
+    added: list[dict[str, Any]] = []
+    if not updated:
+        return {
+            "products": updated,
+            "removed": removed,
+            "reduced": reduced,
+            "added": added,
+        }
+    remaining = dict(source_counts)
+    for product in updated:
+        lines = product.get("extra_materials") or []
+        kept = []
+        for line in lines:
+            if not isinstance(line, dict):
+                kept.append(line)
+                continue
+            unit = str(line.get("unit") or "").lower()
+            if unit in {"м", "m", "м.п."}:
+                kept.append(line)
+                continue
+            category = _category(str(line.get("name") or ""))
+            if category is None:
+                kept.append(line)
+                continue
+            quantity = float(line.get("quantity") or 0)
+            allowed = remaining.get(category, 0)
+            if allowed <= 0:
+                removed.append({
+                    "category": category,
+                    "name": line.get("name"),
+                    "quantity": quantity,
+                })
+                continue
+            if quantity > allowed:
+                line = {**line, "quantity": allowed}
+                reduced.append({
+                    "category": category,
+                    "name": line.get("name"),
+                    "quantity": quantity - allowed,
+                })
+            remaining[category] = allowed - float(line.get("quantity") or 0)
+            kept.append(line)
+        product["extra_materials"] = kept
+
+    first = updated[0]
+    for category, count in remaining.items():
+        if count <= 0:
+            continue
+        elements = source_by_category.get(category) or []
+        if not elements:
+            continue
+        element = elements[0]
+        name = str(element.get("name") or category)
+        first.setdefault("extra_materials", []).append({
+            "name": f"{name} (PRO100)",
+            "code": f"PRO100-{category}",
+            "quantity": count,
+            "unit": "шт",
+            "price": None,
+            "object_count": 0,
+            "purchase_verified": False,
+            "quantity_verified": True,
+            "quantity_status": "source_pro100",
+            "quantity_basis": "source_elements_exact",
+            "source": "pro100_elements",
+        })
+        added.append({
+            "category": category,
+            "name": name,
+            "quantity": count,
+        })
+    return {
+        "products": updated,
+        "removed": removed,
+        "reduced": reduced,
+        "added": added,
+    }
+
+
+__all__ = [
+    "overlay_source_hardware",
+    "reconcile_source_hardware",
+]

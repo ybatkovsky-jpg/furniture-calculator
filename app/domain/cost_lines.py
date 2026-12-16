@@ -549,6 +549,16 @@ def build_cost_lines(
     )
 
     if quantities.drawer_systems:
+        selected_drawer_count = sum(
+            _to_float(system.get("quantity")) for system in quantities.drawer_systems
+        )
+        if selected_drawer_count != quantities.drawers_count:
+            message = (
+                f"Системы ящиков: подобрано {selected_drawer_count:g} "
+                f"из {quantities.drawers_count:g}; проверьте комплектность"
+            )
+            result.missing.append(message)
+            result.warnings.append(message)
         for system in quantities.drawer_systems:
             add(
                 "drawer",

@@ -1,0 +1,76 @@
+{
+ "rows": [
+  {
+   "source": "Подвеска CAMAR на саморезах универсальная 804.16.01.VI.00 белый",
+   "category": "hanger",
+   "unit": "шт",
+   "REAL-01": 8.0,
+   "REAL-02": 12.0,
+   "REAL-03": 0.0,
+   "supplier_article": "",
+   "supplier_unit_price": "",
+   "supplier_invoice": "",
+   "confirmation_status": "требуется счёт/подтверждение поставщика"
+  },
+  {
+   "source": "Клипса на цоколь для Опоры мебельной пласмасовой",
+   "category": "leg",
+   "unit": "шт",
+   "REAL-01": 12.0,
+   "REAL-02": 30.0,
+   "REAL-03": 0.0,
+   "supplier_article": "",
+   "supplier_unit_price": "",
+   "supplier_invoice": "",
+   "confirmation_status": "требуется счёт/подтверждение поставщика"
+  },
+  {
+   "source": "Подъемный механизм AVENTOS HK-XS. 20K1501. Силовой механизм",
+   "category": "lift",
+   "unit": "шт",
+   "REAL-01": 3.0,
+   "REAL-02": 0.0,
+   "REAL-03": 0.0,
+   "supplier_article": "",
+   "supplier_unit_price": "",
+   "supplier_invoice": "",
+   "confirmation_status": "требуется счёт/подтверждение поставщика"
+  },
+  {
+   "source": "Подъемный механизм AVENTOS HK-XS. 20K4101. Крепление фасада для деревянных фасадов на саморезы",
+   "category": "lift",
+   "unit": "шт",
+   "REAL-01": 3.0,
+   "REAL-02": 0.0,
+   "REAL-03": 0.0,
+   "supplier_article": "",
+   "supplier_unit_price": "",
+   "supplier_invoice": "",
+   "confirmation_status": "требуется счёт/подтверждение поставщика"
+  },
+  {
+   "source": "Подъемный механизм AVENTOS HK-XS. 20K5101. Крепление корпуса на саморезы",
+   "category": "lift",
+   "unit": "шт",
+   "REAL-01": 3.0,
+   "REAL-02": 0.0,
+   "REAL-03": 0.0,
+   "supplier_article": "",
+   "supplier_unit_price": "",
+   "supplier_invoice": "",
+   "confirmation_status": "требуется счёт/подтверждение поставщика"
+  },
+  {
+   "source": "80.G12.AL707 (профиль с 1-м закруглением)",
+   "category": "profile",
+   "unit": "шт",
+   "REAL-01": 3.0,
+   "REAL-02": 1.0,
+   "REAL-03": 0.0,
+   "supplier_article": "",
+   "supplier_unit_price": "",
+   "supplier_invoice": "",
+   "confirmation_status": "требуется счёт/подтверждение поставщика"
+  }
+ ]
+}

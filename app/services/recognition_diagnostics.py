@@ -633,7 +633,7 @@ class RecognitionTrace:
         self.data.update(_jsonable(extra))
         self.data["finished_at"] = datetime.now(UTC).isoformat()
         self.data["elapsed_s"] = round(time.perf_counter() - self._started, 4)
-        if status == "completed":
+        if status in {"completed", "needs_dimensions"}:
             source = self.data.get("source") or {}
             source_file = source.get("file")
             if source_file:

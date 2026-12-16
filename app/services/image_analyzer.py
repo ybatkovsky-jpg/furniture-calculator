@@ -29,6 +29,7 @@ from app.config import settings
 from app.services import image_prep, recognition_cache
 from app.services.furniture_defaults import get_rules
 from app.services.projections import select_main_projection
+from app.services.recognition_draft import build_unscaled_draft, confirmed_width
 from app.services.recognition_protocol import door_count_of, scale_ok_meta
 from app.services.recognition_quality import assess as assess_composition
 from app.services.recognition_uncertainty import (
@@ -1023,7 +1024,8 @@ class GeminiImageAnalyzer:
            - bbox КАЖДОЙ дверцы в процентах + total_width_mm с размерной линии
            - Python вычисляет точные мм через scale_calc
            - Python группирует дверцы в модули (без помощи модели!)
-        2. Если total_width_mm <= 0 → fallback на стандартные размеры
+        2. Если габарит отсутствует → немасштабированный черновик в meta,
+           без предположительных размеров и выпуска КП.
 
         Args:
             return_meta: False (по умолчанию) — прежний 4-элементный кортеж,
@@ -1245,7 +1247,7 @@ class GeminiImageAnalyzer:
                 except Exception as exc:  # noqa: BLE001
                     logger.warning("Не удалось записать парсинг трассы: %s", exc)
 
-            total_width_mm = data.get("total_width_mm", 0)
+            total_width_mm = confirmed_width(data.get("total_width_mm")) or 0
             facades_data = data.get("facades", [])
             glass_indices = set(data.get("has_glass_facades", []))
             drawer_indices = set(data.get("drawer_indices", []))
@@ -1327,7 +1329,7 @@ class GeminiImageAnalyzer:
             ]
             if module_widths:
                 widest = max(module_widths)
-                if widest > 0 and total_width_mm < widest * 0.8:
+                if total_width_mm > 0 and widest > 0 and total_width_mm < widest * 0.8:
                     logger.warning(
                         "Габарит %s мм меньше модуля %.0f мм — беру ширину модуля",
                         total_width_mm, widest,
@@ -1443,24 +1445,33 @@ class GeminiImageAnalyzer:
                         projection["clusters"], projection.get("reason"),
                     )
             elif total_width_mm <= 0:
-                logger.warning("Габарит не найден — вернусь к стандартным размерам")
+                logger.warning("Габарит не найден: сохраняем немасштабированный черновик")
+                self._notes = str(data.get("notes") or "")
+                self._projection = {}
+                draft = build_unscaled_draft(data)
+                meta = self._build_meta([], 0, heights_mm, zone_type)
+                meta["recognition_status"] = "needs_dimensions"
+                meta["unscaled_draft"] = draft
+                meta["critical"] = True
+                meta["quality_flags"].insert(
+                    0, "Нужен подтверждённый габарит; наблюдения модели сохранены"
+                )
                 if trace is not None:
                     try:
                         trace.stage(
-                            "abort_no_width",
-                            total_width_mm=total_width_mm,
-                            raw_facades_count=len(facades_data),
-                            reason=(
-                                "габарит не найден (total_width_mm<=0): "
-                                "модули не масштабируются и не группируются"
-                            ),
+                            "unscaled_draft",
+                            observation_count=draft["observation_count"],
+                            module_candidate_count=draft["module_candidate_count"],
+                            unresolved=draft["unresolved"],
                         )
+                        trace.save_json(draft, "unscaled_draft.json")
                     except Exception as exc:  # noqa: BLE001
-                        logger.warning("Не удалось записать остановку трассы: %s", exc)
+                        logger.warning("Не удалось записать черновик трассы: %s", exc)
+                # No metric modules until the scale is established. The
+                # legacy tuple remains compatible; consumers of meta can
+                # display every observation rather than report no furniture.
                 if return_meta:
-                    return [], zone_type, materials, "low", self._build_meta(
-                        [], total_width_mm, heights_mm, zone_type
-                    )
+                    return [], zone_type, materials, "low", meta
                 return [], zone_type, materials, "low"
 
             if not scaled_facades:

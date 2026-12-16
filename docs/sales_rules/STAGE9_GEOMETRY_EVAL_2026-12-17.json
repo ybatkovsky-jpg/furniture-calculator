@@ -1,0 +1,976 @@
+{
+  "date": "2026-12-17",
+  "network_calls": 0,
+  "note": "OpenCV-геометрия на 20 контрольных листах B3D; это предложения алгоритма (proposed), а не распознавание vision-модели. Классы: module/door/drawer; остальные классы не оценивались.",
+  "aggregates": {
+    "module": {
+      "tp": 38,
+      "fp": 9,
+      "fn": 26,
+      "gt": 64,
+      "predicted": 47,
+      "precision": 0.8085,
+      "recall": 0.5938,
+      "f1": 0.6847
+    },
+    "door": {
+      "tp": 26,
+      "fp": 73,
+      "fn": 47,
+      "gt": 73,
+      "predicted": 99,
+      "precision": 0.2626,
+      "recall": 0.3562,
+      "f1": 0.3023
+    },
+    "drawer": {
+      "tp": 8,
+      "fp": 16,
+      "fn": 36,
+      "gt": 44,
+      "predicted": 24,
+      "precision": 0.3333,
+      "recall": 0.1818,
+      "f1": 0.2353
+    }
+  },
+  "pages": [
+    {
+      "id": "CTRL-01",
+      "geometry_boxes": 19,
+      "line_counts": {
+        "contour_boxes": 19,
+        "line_cells": 0,
+        "horizontal": 79,
+        "vertical": 66
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mean_iou_matched": 0.9645,
+          "gt": 2,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "mean_iou_matched": 0.9575,
+          "gt": 3,
+          "predicted": 2
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 0,
+          "predicted": 0
+        }
+      }
+    },
+    {
+      "id": "CTRL-02",
+      "geometry_boxes": 15,
+      "line_counts": {
+        "contour_boxes": 13,
+        "line_cells": 2,
+        "horizontal": 106,
+        "vertical": 51
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mean_iou_matched": 0.969,
+          "gt": 2,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 2,
+          "fp": 7,
+          "fn": 1,
+          "precision": 0.2222,
+          "recall": 0.6667,
+          "f1": 0.3333,
+          "mean_iou_matched": 0.9591,
+          "gt": 3,
+          "predicted": 9
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 0,
+          "predicted": 2
+        }
+      }
+    },
+    {
+      "id": "CTRL-03",
+      "geometry_boxes": 29,
+      "line_counts": {
+        "contour_boxes": 29,
+        "line_cells": 0,
+        "horizontal": 112,
+        "vertical": 57
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mean_iou_matched": 0.9651,
+          "gt": 2,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 1,
+          "predicted": 0
+        },
+        "drawer": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mean_iou_matched": 0.9303,
+          "gt": 4,
+          "predicted": 4
+        }
+      }
+    },
+    {
+      "id": "CTRL-04",
+      "geometry_boxes": 7,
+      "line_counts": {
+        "contour_boxes": 6,
+        "line_cells": 1,
+        "horizontal": 88,
+        "vertical": 55
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mean_iou_matched": 0.919,
+          "gt": 2,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 3,
+          "predicted": 2
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 0,
+          "predicted": 0
+        }
+      }
+    },
+    {
+      "id": "CTRL-05",
+      "geometry_boxes": 23,
+      "line_counts": {
+        "contour_boxes": 23,
+        "line_cells": 0,
+        "horizontal": 116,
+        "vertical": 67
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "mean_iou_matched": 0.744,
+          "gt": 3,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "mean_iou_matched": 0.9575,
+          "gt": 3,
+          "predicted": 2
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 4,
+          "predicted": 0
+        }
+      }
+    },
+    {
+      "id": "CTRL-06",
+      "geometry_boxes": 35,
+      "line_counts": {
+        "contour_boxes": 32,
+        "line_cells": 3,
+        "horizontal": 140,
+        "vertical": 84
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "mean_iou_matched": 0.7551,
+          "gt": 3,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 0,
+          "fp": 8,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 3,
+          "predicted": 8
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 0,
+          "predicted": 2
+        }
+      }
+    },
+    {
+      "id": "CTRL-07",
+      "geometry_boxes": 15,
+      "line_counts": {
+        "contour_boxes": 14,
+        "line_cells": 1,
+        "horizontal": 115,
+        "vertical": 61
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "mean_iou_matched": 0.79,
+          "gt": 3,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 2,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.3333,
+          "recall": 0.4,
+          "f1": 0.3636,
+          "mean_iou_matched": 0.9591,
+          "gt": 5,
+          "predicted": 6
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 4,
+          "predicted": 0
+        }
+      }
+    },
+    {
+      "id": "CTRL-08",
+      "geometry_boxes": 29,
+      "line_counts": {
+        "contour_boxes": 26,
+        "line_cells": 3,
+        "horizontal": 134,
+        "vertical": 95
+      },
+      "classes": {
+        "module": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333,
+          "mean_iou_matched": 0.9635,
+          "gt": 4,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 2,
+          "fp": 8,
+          "fn": 3,
+          "precision": 0.2,
+          "recall": 0.4,
+          "f1": 0.2667,
+          "mean_iou_matched": 0.9575,
+          "gt": 5,
+          "predicted": 10
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 0,
+          "predicted": 2
+        }
+      }
+    },
+    {
+      "id": "CTRL-09",
+      "geometry_boxes": 32,
+      "line_counts": {
+        "contour_boxes": 32,
+        "line_cells": 0,
+        "horizontal": 129,
+        "vertical": 101
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.3333,
+          "mean_iou_matched": 0.9458,
+          "gt": 4,
+          "predicted": 8
+        },
+        "door": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 4,
+          "predicted": 1
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 4,
+          "predicted": 0
+        }
+      }
+    },
+    {
+      "id": "CTRL-10",
+      "geometry_boxes": 33,
+      "line_counts": {
+        "contour_boxes": 31,
+        "line_cells": 2,
+        "horizontal": 137,
+        "vertical": 90
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "mean_iou_matched": 0.5763,
+          "gt": 4,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 2,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.3333,
+          "mean_iou_matched": 0.9591,
+          "gt": 4,
+          "predicted": 8
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 4,
+          "predicted": 2
+        }
+      }
+    },
+    {
+      "id": "CTRL-11",
+      "geometry_boxes": 39,
+      "line_counts": {
+        "contour_boxes": 39,
+        "line_cells": 0,
+        "horizontal": 102,
+        "vertical": 94
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "mean_iou_matched": 0.7567,
+          "gt": 3,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "mean_iou_matched": 0.9575,
+          "gt": 4,
+          "predicted": 2
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 0,
+          "predicted": 0
+        }
+      }
+    },
+    {
+      "id": "CTRL-12",
+      "geometry_boxes": 15,
+      "line_counts": {
+        "contour_boxes": 13,
+        "line_cells": 2,
+        "horizontal": 108,
+        "vertical": 52
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mean_iou_matched": 0.969,
+          "gt": 2,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 2,
+          "fp": 7,
+          "fn": 1,
+          "precision": 0.2222,
+          "recall": 0.6667,
+          "f1": 0.3333,
+          "mean_iou_matched": 0.9591,
+          "gt": 3,
+          "predicted": 9
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 0,
+          "predicted": 2
+        }
+      }
+    },
+    {
+      "id": "CTRL-13",
+      "geometry_boxes": 30,
+      "line_counts": {
+        "contour_boxes": 30,
+        "line_cells": 0,
+        "horizontal": 127,
+        "vertical": 85
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "mean_iou_matched": 0.9434,
+          "gt": 3,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 2,
+          "predicted": 1
+        },
+        "drawer": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mean_iou_matched": 0.9303,
+          "gt": 4,
+          "predicted": 4
+        }
+      }
+    },
+    {
+      "id": "CTRL-14",
+      "geometry_boxes": 20,
+      "line_counts": {
+        "contour_boxes": 19,
+        "line_cells": 1,
+        "horizontal": 103,
+        "vertical": 86
+      },
+      "classes": {
+        "module": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mean_iou_matched": 0.9338,
+          "gt": 3,
+          "predicted": 3
+        },
+        "door": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 4,
+          "predicted": 2
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 0,
+          "predicted": 0
+        }
+      }
+    },
+    {
+      "id": "CTRL-15",
+      "geometry_boxes": 43,
+      "line_counts": {
+        "contour_boxes": 43,
+        "line_cells": 0,
+        "horizontal": 121,
+        "vertical": 100
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "mean_iou_matched": 0.5361,
+          "gt": 4,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "mean_iou_matched": 0.9575,
+          "gt": 4,
+          "predicted": 2
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 4,
+          "predicted": 0
+        }
+      }
+    },
+    {
+      "id": "CTRL-16",
+      "geometry_boxes": 39,
+      "line_counts": {
+        "contour_boxes": 36,
+        "line_cells": 3,
+        "horizontal": 156,
+        "vertical": 91
+      },
+      "classes": {
+        "module": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333,
+          "mean_iou_matched": 0.9675,
+          "gt": 4,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 0,
+          "fp": 8,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 3,
+          "predicted": 8
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 4,
+          "predicted": 2
+        }
+      }
+    },
+    {
+      "id": "CTRL-17",
+      "geometry_boxes": 15,
+      "line_counts": {
+        "contour_boxes": 14,
+        "line_cells": 1,
+        "horizontal": 112,
+        "vertical": 55
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "mean_iou_matched": 0.79,
+          "gt": 3,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 2,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.3333,
+          "recall": 0.4,
+          "f1": 0.3636,
+          "mean_iou_matched": 0.9591,
+          "gt": 5,
+          "predicted": 6
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 4,
+          "predicted": 0
+        }
+      }
+    },
+    {
+      "id": "CTRL-18",
+      "geometry_boxes": 29,
+      "line_counts": {
+        "contour_boxes": 26,
+        "line_cells": 3,
+        "horizontal": 124,
+        "vertical": 96
+      },
+      "classes": {
+        "module": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333,
+          "mean_iou_matched": 0.9635,
+          "gt": 4,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 2,
+          "fp": 8,
+          "fn": 3,
+          "precision": 0.2,
+          "recall": 0.4,
+          "f1": 0.2667,
+          "mean_iou_matched": 0.9575,
+          "gt": 5,
+          "predicted": 10
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 0,
+          "predicted": 2
+        }
+      }
+    },
+    {
+      "id": "CTRL-19",
+      "geometry_boxes": 44,
+      "line_counts": {
+        "contour_boxes": 44,
+        "line_cells": 0,
+        "horizontal": 151,
+        "vertical": 114
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714,
+          "mean_iou_matched": 0.7243,
+          "gt": 5,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "mean_iou_matched": 0.9575,
+          "gt": 5,
+          "predicted": 3
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 4,
+          "predicted": 0
+        }
+      }
+    },
+    {
+      "id": "CTRL-20",
+      "geometry_boxes": 33,
+      "line_counts": {
+        "contour_boxes": 31,
+        "line_cells": 2,
+        "horizontal": 138,
+        "vertical": 84
+      },
+      "classes": {
+        "module": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "mean_iou_matched": 0.5763,
+          "gt": 4,
+          "predicted": 2
+        },
+        "door": {
+          "tp": 2,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.3333,
+          "mean_iou_matched": 0.9591,
+          "gt": 4,
+          "predicted": 8
+        },
+        "drawer": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_iou_matched": null,
+          "gt": 4,
+          "predicted": 2
+        }
+      }
+    }
+  ],
+  "vector_probe": {
+    "source": "локальный PDF дизайнера (путь не сохраняется в Git)",
+    "pages": [
+      {
+        "page": 18,
+        "boxes": 145,
+        "lines": 3644,
+        "line_counts": {
+          "horizontal": 1945,
+          "vertical": 698
+        },
+        "dimension_chains": 9,
+        "roles": {
+          "facade_candidate": 1,
+          "carcass_candidate": 144
+        }
+      },
+      {
+        "page": 19,
+        "boxes": 173,
+        "lines": 4000,
+        "line_counts": {
+          "horizontal": 19346,
+          "vertical": 8372
+        },
+        "dimension_chains": 15,
+        "roles": {
+          "facade_candidate": 61,
+          "carcass_candidate": 112
+        }
+      }
+    ]
+  },
+  "criteria": {
+    "geometry_classified_as_proposed": true,
+    "f1_target_95_declared_met": false
+  }
+}

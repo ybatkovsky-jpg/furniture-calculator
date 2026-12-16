@@ -9,18 +9,35 @@
 
 from __future__ import annotations
 
+import asyncio
 import copy
 import json
 import logging
+from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, Body, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 
+from app.config import settings
+from app.services.recognition_budget import (
+    RecognitionBudgetError,
+)
+from app.services.recognition_budget import (
+    complete as complete_budget,
+)
+from app.services.recognition_budget import (
+    reserve as reserve_budget,
+)
 from app.services.recognition_cache import module_to_dict
 from app.services.recognition_diagnostics import (
     list_runs,
     run_directory,
+)
+from app.services.recognition_geometry import (
+    apply_geometry_to_state,
+    detect_raster_geometry,
+    detect_vector_geometry,
 )
 from app.services.recognition_handoff import (
     recognition_modules_to_sales_rows,
@@ -66,6 +83,25 @@ def _web_server():
 
 def _state_path(directory) -> Any:
     return directory / "files" / "workbench_state.json"
+
+
+def _budget_context(trace: dict[str, Any], directory):
+    """Каталог, область и лимит платных запросов для проекта/запуска."""
+    project_id = str(trace.get("project_id") or "").strip()
+    if project_id:
+        projects_dir = Path(str(_web_server().PROJECTS_DIR))
+        project_dir = projects_dir / project_id
+        if project_dir.is_dir():
+            return (
+                project_dir,
+                f"project:{project_id}",
+                int(settings.recognition_paid_requests_limit),
+            )
+    return (
+        Path(directory),
+        f"run:{trace.get('run_id') or ''}",
+        int(settings.recognition_refine_requests_limit),
+    )
 
 
 def _save_state(path, state: dict[str, Any]) -> None:
@@ -249,6 +285,7 @@ def _state_response(
             "cost": (state.get("refinement") or {}).get("cost"),
             "last": (state.get("refinement") or {}).get("last"),
         },
+        "geometry": state.get("geometry"),
         "observation_accounting": state.get("observation_accounting"),
     }
 
@@ -346,14 +383,45 @@ async def recognition_workbench_refine(
     use_model = bool(payload.get("use_model", False)) and not bool(
         payload.get("saved_only", False)
     )
+    force = bool(payload.get("force", False))
+    to_call = (
+        [
+            carcass_id for carcass_id in selected
+            if force or carcass_id not in saved
+        ]
+        if use_model else []
+    )
+    reservation: dict[str, Any] | None = None
+    if to_call:
+        base_dir, scope, limit = _budget_context(trace, directory)
+        try:
+            reservation = reserve_budget(
+                base_dir,
+                scope,
+                f"refine:{run_id}:{','.join(sorted(selected))}:"
+                f"{','.join(sorted(to_call))}",
+                limit=limit,
+                units=len(to_call),
+                block_completed=not force,
+                metadata={
+                    "kind": "refine",
+                    "run_id": run_id,
+                    "carcass_ids": sorted(selected),
+                    "manager": manager.id,
+                },
+            )
+        except RecognitionBudgetError as exc:
+            raise HTTPException(exc.status_code, str(exc)) from exc
     analyzer = None
-    if use_model:
+    if use_model and to_call:
         try:
             analyzer, _client = make_single_request_crop_analyzer(
                 provider=payload.get("provider"),
                 model=payload.get("model"),
             )
         except Exception as exc:
+            if reservation is not None:
+                complete_budget(reservation, success=False, requests=0)
             raise HTTPException(
                 503, f"vision-модель для второго прохода недоступна: {exc}"
             ) from exc
@@ -367,11 +435,22 @@ async def recognition_workbench_refine(
             work_dir=work_dir,
             only_ids=selected,
             existing_results=existing_by_group,
-            reuse_existing=not use_model,
+            reuse_existing=not use_model or not force,
             carcass_ids=ids,
         )
     except Exception as exc:
+        if reservation is not None:
+            complete_budget(reservation, success=False, requests=0)
         raise HTTPException(502, f"второй проход не выполнен: {exc}") from exc
+    if reservation is not None:
+        complete_budget(
+            reservation,
+            success=True,
+            requests=int(result.get("requests") or 0),
+            tokens=int(result.get("total_tokens") or 0),
+            cost=float(result.get("cost") or 0.0),
+            trace_id=run_id,
+        )
     crop_results: dict[str, Any] = {}
     for key, parsed in (result.get("crop_results") or {}).items():
         try:
@@ -398,13 +477,94 @@ async def recognition_workbench_refine(
         "cost": result.get("cost"),
         "status": result.get("status"),
         "manager": manager.id,
+        "force": force,
+        "to_call": to_call,
     }
     update_children_from_merged(
         state, result.get("raw_observation") or {}, selected
     )
-    state["modules_edited"] = False
+    # Ручные правки модулей сохраняются при повторном уточнении корпуса.
     _save_state(path, state)
     return JSONResponse(_state_response(run_id, trace, state))
+
+
+@router.post("/api/recognition-workbench/runs/{run_id}/geometry")
+async def recognition_workbench_geometry(
+    run_id: str,
+    request: Request,
+    payload: dict[str, Any] = Body(default={}),  # noqa: B008
+) -> JSONResponse:
+    """Найти геометрию OpenCV/PDF и добавить только предложения proposed."""
+    manager, trace, directory, state, path = _load_context(request, run_id)
+    geometry: dict[str, Any] | None = None
+    source_document = trace.get("source_document")
+    if (
+        isinstance(source_document, dict)
+        and str(source_document.get("name") or "").lower().endswith(".pdf")
+        and source_document.get("file")
+    ):
+        pdf_path = directory / str(source_document["file"])
+        if pdf_path.is_file():
+            try:
+                geometry = await asyncio.to_thread(
+                    detect_vector_geometry,
+                    pdf_path,
+                    int(trace.get("page_index") or 0),
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("Векторная геометрия PDF не извлечена: %s", exc)
+    if geometry is None:
+        image_path = _source_image(directory, trace)
+        if image_path is None:
+            raise HTTPException(400, "исходное изображение трассы не найдено")
+        try:
+            geometry = await asyncio.to_thread(
+                detect_raster_geometry, image_path
+            )
+        except Exception as exc:
+            raise HTTPException(
+                502, f"геометрический анализ не выполнен: {exc}"
+            ) from exc
+    add_proposals = bool(payload.get("add_proposals", True))
+    added: list[dict[str, Any]] = []
+    matched = 0
+    if add_proposals:
+        applied = apply_geometry_to_state(state, geometry)
+        state = applied["state"]
+        added = applied.get("added") or []
+        matched = int(applied.get("matched") or 0)
+    else:
+        state["geometry"] = {
+            "kind": geometry.get("kind"),
+            "method": geometry.get("method"),
+            "geometry_boxes": len(geometry.get("boxes") or []),
+            "matched": 0,
+            "proposed": 0,
+            "line_counts": geometry.get("line_counts") or {},
+            "dimension_chains": len(geometry.get("dimension_chains") or []),
+            "caution": geometry.get("caution"),
+        }
+    state["geometry_last"] = {
+        "manager": manager.id,
+        "kind": geometry.get("kind"),
+        "method": geometry.get("method"),
+        "matched": matched,
+        "added": len(added),
+        "add_proposals": add_proposals,
+    }
+    _save_state(path, state)
+    response = _state_response(run_id, trace, state)
+    response["geometry_details"] = {
+        "kind": geometry.get("kind"),
+        "method": geometry.get("method"),
+        "line_counts": geometry.get("line_counts") or {},
+        "dimension_chains": geometry.get("dimension_chains") or [],
+        "boxes": len(geometry.get("boxes") or []),
+        "matched": matched,
+        "added": len(added),
+        "caution": geometry.get("caution"),
+    }
+    return JSONResponse(response)
 
 
 @router.post("/api/recognition-workbench/runs/{run_id}/modules")
@@ -602,6 +762,7 @@ input[type=number]{width:64px}
       <label class="muted"><input type="checkbox" id="useModel"> уточнять моделью (иначе только сохранённые ответы)</label><br>
       <button id="refineBtn">Уточнить выбранные корпуса</button>
       <button id="mergeBtn">Объединить выбранные</button>
+      <button id="geometryBtn">Найти геометрию (OpenCV / PDF)</button>
     </div>
     <div class="grid3" style="margin-top:6px">
       <input id="newX" type="number" placeholder="X %" value="0">
@@ -775,6 +936,17 @@ $('refineBtn').onclick=async()=>{
     state=await post('/refine',{carcass_ids:ids,use_model:$('useModel').checked});
     renderCarcasses();draw();renderModules();
     $('editError').textContent='Уточнено: '+ids.join(', ')+' · запросов: '+(state.refinement.last?.requests??0);
+  }catch(err){$('editError').textContent=err.message}
+};
+$('geometryBtn').onclick=async()=>{
+  $('editError').textContent='';
+  try{
+    state=await post('/geometry',{add_proposals:true});
+    renderCarcasses();draw();renderModules();
+    const details=state.geometry_details||{};
+    $('editError').textContent='Геометрия: '+details.kind+', кандидатов '+(details.boxes??0)+
+      ', сопоставлено '+(details.matched??0)+', предложено '+(details.added??0)+
+      ' (все предложения помечены proposed)';
   }catch(err){$('editError').textContent=err.message}
 };
 $('mergeBtn').onclick=async()=>{

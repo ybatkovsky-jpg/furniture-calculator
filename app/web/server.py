@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import html
 import json
 import logging
@@ -105,7 +106,16 @@ from app.services.quote_approval import (
     approved_variants,
     build_approval,
 )
-from app.services.recognition_cache import module_to_dict
+from app.services.recognition_budget import (
+    RecognitionBudgetError,
+)
+from app.services.recognition_budget import (
+    complete as complete_budget,
+)
+from app.services.recognition_budget import (
+    reserve as reserve_budget,
+)
+from app.services.recognition_cache import image_key, module_to_dict
 from app.services.recognition_diagnostics import (
     RecognitionTrace,
 )
@@ -216,6 +226,7 @@ async def _put_quote(quote_id: str, data: dict[str, Any]) -> None:
 
 
 _RECENT_RECOGNITIONS: dict[str, list[float]] = {}
+_ACTIVE_ANALYSES: set[str] = set()
 
 
 def _check_recognition_rate(request: Request | None) -> None:
@@ -2497,6 +2508,29 @@ async def analyze_project_page(
             400,
             "Страница не отрендерена. Загрузите PDF заново или выберите другую страницу",
         )
+    manager = require_manager(request)
+    force = bool(payload.get("force", False))
+    budget_base = Path(project.storage_dir)
+    operation_key = (
+        f"analyze:page:{page_index}:{image_key(Path(page.image_path))}"
+    )
+    try:
+        reservation = reserve_budget(
+            budget_base,
+            f"project:{project_id}",
+            operation_key,
+            limit=int(settings.recognition_paid_requests_limit),
+            units=1,
+            block_completed=not force,
+            metadata={
+                "kind": "analyze",
+                "project_id": project_id,
+                "page_index": page_index,
+                "manager": manager.id,
+            },
+        )
+    except RecognitionBudgetError as exc:
+        raise HTTPException(exc.status_code, str(exc)) from exc
     source_document = next(
         (
             Path(item) for item in project.source_files
@@ -2504,14 +2538,24 @@ async def analyze_project_page(
         ),
         None,
     )
-    data = await _analyze_image_path(
-        Path(page.image_path),
-        owner=require_manager(request).id,
-        project_id=project_id,
-        page_index=page_index,
-        pages_total=len(project.pages),
-        source_document=source_document,
-        original_name=project.original_filename,
+    try:
+        data = await _analyze_image_path(
+            Path(page.image_path),
+            owner=manager.id,
+            project_id=project_id,
+            page_index=page_index,
+            pages_total=len(project.pages),
+            source_document=source_document,
+            original_name=project.original_filename,
+        )
+    except Exception:
+        complete_budget(reservation, success=False, requests=0)
+        raise
+    complete_budget(
+        reservation,
+        success=True,
+        requests=1,
+        trace_id=data.get("diagnostics_run_id"),
     )
     if data.get("ok"):
         project.status = (
@@ -2655,39 +2699,51 @@ async def analyze(
     except OSError as exc:
         raise HTTPException(500, f"Не удалось сохранить файл: {exc}") from exc
 
-    selected_mode = (mode or settings.recognition_web_mode or "default").strip().lower()
-    parsed_view: list[float] | None = None
-    if view_bbox.strip():
-        try:
-            parsed_view = [
-                float(value) for value in view_bbox.replace(";", ",").split(",")
-            ]
-        except ValueError as exc:
-            raise HTTPException(
-                400, "view_bbox должен быть x,y,w,h в пикселях"
-            ) from exc
-        if (
-            len(parsed_view) != 4
-            or parsed_view[2] <= 0
-            or parsed_view[3] <= 0
-        ):
-            raise HTTPException(
-                400, "view_bbox должен быть x,y,w,h в пикселях"
+    image_digest = hashlib.sha256(payload).hexdigest()[:24]
+    if image_digest in _ACTIVE_ANALYSES:
+        raise HTTPException(
+            409, "Это изображение уже распознаётся; дождитесь результата"
+        )
+    _ACTIVE_ANALYSES.add(image_digest)
+    try:
+        selected_mode = (
+            mode or settings.recognition_web_mode or "default"
+        ).strip().lower()
+        parsed_view: list[float] | None = None
+        if view_bbox.strip():
+            try:
+                parsed_view = [
+                    float(value)
+                    for value in view_bbox.replace(";", ",").split(",")
+                ]
+            except ValueError as exc:
+                raise HTTPException(
+                    400, "view_bbox должен быть x,y,w,h в пикселях"
+                ) from exc
+            if (
+                len(parsed_view) != 4
+                or parsed_view[2] <= 0
+                or parsed_view[3] <= 0
+            ):
+                raise HTTPException(
+                    400, "view_bbox должен быть x,y,w,h в пикселях"
+                )
+        if selected_mode in {"structured", "two_pass", "hybrid"}:
+            data = await _analyze_experimental_image_path(
+                temp_path,
+                mode=selected_mode,
+                domain=domain,
+                owner=require_manager(request).id,
+                view_bbox=parsed_view,
             )
-    if selected_mode in {"structured", "two_pass", "hybrid"}:
-        data = await _analyze_experimental_image_path(
-            temp_path,
-            mode=selected_mode,
-            domain=domain,
-            owner=require_manager(request).id,
-            view_bbox=parsed_view,
-        )
-    else:
-        data = await _analyze_image_path(
-            temp_path,
-            owner=require_manager(request).id,
-        )
-    return JSONResponse(data)
+        else:
+            data = await _analyze_image_path(
+                temp_path,
+                owner=require_manager(request).id,
+            )
+        return JSONResponse(data)
+    finally:
+        _ACTIVE_ANALYSES.discard(image_digest)
 
 
 
@@ -3276,7 +3332,7 @@ INDEX_HTML = """<!doctype html>
 </head>
 <body>
 <header><h1>ПРО МЕБЕЛЬ<span>расчёт по чертежу</span></h1>
-  <nav><a href="/sales">Ручной калькулятор</a><a href="/recognition-diagnostics">Диагностика распознавания</a></nav>
+  <nav><a href="/sales">Ручной калькулятор</a><a href="/recognition-workbench">Распознавание корпусов</a><a href="/recognition-diagnostics">Диагностика распознавания</a></nav>
 </header>
 <main>
   <div id="drop" class="drop">

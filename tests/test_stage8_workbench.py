@@ -137,11 +137,23 @@ def test_web_workbench_refines_only_selected_carcasses(tmp_path, monkeypatch):
     assert data["refinement"]["requests"] == 2
     assert set(data["refinement"]["saved_ids"]) == {"C1", "C3"}
 
-    # Повторное уточнение только одного корпуса не обрабатывает весь лист.
+    # Повторное уточнение уже сохранённого корпуса не запускает модель
+    # и не обрабатывает весь лист.
     calls.clear()
     response = client.post(
         f"/api/recognition-workbench/runs/{run_id}/refine",
         json={"carcass_ids": ["C1"], "use_model": True},
+    )
+    assert response.status_code == 200, response.text
+    data = response.json()
+    assert calls == []
+    assert data["refinement"]["requests"] == 2
+
+    # Явное принудительное уточнение одного корпуса — ровно один запрос.
+    calls.clear()
+    response = client.post(
+        f"/api/recognition-workbench/runs/{run_id}/refine",
+        json={"carcass_ids": ["C1"], "use_model": True, "force": True},
     )
     assert response.status_code == 200, response.text
     data = response.json()

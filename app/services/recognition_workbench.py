@@ -478,9 +478,95 @@ def apply_edit(state: dict[str, Any], payload: dict[str, Any]) -> dict[str, Any]
             "explicit": True,
         })
         result["next_child_id"] = next_child
+    elif action == "edit_child":
+        carcass_id = str(
+            payload.get("carcass_id") or payload.get("id") or ""
+        )
+        _index, target = _find_carcass(result, carcass_id)
+        child_id = payload.get("child_id") or payload.get("target_child_id")
+        child = None
+        for item in target.get("children") or []:
+            if str(item.get("source_index") or item.get("id")) == str(child_id):
+                child = item
+                break
+        if child is None:
+            raise ValueError(f"фасад {child_id} не найден в корпусе {carcass_id}")
+        changes = (
+            payload.get("changes")
+            if isinstance(payload.get("changes"), dict)
+            else payload
+        )
+        if "bbox_pct" in changes or "bbox" in changes:
+            box = _bbox(changes.get("bbox_pct") or changes.get("bbox"))
+            if box is None:
+                raise ValueError("некорректные границы фасада")
+            child["bbox_pct"] = box
+        if "kind" in changes:
+            kind = str(changes.get("kind") or "").strip().lower()
+            if kind not in {
+                "door", "glass", "drawer", "niche", "appliance", "panel",
+            }:
+                raise ValueError("неизвестный вид фасада")
+            child["kind"] = kind
+        if "drawer_count" in changes:
+            try:
+                count = int(changes.get("drawer_count") or 0)
+            except (TypeError, ValueError) as exc:
+                raise ValueError("drawer_count должен быть числом") from exc
+            child["drawer_count"] = max(0, count)
+        if "opening" in changes:
+            child["opening"] = changes.get("opening")
+        if "is_glass" in changes:
+            child["is_glass"] = bool(changes.get("is_glass"))
+        # Ручное изменение геометрии/вида — подтверждённый менеджером элемент.
+        child["origin"] = "confirmed"
+        result["last_edit"] = {
+            "action": action,
+            "carcass_id": carcass_id,
+            "child_id": child_id,
+        }
+        _drop_crop_results(result, carcass_id)
+    elif action == "edit_carcass":
+        carcass_id = str(payload.get("id") or payload.get("carcass_id") or "")
+        _index, target = _find_carcass(result, carcass_id)
+        if "bbox_pct" in payload or "bbox" in payload:
+            box = _bbox(payload.get("bbox_pct") or payload.get("bbox"))
+            if box is None:
+                raise ValueError("некорректные границы корпуса")
+            target["bbox_pct"] = box
+        if payload.get("zone") in {"lower", "upper", "penal"}:
+            target["zone"] = payload["zone"]
+        if payload.get("type"):
+            target["type"] = str(payload["type"])
+        if payload.get("notes"):
+            target.setdefault("notes", []).append(str(payload["notes"]))
+        target["origin"] = "confirmed"
+        target["confirmed"] = True
+        _drop_crop_results(result, carcass_id)
+    elif action == "confirm":
+        ids = payload.get("ids")
+        if not isinstance(ids, list):
+            ids = [payload.get("id") or payload.get("carcass_id")]
+        ids = [str(value) for value in ids if value]
+        if not ids:
+            raise ValueError("не указан корпус для подтверждения")
+        confirm_children = bool(payload.get("confirm_children", False))
+        for carcass_id in ids:
+            _index, target = _find_carcass(result, carcass_id)
+            target["origin"] = "confirmed"
+            target["confirmed"] = True
+            if confirm_children:
+                for child in target.get("children") or []:
+                    child["origin"] = "confirmed"
     else:
-        raise ValueError("неизвестное действие: ожидается merge/split/delete/add")
-    result["modules_edited"] = False
+        raise ValueError(
+            "неизвестное действие: ожидается merge/split/delete/add/"
+            "edit_child/edit_carcass/confirm"
+        )
+    # Ручные правки модулей не теряются от точечного изменения корпуса/фасада;
+    # структурные операции (merge/split/delete/add) требуют пересборки.
+    if action in {"merge", "split", "delete", "add"}:
+        result["modules_edited"] = False
     return result
 
 
@@ -519,10 +605,26 @@ def update_children_from_merged(
                 continue
     for carcass_id in carcass_ids:
         index, _target = _find_carcass(state, carcass_id)
+        carcasses = state.get("carcasses") or []
+        target = carcasses[index]
+        existing_children = list(target.get("children") or [])
+        confirmed_children = [
+            copy.deepcopy(child)
+            for child in existing_children
+            if str(child.get("origin") or "recognized") == "confirmed"
+        ]
+        confirmed_ids: set[int] = set()
+        for child in confirmed_children:
+            try:
+                confirmed_ids.add(
+                    int(child.get("source_index") or child.get("id"))
+                )
+            except (TypeError, ValueError):
+                continue
         raw_children = by_carcass.get(carcass_id)
         if raw_children is None:
             continue
-        children: list[dict[str, Any]] = []
+        children: list[dict[str, Any]] = list(confirmed_children)
         for item in raw_children:
             source_index = item.get("source_index")
             if source_index is None:
@@ -531,6 +633,9 @@ def update_children_from_merged(
                 numeric = int(source_index)
             except (TypeError, ValueError):
                 numeric = None
+            if numeric is not None and numeric in confirmed_ids:
+                # Ручная правка фасада не перетирается повторным проходом.
+                continue
             if numeric is None or numeric <= 0 or numeric not in existing_ids:
                 while next_child in existing_ids:
                     next_child += 1
@@ -543,13 +648,14 @@ def update_children_from_merged(
                 child["id"] = numeric
                 children.append(child)
         if children or raw_children is not None:
-            carcasses = state.get("carcasses") or []
             carcasses[index]["children"] = children
             origins = {child["origin"] for child in children}
-            if "proposed" in origins or any(c["synthetic"] for c in children):
-                carcasses[index]["origin"] = "proposed"
-            elif origins == {"confirmed"}:
+            if carcasses[index].get("confirmed") or (
+                origins == {"confirmed"}
+            ):
                 carcasses[index]["origin"] = "confirmed"
+            elif "proposed" in origins or any(c["synthetic"] for c in children):
+                carcasses[index]["origin"] = "proposed"
             updated.append(carcass_id)
     state["next_child_id"] = next_child
     return updated

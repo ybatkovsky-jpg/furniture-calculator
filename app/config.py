@@ -320,6 +320,20 @@ class Settings(BaseSettings):
         default=20,
         description="Сколько распознаваний в минуту разрешено одному клиенту",
     )
+    recognition_paid_requests_limit: int = Field(
+        default=12,
+        description=(
+            "Лимит платных запросов распознавания на один проект "
+            "(первый проход и уточнения)"
+        ),
+    )
+    recognition_refine_requests_limit: int = Field(
+        default=24,
+        description=(
+            "Лимит платных запросов уточнения на проект/запуск, если "
+            "проект не задан"
+        ),
+    )
     web_quotes_cache_limit: int = Field(
         default=200,
         description="Сколько снимков расчётов держать в памяти процесса",

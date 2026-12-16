@@ -217,6 +217,11 @@ def extract_vector_page(
                 1 for line in lines if line["orientation"] == "diagonal"
             ),
             "curves": curves,
+            "lines": sorted(
+                lines,
+                key=lambda item: item["length_pt"],
+                reverse=True,
+            )[:4000],
             "text_span_count": len(spans),
             "dimension_numbers": numbers,
             "dimension_chains": chains,

@@ -1,0 +1,474 @@
+{
+  "version": "2026-12-17",
+  "description": "Разметка пяти оригинальных листов альбома дизайнера: исходные изображения input_images (не SVG из B3D), координаты в пикселях и процентах. Оценивается область размеченных module; неразмеченные части листа не считаются объектами эталона.",
+  "issues": [],
+  "samples": [
+    {
+      "id": "album-page-0001",
+      "image": "input_images/Альбом чертежей Рокоссовского-59-79_page-0001.jpg",
+      "split": "train",
+      "scope": "front_elevation",
+      "annotator": "local",
+      "annotated_at": "2026-12-15T23:03:15.719071+00:00",
+      "image_size": [
+        4961,
+        3508
+      ],
+      "labels_source": "ручная Web-разметка оригинала дизайнера",
+      "evaluation_region": {
+        "x": 24.33,
+        "y": 15.251,
+        "w": 13.163,
+        "h": 24.686
+      },
+      "objects": [
+        {
+          "id": "album-page-0001_1",
+          "class": "module",
+          "bbox_px": [
+            1207.0,
+            535.0,
+            653.0,
+            866.0
+          ],
+          "bbox_pct": {
+            "x": 24.33,
+            "y": 15.251,
+            "w": 13.163,
+            "h": 24.686
+          },
+          "disputed": false
+        },
+        {
+          "id": "album-page-0001_2",
+          "class": "door",
+          "bbox_px": [
+            1417.0,
+            535.0,
+            210.0,
+            866.0
+          ],
+          "bbox_pct": {
+            "x": 28.563,
+            "y": 15.251,
+            "w": 4.233,
+            "h": 24.686
+          },
+          "disputed": false,
+          "module_id": "album-page-0001_1"
+        },
+        {
+          "id": "album-page-0001_3",
+          "class": "door",
+          "bbox_px": [
+            1627.0,
+            535.0,
+            233.0,
+            866.0
+          ],
+          "bbox_pct": {
+            "x": 32.796,
+            "y": 15.251,
+            "w": 4.697,
+            "h": 24.686
+          },
+          "disputed": false,
+          "module_id": "album-page-0001_1"
+        }
+      ],
+      "counts": {
+        "modules": 1,
+        "doors": 2,
+        "drawers": 0
+      }
+    },
+    {
+      "id": "album-page-0004",
+      "image": "input_images/Альбом чертежей Рокоссовского-59-79_page-0004.jpg",
+      "split": "val",
+      "scope": "front_elevation",
+      "annotator": "local",
+      "annotated_at": "2026-12-15T23:03:15.728570+00:00",
+      "image_size": [
+        4961,
+        3508
+      ],
+      "labels_source": "ручная Web-разметка оригинала дизайнера",
+      "evaluation_region": {
+        "x": 33.965,
+        "y": 27.509,
+        "w": 17.436,
+        "h": 4.418
+      },
+      "objects": [
+        {
+          "id": "album-page-0004_1",
+          "class": "module",
+          "bbox_px": [
+            1685.0,
+            965.0,
+            865.0,
+            155.0
+          ],
+          "bbox_pct": {
+            "x": 33.965,
+            "y": 27.509,
+            "w": 17.436,
+            "h": 4.418
+          },
+          "disputed": false
+        },
+        {
+          "id": "album-page-0004_2",
+          "class": "drawer",
+          "bbox_px": [
+            1749.0,
+            965.0,
+            368.0,
+            155.0
+          ],
+          "bbox_pct": {
+            "x": 35.255,
+            "y": 27.509,
+            "w": 7.418,
+            "h": 4.418
+          },
+          "disputed": true,
+          "module_id": "album-page-0004_1"
+        },
+        {
+          "id": "album-page-0004_3",
+          "class": "drawer",
+          "bbox_px": [
+            2117.0,
+            965.0,
+            368.0,
+            155.0
+          ],
+          "bbox_pct": {
+            "x": 42.673,
+            "y": 27.509,
+            "w": 7.418,
+            "h": 4.418
+          },
+          "disputed": true,
+          "module_id": "album-page-0004_1"
+        }
+      ],
+      "counts": {
+        "modules": 1,
+        "doors": 0,
+        "drawers": 2
+      }
+    },
+    {
+      "id": "album-page-0006",
+      "image": "input_images/Альбом чертежей Рокоссовского-59-79_page-0006.jpg",
+      "split": "train",
+      "scope": "front_elevation",
+      "annotator": "local",
+      "annotated_at": "2026-12-15T23:03:15.753965+00:00",
+      "image_size": [
+        4961,
+        3508
+      ],
+      "labels_source": "ручная Web-разметка оригинала дизайнера",
+      "evaluation_region": {
+        "x": 23.584,
+        "y": 38.626,
+        "w": 39.206,
+        "h": 3.563
+      },
+      "objects": [
+        {
+          "id": "album-page-0006_1",
+          "class": "module",
+          "bbox_px": [
+            1170.0,
+            1355.0,
+            1945.0,
+            125.0
+          ],
+          "bbox_pct": {
+            "x": 23.584,
+            "y": 38.626,
+            "w": 39.206,
+            "h": 3.563
+          },
+          "disputed": false
+        },
+        {
+          "id": "album-page-0006_2",
+          "class": "drawer",
+          "bbox_px": [
+            1170.0,
+            1355.0,
+            486.0,
+            125.0
+          ],
+          "bbox_pct": {
+            "x": 23.584,
+            "y": 38.626,
+            "w": 9.796,
+            "h": 3.563
+          },
+          "disputed": false,
+          "module_id": "album-page-0006_1"
+        },
+        {
+          "id": "album-page-0006_3",
+          "class": "drawer",
+          "bbox_px": [
+            1656.0,
+            1355.0,
+            486.0,
+            125.0
+          ],
+          "bbox_pct": {
+            "x": 33.38,
+            "y": 38.626,
+            "w": 9.796,
+            "h": 3.563
+          },
+          "disputed": false,
+          "module_id": "album-page-0006_1"
+        },
+        {
+          "id": "album-page-0006_4",
+          "class": "drawer",
+          "bbox_px": [
+            2142.0,
+            1355.0,
+            486.0,
+            125.0
+          ],
+          "bbox_pct": {
+            "x": 43.177,
+            "y": 38.626,
+            "w": 9.796,
+            "h": 3.563
+          },
+          "disputed": false,
+          "module_id": "album-page-0006_1"
+        },
+        {
+          "id": "album-page-0006_5",
+          "class": "drawer",
+          "bbox_px": [
+            2628.0,
+            1355.0,
+            487.0,
+            125.0
+          ],
+          "bbox_pct": {
+            "x": 52.973,
+            "y": 38.626,
+            "w": 9.817,
+            "h": 3.563
+          },
+          "disputed": false,
+          "module_id": "album-page-0006_1"
+        }
+      ],
+      "counts": {
+        "modules": 1,
+        "doors": 0,
+        "drawers": 4
+      }
+    },
+    {
+      "id": "album-page-0009",
+      "image": "input_images/Альбом чертежей Рокоссовского-59-79_page-0009.jpg",
+      "split": "test",
+      "scope": "front_elevation",
+      "annotator": "local",
+      "annotated_at": "2026-12-16T00:22:31.024076+00:00",
+      "image_size": [
+        4961,
+        3508
+      ],
+      "labels_source": "ручная Web-разметка оригинала дизайнера",
+      "evaluation_region": {
+        "x": 24.652,
+        "y": 43.187,
+        "w": 4.132,
+        "h": 23.803
+      },
+      "objects": [
+        {
+          "id": "album-page-0009_1",
+          "class": "module",
+          "bbox_px": [
+            1223.0,
+            1515.0,
+            205.0,
+            835.0
+          ],
+          "bbox_pct": {
+            "x": 24.652,
+            "y": 43.187,
+            "w": 4.132,
+            "h": 23.803
+          },
+          "disputed": false
+        },
+        {
+          "id": "album-page-0009_2",
+          "class": "door",
+          "bbox_px": [
+            1228.0,
+            1520.0,
+            98.0,
+            590.0
+          ],
+          "bbox_pct": {
+            "x": 24.753,
+            "y": 43.33,
+            "w": 1.975,
+            "h": 16.819
+          },
+          "disputed": false,
+          "module_id": "album-page-0009_1"
+        },
+        {
+          "id": "album-page-0009_3",
+          "class": "door",
+          "bbox_px": [
+            1326.0,
+            1520.0,
+            99.0,
+            590.0
+          ],
+          "bbox_pct": {
+            "x": 26.728,
+            "y": 43.33,
+            "w": 1.996,
+            "h": 16.819
+          },
+          "disputed": false,
+          "module_id": "album-page-0009_1"
+        },
+        {
+          "id": "album-page-0009_4",
+          "class": "drawer",
+          "bbox_px": [
+            1228.0,
+            2115.0,
+            195.0,
+            165.0
+          ],
+          "bbox_pct": {
+            "x": 24.753,
+            "y": 60.291,
+            "w": 3.931,
+            "h": 4.704
+          },
+          "disputed": false,
+          "module_id": "album-page-0009_1"
+        }
+      ],
+      "counts": {
+        "modules": 1,
+        "doors": 2,
+        "drawers": 1
+      }
+    },
+    {
+      "id": "album-page-0012",
+      "image": "input_images/Альбом чертежей Рокоссовского-59-79_page-0012.jpg",
+      "split": "test",
+      "scope": "front_elevation",
+      "annotator": "local",
+      "annotated_at": "2026-12-16T01:05:45.920617+00:00",
+      "image_size": [
+        4961,
+        3508
+      ],
+      "labels_source": "ручная Web-разметка оригинала дизайнера",
+      "evaluation_region": {
+        "x": 23.826,
+        "y": 13.826,
+        "w": 7.519,
+        "h": 33.495
+      },
+      "objects": [
+        {
+          "id": "album-page-0012_1",
+          "class": "module",
+          "bbox_px": [
+            1182.0,
+            485.0,
+            373.0,
+            1175.0
+          ],
+          "bbox_pct": {
+            "x": 23.826,
+            "y": 13.826,
+            "w": 7.519,
+            "h": 33.495
+          },
+          "disputed": false
+        },
+        {
+          "id": "album-page-0012_2",
+          "class": "door",
+          "bbox_px": [
+            1200.0,
+            535.0,
+            166.0,
+            465.0
+          ],
+          "bbox_pct": {
+            "x": 24.189,
+            "y": 15.251,
+            "w": 3.346,
+            "h": 13.255
+          },
+          "disputed": false,
+          "module_id": "album-page-0012_1"
+        },
+        {
+          "id": "album-page-0012_3",
+          "class": "door",
+          "bbox_px": [
+            1368.0,
+            535.0,
+            170.0,
+            465.0
+          ],
+          "bbox_pct": {
+            "x": 27.575,
+            "y": 15.251,
+            "w": 3.427,
+            "h": 13.255
+          },
+          "disputed": false,
+          "module_id": "album-page-0012_1"
+        },
+        {
+          "id": "album-page-0012_4",
+          "class": "drawer",
+          "bbox_px": [
+            1190.0,
+            1005.0,
+            358.0,
+            90.0
+          ],
+          "bbox_pct": {
+            "x": 23.987,
+            "y": 28.649,
+            "w": 7.216,
+            "h": 2.566
+          },
+          "disputed": false,
+          "module_id": "album-page-0012_1"
+        }
+      ],
+      "counts": {
+        "modules": 1,
+        "doors": 2,
+        "drawers": 1
+      }
+    }
+  ]
+}

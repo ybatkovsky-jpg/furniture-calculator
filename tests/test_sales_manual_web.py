@@ -1,0 +1,57 @@
+"""Минимальный ручной Web-ввод: страница и три варианта расчёта."""
+
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+from app.web.server import app
+
+client = TestClient(app)
+
+
+def test_sales_manual_page_has_required_inputs():
+    response = client.get("/sales")
+    assert response.status_code == 200
+    body = response.text
+    for marker in (
+        "room_type", "material", "type", "width", "height", "depth",
+        "doors", "drawers", "open_sections", "shelves", "opening",
+    ):
+        assert marker in body
+    assert "timer" in body
+
+
+def test_sales_manual_api_returns_three_variants(price_database):
+    response = client.post("/api/sales/quote", json={
+        "room_type": "kitchen",
+        "material": "lamarty_evogloss",
+        "modules": [{
+            "type": "lower_base", "width": 600, "height": 820, "depth": 560,
+            "doors": 2, "drawers": 0, "open_sections": 0, "shelves": 1,
+            "opening": "hinged",
+        }],
+    })
+    assert response.status_code == 200, response.text
+    data = response.json()
+    assert set(data["variants"]) == {"standard", "premium", "vip"}
+    assert data["modules"]
+    for key in ("standard", "premium", "vip"):
+        variant = data["variants"][key]
+        assert variant["label"] in {"Стандарт", "Премиум", "VIP"}
+        assert variant["cost_price"] > 0
+        assert variant["final_cash"] > 0
+        assert variant["lines"]
+        assert variant["lines_match"] is True
+        assert "purpose_counts" in variant
+        assert "unresolved" in variant
+
+
+def test_sales_manual_api_validates_dimensions(price_database):
+    response = client.post("/api/sales/quote", json={
+        "room_type": "kitchen",
+        "modules": [{
+            "type": "lower_base", "width": 0, "height": 820, "depth": 560,
+            "doors": 2,
+        }],
+    })
+    assert response.status_code == 400

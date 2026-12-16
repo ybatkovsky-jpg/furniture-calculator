@@ -118,6 +118,10 @@ from app.services.recognition_view import (
     crop_view,
     map_prediction_to_page,
 )
+from app.services.sales_manual_order import (
+    SALES_MANUAL_HTML,
+    estimate_manual_order,
+)
 from app.services.template_filler import fill_template_from_quote
 from app.services.web_quote_store import load_web_quote, save_web_quote
 from app.services.web_quote_versions import (
@@ -1486,6 +1490,25 @@ def _module_row(module: Any) -> dict:
             getattr(module, "uncertain_fields", None) or []
         ),
     }
+
+
+@app.get("/sales", response_class=HTMLResponse)
+async def sales_manual_page() -> str:
+    return SALES_MANUAL_HTML
+
+
+@app.post("/api/sales/quote")
+async def sales_manual_quote(request: Request) -> JSONResponse:
+    try:
+        payload = await request.json()
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="ожидается JSON") from exc
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="ожидается объект")
+    try:
+        return JSONResponse(estimate_manual_order(payload))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.get("/", response_class=HTMLResponse)

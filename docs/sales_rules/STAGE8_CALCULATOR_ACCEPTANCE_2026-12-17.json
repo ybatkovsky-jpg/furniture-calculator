@@ -1,0 +1,551 @@
+{
+  "date": "2026-12-17",
+  "network_calls": 0,
+  "new_paid_requests": 0,
+  "orders": [
+    {
+      "project": "REAL-01",
+      "available": true,
+      "source_image": "candidate_1.jpeg",
+      "source_image_exists": true,
+      "answer_file": "RECOGNITION_openai_gpt-6-luna.json",
+      "answer_model": "openai/gpt-6-luna",
+      "count_metrics": {
+        "carcasses": {
+          "predicted": 10,
+          "truth": 10,
+          "false": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "doors": {
+          "predicted": 9,
+          "truth": 16,
+          "false": 0,
+          "missed": 7,
+          "precision": 1.0,
+          "recall": 0.5625,
+          "f1": 0.72
+        },
+        "drawers": {
+          "predicted": 0,
+          "truth": 0,
+          "false": 0,
+          "missed": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "manual_corrections": {
+        "modules_before": 8,
+        "modules_after": 10,
+        "changed_modules": 10,
+        "changed_fields": 62
+      },
+      "dimensions_source": "CONFIRMED.json (менеджер)",
+      "calculator": {
+        "elapsed_s": 16.655,
+        "modules": 10,
+        "room_type": "kitchen",
+        "material": "lamarty_evogloss",
+        "variants": {
+          "standard": {
+            "cost_price": 93383.82,
+            "final_cash": 310612.82,
+            "final_noncash": 340674.1,
+            "line_total": 93383.82,
+            "lines_match": true,
+            "lines": 18,
+            "missing_prices": 1,
+            "can_issue_kp": false
+          },
+          "premium": {
+            "cost_price": 97107.82,
+            "final_cash": 322434.82,
+            "final_noncash": 353678.3,
+            "line_total": 97107.82,
+            "lines_match": true,
+            "lines": 18,
+            "missing_prices": 1,
+            "can_issue_kp": false
+          },
+          "vip": {
+            "cost_price": 110687.82,
+            "final_cash": 365551.82,
+            "final_noncash": 401107.0,
+            "line_total": 110687.82,
+            "lines_match": true,
+            "lines": 18,
+            "missing_prices": 1,
+            "can_issue_kp": false
+          }
+        },
+        "purchase_specification": true,
+        "preliminary_kp": {
+          "preliminary": true,
+          "document_issued": false,
+          "reason": "предварительные суммы рассчитаны; выпуск КП заблокирован неподтверждёнными требованиями/ценами",
+          "variants": {
+            "standard": {
+              "label": "Стандарт",
+              "cost_price": 93383.82,
+              "final_cash": 310612.82,
+              "final_noncash": 340674.1,
+              "can_issue_kp": false,
+              "missing_prices": [
+                "Стеклянные полки (1.28256 м²)"
+              ],
+              "blocking_reasons": [
+                "Стеклянные полки (1.28256 м²)",
+                "Sales MVP: предварительная смета, подтверждение КП недоступно",
+                "M1: ограничения производителя петель не подтверждены",
+                "M2: ограничения производителя петель не подтверждены",
+                "M3: ограничения производителя петель не подтверждены",
+                "M3: суммарная площадь фасадов превышает площадь корпуса",
+                "M4: ограничения производителя петель не подтверждены",
+                "M4: суммарная площадь фасадов превышает площадь корпуса",
+                "M5: ограничения производителя петель не подтверждены",
+                "M6: специальная конструкция не проверена в сметном адаптере",
+                "M7: ограничения производителя петель не подтверждены",
+                "M8: ограничения производителя петель не подтверждены",
+                "M9: ограничения производителя петель не подтверждены",
+                "M9: специальная конструкция не проверена в сметном адаптере",
+                "M10: специальная конструкция не проверена в сметном адаптере"
+              ],
+              "line_total": 93383.82,
+              "lines_match": true
+            },
+            "premium": {
+              "label": "Премиум",
+              "cost_price": 97107.82,
+              "final_cash": 322434.82,
+              "final_noncash": 353678.3,
+              "can_issue_kp": false,
+              "missing_prices": [
+                "Стеклянные полки (1.28256 м²)"
+              ],
+              "blocking_reasons": [
+                "Стеклянные полки (1.28256 м²)",
+                "Sales MVP: предварительная смета, подтверждение КП недоступно",
+                "M1: ограничения производителя петель не подтверждены",
+                "M2: ограничения производителя петель не подтверждены",
+                "M3: ограничения производителя петель не подтверждены",
+                "M3: суммарная площадь фасадов превышает площадь корпуса",
+                "M4: ограничения производителя петель не подтверждены",
+                "M4: суммарная площадь фасадов превышает площадь корпуса",
+                "M5: ограничения производителя петель не подтверждены",
+                "M6: специальная конструкция не проверена в сметном адаптере",
+                "M7: ограничения производителя петель не подтверждены",
+                "M8: ограничения производителя петель не подтверждены",
+                "M9: ограничения производителя петель не подтверждены",
+                "M9: специальная конструкция не проверена в сметном адаптере",
+                "M10: специальная конструкция не проверена в сметном адаптере"
+              ],
+              "line_total": 97107.82,
+              "lines_match": true
+            },
+            "vip": {
+              "label": "VIP",
+              "cost_price": 110687.82,
+              "final_cash": 365551.82,
+              "final_noncash": 401107.0,
+              "can_issue_kp": false,
+              "missing_prices": [
+                "Стеклянные полки (1.28256 м²)"
+              ],
+              "blocking_reasons": [
+                "Стеклянные полки (1.28256 м²)",
+                "Sales MVP: предварительная смета, подтверждение КП недоступно",
+                "M1: ограничения производителя петель не подтверждены",
+                "M2: ограничения производителя петель не подтверждены",
+                "M3: ограничения производителя петель не подтверждены",
+                "M3: суммарная площадь фасадов превышает площадь корпуса",
+                "M4: ограничения производителя петель не подтверждены",
+                "M4: суммарная площадь фасадов превышает площадь корпуса",
+                "M5: ограничения производителя петель не подтверждены",
+                "M6: специальная конструкция не проверена в сметном адаптере",
+                "M7: ограничения производителя петель не подтверждены",
+                "M8: ограничения производителя петель не подтверждены",
+                "M9: ограничения производителя петель не подтверждены",
+                "M9: специальная конструкция не проверена в сметном адаптере",
+                "M10: специальная конструкция не проверена в сметном адаптере"
+              ],
+              "line_total": 110687.82,
+              "lines_match": true
+            }
+          }
+        },
+        "cost_vs_previous_web_percent": -0.91
+      }
+    },
+    {
+      "project": "REAL-02",
+      "available": true,
+      "source_image": "source.png",
+      "source_image_exists": true,
+      "answer_file": "RECOGNITION_openai_gpt-6-luna.json",
+      "answer_model": "openai/gpt-6-luna",
+      "count_metrics": {
+        "carcasses": {
+          "predicted": 4,
+          "truth": 7,
+          "false": 0,
+          "missed": 3,
+          "precision": 1.0,
+          "recall": 0.5714,
+          "f1": 0.7273
+        },
+        "doors": {
+          "predicted": 9,
+          "truth": 13,
+          "false": 0,
+          "missed": 4,
+          "precision": 1.0,
+          "recall": 0.6923,
+          "f1": 0.8182
+        },
+        "drawers": {
+          "predicted": 3,
+          "truth": 0,
+          "false": 3,
+          "missed": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "manual_corrections": {
+        "modules_before": 5,
+        "modules_after": 7,
+        "changed_modules": 7,
+        "changed_fields": 50
+      },
+      "dimensions_source": "CONFIRMED.json (менеджер)",
+      "calculator": {
+        "elapsed_s": 0.0989,
+        "modules": 7,
+        "room_type": "kitchen",
+        "material": "lamarty_evogloss",
+        "variants": {
+          "standard": {
+            "cost_price": 85344.68,
+            "final_cash": 285087.68,
+            "final_noncash": 312596.45,
+            "line_total": 85344.68,
+            "lines_match": true,
+            "lines": 14,
+            "missing_prices": 0,
+            "can_issue_kp": false
+          },
+          "premium": {
+            "cost_price": 89201.68,
+            "final_cash": 297332.68,
+            "final_noncash": 326065.95,
+            "line_total": 89201.68,
+            "lines_match": true,
+            "lines": 14,
+            "missing_prices": 0,
+            "can_issue_kp": false
+          },
+          "vip": {
+            "cost_price": 103266.68,
+            "final_cash": 341988.68,
+            "final_noncash": 375187.55,
+            "line_total": 103266.68,
+            "lines_match": true,
+            "lines": 14,
+            "missing_prices": 0,
+            "can_issue_kp": false
+          }
+        },
+        "purchase_specification": true,
+        "preliminary_kp": {
+          "preliminary": true,
+          "document_issued": false,
+          "reason": "предварительные суммы рассчитаны; выпуск КП заблокирован неподтверждёнными требованиями/ценами",
+          "variants": {
+            "standard": {
+              "label": "Стандарт",
+              "cost_price": 85344.68,
+              "final_cash": 285087.68,
+              "final_noncash": 312596.45,
+              "can_issue_kp": false,
+              "missing_prices": [],
+              "blocking_reasons": [
+                "Sales MVP: предварительная смета, подтверждение КП недоступно",
+                "M1: специальная конструкция не проверена в сметном адаптере",
+                "M2: ограничения производителя петель не подтверждены",
+                "M2: суммарная площадь фасадов превышает площадь корпуса",
+                "M3: ограничения производителя петель не подтверждены",
+                "M4: ограничения производителя петель не подтверждены",
+                "M5: ограничения производителя петель не подтверждены",
+                "M5: суммарная площадь фасадов превышает площадь корпуса",
+                "M6: ограничения производителя петель не подтверждены",
+                "M7: ограничения производителя петель не подтверждены"
+              ],
+              "line_total": 85344.68,
+              "lines_match": true
+            },
+            "premium": {
+              "label": "Премиум",
+              "cost_price": 89201.68,
+              "final_cash": 297332.68,
+              "final_noncash": 326065.95,
+              "can_issue_kp": false,
+              "missing_prices": [],
+              "blocking_reasons": [
+                "Sales MVP: предварительная смета, подтверждение КП недоступно",
+                "M1: специальная конструкция не проверена в сметном адаптере",
+                "M2: ограничения производителя петель не подтверждены",
+                "M2: суммарная площадь фасадов превышает площадь корпуса",
+                "M3: ограничения производителя петель не подтверждены",
+                "M4: ограничения производителя петель не подтверждены",
+                "M5: ограничения производителя петель не подтверждены",
+                "M5: суммарная площадь фасадов превышает площадь корпуса",
+                "M6: ограничения производителя петель не подтверждены",
+                "M7: ограничения производителя петель не подтверждены"
+              ],
+              "line_total": 89201.68,
+              "lines_match": true
+            },
+            "vip": {
+              "label": "VIP",
+              "cost_price": 103266.68,
+              "final_cash": 341988.68,
+              "final_noncash": 375187.55,
+              "can_issue_kp": false,
+              "missing_prices": [],
+              "blocking_reasons": [
+                "Sales MVP: предварительная смета, подтверждение КП недоступно",
+                "M1: специальная конструкция не проверена в сметном адаптере",
+                "M2: ограничения производителя петель не подтверждены",
+                "M2: суммарная площадь фасадов превышает площадь корпуса",
+                "M3: ограничения производителя петель не подтверждены",
+                "M4: ограничения производителя петель не подтверждены",
+                "M5: ограничения производителя петель не подтверждены",
+                "M5: суммарная площадь фасадов превышает площадь корпуса",
+                "M6: ограничения производителя петель не подтверждены",
+                "M7: ограничения производителя петель не подтверждены"
+              ],
+              "line_total": 103266.68,
+              "lines_match": true
+            }
+          }
+        },
+        "cost_vs_previous_web_percent": -4.11
+      }
+    },
+    {
+      "project": "REAL-03",
+      "available": true,
+      "source_image": "source.jpg",
+      "source_image_exists": true,
+      "answer_file": "RECOGNITION_openai_gpt-6-luna.json",
+      "answer_model": "openai/gpt-6-luna",
+      "count_metrics": {
+        "carcasses": {
+          "predicted": 4,
+          "truth": 4,
+          "false": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "doors": {
+          "predicted": 4,
+          "truth": 7,
+          "false": 0,
+          "missed": 3,
+          "precision": 1.0,
+          "recall": 0.5714,
+          "f1": 0.7273
+        },
+        "drawers": {
+          "predicted": 2,
+          "truth": 4,
+          "false": 0,
+          "missed": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667
+        }
+      },
+      "manual_corrections": {
+        "modules_before": 4,
+        "modules_after": 4,
+        "changed_modules": 4,
+        "changed_fields": 27
+      },
+      "dimensions_source": "CONFIRMED.json (менеджер)",
+      "calculator": {
+        "elapsed_s": 0.1572,
+        "modules": 4,
+        "room_type": "bathroom",
+        "material": "lamarty_evogloss",
+        "variants": {
+          "standard": {
+            "cost_price": 59886.36,
+            "final_cash": 204255.36,
+            "final_noncash": 223680.9,
+            "line_total": 59886.36,
+            "lines_match": true,
+            "lines": 14,
+            "missing_prices": 0,
+            "can_issue_kp": false
+          },
+          "premium": {
+            "cost_price": 77763.36,
+            "final_cash": 261016.36,
+            "final_noncash": 286118.0,
+            "line_total": 77763.36,
+            "lines_match": true,
+            "lines": 14,
+            "missing_prices": 0,
+            "can_issue_kp": false
+          },
+          "vip": {
+            "cost_price": 97792.36,
+            "final_cash": 324608.36,
+            "final_noncash": 356069.2,
+            "line_total": 97792.36,
+            "lines_match": true,
+            "lines": 14,
+            "missing_prices": 0,
+            "can_issue_kp": false
+          }
+        },
+        "purchase_specification": true,
+        "preliminary_kp": {
+          "preliminary": true,
+          "document_issued": false,
+          "reason": "предварительные суммы рассчитаны; выпуск КП заблокирован неподтверждёнными требованиями/ценами",
+          "variants": {
+            "standard": {
+              "label": "Стандарт",
+              "cost_price": 59886.36,
+              "final_cash": 204255.36,
+              "final_noncash": 223680.9,
+              "can_issue_kp": false,
+              "missing_prices": [],
+              "blocking_reasons": [
+                "Sales MVP: предварительная смета, подтверждение КП недоступно",
+                "Не подтверждено: R3_derived_r1: hardware_selection",
+                "Не подтверждено: R3_derived_r2: hardware_selection",
+                "Не подтверждено: R3_derived_r3: hardware_selection",
+                "Не подтверждено: R3_derived_r4: hardware_selection",
+                "Не подтверждено: R3_derived_r1: storage_class",
+                "Не подтверждено: R3_derived_r2: storage_class",
+                "Не подтверждено: R3_derived_r3: storage_class",
+                "Не подтверждено: R3_derived_r4: storage_class",
+                "M1: ограничения производителя петель не подтверждены",
+                "M1: суммарная площадь фасадов превышает площадь корпуса",
+                "M2: ограничения производителя петель не подтверждены",
+                "M2: суммарная площадь фасадов превышает площадь корпуса",
+                "M3: комплектность и размеры системы ящика требуют проверки",
+                "M4: ограничения производителя петель не подтверждены"
+              ],
+              "line_total": 59886.36,
+              "lines_match": true
+            },
+            "premium": {
+              "label": "Премиум",
+              "cost_price": 77763.36,
+              "final_cash": 261016.36,
+              "final_noncash": 286118.0,
+              "can_issue_kp": false,
+              "missing_prices": [],
+              "blocking_reasons": [
+                "Sales MVP: предварительная смета, подтверждение КП недоступно",
+                "Не подтверждено: R3_derived_r1: hardware_selection",
+                "Не подтверждено: R3_derived_r2: hardware_selection",
+                "Не подтверждено: R3_derived_r3: hardware_selection",
+                "Не подтверждено: R3_derived_r4: hardware_selection",
+                "Не подтверждено: R3_derived_r1: storage_class",
+                "Не подтверждено: R3_derived_r2: storage_class",
+                "Не подтверждено: R3_derived_r3: storage_class",
+                "Не подтверждено: R3_derived_r4: storage_class",
+                "M1: ограничения производителя петель не подтверждены",
+                "M1: суммарная площадь фасадов превышает площадь корпуса",
+                "M2: ограничения производителя петель не подтверждены",
+                "M2: суммарная площадь фасадов превышает площадь корпуса",
+                "M3: комплектность и размеры системы ящика требуют проверки",
+                "M4: ограничения производителя петель не подтверждены"
+              ],
+              "line_total": 77763.36,
+              "lines_match": true
+            },
+            "vip": {
+              "label": "VIP",
+              "cost_price": 97792.36,
+              "final_cash": 324608.36,
+              "final_noncash": 356069.2,
+              "can_issue_kp": false,
+              "missing_prices": [],
+              "blocking_reasons": [
+                "Sales MVP: предварительная смета, подтверждение КП недоступно",
+                "Не подтверждено: R3_derived_r1: hardware_selection",
+                "Не подтверждено: R3_derived_r2: hardware_selection",
+                "Не подтверждено: R3_derived_r3: hardware_selection",
+                "Не подтверждено: R3_derived_r4: hardware_selection",
+                "Не подтверждено: R3_derived_r1: storage_class",
+                "Не подтверждено: R3_derived_r2: storage_class",
+                "Не подтверждено: R3_derived_r3: storage_class",
+                "Не подтверждено: R3_derived_r4: storage_class",
+                "M1: ограничения производителя петель не подтверждены",
+                "M1: суммарная площадь фасадов превышает площадь корпуса",
+                "M2: ограничения производителя петель не подтверждены",
+                "M2: суммарная площадь фасадов превышает площадь корпуса",
+                "M3: комплектность и размеры системы ящика требуют проверки",
+                "M4: ограничения производителя петель не подтверждены"
+              ],
+              "line_total": 97792.36,
+              "lines_match": true
+            }
+          }
+        },
+        "cost_vs_previous_web_percent": -21.66
+      }
+    }
+  ],
+  "aggregate_count_f1": {
+    "carcasses": {
+      "tp": 18,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.8571,
+      "f1_count": 0.9231
+    },
+    "doors": {
+      "tp": 22,
+      "fp": 0,
+      "fn": 14,
+      "precision": 1.0,
+      "recall": 0.6111,
+      "f1_count": 0.7586
+    },
+    "drawers": {
+      "tp": 2,
+      "fp": 3,
+      "fn": 2,
+      "precision": 0.4,
+      "recall": 0.5,
+      "f1_count": 0.4444
+    }
+  },
+  "criteria": {
+    "three_real_orders_processed": true,
+    "f1_carcasses_target_95": false,
+    "f1_doors_drawers_target_95": false,
+    "bbox_f1_measured": false,
+    "unjustified_programmatic_losses": 0,
+    "preliminary_cost_error_measured": false,
+    "confirmed_cost_error_measured": false,
+    "manager_time_measured": false
+  },
+  "note": "F1 по координатам и ошибка себестоимости против независимой сметы менеджера не измерялись: у CONFIRMED.json нет bbox, а подтверждённая себестоимость в исходных данных отсутствует. Критерии не объявляются выполненными."
+}

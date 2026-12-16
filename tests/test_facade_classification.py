@@ -1,4 +1,4 @@
-"""P3: восстановление дверей при конфликте door_count и kind."""
+"""P3/этап 8: конфликт door_count и kind не превращает ящики в двери."""
 
 from __future__ import annotations
 
@@ -17,10 +17,10 @@ def _facade(kind: str) -> ScaledFacade:
     )
 
 
-def test_missing_doors_are_restored_from_count() -> None:
+def test_drawers_are_not_reclassified_as_doors_by_door_count() -> None:
     facades = [_facade("drawer"), _facade("drawer")]
-    assert correct_missing_doors(facades, 2) == 2
-    assert all(item.element_kind == "door" for item in facades)
+    assert correct_missing_doors(facades, 2) == 0
+    assert all(item.element_kind == "drawer" for item in facades)
 
 
 def test_existing_doors_are_not_changed() -> None:

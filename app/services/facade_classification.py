@@ -19,20 +19,13 @@ def _set_kind(facade: Any, value: str) -> None:
 
 
 def correct_missing_doors(facades: list[Any], door_count: int) -> int:
-    """Если модель заявила двери, но kind=door нет — восстановить по count.
+    """Не превращать ящики в двери по одному лишь `door_count` модели.
 
-    Осторожное правило: только при полном отсутствии дверей. Возвращает
-    число исправленных элементов; 0 — ничего не менялось.
+    Раньше при отсутствии kind=door все ящики переименовывались в двери:
+    ящичный корпус терял ящики, а смета получала лишние петли и ни одной
+    направляющей. `door_count` — агрегат ответа модели и не является
+    доказательством того, что именно ящики являются дверями. Функция
+    оставлена для совместимости вызовов и больше ничего не меняет:
+    расхождение должно оставаться видимым менеджеру в provenance/notes.
     """
-    if door_count <= 0 or not facades:
-        return 0
-    if any(_kind(item) in {"door", "glass"} for item in facades):
-        return 0
-    candidates = [item for item in facades if _kind(item) == "drawer"]
-    corrected = 0
-    for item in candidates:
-        if corrected >= door_count:
-            break
-        _set_kind(item, "door")
-        corrected += 1
-    return corrected
+    return 0

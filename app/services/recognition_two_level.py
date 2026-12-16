@@ -109,6 +109,7 @@ def build_crop_plan(
     padding_pct: float = 3.0,
     min_long_side: int = 768,
     max_upscale: float = 3.5,
+    carcass_ids: list[str] | None = None,
 ) -> list[CarcassCrop]:
     """Вырезать каждый корпус и увеличить фрагмент для второго прохода."""
     source = Path(image_path)
@@ -147,11 +148,21 @@ def build_crop_plan(
                     ),
                     Image.Resampling.LANCZOS,
                 )
-            crop_path = target_dir / f"C{group_index + 1}_crop.jpg"
+            crop_id = (
+                str(carcass_ids[group_index])
+                if carcass_ids and group_index < len(carcass_ids)
+                and carcass_ids[group_index]
+                else f"C{group_index + 1}"
+            )
+            safe_id = "".join(
+                char if char.isalnum() or char in "_-" else "_"
+                for char in crop_id
+            ) or f"C{group_index + 1}"
+            crop_path = target_dir / f"{safe_id}_crop.jpg"
             crop.save(crop_path, format="JPEG", quality=92)
             plan.append(CarcassCrop(
                 group_index=group_index,
-                id=f"C{group_index + 1}",
+                id=crop_id,
                 zone=group.zone,
                 bbox_pct={"x": x, "y": y, "w": w, "h": h},
                 crop_box_px=(left, top, right, bottom),
@@ -321,6 +332,9 @@ def parse_crop_result(
             # случайного drawer_count/индекса в ответе модели.
             "drawer_count": drawer_count,
             "opening": item.get("opening") or item.get("handle_mode"),
+            "id": f"{crop.id}_f{position}",
+            "origin": "recognized",
+            "synthetic": False,
         })
     return {
         "ok": bool(mapped),
@@ -350,6 +364,13 @@ def _raw_item_from_child(child: dict[str, Any], carcass_id: str) -> dict[str, An
         "drawer_count": child.get("drawer_count", 0),
         "is_glass": bool(child.get("is_glass")),
         "opening": child.get("opening"),
+        "source_index": child.get("source_index"),
+        "origin": child.get("origin") or "recognized",
+        "synthetic": bool(child.get("synthetic", False)),
+        "id": child.get("id") or (
+            f"{carcass_id}_f"
+            f"{child.get('source_index') or child.get('index') or 0}"
+        ),
     }
     return item
 
@@ -357,6 +378,8 @@ def _raw_item_from_child(child: dict[str, Any], carcass_id: str) -> dict[str, An
 def merge_two_level_raw(
     raw_observation: dict[str, Any],
     crop_results: dict[int, dict[str, Any]],
+    *,
+    carcass_ids: list[str] | None = None,
 ) -> dict[str, Any]:
     """Собрать новый плоский ответ с координатами исходного изображения."""
     groups, _ = group_raw_observation(raw_observation)
@@ -374,7 +397,12 @@ def merge_two_level_raw(
         "wardrobe", "table", "shelf_unit", "counter", "column", "tumbler",
     }
     for group_index, group in enumerate(groups):
-        carcass_id = f"C{group_index + 1}"
+        carcass_id = (
+            str(carcass_ids[group_index])
+            if carcass_ids and group_index < len(carcass_ids)
+            and carcass_ids[group_index]
+            else f"C{group_index + 1}"
+        )
         parsed = crop_results.get(group_index)
         pass1_children = [
             _raw_item_from_child(child.child_dict(), carcass_id)
@@ -465,13 +493,26 @@ async def run_two_level(
     image_path: str | Path,
     raw_observation: dict[str, Any],
     *,
-    crop_analyzer: Callable[[Path, CarcassCrop], Awaitable[dict[str, Any]] | dict[str, Any]],
+    crop_analyzer: (
+        Callable[[Path, CarcassCrop], Awaitable[dict[str, Any]] | dict[str, Any]]
+        | None
+    ) = None,
     work_dir: str | Path,
     max_requests: int | None = None,
     min_long_side: int = 768,
     max_upscale: float = 3.5,
+    only_ids: list[str] | set[str] | None = None,
+    existing_results: dict[int, dict[str, Any]] | None = None,
+    reuse_existing: bool = False,
+    carcass_ids: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Пройти по корпусам и сделать не более одного запроса на корпус."""
+    """Пройти по корпусам и сделать не более одного запроса на корпус.
+
+    `only_ids` ограничивает сетевые запросы выбранными корпусами:
+    остальные корпуса используют уже сохранённые результаты
+    (`existing_results`) либо наблюдения первого прохода. Так повторное
+    уточнение одного корпуса не требует обработки всего документа.
+    """
     with Image.open(image_path) as image:
         page_size = image.size
     plan = build_crop_plan(
@@ -480,23 +521,52 @@ async def run_two_level(
         work_dir,
         min_long_side=min_long_side,
         max_upscale=max_upscale,
+        carcass_ids=carcass_ids,
     )
-    limit = len(plan) if max_requests is None else min(len(plan), max_requests)
+    parsed_by_group: dict[int, dict[str, Any]] = {
+        int(key): dict(value)
+        for key, value in (existing_results or {}).items()
+        if isinstance(value, dict)
+    }
+    selected = set(only_ids) if only_ids is not None else None
+    selected_plan = [
+        crop for crop in plan
+        if selected is None or crop.id in selected
+    ]
+    if selected is not None and reuse_existing:
+        selected_plan = [
+            crop for crop in selected_plan
+            if crop.group_index not in parsed_by_group
+        ]
+    limit = (
+        len(selected_plan)
+        if max_requests is None
+        else min(len(selected_plan), max_requests)
+    )
     crops: list[dict[str, Any]] = []
-    parsed_by_group: dict[int, dict[str, Any]] = {}
     total_requests = 0
     total_tokens = 0
     costs: list[float] = []
-    for crop in plan[:limit]:
+    for crop in selected_plan[:limit]:
         record: dict[str, Any] = {
             **crop.as_dict(),
-            "request_count": 1,
+            "request_count": 0,
             "ok": False,
             "error": None,
             "usage": {},
             "cost": None,
         }
+        if crop.group_index in parsed_by_group and reuse_existing:
+            record["ok"] = bool(parsed_by_group[crop.group_index].get("ok"))
+            record["saved"] = True
+            crops.append(record)
+            continue
+        if crop_analyzer is None:
+            record["error"] = "нет сохранённого результата для выбранного корпуса"
+            crops.append(record)
+            continue
         total_requests += 1
+        record["request_count"] = 1
         try:
             raw_result = await crop_analyzer(crop.crop_path, crop)
             if not isinstance(raw_result, dict):
@@ -529,9 +599,11 @@ async def run_two_level(
             record["error"] = f"{type(exc).__name__}: {exc}"
             logger.warning("Второй проход %s не удался: %s", crop.id, exc)
         crops.append(record)
-    merged = merge_two_level_raw(raw_observation, parsed_by_group)
+    merged = merge_two_level_raw(
+        raw_observation, parsed_by_group, carcass_ids=carcass_ids
+    )
     return {
-        "status": "completed" if crops else "no_crops",
+        "status": "completed" if (crops or parsed_by_group) else "no_crops",
         "page_size_px": list(page_size),
         "plan": [crop.as_dict() for crop in plan],
         "crops": crops,
@@ -545,6 +617,9 @@ async def run_two_level(
         ),
         "raw_observation": merged,
         "pass1_raw_observation": raw_observation,
+        "crop_results": {
+            str(key): value for key, value in parsed_by_group.items()
+        },
     }
 
 

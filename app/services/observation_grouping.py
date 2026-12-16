@@ -74,10 +74,24 @@ class FrontObservation:
     carcass_id: str | None = None
     opening: str | None = None
     synthetic: bool = False
+    # Исходный ID фасада в ответе модели. `index` — внутренний уникальный
+    # ключ группировки, который может переназначаться; source_index
+    # сохраняется при фильтрации, сортировке и выборе проекции.
+    source_index: int | None = None
+    # Происхождение элемента:
+    # recognized — прямое наблюдение модели;
+    # proposed   — программное предложение (синтетическая створка, деление);
+    # confirmed  — подтверждено/исправлено менеджером.
+    origin: str = "recognized"
 
     def __post_init__(self) -> None:
         self.zone = _normalized_zone(self.zone)
         self.kind = _normalized_kind(self.kind)
+        if self.origin not in {"recognized", "proposed", "confirmed"}:
+            self.origin = "recognized"
+        if self.synthetic and self.origin == "recognized":
+            # Синтетический элемент не является прямым наблюдением модели.
+            self.origin = "proposed"
         if self.is_glass and self.kind == "door":
             self.kind = "glass"
 
@@ -104,9 +118,33 @@ class FrontObservation:
     def is_door_like(self) -> bool:
         return self.kind in DOOR_KINDS
 
+    def bbox_dict(self) -> dict[str, Any]:
+        """Границы наблюдения в процентах листа.
+
+        Тот же контракт, что и у `CarcassGroup.bbox_dict`, чтобы UI и
+        повторная обработка могли работать с любым уровнем одинаково.
+        """
+        complete = self.geometry_complete
+        return {
+            "x": round(self.bbox_x_pct, 3),
+            "y": round(self.bbox_y_pct, 3) if self.bbox_y_pct is not None else None,
+            "w": round(self.bbox_w_pct, 3),
+            "h": round(self.bbox_h_pct, 3) if self.bbox_h_pct is not None else None,
+            "source": "observation_geometry",
+            "complete": complete,
+            "id": self.source_index if self.source_index is not None else self.index,
+            "index": self.index,
+            "source_index": self.source_index,
+            "kind": self.kind,
+            "zone": self.zone,
+            "origin": self.origin,
+            "synthetic": bool(self.synthetic),
+        }
+
     def child_dict(self) -> dict[str, Any]:
         return {
             "index": self.index,
+            "source_index": self.source_index,
             "kind": self.kind,
             "zone": self.zone,
             "bbox_pct": {
@@ -122,6 +160,7 @@ class FrontObservation:
             "carcass_id": self.carcass_id,
             "opening": self.opening,
             "synthetic": bool(self.synthetic),
+            "origin": self.origin,
         }
 
 
@@ -135,6 +174,7 @@ class CarcassGroup:
     confirmed_type: str | None = None
     confirmed_bbox: dict[str, Any] | None = None
     notes: list[str] = field(default_factory=list)
+    origin: str = "recognized"
 
     @property
     def door_count(self) -> int:
@@ -279,6 +319,7 @@ class CarcassGroup:
             "panel_count": self.panel_count,
             "open": self.door_count == 0 and self.drawer_count == 0,
             "explicit": self.explicit,
+            "origin": self.origin,
         }
 
 
@@ -434,6 +475,9 @@ def _confirmed_carcasses(raw: dict[str, Any]) -> list[dict[str, Any]]:
             if not (isfinite(x) and isfinite(w) and w > 0):
                 continue
             result.append({
+                "id": (
+                    str(value.get("id")) if value.get("id") is not None else None
+                ),
                 "type": value.get("type") or value.get("module_type"),
                 "zone": _normalized_zone(value.get("zone")),
                 "bbox": {"x": x, "y": y, "w": w, "h": h},
@@ -441,6 +485,32 @@ def _confirmed_carcasses(raw: dict[str, Any]) -> list[dict[str, Any]]:
         if result:
             break
     return result
+
+
+def _source_index(item: dict[str, Any], fallback: int) -> int:
+    """Исходный ID фасада: явный source_index/id/индекс или позиция в списке."""
+    for key in ("source_index", "facade_index", "index", "facade_id", "id"):
+        value = item.get(key)
+        if isinstance(value, bool) or value is None:
+            continue
+        try:
+            number = int(str(value).strip())
+        except (TypeError, ValueError):
+            continue
+        if number > 0:
+            return number
+    return fallback
+
+
+def _observation_origin(item: dict[str, Any]) -> str:
+    origin = str(item.get("origin") or item.get("source_kind") or "").strip().lower()
+    if origin in {"recognized", "proposed", "confirmed"}:
+        return origin
+    if item.get("confirmed_by_manager") or item.get("manager_confirmed"):
+        return "confirmed"
+    if item.get("synthetic") or item.get("proposed"):
+        return "proposed"
+    return "recognized"
 
 
 def _observation_from_dict(
@@ -486,6 +556,7 @@ def _observation_from_dict(
         kind = "door"
     return FrontObservation(
         index=index,
+        source_index=_source_index(item, index),
         zone=item.get("zone"),
         kind=kind,
         bbox_x_pct=x,
@@ -503,6 +574,8 @@ def _observation_from_dict(
             str(item.get("opening") or item.get("handle_mode") or "").strip().lower()
             or None
         ),
+        origin=_observation_origin(item),
+        synthetic=bool(item.get("synthetic", False)),
     )
 
 
@@ -583,6 +656,7 @@ def _observation_from_carcass(
         y = h = None
     return FrontObservation(
         index=index,
+        source_index=_source_index(item, index),
         zone=item.get("zone"),
         kind="carcass",
         bbox_x_pct=x,
@@ -590,6 +664,8 @@ def _observation_from_carcass(
         bbox_y_pct=y,
         bbox_h_pct=h,
         is_corner=bool(item.get("is_corner", False)),
+        origin=_observation_origin(item),
+        synthetic=bool(item.get("synthetic", False)),
     )
 
 
@@ -619,6 +695,7 @@ def group_observations(
             explicit=True,
             confirmed_type=None,
             confirmed_bbox=boundary.bbox_dict(),
+            origin=boundary.origin,
         ))
 
     # 2. Подтверждённые модули (например, из modules с bbox).
@@ -639,9 +716,19 @@ def group_observations(
                 float(bbox["h"]) if bbox.get("h") is not None else None
             ),
         )
+        confirmed_id = confirmed.get("id")
         children = [
             item for item in observations
-            if item.index not in assigned and _inside(item, boundary)
+            if item.index not in assigned and (
+                (
+                    confirmed_id is not None
+                    and item.carcass_id == str(confirmed_id)
+                )
+                or (
+                    not item.carcass_id
+                    and _inside(item, boundary)
+                )
+            )
         ]
         for item in children:
             assigned.add(item.index)
@@ -656,6 +743,7 @@ def group_observations(
                 "w": boundary.bbox_w_pct,
                 "h": boundary.bbox_h_pct,
             },
+            origin="confirmed",
         ))
 
     # 3. Автоматическая геометрическая группировка оставшихся наблюдений.
@@ -709,9 +797,17 @@ def group_observations(
         buckets.setdefault(find(item.index), []).append(item)
     for children in buckets.values():
         children.sort(key=lambda item: (item.bbox_x_pct, item.bbox_y_pct or 0.0))
+        origins = {item.origin for item in children}
+        if origins == {"confirmed"}:
+            origin = "confirmed"
+        elif "proposed" in origins or any(item.synthetic for item in children):
+            origin = "proposed"
+        else:
+            origin = "recognized"
         groups.append(CarcassGroup(
             zone=children[0].zone if children else "lower",
             children=children,
+            origin=origin,
         ))
 
     order = {"lower": 0, "upper": 1, "penal": 2}

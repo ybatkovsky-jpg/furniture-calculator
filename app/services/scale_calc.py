@@ -34,6 +34,9 @@ class ScaledFacade:
     projection_id: str | None = None
     is_corner: bool = False   # признак углового фасада (от модели, пробрасывается из JSON)
     corrected: bool = False   # ширина была принудительно исправлена (P2-06)
+    # Исходный ID фасада (1-based позиция в ответе модели). Не меняется при
+    # фильтрации, сортировке и выборе проекции.
+    source_index: int = 0
 
 
 # Стандартные высоты по зонам (если модель не прочитала с чертежа)
@@ -87,7 +90,7 @@ def calculate_scaled_facades(
 
     # 3. Вычисляем размеры каждого фасада
     result = []
-    for f in facades_data:
+    for position, f in enumerate(facades_data, start=1):
         zone = f.get("zone", "lower")
         w_pct = f.get("bbox_w_pct", 20)
         x_pct = f.get("bbox_x_pct", 0)
@@ -116,6 +119,15 @@ def calculate_scaled_facades(
 
         height_mm = heights.get(zone, 716)
 
+        raw_index = f.get("source_index")
+        if isinstance(raw_index, bool):
+            raw_index = None
+        try:
+            source_index = int(raw_index) if raw_index is not None else position
+        except (TypeError, ValueError):
+            source_index = position
+        if source_index <= 0:
+            source_index = position
         result.append(ScaledFacade(
             zone=zone,
             width_mm=width_mm,
@@ -127,6 +139,7 @@ def calculate_scaled_facades(
             element_kind=str(f.get("kind") or f.get("element_kind") or "door").lower(),
             is_corner=bool(f.get("is_corner", False)),
             corrected=corrected,
+            source_index=source_index,
         ))
 
     # 4. Проверка: сумма ширин нижних фасадов ≈ total_width_mm
@@ -141,4 +154,3 @@ def calculate_scaled_facades(
             )
 
     return result
-

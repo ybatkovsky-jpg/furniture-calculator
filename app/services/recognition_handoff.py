@@ -100,7 +100,10 @@ def _child_fronts(
             "source_kind": source_kind,
             "material": material,
             "opening": opening,
+            "origin": str(child.get("origin") or "recognized"),
         }
+        if child.get("synthetic"):
+            base["synthetic"] = True
         if width is not None:
             base["width_mm"] = round(width, 1)
         if height is not None:
@@ -189,6 +192,7 @@ def recognition_modules_to_sales_rows(
                     "material": "glass" if module.get("has_glass") else None,
                     "source_kind": "derived",
                     "opening": row_opening,
+                    "origin": "proposed",
                 })
             for number in range(drawer_count):
                 fronts.append({
@@ -198,6 +202,7 @@ def recognition_modules_to_sales_rows(
                     "height_mm": round(height / drawer_count, 1) if height and drawer_count else None,
                     "source_kind": "derived",
                     "opening": row_opening,
+                    "origin": "proposed",
                 })
         row: dict[str, Any] = {
             "type": _sales_type(module, fronts),

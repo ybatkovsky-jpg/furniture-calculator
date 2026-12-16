@@ -289,6 +289,7 @@ def _split_wide_group(
             notes=list(group.notes) + [
                 "ряд шире 1200 мм разделён на корпуса — подтвердите, если это один широкий корпус"
             ],
+            origin="proposed",
         )
         for chunk in chunks
     ]
@@ -383,9 +384,15 @@ def recognized_modules_from_groups(
                     carcass_id=original.carcass_id,
                     opening=original.opening,
                     synthetic=True,
+                    source_index=original.source_index,
+                    origin="proposed",
                 )
                 original.bbox_w_pct = half_width_pct
                 original.width_mm = half_width_mm
+                # Исходное наблюдение также становится программным
+                # предложением: это уже половина, а не то, что увидела модель.
+                original.synthetic = True
+                original.origin = "proposed"
                 group.children.append(clone)
                 group.notes.append(
                     "витрина: одна стеклянная поверхность шириной ≥600 мм "
@@ -411,6 +418,15 @@ def recognized_modules_from_groups(
                 notes.append("корпус только с ящиками — не исключён из расчёта")
             if group.confirmed_type:
                 module_type = group.confirmed_type
+            module_origins = {child.origin for child in group.children}
+            if group.origin == "confirmed" or group.confirmed_type:
+                module_origin = "confirmed"
+            elif "proposed" in module_origins or group.origin == "proposed" or any(
+                child.synthetic for child in group.children
+            ):
+                module_origin = "proposed"
+            else:
+                module_origin = "recognized"
             is_corner = module_type == "corner" or group.has_corner
             if is_corner:
                 module_type = "corner"
@@ -445,6 +461,7 @@ def recognized_modules_from_groups(
                 needs_confirmation=True,
                 notes="; ".join(dict.fromkeys(notes)) if notes else None,
                 children=[child.child_dict() for child in group.children],
+                origin=module_origin,
             ))
     return modules
 
@@ -509,6 +526,15 @@ def _scale_observations(
         widest_chain = max(range(len(chains)), key=lambda i: chain_widths[i])
         if chain_widths[widest_chain] > 0:
             global_x_scale = float(width_mm) / chain_widths[widest_chain]
+        else:
+            # Старые ответы без y/h не дают геометрии ряда. Масштаб по
+            # сумме доступных ширин — тот же путь, что и у scale_calc;
+            # иначе основной проход и повторная обработка расходились.
+            fallback_span = sum(
+                max(0.0, group.width_pct) for group in primary_groups
+            )
+            if fallback_span > 0:
+                global_x_scale = float(width_mm) / fallback_span
 
     zone_x_scales: dict[str, float | None] = {}
     for zone in ROW_KEYS:
@@ -608,6 +634,7 @@ def reprocess_observation(
     row_overrides: dict[str, Any] | None = None,
     zone_type: str | None = None,
     allow_wide_carcass: bool = False,
+    depth_required: bool = True,
 ) -> dict[str, Any]:
     """Пересчитать сохранённые наблюдения без обращения к нейросети."""
     if not isinstance(raw, dict):
@@ -637,6 +664,8 @@ def reprocess_observation(
                 target.confirmed_type = new_type
             if data.get("notes"):
                 target.notes.append(str(data["notes"]))
+            # Ручная правка строки/типа — подтверждение менеджера.
+            target.origin = "confirmed"
 
     def resolved_row(
         flat: Any,
@@ -673,7 +702,7 @@ def reprocess_observation(
     }
     unresolved: list[str] = []
     warnings: list[str] = []
-    if dimensions["depth_mm"] is None:
+    if depth_required and dimensions["depth_mm"] is None:
         unresolved.append("depth_mm")
     if dimensions["width_mm"] is None:
         missing_width_zones = [
@@ -764,6 +793,7 @@ def reprocess_observation(
 
     module_dicts = [module_to_dict(module) for module in modules]
     sales_rows = recognition_modules_to_sales_rows(module_dicts)
+    provenance = _provenance_summary(module_dicts)
     object_drafts = []
     primary_set = set(scaling.get("primary_groups") or [])
     for number, group in enumerate(groups, start=1):
@@ -812,6 +842,7 @@ def reprocess_observation(
         "objects": object_drafts,
         "modules": module_dicts,
         "sales_rows": sales_rows,
+        "provenance": provenance,
         "results_are_editable": True,
         "observation_accounting": accounting,
         "boundary_merges": merges,
@@ -821,6 +852,50 @@ def reprocess_observation(
         "raw_observation": raw,
     }
     return result
+
+
+def _provenance_summary(modules: list[dict[str, Any]]) -> dict[str, Any]:
+    """Разделить элементы на распознанные, предложенные и подтверждённые.
+
+    Синтетическая створка витрины не считается прямым успехом модели:
+    она попадает в `proposed`, даже если её bounding box получен делением
+    recognised-наблюдения.
+    """
+    summary: dict[str, Any] = {
+        "recognized": {"elements": 0, "doors": 0, "drawers": 0, "glass": 0},
+        "proposed": {"elements": 0, "doors": 0, "drawers": 0, "glass": 0},
+        "confirmed": {"elements": 0, "doors": 0, "drawers": 0, "glass": 0},
+        "synthetic": 0,
+        "modules": {"recognized": 0, "proposed": 0, "confirmed": 0},
+    }
+    for module in modules or []:
+        origin = str(module.get("origin") or "recognized")
+        if origin not in summary["modules"]:
+            origin = "recognized"
+        summary["modules"][origin] += 1
+        for child in module.get("children") or []:
+            if not isinstance(child, dict):
+                continue
+            child_origin = str(child.get("origin") or "recognized")
+            if child_origin not in {"recognized", "proposed", "confirmed"}:
+                child_origin = "recognized"
+            if child.get("synthetic") and child_origin == "recognized":
+                child_origin = "proposed"
+            bucket = summary[child_origin]
+            bucket["elements"] += 1
+            kind = str(child.get("kind") or "").lower()
+            if kind in {"door", "glass"}:
+                bucket["doors"] += 1
+            if kind == "glass" or child.get("is_glass"):
+                bucket["glass"] += 1
+            if kind == "drawer":
+                bucket["drawers"] += max(
+                    1, int(child.get("drawer_count") or 1)
+                )
+            if child.get("synthetic"):
+                summary["synthetic"] += 1
+    return summary
+
 
 def load_saved_observation(run_directory: Path) -> dict[str, Any] | None:
     """Найти сохранённый ответ модели в каталоге трассы."""

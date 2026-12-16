@@ -7,6 +7,15 @@
 > Последняя сверка: **2026-11-25** — `pytest` **776 passed, 1 skipped**, покрытие
 > **63 %** (`pytest-cov`), `check_phases` 59/59, `ruff check app` — чисто,
 > `VISION_PROVIDER=deepseek` в `.env`. HEAD `6e897e0`, ветка `commit-changes`.
+> **Этап 8 (2026-12-17, от `c7d8c03`):** `pytest` **1573 passed, 1 skipped**,
+> `ruff check app` чисто, `check_phases` 59/59. Основное распознавание и
+> `reprocess_observation` сведены к одному пути; добавлены стабильные
+> `source_index`, `FrontObservation.bbox_dict()`, происхождение
+> `recognized/proposed/confirmed`, версионированный кэш реконструкции,
+> Web-рабочий стол `/recognition-workbench` (корпуса, содержимое,
+> выборочное уточнение, merge/split/delete/add, размеры, три варианта).
+> Платных запросов не было; цель F1 ≥95% не объявлена выполненной.
+> Отчёт: `docs/sales_rules/STAGE8_REPORT_2026-12-17.md`.
 > Запущен `MASTER_IMPLEMENTATION_PLAN.md` (этапы 1–11); Sprint 0 зафиксирован в
 > `docs/plan_v4_sprint0_audit_2026-11-24.md`. Закрыт слой импорта
 > (`app/services/importing/`, 13 тестов): изображения, PDF, выгрузка ПРО100.

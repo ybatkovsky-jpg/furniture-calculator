@@ -38,6 +38,19 @@ def _zone(facade: Any) -> str:
     return str(getattr(facade, "zone", "lower") or "lower")
 
 
+def _source_index(facade: Any) -> Any:
+    """Исходный ID фасада (source_index/index) для трассы и UI."""
+    for name in ("source_index", "index"):
+        value = (
+            facade.get(name)
+            if isinstance(facade, dict)
+            else getattr(facade, name, None)
+        )
+        if value is not None:
+            return value
+    return None
+
+
 def split_clusters(facades: list[Any], gap_pct: float = GAP_PCT) -> list[list[Any]]:
     """Разбить фасады на группы по горизонтальным разрывам."""
     if not facades:
@@ -101,6 +114,8 @@ def select_main_projection(
     info["chosen"] = best
     info["dropped_observations"] = [
         {
+            "index": _source_index(facade),
+            "id": _source_index(facade),
             "projection_id": f"cluster-{index}",
             "zone": _zone(facade),
             "width_mm": _field(facade, "width_mm"),
@@ -159,6 +174,7 @@ def select_main_projection(
             if not duplicate:
                 chosen.append(facade)
                 chosen_penals.append(facade)
+    info["kept_indices"] = [_source_index(facade) for facade in chosen]
     return chosen, info
 
 

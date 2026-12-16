@@ -37,9 +37,15 @@ CACHE_DIR = Path(__file__).resolve().parents[2] / "data" / "recognition_cache"
 
 CACHE_ALGORITHM_VERSION = "cache-v2"
 OCR_VERSION = "tesseract-5.4"
-RECONSTRUCTION_VERSION = "module-match-2026-12-13"
+RECONSTRUCTION_VERSION = "reconstruct-stage8-2026-12-17"
 MODULE_LIBRARY_VERSION = "2026-12-13"
 SCHEMA_VERSION = "1.0"
+
+# Кэш реконструкции хранится отдельно от ответа модели: сырые наблюдения
+# можно переиспользовать, даже когда алгоритм пересборки корпусов изменился.
+RECONSTRUCTION_CACHE_DIR = (
+    Path(__file__).resolve().parents[2] / "data" / "reconstruction_cache"
+)
 
 
 def cache_versions() -> dict[str, str]:
@@ -68,6 +74,85 @@ def cache_versions() -> dict[str, str]:
 def versions_hash() -> str:
     payload = json.dumps(cache_versions(), sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:8]
+
+
+def reconstruction_key(
+    raw_observation: dict[str, Any],
+    params: dict[str, Any] | None = None,
+    *,
+    version: str | None = None,
+) -> str:
+    """Ключ кэша реконструкции: сырые наблюдения + параметры + версия."""
+    payload = {
+        "raw": raw_observation,
+        "params": params or {},
+        "version": version or RECONSTRUCTION_VERSION,
+    }
+    encoded = json.dumps(
+        payload, sort_keys=True, ensure_ascii=False, default=str
+    ).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()[:24]
+
+
+def reconstruction_cache_path(
+    raw_observation: dict[str, Any],
+    params: dict[str, Any] | None = None,
+    *,
+    version: str | None = None,
+) -> Path:
+    return RECONSTRUCTION_CACHE_DIR / (
+        f"{reconstruction_key(raw_observation, params, version=version)}_"
+        f"{(version or RECONSTRUCTION_VERSION)[:12]}.json"
+    )
+
+
+def load_reconstruction(
+    raw_observation: dict[str, Any],
+    params: dict[str, Any] | None = None,
+    *,
+    version: str | None = None,
+) -> dict[str, Any] | None:
+    """Прочитать результат пересборки, только если совпала версия."""
+    path = reconstruction_cache_path(raw_observation, params, version=version)
+    try:
+        record = json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError, ValueError, OSError):
+        return None
+    if not isinstance(record, dict):
+        return None
+    expected = version or RECONSTRUCTION_VERSION
+    if record.get("reconstruction_version") != expected:
+        return None
+    result = record.get("result")
+    return result if isinstance(result, dict) else None
+
+
+def save_reconstruction(
+    raw_observation: dict[str, Any],
+    result: dict[str, Any],
+    params: dict[str, Any] | None = None,
+    *,
+    version: str | None = None,
+) -> Path:
+    RECONSTRUCTION_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    path = reconstruction_cache_path(raw_observation, params, version=version)
+    record = {
+        "reconstruction_version": version or RECONSTRUCTION_VERSION,
+        "params": params or {},
+        "raw_sha256": hashlib.sha256(
+            json.dumps(
+                raw_observation, sort_keys=True, ensure_ascii=False, default=str
+            ).encode("utf-8")
+        ).hexdigest(),
+        "result": result,
+        "saved_at": datetime.now(UTC).isoformat(),
+    }
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(
+        json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    tmp.replace(path)
+    return path
 
 
 def image_key(image_path) -> str:
@@ -113,6 +198,16 @@ def load(image_path, prompt_text) -> dict | None:
         data = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             raise TypeError("корень кэша — не объект")
+        versions = data.get("versions")
+        if isinstance(versions, dict):
+            recorded = versions.get("reconstruction")
+            if recorded and recorded != RECONSTRUCTION_VERSION:
+                logger.info(
+                    "Кэш %s собран другой версией реконструкции (%s != %s) — "
+                    "считаем промахом",
+                    path.name, recorded, RECONSTRUCTION_VERSION,
+                )
+                return None
         return data
     except FileNotFoundError:
         return None
@@ -173,6 +268,7 @@ def save(
         "versions": cache_versions(),
         "raw_observation": raw or {},
         "reconstruction": data,
+        "reconstruction_version": RECONSTRUCTION_VERSION,
         "stage": "manager_confirmed" if approved else "reconstructed",
         "data": data,
         "approved": bool(approved),

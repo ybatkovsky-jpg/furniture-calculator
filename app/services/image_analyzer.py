@@ -94,6 +94,8 @@ class RecognizedModule:
     # Модуль остаётся самостоятельным объектом, а фасады не теряются
     # при фильтрации kind.
     children: list[dict[str, Any]] = field(default_factory=list)
+    # Происхождение результата: recognized | proposed | confirmed.
+    origin: str = "recognized"
 
 
 @dataclass
@@ -1339,9 +1341,23 @@ class GeminiImageAnalyzer:
                     )
                     total_width_mm = int(widest)
 
+            # Единая реконструкция: тот же путь, что и ручная повторная
+            # обработка сохранённых наблюдений. Основное распознавание и
+            # reprocess больше не расходятся в масштабе рядов, стабильных ID
+            # фасадов и составе корпусов.
+            modules: list[RecognizedModule] = []
+            if total_width_mm > 0 and facades_data:
+                modules, _reconstruction, _row_heights = (
+                    self._reconstruct_modules_from_observation(
+                        data, total_width_mm, heights_mm, zone_type, trace=trace
+                    )
+                )
+
+            # Запасной путь для ответов, которые не удалось пересобрать
+            # единой реконструкцией: прежний scale_calc + группировка.
             # Если есть и габарит, и bbox-данные → точные размеры через scale_calc
             scaled_facades = []
-            if total_width_mm > 0 and facades_data:
+            if total_width_mm > 0 and facades_data and not modules:
                 # Высоты рядов (lower/upper/penal), прочитанные моделью с чертежа,
                 # передаём в scale_calc — иначе берутся константы 716/596/2500.
                 # Защита от явно абсурдных значений (0/1/9999 от модели).
@@ -1477,7 +1493,7 @@ class GeminiImageAnalyzer:
                     return [], zone_type, materials, "low", meta
                 return [], zone_type, materials, "low"
 
-            if not scaled_facades:
+            if not modules and not scaled_facades:
                 logger.warning("Не удалось вычислить размеры — вернусь к стандартным")
                 if trace is not None:
                     try:
@@ -1505,14 +1521,15 @@ class GeminiImageAnalyzer:
                         drawer_counts[int(key)] = max(1, int(value))
                     except (TypeError, ValueError):
                         continue
-            modules = self._facades_to_modules(
-                scaled_facades,
-                zone_type,
-                glass_indices,
-                drawer_indices,
-                drawer_counts,
-                trace=trace,
-            )
+            if not modules:
+                modules = self._facades_to_modules(
+                    scaled_facades,
+                    zone_type,
+                    glass_indices,
+                    drawer_indices,
+                    drawer_counts,
+                    trace=trace,
+                )
             if trace is not None:
                 try:
                     trace.stage(
@@ -1831,6 +1848,77 @@ class GeminiImageAnalyzer:
             "manager_questions": confirmation_questions(modules),
         }
 
+    def _reconstruct_modules_from_observation(
+        self,
+        data: dict[str, Any],
+        total_width_mm: float,
+        heights_mm: dict[str, Any] | None,
+        zone_type: str | None = None,
+        trace: Any = None,
+    ) -> tuple[list[RecognizedModule], dict[str, Any], dict[str, int]]:
+        """Собрать модули тем же путём, что и повторная обработка.
+
+        Возвращает (модули, результат реконструкции, высоты рядов).
+        """
+        def plausible_height(value: Any) -> int | None:
+            if value is None or isinstance(value, bool):
+                return None
+            try:
+                number = int(value)
+            except (TypeError, ValueError):
+                return None
+            return number if 200 <= number <= 2900 else None
+
+        default_heights = {"lower": 716, "upper": 596, "penal": 2500}
+        row_heights = {
+            zone: plausible_height((heights_mm or {}).get(zone)) or default
+            for zone, default in default_heights.items()
+        }
+        from app.services.recognition_replay import reprocess_observation
+
+        reconstruction = reprocess_observation(
+            data,
+            width_mm=total_width_mm,
+            height_mm=None,
+            depth_mm=None,
+            row_heights=row_heights,
+            zone_type=zone_type,
+            depth_required=False,
+        )
+        modules = recognition_cache.dicts_to_modules(
+            reconstruction.get("modules") or []
+        )
+        if trace is not None:
+            try:
+                trace.stage(
+                    "reconstruct_observation",
+                    total_width_mm=total_width_mm,
+                    status=reconstruction.get("status"),
+                    row_heights_mm=row_heights,
+                    objects=reconstruction.get("objects") or [],
+                    modules=reconstruction.get("modules") or [],
+                    provenance=reconstruction.get("provenance") or {},
+                    unresolved=reconstruction.get("unresolved") or [],
+                    warnings=reconstruction.get("warnings") or [],
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning(
+                    "Не удалось записать реконструкцию трассы: %s", exc
+                )
+        scaling = reconstruction.get("scaling") or {}
+        projections = scaling.get("projections") or []
+        if modules:
+            self._projection = {
+                "clusters": max(1, len(projections)) if projections else 1,
+                "chosen": 0,
+                "reason": "единая реконструкция наблюдений",
+                "projections": projections,
+                "primary_groups": scaling.get("primary_groups") or [],
+                "dropped_observations": [],
+                "dropped_zones": {},
+            }
+        return modules, reconstruction, row_heights
+
     def _facades_to_modules(
         self,
         scaled_facades: list,
@@ -1864,6 +1952,9 @@ class GeminiImageAnalyzer:
 
         observations: list[FrontObservation] = []
         for position, sf in enumerate(scaled_facades, start=1):
+            source_index = getattr(sf, "source_index", 0) or position
+            if source_index <= 0:
+                source_index = position
             kind = str(getattr(sf, "element_kind", "door") or "door").lower()
             if kind not in {
                 "door", "glass", "drawer", "niche", "appliance", "panel",
@@ -1871,15 +1962,18 @@ class GeminiImageAnalyzer:
                 # Неизвестный тип не теряем: это дочерний элемент/объект,
                 # который менеджер сможет переклассифицировать.
                 kind = "panel"
-            is_glass = position in glass_indices or kind == "glass"
+            is_glass = source_index in glass_indices or kind == "glass"
             drawer_count = 0
-            if position in drawer_indices or kind == "drawer":
+            if source_index in drawer_indices or kind == "drawer":
                 try:
-                    drawer_count = max(1, int(drawer_counts.get(position, 1)))
+                    drawer_count = max(
+                        1, int(drawer_counts.get(source_index, 1))
+                    )
                 except (TypeError, ValueError):
                     drawer_count = 1
             observations.append(FrontObservation(
                 index=position,
+                source_index=source_index,
                 zone=getattr(sf, "zone", "lower"),
                 kind=kind,
                 bbox_x_pct=float(getattr(sf, "bbox_x_pct", 0.0) or 0.0),
@@ -1934,14 +2028,18 @@ class GeminiImageAnalyzer:
                 )
 
         corrected_indices = {
-            position
+            (getattr(sf, "source_index", 0) or position)
             for position, sf in enumerate(scaled_facades, start=1)
             if getattr(sf, "corrected", False)
         }
         notes_by_group: dict[int, list[str]] = {}
         for group_index, group in enumerate(groups):
             notes: list[str] = []
-            if any(child.index in corrected_indices for child in group.children):
+            if any(
+                child.source_index in corrected_indices
+                or child.index in corrected_indices
+                for child in group.children
+            ):
                 # Коррекция ширины уже отмечается в фасаде; переносим
                 # предупреждение только в корпус с исправленным элементом.
                 notes.append(

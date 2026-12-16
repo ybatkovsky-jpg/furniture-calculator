@@ -150,6 +150,7 @@ from app.services.web_quote_versions import (
     save_web_quote_version,
 )
 from app.web import annotation as annotation_web
+from app.web import workbench as workbench_web
 from app.web.auth import (
     ManagerIdentity,
     clear_session_response,
@@ -308,6 +309,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.include_router(annotation_web.router)
+app.include_router(workbench_web.router)
 
 
 @app.exception_handler(PolicyUnavailableError)

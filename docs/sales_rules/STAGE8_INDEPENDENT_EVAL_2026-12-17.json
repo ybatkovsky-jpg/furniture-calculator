@@ -1,0 +1,601 @@
+{
+  "date": "2026-12-17",
+  "network_calls": 0,
+  "new_paid_requests": 0,
+  "reference_check": {
+    "verified": true,
+    "samples": [
+      {
+        "id": "E2E-01",
+        "verified": true,
+        "issues": [],
+        "objects": 4,
+        "fronts": 7,
+        "counts": {
+          "door": 6,
+          "glass": 1
+        }
+      },
+      {
+        "id": "E2E-02",
+        "verified": true,
+        "issues": [],
+        "objects": 4,
+        "fronts": 25,
+        "counts": {
+          "drawer": 20,
+          "door": 4,
+          "glass": 1
+        }
+      },
+      {
+        "id": "REAL-01",
+        "verified": true,
+        "issues": [],
+        "objects": 10,
+        "fronts": 18,
+        "counts": {
+          "door": 16,
+          "glass": 2
+        }
+      },
+      {
+        "id": "REAL-02",
+        "verified": true,
+        "issues": [],
+        "objects": 7,
+        "fronts": 13,
+        "counts": {
+          "door": 13
+        }
+      },
+      {
+        "id": "REAL-03",
+        "verified": true,
+        "issues": [],
+        "objects": 4,
+        "fronts": 27,
+        "counts": {
+          "door": 7,
+          "drawer": 20
+        }
+      }
+    ]
+  },
+  "validation_sample": {
+    "samples": [
+      {
+        "id": "E2E-01",
+        "labels": {
+          "carcasses": 4,
+          "doors": 6,
+          "drawers": 0,
+          "glass": 1
+        },
+        "status": "no_saved_answer_for_this_svg_sheet",
+        "saved_answers_for_other_images": [],
+        "why_not_comparable": "сохранённого ответа модели для листа нет"
+      },
+      {
+        "id": "E2E-02",
+        "labels": {
+          "carcasses": 4,
+          "doors": 4,
+          "drawers": 20,
+          "glass": 1
+        },
+        "status": "no_saved_answer_for_this_svg_sheet",
+        "saved_answers_for_other_images": [],
+        "why_not_comparable": "сохранённого ответа модели для листа нет"
+      },
+      {
+        "id": "REAL-01",
+        "labels": {
+          "carcasses": 10,
+          "doors": 16,
+          "drawers": 0,
+          "glass": 2
+        },
+        "status": "no_saved_answer_for_this_svg_sheet",
+        "saved_answers_for_other_images": [
+          "RECOGNITION_openai_gpt-6-luna.json",
+          "RECOGNITION_qwen_qwen3-vl-235b-a22b-instruct.json"
+        ],
+        "why_not_comparable": "сохранённые ответы модели относятся к исходным изображениям проекта (data/real_projects), а не к SVG-листу, построенному из B3D; координаты этих изображений не совпадают"
+      },
+      {
+        "id": "REAL-02",
+        "labels": {
+          "carcasses": 7,
+          "doors": 13,
+          "drawers": 0,
+          "glass": 0
+        },
+        "status": "no_saved_answer_for_this_svg_sheet",
+        "saved_answers_for_other_images": [
+          "RECOGNITION_openai_gpt-6-luna.json",
+          "RECOGNITION_qwen_qwen3-vl-235b-a22b-instruct.json"
+        ],
+        "why_not_comparable": "сохранённые ответы модели относятся к исходным изображениям проекта (data/real_projects), а не к SVG-листу, построенному из B3D; координаты этих изображений не совпадают"
+      },
+      {
+        "id": "REAL-03",
+        "labels": {
+          "carcasses": 4,
+          "doors": 7,
+          "drawers": 20,
+          "glass": 0
+        },
+        "status": "no_saved_answer_for_this_svg_sheet",
+        "saved_answers_for_other_images": [
+          "RECOGNITION_openai_gpt-6-luna.json",
+          "RECOGNITION_qwen_qwen3-vl-235b-a22b-instruct.json"
+        ],
+        "why_not_comparable": "сохранённые ответы модели относятся к исходным изображениям проекта (data/real_projects), а не к SVG-листу, построенному из B3D; координаты этих изображений не совпадают"
+      }
+    ],
+    "saved_answer_files": {
+      "REAL-01": [
+        "data\\real_projects\\REAL-01\\RECOGNITION_openai_gpt-6-luna.json",
+        "data\\real_projects\\REAL-01\\RECOGNITION_qwen_qwen3-vl-235b-a22b-instruct.json"
+      ],
+      "REAL-02": [
+        "data\\real_projects\\REAL-02\\RECOGNITION_openai_gpt-6-luna.json",
+        "data\\real_projects\\REAL-02\\RECOGNITION_qwen_qwen3-vl-235b-a22b-instruct.json"
+      ],
+      "REAL-03": [
+        "data\\real_projects\\REAL-03\\RECOGNITION_openai_gpt-6-luna.json",
+        "data\\real_projects\\REAL-03\\RECOGNITION_qwen_qwen3-vl-235b-a22b-instruct.json"
+      ]
+    }
+  },
+  "original_five_sheets": {
+    "count": 5,
+    "note": "Пять оригинальных листов альбома (0001, 0002, 0004, 0010, 0011), не SVG, сформированные из B3D; использованы сохранённые ответы, сети нет. Координатной bbox-разметки для этих листов нет.",
+    "rows": [
+      {
+        "id": "album-page-0001",
+        "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0001.jpg",
+        "source": "сохранённый raw_observation из data/recognition_cache",
+        "width_label_mm": 1650,
+        "width_predicted_mm": 1650,
+        "width_relative_error": 0.0,
+        "doors_label": 2,
+        "doors_recognized": 2,
+        "doors_with_proposals": 2,
+        "door_error": 0,
+        "modules": 2,
+        "objects": 2,
+        "lost_after_grouping": 0,
+        "provenance": {
+          "recognized": {
+            "elements": 4,
+            "doors": 2,
+            "drawers": 2,
+            "glass": 0
+          },
+          "proposed": {
+            "elements": 0,
+            "doors": 0,
+            "drawers": 0,
+            "glass": 0
+          },
+          "confirmed": {
+            "elements": 0,
+            "doors": 0,
+            "drawers": 0,
+            "glass": 0
+          },
+          "synthetic": 0,
+          "modules": {
+            "recognized": 2,
+            "proposed": 0,
+            "confirmed": 0
+          }
+        }
+      },
+      {
+        "id": "album-page-0002",
+        "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0002.jpg",
+        "source": "сохранённый raw_observation из data/recognition_cache",
+        "width_label_mm": 4860,
+        "width_predicted_mm": 4860,
+        "width_relative_error": 0.0,
+        "doors_label": 15,
+        "doors_recognized": 12,
+        "doors_with_proposals": 12,
+        "door_error": -3,
+        "modules": 7,
+        "objects": 7,
+        "lost_after_grouping": 0,
+        "provenance": {
+          "recognized": {
+            "elements": 14,
+            "doors": 12,
+            "drawers": 0,
+            "glass": 0
+          },
+          "proposed": {
+            "elements": 0,
+            "doors": 0,
+            "drawers": 0,
+            "glass": 0
+          },
+          "confirmed": {
+            "elements": 0,
+            "doors": 0,
+            "drawers": 0,
+            "glass": 0
+          },
+          "synthetic": 0,
+          "modules": {
+            "recognized": 7,
+            "proposed": 0,
+            "confirmed": 0
+          }
+        }
+      },
+      {
+        "id": "album-page-0004",
+        "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0004.jpg",
+        "source": "сохранённый raw_observation из data/recognition_cache",
+        "width_label_mm": 1830,
+        "width_predicted_mm": 1830,
+        "width_relative_error": 0.0,
+        "doors_label": 2,
+        "doors_recognized": 1,
+        "doors_with_proposals": 1,
+        "door_error": -1,
+        "modules": 2,
+        "objects": 2,
+        "lost_after_grouping": 0,
+        "provenance": {
+          "recognized": {
+            "elements": 2,
+            "doors": 1,
+            "drawers": 1,
+            "glass": 0
+          },
+          "proposed": {
+            "elements": 0,
+            "doors": 0,
+            "drawers": 0,
+            "glass": 0
+          },
+          "confirmed": {
+            "elements": 0,
+            "doors": 0,
+            "drawers": 0,
+            "glass": 0
+          },
+          "synthetic": 0,
+          "modules": {
+            "recognized": 2,
+            "proposed": 0,
+            "confirmed": 0
+          }
+        }
+      },
+      {
+        "id": "album-page-0010",
+        "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0010.jpg",
+        "source": "сохранённый raw_observation из data/recognition_cache",
+        "width_label_mm": 1260,
+        "width_predicted_mm": 1260,
+        "width_relative_error": 0.0,
+        "doors_label": null,
+        "doors_recognized": 4,
+        "doors_with_proposals": 4,
+        "door_error": null,
+        "modules": 1,
+        "objects": 1,
+        "lost_after_grouping": 0,
+        "provenance": {
+          "recognized": {
+            "elements": 4,
+            "doors": 4,
+            "drawers": 0,
+            "glass": 0
+          },
+          "proposed": {
+            "elements": 0,
+            "doors": 0,
+            "drawers": 0,
+            "glass": 0
+          },
+          "confirmed": {
+            "elements": 0,
+            "doors": 0,
+            "drawers": 0,
+            "glass": 0
+          },
+          "synthetic": 0,
+          "modules": {
+            "recognized": 1,
+            "proposed": 0,
+            "confirmed": 0
+          }
+        }
+      },
+      {
+        "id": "album-page-0011",
+        "image": "input_images\\Альбом чертежей Рокоссовского-59-79_page-0011.jpg",
+        "source": "сохранённый raw_observation из data/recognition_cache",
+        "width_label_mm": 1581,
+        "width_predicted_mm": 1581,
+        "width_relative_error": 0.0,
+        "doors_label": 3,
+        "doors_recognized": 5,
+        "doors_with_proposals": 5,
+        "door_error": 2,
+        "modules": 4,
+        "objects": 4,
+        "lost_after_grouping": 0,
+        "provenance": {
+          "recognized": {
+            "elements": 7,
+            "doors": 5,
+            "drawers": 0,
+            "glass": 0
+          },
+          "proposed": {
+            "elements": 0,
+            "doors": 0,
+            "drawers": 0,
+            "glass": 0
+          },
+          "confirmed": {
+            "elements": 0,
+            "doors": 0,
+            "drawers": 0,
+            "glass": 0
+          },
+          "synthetic": 0,
+          "modules": {
+            "recognized": 4,
+            "proposed": 0,
+            "confirmed": 0
+          }
+        }
+      }
+    ],
+    "summary": {
+      "width_measured": 5,
+      "width_mae_relative": 0.0,
+      "door_measured": 4,
+      "door_exact": 1,
+      "door_false": 2,
+      "door_missed": 4,
+      "total_lost_after_grouping": 0
+    },
+    "real_projects_available": [
+      "REAL-01",
+      "REAL-02",
+      "REAL-03"
+    ],
+    "limitation": "Исходные проекты дизайнеров .sto не изменялись; пригодных сохранённых ответов моделей по ним в рабочем каталоге только для REAL-01…REAL-03 (data/real_projects, каталог не в Git). Ещё два оригинальных проекта с сохранёнными ответами не найдены."
+  },
+  "real_original_projects": {
+    "note": "Три сохранённых ответа по исходным изображениям REAL-01…03 сверены с CONFIRMED.json (подтверждённый менеджером состав). Координатной разметки в CONFIRMED.json нет, поэтому bbox-F1 не считается; F1 по количеству — диагностическая, не целевая.",
+    "rows": [
+      {
+        "project": "REAL-01",
+        "source_image": "candidate_0.png",
+        "answer_file": "data\\real_projects\\REAL-01\\RECOGNITION_openai_gpt-6-luna.json",
+        "answer_model": "openai/gpt-6-luna",
+        "counts": {
+          "modules": {
+            "predicted": 10,
+            "confirmed": 10,
+            "false": 0,
+            "missed": 0,
+            "f1_count": 1.0
+          },
+          "doors": {
+            "predicted": 9,
+            "confirmed": 16,
+            "false": 0,
+            "missed": 7,
+            "f1_count": 0.72
+          },
+          "drawers": {
+            "predicted": 0,
+            "confirmed": 0,
+            "false": 0,
+            "missed": 0,
+            "f1_count": 0.0
+          }
+        },
+        "manual_corrections": {
+          "modules_before": 8,
+          "modules_after": 10,
+          "changed_modules": 10,
+          "changed_fields": 62
+        }
+      },
+      {
+        "project": "REAL-01",
+        "source_image": "candidate_0.png",
+        "answer_file": "data\\real_projects\\REAL-01\\RECOGNITION_qwen_qwen3-vl-235b-a22b-instruct.json",
+        "answer_model": "qwen/qwen3-vl-235b-a22b-instruct",
+        "counts": {
+          "modules": {
+            "predicted": 0,
+            "confirmed": 10,
+            "false": 0,
+            "missed": 10,
+            "f1_count": 0.0
+          },
+          "doors": {
+            "predicted": 0,
+            "confirmed": 16,
+            "false": 0,
+            "missed": 16,
+            "f1_count": 0.0
+          },
+          "drawers": {
+            "predicted": 0,
+            "confirmed": 0,
+            "false": 0,
+            "missed": 0,
+            "f1_count": 0.0
+          }
+        },
+        "manual_corrections": {
+          "modules_before": 8,
+          "modules_after": 10,
+          "changed_modules": 10,
+          "changed_fields": 62
+        }
+      },
+      {
+        "project": "REAL-02",
+        "source_image": "source.png",
+        "answer_file": "data\\real_projects\\REAL-02\\RECOGNITION_openai_gpt-6-luna.json",
+        "answer_model": "openai/gpt-6-luna",
+        "counts": {
+          "modules": {
+            "predicted": 4,
+            "confirmed": 7,
+            "false": 0,
+            "missed": 3,
+            "f1_count": 0.7273
+          },
+          "doors": {
+            "predicted": 9,
+            "confirmed": 13,
+            "false": 0,
+            "missed": 4,
+            "f1_count": 0.8182
+          },
+          "drawers": {
+            "predicted": 3,
+            "confirmed": 0,
+            "false": 3,
+            "missed": 0,
+            "f1_count": 0.0
+          }
+        },
+        "manual_corrections": {
+          "modules_before": 5,
+          "modules_after": 7,
+          "changed_modules": 7,
+          "changed_fields": 50
+        }
+      },
+      {
+        "project": "REAL-02",
+        "source_image": "source.png",
+        "answer_file": "data\\real_projects\\REAL-02\\RECOGNITION_qwen_qwen3-vl-235b-a22b-instruct.json",
+        "answer_model": "qwen/qwen3-vl-235b-a22b-instruct",
+        "counts": {
+          "modules": {
+            "predicted": 1,
+            "confirmed": 7,
+            "false": 0,
+            "missed": 6,
+            "f1_count": 0.25
+          },
+          "doors": {
+            "predicted": 0,
+            "confirmed": 13,
+            "false": 0,
+            "missed": 13,
+            "f1_count": 0.0
+          },
+          "drawers": {
+            "predicted": 1,
+            "confirmed": 0,
+            "false": 1,
+            "missed": 0,
+            "f1_count": 0.0
+          }
+        },
+        "manual_corrections": {
+          "modules_before": 5,
+          "modules_after": 7,
+          "changed_modules": 7,
+          "changed_fields": 50
+        }
+      },
+      {
+        "project": "REAL-03",
+        "source_image": "source.jpg",
+        "answer_file": "data\\real_projects\\REAL-03\\RECOGNITION_openai_gpt-6-luna.json",
+        "answer_model": "openai/gpt-6-luna",
+        "counts": {
+          "modules": {
+            "predicted": 4,
+            "confirmed": 4,
+            "false": 0,
+            "missed": 0,
+            "f1_count": 1.0
+          },
+          "doors": {
+            "predicted": 4,
+            "confirmed": 7,
+            "false": 0,
+            "missed": 3,
+            "f1_count": 0.7273
+          },
+          "drawers": {
+            "predicted": 2,
+            "confirmed": 4,
+            "false": 0,
+            "missed": 2,
+            "f1_count": 0.6667
+          }
+        },
+        "manual_corrections": {
+          "modules_before": 4,
+          "modules_after": 4,
+          "changed_modules": 4,
+          "changed_fields": 27
+        }
+      },
+      {
+        "project": "REAL-03",
+        "source_image": "source.jpg",
+        "answer_file": "data\\real_projects\\REAL-03\\RECOGNITION_qwen_qwen3-vl-235b-a22b-instruct.json",
+        "answer_model": "qwen/qwen3-vl-235b-a22b-instruct",
+        "counts": {
+          "modules": {
+            "predicted": 4,
+            "confirmed": 4,
+            "false": 0,
+            "missed": 0,
+            "f1_count": 1.0
+          },
+          "doors": {
+            "predicted": 4,
+            "confirmed": 7,
+            "false": 0,
+            "missed": 3,
+            "f1_count": 0.7273
+          },
+          "drawers": {
+            "predicted": 4,
+            "confirmed": 4,
+            "false": 0,
+            "missed": 0,
+            "f1_count": 1.0
+          }
+        },
+        "manual_corrections": {
+          "modules_before": 4,
+          "modules_after": 4,
+          "changed_modules": 4,
+          "changed_fields": 27
+        }
+      }
+    ]
+  },
+  "criteria": {
+    "reference_markup_verified": true,
+    "validation_saved_answers_evaluated": false,
+    "five_original_sheets_with_saved_answers": true,
+    "five_original_designer_projects_with_saved_answers": false,
+    "f1_target_95_declared_met": false
+  },
+  "note": "Цель F1 ≥95% не объявляется выполненной: часть сохранённых ответов отсутствует, координатная разметка оригинальных листов не размечена, новые платные запросы не выполнялись."
+}

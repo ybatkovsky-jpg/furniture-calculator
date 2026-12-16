@@ -10,7 +10,16 @@ from math import isfinite
 from typing import Any
 
 from app.domain.nesting import NestingResult, nest_parts_guillotine
-from app.domain.parts import Part, sales_front_dimensions
+from app.domain.parts import sales_front_dimensions
+
+
+@dataclass
+class _FacadeBlank:
+    name: str
+    width_mm: int
+    height_mm: int
+    material: str = "МДФ"
+    quantity: int = 1
 
 
 @dataclass
@@ -72,11 +81,8 @@ def plan_sales_facade_sheets(
             if assigned and str(assigned) != str(selection.get("id") or ""):
                 plan.issues.append(f"{mid}: другой артикул фасада требует отдельного раскроя")
         for index, (_, w, h) in enumerate(dims, 1):
-            parts.append(Part(
-                id=f"{mid}:front:{index}", module_id=mid,
-                name=f"{mid}:front:{index}", material="МДФ",
-                width_mm=w, height_mm=h, thickness_mm=18,
-                material_id=str(selection.get("id") or ""),
+            parts.append(_FacadeBlank(
+                name=f"{mid}:front:{index}", width_mm=w, height_mm=h,
             ))
     if not parts and not plan.issues:
         return plan

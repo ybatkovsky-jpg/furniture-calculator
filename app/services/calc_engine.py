@@ -759,6 +759,8 @@ def _dict_to_recognized_module(m: dict):
         construction=m.get("construction"),
         assumptions=list(m.get("assumptions") or []),
         needs_confirmation=bool(m.get("needs_confirmation", False)),
+        sales_fronts=m.get("sales_fronts"),
+        sales_explicit_shelves=m.get("sales_explicit_shelves") is True,
     )
 
 

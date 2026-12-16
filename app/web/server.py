@@ -26,6 +26,7 @@ from urllib.parse import quote
 
 from fastapi import Body, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from PIL import Image
 from sqlalchemy import text
 
 from app.config import settings
@@ -112,6 +113,11 @@ from app.services.recognition_engine import (
 )
 from app.services.recognition_hybrid import refine_prediction
 from app.services.recognition_twopass import run_two_pass
+from app.services.recognition_view import (
+    analyze_view,
+    crop_view,
+    map_prediction_to_page,
+)
 from app.services.template_filler import fill_template_from_quote
 from app.services.web_quote_store import load_web_quote, save_web_quote
 from app.services.web_quote_versions import (
@@ -1946,23 +1952,45 @@ async def _analyze_experimental_image_path(
     mode: str,
     domain: str,
     owner: str = "",
+    view_bbox: list[float] | None = None,
 ) -> dict[str, Any]:
     """Экспериментальный Web-контур: structured или two_pass."""
     if mode == "two_pass":
+        input_path = image_path
+        if view_bbox:
+            input_path = crop_view(
+                image_path, view_bbox,
+                OUT_DIR / f"{uuid.uuid4().hex}_view.jpg",
+            )
         trace = await asyncio.to_thread(
             run_two_pass,
-            image_path,
+            input_path,
             model=PRIMARY_MODEL,
             domain=domain,
         )
         raw = trace["merged"]
+        if view_bbox:
+            with Image.open(image_path) as image:
+                page_size = image.size
+            raw = map_prediction_to_page(
+                raw, view_bbox, page_size
+            )
     else:
-        result = await asyncio.to_thread(
-            analyze_structured,
-            image_path,
-            domain=domain,
-        )
-        raw = result["result"]
+        if view_bbox:
+            result = await asyncio.to_thread(
+                analyze_view,
+                image_path, view_bbox,
+                crop_path=OUT_DIR / f"{uuid.uuid4().hex}_view.jpg",
+                domain=domain,
+            )
+            raw = result["result"]
+        else:
+            result = await asyncio.to_thread(
+                analyze_structured,
+                image_path,
+                domain=domain,
+            )
+            raw = result["result"]
     raw = await asyncio.to_thread(
         refine_prediction, raw, image_path
     )
@@ -2032,6 +2060,7 @@ async def analyze(
     file: UploadFile = File(...),  # noqa: B008
     mode: str = Form(""),
     domain: str = Form("drawing"),
+    view_bbox: str = Form(""),
 ) -> JSONResponse:
     """Принять изображение, распознать состав и посчитать смету (старый путь)."""
     _check_recognition_rate(request)
@@ -2050,12 +2079,31 @@ async def analyze(
         raise HTTPException(500, f"Не удалось сохранить файл: {exc}") from exc
 
     selected_mode = (mode or settings.recognition_web_mode or "default").strip().lower()
+    parsed_view: list[float] | None = None
+    if view_bbox.strip():
+        try:
+            parsed_view = [
+                float(value) for value in view_bbox.replace(";", ",").split(",")
+            ]
+        except ValueError as exc:
+            raise HTTPException(
+                400, "view_bbox должен быть x,y,w,h в пикселях"
+            ) from exc
+        if (
+            len(parsed_view) != 4
+            or parsed_view[2] <= 0
+            or parsed_view[3] <= 0
+        ):
+            raise HTTPException(
+                400, "view_bbox должен быть x,y,w,h в пикселях"
+            )
     if selected_mode in {"structured", "two_pass", "hybrid"}:
         data = await _analyze_experimental_image_path(
             temp_path,
             mode=selected_mode,
             domain=domain,
             owner=require_manager(request).id,
+            view_bbox=parsed_view,
         )
     else:
         data = await _analyze_image_path(

@@ -57,8 +57,8 @@ def crop_view(
     target.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(image_path) as image:
         image.crop((
-            int(round(sx)), int(round(sy)),
-            int(round(sx + sw)), int(round(sy + sh)),
+            round(sx), round(sy),
+            round(sx + sw), round(sy + sh),
         )).save(target)
     return target
 

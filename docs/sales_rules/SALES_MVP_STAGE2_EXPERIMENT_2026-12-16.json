@@ -476,14 +476,25 @@
   "hardware": 45363.0,
   "self_cost": 123763.0,
   "cost_block": {
+   "СЕБЕСТОИМОСТЬ": 123763.0,
+   "ИЗГОТОВЛЕНИЕ": 99011.0,
+   "МОНТАЖ": 68070.0,
    "ЗАМЕР": 2500.0,
-   "ДОСТАВКА": 10000.0
+   "ДОСТАВКА": 10000.0,
+   "ПРОЕКТИРОВКА": 9902.0,
+   "ПРОЧИЕ РАСХОДЫ": 6189.0,
+   "ИТОГО:": 415266.0,
+   "ПЛАНИРУЕМАЯ ПРИБЫЛЬ": 95831.0,
+   "ТЕХНИЧЕСКИЙ ДИРЕКТОР": 6229.0,
+   "МЕНЕДЖЕР": 0.0,
+   "ИТОГО за наличку:": 421495.0,
+   "безнал:": 476289.35
   },
   "split_basis": "материалы: ЛДСП, кромка, ХДФ, плитный МДФ, алюминивый фасад, столешница; фурнитура: петли, ящики, GOLA/цоколь, LED, комплектующие, кухонный стандарт"
  },
  "historical_comparable_estimate": {
-  "cost_price": 86738.95,
-  "final_cash": 289513.95,
+  "cost_price": 99977.04,
+  "final_cash": 331546.04,
   "lines": [
    {
     "kind": "ldsp",
@@ -548,13 +559,13 @@
    {
     "kind": "facade",
     "name": "Фасады EVOGLOSS 18мм",
-    "quantity": 2.792,
-    "unit": "м²",
-    "unit_price": 2049.18,
-    "amount": 5721.31,
+    "quantity": 2.0,
+    "unit": "лист",
+    "unit_price": 7000.0,
+    "amount": 14000.0,
     "price_source": "selected",
     "sku": "",
-    "price_item_id": null,
+    "price_item_id": 306,
     "missing": false
    },
    {
@@ -632,10 +643,10 @@
    {
     "kind": "led",
     "name": "LED-лента",
-    "quantity": 2.17,
+    "quantity": 3.77,
     "unit": "м",
     "unit_price": 364.0,
-    "amount": 789.88,
+    "amount": 1372.28,
     "price_source": "price_book",
     "sku": "",
     "price_item_id": null,
@@ -644,10 +655,10 @@
    {
     "kind": "led",
     "name": "Профиль для подсветки (3 м)",
-    "quantity": 1.0,
+    "quantity": 2.0,
     "unit": "шт",
     "unit_price": 1651.0,
-    "amount": 1651.0,
+    "amount": 3302.0,
     "price_source": "price_book",
     "sku": "",
     "price_item_id": null,
@@ -656,10 +667,10 @@
    {
     "kind": "led",
     "name": "Блок питания LED",
-    "quantity": 1.0,
+    "quantity": 2.0,
     "unit": "шт",
     "unit_price": 1171.0,
-    "amount": 1171.0,
+    "amount": 2342.0,
     "price_source": "price_book",
     "sku": "",
     "price_item_id": null,
@@ -668,10 +679,10 @@
    {
     "kind": "led",
     "name": "Датчик LED",
-    "quantity": 1.0,
+    "quantity": 2.0,
     "unit": "шт",
     "unit_price": 1555.0,
-    "amount": 1555.0,
+    "amount": 3110.0,
     "price_source": "price_book",
     "sku": "",
     "price_item_id": null,
@@ -944,8 +955,8 @@
    "engine_lines": [
     "Фасады EVOGLOSS 18мм"
    ],
-   "engine_amount": 5721.31,
-   "delta": -15278.69,
+   "engine_amount": 14000.0,
+   "delta": -7000.0,
    "cause": "историческая смета округляет МДФ до целых листов; движок — по площади фасадов"
   },
   {
@@ -1087,8 +1098,8 @@
    "engine_lines": [
     "Блок питания LED"
    ],
-   "engine_amount": 1171.0,
-   "delta": -1171.0,
+   "engine_amount": 2342.0,
+   "delta": 0.0,
    "cause": "число блоков питания: авто-расчёт 1 против 2 в истории"
   },
   {
@@ -1105,8 +1116,8 @@
    "engine_lines": [
     "Профиль для подсветки (3 м)"
    ],
-   "engine_amount": 1651.0,
-   "delta": -1651.0,
+   "engine_amount": 3302.0,
+   "delta": 0.0,
    "cause": "число профилей подсветки: 1 по расчёту 0,7 длины против 2 в истории"
   },
   {
@@ -1123,8 +1134,8 @@
    "engine_lines": [
     "Датчик LED"
    ],
-   "engine_amount": 1555.0,
-   "delta": -1555.0,
+   "engine_amount": 3110.0,
+   "delta": 0.0,
    "cause": "число датчиков: авто-расчёт 1 против 2 в истории"
   },
   {
@@ -1141,8 +1152,8 @@
    "engine_lines": [
     "LED-лента"
    ],
-   "engine_amount": 789.88,
-   "delta": -1030.12,
+   "engine_amount": 1372.28,
+   "delta": -447.72,
    "cause": "лента считается от 0,7 длины нижних баз, а не целой бухтой 5 м"
   },
   {
@@ -1628,11 +1639,11 @@
     },
     "handle_mode": "gola"
    },
-   "filling_seconds": 0.0023,
-   "calc_seconds": 0.0201,
-   "cost_price": 91289.48,
-   "final_cash": 303961.48,
-   "final_noncash": 333357.63,
+   "filling_seconds": 0.0022,
+   "calc_seconds": 0.0257,
+   "cost_price": 104291.04,
+   "final_cash": 345244.04,
+   "final_noncash": 378768.44,
    "can_issue_kp": false,
    "blocking_reasons": [
     "Sales MVP: предварительная смета, подтверждение КП недоступно",
@@ -1848,13 +1859,13 @@
     {
      "kind": "facade",
      "name": "Фасады EVOGLOSS 18мм",
-     "quantity": 2.792,
-     "unit": "м²",
-     "unit_price": 1990.63,
-     "amount": 5557.84,
+     "quantity": 2.0,
+     "unit": "лист",
+     "unit_price": 6800.0,
+     "amount": 13600.0,
      "price_source": "selected",
-     "sku": "",
-     "price_item_id": null,
+     "sku": "CAT-00306",
+     "price_item_id": 306,
      "missing": false
     },
     {
@@ -1932,10 +1943,10 @@
     {
      "kind": "led",
      "name": "LED-лента",
-     "quantity": 2.17,
+     "quantity": 3.77,
      "unit": "м",
      "unit_price": 364.0,
-     "amount": 789.88,
+     "amount": 1372.28,
      "price_source": "price_book",
      "sku": "",
      "price_item_id": null,
@@ -1944,10 +1955,10 @@
     {
      "kind": "led",
      "name": "Профиль для подсветки (3 м)",
-     "quantity": 1.0,
+     "quantity": 2.0,
      "unit": "шт",
      "unit_price": 1651.0,
-     "amount": 1651.0,
+     "amount": 3302.0,
      "price_source": "price_book",
      "sku": "",
      "price_item_id": null,
@@ -1956,10 +1967,10 @@
     {
      "kind": "led",
      "name": "Блок питания LED",
-     "quantity": 1.0,
+     "quantity": 2.0,
      "unit": "шт",
      "unit_price": 1171.0,
-     "amount": 1171.0,
+     "amount": 2342.0,
      "price_source": "price_book",
      "sku": "",
      "price_item_id": null,
@@ -1968,10 +1979,10 @@
     {
      "kind": "led",
      "name": "Датчик LED",
-     "quantity": 1.0,
+     "quantity": 2.0,
      "unit": "шт",
      "unit_price": 1555.0,
-     "amount": 1555.0,
+     "amount": 3110.0,
      "price_source": "price_book",
      "sku": "",
      "price_item_id": null,
@@ -2463,10 +2474,10 @@
     "handle_mode": "gola"
    },
    "filling_seconds": 0.0004,
-   "calc_seconds": 0.0045,
-   "cost_price": 117143.48,
-   "final_cash": 386051.48,
-   "final_noncash": 423656.63,
+   "calc_seconds": 0.0047,
+   "cost_price": 130145.04,
+   "final_cash": 427331.04,
+   "final_noncash": 469064.14,
    "can_issue_kp": false,
    "blocking_reasons": [
     "Sales MVP: предварительная смета, подтверждение КП недоступно",
@@ -2682,13 +2693,13 @@
     {
      "kind": "facade",
      "name": "Фасады EVOGLOSS 18мм",
-     "quantity": 2.792,
-     "unit": "м²",
-     "unit_price": 1990.63,
-     "amount": 5557.84,
+     "quantity": 2.0,
+     "unit": "лист",
+     "unit_price": 6800.0,
+     "amount": 13600.0,
      "price_source": "selected",
-     "sku": "",
-     "price_item_id": null,
+     "sku": "CAT-00306",
+     "price_item_id": 306,
      "missing": false
     },
     {
@@ -2766,10 +2777,10 @@
     {
      "kind": "led",
      "name": "LED-лента",
-     "quantity": 2.17,
+     "quantity": 3.77,
      "unit": "м",
      "unit_price": 364.0,
-     "amount": 789.88,
+     "amount": 1372.28,
      "price_source": "price_book",
      "sku": "",
      "price_item_id": null,
@@ -2778,10 +2789,10 @@
     {
      "kind": "led",
      "name": "Профиль для подсветки (3 м)",
-     "quantity": 1.0,
+     "quantity": 2.0,
      "unit": "шт",
      "unit_price": 1651.0,
-     "amount": 1651.0,
+     "amount": 3302.0,
      "price_source": "price_book",
      "sku": "",
      "price_item_id": null,
@@ -2790,10 +2801,10 @@
     {
      "kind": "led",
      "name": "Блок питания LED",
-     "quantity": 1.0,
+     "quantity": 2.0,
      "unit": "шт",
      "unit_price": 1171.0,
-     "amount": 1171.0,
+     "amount": 2342.0,
      "price_source": "price_book",
      "sku": "",
      "price_item_id": null,
@@ -2802,10 +2813,10 @@
     {
      "kind": "led",
      "name": "Датчик LED",
-     "quantity": 1.0,
+     "quantity": 2.0,
      "unit": "шт",
      "unit_price": 1555.0,
-     "amount": 1555.0,
+     "amount": 3110.0,
      "price_source": "price_book",
      "sku": "",
      "price_item_id": null,
@@ -3298,11 +3309,11 @@
     },
     "handle_mode": "gola"
    },
-   "filling_seconds": 0.0004,
-   "calc_seconds": 0.0043,
-   "cost_price": 133304.98,
-   "final_cash": 437362.98,
-   "final_noncash": 480099.28,
+   "filling_seconds": 0.0003,
+   "calc_seconds": 0.0042,
+   "cost_price": 146306.54,
+   "final_cash": 478645.54,
+   "final_noncash": 525510.09,
    "can_issue_kp": false,
    "blocking_reasons": [
     "Sales MVP: предварительная смета, подтверждение КП недоступно",
@@ -3518,13 +3529,13 @@
     {
      "kind": "facade",
      "name": "Фасады EVOGLOSS 18мм",
-     "quantity": 2.792,
-     "unit": "м²",
-     "unit_price": 1990.63,
-     "amount": 5557.84,
+     "quantity": 2.0,
+     "unit": "лист",
+     "unit_price": 6800.0,
+     "amount": 13600.0,
      "price_source": "selected",
-     "sku": "",
-     "price_item_id": null,
+     "sku": "CAT-00306",
+     "price_item_id": 306,
      "missing": false
     },
     {
@@ -3602,10 +3613,10 @@
     {
      "kind": "led",
      "name": "LED-лента",
-     "quantity": 2.17,
+     "quantity": 3.77,
      "unit": "м",
      "unit_price": 364.0,
-     "amount": 789.88,
+     "amount": 1372.28,
      "price_source": "price_book",
      "sku": "",
      "price_item_id": null,
@@ -3614,10 +3625,10 @@
     {
      "kind": "led",
      "name": "Профиль для подсветки (3 м)",
-     "quantity": 1.0,
+     "quantity": 2.0,
      "unit": "шт",
      "unit_price": 1651.0,
-     "amount": 1651.0,
+     "amount": 3302.0,
      "price_source": "price_book",
      "sku": "",
      "price_item_id": null,
@@ -3626,10 +3637,10 @@
     {
      "kind": "led",
      "name": "Блок питания LED",
-     "quantity": 1.0,
+     "quantity": 2.0,
      "unit": "шт",
      "unit_price": 1171.0,
-     "amount": 1171.0,
+     "amount": 2342.0,
      "price_source": "price_book",
      "sku": "",
      "price_item_id": null,
@@ -3638,10 +3649,10 @@
     {
      "kind": "led",
      "name": "Датчик LED",
-     "quantity": 1.0,
+     "quantity": 2.0,
      "unit": "шт",
      "unit_price": 1555.0,
-     "amount": 1555.0,
+     "amount": 3110.0,
      "price_source": "price_book",
      "sku": "",
      "price_item_id": null,
@@ -3771,18 +3782,18 @@
   }
  },
  "timing": {
-  "script_total_seconds": 3.265,
+  "script_total_seconds": 4.975,
   "manual_input_seconds": null,
   "manual_input_note": "Время ручного ввода менеджера в этом прогоне не замерялось: эталон взят из уже подтверждённых артефактов; фиксируются только машинные этапы.",
   "filling_check_seconds": {
-   "standard": 0.0023,
+   "standard": 0.0022,
    "premium": 0.0004,
-   "vip": 0.0004
+   "vip": 0.0003
   },
   "auto_calc_seconds": {
-   "standard": 0.0201,
-   "premium": 0.0045,
-   "vip": 0.0043
+   "standard": 0.0257,
+   "premium": 0.0047,
+   "vip": 0.0042
   }
  },
  "acceptance_limits": [

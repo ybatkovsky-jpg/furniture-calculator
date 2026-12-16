@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import re
+from math import isfinite
 from typing import Any
 
 from app.services.sales_rules import load_hardware_catalog
@@ -102,11 +103,16 @@ def _tier_rank(name: str) -> dict[str, int]:
 def _front_checks(
     module: dict[str, Any], front: dict[str, Any],
 ) -> tuple[float, float, float, str]:
-    width = float(front.get("width_mm") or 0)
-    height = float(front.get("height_mm") or 0)
-    depth = float(
-        module.get("depth_mm") or module.get("depth") or 0
-    )
+    def dimension(value: Any) -> float:
+        try:
+            number = float(value) if not isinstance(value, bool) else 0.0
+        except (TypeError, ValueError, OverflowError):
+            return 0.0
+        return number if isfinite(number) and number > 0 else 0.0
+
+    width = dimension(front.get("width_mm"))
+    height = dimension(front.get("height_mm"))
+    depth = dimension(module.get("depth_mm") or module.get("depth"))
     purpose = str(
         front.get("purpose_proposal") or front.get("purpose")
         or "general_storage"
@@ -160,7 +166,7 @@ def select_drawer_systems(
                 if row_height > height - FRONT_HEIGHT_CLEARANCE_MM:
                     continue
                 compatible.append(row)
-            if compatible:
+            if compatible and not reasons:
                 preferred = [
                     row for row in compatible
                     if row["_tier_rank"][tier] <= 1

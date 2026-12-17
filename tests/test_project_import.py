@@ -17,6 +17,7 @@ from app.services.importing import (
     safe_filename,
 )
 from app.services.importing.base import content_id
+from app.services.importing import pro100_importer
 
 
 def run(coro):
@@ -192,6 +193,64 @@ def test_pro100_sto_is_preserved_but_not_parsed(tmp_path: Path) -> None:
     assert project.pages == []
     assert any(".sto" in warning for warning in project.warnings)
     assert Path(project.source_files[0]).read_bytes() == b"pro100-binary"
+
+
+def test_pro100_sto_is_exported_and_parsed_automatically(
+    tmp_path: Path, monkeypatch
+) -> None:
+    source = tmp_path / "Проект.sto"
+    source.write_bytes(pro100_importer.STO_MAGIC + b"project-payload")
+    calls: list[tuple[Path, Path]] = []
+
+    def fake_export(sto: Path, out_dir: Path) -> dict:
+        calls.append((sto, out_dir))
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "details.txt").write_text(
+            "Полка\t400\t500\t16\t1\tЦвета\\Белый\n",
+            encoding="utf-8",
+        )
+        (out_dir / "screenshot.png").write_bytes(b"png-preview")
+        return {"status": "ok", "files": ["details.txt", "screenshot.png"]}
+
+    monkeypatch.setattr(pro100_importer, "_export_sto_to_details", fake_export)
+    project = run(
+        ProjectImportService(tmp_path / "projects").import_project(source)
+    )
+
+    assert calls and calls[0][0] == source
+    assert project.source_type == "pro100"
+    assert project.metadata["parsed"] is True
+    assert project.metadata["format"] == "pro100_export"
+    assert project.metadata["source_format"] == "pro100_sto"
+    assert project.metadata["details_count"] == 1
+    assert project.metadata["panels_count"] == 1
+    assert project.load_details()[0]["width_mm"] == 400
+    assert len(project.source_files) == 3
+    assert project.metadata["screenshot"]
+    assert not any("не разобран" in warning for warning in project.warnings)
+
+
+def test_pro100_sto_export_failure_falls_back_to_saved_project(
+    tmp_path: Path, monkeypatch
+) -> None:
+    source = tmp_path / "Проект.sto"
+    source.write_bytes(pro100_importer.STO_MAGIC + b"project-payload")
+
+    monkeypatch.setattr(
+        pro100_importer,
+        "_export_sto_to_details",
+        lambda sto, out_dir: {"status": "no_main_window"},
+    )
+    project = run(
+        ProjectImportService(tmp_path / "projects").import_project(source)
+    )
+
+    assert project.metadata["parsed"] is False
+    assert project.metadata["format"] == "pro100_sto"
+    assert any(".sto" in warning for warning in project.warnings)
+    assert Path(project.source_files[0]).read_bytes().startswith(
+        pro100_importer.STO_MAGIC
+    )
 
 
 def test_pro100_screenshot_is_kept_with_project(tmp_path: Path) -> None:

@@ -3642,7 +3642,7 @@ INDEX_HTML = """<!doctype html>
     <p class="muted">JPG, PNG, WEBP, BMP, PDF или выгрузка ПРО100</p>
     <input id="file" type="file" accept="image/*,.pdf,.sto,.txt" class="hidden">
   </div>
-  <p class="drop-note">ПРО100: файл <b>.sto</b> сохранится как проект; для расчёта по деталировке нужна выгрузка <b>«Список деталей» (details.txt)</b> — формат .sto пока не разбирается автоматически.</p>
+  <p class="drop-note">ПРО100: загрузите файл <b>.sto</b> — сервер сам откроет его в установленном ПРО100, выгрузит <b>«Список деталей»</b> и разберёт деталировку. Это может занять до минуты.</p>
 
   <section class="tools">
     <a class="tool" href="/sales">
@@ -3669,7 +3669,7 @@ INDEX_HTML = """<!doctype html>
   <div id="error" class="error hidden"></div>
 
   <div id="pages-card" class="card hidden">
-    <h3 style="margin:0 0 4px;font-size:15px">Страницы проекта</h3>
+    <h3 id="pages-title" style="margin:0 0 4px;font-size:15px">Страницы проекта</h3>
     <p id="pages-hint" class="muted" style="margin:0"></p>
     <div id="pages" class="pages"></div>
   </div>
@@ -4055,9 +4055,16 @@ async function upload(file) {
 
 function renderProject(project) {
   const pages = project.pages || [];
+  const meta = project.metadata || {};
+  const pagesTitle = document.getElementById('pages-title');
+  if (pagesTitle) {
+    pagesTitle.textContent = pages.length ? 'Страницы проекта' : 'Результат загрузки';
+  }
   pagesHint.textContent = pages.length
     ? `Найдено страниц: ${pages.length}. Выберите страницу для распознавания.`
-    : 'Страниц нет: проект содержит только деталировку.';
+    : (meta.details_count
+      ? `Деталировка ПРО100 загружена: ${meta.details_count} строк, панелей ${meta.panels_count || 0}.`
+      : 'Страниц нет: проект содержит только деталировку.');
   pagesBox.innerHTML = pages.map(page => {
     const preview = page.url
       ? `<img src="${page.url}" alt="Страница ${page.index + 1}" loading="lazy">`

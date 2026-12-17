@@ -1022,6 +1022,14 @@ $('uploadBtn').onclick=async()=>{
   try{
     const form=new FormData();form.append('file',file);
     const imported=await api('/api/projects/import',{method:'POST',body:form});
+    if(!(imported.pages||[]).length){
+      const meta=imported.metadata||{};
+      if(meta.details_count){
+        $('uploadStatus').textContent=`Деталировка ПРО100 загружена: ${meta.details_count} строк, панелей ${meta.panels_count||0}.`;
+        return;
+      }
+      throw new Error((imported.warnings||[]).join(' ')||'В проекте нет страниц для распознавания');
+    }
     $('uploadStatus').textContent='Распознавание…';
     const result=await api('/api/projects/'+encodeURIComponent(imported.project_id)+'/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page_index:0})});
     const runId=result.diagnostics_run_id;

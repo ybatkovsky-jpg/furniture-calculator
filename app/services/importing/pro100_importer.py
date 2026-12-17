@@ -4,17 +4,23 @@
 
 * каталог экспорта со `details.txt` (скрипты `scripts/pro100_export.py` /
   `scripts/pro100_batch.py`): разбираем строки деталировки;
-* файл проекта `.sto`: сохраняем как исходник, но **не** заявляем разбор
-  закрытого формата — в метаданных явно `parsed=false`.
+* файл проекта `.sto`: сохраняем как исходник и автоматически запускаем
+  установленный ПРО100, чтобы выгрузить и разобрать «Список деталей».
+  Если программа недоступна или выгрузка не удалась, файл сохраняется,
+  а в метаданных явно остаётся `parsed=false`.
 
-Формат `.sto` не документирован; его структуру нельзя считать поддержанной,
-пока не появится проверенный парсер.
+Сам бинарный формат `.sto` не документирован; деталировку получаем штатными
+отчётами ПРО100, а не разбором закрытых байтов.
 """
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import math
+import os
+import shutil
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +35,7 @@ logger = logging.getLogger(__name__)
 
 MAX_PRO100_FILE_BYTES = 20 * 1024 * 1024
 EXPORT_TEXT_FILES = ("details.txt", "elements.txt", "estimate.txt", "materials.txt")
+STO_MAGIC = b"*D?\x03\xbb\x91\\\x1c"
 
 
 def _optional_number(text: str) -> float | None:
@@ -147,6 +154,28 @@ def _number(value: float) -> int | float:
     return int(value) if float(value).is_integer() else round(value, 2)
 
 
+def _looks_like_pro100_sto(payload: bytes) -> bool:
+    """Отличить настоящий проект ПРО100 от произвольного файла с расширением .sto."""
+    return payload.startswith(STO_MAGIC)
+
+
+def _export_sto_to_details(sto: Path, out_dir: Path) -> dict[str, Any]:
+    """Автоматически выгрузить отчёты ПРО100 через установленную программу."""
+    if os.name != "nt":
+        return {"status": "windows_only"}
+    try:
+        from scripts.pro100_export import EXE, export
+    except Exception as exc:  # noqa: BLE001 — нет Windows-зависимостей
+        return {"status": "unavailable", "error": str(exc)}
+    if not Path(EXE).is_file():
+        return {"status": "pro100_not_found", "exe": str(EXE)}
+    try:
+        return export(sto, out_dir)
+    except Exception as exc:  # noqa: BLE001 — ошибка выгрузки не должна ломать импорт
+        logger.exception("Не удалось автоматически выгрузить ПРО100 из %s", sto)
+        return {"status": "error", "error": str(exc)}
+
+
 class Pro100Importer(BaseProjectImporter):
     """Импорт выгрузки ПРО100 (details.txt / каталог экспорта / .sto)."""
 
@@ -194,6 +223,10 @@ class Pro100Importer(BaseProjectImporter):
 
         if source.is_file() and source.suffix.lower() == ".sto":
             saved = self.store.save_source(project_id, source, data=payload)
+            if _looks_like_pro100_sto(payload):
+                exported = await self._export_sto(source, project_id, saved)
+                if exported is not None:
+                    return exported
             warnings.append(
                 "Файл .sto сохранён, но его формат не разобран. Для расчёта "
                 "выгрузите «Список деталей» (details.txt) средствами ПРО100."
@@ -275,6 +308,82 @@ class Pro100Importer(BaseProjectImporter):
             created_at=utc_now(),
             warnings=warnings,
         )
+
+    async def _export_sto(
+        self,
+        source: Path,
+        project_id: str,
+        saved_sto: Path,
+    ) -> ImportedProject | None:
+        """Выгрузить деталировку из .sto установленным ПРО100 и разобрать её."""
+        export_dir = Path(tempfile.mkdtemp(prefix="pro100-export-"))
+        try:
+            result = await asyncio.to_thread(
+                _export_sto_to_details, source, export_dir
+            )
+            details_path = export_dir / "details.txt"
+            if result.get("status") != "ok" or not details_path.is_file():
+                logger.info(
+                    "Автовыгрузка ПРО100 из %s не удалась: %s",
+                    source.name, result.get("status"),
+                )
+                return None
+
+            source_files = [str(saved_sto)]
+            for path in sorted(export_dir.iterdir(), key=lambda p: p.name.lower()):
+                if not path.is_file():
+                    continue
+                saved_path = self.store.save_source(project_id, path)
+                source_files.append(str(saved_path))
+
+            rows = _parse_details(
+                details_path.read_text(encoding="utf-8", errors="replace")
+            )
+            panels = [row for row in rows if row["is_panel"]]
+            warnings: list[str] = []
+            if not rows:
+                warnings.append(
+                    "В автоматической выгрузке ПРО100 не найдено ни одной строки "
+                    "детали — проверьте проект"
+                )
+            details_file = self.store.save_json(project_id, "details.json", rows)
+            screenshot = next(
+                (
+                    saved
+                    for saved in source_files
+                    if Path(saved).name.lower() in {"screenshot.png", "screenshot.jpg"}
+                ),
+                None,
+            )
+            metadata = {
+                "format": "pro100_export",
+                "source_format": "pro100_sto",
+                "parsed": True,
+                "details_count": len(rows),
+                "panels_count": len(panels),
+                "details_path": str(details_file),
+                "screenshot": screenshot,
+                "source_filename": "details.txt",
+                "sto_export_status": "ok",
+            }
+            return ImportedProject(
+                project_id=project_id,
+                source_type=self.source_type,
+                original_filename=source.name,
+                source_files=source_files,
+                pages=[],
+                extracted_images=[],
+                metadata=metadata,
+                created_at=utc_now(),
+                warnings=warnings,
+            )
+        except Exception:  # noqa: BLE001 — сохраняем .sto и отдаём понятную ошибку
+            logger.exception(
+                "Ошибка автоматической выгрузки ПРО100 из %s", source.name
+            )
+            return None
+        finally:
+            shutil.rmtree(export_dir, ignore_errors=True)
 
 
 def _find_details(directory: Path) -> Path | None:

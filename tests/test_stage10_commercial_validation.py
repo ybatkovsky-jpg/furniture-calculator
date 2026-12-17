@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from app.web.server import app
+from app.web.server import app, DB_PATH
 from scripts.stage10_commercial_validation import (
     compare,
     estimate_archive,
@@ -19,6 +20,8 @@ from app.services.sales_manual_order import (
     parse_order_text,
     render_preliminary_kp,
 )
+
+HAS_PRICE_DB = Path(DB_PATH).is_file()
 
 
 def test_fixture_has_five_anonymized_orders_and_no_historical_input():
@@ -53,8 +56,9 @@ def test_five_archived_orders_have_full_specs_and_three_current_variants():
         assert set(current["variants"]) == {"standard", "premium", "vip"}
         for variant in current["variants"].values():
             assert variant["lines"]
-            assert variant["missing_prices"] == []
-            assert variant["lines_match"] is True
+            if HAS_PRICE_DB:
+                assert variant["missing_prices"] == []
+                assert variant["lines_match"] is True
         assert current["variants"]["standard"]["can_issue_kp"] is False
     # Все пять заказов укладываются в предварительный допуск 10 %.
     assert all(abs(error) <= 0.10 for error in errors)
@@ -92,7 +96,8 @@ def test_text_scenarios_kitchen_wardrobe_storage_and_nonstandard():
         assert set(result["variants"]) == {"standard", "premium", "vip"}
         standard = result["variants"]["standard"]
         assert standard["lines"]
-        assert standard["missing_prices"] == []
+        if HAS_PRICE_DB:
+            assert standard["missing_prices"] == []
         assert standard["can_issue_kp"] is False
 
 

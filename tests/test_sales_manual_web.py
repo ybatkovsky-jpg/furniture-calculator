@@ -68,3 +68,32 @@ def test_recognition_ui_exposes_dimensions_and_calculator_handoff():
         assert response.status_code == 200, path
         for marker in markers:
             assert marker in response.text, (path, marker)
+
+
+def test_all_pages_have_navigation_and_manual_has_home_link():
+    client = TestClient(app)
+    for path in (
+        "/",
+        "/sales",
+        "/recognition-workbench",
+        "/recognition-diagnostics",
+    ):
+        response = client.get(path)
+        assert response.status_code == 200, path
+        body = response.text
+        for href in (
+            'href="/"',
+            'href="/sales"',
+            'href="/recognition-workbench"',
+            'href="/recognition-diagnostics"',
+        ):
+            assert href in body, (path, href)
+    sales = client.get("/sales").text
+    assert "← На главную" in sales
+    root = client.get("/").text
+    for label in (
+        "Ручной калькулятор",
+        "Распознавание корпусов",
+        "Диагностика распознавания",
+    ):
+        assert label in root

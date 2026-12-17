@@ -704,19 +704,76 @@ WORKBENCH_HTML = r"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Рабочий стол распознавания — ПРО МЕБЕЛЬ</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#eef2f7;color:#172033}
-header{background:#172033;color:#fff;padding:12px 20px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
-header h1{font-size:18px;margin:0}header a{color:#bcd3ff;font-size:13px}
-main{display:grid;grid-template-columns:300px 1fr 380px;gap:12px;padding:12px;min-height:calc(100vh - 48px)}
-.panel{background:#fff;border:1px solid #d6dce6;border-radius:8px;padding:12px;overflow:auto}
-.panel h2{font-size:14px;margin:0 0 8px}.muted{color:#60708a;font-size:12px}.err{color:#b42318;white-space:pre-wrap;font-size:12px}
-button{font:inherit;padding:6px 10px;border:1px solid #c7d0df;border-radius:6px;background:#fff;cursor:pointer;margin:2px}
-button.primary{background:#1f6feb;color:#fff;border-color:#1f6feb}button.danger{color:#b42318}
-input,select,textarea{font:inherit;border:1px solid #c7d0df;border-radius:5px;padding:4px 6px}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e7ebf1;padding:4px;font-size:12px;text-align:left}
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;--bg:#f7f3ec;--surface:rgba(255,253,249,.86);
+  --surface-2:rgba(255,255,255,.62);--line:rgba(126,97,55,.18);
+  --gold:#b28545;--gold-2:#8a632c;--ink:#211b14;--muted:#776e62;--danger:#b3261e;
+}
+body{
+  margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);min-height:100vh;
+  background:
+    radial-gradient(1100px 600px at 78% -10%,rgba(216,181,115,.34),transparent 62%),
+    radial-gradient(900px 520px at 0% 100%,rgba(196,146,120,.18),transparent 58%),
+    linear-gradient(135deg,#fbf8f2,#f2ebe0 55%,#faf5ec);
+  background-size:180% 180%;animation:bgDrift 24s ease-in-out infinite;
+}
+a{color:var(--gold-2)}
+.topbar{
+  position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:16px;
+  align-items:center;justify-content:space-between;padding:14px 24px;
+  background:rgba(255,252,246,.82);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand-mark{
+  width:38px;height:38px;display:grid;place-items:center;border-radius:11px;
+  background:linear-gradient(135deg,#e9cc98,#b28545);color:#2a1c0b;
+  font-family:Georgia,"Times New Roman",serif;font-weight:700;
+}
+.brand-name{display:block;font-family:Georgia,"Times New Roman",serif;font-size:17px;letter-spacing:.17em;line-height:1.1}
+.brand-sub{display:block;margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:.17em;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:var(--muted);text-decoration:none;font-size:12px;padding:7px 12px;border-radius:999px;border:1px solid transparent;transition:transform .2s ease,background .2s ease,color .2s ease}
+nav a:hover{color:var(--gold-2);background:rgba(178,133,69,.10);transform:translateY(-1px)}
+nav a.active{color:#fdf6e8;font-weight:600;background:linear-gradient(135deg,#2f2418,#4a3823);border-color:rgba(255,255,255,.25)}
+.intro{max-width:1120px;margin:0 auto;padding:20px 20px 0}
+.intro h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:28px;margin:0 0 6px}
+.intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+main{display:grid;grid-template-columns:300px 1fr 380px;gap:12px;padding:12px 20px 20px;min-height:calc(100vh - 130px)}
+.panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:13px;overflow:auto;box-shadow:0 20px 50px rgba(91,68,35,.12);backdrop-filter:blur(10px);
+  animation:riseIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.panel:nth-child(2){animation-delay:.07s}.panel:nth-child(3){animation-delay:.12s}
+.panel h2{
+  font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:16px;margin:0 0 9px;
+  color:var(--gold-2);
+}
+.muted{color:var(--muted);font-size:12px}.err{color:var(--danger);white-space:pre-wrap;font-size:12px}
+button{
+  font:inherit;padding:6px 11px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.72);color:var(--ink);cursor:pointer;margin:2px;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+button:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:0 8px 18px rgba(91,68,35,.10)}
+button:active{transform:translateY(0) scale(.98)}
+button.primary{background:linear-gradient(135deg,#e9cc98,#b28545);color:#24170a;border-color:transparent;font-weight:600}
+button.danger{color:var(--danger)}
+input,select,textarea{
+  font:inherit;background:rgba(255,255,255,.90) !important;color:var(--ink) !important;
+  border:1px solid rgba(126,97,55,.26) !important;border-radius:7px;padding:5px 7px;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--gold) !important;box-shadow:0 0 0 3px rgba(178,133,69,.16);
+}
+select option{background:#fffdf9;color:var(--ink)}
 input[type=number]{width:64px}
-#wrap{overflow:auto;background:#dfe5ef;border-radius:8px;padding:8px;min-height:360px}
-#stage{position:relative;display:inline-block;line-height:0;box-shadow:0 4px 18px rgba(20,35,70,.25)}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid rgba(126,97,55,.12);padding:4px;font-size:12px;text-align:left}
+#wrap{overflow:auto;background:#e9e2d5;border:1px solid var(--line);border-radius:12px;padding:8px;min-height:360px}
+#stage{position:relative;display:inline-block;line-height:0;box-shadow:0 8px 28px rgba(20,25,35,.32)}
 #page{display:block;max-width:none;user-select:none}
 .box{position:absolute;border:2px solid #1f6feb;background:rgba(31,111,235,.06);line-height:1.1;cursor:pointer}
 .box.active{outline:3px solid #f79009;outline-offset:1px;z-index:6}
@@ -725,21 +782,40 @@ input[type=number]{width:64px}
 .child{position:absolute;border:1px solid #f79009;background:rgba(247,144,9,.12);pointer-events:none}
 .child.drawer{border-color:#7c4dff;background:rgba(124,77,255,.12)}
 .child.glass{border-color:#0f8a6b;background:rgba(15,138,107,.12)}
-.carcass{border:1px solid #d6dce6;border-radius:6px;padding:6px;margin-bottom:6px;font-size:12px}
-.carcass.active{border-color:#f79009;background:#fff8ee}
-.badge{display:inline-block;font-size:10px;padding:1px 5px;border-radius:8px;background:#eef2f8;margin-left:4px}
-.badge.confirmed{background:#e6f5ee;color:#0f6b4e}.badge.proposed{background:#f0eaff;color:#5b3bb5}
-.childline{display:flex;justify-content:space-between;gap:6px;padding:2px 0;border-bottom:1px dashed #eef2f7}
+.carcass{border:1px solid rgba(126,97,55,.12);border-radius:10px;padding:7px;margin-bottom:7px;font-size:12px;background:var(--surface-2);transition:border-color .2s ease,background .2s ease}
+.carcass.active{border-color:var(--gold);background:rgba(216,181,115,.16)}
+.badge{display:inline-block;font-size:10px;padding:1px 6px;border-radius:8px;background:rgba(126,97,55,.10);margin-left:4px}
+.badge.confirmed{background:rgba(15,138,107,.16);color:#0f6b4e}
+.badge.proposed{background:rgba(124,77,255,.14);color:#5b3bb5}
+.childline{display:flex;justify-content:space-between;gap:6px;padding:2px 0;border-bottom:1px dashed rgba(126,97,55,.12)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.card{border:1px solid #d6dce6;border-radius:8px;padding:8px;margin-top:8px}
-.card h3{margin:0 0 4px;font-size:13px}
+.card{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;background:var(--surface-2)}
+.card h3{margin:0 0 4px;font-size:13px;color:var(--gold-2);font-family:Georgia,"Times New Roman",serif;font-weight:500}
+.card details{color:var(--muted);font-size:11px}
+@keyframes bgDrift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:1100px){main{grid-template-columns:1fr}.topbar{padding:12px 16px}}
+@media (max-width:760px){.brand-sub{display:none}.intro{padding:16px 14px 0}main{padding:10px 14px 20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Рабочий стол распознавания</h1>
-  <a href="/">Загрузка проекта</a><a href="/recognition-diagnostics">Диагностика</a><a href="/sales">Ручной калькулятор</a>
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark">ПМ</span>
+    <span><span class="brand-name">ПРО МЕБЕЛЬ</span><span class="brand-sub">корпусная мебель · расчёт и КП</span></span>
+  </a>
+  <nav>
+    <a href="/">Главная</a>
+    <a href="/sales">Ручной калькулятор</a>
+    <a class="active" href="/recognition-workbench">Распознавание корпусов</a>
+    <a href="/recognition-diagnostics">Диагностика распознавания</a>
+  </nav>
 </header>
+<div class="intro">
+  <h1>Проверка распознавания корпусов</h1>
+  <p>Здесь видно, что модель увидела на чертеже. Поправьте корпуса и содержимое, подтвердите размеры — и передайте состав в ручной калькулятор.</p>
+</div>
 <main>
   <section class="panel">
     <h2>1. Проект / лист</h2>

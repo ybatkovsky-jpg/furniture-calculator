@@ -1292,19 +1292,122 @@ SALES_MANUAL_HTML = """<!doctype html>
 <meta charset="utf-8">
 <title>Ручной ввод — SALES MVP</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;margin:24px;background:#f5f6f8;color:#1f2937}
-h1{font-size:22px}.panel{background:white;border:1px solid #d7dce3;border-radius:8px;padding:16px;margin-bottom:16px}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e5e7eb;padding:6px;text-align:left;font-size:13px}
-input,select{padding:5px;font-size:13px}input[type=number]{width:70px}
-textarea{width:100%;min-height:70px;padding:8px;font-size:13px;box-sizing:border-box}
-button{padding:7px 12px;border:1px solid #c7ced8;border-radius:6px;background:white;cursor:pointer}
-button.primary{background:#1f6feb;border-color:#1f6feb;color:white}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:white;border:1px solid #d7dce3;border-radius:8px;padding:12px}
-.muted{color:#6b7280;font-size:12px}.err{color:#b91c1c;white-space:pre-wrap}
+:root {
+  color-scheme:light;
+  --bg:#f7f3ec; --surface:rgba(255,253,249,.86); --surface-2:rgba(255,255,255,.62);
+  --line:rgba(126,97,55,.18); --gold:#b28545; --gold-2:#8a632c;
+  --ink:#211b14; --muted:#776e62; --danger:#b3261e;
+  --shadow:0 24px 64px rgba(91,68,35,.12);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);min-height:100vh;
+  background:
+    radial-gradient(1100px 600px at 78% -10%,rgba(216,181,115,.34),transparent 62%),
+    radial-gradient(900px 520px at 0% 100%,rgba(196,146,120,.18),transparent 58%),
+    linear-gradient(135deg,#fbf8f2,#f2ebe0 55%,#faf5ec);
+  background-size:180% 180%;animation:bgDrift 24s ease-in-out infinite;
+}
+a{color:var(--gold-2)}
+.topbar{
+  position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:16px;
+  align-items:center;justify-content:space-between;padding:16px 30px;
+  background:rgba(255,252,246,.82);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink)}
+.brand-mark{
+  width:42px;height:42px;display:grid;place-items:center;border-radius:12px;
+  background:linear-gradient(135deg,#e9cc98,#b28545);color:#2a1c0b;
+  font-family:Georgia,"Times New Roman",serif;font-weight:700;
+}
+.brand-name{display:block;font-family:Georgia,"Times New Roman",serif;font-size:19px;letter-spacing:.18em;line-height:1.1}
+.brand-sub{display:block;margin-top:4px;color:var(--muted);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:7px}
+nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:9px 14px;border-radius:999px;border:1px solid transparent;transition:transform .2s ease,background .2s ease,color .2s ease}
+nav a:hover{color:var(--gold-2);background:rgba(178,133,69,.10);transform:translateY(-1px)}
+nav a.active{color:#fdf6e8;font-weight:600;background:linear-gradient(135deg,#2f2418,#4a3823);border-color:rgba(255,255,255,.25)}
+.shell{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.back-link{display:inline-flex;align-items:center;gap:7px;color:var(--gold-2);text-decoration:none;font-size:13px;margin-bottom:10px}
+.back-link{transition:transform .2s ease}
+.back-link:hover{color:var(--gold);transform:translateX(-4px)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(30px,4vw,46px);margin:0 0 8px;line-height:1.05}
+.lead{color:var(--muted);font-size:14px;line-height:1.65;margin:0;max-width:760px}
+.panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:20px;margin-bottom:16px;box-shadow:var(--shadow);backdrop-filter:blur(12px);
+  overflow-x:auto;animation:riseIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.panel:nth-of-type(2){animation-delay:.07s}
+.panel:nth-of-type(3){animation-delay:.12s}
+.panel h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;color:var(--gold-2)}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid rgba(126,97,55,.12);padding:7px 6px;text-align:left;font-size:13px}
+th{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+input,select,textarea{
+  background:rgba(255,255,255,.90) !important;color:var(--ink) !important;
+  border:1px solid rgba(126,97,55,.26) !important;border-radius:8px;padding:6px 8px;font:inherit;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--gold) !important;box-shadow:0 0 0 3px rgba(178,133,69,.16);
+}
+select option{background:#fffdf9;color:var(--ink)}
+input[type=number]{width:76px}
+input[type=checkbox]{width:auto !important;accent-color:var(--gold)}
+textarea{width:100%;min-height:82px;padding:10px 12px;font-size:13px;box-sizing:border-box}
+button{
+  padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.72);color:var(--ink);cursor:pointer;font:inherit;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+button:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 22px rgba(91,68,35,.10)}
+button:active{transform:translateY(0) scale(.98)}
+button:disabled{opacity:.55;cursor:wait}
+button.primary{
+  background:linear-gradient(135deg,#e9cc98,#b28545);border-color:transparent;
+  color:#24170a;font-weight:600;box-shadow:0 10px 24px rgba(150,108,52,.18);
+}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:16px;box-shadow:var(--shadow);
+  animation:riseIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.card h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;color:var(--gold-2)}
+.muted{color:var(--muted);font-size:12px}.err{color:var(--danger);white-space:pre-wrap}
+details{margin:8px 0}summary{cursor:pointer;color:var(--gold-2)}
+@keyframes bgDrift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:900px){
+  .topbar{padding:14px 16px}.brand-sub{display:none}
+  .shell{padding:24px 14px 60px}
+  .grid{grid-template-columns:1fr !important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
 <body>
-<h1>Ручной ввод заказа — три расчёта</h1>
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark">ПМ</span>
+    <span><span class="brand-name">ПРО МЕБЕЛЬ</span><span class="brand-sub">корпусная мебель · расчёт и КП</span></span>
+  </a>
+  <nav>
+    <a href="/">Главная</a>
+    <a class="active" href="/sales">Ручной калькулятор</a>
+    <a href="/recognition-workbench">Распознавание корпусов</a>
+    <a href="/recognition-diagnostics">Диагностика распознавания</a>
+  </nav>
+</header>
+<main class="shell">
+<div class="page-head">
+  <div>
+    <a class="back-link" href="/">← На главную</a>
+    <h1>Ручной калькулятор</h1>
+    <p class="lead">Опишите заказ текстом или голосом, либо задайте габариты и модули вручную. Калькулятор соберёт состав, рассчитает три варианта, внутреннюю смету и клиентское КП.</p>
+  </div>
+</div>
 <div class="panel">
   <h2 style="font-size:17px;margin-top:0">Заказ текстом или голосом</h2>
   <p class="muted">Например: «кухня 3000×2550, глубина 560; 5 нижних по 600 с 2 дверями; 5 верхних по 600; 2 пенала по 600 с 2 дверями; материал LAMARTY; пожелание: без ручек».</p>
@@ -1395,6 +1498,7 @@ button.primary{background:#1f6feb;border-color:#1f6feb;color:white}
   <div id="error" class="err"></div>
 </div>
 <div id="results" class="grid"></div>
+</main>
 <script>
 const MODULE_TYPES = [
   ["lower_base","Нижняя база"],["drawer_base","База с ящиками"],

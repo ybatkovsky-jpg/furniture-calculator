@@ -1540,23 +1540,102 @@ RECOGNITION_DIAGNOSTICS_HTML = """<!doctype html>
 <meta charset="utf-8">
 <title>Диагностика распознавания — ПРО МЕБЕЛЬ</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;margin:24px;background:#f5f6f8;color:#1f2937}
-h1{font-size:22px}h2{font-size:17px;margin-top:0}
-.panel{background:white;border:1px solid #d7dce3;border-radius:8px;padding:16px;margin-bottom:16px}
-.muted{color:#6b7280;font-size:12px}.err{color:#b91c1c;white-space:pre-wrap}
-button{padding:7px 12px;border:1px solid #c7ced8;border-radius:6px;background:white;cursor:pointer}
-button.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e5e7eb;padding:6px;text-align:left;font-size:13px}
-pre{background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px;overflow:auto;max-height:360px;font-size:12px}
-.run{cursor:pointer}.run:hover{background:#f1f5f9}
+:root {
+  color-scheme:light;
+  --bg:#f7f3ec; --surface:rgba(255,253,249,.86); --surface-2:rgba(255,255,255,.62);
+  --line:rgba(126,97,55,.18); --gold:#b28545; --gold-2:#8a632c;
+  --ink:#211b14; --muted:#776e62; --danger:#b3261e;
+  --shadow:0 24px 64px rgba(91,68,35,.12);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);min-height:100vh;
+  background:
+    radial-gradient(1100px 600px at 78% -10%,rgba(216,181,115,.34),transparent 62%),
+    radial-gradient(900px 520px at 0% 100%,rgba(196,146,120,.18),transparent 58%),
+    linear-gradient(135deg,#fbf8f2,#f2ebe0 55%,#faf5ec);
+  background-size:180% 180%;animation:bgDrift 24s ease-in-out infinite;
+}
+a{color:var(--gold-2)}
+.topbar{
+  position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:16px;
+  align-items:center;justify-content:space-between;padding:16px 30px;
+  background:rgba(255,252,246,.82);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink)}
+.brand-mark{
+  width:42px;height:42px;display:grid;place-items:center;border-radius:12px;
+  background:linear-gradient(135deg,#e9cc98,#b28545);color:#2a1c0b;
+  font-family:Georgia,"Times New Roman",serif;font-weight:700;
+}
+.brand-name{display:block;font-family:Georgia,"Times New Roman",serif;font-size:19px;letter-spacing:.18em;line-height:1.1}
+.brand-sub{display:block;margin-top:4px;color:var(--muted);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:7px}
+nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:9px 14px;border-radius:999px;border:1px solid transparent;transition:transform .2s ease,background .2s ease,color .2s ease}
+nav a:hover{color:var(--gold-2);background:rgba(178,133,69,.10);transform:translateY(-1px)}
+nav a.active{color:#fdf6e8;font-weight:600;background:linear-gradient(135deg,#2f2418,#4a3823);border-color:rgba(255,255,255,.25)}
+.shell{max-width:1120px;margin:0 auto;padding:38px 22px 80px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(28px,4vw,44px);margin:0 0 10px}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:19px;margin:0 0 10px}
+.lead{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 24px;max-width:760px}
+.panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:20px;margin-bottom:16px;box-shadow:var(--shadow);backdrop-filter:blur(12px);
+  animation:riseIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.panel:nth-of-type(2){animation-delay:.07s}
+.panel:nth-of-type(3){animation-delay:.12s}
+.muted{color:var(--muted);font-size:12px}.err{color:var(--danger);white-space:pre-wrap}
+button{
+  padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.72);color:var(--ink);cursor:pointer;font:inherit;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+button:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 22px rgba(91,68,35,.10)}
+button:active{transform:translateY(0) scale(.98)}
+button.primary{background:linear-gradient(135deg,#e9cc98,#b28545);border-color:transparent;color:#24170a;font-weight:600;box-shadow:0 10px 24px rgba(150,108,52,.18)}
+input,select,textarea{
+  background:rgba(255,255,255,.90) !important;color:var(--ink) !important;
+  border:1px solid rgba(126,97,55,.26) !important;border-radius:8px;padding:7px 9px;font:inherit;
+}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid rgba(126,97,55,.12);padding:8px 7px;text-align:left;font-size:13px}
+th{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+pre{
+  background:rgba(255,255,255,.72);border:1px solid rgba(126,97,55,.14);
+  border-radius:10px;padding:10px;overflow:auto;max-height:360px;font-size:12px;color:#352c22;
+}
+.run{cursor:pointer;transition:background .2s ease}.run:hover{background:rgba(178,133,69,.09)}
 .gallery{display:flex;flex-wrap:wrap;gap:10px}.gallery figure{margin:0;max-width:300px}
-.gallery img{max-width:100%;border:1px solid #d7dce3;border-radius:4px}
+.gallery img{max-width:100%;border:1px solid var(--line);border-radius:8px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 details{margin:6px 0}summary{cursor:pointer;font-weight:600}
+@keyframes bgDrift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:760px){
+  .topbar{padding:14px 16px}.brand-sub{display:none}
+  .shell{padding:26px 16px 60px}.grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
 <body>
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark">ПМ</span>
+    <span><span class="brand-name">ПРО МЕБЕЛЬ</span><span class="brand-sub">корпусная мебель · расчёт и КП</span></span>
+  </a>
+  <nav>
+    <a href="/">Главная</a>
+    <a href="/sales">Ручной калькулятор</a>
+    <a href="/recognition-workbench">Распознавание корпусов</a>
+    <a class="active" href="/recognition-diagnostics">Диагностика распознавания</a>
+  </nav>
+</header>
+<main class="shell">
 <h1>Диагностика распознавания</h1>
+<p class="lead">Технический журнал для технолога и разработчика: здесь видны исходный лист, промпт, сырые ответы модели, этапы постобработки и итоговая разметка каждого запуска. Для расчёта откройте ручной калькулятор, для правки корпусов — рабочий стол распознавания.</p>
 <div class="panel">
   <p>Каждый запуск распознавания из Web сохраняет исходную страницу, изображения,
   промпт, сырые ответы API, stages постобработки, причины исключений и итоговую разметку.</p>
@@ -1570,6 +1649,7 @@ details{margin:6px 0}summary{cursor:pointer;font-weight:600}
   <div id="runs">Загрузка…</div>
 </div>
 <div id="detail"></div>
+</main>
 <script>
 const filesUrl=(id,name)=>`/recognition-diagnostics/runs/${encodeURIComponent(id)}/files/${name}`;
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
@@ -3315,65 +3395,275 @@ INDEX_HTML = """<!doctype html>
 <meta charset="utf-8">
 <title>ПРО МЕБЕЛЬ — расчёт по чертежу</title>
 <style>
-  :root { color-scheme: light; }
-  body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; background:#f4f5f7; color:#1d2330; }
-  header { background:#1d2330; color:#fff; padding:18px 28px; }
-  header h1 { margin:0; font-size:18px; font-weight:600; letter-spacing:.2px; }
-  header span { color:#9aa4b5; font-size:13px; margin-left:10px; }
-  header nav { margin-top:10px; } header nav a { color:#cfe0ff; margin-right:16px; font-size:13px; }
-  main { max-width:980px; margin:26px auto; padding:0 20px; }
-  .drop { background:#fff; border:2px dashed #c3cad6; border-radius:12px; padding:34px;
-          text-align:center; transition:.15s; cursor:pointer; }
-  .drop.hover { border-color:#2f6fed; background:#f0f5ff; }
-  .drop p { margin:6px 0; color:#5b6472; }
-  .drop strong { font-size:16px; color:#1d2330; }
-  .hidden { display:none; }
-  .spinner { width:22px; height:22px; border:3px solid #d6dce6; border-top-color:#2f6fed;
-             border-radius:50%; animation:spin .8s linear infinite; display:inline-block;
-             vertical-align:middle; margin-right:10px; }
+  :root {
+    color-scheme: light;
+    --bg:#f7f3ec; --surface:rgba(255,253,249,.86); --surface-2:rgba(255,255,255,.62);
+    --line:rgba(126,97,55,.18); --gold:#b28545; --gold-2:#8a632c;
+    --ink:#211b14; --muted:#776e62; --danger:#b3261e;
+    --shadow:0 24px 64px rgba(91,68,35,.12); --radius:18px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; font-family:"Segoe UI", system-ui, sans-serif; color:var(--ink); min-height:100vh;
+    background:
+      radial-gradient(1100px 600px at 78% -10%, rgba(216,181,115,.34), transparent 62%),
+      radial-gradient(900px 520px at 0% 100%, rgba(196,146,120,.18), transparent 58%),
+      linear-gradient(135deg,#fbf8f2,#f2ebe0 55%,#faf5ec);
+    background-size:180% 180%; animation:bgDrift 24s ease-in-out infinite;
+  }
+  a { color:var(--gold-2); }
+  .topbar {
+    position:sticky; top:0; z-index:50; display:flex; flex-wrap:wrap; gap:16px;
+    align-items:center; justify-content:space-between; padding:16px 30px;
+    background:rgba(255,252,246,.82); backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand { display:flex; align-items:center; gap:13px; text-decoration:none; color:var(--ink); }
+  .brand-mark {
+    width:42px; height:42px; display:grid; place-items:center; border-radius:12px;
+    background:linear-gradient(135deg,#e9cc98,#b28545); color:#2a1c0b;
+    font-family:Georgia,"Times New Roman",serif; font-weight:700; letter-spacing:.04em;
+    box-shadow:0 8px 24px rgba(216,181,115,.22);
+  }
+  .brand-name {
+    display:block; font-family:Georgia,"Times New Roman",serif; font-size:19px;
+    letter-spacing:.18em; line-height:1.1;
+  }
+  .brand-sub {
+    display:block; margin-top:4px; color:var(--muted); font-size:10px;
+    letter-spacing:.18em; text-transform:uppercase;
+  }
+  nav { display:flex; flex-wrap:wrap; gap:7px; }
+  nav a {
+    color:var(--muted); text-decoration:none; font-size:13px; padding:9px 14px;
+    border-radius:999px; border:1px solid transparent; transition:.2s ease;
+  }
+  nav a { transition:transform .2s ease, background .2s ease, color .2s ease; }
+  nav a:hover { color:var(--gold-2); background:rgba(178,133,69,.10); transform:translateY(-1px); }
+  nav a.active {
+    color:#fdf6e8; font-weight:600; border-color:rgba(255,255,255,.25);
+    background:linear-gradient(135deg,#2f2418,#4a3823);
+  }
+  main { max-width:1120px; margin:0 auto; padding:38px 22px 80px; }
+  .hero { max-width:780px; }
+  .hero .eyebrow {
+    color:var(--gold); font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  }
+  .hero h2 {
+    font-family:Georgia,"Times New Roman",serif; font-weight:500;
+    font-size:clamp(30px, 4.2vw, 52px); line-height:1.06; margin:12px 0 16px;
+  }
+  .hero p { margin:0; color:var(--muted); font-size:15px; line-height:1.68; }
+  .drop {
+    margin-top:28px; padding:44px 28px; text-align:center; cursor:pointer;
+    border:1.5px dashed rgba(178,133,69,.50); border-radius:24px;
+    background:linear-gradient(145deg, rgba(255,255,255,.74), rgba(255,250,241,.48));
+    box-shadow:inset 0 0 80px rgba(216,181,115,.08); transition:.25s ease;
+  }
+  .drop:hover, .drop.hover {
+    border-color:var(--gold); transform:translateY(-3px);
+    background:linear-gradient(145deg, rgba(255,250,238,.98), rgba(247,237,217,.72));
+    box-shadow:inset 0 0 90px rgba(216,181,115,.14), 0 22px 48px rgba(122,86,38,.12);
+  }
+  .drop-icon {
+    width:56px; height:56px; margin:0 auto 14px; display:grid; place-items:center;
+    border-radius:50%; border:1px solid var(--line); color:var(--gold-2);
+    font-size:26px; background:rgba(216,181,115,.16);
+    animation:floatIcon 3.2s ease-in-out infinite; transition:transform .3s ease;
+  }
+  .drop:hover .drop-icon { transform:rotate(90deg) scale(1.06); }
+  .drop p { margin:7px 0; color:var(--muted); }
+  .drop strong {
+    font-family:Georgia,"Times New Roman",serif; font-size:clamp(21px, 2.6vw, 28px);
+    font-weight:500; color:var(--ink);
+  }
+  .drop-note {
+    margin:14px 2px 0; color:var(--muted); font-size:12px; line-height:1.6;
+  }
+  .drop-note b { color:var(--gold-2); font-weight:600; }
+  .tools {
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:16px; margin-top:24px;
+  }
+  .tool {
+    display:flex; flex-direction:column; gap:9px; padding:22px; text-decoration:none;
+    color:var(--ink); border:1px solid var(--line); border-radius:18px;
+    background:linear-gradient(160deg, rgba(255,255,255,.78), rgba(255,250,241,.50));
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .tool:hover {
+    transform:translateY(-5px); border-color:rgba(178,133,69,.55);
+    box-shadow:0 26px 52px rgba(91,68,35,.14);
+  }
+  .tool-kicker { color:var(--gold); font-size:10px; letter-spacing:.18em; text-transform:uppercase; }
+  .tool h3 {
+    margin:0; font-family:Georgia,"Times New Roman",serif; font-weight:500; font-size:21px;
+  }
+  .tool p { margin:0; color:var(--muted); font-size:13px; line-height:1.58; }
+  .tool-arrow {
+    margin-top:auto; padding-top:8px; color:var(--gold-2); font-size:13px;
+    transition:transform .25s ease;
+  }
+  .tool:hover .tool-arrow { transform:translateX(5px); }
+  .hidden { display:none !important; }
+  .spinner {
+    width:22px; height:22px; border:3px solid rgba(178,133,69,.22);
+    border-top-color:var(--gold); border-radius:50%; animation:spin .8s linear infinite;
+    display:inline-block; vertical-align:middle; margin-right:10px;
+  }
   @keyframes spin { to { transform:rotate(360deg); } }
-  .card { background:#fff; border-radius:12px; padding:22px 24px; margin-top:20px;
-          box-shadow:0 1px 3px rgba(20,30,50,.08); }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
-  .kpi { background:#f7f9fc; border-radius:10px; padding:14px 16px; }
-  .kpi b { display:block; font-size:22px; margin-top:4px; }
-  .kpi span { color:#6b7484; font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+  .card {
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px; margin-top:20px; box-shadow:var(--shadow);
+    backdrop-filter:blur(12px);
+  }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; }
+  .kpi {
+    background:var(--surface-2); border:1px solid rgba(126,97,55,.12);
+    border-radius:12px; padding:14px 16px;
+  }
+  .kpi b { display:block; font-size:22px; margin-top:5px; color:var(--gold-2); }
+  .kpi span { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.12em; }
+  h3 { font-family:Georgia,"Times New Roman",serif; font-weight:500; }
   table { width:100%; border-collapse:collapse; margin-top:14px; font-size:14px; }
-  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #eceff4; }
-  th { color:#6b7484; font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid rgba(126,97,55,.12); }
+  th {
+    color:var(--gold); font-weight:600; font-size:11px; text-transform:uppercase;
+    letter-spacing:.12em;
+  }
   td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
-  .flag { background:#fff6e5; border-left:4px solid #e0a02a; padding:10px 14px;
-          border-radius:8px; margin-top:10px; font-size:14px; }
-  .button { display:inline-block; margin-top:16px; margin-right:10px; padding:11px 20px;
-            background:#2f6fed; color:#fff; border:0; border-radius:9px; font-size:14px;
-            cursor:pointer; text-decoration:none; }
-  .button.secondary { background:#e8edf6; color:#243044; }
-  .error { background:#fdecec; border-left:4px solid #d64545; padding:12px 16px;
-           border-radius:8px; margin-top:16px; }
-  .muted { color:#6b7484; font-size:13px; }
-  .pages { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-top:12px; }
-  .page-button { border:1px solid #d6dce6; background:#fff; border-radius:10px; padding:8px;
-                 cursor:pointer; text-align:left; }
-  .page-button:hover { border-color:#2f6fed; }
-  .page-button img { width:100%; height:110px; object-fit:contain; background:#f7f9fc;
-                     border-radius:6px; display:block; }
-  .page-button span { display:block; margin-top:6px; font-size:12px; color:#5b6472; }
+  .flag {
+    background:rgba(216,181,115,.16); border-left:3px solid var(--gold);
+    padding:10px 14px; border-radius:8px; margin-top:10px; font-size:14px;
+  }
+  .button {
+    display:inline-block; margin-top:16px; margin-right:10px; padding:11px 20px;
+    background:linear-gradient(135deg,#e9cc98,#b28545); color:#24170a; border:0;
+    border-radius:999px; font-size:14px; font-weight:600; cursor:pointer;
+    text-decoration:none; box-shadow:0 10px 24px rgba(150,108,52,.18);
+    transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .button:hover { filter:brightness(1.04); transform:translateY(-2px); box-shadow:0 14px 30px rgba(150,108,52,.24); }
+  .button:active { transform:translateY(0) scale(.98); }
+  .button.secondary {
+    background:rgba(255,255,255,.72); color:var(--ink);
+    border:1px solid var(--line); box-shadow:none;
+  }
+  input, select, textarea {
+    background:rgba(255,255,255,.90) !important; color:var(--ink) !important;
+    border:1px solid rgba(126,97,55,.26) !important; border-radius:10px;
+    padding:8px 10px; font:inherit;
+  }
+  input::placeholder, textarea::placeholder { color:#a39786; }
+  input:focus, select:focus, textarea:focus {
+    outline:none; border-color:var(--gold) !important;
+    box-shadow:0 0 0 3px rgba(178,133,69,.16);
+  }
+  input[type=checkbox] { width:auto !important; accent-color:var(--gold); }
+  select option { background:#fffdf9; color:var(--ink); }
+  .error {
+    background:rgba(179,38,30,.08); border-left:3px solid var(--danger);
+    padding:12px 16px; border-radius:8px; margin-top:16px; color:#8a1f18;
+  }
+  .muted { color:var(--muted); font-size:13px; }
+  .pages {
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+    gap:12px; margin-top:12px;
+  }
+  .page-button {
+    border:1px solid var(--line); background:var(--surface-2); border-radius:12px;
+    padding:8px; cursor:pointer; text-align:left; color:var(--ink);
+  }
+  .page-button:hover { border-color:var(--gold); }
+  .page-button img {
+    width:100%; height:110px; object-fit:contain; background:#f6f0e6;
+    border-radius:8px; display:block;
+  }
+  .page-button span { display:block; margin-top:6px; font-size:12px; color:var(--muted); }
   .page-meta { display:grid; grid-template-columns:1fr; gap:4px; margin-top:6px; }
-  .page-meta input, .page-meta select { width:100%; box-sizing:border-box; padding:4px 6px;
-    border:1px solid #d6dce6; border-radius:6px; font-size:12px; }
+  .page-meta input, .page-meta select {
+    width:100%; box-sizing:border-box; padding:4px 6px; font-size:12px;
+  }
+  .cell-input { min-width:64px; }
+  .row-remove { border:0; background:none; cursor:pointer; color:var(--danger); }
+  @keyframes bgDrift {
+    0%,100% { background-position:0% 50%; }
+    50% { background-position:100% 50%; }
+  }
+  @keyframes floatIcon {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-4px); }
+  }
+  @keyframes riseIn {
+    from { opacity:0; transform:translateY(16px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .hero, .drop, .card, .pages-card, .tools { animation:riseIn .6s cubic-bezier(.2,.8,.2,1) both; }
+  .drop { animation-delay:.06s; }
+  .tools { animation-delay:.12s; }
+  .tool:nth-child(1) { animation:riseIn .6s .16s cubic-bezier(.2,.8,.2,1) both; }
+  .tool:nth-child(2) { animation:riseIn .6s .22s cubic-bezier(.2,.8,.2,1) both; }
+  .tool:nth-child(3) { animation:riseIn .6s .28s cubic-bezier(.2,.8,.2,1) both; }
+  @media (max-width:760px) {
+    .topbar { padding:14px 16px; }
+    .brand-sub { display:none; }
+    main { padding:26px 16px 60px; }
+    .drop { padding:32px 18px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { transition:none !important; animation:none !important; }
+  }
 </style>
 </head>
 <body>
-<header><h1>ПРО МЕБЕЛЬ<span>расчёт по чертежу</span></h1>
-  <nav><a href="/sales">Ручной калькулятор</a><a href="/recognition-workbench">Распознавание корпусов</a><a href="/recognition-diagnostics">Диагностика распознавания</a></nav>
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark">ПМ</span>
+    <span><span class="brand-name">ПРО МЕБЕЛЬ</span><span class="brand-sub">корпусная мебель · расчёт и КП</span></span>
+  </a>
+  <nav>
+    <a class="active" href="/">Главная</a>
+    <a href="/sales">Ручной калькулятор</a>
+    <a href="/recognition-workbench">Распознавание корпусов</a>
+    <a href="/recognition-diagnostics">Диагностика распознавания</a>
+  </nav>
 </header>
 <main>
+  <section class="hero">
+    <div class="eyebrow">Чертёж → состав → смета → КП</div>
+    <h2>Мебель начинается с точного состава.</h2>
+    <p>Загрузите чертёж или проект — система распознает корпуса, соберёт спецификацию и подготовит три варианта расчёта. Для ручного ввода откройте калькулятор.</p>
+  </section>
   <div id="drop" class="drop">
+    <div class="drop-icon">＋</div>
     <p><strong>Перетащите чертёж сюда</strong></p>
     <p>или нажмите, чтобы выбрать файл</p>
     <p class="muted">JPG, PNG, WEBP, BMP, PDF или выгрузка ПРО100</p>
     <input id="file" type="file" accept="image/*,.pdf,.sto,.txt" class="hidden">
   </div>
+  <p class="drop-note">ПРО100: файл <b>.sto</b> сохранится как проект; для расчёта по деталировке нужна выгрузка <b>«Список деталей» (details.txt)</b> — формат .sto пока не разбирается автоматически.</p>
+
+  <section class="tools">
+    <a class="tool" href="/sales">
+      <span class="tool-kicker">Быстрый старт</span>
+      <h3>Ручной калькулятор</h3>
+      <p>Опишите заказ текстом или голосом либо задайте габариты — получите состав, три варианта стоимости, внутреннюю смету и КП.</p>
+      <span class="tool-arrow">Открыть расчёт →</span>
+    </a>
+    <a class="tool" href="/recognition-workbench">
+      <span class="tool-kicker">Проверка ИИ</span>
+      <h3>Распознавание корпусов</h3>
+      <p>Посмотрите, что модель увидела на листе, поправьте корпуса, содержимое и размеры и передайте состав в калькулятор.</p>
+      <span class="tool-arrow">Открыть рабочий стол →</span>
+    </a>
+    <a class="tool" href="/recognition-diagnostics">
+      <span class="tool-kicker">Для техдира</span>
+      <h3>Диагностика распознавания</h3>
+      <p>Журнал запусков: исходные изображения, промпты, сырые ответы модели и этапы обработки. Нужен для отладки, а не для расчёта.</p>
+      <span class="tool-arrow">Открыть журнал →</span>
+    </a>
+  </section>
 
   <div id="status" class="card hidden"><span class="spinner"></span><span id="status-text">Распознаю…</span></div>
   <div id="error" class="error hidden"></div>

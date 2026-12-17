@@ -155,6 +155,7 @@ from app.services.sales_manual_order import (
     render_client_kp,
     render_internal_estimate,
 )
+from app.services.source_estimate import source_panel_estimate
 from app.services.template_filler import fill_template_from_quote
 from app.services.web_quote_store import load_web_quote, save_web_quote
 from app.services.web_quote_versions import (
@@ -2244,6 +2245,145 @@ async def project_import(file: UploadFile = File(...)) -> JSONResponse:  # noqa:
     return JSONResponse(_project_payload(project))
 
 
+def _project_details_file(project: ImportedProject) -> Path | None:
+    for source in project.source_files or []:
+        path = Path(source)
+        if path.name.lower() == "details.txt" and path.is_file():
+            return path
+    return None
+
+
+async def _project_pro100_estimate(project_id: str):
+    service = ProjectImportService(PROJECTS_DIR)
+    try:
+        project = service.store.load(project_id)
+    except ProjectImportError as exc:
+        raise HTTPException(404, "Проект не найден") from exc
+    if project is None:
+        raise HTTPException(404, "Проект не найден")
+    details_path = _project_details_file(project)
+    if details_path is None:
+        raise HTTPException(
+            400, "В проекте нет деталировки ПРО100 (details.txt)"
+        )
+    try:
+        result = await asyncio.to_thread(
+            source_panel_estimate,
+            details_path,
+            project_id,
+            db_path=DB_PATH,
+        )
+    except Exception as exc:
+        logger.exception(
+            "Предварительная смета ПРО100 не рассчитана: %s", project_id
+        )
+        raise HTTPException(
+            400, f"Не удалось рассчитать смету по деталировке: {exc}"
+        ) from exc
+    return project, result
+
+
+@app.get("/api/projects/{project_id}/pro100-estimate")
+async def project_pro100_estimate(project_id: str) -> JSONResponse:
+    _project, result = await _project_pro100_estimate(project_id)
+    return JSONResponse({"ok": True, **result})
+
+
+def _preliminary_pro100_kp_html(
+    project: ImportedProject, result: dict[str, Any]
+) -> str:
+    from datetime import datetime
+
+    esc = html.escape
+    financial = result.get("financial") or {}
+    summary = result.get("summary") or {}
+    details_count = int(
+        (project.metadata or {}).get("details_count") or 0
+    )
+    families = summary.get("by_family") or {}
+    materials_rows = "".join(
+        f"<tr><td>{esc(str(name))}</td>"
+        f"<td style='text-align:right'>{float(area or 0):.2f} м²</td></tr>"
+        for name, area in families.items()
+    ) or "<tr><td>Материалы не определены</td><td></td></tr>"
+    procurement_rows = "".join(
+        "<tr>"
+        f"<td>{esc(str(line.get('price_name') or line.get('source') or ''))}</td>"
+        f"<td>{esc(str(line.get('quantity') or ''))} "
+        f"{esc(str(line.get('unit') or ''))}</td>"
+        "</tr>"
+        for line in result.get("lines") or []
+    )
+    hardware_rows = "".join(
+        f"<tr><td>{esc(str(item.get('name') or ''))}</td>"
+        f"<td style='text-align:right'>{float(item.get('quantity') or 0):g}</td></tr>"
+        for item in result.get("hardware_items") or []
+    )
+    warnings = result.get("warnings") or []
+    warning_html = "".join(
+        f"<p class='warning'>{esc(str(item))}</p>" for item in warnings
+    )
+    missing_count = len(result.get("missing") or [])
+    preliminary = not bool(result.get("complete"))
+    status_note = (
+        "Предварительный расчёт: часть позиций требует подтверждения "
+        "технолога и менеджера."
+        if preliminary else
+        "Расчёт выполнен по модели ПРО100; требуется утверждение менеджером."
+    )
+    cash = float(
+        financial.get("final_cash")
+        or result.get("final_cash_diagnostic")
+        or 0
+    )
+    noncash = float(
+        financial.get("final_noncash")
+        or result.get("final_noncash_diagnostic")
+        or 0
+    )
+    return f"""<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Предварительное КП — ПРО МЕБЕЛЬ</title>
+<style>
+body{{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:#f7f3ec;color:#211b14}}
+.page{{max-width:900px;margin:0 auto;padding:36px 28px 60px}}
+h1{{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:34px;margin:0 0 8px}}
+.brand{{letter-spacing:.18em;color:#b28545;font-size:12px;text-transform:uppercase;margin-bottom:12px}}
+.muted{{color:#776e62;font-size:13px}} .warning{{background:#fff4dc;border-left:4px solid #b28545;padding:10px 14px;border-radius:8px}}
+.card{{background:#fffdf9;border:1px solid #e6d9c3;border-radius:14px;padding:18px 20px;margin-top:16px;box-shadow:0 14px 40px rgba(91,68,35,.08)}}
+table{{width:100%;border-collapse:collapse;font-size:13px}}td,th{{border-bottom:1px solid #eee4d5;padding:7px 6px;text-align:left;vertical-align:top}}
+th{{color:#8a632c;font-size:11px;text-transform:uppercase;letter-spacing:.1em}}
+.totals{{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}}
+.total{{background:#fff8ec;border:1px solid #ead8b8;border-radius:10px;padding:14px}}
+.total b{{display:block;font-size:22px;margin-top:5px;color:#6f4f25}}
+.notice{{margin-top:20px;padding:12px 15px;border:1px solid #e5c78e;background:#fff8e9;border-radius:10px;font-size:13px}}
+@media print{{.page{{padding:0}} .card{{box-shadow:none}}}}
+</style></head><body><div class="page">
+<div class="brand">ПРО МЕБЕЛЬ · Хабаровск</div>
+<h1>Предварительное коммерческое предложение</h1>
+<p class="muted">Модель: {esc(project.original_filename or '')} · дата: {datetime.now().strftime('%d.%m.%Y')}</p>
+<div class="notice">{esc(status_note)}</div>
+<div class="card"><h2>Состав модели</h2>
+<p class="muted">Панелей: {int(result.get('panels') or 0)} · строк деталировки: {details_count} · изделий: {int(result.get('products') or 0)}</p>
+<table><thead><tr><th>Материалы</th><th style="text-align:right">Площадь</th></tr></thead><tbody>{materials_rows}</tbody></table>
+{f'<table><thead><tr><th>Материалы и комплектующие</th><th>Кол-во</th></tr></thead><tbody>{procurement_rows}</tbody></table>' if procurement_rows else ''}
+{f'<table><thead><tr><th>Фурнитура из модели</th><th style="text-align:right">Кол-во</th></tr></thead><tbody>{hardware_rows}</tbody></table>' if hardware_rows else '<p class="muted">Фурнитура в модели не задана.</p>'}
+{warning_html}
+</div>
+<div class="totals">
+<div class="total">Наличные<b>{cash:,.0f} ₽</b></div>
+<div class="total">Безнал<b>{noncash:,.0f} ₽</b></div>
+</div>
+<div class="notice">Предварительный документ. Не является офертой. Требуется проверка технолога и подтверждение цен. Неподтверждённых позиций: {missing_count}.</div>
+</div></body></html>"""
+
+
+@app.get("/api/projects/{project_id}/pro100-kp", response_class=HTMLResponse)
+async def project_pro100_kp(project_id: str) -> HTMLResponse:
+    project, result = await _project_pro100_estimate(project_id)
+    return HTMLResponse(_preliminary_pro100_kp_html(project, result))
+
+
 @app.get("/api/projects/{project_id}/status")
 async def project_status(project_id: str) -> JSONResponse:
     status = await get_project_status(project_id)
@@ -3675,6 +3815,15 @@ INDEX_HTML = """<!doctype html>
     <div id="pages" class="pages"></div>
   </div>
 
+  <div id="pro100-card" class="card hidden">
+    <h3 style="margin:0 0 4px;font-size:15px">Предварительное КП по модели ПРО100</h3>
+    <p id="pro100-hint" class="muted" style="margin:0 0 10px"></p>
+    <div id="pro100-summary" class="cards"></div>
+    <div id="pro100-lines" style="margin-top:12px"></div>
+    <div id="pro100-missing" class="muted" style="margin-top:10px"></div>
+    <div id="pro100-actions" style="margin-top:12px"></div>
+  </div>
+
   <div id="dimensions-card" class="card hidden">
     <h3 style="margin:0 0 4px;font-size:15px">Подтвердите общий габарит</h3>
     <p class="muted" style="margin:0 0 8px">
@@ -3798,6 +3947,12 @@ const result = document.getElementById('result');
 const pagesCard = document.getElementById('pages-card');
 const pagesBox = document.getElementById('pages');
 const pagesHint = document.getElementById('pages-hint');
+const pro100Card = document.getElementById('pro100-card');
+const pro100Hint = document.getElementById('pro100-hint');
+const pro100Summary = document.getElementById('pro100-summary');
+const pro100Lines = document.getElementById('pro100-lines');
+const pro100Missing = document.getElementById('pro100-missing');
+const pro100Actions = document.getElementById('pro100-actions');
 let quoteId = null;
 let projectId = null;
 let currentModules = [];
@@ -4023,6 +4178,7 @@ async function upload(file) {
   errorBox.classList.add('hidden');
   result.classList.add('hidden');
   pagesCard.classList.add('hidden');
+  pro100Card.classList.add('hidden');
   status.classList.remove('hidden');
   statusText.textContent = 'Загружаю проект…';
 
@@ -4046,6 +4202,9 @@ async function upload(file) {
     } else {
       status.classList.add('hidden');
       pagesCard.classList.remove('hidden');
+      if (!project.pages.length && (project.metadata || {}).details_count) {
+        runPro100Estimate(projectId);
+      }
     }
   } catch (err) {
     status.classList.add('hidden');
@@ -4066,8 +4225,7 @@ function renderProject(project) {
   } else if (meta.details_count) {
     pagesHint.innerHTML =
       `Деталировка ПРО100 загружена: ${meta.details_count} строк, панелей ${meta.panels_count || 0}. ` +
-      'Это список панелей, а не модули — автоматическое КП по деталировке не формируется. ' +
-      '<a href="/sales">Перейти в ручной калькулятор →</a>';
+      'Ниже формируется предварительное КП по модели ПРО100.';
   } else {
     pagesHint.textContent = 'Страниц нет: проект содержит только деталировку.';
   }
@@ -4101,6 +4259,62 @@ function renderProject(project) {
   if (project.warnings && project.warnings.length) {
     errorBox.innerHTML = project.warnings.map(w => `<div>⚠ ${escapeHtml(w)}</div>`).join('');
     errorBox.classList.remove('hidden');
+  }
+}
+
+async function runPro100Estimate(id) {
+  pro100Card.classList.remove('hidden');
+  pro100Hint.textContent = 'Считаю предварительную смету по модели ПРО100…';
+  pro100Summary.innerHTML = '';
+  pro100Lines.innerHTML = '';
+  pro100Missing.innerHTML = '';
+  pro100Actions.innerHTML = '';
+  try {
+    const response = await fetch(`/api/projects/${encodeURIComponent(id)}/pro100-estimate`);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || 'Не удалось рассчитать смету по деталировке');
+    const financial = data.financial || {};
+    const summary = data.summary || {};
+    pro100Hint.textContent = data.complete
+      ? 'Смета рассчитана по модели ПРО100. Требуется утверждение менеджером.'
+      : 'Предварительный расчёт: есть неподтверждённые позиции — требуется проверка технолога и менеджера.';
+    pro100Summary.innerHTML = [
+      ['Панелей', data.panels || 0],
+      ['Строк деталировки', summary.rows ?? '—'],
+      ['Наличные', money(financial.final_cash || data.final_cash_diagnostic || 0)],
+      ['Безнал', money(financial.final_noncash || data.final_noncash_diagnostic || 0)],
+      ['Закупка известно', money(financial.purchase_known || data.purchase_known || 0)],
+      ['Неподтверждено', (data.missing || []).length + (data.warnings || []).length],
+    ].map(([label, value]) =>
+      `<div class="kpi"><span>${escapeHtml(label)}</span><b>${escapeHtml(String(value))}</b></div>`
+    ).join('');
+    const lines = data.lines || [];
+    pro100Lines.innerHTML = lines.length
+      ? `<table><thead><tr><th>Позиция</th><th>Роль</th><th class="num">Кол-во</th><th>Ед.</th><th class="num">Цена</th><th class="num">Сумма</th></tr></thead><tbody>${lines.map(line =>
+          `<tr><td>${escapeHtml(line.price_name || line.source || '')}</td>` +
+          `<td>${escapeHtml(line.role || '')}</td>` +
+          `<td class="num">${escapeHtml(String(line.quantity ?? ''))}</td>` +
+          `<td>${escapeHtml(String(line.unit || ''))}</td>` +
+          `<td class="num">${money(line.unit_price || 0)}</td>` +
+          `<td class="num">${money(line.amount || 0)}</td></tr>`
+        ).join('')}</tbody></table>`
+      : '<p class="muted">Строки сметы не сформированы.</p>';
+    const missing = [
+      ...(data.warnings || []),
+      ...((data.missing || []).map(item => {
+        if (typeof item === 'string') return item;
+        return item.source || item.reason || JSON.stringify(item);
+      })),
+    ];
+    pro100Missing.innerHTML = missing.length
+      ? `<b>Что требует подтверждения:</b><ul style="margin:6px 0 0;padding-left:18px">${missing.slice(0, 20).map(item =>
+          `<li>${escapeHtml(String(item))}</li>`).join('')}</ul>` +
+        (missing.length > 20 ? `<div>…и ещё ${missing.length - 20}</div>` : '')
+      : '';
+    pro100Actions.innerHTML =
+      `<a class="button" target="_blank" href="/api/projects/${encodeURIComponent(id)}/pro100-kp">Открыть предварительное КП →</a>`;
+  } catch (err) {
+    pro100Hint.textContent = 'Не удалось рассчитать предварительное КП: ' + (err.message || String(err));
   }
 }
 

@@ -25,3 +25,9 @@ def test_source_panel_estimate_is_diagnostic_and_reports_missing() -> None:
     assert result["purchase_known"] == 39100
     assert result["complete"] is False
     assert result["missing"]
+    assert result["financial"]["final_cash"] > 0
+    assert result["final_noncash_diagnostic"] > result["final_cash_diagnostic"]
+    assert result["lines"]
+    assert result["summary"]["rows"] > 0
+    assert result["client_price"]["available"] is False
+    assert "Предварительная" in result["source_note"]

@@ -59,7 +59,10 @@ def test_sales_manual_api_validates_dimensions(price_database):
 
 def test_recognition_ui_exposes_dimensions_and_calculator_handoff():
     checks = {
-        "/": ("dim_width", "dim_height", "dim_depth", "reprocess-draft", "to-calculator"),
+        "/": (
+            "dim_width", "dim_height", "dim_depth", "reprocess-draft",
+            "to-calculator", "pro100-card", "runPro100Estimate",
+        ),
         "/recognition-diagnostics": ("rp_width", "rp_height", "rp_depth", "reprocessRun"),
         "/sales": ("salesDraftModules",),
     }

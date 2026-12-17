@@ -20,8 +20,10 @@ from app.services.bazis_working_library import (
 from app.services.pricing_policy import load_policy_from_sqlite
 from app.services.source_construction import (
     load_elements_report,
+    load_materials_report,
     load_source_panels,
     load_source_profiles,
+    source_panel_summary,
     source_panel_tree,
 )
 from app.services.source_hardware_overlay import overlay_source_hardware
@@ -34,7 +36,9 @@ def source_panel_estimate(
     catalog: dict[str, Any] | None = None,
     policy: Any | None = None,
     matches: list[dict[str, Any]] | None = None,
+    db_path: str | Path | None = None,
 ) -> dict[str, Any]:
+    resolved_db = Path(db_path) if db_path is not None else Path("data/furniture.db")
     rows = load_source_panels(details_path)
     tree = source_panel_tree(rows, project_name=project_id)
     for profile in load_source_profiles(details_path):
@@ -57,37 +61,79 @@ def source_panel_estimate(
     spec = library_tree_to_spec(
         tree, project_id, project_name=project_id
     )
+    warnings: list[str] = []
     elements_path = Path(details_path).with_name("elements.txt")
+    elements: list[dict[str, Any]] = []
     if elements_path.is_file():
+        elements = load_elements_report(elements_path)
         overlay = overlay_source_hardware(
-            load_elements_report(elements_path),
+            elements,
             spec.products,
             source_profiles=load_source_profiles(details_path),
         )
         spec.products = overlay["products"]
+    if not elements:
+        warnings.append(
+            "В модели ПРО100 не выгружена фурнитура (elements.txt пуст) — "
+            "фурнитура и наполнение требуют подтверждения технолога"
+        )
+    materials_path = Path(details_path).with_name("materials.txt")
+    materials = []
+    if materials_path.is_file():
+        materials = load_materials_report(materials_path)
     estimate = evaluate_library_spec(
         spec,
         catalog=catalog or load_project_catalog(
-            Path("data/furniture.db")
+            resolved_db
         ),
         policy=policy or load_policy_from_sqlite(
-            Path("data/furniture.db")
+            resolved_db
         ),
         tier_key="base",
         matches=matches if matches is not None else library_price_matches(),
         job_id=f"source-panel-{project_id}",
     )
+    procurement = estimate.get("procurement") or {}
+    lines = []
+    for line in procurement.get("lines") or []:
+        lines.append({
+            "source": str(line.get("source") or ""),
+            "role": str(line.get("role") or ""),
+            "price_name": str(line.get("price_name") or ""),
+            "price_category": str(line.get("price_category") or ""),
+            "quantity": line.get("quantity"),
+            "unit": line.get("unit"),
+            "unit_price": line.get("unit_price_rub"),
+            "amount": line.get("amount_rub"),
+            "price_source": line.get("price_source"),
+            "internal_id": line.get("internal_id"),
+        })
+    financial = estimate.get("financial") or {}
     return {
         "project_id": project_id,
         "panels": len(tree["panels"]),
         "products": len(spec.products),
-        "purchase_known": estimate.get("financial", {}).get("purchase_known"),
-        "final_cash_diagnostic": estimate.get("financial", {}).get("final_cash"),
+        "purchase_known": financial.get("purchase_known"),
+        "final_cash_diagnostic": financial.get("final_cash"),
+        "final_noncash_diagnostic": financial.get("final_noncash"),
+        "financial": financial,
+        "client_price": estimate.get("client_price") or {},
+        "lines": lines,
+        "summary": source_panel_summary(rows),
+        "hardware_items": elements,
+        "materials_report": materials,
+        "warnings": warnings,
         "complete": estimate.get("complete"),
         "missing": estimate.get("missing"),
+        "unverified_quantities": estimate.get("unverified_quantities") or [],
+        "assumptions": estimate.get("assumptions") or [],
+        "diagnostic_only": True,
+        "can_issue_kp": bool(
+            (estimate.get("client_price") or {}).get("available")
+        ),
         "source_note": (
-            "Панельная смета по исходной деталировке; не является "
-            "финальной ценой КП."
+            "Предварительная смета по панельной деталировке модели ПРО100; "
+            "не является утверждённым КП до подтверждения технологом и цен."
         ),
     }
 

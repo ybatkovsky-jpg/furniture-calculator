@@ -4061,11 +4061,16 @@ function renderProject(project) {
   if (pagesTitle) {
     pagesTitle.textContent = pages.length ? 'Страницы проекта' : 'Результат загрузки';
   }
-  pagesHint.textContent = pages.length
-    ? `Найдено страниц: ${pages.length}. Выберите страницу для распознавания.`
-    : (meta.details_count
-      ? `Деталировка ПРО100 загружена: ${meta.details_count} строк, панелей ${meta.panels_count || 0}.`
-      : 'Страниц нет: проект содержит только деталировку.');
+  if (pages.length) {
+    pagesHint.textContent = `Найдено страниц: ${pages.length}. Выберите страницу для распознавания.`;
+  } else if (meta.details_count) {
+    pagesHint.innerHTML =
+      `Деталировка ПРО100 загружена: ${meta.details_count} строк, панелей ${meta.panels_count || 0}. ` +
+      'Это список панелей, а не модули — автоматическое КП по деталировке не формируется. ' +
+      '<a href="/sales">Перейти в ручной калькулятор →</a>';
+  } else {
+    pagesHint.textContent = 'Страниц нет: проект содержит только деталировку.';
+  }
   pagesBox.innerHTML = pages.map(page => {
     const preview = page.url
       ? `<img src="${page.url}" alt="Страница ${page.index + 1}" loading="lazy">`

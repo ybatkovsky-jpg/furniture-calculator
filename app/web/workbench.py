@@ -1025,7 +1025,7 @@ $('uploadBtn').onclick=async()=>{
     if(!(imported.pages||[]).length){
       const meta=imported.metadata||{};
       if(meta.details_count){
-        $('uploadStatus').textContent=`Деталировка ПРО100 загружена: ${meta.details_count} строк, панелей ${meta.panels_count||0}.`;
+        $('uploadStatus').innerHTML=`Деталировка ПРО100 загружена: ${meta.details_count} строк, панелей ${meta.panels_count||0}. Это панели, а не модули — автоматическое КП по деталировке не формируется. <a href="/sales">Перейти в ручной калькулятор →</a>`;
         return;
       }
       throw new Error((imported.warnings||[]).join(' ')||'В проекте нет страниц для распознавания');

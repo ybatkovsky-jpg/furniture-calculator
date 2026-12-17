@@ -261,11 +261,20 @@ def _state_response(
         if state.get("modules_edited")
         else reconstruction.get("modules") or []
     )
+    source = trace.get("source")
+    source_file = (
+        source.get("file") if isinstance(source, dict) else None
+    )
+    if not isinstance(source_file, str) or not source_file.strip():
+        source_file = "files/source_page.png"
     return {
         "ok": True,
         "run_id": run_id,
         "zone_type": state.get("zone_type"),
-        "image_url": f"/recognition-diagnostics/runs/{run_id}/files/source_page.png",
+        "image_url": (
+            f"/recognition-diagnostics/runs/{run_id}/files/"
+            f"{source_file.lstrip('/')}"
+        ),
         "image_size": _image_size(trace),
         "carcasses": state.get("carcasses") or [],
         "dimensions": state.get("dimensions") or {},
@@ -773,6 +782,8 @@ input[type=number]{width:64px}
 table{border-collapse:collapse;width:100%}
 td,th{border-bottom:1px solid rgba(126,97,55,.12);padding:4px;font-size:12px;text-align:left}
 #wrap{overflow:auto;background:#e9e2d5;border:1px solid var(--line);border-radius:12px;padding:8px;min-height:360px}
+.empty-image{padding:34px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+#page:not([src]){display:none}
 #stage{position:relative;display:inline-block;line-height:0;box-shadow:0 8px 28px rgba(20,25,35,.32)}
 #page{display:block;max-width:none;user-select:none}
 .box{position:absolute;border:2px solid #1f6feb;background:rgba(31,111,235,.06);line-height:1.1;cursor:pointer}
@@ -829,7 +840,10 @@ td,th{border-bottom:1px solid rgba(126,97,55,.12);padding:4px;font-size:12px;tex
   <section class="panel">
     <h2>2. Визуальная разметка корпусов и содержимого</h2>
     <div id="runBar" class="muted">Выберите запуск.</div>
-    <div id="wrap"><div id="stage"><img id="page" alt="исходное изображение"><div id="boxes"></div></div></div>
+    <div id="wrap">
+      <div id="emptyImage" class="empty-image">Выберите запуск слева — здесь появится исходный лист и найденные корпуса.</div>
+      <div id="stage" style="display:none"><img id="page" alt="исходное изображение"><div id="boxes"></div></div>
+    </div>
   </section>
   <section class="panel">
     <h2>3. Корпуса и содержимое</h2>
@@ -891,7 +905,10 @@ async function loadRuns(){
   try{
     const data=await api('/api/recognition-workbench/runs');
     runs=data.runs||[];
-    $('runs').innerHTML=runs.map(r=>`<button class="runBtn" data-id="${esc(r.run_id)}">${esc(r.run_id)}<br><span class="muted">${esc(r.source||'')} · модулей ${r.final_modules??0}</span></button>`).join('')||'Запусков пока нет.';
+    $('runs').innerHTML=runs.map(r=>{
+      const source=typeof r.source==='string'?r.source:((r.source&&(r.source.name||r.source.path))||'');
+      return `<button class="runBtn" data-id="${esc(r.run_id)}">${esc(r.run_id)}<br><span class="muted">${esc(source)} · модулей ${r.final_modules??0}</span></button>`;
+    }).join('')||'Запусков пока нет.';
     document.querySelectorAll('.runBtn').forEach(b=>b.onclick=()=>loadRun(b.dataset.id));
   }catch(err){$('runs').textContent='Ошибка: '+err.message}
 }
@@ -901,6 +918,14 @@ async function loadRun(runId){
     current=runId;activeId=null;selected=new Set();
     $('runBar').textContent='Запуск '+runId+' · корпусов '+state.carcasses.length+' · '+(state.zone_type||'');
     $('page').onload=draw;
+    $('page').onerror=()=>{
+      $('stage').style.display='none';
+      $('emptyImage').textContent='Исходное изображение для этого запуска не найдено.';
+      $('emptyImage').style.display='block';
+    };
+    $('page').style.display='block';
+    $('emptyImage').style.display='none';
+    $('stage').style.display='inline-block';
     $('page').src=state.image_url+'?t='+Date.now();
     fillDimensions();renderCarcasses();renderModules();renderVariants(null);
     $('editError').textContent='';$('calcError').textContent='';

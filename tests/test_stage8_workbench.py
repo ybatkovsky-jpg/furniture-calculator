@@ -126,6 +126,9 @@ def test_web_workbench_refines_only_selected_carcasses(tmp_path, monkeypatch):
     assert state["ok"] is True
     assert len(state["carcasses"]) == 6
     assert state["image_url"].endswith("/files/source_page.png")
+    image_response = client.get(state["image_url"])
+    assert image_response.status_code == 200
+    assert image_response.headers["content-type"].startswith("image/")
 
     response = client.post(
         f"/api/recognition-workbench/runs/{run_id}/refine",

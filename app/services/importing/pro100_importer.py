@@ -24,6 +24,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from app.config import settings
 from app.services.importing.base import (
     BaseProjectImporter,
     ImportedProject,
@@ -40,12 +41,7 @@ STO_MAGIC = b"*D?\x03\xbb\x91\\\x1c"
 
 def _max_pro100_file_bytes() -> int:
     """Текущий лимит из настроек (по умолчанию 200 МБ, не 20 МБ)."""
-    try:
-        from app.config import settings
-
-        return max(1, int(settings.import_max_pro100_mb)) * 1024 * 1024
-    except Exception:
-        return MAX_PRO100_FILE_BYTES
+    return max(1, int(settings.import_max_pro100_mb)) * 1024 * 1024
 
 
 def _optional_number(text: str) -> float | None:

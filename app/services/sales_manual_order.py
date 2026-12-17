@@ -689,6 +689,12 @@ def _build_modules_with_meta(
             module["door_system"] = "hinged"
         if opening in {"gola", "push"}:
             module["handle_mode"] = opening
+        if row.get("metal_frame"):
+            module["metal_frame"] = True
+        if row.get("internal_drawers") is not None:
+            module["internal_drawers"] = _int(
+                row.get("internal_drawers"), "внутренние ящики"
+            )
         if row.get("niches") is not None:
             module["niches"] = _int(row.get("niches"), "ниши")
         if row.get("appliances") is not None:
@@ -943,6 +949,24 @@ def estimate_manual_order(payload: dict[str, Any]) -> dict[str, Any]:
             filling["modules"], tier=tier, catalog=hardware_catalog
         )
         apply_drawer_selections(filling["modules"], selections)
+        selected_front_ids = {
+            str(front_id)
+            for front_id, selection in selections.items()
+            if isinstance(selection, dict)
+            and selection.get("status") == "selected"
+        }
+        if selected_front_ids:
+            # После успешного подбора системы требование «выберите
+            # hardware_selection» больше не unresolved; иначе менеджер видел
+            # ложную ошибку при уже выбранной и посчитанной системе ящика.
+            filling["unresolved"] = [
+                item for item in (filling.get("unresolved") or [])
+                if not (
+                    isinstance(item, dict)
+                    and item.get("field") == "hardware_selection"
+                    and str(item.get("front") or "") in selected_front_ids
+                )
+            ]
         materials, hardware, price_book, options = _selection(material_key, tier)
         options = {**options, **manual_options}
         result = estimate_sales_kitchen(
@@ -956,6 +980,11 @@ def estimate_manual_order(payload: dict[str, Any]) -> dict[str, Any]:
             "unit_price": line.unit_price, "amount": line.amount,
             "sku": line.sku, "price_source": line.price_source,
         } for line in result.lines]
+        unresolved_items = list(filling.get("unresolved") or [])
+        for missing in result.missing_prices:
+            entry = {"field": "price", "item": str(missing)}
+            if entry not in unresolved_items:
+                unresolved_items.append(entry)
         variants[tier] = {
             "label": TIERS[tier]["label"],
             "cost_price": round(float(result.cost_breakdown.cost_price), 2),
@@ -964,7 +993,7 @@ def estimate_manual_order(payload: dict[str, Any]) -> dict[str, Any]:
             "can_issue_kp": bool(result.can_issue_kp),
             "missing_prices": list(result.missing_prices),
             "blocking_reasons": list(result.blocking_reasons),
-            "unresolved": filling.get("unresolved"),
+            "unresolved": unresolved_items,
             "purpose_counts": filling.get("purpose_counts"),
             "purposes": {
                 module["id"]: (
@@ -1340,6 +1369,8 @@ button.primary{background:#1f6feb;border-color:#1f6feb;color:white}
     <label><input id="opt_cutlery" type="checkbox"> лоток</label>
     <label><input id="opt_hygienic" type="checkbox"> гигиенический поддон</label>
     <label><input id="opt_gola_vertical" type="checkbox"> GOLA только вертикальный</label>
+    <label><input id="opt_metal_frame" type="checkbox"> металлокаркас (1 компл.)</label>
+    <label>Внутренних ящиков, шт <input id="opt_internal_drawers" type="number" min="0" value="0" style="width:60px"></label>
   </p>
   <p><button type="button" onclick="buildFromOverall()">Собрать модули по габаритам</button></p>
   <p class="muted">Ш, В, Г — размеры корпуса без ножек и столешницы. Для смешанного модуля укажите высоту блока ящиков. Открытые секции добавляйте отдельным модулем.</p>
@@ -1461,7 +1492,9 @@ function overallPayload(){
       ...(document.getElementById('opt_drying').checked?{drying_rack:true}:{}),
       ...(document.getElementById('opt_cutlery').checked?{cutlery_tray:true}:{}),
       ...(document.getElementById('opt_hygienic').checked?{hygienic_mat:true}:{}),
-      ...(document.getElementById('opt_gola_vertical').checked?{gola_vertical_only:true}:{})
+      ...(document.getElementById('opt_gola_vertical').checked?{gola_vertical_only:true}:{}),
+      ...(document.getElementById('opt_metal_frame').checked?{metal_frame:true}:{}),
+      ...(+document.getElementById('opt_internal_drawers').value>0?{internal_drawers:+document.getElementById('opt_internal_drawers').value}:{})
     },
     overall:{
       width:num('o_width'),height:num('o_height'),depth:num('o_depth'),

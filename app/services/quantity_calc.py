@@ -149,6 +149,11 @@ class MaterialQuantities:
     # ХДФ (задние стенки)
     hdf_sheets: int = 0
 
+    # Этап 12: комплектация, которая раньше терялась в смете.
+    aluminum_frame_m: float = 0.0       # периметр профиля витрин, м
+    aluminum_frame_profiles: int = 0     # профиль витрины, шт (хлыст 3 м)
+    metal_frame_count: int = 0           # металлокаркасы, компл.
+
     # Кромка ЛДСП — ВСЕ торцы (детали кромятся вкруг)
     edge_total_m: float = 0      # общий метраж кромки ЛДСП
     edge_visible_m: float = 0    # видимые торцы (0.8мм)
@@ -205,6 +210,7 @@ class MaterialQuantities:
     adjustable_feet: int = 0          # регулируемые опоры
     wall_mounts: int = 0              # настенные подвесы
     plinth_strips: int = 0            # планки цоколя ПВХ (4м)
+    plinth_corners: int = 0           # уголки цоколя (компл.)
     ventilation_grille_count: int = 0 # решётки вентиляции техники
 
     # Штанги (для гардеробных)
@@ -413,6 +419,8 @@ def calculate_quantities(
     has_oven: bool = False,          # духовка
     has_dishwasher: bool = False,    # посудомойка
     has_hood: bool = False,          # вытяжка
+    metal_frame: bool = False,       # этап 12: металлокаркас (1 компл. на заказ)
+    internal_drawers: int = 0,       # этап 12: внутренние ящики (явно)
     hinge_brand: str = DEFAULT_HINGE_BRAND,  # бренд петель (parity с calc_engine):
                                             # "FIRMAX" — правила заказчика (по высоте),
                                             # "BLUM"/"HETTICH" — высота + вес фасада
@@ -594,6 +602,42 @@ def calculate_quantities(
         explicit_fronts = sales_dims
         if facade_is_glass:
             explicit_fronts = None
+        # Этап 12: стеклянная витрина требует алюминиевую рамку. Считаем
+        # периметр профиля по геометрии каждой стеклянной двери; затем метры
+        # переводятся в хлысты 3 м. Цена берётся из прайса, без подмены.
+        if (
+            facade_is_glass
+            and module.facades
+            and int(module.facades.get("count", 0) or 0) > 0
+        ):
+            if sales_dims:
+                glass_dims = [
+                    (width_mm, height_mm)
+                    for kind, width_mm, height_mm in sales_dims
+                    if kind == "hinged" and width_mm > 0 and height_mm > 0
+                ]
+            else:
+                glass_door_count = int(module.facades.get("count", 1) or 1)
+                glass_dims = [(
+                    max(module.width / glass_door_count - 3, 0),
+                    max(module.height - 4, 0),
+                )]
+            if not glass_dims:
+                glass_dims = [(
+                    max(module.width - 6, 0),
+                    max(module.height - 4, 0),
+                )]
+            for width_mm, height_mm in glass_dims:
+                q.aluminum_frame_m += (
+                    2 * (width_mm + height_mm) / 1000 * qty
+                )
+        if getattr(module, "metal_frame", False):
+            q.metal_frame_count += qty
+        module_internal_drawers = int(
+            getattr(module, "internal_drawers", 0) or 0
+        )
+        if module_internal_drawers > 0:
+            q.drawers_internal_count += module_internal_drawers * qty
         # Кромка фасадов (видимая со всех сторон).
         # P2-08: если фасад плитный МДФ (EMDIWAY/EVOGLOSS/AGT…), его периметр
         # уходит в кромку МДФ 1 мм ниже. Раньше он одновременно попадал
@@ -951,6 +995,16 @@ def calculate_quantities(
         if module.type in ("lower_base", "upper_base", "penal"):
             visible_module_count += qty
 
+    # Этап 12: явные опции заказа и производные количества.
+    if metal_frame:
+        q.metal_frame_count += 1
+    if int(internal_drawers or 0) > 0:
+        q.drawers_internal_count = max(
+            q.drawers_internal_count, int(internal_drawers)
+        )
+    if q.aluminum_frame_m > 0:
+        q.aluminum_frame_profiles = max(1, math.ceil(q.aluminum_frame_m / 3))
+
     # ── СМЕЖНЫЕ СТЕНКИ ──
     # Подтверждено собственником 2026-11-17: каждый корпус собирается со
     # СВОИМИ боковинами, общих боковин нет. Раньше здесь вычиталось 70 %
@@ -1045,6 +1099,8 @@ def calculate_quantities(
     # Цоколь ПВХ: суммарная ширина нижних баз / 4м + 10%
     if lower_modules_width > 0:
         q.plinth_strips = math.ceil(lower_modules_width * 1.10 / 4)
+        if q.plinth_strips > 0:
+            q.plinth_corners = 2
 
     # ── Gola: вертикальные + горизонтальные (только для kitchen_family) ──
     if auto_gola and rules.auto_gola and not has_spec:

@@ -103,6 +103,8 @@ def to_engine_modules(modules: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "shelf_kind": module.get("shelf_kind"),
             "door_system": module.get("door_system"),
             "handle_mode": module.get("handle_mode"),
+            "metal_frame": bool(module.get("metal_frame", False)),
+            "internal_drawers": int(module.get("internal_drawers") or 0),
             "has_glass": bool(
                 module.get("kind") == "upper_glass"
                 or any(f.get("material") == "glass" for f in fronts)
@@ -136,6 +138,21 @@ def default_sales_selection() -> tuple[dict, dict, dict]:
         from app.services.glass_calc import GLASS_PRICES
 
         price_book["glass_shelf"] = float(GLASS_PRICES["clear"])
+    # Уголки цоколя есть в справочнике крепежа, но отдельной строки в прайсе
+    # может не быть. Не оставляем их молчаливым нулём: подтверждённая
+    # справочная цена 250 ₽/компл. (fastener_calc) используется как fallback.
+    if "plinth_corner" not in price_book:
+        from app.services.fastener_calc import FASTENER_PRICES
+
+        price_book["plinth_corner"] = float(
+            FASTENER_PRICES["plinth_corner"]
+        )
+    # Профиль витрины (хлыст 3 м) в текущем прайсе отдельной строкой не
+    # заведён. Используем архивную подтверждённую цену 1 400 ₽/шт как
+    # предварительный ориентир, пока поставщик не подтвердил актуальную.
+    # Позиция всё равно показывается в смете отдельной строкой.
+    if "aluminum_frame_profile" not in price_book:
+        price_book["aluminum_frame_profile"] = 1400.0
     return materials, hardware, price_book
 
 
@@ -148,6 +165,7 @@ def estimate_sales_kitchen(
     zone_type: str = "Кухня",
     filling: dict | None = None,
     options: dict | None = None,
+    settings: dict | None = None,
 ) -> CalculationResult:
     if filling is None:
         filling = propose_kitchen_filling(modules)
@@ -166,6 +184,7 @@ def estimate_sales_kitchen(
         zone_type=zone_type,
         price_book=price_book,
         options=options,
+        settings=settings,
     )
     issues = sales_contract_issues(filling)
     # This MVP has no authenticated release workflow and does not yet price

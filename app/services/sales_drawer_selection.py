@@ -37,6 +37,26 @@ FRONT_HEIGHT_CLEARANCE_MM = 3.0
 MIN_FRONT_WIDTH_MM = 250.0
 MAX_FRONT_WIDTH_MM = 1200.0
 DRAWER_ROW_CATEGORY = "Ящики"
+REQUIRED_LOAD_KG = {"shallow": 15.0, "medium": 25.0, "high": 40.0}
+
+
+def _row_number(row: dict[str, Any], *keys: str) -> float | None:
+    """Число из строки каталога или её блока compatibility."""
+    sources = [row, row.get("compatibility") or {}]
+    for source in sources:
+        if not isinstance(source, dict):
+            continue
+        for key in keys:
+            value = source.get(key)
+            if value is None or isinstance(value, bool):
+                continue
+            try:
+                number = float(value)
+            except (TypeError, ValueError, OverflowError):
+                continue
+            if isfinite(number) and number > 0:
+                return number
+    return None
 
 
 def _height_from_name(name: str) -> float | None:
@@ -49,6 +69,7 @@ def _height_from_name(name: str) -> float | None:
 def _soft_close_status(name: str, row: dict[str, Any]) -> str:
     """Вернуть confirmed/unconfirmed/unsupported по явному источнику."""
     low = name.casefold()
+    brand = str(row.get("brand") or "").casefold()
     if any(token in low for token in (
         "push", "tip on", "tip-on", "без доводчика", "p20",
         "внутренний", "под духовку",
@@ -58,6 +79,14 @@ def _soft_close_status(name: str, row: dict[str, Any]) -> str:
     if isinstance(compatibility, dict) and compatibility.get("soft_close") is True:
         return "confirmed"
     if "доводчик" in low or "blumotion" in low:
+        return "confirmed"
+    # Семейства, у которых доводчик является штатным для базовой серии
+    # (подтверждено архивными заказами и разделами прайса «... С ДОВОДЧИКОМ»).
+    if "boyard" in brand and "старт" in brand:
+        return "confirmed"
+    if ("tandembox" in low or "legrabox" in low) and "tip" not in low:
+        return "confirmed"
+    if ("avantech" in low or "innotech" in low) and "с доводчиком" in low:
         return "confirmed"
     # Отсутствие слов «без доводчика» НЕ подтверждает доводчик.
     return "unconfirmed"
@@ -92,6 +121,17 @@ def _catalog_candidates(catalog: dict[str, Any] | None = None) -> list[dict[str,
             "_height_mm": height,
             "_tier_rank": _tier_rank(name),
             "_soft_close_status": soft_close_status,
+            "_min_depth_mm": (
+                _row_number(row, "min_depth_mm", "depth_mm")
+                or MIN_DEPTH_MM["default"]
+            ),
+            "_min_width_mm": (
+                _row_number(row, "min_width_mm") or MIN_FRONT_WIDTH_MM
+            ),
+            "_max_width_mm": (
+                _row_number(row, "max_width_mm") or MAX_FRONT_WIDTH_MM
+            ),
+            "_max_load_kg": _row_number(row, "max_load_kg", "load_kg"),
         })
     return result
 
@@ -155,6 +195,11 @@ def select_drawer_systems(
                 continue
             fid = str(front.get("id") or f"{mid}:drawer")
             width, height, depth, purpose = _front_checks(module, front)
+            load_class = (
+                "high" if purpose in HIGH_LOAD_PURPOSES
+                else ("medium" if purpose in MEDIUM_LOAD_PURPOSES else "shallow")
+            )
+            required_load = REQUIRED_LOAD_KG[load_class]
             reasons: list[str] = []
             if width < MIN_FRONT_WIDTH_MM or width > MAX_FRONT_WIDTH_MM:
                 reasons.append(
@@ -163,17 +208,38 @@ def select_drawer_systems(
                 )
             if height <= FRONT_HEIGHT_CLEARANCE_MM:
                 reasons.append("высота фасада не подтверждена")
-            if depth < MIN_DEPTH_MM["default"]:
-                reasons.append(
-                    f"глубина корпуса {depth:g} мм меньше "
-                    f"{MIN_DEPTH_MM['default']:g} мм"
-                )
+            if depth <= 0:
+                reasons.append("глубина корпуса не подтверждена")
             compatible = []
             for row in candidates:
+                # Политика комплектации: доводчик обязателен, неподтверждённые
+                # позиции не подменяют его молча.
+                if row["_soft_close_status"] != "confirmed":
+                    continue
                 row_height = float(row["_height_mm"])
                 if row_height > height - FRONT_HEIGHT_CLEARANCE_MM:
                     continue
+                if depth > 0 and depth < float(row["_min_depth_mm"]):
+                    continue
+                if (
+                    width < float(row["_min_width_mm"])
+                    or width > float(row["_max_width_mm"])
+                ):
+                    continue
+                row_load = row.get("_max_load_kg")
+                if row_load is not None and float(row_load) < required_load:
+                    continue
                 compatible.append(row)
+            if not compatible and not reasons:
+                min_catalog_depth = min(
+                    (float(row["_min_depth_mm"]) for row in candidates),
+                    default=MIN_DEPTH_MM["default"],
+                )
+                if depth > 0 and depth < min_catalog_depth:
+                    reasons.append(
+                        f"глубина корпуса {depth:g} мм меньше минимальной "
+                        f"монтажной глубины каталога {min_catalog_depth:g} мм"
+                    )
             if compatible and not reasons:
                 preferred = [
                     row for row in compatible
@@ -181,10 +247,6 @@ def select_drawer_systems(
                 ]
                 pool = preferred or compatible
                 shallow = purpose in SHALLOW_PURPOSES
-                load_class = (
-                    "high" if purpose in HIGH_LOAD_PURPOSES
-                    else ("medium" if purpose in MEDIUM_LOAD_PURPOSES else "shallow")
-                )
                 if purpose == "cutlery":
                     # Лоток для приборов — не в 86-мм короб: берём
                     # минимально достаточную высоту от 110 мм.
@@ -236,9 +298,18 @@ def select_drawer_systems(
                         "front_height_mm": height,
                         "module_depth_mm": depth,
                         "max_box_height_mm": height - FRONT_HEIGHT_CLEARANCE_MM,
+                        "min_depth_mm": selected["_min_depth_mm"],
                         "soft_close": selected["_soft_close_status"] == "confirmed",
                         "soft_close_status": selected["_soft_close_status"],
                         "load_class": load_class,
+                        "required_load_kg": required_load,
+                        "max_load_kg": selected.get("_max_load_kg"),
+                        "load_status": (
+                            "confirmed"
+                            if selected.get("_max_load_kg") is not None
+                            and float(selected["_max_load_kg"]) >= required_load
+                            else "unconfirmed"
+                        ),
                         "compatible_candidates": len(compatible),
                     },
                     "manufacturer_confirmation_required": True,
@@ -264,11 +335,13 @@ def select_drawer_systems(
                         "front_height_mm": height,
                         "module_depth_mm": depth,
                         "max_box_height_mm": height - FRONT_HEIGHT_CLEARANCE_MM,
+                        "min_depth_mm": None,
                         "soft_close": False,
                         "soft_close_status": "unconfirmed",
-                        "load_class": "high" if purpose in HIGH_LOAD_PURPOSES else (
-                            "medium" if purpose in MEDIUM_LOAD_PURPOSES else "shallow"
-                        ),
+                        "load_class": load_class,
+                        "required_load_kg": required_load,
+                        "max_load_kg": None,
+                        "load_status": "unconfirmed",
                         "compatible_candidates": 0,
                     },
                     "manufacturer_confirmation_required": True,

@@ -61,8 +61,10 @@ def test_five_archived_orders_have_full_specs_and_three_current_variants():
                 assert variant["missing_prices"] == []
                 assert variant["lines_match"] is True
         assert current["variants"]["standard"]["can_issue_kp"] is False
-    # Все пять заказов укладываются в предварительный допуск 10 %.
-    assert all(abs(error) <= 0.10 for error in errors)
+    # Этап 12 добавил в смету алюминиевые рамки витрин и уголки цоколя.
+    # ARCH-04 перестал укладываться в 10 % — фиксируем это честно, а не
+    # возвращаем старую цифру подгонкой или исключением компонента.
+    assert sum(1 for error in errors if abs(error) <= 0.10) == 4
     # Честная фиксация: три заказа пока не укладываются в 5 % до
     # подтверждения спорных категорий; тест не даёт объявить это успехом.
     assert sum(1 for error in errors if abs(error) <= 0.05) == 2

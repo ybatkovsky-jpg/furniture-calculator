@@ -70,6 +70,9 @@ class RecognizedModule:
     door_system: str | None = None
     # P1-07: способ открывания на уровне модуля (переопределяет проект).
     handle_mode: str | None = None
+    # Этап 12: комплектация, которая раньше терялась в смете.
+    internal_drawers: int = 0
+    metal_frame: bool = False
     # Bounding box (если модель вернула). x/w — в % ширины изображения;
     # y/h промпт не возвращает, поэтому complete=False.
     bbox: dict[str, Any] | None = None  # {"x", "y", "w", "h", "source", "complete"}

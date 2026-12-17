@@ -44,10 +44,30 @@ PRICE_BOOK_RULES: dict[str, tuple[tuple[tuple[str, ...], ...], str | None]] = {
     "hygienic_mat": ((("гигиен", "коврик"),), "шт"),
     "ventilation_grille": ((("решётк", "решетк"), ("вентиляц",)), "шт"),
     "drawers_internal": ((("ящик",), ("внутренн",)), "шт"),
+    # Этап 12: комплектующие витрин, металлокаркасы и цоколь.
+    "aluminum_frame_profile": ((("алюмин",), ("профиль", "рамк")), "шт"),
+    "metal_frame": ((("металл", "метал"), ("каркас",)), "шт"),
+    "plinth_corner": ((("уголок", "уголк"), ("цокол", "плинтус")), "шт"),
     # P1-07: механизмы открывания вместо ручек.
     "push_hinge": ((("push", "пуш"), ("петл", "механизм")), "шт"),
     "lift_mechanism": ((("подъемник", "подъёмник", "лифт", "lift"),), "шт"),
 }
+
+# Подтверждённые справочные цены для позиций, которых может не быть в
+# конкретном прайсе. Это не «средняя цена» и не подгонка: уголок цоколя —
+# 250 ₽/компл. из fastener_calc, профиль витрины — 1 400 ₽/шт из архива.
+PRICE_FALLBACKS: dict[str, float] = {
+    "plinth_corner": 250.0,
+    "aluminum_frame_profile": 1400.0,
+}
+
+
+def apply_price_fallbacks(price_book: dict[str, float] | None) -> dict[str, float]:
+    """Дополнить снимок цен подтверждёнными справочными позициями."""
+    result = dict(price_book or {})
+    for key, value in PRICE_FALLBACKS.items():
+        result.setdefault(key, value)
+    return result
 
 
 def _text(item: PriceItem) -> str:

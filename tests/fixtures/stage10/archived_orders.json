@@ -133,7 +133,9 @@
           "rods_rectangular": 1700.0,
           "ventilation_grille": 1000.0,
           "glass_hinge": 200,
-          "glass_shelf": 448.5981308411215
+          "glass_shelf": 448.5981308411215,
+          "plinth_corner": 250,
+          "aluminum_frame_profile": 1400
         },
         "options": {
           "led": true,
@@ -442,7 +444,9 @@
           "rods_rectangular": 1700.0,
           "ventilation_grille": 1000.0,
           "glass_hinge": 200,
-          "glass_shelf": 448.5981308411215
+          "glass_shelf": 448.5981308411215,
+          "plinth_corner": 250,
+          "aluminum_frame_profile": 1400
         },
         "options": {}
       },
@@ -650,7 +654,9 @@
           "rods_rectangular": 1700.0,
           "ventilation_grille": 1000.0,
           "glass_hinge": 200,
-          "glass_shelf": 448.5981308411215
+          "glass_shelf": 448.5981308411215,
+          "plinth_corner": 250,
+          "aluminum_frame_profile": 1400
         },
         "options": {}
       },
@@ -860,7 +866,9 @@
           "rods_rectangular": 1700.0,
           "ventilation_grille": 1000.0,
           "glass_hinge": 200,
-          "glass_shelf": 448.5981308411215
+          "glass_shelf": 448.5981308411215,
+          "plinth_corner": 250,
+          "aluminum_frame_profile": 1400
         },
         "options": {
           "led": true,
@@ -1172,7 +1180,9 @@
           "rods_round": 407.0,
           "rods_rectangular": 2599.0,
           "ventilation_grille": 1000.0,
-          "glass_hinge": 589
+          "glass_hinge": 589,
+          "plinth_corner": 250,
+          "aluminum_frame_profile": 1400
         },
         "options": {
           "accessories": true,

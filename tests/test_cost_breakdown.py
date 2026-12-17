@@ -59,7 +59,7 @@ def _calc(**kwargs):
 
 def test_golden_module_600x560x820_two_doors_two_drawers():
     """Эталон: ЛДСП 6000 (1 лист), кромка 720.0, фасады 4850, ХДФ 1530,
-    петли 800, ящики 6000, ручки 2000, крепёж 1744.
+    петли 800, ящики 6000, ручки 2000, крепёж 2244 (включая уголки цоколя).
 
     Листы: занято ~0,37 листа × 1,2 = 0,44 → 1 лист (решение собственника:
     коэффициент 1,2 к занятой доле, округление вверх).
@@ -76,9 +76,9 @@ def test_golden_module_600x560x820_two_doors_two_drawers():
     assert totals["hinge"] == 800         # 4 петли × 200
     assert totals["drawer"] == 6000       # 2 ящика × 3000
     assert totals["handle"] == 2000       # 2 двери + 2 ящика = 4 ручки × 500 (P1-04)
-    assert totals["fastener"] == 1744
+    assert totals["fastener"] == 2244
 
-    assert result.cost_breakdown.cost_price == 28504.0
+    assert result.cost_breakdown.cost_price == 29004.0
     assert abs(sum(line.amount for line in result.lines) - result.cost_breakdown.cost_price) <= 0.01
     assert result.can_issue_kp is True
     assert result.warnings == []

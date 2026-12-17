@@ -100,6 +100,8 @@ COST_TYPE_BY_KIND = {
     "drying_rack": "hardware",
     "hygienic_mat": "hardware",
     "led": "hardware",
+    "aluminum_frame": "hardware",
+    "metal_frame": "hardware",
 }
 
 
@@ -697,6 +699,26 @@ def build_cost_lines(
         field="led_sensor",
     )
 
+    # ── Этап 12: рамки витрин и металлокаркасы ────────────────────
+    add(
+        "aluminum_frame",
+        "Алюминиевая рамка витрины (профиль 3 м)",
+        quantities.aluminum_frame_profiles,
+        "шт",
+        price_book.get("aluminum_frame_profile"),
+        "price_book",
+        field="aluminum_frame_profiles",
+    )
+    add(
+        "metal_frame",
+        "Металлокаркас",
+        quantities.metal_frame_count,
+        "шт",
+        price_book.get("metal_frame"),
+        "price_book",
+        field="metal_frame_count",
+    )
+
     # ── Столешница ─────────────────────────────────────────────────
     add(
         "countertop",
@@ -744,6 +766,15 @@ def build_cost_lines(
         price_book.get("plinth"),
         "price_book",
         field="plinth_strips",
+    )
+    add(
+        "fastener",
+        "Уголок цоколя",
+        quantities.plinth_corners,
+        "шт",
+        price_book.get("plinth_corner"),
+        "price_book",
+        field="plinth_corners",
     )
     add(
         "fastener",

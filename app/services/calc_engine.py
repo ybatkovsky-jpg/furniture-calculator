@@ -114,40 +114,68 @@ def _part_bom_edge_enabled() -> bool:
     return os.getenv("PART_BOM_EDGE", "1").strip() == "1"
 
 
+def _sheet_identity(item: Any) -> tuple[Any, ...] | None:
+    """Идентичность листового материала: бренд, декор, толщина, формат, цена.
+
+    Общий раскрой допустим только для действительно одного и того же листа.
+    Название позиции прайса может отличаться служебной припиской «(фасады)»,
+    поэтому декор нормализуется, а не сравнивается строка целиком.
+    """
+    if not isinstance(item, dict):
+        return None
+    unit = str(item.get("price_unit") or item.get("unit") or "").strip().lower()
+    if unit not in {"лист", "лист."}:
+        return None
+    brand = str(item.get("brand") or "").strip().casefold()
+    name = str(item.get("name") or "").strip().casefold()
+    decor = name.replace(brand, " ") if brand else name
+    decor = re.sub(r"\(?\s*фасад[а-я]*\s*\)?", " ", decor)
+    decor = re.sub(r"\b(лдсп|лмдф|мдф|плита|лист)\b", " ", decor)
+    decor = re.sub(r"[^a-zа-яё0-9]+", " ", decor).strip()
+
+    def number(key: str) -> float:
+        try:
+            return round(float(item.get(key) or 0), 4)
+        except (TypeError, ValueError):
+            return 0.0
+
+    return (
+        brand,
+        decor,
+        number("thickness_mm"),
+        number("sheet_width_mm"),
+        number("sheet_height_mm"),
+        number("price"),
+    )
+
+
 def _shared_ldsp_facade_material(selected_materials: dict[str, Any]) -> str | None:
     """Материал фасадов, если это тот же листовой ЛДСП, что и корпус.
 
     Такие фасады не должны считаться отдельным листом МДФ: они входят в
     общий раскрой ЛДСП и отдельной строкой закупки не тарифицируются.
+    Сравниваются не только название, но и бренд/декор, толщина, формат листа
+    и цена: разные декоры, толщины или форматы в один раскрой не смешиваются.
     """
     ldsp = (selected_materials or {}).get("ldsp")
     facades = (selected_materials or {}).get("facades")
-    if not isinstance(facades, dict):
+    if not isinstance(ldsp, dict) or not isinstance(facades, dict):
         return None
-    unit = str(facades.get("price_unit") or facades.get("unit") or "").strip().lower()
-    if unit not in {"лист", "лист."}:
+    if (
+        ldsp.get("id") is not None
+        and ldsp.get("id") == facades.get("id")
+        and str(facades.get("price_unit") or facades.get("unit") or "")
+        .strip().lower() in {"лист", "лист."}
+    ):
+        return "ЛДСП"
+    identity = _sheet_identity(ldsp)
+    if identity is None or identity != _sheet_identity(facades):
         return None
     if material_group(str(facades.get("name") or "")) == "ЛДСП":
         return "ЛДСП"
-    # В действующем прайсе позиция может называться просто «ТОМЛЕСДРЕВ белый»
-    # без слова «ЛДСП». Если корпус и фасады выбраны одной и той же позицией
-    # прайса, это тот же листовой материал и его нельзя тарифицировать
-    # вторым листом/кромкой МДФ.
-    if isinstance(ldsp, dict):
-        same_id = (
-            ldsp.get("id") is not None
-            and ldsp.get("id") == facades.get("id")
-        )
-        same_item = (
-            str(ldsp.get("name") or "").strip().casefold()
-            == str(facades.get("name") or "").strip().casefold()
-            and str(ldsp.get("brand") or "").strip().casefold()
-            == str(facades.get("brand") or "").strip().casefold()
-            and float(ldsp.get("price") or 0) == float(facades.get("price") or 0)
-        )
-        if same_id or same_item:
-            return "ЛДСП"
-    return None
+    # Позиция прайса может называться просто «ТОМЛЕСДРЕВ белый» — без слова
+    # «ЛДСП». Совпадающая идентичность листа достаточна для общего раскроя.
+    return "ЛДСП"
 
 
 def _modules_with_facade_material(
@@ -277,6 +305,9 @@ def calculate_full_cost(
     from app.services.pricing_policy import coerce_policy
 
     policy = coerce_policy(settings)
+    from app.services.price_book import apply_price_fallbacks
+
+    price_book = apply_price_fallbacks(price_book)
 
     # 2. ЕДИНЫЙ ИСТОЧНИК ПРАВДЫ: количество ДСП и фурнитуры считает quantity_calc
     #    (та же логика, что в Excel: запас на раскрой, экономия смежных стенок,
@@ -313,6 +344,8 @@ def calculate_full_cost(
         auto_gola=bool((options or {}).get("gola")),
         gola_vertical_only=bool((options or {}).get("gola_vertical_only")),
         gola_horizontal_only=bool((options or {}).get("gola_horizontal_only")),
+        metal_frame=bool((options or {}).get("metal_frame")),
+        internal_drawers=int((options or {}).get("internal_drawers") or 0),
     )
     # Явные опции менеджера: не включают весь автокомплект, но добавляют
     # конкретную позицию. Нужны для заказов, где сушка/лоток заказаны
@@ -653,7 +686,9 @@ def calculate_full_cost(
         + totals.get("bottle_holder", 0.0)
         + totals.get("cutlery_tray", 0.0)
         + totals.get("drying_rack", 0.0)
-        + totals.get("hygienic_mat", 0.0),
+        + totals.get("hygienic_mat", 0.0)
+        + totals.get("aluminum_frame", 0.0)
+        + totals.get("metal_frame", 0.0),
         2,
     )
     result.fastener_cost = round(totals.get("fastener", 0.0), 2)
@@ -945,6 +980,8 @@ def _dict_to_recognized_module(m: dict):
         is_corner=bool(m.get("is_corner", False)),
         door_system=(str(m["door_system"]).lower() if m.get("door_system") else None),
         handle_mode=(str(m["handle_mode"]).lower() if m.get("handle_mode") else None),
+        internal_drawers=max(0, _pick_int(m, ("internal_drawers",), 0)),
+        metal_frame=bool(m.get("metal_frame", False)),
         page_id=m.get("page_id"),
         projection_id=m.get("projection_id"),
         physical_object_id=m.get("physical_object_id"),

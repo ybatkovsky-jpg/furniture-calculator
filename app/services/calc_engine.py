@@ -120,15 +120,34 @@ def _shared_ldsp_facade_material(selected_materials: dict[str, Any]) -> str | No
     Такие фасады не должны считаться отдельным листом МДФ: они входят в
     общий раскрой ЛДСП и отдельной строкой закупки не тарифицируются.
     """
+    ldsp = (selected_materials or {}).get("ldsp")
     facades = (selected_materials or {}).get("facades")
     if not isinstance(facades, dict):
         return None
     unit = str(facades.get("price_unit") or facades.get("unit") or "").strip().lower()
     if unit not in {"лист", "лист."}:
         return None
-    if material_group(str(facades.get("name") or "")) != "ЛДСП":
-        return None
-    return "ЛДСП"
+    if material_group(str(facades.get("name") or "")) == "ЛДСП":
+        return "ЛДСП"
+    # В действующем прайсе позиция может называться просто «ТОМЛЕСДРЕВ белый»
+    # без слова «ЛДСП». Если корпус и фасады выбраны одной и той же позицией
+    # прайса, это тот же листовой материал и его нельзя тарифицировать
+    # вторым листом/кромкой МДФ.
+    if isinstance(ldsp, dict):
+        same_id = (
+            ldsp.get("id") is not None
+            and ldsp.get("id") == facades.get("id")
+        )
+        same_item = (
+            str(ldsp.get("name") or "").strip().casefold()
+            == str(facades.get("name") or "").strip().casefold()
+            and str(ldsp.get("brand") or "").strip().casefold()
+            == str(facades.get("brand") or "").strip().casefold()
+            and float(ldsp.get("price") or 0) == float(facades.get("price") or 0)
+        )
+        if same_id or same_item:
+            return "ЛДСП"
+    return None
 
 
 def _modules_with_facade_material(

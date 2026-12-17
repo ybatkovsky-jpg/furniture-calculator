@@ -1,0 +1,1027 @@
+{
+  "schema_version": "stage11-financial-audit-1.0",
+  "generated_at": "2026-12-17 11:23:53",
+  "policy_note": "Финансовая политика не изменялась: используются действующие коэффициенты. Расхождения с архивными КП объясняются исторической политикой (изготовление 0,9/0,8; монтаж 0,55 себестоимости; прибыль 0,35/0,30; доставка в базе; безнал ×1,13) и округлением КП.",
+  "orders": [
+    {
+      "id": "ARCH-01",
+      "title": "Кухонный гарнитур 3000×1700 H2550",
+      "policy_used": {
+        "manufacturing_rate": 0.8,
+        "installation_rate": 0.15,
+        "design_rate": 0.1,
+        "overhead_rate": 0.05,
+        "profit_rate": 0.3,
+        "tech_director_rate": 0.015,
+        "measurement_fee": 2500.0,
+        "delivery_fee_client": 10000.0,
+        "noncash_markup": 1.1,
+        "version": "1.0",
+        "policy_status": "approved"
+      },
+      "current": {
+        "cost_price": 77432.4,
+        "manufacturing": 61946.0,
+        "installation": 37495.0,
+        "measurement": 2500.0,
+        "design": 6195.0,
+        "overhead": 3872.0,
+        "subtotal": 189440.4,
+        "profit": 56832.0,
+        "tech_director": 3694.0,
+        "delivery_internal": 6500.0,
+        "delivery_client": 10000.0,
+        "final_cash": 259966.4,
+        "final_noncash": 284963.04,
+        "tax_base": 60332.0,
+        "tax_usn": 9049.8,
+        "tax_accrual": 9049.8,
+        "net_profit": 51282.2,
+        "below_cost": false,
+        "restored_cash_matches_snapshot": true,
+        "restored_cost_matches_snapshot": true
+      },
+      "historical": {
+        "cost_price": 88202.0,
+        "manufacturing": 79382.0,
+        "installation": 48512.0,
+        "measurement": 5000.0,
+        "delivery": 10000.0,
+        "design": 7057.0,
+        "overhead": 4411.0,
+        "subtotal": 242564.0,
+        "profit": 84898.0,
+        "total_with_profit": 327462.0,
+        "tech_director": 4912.0,
+        "manager": 0.0,
+        "cash": 332374.0,
+        "noncash": 375582.62,
+        "kp_cash": 375000.0,
+        "manufacturing_rate": 0.9,
+        "profit_rate": 0.35,
+        "noncash_markup": 1.13
+      },
+      "price_comparison": {
+        "current_cash": 259966.4,
+        "historical_internal_cash": 332374.0,
+        "historical_kp_cash": 375000.0,
+        "kp_deviation_vs_current": -0.3068,
+        "cash_deviation_vs_historical_internal": -0.2178
+      },
+      "cash_bridge": {
+        "from": 259966.4,
+        "to": 332374.0,
+        "total_delta": 72407.6,
+        "steps": [
+          {
+            "key": "materials",
+            "label": "Материалы, кромка, фасады, фурнитура и комплектующие (себестоимость)",
+            "delta": 10769.6
+          },
+          {
+            "key": "manufacturing",
+            "label": "Производство (изготовление)",
+            "delta": 17436.0
+          },
+          {
+            "key": "installation",
+            "label": "Монтаж",
+            "delta": 11017.0
+          },
+          {
+            "key": "measurement",
+            "label": "Замер",
+            "delta": 2500.0
+          },
+          {
+            "key": "design",
+            "label": "Проектирование",
+            "delta": 862.0
+          },
+          {
+            "key": "overhead",
+            "label": "Накладные / прочие расходы",
+            "delta": 539.0
+          },
+          {
+            "key": "profit",
+            "label": "Прибыль",
+            "delta": 28066.0
+          },
+          {
+            "key": "tech_director",
+            "label": "Технический директор",
+            "delta": 1218.0
+          },
+          {
+            "key": "delivery",
+            "label": "Доставка клиенту",
+            "delta": 0.0,
+            "note": "В обоих случаях клиенту предъявлено 10 000 ₽. В архиве доставка входила в базу прибыли, в текущей политике — отдельная строка без наценки; эффект уже учтён в строках прибыли и техдиректора."
+          }
+        ],
+        "steps_sum": 72407.6,
+        "residual": 0.0,
+        "balanced": true
+      },
+      "kp_bridge": {
+        "from": 332374.0,
+        "to": 375000.0,
+        "total_delta": 42626.0,
+        "steps": [
+          {
+            "key": "noncash_markup",
+            "label": "Безналичная наценка ×1.13",
+            "delta": 43208.62
+          },
+          {
+            "key": "kp_rounding",
+            "label": "Округление цены КП до удобной суммы",
+            "delta": -582.62
+          }
+        ],
+        "residual": 0.0,
+        "balanced": true,
+        "noncash_reference": 375582.62
+      },
+      "taxes": {
+        "note": "УСН 15% (доходы минус расходы) — управленческий результат, не входит в цену клиента; НДС 0.",
+        "current_policy_on_current_price": {
+          "revenue": 259966.4,
+          "deductible_expenses": 199634.4,
+          "tax_base": 60332.0,
+          "tax_usn": 9049.8,
+          "min_tax": 2599.66,
+          "tax_accrual": 9049.8,
+          "net_profit": 51282.2
+        },
+        "same_tax_policy_on_historical_cash": {
+          "revenue": 332374.0,
+          "deductible_expenses": 247476.0,
+          "tax_base": 84898.0,
+          "tax_usn": 12734.7,
+          "min_tax": 3323.74,
+          "tax_accrual": 12734.7,
+          "net_profit": 72163.3
+        },
+        "tax_delta": -3684.9
+      },
+      "components": {
+        "current": {
+          "material_cost": 20760.0,
+          "edge_cost": 6838.5,
+          "facade_cost": 7200.0,
+          "hardware_cost": 14280.0,
+          "glass_cost": 0.0,
+          "lighting_cost": 5864.0,
+          "countertop_cost": 9977.9,
+          "accessories_cost": 8370.0,
+          "fastener_cost": 4142.0
+        },
+        "current_line_amounts_by_kind": {
+          "ldsp": 18000.0,
+          "hdf": 2760.0,
+          "edge": 6838.5,
+          "facade": 7200.0,
+          "hinge": 14280.0,
+          "gola": 3670.0,
+          "led": 5864.0,
+          "countertop": 9977.9,
+          "fastener": 4142.0,
+          "cutlery_tray": 1200.0,
+          "drying_rack": 3500.0
+        },
+        "historical_line_amounts_by_category": {
+          "ldsp": 18500.0,
+          "edge_04": 1750.0,
+          "edge_08": 3400.0,
+          "hdf": 3060.0,
+          "hinge": 8800.0,
+          "drawer_internal": 6400.0,
+          "gola": 3670.0,
+          "plinth": 1900.0,
+          "plinth_corner": 500.0,
+          "led_profile": 1651.0,
+          "led_strip": 1000.0,
+          "led_power": 1171.0,
+          "led_sensor": 500.0,
+          "cutlery_tray": 2400.0,
+          "drying_rack": 3500.0,
+          "countertop": 30000.0
+        }
+      }
+    },
+    {
+      "id": "ARCH-02",
+      "title": "Шкаф большой под одежду 2000×550 H2550",
+      "policy_used": {
+        "manufacturing_rate": 0.8,
+        "installation_rate": 0.15,
+        "design_rate": 0.1,
+        "overhead_rate": 0.05,
+        "profit_rate": 0.3,
+        "tech_director_rate": 0.015,
+        "measurement_fee": 2500.0,
+        "delivery_fee_client": 10000.0,
+        "noncash_markup": 1.1,
+        "version": "1.0",
+        "policy_status": "approved"
+      },
+      "current": {
+        "cost_price": 38068.5,
+        "manufacturing": 30455.0,
+        "installation": 18747.0,
+        "measurement": 2500.0,
+        "design": 3046.0,
+        "overhead": 1903.0,
+        "subtotal": 94719.5,
+        "profit": 28416.0,
+        "tech_director": 1847.0,
+        "delivery_internal": 6500.0,
+        "delivery_client": 10000.0,
+        "final_cash": 134982.5,
+        "final_noncash": 147480.75,
+        "tax_base": 31916.0,
+        "tax_usn": 4787.4,
+        "tax_accrual": 4787.4,
+        "net_profit": 27128.6,
+        "below_cost": false,
+        "restored_cash_matches_snapshot": true,
+        "restored_cost_matches_snapshot": true
+      },
+      "historical": {
+        "cost_price": 33980.0,
+        "manufacturing": 30582.0,
+        "installation": 18689.0,
+        "measurement": 5000.0,
+        "delivery": 10000.0,
+        "design": 2719.0,
+        "overhead": 1699.0,
+        "subtotal": 102669.0,
+        "profit": 35935.0,
+        "total_with_profit": 138604.0,
+        "tech_director": 2080.0,
+        "manager": 0.0,
+        "cash": 140684.0,
+        "noncash": 158972.92,
+        "kp_cash": 159000.0,
+        "manufacturing_rate": 0.9,
+        "profit_rate": 0.35,
+        "noncash_markup": 1.13
+      },
+      "price_comparison": {
+        "current_cash": 134982.5,
+        "historical_internal_cash": 140684.0,
+        "historical_kp_cash": 159000.0,
+        "kp_deviation_vs_current": -0.1511,
+        "cash_deviation_vs_historical_internal": -0.0405
+      },
+      "cash_bridge": {
+        "from": 134982.5,
+        "to": 140684.0,
+        "total_delta": 5701.5,
+        "steps": [
+          {
+            "key": "materials",
+            "label": "Материалы, кромка, фасады, фурнитура и комплектующие (себестоимость)",
+            "delta": -4088.5
+          },
+          {
+            "key": "manufacturing",
+            "label": "Производство (изготовление)",
+            "delta": 127.0
+          },
+          {
+            "key": "installation",
+            "label": "Монтаж",
+            "delta": -58.0
+          },
+          {
+            "key": "measurement",
+            "label": "Замер",
+            "delta": 2500.0
+          },
+          {
+            "key": "design",
+            "label": "Проектирование",
+            "delta": -327.0
+          },
+          {
+            "key": "overhead",
+            "label": "Накладные / прочие расходы",
+            "delta": -204.0
+          },
+          {
+            "key": "profit",
+            "label": "Прибыль",
+            "delta": 7519.0
+          },
+          {
+            "key": "tech_director",
+            "label": "Технический директор",
+            "delta": 233.0
+          },
+          {
+            "key": "delivery",
+            "label": "Доставка клиенту",
+            "delta": 0.0,
+            "note": "В обоих случаях клиенту предъявлено 10 000 ₽. В архиве доставка входила в базу прибыли, в текущей политике — отдельная строка без наценки; эффект уже учтён в строках прибыли и техдиректора."
+          }
+        ],
+        "steps_sum": 5701.5,
+        "residual": 0.0,
+        "balanced": true
+      },
+      "kp_bridge": {
+        "from": 140684.0,
+        "to": 159000.0,
+        "total_delta": 18316.0,
+        "steps": [
+          {
+            "key": "noncash_markup",
+            "label": "Безналичная наценка ×1.13",
+            "delta": 18288.92
+          },
+          {
+            "key": "kp_rounding",
+            "label": "Округление цены КП до удобной суммы",
+            "delta": 27.08
+          }
+        ],
+        "residual": 0.0,
+        "balanced": true,
+        "noncash_reference": 158972.92
+      },
+      "taxes": {
+        "note": "УСН 15% (доходы минус расходы) — управленческий результат, не входит в цену клиента; НДС 0.",
+        "current_policy_on_current_price": {
+          "revenue": 134982.5,
+          "deductible_expenses": 103066.5,
+          "tax_base": 31916.0,
+          "tax_usn": 4787.4,
+          "min_tax": 1349.83,
+          "tax_accrual": 4787.4,
+          "net_profit": 27128.6
+        },
+        "same_tax_policy_on_historical_cash": {
+          "revenue": 140684.0,
+          "deductible_expenses": 104749.0,
+          "tax_base": 35935.0,
+          "tax_usn": 5390.25,
+          "min_tax": 1406.84,
+          "tax_accrual": 5390.25,
+          "net_profit": 30544.75
+        },
+        "tax_delta": -602.85
+      },
+      "components": {
+        "current": {
+          "material_cost": 13560.0,
+          "edge_cost": 2700.5,
+          "facade_cost": 7200.0,
+          "hardware_cost": 11540.0,
+          "glass_cost": 0.0,
+          "lighting_cost": 0.0,
+          "countertop_cost": 0.0,
+          "accessories_cost": 3006.0,
+          "fastener_cost": 62.0
+        },
+        "current_line_amounts_by_kind": {
+          "ldsp": 10800.0,
+          "hdf": 2760.0,
+          "edge": 2700.5,
+          "facade": 7200.0,
+          "hinge": 7140.0,
+          "handle": 4400.0,
+          "fastener": 62.0,
+          "rod": 3006.0
+        },
+        "historical_line_amounts_by_category": {
+          "ldsp": 14800.0,
+          "edge_04": 1400.0,
+          "edge_08": 2720.0,
+          "hdf": 3060.0,
+          "hinge": 2800.0,
+          "rod": 1700.0,
+          "handle": 4000.0,
+          "countertop": 3500.0
+        }
+      }
+    },
+    {
+      "id": "ARCH-03",
+      "title": "Шкаф для бумаг 1000×450 H2550, 5 шт",
+      "policy_used": {
+        "manufacturing_rate": 0.8,
+        "installation_rate": 0.15,
+        "design_rate": 0.1,
+        "overhead_rate": 0.05,
+        "profit_rate": 0.3,
+        "tech_director_rate": 0.015,
+        "measurement_fee": 2500.0,
+        "delivery_fee_client": 10000.0,
+        "noncash_markup": 1.1,
+        "version": "1.0",
+        "policy_status": "approved"
+      },
+      "current": {
+        "cost_price": 77413.5,
+        "manufacturing": 61931.0,
+        "installation": 37486.0,
+        "measurement": 2500.0,
+        "design": 6193.0,
+        "overhead": 3871.0,
+        "subtotal": 189394.5,
+        "profit": 56818.0,
+        "tech_director": 3693.0,
+        "delivery_internal": 6500.0,
+        "delivery_client": 10000.0,
+        "final_cash": 259905.5,
+        "final_noncash": 284896.05,
+        "tax_base": 60318.0,
+        "tax_usn": 9047.7,
+        "tax_accrual": 9047.7,
+        "net_profit": 51270.3,
+        "below_cost": false,
+        "restored_cash_matches_snapshot": true,
+        "restored_cost_matches_snapshot": true
+      },
+      "historical": {
+        "cost_price": 61750.0,
+        "manufacturing": 55575.0,
+        "installation": 33963.0,
+        "measurement": 5000.0,
+        "delivery": 10000.0,
+        "design": 4940.0,
+        "overhead": 3088.0,
+        "subtotal": 174316.0,
+        "profit": 61011.0,
+        "total_with_profit": 235327.0,
+        "tech_director": 3530.0,
+        "manager": 0.0,
+        "cash": 238857.0,
+        "noncash": 269908.41,
+        "kp_cash": 270000.0,
+        "manufacturing_rate": 0.9,
+        "profit_rate": 0.35,
+        "noncash_markup": 1.13
+      },
+      "price_comparison": {
+        "current_cash": 259905.5,
+        "historical_internal_cash": 238857.0,
+        "historical_kp_cash": 270000.0,
+        "kp_deviation_vs_current": -0.0374,
+        "cash_deviation_vs_historical_internal": 0.0881
+      },
+      "cash_bridge": {
+        "from": 259905.5,
+        "to": 238857.0,
+        "total_delta": -21048.5,
+        "steps": [
+          {
+            "key": "materials",
+            "label": "Материалы, кромка, фасады, фурнитура и комплектующие (себестоимость)",
+            "delta": -15663.5
+          },
+          {
+            "key": "manufacturing",
+            "label": "Производство (изготовление)",
+            "delta": -6356.0
+          },
+          {
+            "key": "installation",
+            "label": "Монтаж",
+            "delta": -3523.0
+          },
+          {
+            "key": "measurement",
+            "label": "Замер",
+            "delta": 2500.0
+          },
+          {
+            "key": "design",
+            "label": "Проектирование",
+            "delta": -1253.0
+          },
+          {
+            "key": "overhead",
+            "label": "Накладные / прочие расходы",
+            "delta": -783.0
+          },
+          {
+            "key": "profit",
+            "label": "Прибыль",
+            "delta": 4193.0
+          },
+          {
+            "key": "tech_director",
+            "label": "Технический директор",
+            "delta": -163.0
+          },
+          {
+            "key": "delivery",
+            "label": "Доставка клиенту",
+            "delta": 0.0,
+            "note": "В обоих случаях клиенту предъявлено 10 000 ₽. В архиве доставка входила в базу прибыли, в текущей политике — отдельная строка без наценки; эффект уже учтён в строках прибыли и техдиректора."
+          }
+        ],
+        "steps_sum": -21048.5,
+        "residual": 0.0,
+        "balanced": true
+      },
+      "kp_bridge": {
+        "from": 238857.0,
+        "to": 270000.0,
+        "total_delta": 31143.0,
+        "steps": [
+          {
+            "key": "noncash_markup",
+            "label": "Безналичная наценка ×1.13",
+            "delta": 31051.41
+          },
+          {
+            "key": "kp_rounding",
+            "label": "Округление цены КП до удобной суммы",
+            "delta": 91.59
+          }
+        ],
+        "residual": 0.0,
+        "balanced": true,
+        "noncash_reference": 269908.41
+      },
+      "taxes": {
+        "note": "УСН 15% (доходы минус расходы) — управленческий результат, не входит в цену клиента; НДС 0.",
+        "current_policy_on_current_price": {
+          "revenue": 259905.5,
+          "deductible_expenses": 199587.5,
+          "tax_base": 60318.0,
+          "tax_usn": 9047.7,
+          "min_tax": 2599.06,
+          "tax_accrual": 9047.7,
+          "net_profit": 51270.3
+        },
+        "same_tax_policy_on_historical_cash": {
+          "revenue": 238857.0,
+          "deductible_expenses": 177846.0,
+          "tax_base": 61011.0,
+          "tax_usn": 9151.65,
+          "min_tax": 2388.57,
+          "tax_accrual": 9151.65,
+          "net_profit": 51859.35
+        },
+        "tax_delta": -103.95
+      },
+      "components": {
+        "current": {
+          "material_cost": 29340.0,
+          "edge_cost": 8071.5,
+          "facade_cost": 10800.0,
+          "hardware_cost": 28850.0,
+          "glass_cost": 0.0,
+          "lighting_cost": 0.0,
+          "countertop_cost": 0.0,
+          "accessories_cost": 0.0,
+          "fastener_cost": 352.0
+        },
+        "current_line_amounts_by_kind": {
+          "ldsp": 25200.0,
+          "hdf": 4140.0,
+          "edge": 8071.5,
+          "facade": 10800.0,
+          "hinge": 17850.0,
+          "handle": 11000.0,
+          "fastener": 352.0
+        },
+        "historical_line_amounts_by_category": {
+          "ldsp": 22200.0,
+          "edge_04": 3500.0,
+          "edge_08": 11900.0,
+          "hdf": 7650.0,
+          "hinge": 7000.0,
+          "handle": 6000.0,
+          "countertop": 3500.0
+        }
+      }
+    },
+    {
+      "id": "ARCH-04",
+      "title": "Стеллаж-витрина 1000×450 H2550, 2 шт",
+      "policy_used": {
+        "manufacturing_rate": 0.8,
+        "installation_rate": 0.15,
+        "design_rate": 0.1,
+        "overhead_rate": 0.05,
+        "profit_rate": 0.3,
+        "tech_director_rate": 0.015,
+        "measurement_fee": 2500.0,
+        "delivery_fee_client": 10000.0,
+        "noncash_markup": 1.1,
+        "version": "1.0",
+        "policy_status": "approved"
+      },
+      "current": {
+        "cost_price": 55126.52,
+        "manufacturing": 44101.0,
+        "installation": 26871.0,
+        "measurement": 2500.0,
+        "design": 4410.0,
+        "overhead": 2756.0,
+        "subtotal": 135764.52,
+        "profit": 40729.0,
+        "tech_director": 2647.0,
+        "delivery_internal": 6500.0,
+        "delivery_client": 10000.0,
+        "final_cash": 189140.52,
+        "final_noncash": 207054.57,
+        "tax_base": 44229.0,
+        "tax_usn": 6634.35,
+        "tax_accrual": 6634.35,
+        "net_profit": 37594.65,
+        "below_cost": false,
+        "restored_cash_matches_snapshot": true,
+        "restored_cost_matches_snapshot": true
+      },
+      "historical": {
+        "cost_price": 48953.0,
+        "manufacturing": 44058.0,
+        "installation": 26925.0,
+        "measurement": 5000.0,
+        "delivery": 10000.0,
+        "design": 3917.0,
+        "overhead": 2448.0,
+        "subtotal": 141301.0,
+        "profit": 49456.0,
+        "total_with_profit": 190757.0,
+        "tech_director": 2862.0,
+        "manager": 0.0,
+        "cash": 193619.0,
+        "noncash": 218789.47,
+        "kp_cash": 218000.0,
+        "manufacturing_rate": 0.9,
+        "profit_rate": 0.35,
+        "noncash_markup": 1.13
+      },
+      "price_comparison": {
+        "current_cash": 189140.52,
+        "historical_internal_cash": 193619.0,
+        "historical_kp_cash": 218000.0,
+        "kp_deviation_vs_current": -0.1324,
+        "cash_deviation_vs_historical_internal": -0.0231
+      },
+      "cash_bridge": {
+        "from": 189140.52,
+        "to": 193619.0,
+        "total_delta": 4478.48,
+        "steps": [
+          {
+            "key": "materials",
+            "label": "Материалы, кромка, фасады, фурнитура и комплектующие (себестоимость)",
+            "delta": -6173.52
+          },
+          {
+            "key": "manufacturing",
+            "label": "Производство (изготовление)",
+            "delta": -43.0
+          },
+          {
+            "key": "installation",
+            "label": "Монтаж",
+            "delta": 54.0
+          },
+          {
+            "key": "measurement",
+            "label": "Замер",
+            "delta": 2500.0
+          },
+          {
+            "key": "design",
+            "label": "Проектирование",
+            "delta": -493.0
+          },
+          {
+            "key": "overhead",
+            "label": "Накладные / прочие расходы",
+            "delta": -308.0
+          },
+          {
+            "key": "profit",
+            "label": "Прибыль",
+            "delta": 8727.0
+          },
+          {
+            "key": "tech_director",
+            "label": "Технический директор",
+            "delta": 215.0
+          },
+          {
+            "key": "delivery",
+            "label": "Доставка клиенту",
+            "delta": 0.0,
+            "note": "В обоих случаях клиенту предъявлено 10 000 ₽. В архиве доставка входила в базу прибыли, в текущей политике — отдельная строка без наценки; эффект уже учтён в строках прибыли и техдиректора."
+          }
+        ],
+        "steps_sum": 4478.48,
+        "residual": 0.0,
+        "balanced": true
+      },
+      "kp_bridge": {
+        "from": 193619.0,
+        "to": 218000.0,
+        "total_delta": 24381.0,
+        "steps": [
+          {
+            "key": "noncash_markup",
+            "label": "Безналичная наценка ×1.13",
+            "delta": 25170.47
+          },
+          {
+            "key": "kp_rounding",
+            "label": "Округление цены КП до удобной суммы",
+            "delta": -789.47
+          }
+        ],
+        "residual": 0.0,
+        "balanced": true,
+        "noncash_reference": 218789.47
+      },
+      "taxes": {
+        "note": "УСН 15% (доходы минус расходы) — управленческий результат, не входит в цену клиента; НДС 0.",
+        "current_policy_on_current_price": {
+          "revenue": 189140.52,
+          "deductible_expenses": 144911.52,
+          "tax_base": 44229.0,
+          "tax_usn": 6634.35,
+          "min_tax": 1891.41,
+          "tax_accrual": 6634.35,
+          "net_profit": 37594.65
+        },
+        "same_tax_policy_on_historical_cash": {
+          "revenue": 193619.0,
+          "deductible_expenses": 144163.0,
+          "tax_base": 49456.0,
+          "tax_usn": 7418.4,
+          "min_tax": 1936.19,
+          "tax_accrual": 7418.4,
+          "net_profit": 42037.6
+        },
+        "tax_delta": -784.05
+      },
+      "components": {
+        "current": {
+          "material_cost": 13560.0,
+          "edge_cost": 3695.0,
+          "facade_cost": 3600.0,
+          "hardware_cost": 7096.0,
+          "glass_cost": 14527.52,
+          "lighting_cost": 9908.0,
+          "countertop_cost": 0.0,
+          "accessories_cost": 0.0,
+          "fastener_cost": 2740.0
+        },
+        "current_line_amounts_by_kind": {
+          "ldsp": 10800.0,
+          "hdf": 2760.0,
+          "edge": 3695.0,
+          "facade": 3600.0,
+          "hinge": 4896.0,
+          "handle": 2200.0,
+          "led": 9908.0,
+          "fastener": 2740.0,
+          "glass": 14527.52
+        },
+        "historical_line_amounts_by_category": {
+          "ldsp": 7400.0,
+          "edge_04": 1400.0,
+          "edge_08": 3400.0,
+          "hdf": 3060.0,
+          "hinge_glass": 8800.0,
+          "glass": 3600.0,
+          "hinge": 1120.0,
+          "glass_profile": 7000.0,
+          "led_profile": 3302.0,
+          "led_strip": 5000.0,
+          "led_power": 1171.0,
+          "led_sensor": 500.0,
+          "handle": 1200.0,
+          "countertop": 2000.0
+        }
+      }
+    },
+    {
+      "id": "ARCH-05",
+      "title": "Кухня REAL-KITCHEN-02 (архив P118)",
+      "policy_used": {
+        "manufacturing_rate": 0.8,
+        "installation_rate": 0.15,
+        "design_rate": 0.1,
+        "overhead_rate": 0.05,
+        "profit_rate": 0.3,
+        "tech_director_rate": 0.015,
+        "measurement_fee": 2500.0,
+        "delivery_fee_client": 10000.0,
+        "noncash_markup": 1.1,
+        "version": "1.0",
+        "policy_status": "approved"
+      },
+      "current": {
+        "cost_price": 115473.8,
+        "manufacturing": 92379.0,
+        "installation": 55612.0,
+        "measurement": 2500.0,
+        "design": 9238.0,
+        "overhead": 5774.0,
+        "subtotal": 280976.8,
+        "profit": 84293.0,
+        "tech_director": 5479.0,
+        "delivery_internal": 6500.0,
+        "delivery_client": 10000.0,
+        "final_cash": 380748.8,
+        "final_noncash": 417823.68,
+        "tax_base": 87793.0,
+        "tax_usn": 13168.95,
+        "tax_accrual": 13168.95,
+        "net_profit": 74624.05,
+        "below_cost": false,
+        "restored_cash_matches_snapshot": true,
+        "restored_cost_matches_snapshot": true
+      },
+      "historical": {
+        "cost_price": 123763.0,
+        "manufacturing": 99011.0,
+        "installation": 68070.0,
+        "measurement": 2500.0,
+        "delivery": 10000.0,
+        "design": 9902.0,
+        "overhead": 6189.0,
+        "subtotal": 319435.0,
+        "profit": 95831.0,
+        "total_with_profit": 415266.0,
+        "tech_director": 6229.0,
+        "manager": 0.0,
+        "cash": 421495.0,
+        "noncash": 476289.35,
+        "kp_cash": 421495.0,
+        "manufacturing_rate": 0.8,
+        "profit_rate": 0.3,
+        "noncash_markup": 1.13
+      },
+      "price_comparison": {
+        "current_cash": 380748.8,
+        "historical_internal_cash": 421495.0,
+        "historical_kp_cash": 421495.0,
+        "kp_deviation_vs_current": -0.0967,
+        "cash_deviation_vs_historical_internal": -0.0967
+      },
+      "cash_bridge": {
+        "from": 380748.8,
+        "to": 421495.0,
+        "total_delta": 40746.2,
+        "steps": [
+          {
+            "key": "materials",
+            "label": "Материалы, кромка, фасады, фурнитура и комплектующие (себестоимость)",
+            "delta": 8289.2
+          },
+          {
+            "key": "manufacturing",
+            "label": "Производство (изготовление)",
+            "delta": 6632.0
+          },
+          {
+            "key": "installation",
+            "label": "Монтаж",
+            "delta": 12458.0
+          },
+          {
+            "key": "measurement",
+            "label": "Замер",
+            "delta": 0.0
+          },
+          {
+            "key": "design",
+            "label": "Проектирование",
+            "delta": 664.0
+          },
+          {
+            "key": "overhead",
+            "label": "Накладные / прочие расходы",
+            "delta": 415.0
+          },
+          {
+            "key": "profit",
+            "label": "Прибыль",
+            "delta": 11538.0
+          },
+          {
+            "key": "tech_director",
+            "label": "Технический директор",
+            "delta": 750.0
+          },
+          {
+            "key": "delivery",
+            "label": "Доставка клиенту",
+            "delta": 0.0,
+            "note": "В обоих случаях клиенту предъявлено 10 000 ₽. В архиве доставка входила в базу прибыли, в текущей политике — отдельная строка без наценки; эффект уже учтён в строках прибыли и техдиректора."
+          }
+        ],
+        "steps_sum": 40746.2,
+        "residual": 0.0,
+        "balanced": true
+      },
+      "kp_bridge": {
+        "from": 421495.0,
+        "to": 421495.0,
+        "total_delta": 0.0,
+        "steps": [
+          {
+            "key": "kp_equals_cash",
+            "label": "КП совпадает с внутренней наличной ценой",
+            "delta": 0.0
+          }
+        ],
+        "residual": 0.0,
+        "balanced": true,
+        "noncash_reference": 476289.35
+      },
+      "taxes": {
+        "note": "УСН 15% (доходы минус расходы) — управленческий результат, не входит в цену клиента; НДС 0.",
+        "current_policy_on_current_price": {
+          "revenue": 380748.8,
+          "deductible_expenses": 292955.8,
+          "tax_base": 87793.0,
+          "tax_usn": 13168.95,
+          "min_tax": 3807.49,
+          "tax_accrual": 13168.95,
+          "net_profit": 74624.05
+        },
+        "same_tax_policy_on_historical_cash": {
+          "revenue": 421495.0,
+          "deductible_expenses": 325664.0,
+          "tax_base": 95831.0,
+          "tax_usn": 14374.65,
+          "min_tax": 4214.95,
+          "tax_accrual": 14374.65,
+          "net_profit": 81456.35
+        },
+        "tax_delta": -1205.7
+      },
+      "components": {
+        "current": {
+          "material_cost": 20760.0,
+          "edge_cost": 4953.0,
+          "facade_cost": 33600.0,
+          "hardware_cost": 16847.0,
+          "glass_cost": 0.0,
+          "lighting_cost": 9908.0,
+          "countertop_cost": 10133.8,
+          "accessories_cost": 13860.0,
+          "fastener_cost": 5412.0
+        },
+        "current_line_amounts_by_kind": {
+          "ldsp": 18000.0,
+          "hdf": 2760.0,
+          "edge": 4953.0,
+          "facade": 33600.0,
+          "hinge": 6018.0,
+          "drawer": 9000.0,
+          "lift": 1829.0,
+          "gola": 7100.0,
+          "led": 9908.0,
+          "countertop": 10133.8,
+          "fastener": 5412.0,
+          "cutlery_tray": 1200.0,
+          "drying_rack": 3500.0,
+          "hygienic_mat": 2060.0
+        },
+        "historical_line_amounts_by_category": {
+          "ldsp": 20800.0,
+          "edge_08": 6600.0,
+          "hdf": 3000.0,
+          "facade": 21000.0,
+          "edge_facade_1mm": 4500.0,
+          "aluminum_kit": 20000.0,
+          "hinge": 4455.0,
+          "hinge_glass": 3534.0,
+          "drawer": 10500.0,
+          "gola": 7100.0,
+          "plinth": 1500.0,
+          "led_profile": 3302.0,
+          "led_strip": 1820.0,
+          "led_power": 2342.0,
+          "led_sensor": 3110.0,
+          "ventilation": 2000.0,
+          "cutlery_tray": 1500.0,
+          "drying_rack": 2500.0,
+          "hygienic_mat": 1700.0,
+          "countertop": 2500.0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "orders": 5,
+    "balanced_bridges": 5,
+    "snapshot_restored": 5,
+    "max_abs_kp_deviation": 0.3068
+  }
+}

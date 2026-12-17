@@ -152,7 +152,8 @@ from app.services.sales_manual_order import (
     estimate_manual_order,
     generate_module_rows,
     parse_order_text,
-    render_preliminary_kp,
+    render_client_kp,
+    render_internal_estimate,
 )
 from app.services.template_filler import fill_template_from_quote
 from app.services.web_quote_store import load_web_quote, save_web_quote
@@ -2024,7 +2025,23 @@ async def sales_manual_kp(request: Request) -> HTMLResponse:
         raise HTTPException(status_code=400, detail="ожидается объект")
     try:
         result = estimate_manual_order(payload)
-        return HTMLResponse(render_preliminary_kp(result, payload))
+        return HTMLResponse(render_client_kp(result, payload))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/sales/estimate", response_class=HTMLResponse)
+async def sales_manual_internal_estimate(request: Request) -> HTMLResponse:
+    """Внутренняя смета для менеджера: себестоимость, прибыль, закупка."""
+    try:
+        payload = await request.json()
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="ожидается JSON") from exc
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="ожидается объект")
+    try:
+        result = estimate_manual_order(payload)
+        return HTMLResponse(render_internal_estimate(result, payload))
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 

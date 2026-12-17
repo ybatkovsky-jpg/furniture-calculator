@@ -26,16 +26,28 @@ from app.services.sales_filling import propose_kitchen_filling
 TIERS = {
     "standard": {
         "label": "Стандарт",
+        "description": (
+            "Практичное решение: проверенные материалы и надёжная фурнитура "
+            "без переплаты."
+        ),
         "hinges": (("Петли",), ("HETTICH", "накладная")),
         "lift": (("Петли",), ("DTC", "Top Stay", "2 рычага")),
     },
     "premium": {
         "label": "Премиум",
+        "description": (
+            "Оптимальный выбор: износостойкие фасады и плавная фурнитура "
+            "с доводчиками."
+        ),
         "hinges": (("Петли",), ("Блюм", "накладная", "110")),
         "lift": (("Подъёмники",), ("HK-XS", "2 рычага", "с доводчиком")),
     },
     "vip": {
         "label": "VIP",
+        "description": (
+            "Максимальный уровень: премиальные фасады и фурнитура, "
+            "расширенные возможности открывания."
+        ),
         "hinges": (("Петли",), ("Блюм", "155")),
         "lift": (("Подъёмники",), ("HK top", "с доводчиком")),
     },
@@ -77,6 +89,46 @@ MATERIAL_FORMATS = {
     "EGGER": (2750, 1830, 16),
 }
 FACADE_SHEET_FORMAT = (2800, 1220)
+
+MODULE_TYPE_TITLES = {
+    "lower_base": "Нижняя база",
+    "drawer_base": "База с ящиками",
+    "upper_base": "Верхний шкаф",
+    "upper_glass": "Верхний шкаф со стеклом",
+    "penal": "Пенал / шкаф",
+    "lower_sink": "Тумба под мойку",
+    "lower_oven": "Тумба под духовку",
+    "open": "Открытый модуль",
+    "corner": "Угловой модуль",
+    "tall_fridge": "Пенал под холодильник",
+}
+
+MATERIAL_ROLE_TITLES = {
+    "ldsp": "Корпус",
+    "facades": "Фасады",
+    "edge": "Кромка",
+}
+
+PURPOSE_TITLES = {
+    "documents": "Документы",
+    "archives": "Архив",
+    "household": "Хозяйственные принадлежности",
+    "dishes": "Посуда",
+    "cups": "Чашки и стаканы",
+    "dry_goods": "Сухие продукты",
+    "large_utensils": "Крупная утварь",
+    "seasonal_storage": "Сезонное хранение",
+    "hanging_long": "Длинная одежда",
+    "hanging_short": "Короткая одежда",
+    "shelves": "Полки",
+    "display_storage": "Открытое хранение / витрина",
+    "small_accessories": "Мелкие аксессуары",
+    "general_storage": "Универсальное хранение",
+    "appliance_space": "Место под технику",
+    "sink_services": "Коммуникации мойки",
+    "service_clearance": "Технологический зазор",
+    "unknown": "Не определено",
+}
 
 
 def _price_rows() -> list[dict[str, Any]]:
@@ -954,6 +1006,23 @@ def estimate_manual_order(payload: dict[str, Any]) -> dict[str, Any]:
                 sum(line["amount"] for line in lines)
                 - float(result.cost_breakdown.cost_price)
             ) <= 0.02,
+            # Внутренняя смета: эти поля не выводятся в клиентском КП.
+            "internal": {
+                "manufacturing": round(float(result.cost_breakdown.manufacturing), 2),
+                "installation": round(float(result.cost_breakdown.installation), 2),
+                "measurement": round(float(result.cost_breakdown.measurement), 2),
+                "delivery_client": round(float(result.cost_breakdown.delivery_client), 2),
+                "design": round(float(result.cost_breakdown.design), 2),
+                "overhead": round(float(result.cost_breakdown.overhead), 2),
+                "risk_reserve": round(float(result.cost_breakdown.risk_reserve), 2),
+                "subtotal": round(float(result.cost_breakdown.subtotal), 2),
+                "profit": round(float(result.cost_breakdown.profit), 2),
+                "tech_director": round(float(result.cost_breakdown.tech_director), 2),
+                "tax_base": round(float(result.cost_breakdown.tax_base), 2),
+                "tax_accrual": round(float(result.cost_breakdown.tax_accrual), 2),
+                "net_profit": round(float(result.cost_breakdown.net_profit), 2),
+                "below_cost": bool(result.cost_breakdown.below_cost),
+            },
         }
     return {
         "room_type": room_type,
@@ -972,13 +1041,68 @@ def estimate_manual_order(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def render_preliminary_kp(
+def _kp_money(value: Any) -> str:
+    return f"{float(value or 0):,.0f}".replace(",", " ") + " ₽"
+
+
+def _client_material_text(variant: dict[str, Any]) -> str:
+    """Только названия материалов/фурнитуры, без закупочных цен и артикулов."""
+    materials = variant.get("materials_used") or {}
+    return "; ".join(
+        f"{MATERIAL_ROLE_TITLES.get(role, role)}: "
+        f"{item.get('name') or role}"
+        for role, item in materials.items()
+        if isinstance(item, dict)
+    )
+
+
+def _client_hardware_text(variant: dict[str, Any]) -> str:
+    """Фурнитура, реально попавшая в расчёт (а не весь каталог выбора)."""
+    names = [
+        str(line.get("name"))
+        for line in variant.get("lines") or []
+        if line.get("kind") in {"hinge", "drawer", "lift", "handle"}
+        and line.get("name")
+    ]
+    return "; ".join(dict.fromkeys(names))
+
+
+def _client_module_rows(variant: dict[str, Any]) -> str:
+    from html import escape
+
+    rows = []
+    for index, module in enumerate(variant.get("modules") or [], start=1):
+        fronts = module.get("fronts") or []
+        doors = sum(1 for f in fronts if f.get("kind") in {"hinged", "lift"})
+        drawers = sum(1 for f in fronts if f.get("kind") == "drawer")
+        proposal = module.get("filling_proposal") or {}
+        purpose = proposal.get("purpose")
+        purpose_text = PURPOSE_TITLES.get(str(purpose), str(purpose or "—"))
+        rows.append(
+            "<tr>"
+            f"<td>{index}</td>"
+            f"<td>{escape(str(MODULE_TYPE_TITLES.get(str(module.get('kind')), module.get('kind') or '')))}</td>"
+            f"<td>{escape(str(module.get('width_mm') or ''))}×"
+            f"{escape(str(module.get('height_mm') or ''))}×"
+            f"{escape(str(module.get('depth_mm') or ''))}</td>"
+            f"<td>{doors}</td>"
+            f"<td>{drawers}</td>"
+            f"<td>{escape(purpose_text)}</td>"
+            f"<td>{escape(str(proposal.get('shelves') if proposal.get('shelves') is not None else '—'))}</td>"
+            "</tr>"
+        )
+    return "".join(rows)
+
+
+def render_client_kp(
     result: dict[str, Any], payload: dict[str, Any] | None = None,
 ) -> str:
-    """Предварительное КП: три варианта, состав и полная закупка.
+    """Клиентское КП: состав, материалы, преимущества и итоговые цены.
 
-    Это не утверждённое КП: движок продажного контура всегда оставляет
-    ``can_issue_kp=false`` до подтверждения менеджера/технолога.
+    В документ намеренно не попадают себестоимость, закупочные цены,
+    артикулы, спецификация и прибыль. Это не утверждённое КП: движок
+    продажного контура оставляет ``can_issue_kp=false`` до подтверждения
+    менеджера/технолога.
     """
     from datetime import date, timedelta
     from html import escape
@@ -986,18 +1110,71 @@ def render_preliminary_kp(
     title = "Предварительное коммерческое предложение"
     valid_until = (date.today() + timedelta(days=14)).isoformat()
     variants = result.get("variants") or {}
-
-    def money(value: Any) -> str:
-        return f"{float(value or 0):,.0f}".replace(",", " ") + " ₽"
-
     cards = []
     for tier in ("standard", "premium", "vip"):
         variant = variants.get(tier) or {}
-        materials = variant.get("materials_used") or {}
-        material_text = "; ".join(
-            f"{escape(str(item.get('name') or role))} — {money(item.get('price'))}"
-            for role, item in materials.items()
+        label = str(variant.get("label") or tier)
+        description = TIERS.get(tier, {}).get("description", "")
+        material_text = _client_material_text(variant)
+        hardware_text = _client_hardware_text(variant)
+        module_rows = _client_module_rows(variant)
+        status = (
+            "Предварительный расчёт; состав и итог подлежат подтверждению."
+            if not variant.get("can_issue_kp")
+            else "Расчёт готов к согласованию."
         )
+        cards.append(
+            f"<section class=\"variant\"><h2>{escape(label)}</h2>"
+            f"<p class=\"muted\">{escape(status)}</p>"
+            f"<p class=\"advantage\"><b>Преимущества комплектации:</b> {escape(description)}"
+            f"{(' Фурнитура: ' + escape(hardware_text) + '.') if hardware_text else ''}</p>"
+            f"<p><b>Материалы:</b> {escape(material_text or 'по согласованию')}</p>"
+            "<h3>Состав мебели</h3><table><tr><th>№</th><th>Изделие / модуль</th>"
+            "<th>Ш×В×Г, мм</th><th>Дверей</th><th>Ящиков</th>"
+            "<th>Назначение</th><th>Полок</th></tr>"
+            f"{module_rows}</table>"
+            "<table class=\"summary\">"
+            f"<tr><th>Наличная оплата</th><td><b>{_kp_money(variant.get('final_cash'))}</b></td></tr>"
+            f"<tr><th>Безналичная оплата</th><td><b>{_kp_money(variant.get('final_noncash'))}</b></td></tr>"
+            "</table></section>"
+        )
+    return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<title>{escape(title)}</title>
+<style>
+body{{font-family:Arial,sans-serif;margin:24px;color:#1f2937}}
+h1{{font-size:22px}} .variant{{border-top:3px solid #2f6fed;margin-top:22px;padding-top:8px}}
+table{{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:12px}}
+td,th{{border:1px solid #d8dee9;padding:5px;text-align:left;vertical-align:top}}
+th{{background:#f2f5fa}}.muted{{color:#6b7280;font-size:12px}}
+.advantage{{background:#f7faff;border-left:3px solid #2f6fed;padding:6px 8px}}
+.notice{{border:1px solid #f0b429;background:#fffbea;padding:10px;margin:12px 0}}
+</style></head><body>
+<h1>{escape(title)}</h1>
+<p class="muted">Действует до {valid_until}. Заказ: {escape(str((payload or {}).get('special_wishes') or 'по параметрам'))}.</p>
+<div class="notice">Предварительный документ. Не является офертой; цены и состав
+подлежат подтверждению менеджером и технологом.</div>
+<p>Условия: предоплата 50 %, срок изготовления 30 рабочих дней, гарантия
+24 месяца. Замер, доставка и монтаж согласуются отдельно; доставка включена
+в итоговую стоимость по согласованному адресу.</p>
+{''.join(cards)}
+</body></html>"""
+
+
+def render_internal_estimate(
+    result: dict[str, Any], payload: dict[str, Any] | None = None,
+) -> str:
+    """Внутренняя смета: себестоимость, прибыль, закупка и артикулы.
+
+    Документ предназначен только менеджеру/технологу и не передаётся клиенту.
+    """
+    from html import escape
+
+    title = "Внутренняя смета — служебный документ"
+    variants = result.get("variants") or {}
+    cards = []
+    for tier in ("standard", "premium", "vip"):
+        variant = variants.get(tier) or {}
+        internal = variant.get("internal") or {}
         modules = variant.get("modules") or []
         module_rows = "".join(
             "<tr>"
@@ -1008,7 +1185,7 @@ def render_preliminary_kp(
             f"{escape(str(m.get('depth_mm') or ''))}</td>"
             f"<td>{len(m.get('fronts') or [])}</td>"
             f"<td>{escape(str((m.get('filling_proposal') or {}).get('purpose') or '—'))}</td>"
-            f"<td>{escape(str((m.get('filling_proposal') or {}).get('shelves') or '—'))}</td>"
+            f"<td>{escape(str((m.get('filling_proposal') or {}).get('shelves') if (m.get('filling_proposal') or {}).get('shelves') is not None else '—'))}</td>"
             "</tr>"
             for m in modules
         )
@@ -1018,52 +1195,65 @@ def render_preliminary_kp(
             f"<td>{escape(str(line.get('name') or ''))}</td>"
             f"<td style=\"text-align:right\">{escape(str(line.get('quantity') or ''))} "
             f"{escape(str(line.get('unit') or ''))}</td>"
-            f"<td style=\"text-align:right\">{money(line.get('unit_price'))}</td>"
-            f"<td style=\"text-align:right\">{money(line.get('amount'))}</td>"
+            f"<td style=\"text-align:right\">{_kp_money(line.get('unit_price'))}</td>"
+            f"<td style=\"text-align:right\">{_kp_money(line.get('amount'))}</td>"
             f"<td>{escape(str(line.get('sku') or line.get('price_source') or ''))}</td>"
             "</tr>"
             for line in lines
         )
         missing = variant.get("missing_prices") or []
-        status = (
-            "Предварительно; требуется подтверждение менеджера и технолога."
-            if not variant.get("can_issue_kp") else "Расчёт готов к согласованию."
-        )
         cards.append(
             f"<section class=\"variant\"><h2>{escape(str(variant.get('label') or tier))}</h2>"
-            f"<p class=\"muted\">{escape(status)}</p>"
-            "<table class=\"summary\"><tr><th>Себестоимость (внутренняя)</th>"
-            f"<td>{money(variant.get('cost_price'))}</td></tr>"
-            f"<tr><th>Наличные</th><td><b>{money(variant.get('final_cash'))}</b></td></tr>"
-            f"<tr><th>Безнал</th><td>{money(variant.get('final_noncash'))}</td></tr>"
-            f"<tr><th>Строк закупки</th><td>{len(lines)}; missing: {len(missing)}</td></tr></table>"
-            f"<p><b>Материалы:</b> {material_text}</p>"
-            "<h3>Состав модулей</h3><table><tr><th>Модуль</th><th>Тип</th>"
+            "<table class=\"summary\">"
+            f"<tr><th>Себестоимость</th><td><b>{_kp_money(variant.get('cost_price'))}</b></td></tr>"
+            f"<tr><th>Изготовление</th><td>{_kp_money(internal.get('manufacturing'))}</td></tr>"
+            f"<tr><th>Монтаж</th><td>{_kp_money(internal.get('installation'))}</td></tr>"
+            f"<tr><th>Замер</th><td>{_kp_money(internal.get('measurement'))}</td></tr>"
+            f"<tr><th>Проектирование</th><td>{_kp_money(internal.get('design'))}</td></tr>"
+            f"<tr><th>Прочие расходы</th><td>{_kp_money(internal.get('overhead'))}</td></tr>"
+            f"<tr><th>Прибыль</th><td>{_kp_money(internal.get('profit'))}</td></tr>"
+            f"<tr><th>Технический директор</th><td>{_kp_money(internal.get('tech_director'))}</td></tr>"
+            f"<tr><th>Доставка клиенту</th><td>{_kp_money(internal.get('delivery_client'))}</td></tr>"
+            f"<tr><th>Наличные</th><td><b>{_kp_money(variant.get('final_cash'))}</b></td></tr>"
+            f"<tr><th>Безнал</th><td><b>{_kp_money(variant.get('final_noncash'))}</b></td></tr>"
+            f"<tr><th>УСН (управленческий результат)</th><td>{_kp_money(internal.get('tax_accrual'))}</td></tr>"
+            f"<tr><th>Чистая прибыль</th><td>{_kp_money(internal.get('net_profit'))}</td></tr>"
+            f"<tr><th>Строк закупки / missing</th><td>{len(lines)} / {len(missing)}</td></tr>"
+            "</table>"
+            "<h3>Состав модулей</h3><table><tr><th>ID</th><th>Тип</th>"
             "<th>Ш×В×Г, мм</th><th>Фасадов</th><th>Назначение</th><th>Полок</th></tr>"
             f"{module_rows}</table>"
             "<h3>Закупочная спецификация (служебная)</h3>"
-            "<table><tr><th>Позиция</th><th>Кол-во</th><th>Цена</th><th>Сумма</th>"
-            f"<th>Артикул</th></tr>{purchase_rows}</table></section>"
+            "<table><tr><th>Позиция</th><th>Кол-во</th><th>Цена закупки</th>"
+            f"<th>Сумма</th><th>Артикул / источник</th></tr>{purchase_rows}</table></section>"
         )
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <title>{escape(title)}</title>
 <style>
 body{{font-family:Arial,sans-serif;margin:24px;color:#1f2937}}
-h1{{font-size:22px}} .variant{{border-top:3px solid #2f6fed;margin-top:22px;padding-top:8px}}
+h1{{font-size:22px}} .variant{{border-top:3px solid #8b5cf6;margin-top:22px;padding-top:8px}}
 table{{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:12px}}
 td,th{{border:1px solid #d8dee9;padding:5px;text-align:left;vertical-align:top}}
-th{{background:#f2f5fa}}.muted{{color:#6b7280;font-size:12px}}
-.notice{{border:1px solid #f0b429;background:#fffbea;padding:10px;margin:12px 0}}
+th{{background:#f5f3ff}}
+.notice{{border:1px solid #b91c1c;background:#fef2f2;padding:10px;margin:12px 0}}
 </style></head><body>
 <h1>{escape(title)}</h1>
-<p class="muted">Действует до {valid_until}. Заказ: {escape(str((payload or {}).get('special_wishes') or 'по параметрам'))}.</p>
-<div class="notice">Предварительный документ. Не является офертой; цены и состав
-подлежат подтверждению менеджером и технологом. Закупочная спецификация —
-служебная, для клиента предназначены только три варианта и стоимость.</div>
-<p>Условия: предоплата 50 %, срок изготовления 30 рабочих дней, гарантия
-24 месяца. Замер, доставка и монтаж согласуются отдельно.</p>
+<div class="notice">Служебный документ. Содержит себестоимость, закупочные цены,
+прибыль и артикулы. Не передавать клиенту.</div>
+<p>Заказ: {escape(str((payload or {}).get('special_wishes') or 'по параметрам'))}.</p>
 {''.join(cards)}
 </body></html>"""
+
+
+def render_preliminary_kp(
+    result: dict[str, Any], payload: dict[str, Any] | None = None,
+) -> str:
+    """Совместимый алиас клиентского КП.
+
+    Старое имя осталось для вызовов этапа 10, но документ теперь всегда
+    клиентский и не содержит внутренних данных.
+    """
+    return render_client_kp(result, payload)
 
 
 SALES_MANUAL_HTML = """<!doctype html>
@@ -1395,7 +1585,8 @@ function render(data){
   }
   const actions=document.createElement('div');
   actions.style.gridColumn='1 / -1';
-  actions.innerHTML='<button type="button" onclick="openPreliminaryKP()">Открыть предварительное КП (3 варианта)</button>';
+  actions.innerHTML='<button type="button" class="primary" onclick="openPreliminaryKP()">Открыть клиентское КП (3 варианта)</button> '
+    + '<button type="button" onclick="openInternalEstimate()">Открыть внутреннюю смету</button>';
   root.appendChild(actions);
 }
 async function openPreliminaryKP(){
@@ -1405,6 +1596,17 @@ async function openPreliminaryKP(){
     const response=await fetch('/api/sales/kp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     const html=await response.text();
     if(!response.ok) throw new Error(html||'Не удалось сформировать КП');
+    const w=window.open('','_blank');
+    if(w){w.document.open();w.document.write(html);w.document.close();}
+  }catch(err){error.textContent=err.message||String(err)}
+}
+async function openInternalEstimate(){
+  const error=document.getElementById('error'); error.textContent='';
+  try{
+    const payload={...overallPayload(), modules:collect()};
+    const response=await fetch('/api/sales/estimate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const html=await response.text();
+    if(!response.ok) throw new Error(html||'Не удалось сформировать внутреннюю смету');
     const w=window.open('','_blank');
     if(w){w.document.open();w.document.write(html);w.document.close();}
   }catch(err){error.textContent=err.message||String(err)}

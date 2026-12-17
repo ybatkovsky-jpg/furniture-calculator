@@ -18,7 +18,8 @@ from app.services.sales_manual_order import (
     SALES_MANUAL_HTML,
     estimate_manual_order,
     parse_order_text,
-    render_preliminary_kp,
+    render_client_kp,
+    render_internal_estimate,
 )
 
 HAS_PRICE_DB = Path(DB_PATH).is_file()
@@ -104,13 +105,14 @@ def test_text_scenarios_kitchen_wardrobe_storage_and_nonstandard():
 def test_manual_ui_has_copy_presets_filling_and_purchase_spec():
     for token in (
         "duplicateRow", "addPreset", "Предложенное рациональное наполнение",
-        "Закупочная спецификация", "/api/sales/kp", "tomlesdrev_ldsp",
+        "Закупочная спецификация", "/api/sales/kp", "/api/sales/estimate",
+        "tomlesdrev_ldsp", "Открыть клиентское КП", "Открыть внутреннюю смету",
         "Открытый модуль",
     ):
         assert token in SALES_MANUAL_HTML
 
 
-def test_preliminary_kp_has_three_variants_and_purchase_spec():
+def test_client_kp_has_three_variants_without_internal_data():
     payload = {
         "room_type": "storage",
         "material": "tomlesdrev_ldsp",
@@ -120,12 +122,25 @@ def test_preliminary_kp_has_three_variants_and_purchase_spec():
         }],
     }
     result = estimate_manual_order(payload)
-    html = render_preliminary_kp(result, payload)
+    html = render_client_kp(result, payload)
     for label in ("Стандарт", "Премиум", "VIP"):
         assert label in html
-    assert "Закупочная спецификация" in html
     assert "Не является офертой" in html
+    assert "Преимущества комплектации" in html
+    assert "Состав мебели" in html
     assert "Стеклянные полки" not in html  # у этого заказа их нет
+    for internal_marker in (
+        "Себестоимость", "Закупочная спецификация", "Артикул",
+        "Цена закупки", "Прибыль", "profit", "cost_price",
+    ):
+        assert internal_marker not in html
+
+    internal = render_internal_estimate(result, payload)
+    for marker in (
+        "Себестоимость", "Закупочная спецификация", "Артикул",
+        "Прибыль", "Не передавать клиенту",
+    ):
+        assert marker in internal
 
 
 def test_kp_endpoint_returns_printable_html():
@@ -141,3 +156,23 @@ def test_kp_endpoint_returns_printable_html():
     assert response.status_code == 200
     assert "Предварительное коммерческое предложение" in response.text
     assert "Стандарт" in response.text
+    assert "Закупочная спецификация" not in response.text
+    assert "Себестоимость" not in response.text
+
+
+def test_internal_estimate_endpoint_is_separate_from_client_kp():
+    client = TestClient(app)
+    payload = {
+        "room_type": "storage",
+        "material": "tomlesdrev_ldsp",
+        "modules": [{
+            "type": "penal", "width": 1000, "height": 2550, "depth": 450,
+            "doors": 2, "drawers": 0, "shelves": 5, "opening": "hinged",
+        }],
+    }
+    response = client.post("/api/sales/estimate", json=payload)
+    assert response.status_code == 200
+    assert "Внутренняя смета" in response.text
+    assert "Закупочная спецификация" in response.text
+    assert "Себестоимость" in response.text
+    assert "Не передавать клиенту" in response.text

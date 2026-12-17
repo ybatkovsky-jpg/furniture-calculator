@@ -171,7 +171,7 @@ def _export_sto_to_details(sto: Path, out_dir: Path) -> dict[str, Any]:
         return {"status": "pro100_not_found", "exe": str(EXE)}
     try:
         return export(sto, out_dir)
-    except Exception as exc:  # noqa: BLE001 — ошибка выгрузки не должна ломать импорт
+    except Exception as exc:
         logger.exception("Не удалось автоматически выгрузить ПРО100 из %s", sto)
         return {"status": "error", "error": str(exc)}
 
@@ -377,7 +377,7 @@ class Pro100Importer(BaseProjectImporter):
                 created_at=utc_now(),
                 warnings=warnings,
             )
-        except Exception:  # noqa: BLE001 — сохраняем .sto и отдаём понятную ошибку
+        except Exception:
             logger.exception(
                 "Ошибка автоматической выгрузки ПРО100 из %s", source.name
             )

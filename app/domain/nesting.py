@@ -53,10 +53,14 @@ class SheetLayout:
 class NestingResult:
     layouts: list[SheetLayout] = field(default_factory=list)
     unplaced: list[dict] = field(default_factory=list)
+    # Дополнительные целые листы по правилу запаса (не заняты раскроем,
+    # но покупаются). Нужны для листовых фасадов; для ЛДСП запас уже
+    # учитывается в количестве листов отдельно.
+    reserved_sheets: int = 0
 
     @property
     def sheets_count(self) -> int:
-        return len(self.layouts)
+        return len(self.layouts) + max(0, int(self.reserved_sheets or 0))
 
     @property
     def sheet_area_m2(self) -> float:

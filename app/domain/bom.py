@@ -11,7 +11,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from app.domain.parts import Part, build_module_parts, sales_front_dimensions
+from app.domain.parts import (
+    Part,
+    build_module_parts,
+    material_group,
+    sales_front_dimensions,
+)
 
 SAW_KERF_MM = 4  # припуск на пропил, как в quantity_calc
 BACK_PANEL_THICKNESS_MM = 3.0
@@ -172,6 +177,13 @@ def build_module_bom(module: dict, module_id: str | None = None) -> ModuleBOM:
         facades_raw.get("type") or ""
     ).lower() == "glass":
         facade_type = "Стекло"
+    elif isinstance(facades_raw, dict):
+        facade_type = str(facades_raw.get("material") or "МДФ")
+    facade_thickness = (
+        MDF_THICKNESS_MM
+        if material_group(facade_type) == "МДФ"
+        else LDSP_THICKNESS_MM
+    )
     explicit = sales_front_dimensions(module.get("sales_fronts"))
     if module.get("has_glass") or facade_type == "Стекло":
         explicit = None
@@ -180,7 +192,7 @@ def build_module_bom(module: dict, module_id: str | None = None) -> ModuleBOM:
             source = "drawer" if kind == "drawer" else "facade"
             result.lines.append(BOMLine(
                 f"Фасад {index}", facade_type, fw, fh, 1,
-                thickness_mm=MDF_THICKNESS_MM, source=source,
+                thickness_mm=facade_thickness, source=source,
                 edge_m=round(2 * (fw + fh) / 1000, 3),
             ))
         return result
@@ -195,7 +207,7 @@ def build_module_bom(module: dict, module_id: str | None = None) -> ModuleBOM:
             result.lines.append(
                 BOMLine(
                     f"Фасад {index + 1}", facade_type, door_w, door_h, 1,
-                    thickness_mm=MDF_THICKNESS_MM, source="facade",
+                    thickness_mm=facade_thickness, source="facade",
                     edge_m=round(2 * (door_w + door_h) / 1000, 3),
                 )
             )
@@ -212,7 +224,7 @@ def build_module_bom(module: dict, module_id: str | None = None) -> ModuleBOM:
             BOMLine(
                 f"Фасад ящика {index + 1}", facade_type,
                 width - 2 * facade_gap if construction else width - 3, drawer_facade_h, 1,
-                thickness_mm=MDF_THICKNESS_MM, source="drawer",
+                thickness_mm=facade_thickness, source="drawer",
             )
         )
 

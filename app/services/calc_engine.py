@@ -15,6 +15,7 @@ import logging
 import math
 import os
 import re
+from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -111,6 +112,47 @@ def _part_bom_pricing_enabled() -> bool:
 def _part_bom_edge_enabled() -> bool:
     """Этап 3: кромка по Part. Отдельный флаг, пока правила не совпали."""
     return os.getenv("PART_BOM_EDGE", "1").strip() == "1"
+
+
+def _shared_ldsp_facade_material(selected_materials: dict[str, Any]) -> str | None:
+    """Материал фасадов, если это тот же листовой ЛДСП, что и корпус.
+
+    Такие фасады не должны считаться отдельным листом МДФ: они входят в
+    общий раскрой ЛДСП и отдельной строкой закупки не тарифицируются.
+    """
+    facades = (selected_materials or {}).get("facades")
+    if not isinstance(facades, dict):
+        return None
+    unit = str(facades.get("price_unit") or facades.get("unit") or "").strip().lower()
+    if unit not in {"лист", "лист."}:
+        return None
+    if material_group(str(facades.get("name") or "")) != "ЛДСП":
+        return None
+    return "ЛДСП"
+
+
+def _modules_with_facade_material(
+    modules: list[dict], material: str | None,
+) -> list[dict]:
+    if not material:
+        return modules
+    result = []
+    for module in modules:
+        fronts = module.get("sales_fronts") or []
+        has_glass = any(
+            isinstance(front, dict)
+            and str(front.get("material") or "").lower() in {"glass", "стекло"}
+            for front in fronts
+        )
+        facades = module.get("facades")
+        count = int(facades.get("count") or 0) if isinstance(facades, dict) else 0
+        if not fronts or has_glass or count <= 0:
+            result.append(module)
+            continue
+        copy = deepcopy(module)
+        copy["facades"] = {**facades, "material": material}
+        result.append(copy)
+    return result
 
 
 def _purchase_prices(
@@ -250,7 +292,22 @@ def calculate_full_cost(
         auto_drawers=False,
         auto_led=bool((options or {}).get("led")),
         auto_gola=bool((options or {}).get("gola")),
+        gola_vertical_only=bool((options or {}).get("gola_vertical_only")),
+        gola_horizontal_only=bool((options or {}).get("gola_horizontal_only")),
     )
+    # Явные опции менеджера: не включают весь автокомплект, но добавляют
+    # конкретную позицию. Нужны для заказов, где сушка/лоток заказаны
+    # отдельно, а гигиенический поддон не нужен.
+    for option, attribute in (
+        ("cutlery_tray", "cutlery_tray_count"),
+        ("drying_rack", "drying_rack_count"),
+        ("hygienic_mat", "hygienic_mat_count"),
+    ):
+        if (options or {}).get(option) and not has_spec:
+            setattr(
+                quantities, attribute,
+                max(getattr(quantities, attribute, 0), 1),
+            )
 
     # total_sheets/total_area_m2 заполняются после раскроя (п.4): цена ЛДСП
     # теперь берётся из раскроя, а не из площади × 1,3 (P1-16).
@@ -278,7 +335,9 @@ def calculate_full_cost(
     # больше не расходятся.
     from app.services.quantity_calc import SHEET_LDSP_BY_BRAND
 
-    result.bom = build_bom(modules)
+    shared_ldsp_facades = _shared_ldsp_facade_material(selected_materials)
+    geometry_modules = _modules_with_facade_material(modules, shared_ldsp_facades)
+    result.bom = build_bom(geometry_modules)
     # CORE-01: декор/артикул и текстура попадают в физические детали, чтобы
     # совместный раскрой не смешивал разные декоры и не крутил текстуру.
     result.grain_locked = str(quantities.ldsp_material or "") == "текстура"
@@ -324,7 +383,11 @@ def calculate_full_cost(
     from app.services.sales_facade_purchase import plan_sales_facade_sheets
 
     facade_selection = (selected_materials or {}).get("facades")
-    facade_plan = plan_sales_facade_sheets(modules, facade_selection)
+    facade_plan = (
+        None
+        if shared_ldsp_facades
+        else plan_sales_facade_sheets(modules, facade_selection)
+    )
     if facade_plan is not None:
         result.facade_nesting = facade_plan.nesting
         if not facade_plan.issues and abs(
@@ -339,8 +402,13 @@ def calculate_full_cost(
         prices=_purchase_prices(selected_materials, price_book),
         hdf_sheets=quantities.hdf_sheets,
         mdf_sheets=quantities.mdf_sheets,
-        facades_area_m2=quantities.facades_area_m2,
+        facades_area_m2=0.0 if shared_ldsp_facades else quantities.facades_area_m2,
     )
+    if shared_ldsp_facades and result.purchase is not None:
+        result.purchase.lines = [
+            line for line in result.purchase.lines
+            if line.name not in {"Фасады", "Лист МДФ"}
+        ]
     if facade_plan is not None:
         result.purchase.lines = [
             line for line in result.purchase.lines
@@ -386,15 +454,22 @@ def calculate_full_cost(
 
     # 5. Полный CostBreakdown: каждая позиция — строка с ценой и источником
     # (P0-02). Кромка берётся из quantities, edge_calc больше не участвует.
+    cost_materials = selected_materials
+    if shared_ldsp_facades:
+        cost_materials = {
+            key: value for key, value in selected_materials.items()
+            if key != "facades"
+        }
     lines_result = build_cost_lines(
         quantities,
-        selected_materials or {},
+        cost_materials or {},
         selected_hardware or {},
         price_book=price_book,
         glass_calc=result.glass_calc,
         glass_items=glass_items,
         facade_sheet_count=(facade_plan.nesting.sheets_count if facade_plan is not None else None),
         facade_sheet_issues=(facade_plan.issues if facade_plan is not None else None),
+        facade_included_in_ldsp=bool(shared_ldsp_facades),
     )
     sales_purchase = (options or {}).get("sales_purchase")
     sales_glass_replaced = False

@@ -45,8 +45,8 @@
           "shelves": 2
         }
       ],
-      "our_unit": 215074,
-      "our_total": 192683,
+      "our_unit": 178753,
+      "our_total": 178753,
       "kp_total": 375000
     },
     {
@@ -70,8 +70,8 @@
           "shelves": 4
         }
       ],
-      "our_unit": 68718,
-      "our_total": 62280,
+      "our_unit": 52301,
+      "our_total": 52301,
       "kp_total": 159000
     },
     {
@@ -98,8 +98,8 @@
           "shelves": 1
         }
       ],
-      "our_unit": 94701,
-      "our_total": 96433,
+      "our_unit": 88696,
+      "our_total": 88696,
       "kp_total": 149000
     },
     {
@@ -130,8 +130,8 @@
           }
         }
       ],
-      "our_unit": 73435,
-      "our_total": 580536,
+      "our_unit": 71987,
+      "our_total": 575896,
       "kp_total": 365600
     },
     {
@@ -155,8 +155,8 @@
           "shelves": 5
         }
       ],
-      "our_unit": 55419,
-      "our_total": 257705,
+      "our_unit": 46549,
+      "our_total": 232745,
       "kp_total": 270000
     },
     {
@@ -193,8 +193,8 @@
           "has_glass": true
         }
       ],
-      "our_unit": 75730,
-      "our_total": 146478,
+      "our_unit": 71638,
+      "our_total": 143276,
       "kp_total": 218000
     },
     {
@@ -215,7 +215,7 @@
           "shelves": 2
         }
       ],
-      "our_unit": 22119,
+      "our_unit": 21901,
       "our_total": 21901,
       "kp_total": 46200
     },
@@ -237,7 +237,7 @@
           "shelves": 1
         }
       ],
-      "our_unit": 21885,
+      "our_unit": 21666,
       "our_total": 129996,
       "kp_total": 121800
     }

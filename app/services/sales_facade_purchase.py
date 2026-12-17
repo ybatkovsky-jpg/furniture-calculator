@@ -6,7 +6,7 @@ merge multiple decors. Non-sales and ready-facade area pricing are unchanged.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from math import isfinite
+from math import ceil, isfinite
 from typing import Any
 
 from app.domain.nesting import NestingResult, nest_parts_guillotine
@@ -29,7 +29,7 @@ class FacadeSheetPlan:
 
 
 def plan_sales_facade_sheets(
-    modules: list[dict], selection: Any,
+    modules: list[dict], selection: Any, *, reserve_rate: float = 0.3,
 ) -> FacadeSheetPlan | None:
     if not any("sales_fronts" in module for module in modules):
         return None
@@ -104,4 +104,18 @@ def plan_sales_facade_sheets(
         plan.issues.append(
             f"Листовые фасады: не размещено деталей {len(plan.nesting.unplaced)}"
         )
+    elif plan.nesting.layouts:
+        sheet_area = float(w) * float(h) / 1_000_000
+        used_area = sum(
+            float(getattr(layout, "used_area_m2", 0.0) or 0.0)
+            for layout in plan.nesting.layouts
+        )
+        if sheet_area > 0:
+            with_reserve = max(0.0, float(reserve_rate)) + 1.0
+            # Решение собственника 17.11: запас 30 % к занятой доле листа,
+            # каждый занятый лист — целый. Для листовых фасадов это тот же
+            # закупочный принцип, что и для ЛДСП.
+            needed = ceil(used_area * with_reserve / sheet_area - 1e-9)
+            if needed > len(plan.nesting.layouts):
+                plan.nesting.reserved_sheets = needed - len(plan.nesting.layouts)
     return plan

@@ -406,6 +406,8 @@ def calculate_quantities(
     auto_drawers: bool = False,      # авто-ящики если AI не нашёл
     auto_led: bool = False,          # авто-подсветка для кухни
     auto_gola: bool = False,         # авто-GOLA (профиль-ручка) для кухни
+    gola_vertical_only: bool = False, # GOLA только на высоких модулях
+    gola_horizontal_only: bool = False, # GOLA только горизонтальный
     has_sink: bool = False,          # мойка (для вычета ХДФ, P2-01)
     has_refrigerator: bool = False,  # встраиваемый холодильник
     has_oven: bool = False,          # духовка
@@ -734,8 +736,12 @@ def calculate_quantities(
         if module_handle_mode == "gola" and has_doors:
             # Профиль-ручка: горизонтальный по ширине модуля, вертикальный —
             # по высоте высоких модулей. Метраж затем переводится в штуки по 3 м.
-            q.gola_horizontal_m += (module.width / 1000) * qty
-            if module.type in ("penal", "column", "wardrobe", "tall_cabinet"):
+            if not gola_vertical_only:
+                q.gola_horizontal_m += (module.width / 1000) * qty
+            if (
+                not gola_horizontal_only
+                and module.type in ("penal", "column", "wardrobe", "tall_cabinet")
+            ):
                 q.gola_vertical_m += (module.height / 1000) * qty
         if module_handle_mode == "lift" and has_doors and sales_dims is None:
             # Подъёмник — один на модуль (верхние базы/антресоли).
@@ -1043,10 +1049,11 @@ def calculate_quantities(
     # ── Gola: вертикальные + горизонтальные (только для kitchen_family) ──
     if auto_gola and rules.auto_gola and not has_spec:
         # Горизонтальный Gola: сумма ширин нижних баз
-        q.gola_horizontal_m = lower_modules_width
+        if not gola_vertical_only:
+            q.gola_horizontal_m = lower_modules_width
 
         # Вертикальный Gola: открытые торцы
-        if visible_module_count > 0 and modules:
+        if not gola_horizontal_only and visible_module_count > 0 and modules:
             avg_height_m = sum(
                 (m.height / 1000) * max(m.quantity, 1)
                 for m in modules
@@ -1069,7 +1076,7 @@ def calculate_quantities(
 
     # LED: отдельный opt-in, не зависит от GOLA (лента идёт по длине нижних баз).
     # Если spec уже добавил LED — не дублируем блоки питания/датчики.
-    if auto_led and rules.auto_gola and not has_spec and q.led_strip_m == 0:
+    if auto_led and not has_spec and q.led_strip_m == 0:
         q.led_strip_m = lower_modules_width * 0.7
         glass_width_m = sum(
             (m.width / 1000) * max(m.quantity, 1)

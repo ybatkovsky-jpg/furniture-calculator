@@ -21,7 +21,7 @@ ENGINE_TYPES = {
     "penal": "penal",
     "lower_sink": "lower_base",
     "lower_oven": "lower_base",
-    "tall_fridge": "penal",
+    "tall_fridge": "tall_fridge",
     "open": "upper_base",
     "corner": "corner",
     "unknown": "lower_base",
@@ -129,7 +129,14 @@ def default_sales_selection() -> tuple[dict, dict, dict]:
             "name": hinge.get("system_name"),
             "price": float(hinge["system_price"]),
         }
-    return materials, hardware, load_price_book_sync(DB_PATH)
+    price_book = load_price_book_sync(DB_PATH)
+    # Стеклянные полки — подтверждённая ставка стекла из glass_calc; без неё
+    # строка «Стеклянные полки» уходила в missing и блокировала КП.
+    if "glass_shelf" not in price_book:
+        from app.services.glass_calc import GLASS_PRICES
+
+        price_book["glass_shelf"] = float(GLASS_PRICES["clear"])
+    return materials, hardware, price_book
 
 
 def estimate_sales_kitchen(

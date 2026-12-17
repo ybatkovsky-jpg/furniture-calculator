@@ -1,0 +1,5889 @@
+{
+  "schema_version": "stage10-validation-1.0",
+  "generated_at": "2026-12-17 10:41:59",
+  "criteria": {
+    "preliminary_cost_error": "<= 10% (архивные подтверждённые цены)",
+    "confirmed_cost_error": "<= 5% (после сверки категорий)",
+    "purchase_spec_complete": "все строки с ценой и количеством, missing=0"
+  },
+  "orders": [
+    {
+      "id": "ARCH-01",
+      "title": "Кухонный гарнитур 3000×1700 H2550",
+      "source": "завершённый архивный заказ, обезличено",
+      "external_input": {
+        "room_type": "kitchen",
+        "material": "tomlesdrev_ldsp",
+        "options": {
+          "led": true,
+          "gola_vertical_only": true,
+          "drying_rack": true,
+          "cutlery_tray": true
+        },
+        "historical_details_used_as_input": false,
+        "quantity": 1,
+        "reference_configuration": null
+      },
+      "archive_price_estimate": {
+        "cost_price": 91942.5,
+        "line_total": 91942.5,
+        "lines": [
+          {
+            "kind": "ldsp",
+            "name": "ЛДСП ЛДСП ТОМЛЕСДРЕВ белый",
+            "quantity": 7.0,
+            "unit": "лист",
+            "unit_price": 3700.0,
+            "amount": 25900.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "hdf",
+            "name": "ХДФ (задние стенки)",
+            "quantity": 2.0,
+            "unit": "лист",
+            "unit_price": 1530.0,
+            "amount": 3060.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "edge",
+            "name": "Кромка 0,4 мм (0.4 мм)",
+            "quantity": 151.0,
+            "unit": "м",
+            "unit_price": 17.5,
+            "amount": 2642.5,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "edge",
+            "name": "Кромка 0,8 мм (0.8 мм)",
+            "quantity": 104.0,
+            "unit": "м",
+            "unit_price": 34.0,
+            "amount": 3536.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "hinge",
+            "name": "Петли FIRMAX",
+            "quantity": 36.0,
+            "unit": "шт",
+            "unit_price": 275.0,
+            "amount": 9900.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "gola",
+            "name": "GOLA вертикальный (3 м)",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 1835.0,
+            "amount": 3670.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "led",
+            "name": "LED-лента",
+            "quantity": 2.1,
+            "unit": "м",
+            "unit_price": 200.0,
+            "amount": 420.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "led",
+            "name": "Профиль для подсветки (3 м)",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1651.0,
+            "amount": 1651.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "led",
+            "name": "Блок питания LED",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1171.0,
+            "amount": 1171.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "led",
+            "name": "Датчик LED",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 500.0,
+            "amount": 500.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "countertop",
+            "name": "Столешница",
+            "quantity": 3.52,
+            "unit": "м",
+            "unit_price": 8522.727272727272,
+            "amount": 30000.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Конфирмат 7×50",
+            "quantity": 221.0,
+            "unit": "шт",
+            "unit_price": 2.0,
+            "amount": 442.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Регулируемая опора",
+            "quantity": 20.0,
+            "unit": "шт",
+            "unit_price": 50.0,
+            "amount": 1000.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Настенный подвес",
+            "quantity": 10.0,
+            "unit": "шт",
+            "unit_price": 120.0,
+            "amount": 1200.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Цоколь ПВХ (4 м)",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 950.0,
+            "amount": 950.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "cutlery_tray",
+            "name": "Лоток для столовых приборов",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 2400.0,
+            "amount": 2400.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "drying_rack",
+            "name": "Сушка для посуды (Alba)",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 3500.0,
+            "amount": 3500.0,
+            "price_source": "price_book",
+            "sku": ""
+          }
+        ],
+        "missing_prices": [],
+        "warnings": [
+          "Формат листа для бренда ТОМЛЕСДРЕВ не задан: использован формат по умолчанию 2800×2070 мм",
+          "Тип фасада не выбран: укажите МДФ-плёнку, МДФ-лак, ЛДСП или стекло",
+          "Кромка: бренд EGGER не совпадает с ЛДСП ТОМЛЕСДРЕВ — проверьте, не подставлена ли кромка только из-за наличия цены",
+          "Sales MVP: предварительная смета, подтверждение КП недоступно",
+          "M1: ограничения производителя петель не подтверждены",
+          "M2: ограничения производителя петель не подтверждены",
+          "M3: ограничения производителя петель не подтверждены",
+          "M4: ограничения производителя петель не подтверждены",
+          "M5: ограничения производителя петель не подтверждены",
+          "M6: ограничения производителя петель не подтверждены",
+          "M7: ограничения производителя петель не подтверждены",
+          "M8: ограничения производителя петель не подтверждены",
+          "M9: ограничения производителя петель не подтверждены",
+          "M10: ограничения производителя петель не подтверждены",
+          "M11: ограничения производителя петель не подтверждены",
+          "M12: ограничения производителя петель не подтверждены"
+        ],
+        "fill_unresolved": [],
+        "module_count": 12,
+        "input_warnings": [],
+        "elapsed_s": 0.6283
+      },
+      "comparison": {
+        "historical_cost": 88202.0,
+        "engine_cost": 91942.5,
+        "cost_error": 0.0424,
+        "within_10": true,
+        "within_5": true,
+        "categories": [
+          {
+            "category": "confirmat",
+            "engine_quantity": 221.0,
+            "engine_unit": "шт",
+            "engine_amount": 442.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "countertop",
+            "engine_quantity": 3.52,
+            "engine_unit": "м",
+            "engine_amount": 30000.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "компл",
+            "historical_amount": 30000.0,
+            "quantity_delta": 2.52,
+            "cost_delta": 0.0,
+            "quantity_comparable": false,
+            "flags": []
+          },
+          {
+            "category": "cutlery_tray",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 2400.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 2400.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "drawer_internal",
+            "engine_quantity": 0.0,
+            "engine_unit": "",
+            "engine_amount": 0.0,
+            "historical_quantity": 4.0,
+            "historical_unit": "шт",
+            "historical_amount": 6400.0,
+            "quantity_delta": -1.0,
+            "cost_delta": -1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost",
+              "missing_in_calculation"
+            ]
+          },
+          {
+            "category": "drying_rack",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 3500.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 3500.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "edge_04",
+            "engine_quantity": 151.0,
+            "engine_unit": "м",
+            "engine_amount": 2642.5,
+            "historical_quantity": 100.0,
+            "historical_unit": "м",
+            "historical_amount": 1750.0,
+            "quantity_delta": 0.51,
+            "cost_delta": 0.51,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "edge_08",
+            "engine_quantity": 104.0,
+            "engine_unit": "м",
+            "engine_amount": 3536.0,
+            "historical_quantity": 100.0,
+            "historical_unit": "м",
+            "historical_amount": 3400.0,
+            "quantity_delta": 0.04,
+            "cost_delta": 0.04,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "feet",
+            "engine_quantity": 20.0,
+            "engine_unit": "шт",
+            "engine_amount": 1000.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "gola",
+            "engine_quantity": 2.0,
+            "engine_unit": "шт",
+            "engine_amount": 3670.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "шт",
+            "historical_amount": 3670.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "hdf",
+            "engine_quantity": 2.0,
+            "engine_unit": "лист",
+            "engine_amount": 3060.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "лист",
+            "historical_amount": 3060.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "hinge",
+            "engine_quantity": 36.0,
+            "engine_unit": "шт",
+            "engine_amount": 9900.0,
+            "historical_quantity": 32.0,
+            "historical_unit": "шт",
+            "historical_amount": 8800.0,
+            "quantity_delta": 0.125,
+            "cost_delta": 0.125,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "ldsp",
+            "engine_quantity": 7.0,
+            "engine_unit": "лист",
+            "engine_amount": 25900.0,
+            "historical_quantity": 5.0,
+            "historical_unit": "лист",
+            "historical_amount": 18500.0,
+            "quantity_delta": 0.4,
+            "cost_delta": 0.4,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "led_power",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 1171.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 1171.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "led_profile",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 1651.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 1651.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "led_sensor",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 500.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 500.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "led_strip",
+            "engine_quantity": 2.1,
+            "engine_unit": "м",
+            "engine_amount": 420.0,
+            "historical_quantity": 5.0,
+            "historical_unit": "м",
+            "historical_amount": 1000.0,
+            "quantity_delta": -0.58,
+            "cost_delta": -0.58,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "plinth",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 950.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "шт",
+            "historical_amount": 1900.0,
+            "quantity_delta": -0.5,
+            "cost_delta": -0.5,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "plinth_corner",
+            "engine_quantity": 0.0,
+            "engine_unit": "",
+            "engine_amount": 0.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "шт",
+            "historical_amount": 500.0,
+            "quantity_delta": -1.0,
+            "cost_delta": -1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost",
+              "missing_in_calculation"
+            ]
+          },
+          {
+            "category": "wall_mount",
+            "engine_quantity": 10.0,
+            "engine_unit": "шт",
+            "engine_amount": 1200.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          }
+        ],
+        "deviations": [
+          {
+            "category": "confirmat",
+            "engine_quantity": 221.0,
+            "engine_unit": "шт",
+            "engine_amount": 442.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "drawer_internal",
+            "engine_quantity": 0.0,
+            "engine_unit": "",
+            "engine_amount": 0.0,
+            "historical_quantity": 4.0,
+            "historical_unit": "шт",
+            "historical_amount": 6400.0,
+            "quantity_delta": -1.0,
+            "cost_delta": -1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost",
+              "missing_in_calculation"
+            ]
+          },
+          {
+            "category": "edge_04",
+            "engine_quantity": 151.0,
+            "engine_unit": "м",
+            "engine_amount": 2642.5,
+            "historical_quantity": 100.0,
+            "historical_unit": "м",
+            "historical_amount": 1750.0,
+            "quantity_delta": 0.51,
+            "cost_delta": 0.51,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "feet",
+            "engine_quantity": 20.0,
+            "engine_unit": "шт",
+            "engine_amount": 1000.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "hinge",
+            "engine_quantity": 36.0,
+            "engine_unit": "шт",
+            "engine_amount": 9900.0,
+            "historical_quantity": 32.0,
+            "historical_unit": "шт",
+            "historical_amount": 8800.0,
+            "quantity_delta": 0.125,
+            "cost_delta": 0.125,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "ldsp",
+            "engine_quantity": 7.0,
+            "engine_unit": "лист",
+            "engine_amount": 25900.0,
+            "historical_quantity": 5.0,
+            "historical_unit": "лист",
+            "historical_amount": 18500.0,
+            "quantity_delta": 0.4,
+            "cost_delta": 0.4,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "led_strip",
+            "engine_quantity": 2.1,
+            "engine_unit": "м",
+            "engine_amount": 420.0,
+            "historical_quantity": 5.0,
+            "historical_unit": "м",
+            "historical_amount": 1000.0,
+            "quantity_delta": -0.58,
+            "cost_delta": -0.58,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "plinth",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 950.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "шт",
+            "historical_amount": 1900.0,
+            "quantity_delta": -0.5,
+            "cost_delta": -0.5,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "plinth_corner",
+            "engine_quantity": 0.0,
+            "engine_unit": "",
+            "engine_amount": 0.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "шт",
+            "historical_amount": 500.0,
+            "quantity_delta": -1.0,
+            "cost_delta": -1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost",
+              "missing_in_calculation"
+            ]
+          },
+          {
+            "category": "wall_mount",
+            "engine_quantity": 10.0,
+            "engine_unit": "шт",
+            "engine_amount": 1200.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          }
+        ]
+      },
+      "price_comparison": {
+        "historical_kp_cash": 375000.0,
+        "current_standard_cost": 77432.4,
+        "current_standard_cash": 259966.4,
+        "current_standard_noncash": 284963.04,
+        "cash_deviation": -0.3068,
+        "note": "Текущая цена — предварительный расчёт по действующему прайсу и политике; архивная цена — историческое КП."
+      },
+      "current_offer": {
+        "variants": {
+          "standard": {
+            "label": "Стандарт",
+            "cost_price": 77432.4,
+            "final_cash": 259966.4,
+            "final_noncash": 284963.04,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 77432.4,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 5.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 18000.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 2760.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 151.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 2642.5,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 44.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 1496.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 60.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 2700.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады ТОМЛЕСДРЕВ белый",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 7200.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли HETTICH",
+                "quantity": 40.0,
+                "unit": "шт",
+                "unit_price": 357.0,
+                "amount": 14280.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "gola",
+                "name": "GOLA вертикальный (3 м)",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1835.0,
+                "amount": 3670.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "LED-лента",
+                "quantity": 5.0,
+                "unit": "м",
+                "unit_price": 364.0,
+                "amount": 1820.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Профиль для подсветки (3 м)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1318.0,
+                "amount": 1318.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Блок питания LED",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1171.0,
+                "amount": 1171.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Датчик LED",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1555.0,
+                "amount": 1555.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "countertop",
+                "name": "Столешница",
+                "quantity": 3.52,
+                "unit": "м",
+                "unit_price": 2834.63,
+                "amount": 9977.9,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 221.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 442.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Регулируемая опора",
+                "quantity": 20.0,
+                "unit": "шт",
+                "unit_price": 50.0,
+                "amount": 1000.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Настенный подвес",
+                "quantity": 10.0,
+                "unit": "шт",
+                "unit_price": 120.0,
+                "amount": 1200.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Цоколь ПВХ (4 м)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1500.0,
+                "amount": 1500.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "cutlery_tray",
+                "name": "Лоток для столовых приборов",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1200.0,
+                "amount": 1200.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "drying_rack",
+                "name": "Сушка для посуды (Alba)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 3500.0,
+                "amount": 3500.0,
+                "sku": "",
+                "price_source": "price_book"
+              }
+            ]
+          },
+          "premium": {
+            "label": "Премиум",
+            "cost_price": 82752.4,
+            "final_cash": 276857.4,
+            "final_noncash": 303543.14,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 82752.4,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 5.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 18000.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 2760.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 151.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 2642.5,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 44.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 1496.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 60.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 2700.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады ТОМЛЕСДРЕВ белый",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 7200.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли BLUM",
+                "quantity": 40.0,
+                "unit": "шт",
+                "unit_price": 490.0,
+                "amount": 19600.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "gola",
+                "name": "GOLA вертикальный (3 м)",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1835.0,
+                "amount": 3670.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "LED-лента",
+                "quantity": 5.0,
+                "unit": "м",
+                "unit_price": 364.0,
+                "amount": 1820.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Профиль для подсветки (3 м)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1318.0,
+                "amount": 1318.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Блок питания LED",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1171.0,
+                "amount": 1171.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Датчик LED",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1555.0,
+                "amount": 1555.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "countertop",
+                "name": "Столешница",
+                "quantity": 3.52,
+                "unit": "м",
+                "unit_price": 2834.63,
+                "amount": 9977.9,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 221.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 442.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Регулируемая опора",
+                "quantity": 20.0,
+                "unit": "шт",
+                "unit_price": 50.0,
+                "amount": 1000.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Настенный подвес",
+                "quantity": 10.0,
+                "unit": "шт",
+                "unit_price": 120.0,
+                "amount": 1200.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Цоколь ПВХ (4 м)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1500.0,
+                "amount": 1500.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "cutlery_tray",
+                "name": "Лоток для столовых приборов",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1200.0,
+                "amount": 1200.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "drying_rack",
+                "name": "Сушка для посуды (Alba)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 3500.0,
+                "amount": 3500.0,
+                "sku": "",
+                "price_source": "price_book"
+              }
+            ]
+          },
+          "vip": {
+            "label": "VIP",
+            "cost_price": 102152.4,
+            "final_cash": 338453.4,
+            "final_noncash": 371298.74,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 102152.4,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 5.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 18000.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 2760.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 151.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 2642.5,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 44.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 1496.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 60.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 2700.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады ТОМЛЕСДРЕВ белый",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 7200.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли BLUM",
+                "quantity": 40.0,
+                "unit": "шт",
+                "unit_price": 975.0,
+                "amount": 39000.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "gola",
+                "name": "GOLA вертикальный (3 м)",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1835.0,
+                "amount": 3670.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "LED-лента",
+                "quantity": 5.0,
+                "unit": "м",
+                "unit_price": 364.0,
+                "amount": 1820.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Профиль для подсветки (3 м)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1318.0,
+                "amount": 1318.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Блок питания LED",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1171.0,
+                "amount": 1171.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Датчик LED",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1555.0,
+                "amount": 1555.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "countertop",
+                "name": "Столешница",
+                "quantity": 3.52,
+                "unit": "м",
+                "unit_price": 2834.63,
+                "amount": 9977.9,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 221.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 442.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Регулируемая опора",
+                "quantity": 20.0,
+                "unit": "шт",
+                "unit_price": 50.0,
+                "amount": 1000.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Настенный подвес",
+                "quantity": 10.0,
+                "unit": "шт",
+                "unit_price": 120.0,
+                "amount": 1200.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Цоколь ПВХ (4 м)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1500.0,
+                "amount": 1500.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "cutlery_tray",
+                "name": "Лоток для столовых приборов",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1200.0,
+                "amount": 1200.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "drying_rack",
+                "name": "Сушка для посуды (Alba)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 3500.0,
+                "amount": 3500.0,
+                "sku": "",
+                "price_source": "price_book"
+              }
+            ]
+          }
+        },
+        "layout_warnings": [],
+        "elapsed_s": 9.1201
+      }
+    },
+    {
+      "id": "ARCH-02",
+      "title": "Шкаф большой под одежду 2000×550 H2550",
+      "source": "завершённый архивный заказ, обезличено",
+      "external_input": {
+        "room_type": "wardrobe",
+        "material": "tomlesdrev_ldsp",
+        "options": {},
+        "historical_details_used_as_input": false,
+        "quantity": 1,
+        "reference_configuration": null
+      },
+      "archive_price_estimate": {
+        "cost_price": 32617.5,
+        "line_total": 32617.5,
+        "lines": [
+          {
+            "kind": "ldsp",
+            "name": "ЛДСП ЛДСП ТОМЛЕСДРЕВ белый",
+            "quantity": 4.0,
+            "unit": "лист",
+            "unit_price": 3700.0,
+            "amount": 14800.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "hdf",
+            "name": "ХДФ (задние стенки)",
+            "quantity": 2.0,
+            "unit": "лист",
+            "unit_price": 1530.0,
+            "amount": 3060.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "edge",
+            "name": "Кромка 0,4 мм (0.4 мм)",
+            "quantity": 39.0,
+            "unit": "м",
+            "unit_price": 17.5,
+            "amount": 682.5,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "edge",
+            "name": "Кромка 0,8 мм (0.8 мм)",
+            "quantity": 49.0,
+            "unit": "м",
+            "unit_price": 34.0,
+            "amount": 1666.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "hinge",
+            "name": "Петли FIRMAX",
+            "quantity": 16.0,
+            "unit": "шт",
+            "unit_price": 140.0,
+            "amount": 2240.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "handle",
+            "name": "Ручки",
+            "quantity": 8.0,
+            "unit": "шт",
+            "unit_price": 1000.0,
+            "amount": 8000.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Конфирмат 7×50",
+            "quantity": 31.0,
+            "unit": "шт",
+            "unit_price": 2.0,
+            "amount": 62.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "rod",
+            "name": "Штанга круглая D25",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 407.0,
+            "amount": 407.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "rod",
+            "name": "Штанга прямоугольная (антискользящая)",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1700.0,
+            "amount": 1700.0,
+            "price_source": "price_book",
+            "sku": ""
+          }
+        ],
+        "missing_prices": [],
+        "warnings": [
+          "Формат листа для бренда ТОМЛЕСДРЕВ не задан: использован формат по умолчанию 2800×2070 мм",
+          "Тип фасада не выбран: укажите МДФ-плёнку, МДФ-лак, ЛДСП или стекло",
+          "Кромка: бренд EGGER не совпадает с ЛДСП ТОМЛЕСДРЕВ — проверьте, не подставлена ли кромка только из-за наличия цены",
+          "Sales MVP: предварительная смета, подтверждение КП недоступно",
+          "M1: ограничения производителя петель не подтверждены"
+        ],
+        "fill_unresolved": [],
+        "module_count": 1,
+        "input_warnings": [],
+        "elapsed_s": 0.0015
+      },
+      "comparison": {
+        "historical_cost": 33980.0,
+        "engine_cost": 32617.5,
+        "cost_error": -0.0401,
+        "within_10": true,
+        "within_5": true,
+        "categories": [
+          {
+            "category": "confirmat",
+            "engine_quantity": 31.0,
+            "engine_unit": "шт",
+            "engine_amount": 62.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "countertop",
+            "engine_quantity": 0.0,
+            "engine_unit": "",
+            "engine_amount": 0.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "компл",
+            "historical_amount": 3500.0,
+            "quantity_delta": -1.0,
+            "cost_delta": -1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost",
+              "missing_in_calculation"
+            ]
+          },
+          {
+            "category": "edge_04",
+            "engine_quantity": 39.0,
+            "engine_unit": "м",
+            "engine_amount": 682.5,
+            "historical_quantity": 80.0,
+            "historical_unit": "м",
+            "historical_amount": 1400.0,
+            "quantity_delta": -0.5125,
+            "cost_delta": -0.5125,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "edge_08",
+            "engine_quantity": 49.0,
+            "engine_unit": "м",
+            "engine_amount": 1666.0,
+            "historical_quantity": 80.0,
+            "historical_unit": "м",
+            "historical_amount": 2720.0,
+            "quantity_delta": -0.3875,
+            "cost_delta": -0.3875,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "handle",
+            "engine_quantity": 8.0,
+            "engine_unit": "шт",
+            "engine_amount": 8000.0,
+            "historical_quantity": 4.0,
+            "historical_unit": "шт",
+            "historical_amount": 4000.0,
+            "quantity_delta": 1.0,
+            "cost_delta": 1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "hdf",
+            "engine_quantity": 2.0,
+            "engine_unit": "лист",
+            "engine_amount": 3060.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "лист",
+            "historical_amount": 3060.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "hinge",
+            "engine_quantity": 16.0,
+            "engine_unit": "шт",
+            "engine_amount": 2240.0,
+            "historical_quantity": 20.0,
+            "historical_unit": "шт",
+            "historical_amount": 2800.0,
+            "quantity_delta": -0.2,
+            "cost_delta": -0.2,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "ldsp",
+            "engine_quantity": 4.0,
+            "engine_unit": "лист",
+            "engine_amount": 14800.0,
+            "historical_quantity": 4.0,
+            "historical_unit": "лист",
+            "historical_amount": 14800.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "rod",
+            "engine_quantity": 2.0,
+            "engine_unit": "шт",
+            "engine_amount": 2107.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 1700.0,
+            "quantity_delta": 1.0,
+            "cost_delta": 0.2394,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          }
+        ],
+        "deviations": [
+          {
+            "category": "confirmat",
+            "engine_quantity": 31.0,
+            "engine_unit": "шт",
+            "engine_amount": 62.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "countertop",
+            "engine_quantity": 0.0,
+            "engine_unit": "",
+            "engine_amount": 0.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "компл",
+            "historical_amount": 3500.0,
+            "quantity_delta": -1.0,
+            "cost_delta": -1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost",
+              "missing_in_calculation"
+            ]
+          },
+          {
+            "category": "edge_04",
+            "engine_quantity": 39.0,
+            "engine_unit": "м",
+            "engine_amount": 682.5,
+            "historical_quantity": 80.0,
+            "historical_unit": "м",
+            "historical_amount": 1400.0,
+            "quantity_delta": -0.5125,
+            "cost_delta": -0.5125,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "edge_08",
+            "engine_quantity": 49.0,
+            "engine_unit": "м",
+            "engine_amount": 1666.0,
+            "historical_quantity": 80.0,
+            "historical_unit": "м",
+            "historical_amount": 2720.0,
+            "quantity_delta": -0.3875,
+            "cost_delta": -0.3875,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "handle",
+            "engine_quantity": 8.0,
+            "engine_unit": "шт",
+            "engine_amount": 8000.0,
+            "historical_quantity": 4.0,
+            "historical_unit": "шт",
+            "historical_amount": 4000.0,
+            "quantity_delta": 1.0,
+            "cost_delta": 1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "hinge",
+            "engine_quantity": 16.0,
+            "engine_unit": "шт",
+            "engine_amount": 2240.0,
+            "historical_quantity": 20.0,
+            "historical_unit": "шт",
+            "historical_amount": 2800.0,
+            "quantity_delta": -0.2,
+            "cost_delta": -0.2,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "rod",
+            "engine_quantity": 2.0,
+            "engine_unit": "шт",
+            "engine_amount": 2107.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 1700.0,
+            "quantity_delta": 1.0,
+            "cost_delta": 0.2394,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          }
+        ]
+      },
+      "price_comparison": {
+        "historical_kp_cash": 159000.0,
+        "current_standard_cost": 38068.5,
+        "current_standard_cash": 134982.5,
+        "current_standard_noncash": 147480.75,
+        "cash_deviation": -0.1511,
+        "note": "Текущая цена — предварительный расчёт по действующему прайсу и политике; архивная цена — историческое КП."
+      },
+      "current_offer": {
+        "variants": {
+          "standard": {
+            "label": "Стандарт",
+            "cost_price": 38068.5,
+            "final_cash": 134982.5,
+            "final_noncash": 147480.75,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 38068.5,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 3.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 10800.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 2760.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 39.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 682.5,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 17.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 578.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 32.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 1440.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады ТОМЛЕСДРЕВ белый",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 7200.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли HETTICH",
+                "quantity": 20.0,
+                "unit": "шт",
+                "unit_price": 357.0,
+                "amount": 7140.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "handle",
+                "name": "Ручки",
+                "quantity": 8.0,
+                "unit": "шт",
+                "unit_price": 550.0,
+                "amount": 4400.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 31.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 62.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "rod",
+                "name": "Штанга круглая D25",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 407.0,
+                "amount": 407.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "rod",
+                "name": "Штанга прямоугольная (антискользящая)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 2599.0,
+                "amount": 2599.0,
+                "sku": "",
+                "price_source": "price_book"
+              }
+            ]
+          },
+          "premium": {
+            "label": "Премиум",
+            "cost_price": 40728.5,
+            "final_cash": 143427.5,
+            "final_noncash": 156770.25,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 40728.5,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 3.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 10800.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 2760.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 39.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 682.5,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 17.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 578.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 32.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 1440.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады ТОМЛЕСДРЕВ белый",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 7200.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли BLUM",
+                "quantity": 20.0,
+                "unit": "шт",
+                "unit_price": 490.0,
+                "amount": 9800.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "handle",
+                "name": "Ручки",
+                "quantity": 8.0,
+                "unit": "шт",
+                "unit_price": 550.0,
+                "amount": 4400.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 31.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 62.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "rod",
+                "name": "Штанга круглая D25",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 407.0,
+                "amount": 407.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "rod",
+                "name": "Штанга прямоугольная (антискользящая)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 2599.0,
+                "amount": 2599.0,
+                "sku": "",
+                "price_source": "price_book"
+              }
+            ]
+          },
+          "vip": {
+            "label": "VIP",
+            "cost_price": 50428.5,
+            "final_cash": 174225.5,
+            "final_noncash": 190648.05,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 50428.5,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 3.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 10800.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 2760.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 39.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 682.5,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 17.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 578.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 32.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 1440.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады ТОМЛЕСДРЕВ белый",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 7200.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли BLUM",
+                "quantity": 20.0,
+                "unit": "шт",
+                "unit_price": 975.0,
+                "amount": 19500.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "handle",
+                "name": "Ручки",
+                "quantity": 8.0,
+                "unit": "шт",
+                "unit_price": 550.0,
+                "amount": 4400.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 31.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 62.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "rod",
+                "name": "Штанга круглая D25",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 407.0,
+                "amount": 407.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "rod",
+                "name": "Штанга прямоугольная (антискользящая)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 2599.0,
+                "amount": 2599.0,
+                "sku": "",
+                "price_source": "price_book"
+              }
+            ]
+          }
+        },
+        "layout_warnings": [],
+        "elapsed_s": 0.1901
+      }
+    },
+    {
+      "id": "ARCH-03",
+      "title": "Шкаф для бумаг 1000×450 H2550, 5 шт",
+      "source": "завершённый архивный заказ, обезличено",
+      "external_input": {
+        "room_type": "storage",
+        "material": "tomlesdrev_ldsp",
+        "options": {},
+        "historical_details_used_as_input": false,
+        "quantity": 5,
+        "reference_configuration": null
+      },
+      "archive_price_estimate": {
+        "cost_price": 57044.5,
+        "line_total": 57044.5,
+        "lines": [
+          {
+            "kind": "ldsp",
+            "name": "ЛДСП ЛДСП ТОМЛЕСДРЕВ белый",
+            "quantity": 9.0,
+            "unit": "лист",
+            "unit_price": 3700.0,
+            "amount": 33300.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "hdf",
+            "name": "ХДФ (задние стенки)",
+            "quantity": 3.0,
+            "unit": "лист",
+            "unit_price": 1530.0,
+            "amount": 4590.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "edge",
+            "name": "Кромка 0,4 мм (0.4 мм)",
+            "quantity": 159.0,
+            "unit": "м",
+            "unit_price": 17.5,
+            "amount": 2782.5,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "edge",
+            "name": "Кромка 0,8 мм (0.8 мм)",
+            "quantity": 130.0,
+            "unit": "м",
+            "unit_price": 34.0,
+            "amount": 4420.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "hinge",
+            "name": "Петли FIRMAX",
+            "quantity": 40.0,
+            "unit": "шт",
+            "unit_price": 140.0,
+            "amount": 5600.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "handle",
+            "name": "Ручки",
+            "quantity": 20.0,
+            "unit": "шт",
+            "unit_price": 300.0,
+            "amount": 6000.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Конфирмат 7×50",
+            "quantity": 176.0,
+            "unit": "шт",
+            "unit_price": 2.0,
+            "amount": 352.0,
+            "price_source": "price_book",
+            "sku": ""
+          }
+        ],
+        "missing_prices": [],
+        "warnings": [
+          "Формат листа для бренда ТОМЛЕСДРЕВ не задан: использован формат по умолчанию 2800×2070 мм",
+          "Тип фасада не выбран: укажите МДФ-плёнку, МДФ-лак, ЛДСП или стекло",
+          "Кромка: бренд EGGER не совпадает с ЛДСП ТОМЛЕСДРЕВ — проверьте, не подставлена ли кромка только из-за наличия цены",
+          "Sales MVP: предварительная смета, подтверждение КП недоступно",
+          "M1: ограничения производителя петель не подтверждены",
+          "M2: ограничения производителя петель не подтверждены",
+          "M3: ограничения производителя петель не подтверждены",
+          "M4: ограничения производителя петель не подтверждены",
+          "M5: ограничения производителя петель не подтверждены"
+        ],
+        "fill_unresolved": [],
+        "module_count": 5,
+        "input_warnings": [],
+        "elapsed_s": 0.0058
+      },
+      "comparison": {
+        "historical_cost": 61750.0,
+        "engine_cost": 57044.5,
+        "cost_error": -0.0762,
+        "within_10": true,
+        "within_5": false,
+        "categories": [
+          {
+            "category": "confirmat",
+            "engine_quantity": 176.0,
+            "engine_unit": "шт",
+            "engine_amount": 352.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "countertop",
+            "engine_quantity": 0.0,
+            "engine_unit": "",
+            "engine_amount": 0.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "компл",
+            "historical_amount": 3500.0,
+            "quantity_delta": -1.0,
+            "cost_delta": -1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost",
+              "missing_in_calculation"
+            ]
+          },
+          {
+            "category": "edge_04",
+            "engine_quantity": 159.0,
+            "engine_unit": "м",
+            "engine_amount": 2782.5,
+            "historical_quantity": 200.0,
+            "historical_unit": "м",
+            "historical_amount": 3500.0,
+            "quantity_delta": -0.205,
+            "cost_delta": -0.205,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "edge_08",
+            "engine_quantity": 130.0,
+            "engine_unit": "м",
+            "engine_amount": 4420.0,
+            "historical_quantity": 350.0,
+            "historical_unit": "м",
+            "historical_amount": 11900.0,
+            "quantity_delta": -0.6286,
+            "cost_delta": -0.6286,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "handle",
+            "engine_quantity": 20.0,
+            "engine_unit": "шт",
+            "engine_amount": 6000.0,
+            "historical_quantity": 20.0,
+            "historical_unit": "шт",
+            "historical_amount": 6000.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "hdf",
+            "engine_quantity": 3.0,
+            "engine_unit": "лист",
+            "engine_amount": 4590.0,
+            "historical_quantity": 5.0,
+            "historical_unit": "лист",
+            "historical_amount": 7650.0,
+            "quantity_delta": -0.4,
+            "cost_delta": -0.4,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "hinge",
+            "engine_quantity": 40.0,
+            "engine_unit": "шт",
+            "engine_amount": 5600.0,
+            "historical_quantity": 50.0,
+            "historical_unit": "шт",
+            "historical_amount": 7000.0,
+            "quantity_delta": -0.2,
+            "cost_delta": -0.2,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "ldsp",
+            "engine_quantity": 9.0,
+            "engine_unit": "лист",
+            "engine_amount": 33300.0,
+            "historical_quantity": 6.0,
+            "historical_unit": "лист",
+            "historical_amount": 22200.0,
+            "quantity_delta": 0.5,
+            "cost_delta": 0.5,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          }
+        ],
+        "deviations": [
+          {
+            "category": "confirmat",
+            "engine_quantity": 176.0,
+            "engine_unit": "шт",
+            "engine_amount": 352.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "countertop",
+            "engine_quantity": 0.0,
+            "engine_unit": "",
+            "engine_amount": 0.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "компл",
+            "historical_amount": 3500.0,
+            "quantity_delta": -1.0,
+            "cost_delta": -1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost",
+              "missing_in_calculation"
+            ]
+          },
+          {
+            "category": "edge_04",
+            "engine_quantity": 159.0,
+            "engine_unit": "м",
+            "engine_amount": 2782.5,
+            "historical_quantity": 200.0,
+            "historical_unit": "м",
+            "historical_amount": 3500.0,
+            "quantity_delta": -0.205,
+            "cost_delta": -0.205,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "edge_08",
+            "engine_quantity": 130.0,
+            "engine_unit": "м",
+            "engine_amount": 4420.0,
+            "historical_quantity": 350.0,
+            "historical_unit": "м",
+            "historical_amount": 11900.0,
+            "quantity_delta": -0.6286,
+            "cost_delta": -0.6286,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "hdf",
+            "engine_quantity": 3.0,
+            "engine_unit": "лист",
+            "engine_amount": 4590.0,
+            "historical_quantity": 5.0,
+            "historical_unit": "лист",
+            "historical_amount": 7650.0,
+            "quantity_delta": -0.4,
+            "cost_delta": -0.4,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "hinge",
+            "engine_quantity": 40.0,
+            "engine_unit": "шт",
+            "engine_amount": 5600.0,
+            "historical_quantity": 50.0,
+            "historical_unit": "шт",
+            "historical_amount": 7000.0,
+            "quantity_delta": -0.2,
+            "cost_delta": -0.2,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "ldsp",
+            "engine_quantity": 9.0,
+            "engine_unit": "лист",
+            "engine_amount": 33300.0,
+            "historical_quantity": 6.0,
+            "historical_unit": "лист",
+            "historical_amount": 22200.0,
+            "quantity_delta": 0.5,
+            "cost_delta": 0.5,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          }
+        ]
+      },
+      "price_comparison": {
+        "historical_kp_cash": 270000.0,
+        "current_standard_cost": 77413.5,
+        "current_standard_cash": 259905.5,
+        "current_standard_noncash": 284896.05,
+        "cash_deviation": -0.0374,
+        "note": "Текущая цена — предварительный расчёт по действующему прайсу и политике; архивная цена — историческое КП."
+      },
+      "current_offer": {
+        "variants": {
+          "standard": {
+            "label": "Стандарт",
+            "cost_price": 77413.5,
+            "final_cash": 259905.5,
+            "final_noncash": 284896.05,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 77413.5,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 7.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 25200.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 3.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 4140.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 159.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 2782.5,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 51.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 1734.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 79.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 3555.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады ТОМЛЕСДРЕВ белый",
+                "quantity": 3.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 10800.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли HETTICH",
+                "quantity": 50.0,
+                "unit": "шт",
+                "unit_price": 357.0,
+                "amount": 17850.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "handle",
+                "name": "Ручки",
+                "quantity": 20.0,
+                "unit": "шт",
+                "unit_price": 550.0,
+                "amount": 11000.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 176.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 352.0,
+                "sku": "",
+                "price_source": "price_book"
+              }
+            ]
+          },
+          "premium": {
+            "label": "Премиум",
+            "cost_price": 84063.5,
+            "final_cash": 281019.5,
+            "final_noncash": 308121.45,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 84063.5,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 7.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 25200.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 3.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 4140.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 159.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 2782.5,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 51.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 1734.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 79.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 3555.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады ТОМЛЕСДРЕВ белый",
+                "quantity": 3.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 10800.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли BLUM",
+                "quantity": 50.0,
+                "unit": "шт",
+                "unit_price": 490.0,
+                "amount": 24500.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "handle",
+                "name": "Ручки",
+                "quantity": 20.0,
+                "unit": "шт",
+                "unit_price": 550.0,
+                "amount": 11000.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 176.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 352.0,
+                "sku": "",
+                "price_source": "price_book"
+              }
+            ]
+          },
+          "vip": {
+            "label": "VIP",
+            "cost_price": 108313.5,
+            "final_cash": 358014.5,
+            "final_noncash": 392815.95,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 108313.5,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 7.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 25200.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 3.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 4140.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 159.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 2782.5,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 51.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 1734.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 79.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 3555.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады ТОМЛЕСДРЕВ белый",
+                "quantity": 3.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 10800.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли BLUM",
+                "quantity": 50.0,
+                "unit": "шт",
+                "unit_price": 975.0,
+                "amount": 48750.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "handle",
+                "name": "Ручки",
+                "quantity": 20.0,
+                "unit": "шт",
+                "unit_price": 550.0,
+                "amount": 11000.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 176.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 352.0,
+                "sku": "",
+                "price_source": "price_book"
+              }
+            ]
+          }
+        },
+        "layout_warnings": [],
+        "elapsed_s": 0.1059
+      }
+    },
+    {
+      "id": "ARCH-04",
+      "title": "Стеллаж-витрина 1000×450 H2550, 2 шт",
+      "source": "завершённый архивный заказ, обезличено",
+      "external_input": {
+        "room_type": "storage",
+        "material": "tomlesdrev_ldsp",
+        "options": {
+          "led": true,
+          "gola_vertical_only": true
+        },
+        "historical_details_used_as_input": false,
+        "quantity": 2,
+        "reference_configuration": null
+      },
+      "archive_price_estimate": {
+        "cost_price": 45753.41,
+        "line_total": 45753.41,
+        "lines": [
+          {
+            "kind": "ldsp",
+            "name": "ЛДСП ЛДСП ТОМЛЕСДРЕВ белый",
+            "quantity": 4.0,
+            "unit": "лист",
+            "unit_price": 3700.0,
+            "amount": 14800.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "hdf",
+            "name": "ХДФ (задние стенки)",
+            "quantity": 2.0,
+            "unit": "лист",
+            "unit_price": 1530.0,
+            "amount": 3060.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "edge",
+            "name": "Кромка 0,4 мм (0.4 мм)",
+            "quantity": 70.0,
+            "unit": "м",
+            "unit_price": 17.5,
+            "amount": 1225.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "edge",
+            "name": "Кромка 0,8 мм (0.8 мм)",
+            "quantity": 39.0,
+            "unit": "м",
+            "unit_price": 34.0,
+            "amount": 1326.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "edge",
+            "name": "Кромка МДФ 1 мм (1 мм)",
+            "quantity": 23.0,
+            "unit": "м",
+            "unit_price": 45.0,
+            "amount": 1035.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "hinge",
+            "name": "Петли FIRMAX",
+            "quantity": 8.0,
+            "unit": "шт",
+            "unit_price": 140.0,
+            "amount": 1120.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "hinge",
+            "name": "Петли для стеклянных фасадов",
+            "quantity": 12.0,
+            "unit": "шт",
+            "unit_price": 200.0,
+            "amount": 2400.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "handle",
+            "name": "Ручки",
+            "quantity": 4.0,
+            "unit": "шт",
+            "unit_price": 300.0,
+            "amount": 1200.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "led",
+            "name": "LED-лента",
+            "quantity": 3.4,
+            "unit": "м",
+            "unit_price": 200.0,
+            "amount": 680.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "led",
+            "name": "Профиль для подсветки (3 м)",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 1651.0,
+            "amount": 3302.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "led",
+            "name": "Блок питания LED",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 1171.0,
+            "amount": 2342.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "led",
+            "name": "Датчик LED",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 500.0,
+            "amount": 1000.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Конфирмат 7×50",
+            "quantity": 80.0,
+            "unit": "шт",
+            "unit_price": 2.0,
+            "amount": 160.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Регулируемая опора",
+            "quantity": 12.0,
+            "unit": "шт",
+            "unit_price": 50.0,
+            "amount": 600.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Настенный подвес",
+            "quantity": 4.0,
+            "unit": "шт",
+            "unit_price": 120.0,
+            "amount": 480.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Цоколь ПВХ (4 м)",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1500.0,
+            "amount": 1500.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "glass",
+            "name": "Стеклянные полки",
+            "quantity": 2.44,
+            "unit": "м²",
+            "unit_price": 448.5981308411215,
+            "amount": 1094.29,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "glass",
+            "name": "Стекло (clear)",
+            "quantity": 0.843,
+            "unit": "м²",
+            "unit_price": 2500.0,
+            "amount": 2107.28,
+            "price_source": "included",
+            "sku": ""
+          },
+          {
+            "kind": "glass",
+            "name": "Стекло (clear)",
+            "quantity": 0.843,
+            "unit": "м²",
+            "unit_price": 2500.0,
+            "amount": 2107.28,
+            "price_source": "included",
+            "sku": ""
+          },
+          {
+            "kind": "glass",
+            "name": "Стекло (clear)",
+            "quantity": 0.843,
+            "unit": "м²",
+            "unit_price": 2500.0,
+            "amount": 2107.28,
+            "price_source": "included",
+            "sku": ""
+          },
+          {
+            "kind": "glass",
+            "name": "Стекло (clear)",
+            "quantity": 0.843,
+            "unit": "м²",
+            "unit_price": 2500.0,
+            "amount": 2107.28,
+            "price_source": "included",
+            "sku": ""
+          }
+        ],
+        "missing_prices": [],
+        "warnings": [
+          "Формат листа для бренда ТОМЛЕСДРЕВ не задан: использован формат по умолчанию 2800×2070 мм",
+          "Тип фасада не выбран: укажите МДФ-плёнку, МДФ-лак, ЛДСП или стекло",
+          "Кромка: бренд EGGER не совпадает с ЛДСП ТОМЛЕСДРЕВ — проверьте, не подставлена ли кромка только из-за наличия цены",
+          "Sales MVP: предварительная смета, подтверждение КП недоступно",
+          "M1: ограничения производителя петель не подтверждены",
+          "M2: ограничения производителя петель не подтверждены",
+          "M3: ограничения производителя петель не подтверждены",
+          "M4: ограничения производителя петель не подтверждены"
+        ],
+        "fill_unresolved": [],
+        "module_count": 4,
+        "input_warnings": [],
+        "elapsed_s": 0.0029
+      },
+      "comparison": {
+        "historical_cost": 48953.0,
+        "engine_cost": 45753.41,
+        "cost_error": -0.0654,
+        "within_10": true,
+        "within_5": false,
+        "categories": [
+          {
+            "category": "confirmat",
+            "engine_quantity": 80.0,
+            "engine_unit": "шт",
+            "engine_amount": 160.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "countertop",
+            "engine_quantity": 0.0,
+            "engine_unit": "",
+            "engine_amount": 0.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "компл",
+            "historical_amount": 2000.0,
+            "quantity_delta": -1.0,
+            "cost_delta": -1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost",
+              "missing_in_calculation"
+            ]
+          },
+          {
+            "category": "edge_04",
+            "engine_quantity": 70.0,
+            "engine_unit": "м",
+            "engine_amount": 1225.0,
+            "historical_quantity": 80.0,
+            "historical_unit": "м",
+            "historical_amount": 1400.0,
+            "quantity_delta": -0.125,
+            "cost_delta": -0.125,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "edge_08",
+            "engine_quantity": 39.0,
+            "engine_unit": "м",
+            "engine_amount": 1326.0,
+            "historical_quantity": 100.0,
+            "historical_unit": "м",
+            "historical_amount": 3400.0,
+            "quantity_delta": -0.61,
+            "cost_delta": -0.61,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "edge_facade_1mm",
+            "engine_quantity": 23.0,
+            "engine_unit": "м",
+            "engine_amount": 1035.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "feet",
+            "engine_quantity": 12.0,
+            "engine_unit": "шт",
+            "engine_amount": 600.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "glass",
+            "engine_quantity": 5.812,
+            "engine_unit": "м²",
+            "engine_amount": 9523.41,
+            "historical_quantity": 2.0,
+            "historical_unit": "лист",
+            "historical_amount": 3600.0,
+            "quantity_delta": 1.906,
+            "cost_delta": 1.6454,
+            "quantity_comparable": false,
+            "flags": [
+              "cost"
+            ]
+          },
+          {
+            "category": "glass_profile",
+            "engine_quantity": 0.0,
+            "engine_unit": "",
+            "engine_amount": 0.0,
+            "historical_quantity": 5.0,
+            "historical_unit": "шт",
+            "historical_amount": 7000.0,
+            "quantity_delta": -1.0,
+            "cost_delta": -1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost",
+              "missing_in_calculation"
+            ]
+          },
+          {
+            "category": "handle",
+            "engine_quantity": 4.0,
+            "engine_unit": "шт",
+            "engine_amount": 1200.0,
+            "historical_quantity": 4.0,
+            "historical_unit": "шт",
+            "historical_amount": 1200.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "hdf",
+            "engine_quantity": 2.0,
+            "engine_unit": "лист",
+            "engine_amount": 3060.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "лист",
+            "historical_amount": 3060.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "hinge",
+            "engine_quantity": 8.0,
+            "engine_unit": "шт",
+            "engine_amount": 1120.0,
+            "historical_quantity": 8.0,
+            "historical_unit": "шт",
+            "historical_amount": 1120.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "hinge_glass",
+            "engine_quantity": 12.0,
+            "engine_unit": "шт",
+            "engine_amount": 2400.0,
+            "historical_quantity": 16.0,
+            "historical_unit": "шт",
+            "historical_amount": 8800.0,
+            "quantity_delta": -0.25,
+            "cost_delta": -0.7273,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "ldsp",
+            "engine_quantity": 4.0,
+            "engine_unit": "лист",
+            "engine_amount": 14800.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "лист",
+            "historical_amount": 7400.0,
+            "quantity_delta": 1.0,
+            "cost_delta": 1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "led_power",
+            "engine_quantity": 2.0,
+            "engine_unit": "шт",
+            "engine_amount": 2342.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 1171.0,
+            "quantity_delta": 1.0,
+            "cost_delta": 1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "led_profile",
+            "engine_quantity": 2.0,
+            "engine_unit": "шт",
+            "engine_amount": 3302.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "шт",
+            "historical_amount": 3302.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "led_sensor",
+            "engine_quantity": 2.0,
+            "engine_unit": "шт",
+            "engine_amount": 1000.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 500.0,
+            "quantity_delta": 1.0,
+            "cost_delta": 1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "led_strip",
+            "engine_quantity": 3.4,
+            "engine_unit": "м",
+            "engine_amount": 680.0,
+            "historical_quantity": 25.0,
+            "historical_unit": "м",
+            "historical_amount": 5000.0,
+            "quantity_delta": -0.864,
+            "cost_delta": -0.864,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "plinth",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 1500.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "wall_mount",
+            "engine_quantity": 4.0,
+            "engine_unit": "шт",
+            "engine_amount": 480.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          }
+        ],
+        "deviations": [
+          {
+            "category": "confirmat",
+            "engine_quantity": 80.0,
+            "engine_unit": "шт",
+            "engine_amount": 160.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "countertop",
+            "engine_quantity": 0.0,
+            "engine_unit": "",
+            "engine_amount": 0.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "компл",
+            "historical_amount": 2000.0,
+            "quantity_delta": -1.0,
+            "cost_delta": -1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost",
+              "missing_in_calculation"
+            ]
+          },
+          {
+            "category": "edge_04",
+            "engine_quantity": 70.0,
+            "engine_unit": "м",
+            "engine_amount": 1225.0,
+            "historical_quantity": 80.0,
+            "historical_unit": "м",
+            "historical_amount": 1400.0,
+            "quantity_delta": -0.125,
+            "cost_delta": -0.125,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "edge_08",
+            "engine_quantity": 39.0,
+            "engine_unit": "м",
+            "engine_amount": 1326.0,
+            "historical_quantity": 100.0,
+            "historical_unit": "м",
+            "historical_amount": 3400.0,
+            "quantity_delta": -0.61,
+            "cost_delta": -0.61,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "edge_facade_1mm",
+            "engine_quantity": 23.0,
+            "engine_unit": "м",
+            "engine_amount": 1035.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "feet",
+            "engine_quantity": 12.0,
+            "engine_unit": "шт",
+            "engine_amount": 600.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "glass",
+            "engine_quantity": 5.812,
+            "engine_unit": "м²",
+            "engine_amount": 9523.41,
+            "historical_quantity": 2.0,
+            "historical_unit": "лист",
+            "historical_amount": 3600.0,
+            "quantity_delta": 1.906,
+            "cost_delta": 1.6454,
+            "quantity_comparable": false,
+            "flags": [
+              "cost"
+            ]
+          },
+          {
+            "category": "glass_profile",
+            "engine_quantity": 0.0,
+            "engine_unit": "",
+            "engine_amount": 0.0,
+            "historical_quantity": 5.0,
+            "historical_unit": "шт",
+            "historical_amount": 7000.0,
+            "quantity_delta": -1.0,
+            "cost_delta": -1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost",
+              "missing_in_calculation"
+            ]
+          },
+          {
+            "category": "hinge_glass",
+            "engine_quantity": 12.0,
+            "engine_unit": "шт",
+            "engine_amount": 2400.0,
+            "historical_quantity": 16.0,
+            "historical_unit": "шт",
+            "historical_amount": 8800.0,
+            "quantity_delta": -0.25,
+            "cost_delta": -0.7273,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "ldsp",
+            "engine_quantity": 4.0,
+            "engine_unit": "лист",
+            "engine_amount": 14800.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "лист",
+            "historical_amount": 7400.0,
+            "quantity_delta": 1.0,
+            "cost_delta": 1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "led_power",
+            "engine_quantity": 2.0,
+            "engine_unit": "шт",
+            "engine_amount": 2342.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 1171.0,
+            "quantity_delta": 1.0,
+            "cost_delta": 1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "led_sensor",
+            "engine_quantity": 2.0,
+            "engine_unit": "шт",
+            "engine_amount": 1000.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 500.0,
+            "quantity_delta": 1.0,
+            "cost_delta": 1.0,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "led_strip",
+            "engine_quantity": 3.4,
+            "engine_unit": "м",
+            "engine_amount": 680.0,
+            "historical_quantity": 25.0,
+            "historical_unit": "м",
+            "historical_amount": 5000.0,
+            "quantity_delta": -0.864,
+            "cost_delta": -0.864,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "plinth",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 1500.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "wall_mount",
+            "engine_quantity": 4.0,
+            "engine_unit": "шт",
+            "engine_amount": 480.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          }
+        ]
+      },
+      "price_comparison": {
+        "historical_kp_cash": 218000.0,
+        "current_standard_cost": 55126.52,
+        "current_standard_cash": 189140.52,
+        "current_standard_noncash": 207054.57,
+        "cash_deviation": -0.1324,
+        "note": "Текущая цена — предварительный расчёт по действующему прайсу и политике; архивная цена — историческое КП."
+      },
+      "current_offer": {
+        "variants": {
+          "standard": {
+            "label": "Стандарт",
+            "cost_price": 55126.52,
+            "final_cash": 189140.52,
+            "final_noncash": 207054.57,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 55126.52,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 3.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 10800.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 2760.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 70.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 1225.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 25.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 850.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 36.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 1620.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады ТОМЛЕСДРЕВ белый",
+                "quantity": 1.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 3600.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли HETTICH",
+                "quantity": 8.0,
+                "unit": "шт",
+                "unit_price": 357.0,
+                "amount": 2856.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли для стеклянных фасадов",
+                "quantity": 12.0,
+                "unit": "шт",
+                "unit_price": 170.0,
+                "amount": 2040.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "handle",
+                "name": "Ручки",
+                "quantity": 4.0,
+                "unit": "шт",
+                "unit_price": 550.0,
+                "amount": 2200.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "led",
+                "name": "LED-лента",
+                "quantity": 5.0,
+                "unit": "м",
+                "unit_price": 364.0,
+                "amount": 1820.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Профиль для подсветки (3 м)",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1318.0,
+                "amount": 2636.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Блок питания LED",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1171.0,
+                "amount": 2342.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Датчик LED",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1555.0,
+                "amount": 3110.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 80.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 160.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Регулируемая опора",
+                "quantity": 12.0,
+                "unit": "шт",
+                "unit_price": 50.0,
+                "amount": 600.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Настенный подвес",
+                "quantity": 4.0,
+                "unit": "шт",
+                "unit_price": 120.0,
+                "amount": 480.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Цоколь ПВХ (4 м)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1500.0,
+                "amount": 1500.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "glass",
+                "name": "Стеклянные полки",
+                "quantity": 2.44,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 6098.4,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "glass",
+                "name": "Стекло (clear)",
+                "quantity": 0.843,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 2107.28,
+                "sku": "",
+                "price_source": "included"
+              },
+              {
+                "kind": "glass",
+                "name": "Стекло (clear)",
+                "quantity": 0.843,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 2107.28,
+                "sku": "",
+                "price_source": "included"
+              },
+              {
+                "kind": "glass",
+                "name": "Стекло (clear)",
+                "quantity": 0.843,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 2107.28,
+                "sku": "",
+                "price_source": "included"
+              },
+              {
+                "kind": "glass",
+                "name": "Стекло (clear)",
+                "quantity": 0.843,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 2107.28,
+                "sku": "",
+                "price_source": "included"
+              }
+            ]
+          },
+          "premium": {
+            "label": "Премиум",
+            "cost_price": 56190.52,
+            "final_cash": 192520.52,
+            "final_noncash": 210772.57,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 56190.52,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 3.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 10800.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 2760.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 70.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 1225.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 25.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 850.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 36.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 1620.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады ТОМЛЕСДРЕВ белый",
+                "quantity": 1.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 3600.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли BLUM",
+                "quantity": 8.0,
+                "unit": "шт",
+                "unit_price": 490.0,
+                "amount": 3920.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли для стеклянных фасадов",
+                "quantity": 12.0,
+                "unit": "шт",
+                "unit_price": 170.0,
+                "amount": 2040.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "handle",
+                "name": "Ручки",
+                "quantity": 4.0,
+                "unit": "шт",
+                "unit_price": 550.0,
+                "amount": 2200.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "led",
+                "name": "LED-лента",
+                "quantity": 5.0,
+                "unit": "м",
+                "unit_price": 364.0,
+                "amount": 1820.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Профиль для подсветки (3 м)",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1318.0,
+                "amount": 2636.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Блок питания LED",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1171.0,
+                "amount": 2342.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Датчик LED",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1555.0,
+                "amount": 3110.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 80.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 160.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Регулируемая опора",
+                "quantity": 12.0,
+                "unit": "шт",
+                "unit_price": 50.0,
+                "amount": 600.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Настенный подвес",
+                "quantity": 4.0,
+                "unit": "шт",
+                "unit_price": 120.0,
+                "amount": 480.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Цоколь ПВХ (4 м)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1500.0,
+                "amount": 1500.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "glass",
+                "name": "Стеклянные полки",
+                "quantity": 2.44,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 6098.4,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "glass",
+                "name": "Стекло (clear)",
+                "quantity": 0.843,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 2107.28,
+                "sku": "",
+                "price_source": "included"
+              },
+              {
+                "kind": "glass",
+                "name": "Стекло (clear)",
+                "quantity": 0.843,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 2107.28,
+                "sku": "",
+                "price_source": "included"
+              },
+              {
+                "kind": "glass",
+                "name": "Стекло (clear)",
+                "quantity": 0.843,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 2107.28,
+                "sku": "",
+                "price_source": "included"
+              },
+              {
+                "kind": "glass",
+                "name": "Стекло (clear)",
+                "quantity": 0.843,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 2107.28,
+                "sku": "",
+                "price_source": "included"
+              }
+            ]
+          },
+          "vip": {
+            "label": "VIP",
+            "cost_price": 60070.52,
+            "final_cash": 204840.52,
+            "final_noncash": 224324.57,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 60070.52,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 3.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 10800.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 2760.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 70.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 1225.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 25.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 850.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 36.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 1620.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады ТОМЛЕСДРЕВ белый",
+                "quantity": 1.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 3600.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли BLUM",
+                "quantity": 8.0,
+                "unit": "шт",
+                "unit_price": 975.0,
+                "amount": 7800.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли для стеклянных фасадов",
+                "quantity": 12.0,
+                "unit": "шт",
+                "unit_price": 170.0,
+                "amount": 2040.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "handle",
+                "name": "Ручки",
+                "quantity": 4.0,
+                "unit": "шт",
+                "unit_price": 550.0,
+                "amount": 2200.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "led",
+                "name": "LED-лента",
+                "quantity": 5.0,
+                "unit": "м",
+                "unit_price": 364.0,
+                "amount": 1820.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Профиль для подсветки (3 м)",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1318.0,
+                "amount": 2636.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Блок питания LED",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1171.0,
+                "amount": 2342.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Датчик LED",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1555.0,
+                "amount": 3110.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 80.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 160.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Регулируемая опора",
+                "quantity": 12.0,
+                "unit": "шт",
+                "unit_price": 50.0,
+                "amount": 600.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Настенный подвес",
+                "quantity": 4.0,
+                "unit": "шт",
+                "unit_price": 120.0,
+                "amount": 480.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Цоколь ПВХ (4 м)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1500.0,
+                "amount": 1500.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "glass",
+                "name": "Стеклянные полки",
+                "quantity": 2.44,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 6098.4,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "glass",
+                "name": "Стекло (clear)",
+                "quantity": 0.843,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 2107.28,
+                "sku": "",
+                "price_source": "included"
+              },
+              {
+                "kind": "glass",
+                "name": "Стекло (clear)",
+                "quantity": 0.843,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 2107.28,
+                "sku": "",
+                "price_source": "included"
+              },
+              {
+                "kind": "glass",
+                "name": "Стекло (clear)",
+                "quantity": 0.843,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 2107.28,
+                "sku": "",
+                "price_source": "included"
+              },
+              {
+                "kind": "glass",
+                "name": "Стекло (clear)",
+                "quantity": 0.843,
+                "unit": "м²",
+                "unit_price": 2500.0,
+                "amount": 2107.28,
+                "sku": "",
+                "price_source": "included"
+              }
+            ]
+          }
+        },
+        "layout_warnings": [],
+        "elapsed_s": 0.1098
+      }
+    },
+    {
+      "id": "ARCH-05",
+      "title": "Кухня REAL-KITCHEN-02 (архив P118)",
+      "source": "завершённый архивный заказ, внешняя конфигурация из REFERENCE_KITCHEN_...json",
+      "external_input": {
+        "room_type": "kitchen",
+        "material": "tomlesdrev_evogloss",
+        "options": {
+          "accessories": true,
+          "led": true,
+          "gola": true,
+          "gola_horizontal_only": true,
+          "edge_round_m": true,
+          "led_round_coil": true,
+          "sales_purchase": {
+            "replace_kinds": [
+              "glass"
+            ],
+            "extra_lines": [
+              {
+                "kind": "facade",
+                "name": "Алюминиевый фасад витрины (комплект)",
+                "quantity": 1,
+                "unit": "компл",
+                "unit_price": 20000.0,
+                "sku": "ARCH-ALUM-SHOWCASE",
+                "price_source": "archive",
+                "field": "aluminum_facade_kit",
+                "note": "архивная строка конкретной витрины"
+              }
+            ]
+          }
+        },
+        "historical_details_used_as_input": false,
+        "quantity": 1,
+        "reference_configuration": "docs/sales_rules/REFERENCE_KITCHEN_REAL_KITCHEN_02_2026-12-16.json"
+      },
+      "archive_price_estimate": {
+        "cost_price": 112212.0,
+        "line_total": 112212.0,
+        "lines": [
+          {
+            "kind": "ldsp",
+            "name": "ЛДСП ЛДСП (средневзвешенно: ТОМЛЕСДРЕВ + EXTRAVERT)",
+            "quantity": 5.0,
+            "unit": "лист",
+            "unit_price": 4160.0,
+            "amount": 20800.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "hdf",
+            "name": "ХДФ (задние стенки)",
+            "quantity": 2.0,
+            "unit": "лист",
+            "unit_price": 1500.0,
+            "amount": 3000.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "edge",
+            "name": "Кромка 0,4 мм (0.4 мм)",
+            "quantity": 112.0,
+            "unit": "м",
+            "unit_price": 17.5,
+            "amount": 1960.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "edge",
+            "name": "Кромка 0,8 мм (0.8 мм)",
+            "quantity": 47.0,
+            "unit": "м",
+            "unit_price": 34.0,
+            "amount": 1598.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "edge",
+            "name": "Кромка МДФ 1 мм (1 мм)",
+            "quantity": 31.0,
+            "unit": "м",
+            "unit_price": 45.0,
+            "amount": 1395.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "facade",
+            "name": "Фасады Фасады EVOGLOSS 18мм",
+            "quantity": 2.0,
+            "unit": "лист",
+            "unit_price": 7000.0,
+            "amount": 14000.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "hinge",
+            "name": "Петли FIRMAX",
+            "quantity": 14.0,
+            "unit": "шт",
+            "unit_price": 165.0,
+            "amount": 2310.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "hinge",
+            "name": "Петли для стеклянных фасадов",
+            "quantity": 6.0,
+            "unit": "шт",
+            "unit_price": 589.0,
+            "amount": 3534.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "drawer",
+            "name": "Ящики",
+            "quantity": 4.0,
+            "unit": "шт",
+            "unit_price": 2625.0,
+            "amount": 10500.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "lift",
+            "name": "Подъёмник (lift)",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1829.0,
+            "amount": 1829.0,
+            "price_source": "selected",
+            "sku": ""
+          },
+          {
+            "kind": "gola",
+            "name": "GOLA горизонтальный (3 м)",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 3550.0,
+            "amount": 7100.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "led",
+            "name": "LED-лента",
+            "quantity": 5.0,
+            "unit": "м",
+            "unit_price": 364.0,
+            "amount": 1820.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "led",
+            "name": "Профиль для подсветки (3 м)",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 1651.0,
+            "amount": 3302.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "led",
+            "name": "Блок питания LED",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 1171.0,
+            "amount": 2342.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "led",
+            "name": "Датчик LED",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 1555.0,
+            "amount": 3110.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "countertop",
+            "name": "Столешница",
+            "quantity": 3.575,
+            "unit": "м",
+            "unit_price": 699.3006993006993,
+            "amount": 2500.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Конфирмат 7×50",
+            "quantity": 146.0,
+            "unit": "шт",
+            "unit_price": 2.0,
+            "amount": 292.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Регулируемая опора",
+            "quantity": 18.0,
+            "unit": "шт",
+            "unit_price": 50.0,
+            "amount": 900.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Настенный подвес",
+            "quantity": 6.0,
+            "unit": "шт",
+            "unit_price": 120.0,
+            "amount": 720.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Цоколь ПВХ (4 м)",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1500.0,
+            "amount": 1500.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "fastener",
+            "name": "Решётка вентиляции",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 1000.0,
+            "amount": 2000.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "cutlery_tray",
+            "name": "Лоток для столовых приборов",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1500.0,
+            "amount": 1500.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "drying_rack",
+            "name": "Сушка для посуды (alba)",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 2500.0,
+            "amount": 2500.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "hygienic_mat",
+            "name": "Гигиенический поддон / коврик",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1700.0,
+            "amount": 1700.0,
+            "price_source": "price_book",
+            "sku": ""
+          },
+          {
+            "kind": "facade",
+            "name": "Алюминиевый фасад витрины (комплект)",
+            "quantity": 1.0,
+            "unit": "компл",
+            "unit_price": 20000.0,
+            "amount": 20000.0,
+            "price_source": "archive",
+            "sku": "ARCH-ALUM-SHOWCASE"
+          }
+        ],
+        "missing_prices": [],
+        "warnings": [
+          "Формат листа для бренда ТОМЛЕСДРЕВ не задан: использован формат по умолчанию 2800×2070 мм",
+          "Кромка: бренд EGGER не совпадает с ЛДСП ТОМЛЕСДРЕВ — проверьте, не подставлена ли кромка только из-за наличия цены",
+          "Цена не задана: Стеклянные полки",
+          "Ручная замена закупочных строк: только диагностический расчёт",
+          "неизвестный тип модуля «tall_fridge»",
+          "Sales MVP: предварительная смета, подтверждение КП недоступно",
+          "Не подтверждено: T1_lift: hardware_selection",
+          "Не подтверждено: L3_r1: hardware_selection",
+          "Не подтверждено: L3_r2: hardware_selection",
+          "Не подтверждено: L3_r3: hardware_selection",
+          "Не подтверждено: L3_r4: hardware_selection",
+          "Не подтверждено: L3_r1: storage_class",
+          "Не подтверждено: L3_r2: storage_class",
+          "Не подтверждено: L3_r3: storage_class",
+          "Не подтверждено: L3_r4: storage_class",
+          "M1: подъёмные фасады требуют отдельной спецификации механизма",
+          "M1: специальная конструкция не проверена в сметном адаптере",
+          "M2: ограничения производителя петель не подтверждены",
+          "M3: ограничения производителя петель не подтверждены",
+          "M4: ограничения производителя петель не подтверждены",
+          "M5: ограничения производителя петель не подтверждены",
+          "M6: специальная конструкция не проверена в сметном адаптере",
+          "M7: комплектность и размеры системы ящика требуют проверки",
+          "M8: ограничения производителя петель не подтверждены",
+          "M8: специальная конструкция не проверена в сметном адаптере"
+        ],
+        "fill_unresolved": [
+          {
+            "front": "T1_lift",
+            "field": "hardware_selection"
+          },
+          {
+            "front": "L3_r1",
+            "field": "hardware_selection"
+          },
+          {
+            "front": "L3_r2",
+            "field": "hardware_selection"
+          },
+          {
+            "front": "L3_r3",
+            "field": "hardware_selection"
+          },
+          {
+            "front": "L3_r4",
+            "field": "hardware_selection"
+          },
+          {
+            "front": "L3_r1",
+            "field": "storage_class"
+          },
+          {
+            "front": "L3_r2",
+            "field": "storage_class"
+          },
+          {
+            "front": "L3_r3",
+            "field": "storage_class"
+          },
+          {
+            "front": "L3_r4",
+            "field": "storage_class"
+          }
+        ],
+        "module_count": 8,
+        "input_warnings": [],
+        "elapsed_s": 0.0053
+      },
+      "comparison": {
+        "historical_cost": 123763.0,
+        "engine_cost": 112212.0,
+        "cost_error": -0.0933,
+        "within_10": true,
+        "within_5": false,
+        "categories": [
+          {
+            "category": "aluminum_kit",
+            "engine_quantity": 1.0,
+            "engine_unit": "компл",
+            "engine_amount": 20000.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "компл",
+            "historical_amount": 20000.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "confirmat",
+            "engine_quantity": 146.0,
+            "engine_unit": "шт",
+            "engine_amount": 292.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "countertop",
+            "engine_quantity": 3.575,
+            "engine_unit": "м",
+            "engine_amount": 2500.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "компл",
+            "historical_amount": 2500.0,
+            "quantity_delta": 2.575,
+            "cost_delta": 0.0,
+            "quantity_comparable": false,
+            "flags": []
+          },
+          {
+            "category": "cutlery_tray",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 1500.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 1500.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "drawer",
+            "engine_quantity": 4.0,
+            "engine_unit": "шт",
+            "engine_amount": 10500.0,
+            "historical_quantity": 4.0,
+            "historical_unit": "шт",
+            "historical_amount": 10500.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "drying_rack",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 2500.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 2500.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "edge_04",
+            "engine_quantity": 112.0,
+            "engine_unit": "м",
+            "engine_amount": 1960.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "edge_08",
+            "engine_quantity": 47.0,
+            "engine_unit": "м",
+            "engine_amount": 1598.0,
+            "historical_quantity": 200.0,
+            "historical_unit": "м",
+            "historical_amount": 6600.0,
+            "quantity_delta": -0.765,
+            "cost_delta": -0.7579,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "edge_facade_1mm",
+            "engine_quantity": 31.0,
+            "engine_unit": "м",
+            "engine_amount": 1395.0,
+            "historical_quantity": 100.0,
+            "historical_unit": "м",
+            "historical_amount": 4500.0,
+            "quantity_delta": -0.69,
+            "cost_delta": -0.69,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "facade",
+            "engine_quantity": 2.0,
+            "engine_unit": "лист",
+            "engine_amount": 14000.0,
+            "historical_quantity": 3.0,
+            "historical_unit": "лист",
+            "historical_amount": 21000.0,
+            "quantity_delta": -0.3333,
+            "cost_delta": -0.3333,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "feet",
+            "engine_quantity": 18.0,
+            "engine_unit": "шт",
+            "engine_amount": 900.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "gola",
+            "engine_quantity": 2.0,
+            "engine_unit": "шт",
+            "engine_amount": 7100.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "шт",
+            "historical_amount": 7100.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "hdf",
+            "engine_quantity": 2.0,
+            "engine_unit": "лист",
+            "engine_amount": 3000.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "лист",
+            "historical_amount": 3000.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "hinge",
+            "engine_quantity": 14.0,
+            "engine_unit": "шт",
+            "engine_amount": 2310.0,
+            "historical_quantity": 27.0,
+            "historical_unit": "шт",
+            "historical_amount": 4455.0,
+            "quantity_delta": -0.4815,
+            "cost_delta": -0.4815,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "hinge_glass",
+            "engine_quantity": 6.0,
+            "engine_unit": "шт",
+            "engine_amount": 3534.0,
+            "historical_quantity": 6.0,
+            "historical_unit": "шт",
+            "historical_amount": 3534.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "hygienic_mat",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 1700.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 1700.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "ldsp",
+            "engine_quantity": 5.0,
+            "engine_unit": "лист",
+            "engine_amount": 20800.0,
+            "historical_quantity": 5.0,
+            "historical_unit": "лист",
+            "historical_amount": 20800.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "led_power",
+            "engine_quantity": 2.0,
+            "engine_unit": "шт",
+            "engine_amount": 2342.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "шт",
+            "historical_amount": 2342.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "led_profile",
+            "engine_quantity": 2.0,
+            "engine_unit": "шт",
+            "engine_amount": 3302.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "шт",
+            "historical_amount": 3302.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "led_sensor",
+            "engine_quantity": 2.0,
+            "engine_unit": "шт",
+            "engine_amount": 3110.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "шт",
+            "historical_amount": 3110.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "led_strip",
+            "engine_quantity": 5.0,
+            "engine_unit": "м",
+            "engine_amount": 1820.0,
+            "historical_quantity": 5.0,
+            "historical_unit": "м",
+            "historical_amount": 1820.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "lift",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 1829.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "plinth",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 1500.0,
+            "historical_quantity": 1.0,
+            "historical_unit": "шт",
+            "historical_amount": 1500.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "ventilation",
+            "engine_quantity": 2.0,
+            "engine_unit": "шт",
+            "engine_amount": 2000.0,
+            "historical_quantity": 2.0,
+            "historical_unit": "шт",
+            "historical_amount": 2000.0,
+            "quantity_delta": 0.0,
+            "cost_delta": 0.0,
+            "quantity_comparable": true,
+            "flags": []
+          },
+          {
+            "category": "wall_mount",
+            "engine_quantity": 6.0,
+            "engine_unit": "шт",
+            "engine_amount": 720.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          }
+        ],
+        "deviations": [
+          {
+            "category": "confirmat",
+            "engine_quantity": 146.0,
+            "engine_unit": "шт",
+            "engine_amount": 292.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "edge_04",
+            "engine_quantity": 112.0,
+            "engine_unit": "м",
+            "engine_amount": 1960.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "edge_08",
+            "engine_quantity": 47.0,
+            "engine_unit": "м",
+            "engine_amount": 1598.0,
+            "historical_quantity": 200.0,
+            "historical_unit": "м",
+            "historical_amount": 6600.0,
+            "quantity_delta": -0.765,
+            "cost_delta": -0.7579,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "edge_facade_1mm",
+            "engine_quantity": 31.0,
+            "engine_unit": "м",
+            "engine_amount": 1395.0,
+            "historical_quantity": 100.0,
+            "historical_unit": "м",
+            "historical_amount": 4500.0,
+            "quantity_delta": -0.69,
+            "cost_delta": -0.69,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "facade",
+            "engine_quantity": 2.0,
+            "engine_unit": "лист",
+            "engine_amount": 14000.0,
+            "historical_quantity": 3.0,
+            "historical_unit": "лист",
+            "historical_amount": 21000.0,
+            "quantity_delta": -0.3333,
+            "cost_delta": -0.3333,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "feet",
+            "engine_quantity": 18.0,
+            "engine_unit": "шт",
+            "engine_amount": 900.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "hinge",
+            "engine_quantity": 14.0,
+            "engine_unit": "шт",
+            "engine_amount": 2310.0,
+            "historical_quantity": 27.0,
+            "historical_unit": "шт",
+            "historical_amount": 4455.0,
+            "quantity_delta": -0.4815,
+            "cost_delta": -0.4815,
+            "quantity_comparable": true,
+            "flags": [
+              "quantity",
+              "cost"
+            ]
+          },
+          {
+            "category": "lift",
+            "engine_quantity": 1.0,
+            "engine_unit": "шт",
+            "engine_amount": 1829.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          },
+          {
+            "category": "wall_mount",
+            "engine_quantity": 6.0,
+            "engine_unit": "шт",
+            "engine_amount": 720.0,
+            "historical_quantity": 0.0,
+            "historical_unit": "",
+            "historical_amount": 0.0,
+            "quantity_delta": null,
+            "cost_delta": null,
+            "quantity_comparable": false,
+            "flags": [
+              "extra_in_calculation"
+            ]
+          }
+        ]
+      },
+      "price_comparison": {
+        "historical_kp_cash": 421495.0,
+        "current_standard_cost": 115473.8,
+        "current_standard_cash": 380748.8,
+        "current_standard_noncash": 417823.68,
+        "cash_deviation": -0.0967,
+        "note": "Текущая цена — предварительный расчёт по действующему прайсу и политике; архивная цена — историческое КП."
+      },
+      "current_offer": {
+        "variants": {
+          "standard": {
+            "label": "Стандарт",
+            "cost_price": 115473.8,
+            "final_cash": 380748.8,
+            "final_noncash": 417823.68,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 115473.8,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 5.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 18000.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 2760.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 112.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 1960.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 47.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 1598.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 31.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 1395.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады EVOGLOSS 18мм",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 6800.0,
+                "amount": 13600.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли HETTICH",
+                "quantity": 14.0,
+                "unit": "шт",
+                "unit_price": 357.0,
+                "amount": 4998.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли для стеклянных фасадов",
+                "quantity": 6.0,
+                "unit": "шт",
+                "unit_price": 170.0,
+                "amount": 1020.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "drawer",
+                "name": "Стандартный ящик тонкий СТАРТ h=167 мм для высоких фасадов",
+                "quantity": 4.0,
+                "unit": "шт",
+                "unit_price": 2250.0,
+                "amount": 9000.0,
+                "sku": "CAT-00418",
+                "price_source": "selected"
+              },
+              {
+                "kind": "lift",
+                "name": "Подъёмник (lift)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1829.0,
+                "amount": 1829.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "gola",
+                "name": "GOLA горизонтальный (3 м)",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 3550.0,
+                "amount": 7100.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "LED-лента",
+                "quantity": 5.0,
+                "unit": "м",
+                "unit_price": 364.0,
+                "amount": 1820.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Профиль для подсветки (3 м)",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1318.0,
+                "amount": 2636.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Блок питания LED",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1171.0,
+                "amount": 2342.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Датчик LED",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1555.0,
+                "amount": 3110.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "countertop",
+                "name": "Столешница",
+                "quantity": 3.575,
+                "unit": "м",
+                "unit_price": 2834.63,
+                "amount": 10133.8,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 146.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 292.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Регулируемая опора",
+                "quantity": 18.0,
+                "unit": "шт",
+                "unit_price": 50.0,
+                "amount": 900.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Настенный подвес",
+                "quantity": 6.0,
+                "unit": "шт",
+                "unit_price": 120.0,
+                "amount": 720.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Цоколь ПВХ (4 м)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1500.0,
+                "amount": 1500.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Решётка вентиляции",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1000.0,
+                "amount": 2000.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "cutlery_tray",
+                "name": "Лоток для столовых приборов",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1200.0,
+                "amount": 1200.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "drying_rack",
+                "name": "Сушка для посуды (alba)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 3500.0,
+                "amount": 3500.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "hygienic_mat",
+                "name": "Гигиенический поддон / коврик",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 2060.0,
+                "amount": 2060.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Алюминиевый фасад витрины (комплект)",
+                "quantity": 1.0,
+                "unit": "компл",
+                "unit_price": 20000.0,
+                "amount": 20000.0,
+                "sku": "ARCH-ALUM-SHOWCASE",
+                "price_source": "archive"
+              }
+            ]
+          },
+          "premium": {
+            "label": "Премиум",
+            "cost_price": 132111.8,
+            "final_cash": 433575.8,
+            "final_noncash": 475933.38,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 132111.8,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 5.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 18000.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 2760.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 112.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 1960.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 47.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 1598.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 31.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 1395.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады EVOGLOSS 18мм",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 6800.0,
+                "amount": 13600.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли BLUM",
+                "quantity": 14.0,
+                "unit": "шт",
+                "unit_price": 490.0,
+                "amount": 6860.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли для стеклянных фасадов",
+                "quantity": 6.0,
+                "unit": "шт",
+                "unit_price": 170.0,
+                "amount": 1020.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "drawer",
+                "name": "Ящик для средних фасадов Avantech You высота 139мм (с доводчиком)",
+                "quantity": 4.0,
+                "unit": "шт",
+                "unit_price": 5434.0,
+                "amount": 21736.0,
+                "sku": "CAT-00387",
+                "price_source": "selected"
+              },
+              {
+                "kind": "lift",
+                "name": "Подъёмник (lift)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 3869.0,
+                "amount": 3869.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "gola",
+                "name": "GOLA горизонтальный (3 м)",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 3550.0,
+                "amount": 7100.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "LED-лента",
+                "quantity": 5.0,
+                "unit": "м",
+                "unit_price": 364.0,
+                "amount": 1820.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Профиль для подсветки (3 м)",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1318.0,
+                "amount": 2636.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Блок питания LED",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1171.0,
+                "amount": 2342.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Датчик LED",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1555.0,
+                "amount": 3110.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "countertop",
+                "name": "Столешница",
+                "quantity": 3.575,
+                "unit": "м",
+                "unit_price": 2834.63,
+                "amount": 10133.8,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 146.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 292.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Регулируемая опора",
+                "quantity": 18.0,
+                "unit": "шт",
+                "unit_price": 50.0,
+                "amount": 900.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Настенный подвес",
+                "quantity": 6.0,
+                "unit": "шт",
+                "unit_price": 120.0,
+                "amount": 720.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Цоколь ПВХ (4 м)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1500.0,
+                "amount": 1500.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Решётка вентиляции",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1000.0,
+                "amount": 2000.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "cutlery_tray",
+                "name": "Лоток для столовых приборов",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1200.0,
+                "amount": 1200.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "drying_rack",
+                "name": "Сушка для посуды (alba)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 3500.0,
+                "amount": 3500.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "hygienic_mat",
+                "name": "Гигиенический поддон / коврик",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 2060.0,
+                "amount": 2060.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Алюминиевый фасад витрины (комплект)",
+                "quantity": 1.0,
+                "unit": "компл",
+                "unit_price": 20000.0,
+                "amount": 20000.0,
+                "sku": "ARCH-ALUM-SHOWCASE",
+                "price_source": "archive"
+              }
+            ]
+          },
+          "vip": {
+            "label": "VIP",
+            "cost_price": 153696.8,
+            "final_cash": 502108.8,
+            "final_noncash": 551319.68,
+            "can_issue_kp": false,
+            "missing_prices": [],
+            "line_total": 153696.8,
+            "lines_match": true,
+            "lines": [
+              {
+                "kind": "ldsp",
+                "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+                "quantity": 5.0,
+                "unit": "лист",
+                "unit_price": 3600.0,
+                "amount": 18000.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hdf",
+                "name": "ХДФ (задние стенки)",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 1380.0,
+                "amount": 2760.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,4 мм (0.4 мм)",
+                "quantity": 112.0,
+                "unit": "м",
+                "unit_price": 17.5,
+                "amount": 1960.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка 0,8 мм (0.8 мм)",
+                "quantity": 47.0,
+                "unit": "м",
+                "unit_price": 34.0,
+                "amount": 1598.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "edge",
+                "name": "Кромка МДФ 1 мм (1 мм)",
+                "quantity": 31.0,
+                "unit": "м",
+                "unit_price": 45.0,
+                "amount": 1395.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Фасады EVOGLOSS 18мм",
+                "quantity": 2.0,
+                "unit": "лист",
+                "unit_price": 6800.0,
+                "amount": 13600.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли BLUM",
+                "quantity": 14.0,
+                "unit": "шт",
+                "unit_price": 975.0,
+                "amount": 13650.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "hinge",
+                "name": "Петли для стеклянных фасадов",
+                "quantity": 6.0,
+                "unit": "шт",
+                "unit_price": 170.0,
+                "amount": 1020.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "drawer",
+                "name": "Ящик  для средних фасадов LEGRABOX 144мм",
+                "quantity": 4.0,
+                "unit": "шт",
+                "unit_price": 8200.0,
+                "amount": 32800.0,
+                "sku": "CAT-00405",
+                "price_source": "selected"
+              },
+              {
+                "kind": "lift",
+                "name": "Подъёмник (lift)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 7600.0,
+                "amount": 7600.0,
+                "sku": "",
+                "price_source": "selected"
+              },
+              {
+                "kind": "gola",
+                "name": "GOLA горизонтальный (3 м)",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 3550.0,
+                "amount": 7100.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "LED-лента",
+                "quantity": 5.0,
+                "unit": "м",
+                "unit_price": 364.0,
+                "amount": 1820.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Профиль для подсветки (3 м)",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1318.0,
+                "amount": 2636.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Блок питания LED",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1171.0,
+                "amount": 2342.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "led",
+                "name": "Датчик LED",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1555.0,
+                "amount": 3110.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "countertop",
+                "name": "Столешница",
+                "quantity": 3.575,
+                "unit": "м",
+                "unit_price": 2834.63,
+                "amount": 10133.8,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Конфирмат 7×50",
+                "quantity": 146.0,
+                "unit": "шт",
+                "unit_price": 2.0,
+                "amount": 292.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Регулируемая опора",
+                "quantity": 18.0,
+                "unit": "шт",
+                "unit_price": 50.0,
+                "amount": 900.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Настенный подвес",
+                "quantity": 6.0,
+                "unit": "шт",
+                "unit_price": 120.0,
+                "amount": 720.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Цоколь ПВХ (4 м)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1500.0,
+                "amount": 1500.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "fastener",
+                "name": "Решётка вентиляции",
+                "quantity": 2.0,
+                "unit": "шт",
+                "unit_price": 1000.0,
+                "amount": 2000.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "cutlery_tray",
+                "name": "Лоток для столовых приборов",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 1200.0,
+                "amount": 1200.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "drying_rack",
+                "name": "Сушка для посуды (alba)",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 3500.0,
+                "amount": 3500.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "hygienic_mat",
+                "name": "Гигиенический поддон / коврик",
+                "quantity": 1.0,
+                "unit": "шт",
+                "unit_price": 2060.0,
+                "amount": 2060.0,
+                "sku": "",
+                "price_source": "price_book"
+              },
+              {
+                "kind": "facade",
+                "name": "Алюминиевый фасад витрины (комплект)",
+                "quantity": 1.0,
+                "unit": "компл",
+                "unit_price": 20000.0,
+                "amount": 20000.0,
+                "sku": "ARCH-ALUM-SHOWCASE",
+                "price_source": "archive"
+              }
+            ]
+          }
+        },
+        "layout_warnings": [],
+        "elapsed_s": 0.1152
+      }
+    }
+  ],
+  "summary": {
+    "orders": 5,
+    "within_10": 5,
+    "within_5": 2,
+    "max_abs_error": 0.0933,
+    "missing_prices_archive": 0,
+    "missing_prices_current_standard": 0
+  }
+}

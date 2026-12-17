@@ -380,9 +380,14 @@ def build_module_parts(
                     material="Стекло" if facade_is_glass else facade_type,
                     width_mm=fw,
                     height_mm=fh,
-                    thickness_mm=4.0 if facade_is_glass else MDF_THICKNESS_MM,
+                    thickness_mm=(
+                        4.0 if facade_is_glass
+                        else LDSP_THICKNESS_MM
+                        if material_group(facade_type) == "ЛДСП"
+                        else MDF_THICKNESS_MM
+                    ),
                     visible_sides=() if facade_is_glass else ("front", "back", "left", "right"),
-                    edge_mm=1.0 if "мдф" in facade_type.lower() else EDGE_VISIBLE_MM,
+                    edge_mm=1.0 if material_group(facade_type) == "МДФ" else EDGE_VISIBLE_MM,
                     source_rule="facade",
                 )
             )
@@ -524,6 +529,7 @@ def edge_totals(parts: list[Part], reserve_rate: float = 1.0) -> dict[str, float
                 part.name.startswith("Фасад")
                 and part.height_mm > 2000
                 and thickness == EDGE_VISIBLE_MM
+                and material_group(part.material) != "ЛДСП"
             ):
                 thickness = 2.0
             key = "1.0" if thickness == 1.0 else f"{thickness:g}"

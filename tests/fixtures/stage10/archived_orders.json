@@ -1,0 +1,1502 @@
+{
+  "schema_version": "stage10-archive-1.0",
+  "note": "Пять завершённых архивных заказов. Имена клиентов, книг и файлов удалены. Историческая деталировка и строки закупки используются только для сверки.",
+  "orders": [
+    {
+      "id": "ARCH-01",
+      "title": "Кухонный гарнитур 3000×1700 H2550",
+      "source": "завершённый архивный заказ, обезличено",
+      "quantity": 1,
+      "room_type": "kitchen",
+      "zone_type": "Кухня",
+      "material": "tomlesdrev_ldsp",
+      "special_wishes": "GOLA вертикальный, LED-подсветка, сушка, лоток",
+      "options": {
+        "led": true,
+        "gola_vertical_only": true,
+        "drying_rack": true,
+        "cutlery_tray": true
+      },
+      "modules": [
+        {
+          "type": "lower_base",
+          "width": 600,
+          "height": 820,
+          "depth": 560,
+          "doors": 1,
+          "drawers": 0,
+          "shelves": 1,
+          "opening": "gola",
+          "quantity": 5
+        },
+        {
+          "type": "upper_base",
+          "width": 600,
+          "height": 720,
+          "depth": 300,
+          "doors": 1,
+          "drawers": 0,
+          "shelves": 1,
+          "opening": "gola",
+          "quantity": 5
+        },
+        {
+          "type": "penal",
+          "width": 600,
+          "height": 2100,
+          "depth": 560,
+          "doors": 2,
+          "drawers": 0,
+          "shelves": 2,
+          "opening": "gola",
+          "quantity": 2
+        }
+      ],
+      "price_basis": {
+        "materials": {
+          "ldsp": {
+            "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+            "brand": "ТОМЛЕСДРЕВ",
+            "price": 3700,
+            "price_unit": "лист",
+            "thickness_mm": 16,
+            "sheet_width_mm": 2800,
+            "sheet_height_mm": 2070
+          },
+          "facades": {
+            "name": "ЛДСП ТОМЛЕСДРЕВ белый (фасады)",
+            "brand": "ТОМЛЕСДРЕВ",
+            "price": 3700,
+            "price_unit": "лист",
+            "thickness_mm": 16,
+            "sheet_width_mm": 2800,
+            "sheet_height_mm": 2070,
+            "grain_locked": false
+          },
+          "edge": {
+            "name": "EGGER 0,8*19",
+            "brand": "EGGER",
+            "price": 34,
+            "price_unit": "м",
+            "thickness_mm": 0.8
+          }
+        },
+        "hardware": {
+          "hinges": {
+            "name": "Петли FIRMAX",
+            "brand": "FIRMAX",
+            "price": 275,
+            "id": 99001
+          },
+          "glass_hinges": {
+            "name": "Петля для алюминиевой рамки",
+            "brand": "BOYARD",
+            "price": 200,
+            "id": 99002
+          },
+          "handles": {
+            "name": "Ручка",
+            "price": 300,
+            "id": 99003
+          },
+          "lift": {
+            "name": "Подъёмник",
+            "price": 1829,
+            "id": 99004
+          },
+          "drawers": {
+            "name": "Ящик",
+            "price": 1600,
+            "id": 99005
+          }
+        },
+        "price_book": {
+          "hdf": 1530,
+          "edge_0.4": 17.5,
+          "edge_0.8": 34,
+          "edge_mdf_1mm": 45,
+          "countertop": 8522.727272727272,
+          "plinth": 950,
+          "gola_horizontal": 3550,
+          "gola_vertical": 1835,
+          "led_strip": 200.0,
+          "led_profile": 1651,
+          "led_power": 1171,
+          "led_sensor": 500,
+          "drying_rack": 3500,
+          "cutlery_tray": 2400,
+          "hygienic_mat": 2060,
+          "confirmat": 2.0,
+          "adjustable_feet": 50.0,
+          "wall_mount": 120.0,
+          "rods_round": 407.0,
+          "rods_rectangular": 1700.0,
+          "ventilation_grille": 1000.0,
+          "glass_hinge": 200,
+          "glass_shelf": 448.5981308411215
+        },
+        "options": {
+          "led": true,
+          "gola_vertical_only": true,
+          "drying_rack": true,
+          "cutlery_tray": true
+        }
+      },
+      "historical": {
+        "lines": [
+          {
+            "category": "ldsp",
+            "name": "ТОМЛЕСДРЕВ",
+            "section": "ЛДСП",
+            "quantity": 5.0,
+            "unit": "лист",
+            "unit_price": 3700.0,
+            "amount": 18500.0,
+            "compare_quantity": 5.0,
+            "compare_unit": "лист",
+            "compare_unit_price": 3700.0
+          },
+          {
+            "category": "edge_04",
+            "name": "EGGER 0,4*19",
+            "section": "КРОМКА К ЛДСП",
+            "quantity": 100.0,
+            "unit": "м",
+            "unit_price": 17.5,
+            "amount": 1750.0,
+            "compare_quantity": 100.0,
+            "compare_unit": "м",
+            "compare_unit_price": 17.5
+          },
+          {
+            "category": "edge_08",
+            "name": "EGGER 0,8*19",
+            "section": "КРОМКА К ЛДСП",
+            "quantity": 100.0,
+            "unit": "м",
+            "unit_price": 34.0,
+            "amount": 3400.0,
+            "compare_quantity": 100.0,
+            "compare_unit": "м",
+            "compare_unit_price": 34.0
+          },
+          {
+            "category": "hdf",
+            "name": "ЛХДФ",
+            "section": "ХДФ",
+            "quantity": 2.0,
+            "unit": "лист",
+            "unit_price": 1530.0,
+            "amount": 3060.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "лист",
+            "compare_unit_price": 1530.0
+          },
+          {
+            "category": "hinge",
+            "name": "Петля FIRMAX с доводчиком (фальшпанельная)",
+            "section": "ПЕТЛИ FIRMAX",
+            "quantity": 32.0,
+            "unit": "шт",
+            "unit_price": 275.0,
+            "amount": 8800.0,
+            "compare_quantity": 32.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 275.0
+          },
+          {
+            "category": "drawer_internal",
+            "name": "Ящик Alphalux Crystal Soft - стекло, 500мм, высота 94мм",
+            "section": "СТЕКЛЯННЫЕ",
+            "quantity": 4.0,
+            "unit": "шт",
+            "unit_price": 1600.0,
+            "amount": 6400.0,
+            "compare_quantity": 4.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1600.0
+          },
+          {
+            "category": "gola",
+            "name": "GOLA профиль вертикальный боковой 3 м",
+            "section": "GOLA ПРОФИЛЬ",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 1835.0,
+            "amount": 3670.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1835.0
+          },
+          {
+            "category": "plinth",
+            "name": "Цоколь ПВХ Rehau 4м",
+            "section": "GOLA ПРОФИЛЬ",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 950.0,
+            "amount": 1900.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 950.0
+          },
+          {
+            "category": "plinth_corner",
+            "name": "комплект уголоко в для плинтуса",
+            "section": "GOLA ПРОФИЛЬ",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 250.0,
+            "amount": 500.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 250.0
+          },
+          {
+            "category": "led_profile",
+            "name": "Профиль для подсветки (Хлыст 3 м)",
+            "section": "ПОДСВЕТКА",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1651.0,
+            "amount": 1651.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1651.0
+          },
+          {
+            "category": "led_strip",
+            "name": "Подсветка LED (Бухта 5м)",
+            "section": "ПОДСВЕТКА",
+            "quantity": 1.0,
+            "unit": "бухта 5м",
+            "unit_price": 1000.0,
+            "amount": 1000.0,
+            "compare_quantity": 5.0,
+            "compare_unit": "м",
+            "compare_unit_price": 200.0
+          },
+          {
+            "category": "led_power",
+            "name": "Блок питания",
+            "section": "ПОДСВЕТКА",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1171.0,
+            "amount": 1171.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1171.0
+          },
+          {
+            "category": "led_sensor",
+            "name": "Датчик",
+            "section": "ПОДСВЕТКА",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 500.0,
+            "amount": 500.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 500.0
+          },
+          {
+            "category": "cutlery_tray",
+            "name": "Лоток для столовых приборов пластиковый подрезной (ящик шириной до 900мм)",
+            "section": "КОМПЛЕКТУЮЩИЕ К КУХНЯМ",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 2400.0,
+            "amount": 2400.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 2400.0
+          },
+          {
+            "category": "drying_rack",
+            "name": "Сушка в верхнюю базу Боярд, с рамкой (База шириной до 900мм)",
+            "section": "КОМПЛЕКТУЮЩИЕ К КУХНЯМ",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 3500.0,
+            "amount": 3500.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 3500.0
+          },
+          {
+            "category": "countertop",
+            "name": "столешница и стеновая",
+            "section": "ОТ ПОДРЯДЧИКОВ",
+            "quantity": 1.0,
+            "unit": "компл",
+            "unit_price": 30000.0,
+            "amount": 30000.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "компл",
+            "compare_unit_price": 30000.0
+          }
+        ],
+        "cost_price": 88202.0,
+        "cash": 332374.0,
+        "noncash": 375582.62,
+        "kp_cash": 375000.0
+      }
+    },
+    {
+      "id": "ARCH-02",
+      "title": "Шкаф большой под одежду 2000×550 H2550",
+      "source": "завершённый архивный заказ, обезличено",
+      "quantity": 1,
+      "room_type": "wardrobe",
+      "zone_type": "Гардеробная",
+      "material": "tomlesdrev_ldsp",
+      "special_wishes": "ручка торцевая 900 мм",
+      "options": {},
+      "modules": [
+        {
+          "type": "penal",
+          "width": 2000,
+          "height": 2550,
+          "depth": 550,
+          "doors": 4,
+          "drawers": 0,
+          "shelves": 4,
+          "opening": "hinged",
+          "quantity": 1
+        }
+      ],
+      "price_basis": {
+        "materials": {
+          "ldsp": {
+            "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+            "brand": "ТОМЛЕСДРЕВ",
+            "price": 3700,
+            "price_unit": "лист",
+            "thickness_mm": 16,
+            "sheet_width_mm": 2800,
+            "sheet_height_mm": 2070
+          },
+          "facades": {
+            "name": "ЛДСП ТОМЛЕСДРЕВ белый (фасады)",
+            "brand": "ТОМЛЕСДРЕВ",
+            "price": 3700,
+            "price_unit": "лист",
+            "thickness_mm": 16,
+            "sheet_width_mm": 2800,
+            "sheet_height_mm": 2070,
+            "grain_locked": false
+          },
+          "edge": {
+            "name": "EGGER 0,8*19",
+            "brand": "EGGER",
+            "price": 34,
+            "price_unit": "м",
+            "thickness_mm": 0.8
+          }
+        },
+        "hardware": {
+          "hinges": {
+            "name": "Петли FIRMAX",
+            "brand": "FIRMAX",
+            "price": 140,
+            "id": 99001
+          },
+          "glass_hinges": {
+            "name": "Петля для алюминиевой рамки",
+            "brand": "BOYARD",
+            "price": 200,
+            "id": 99002
+          },
+          "handles": {
+            "name": "Ручка",
+            "price": 1000,
+            "id": 99003
+          },
+          "lift": {
+            "name": "Подъёмник",
+            "price": 1829,
+            "id": 99004
+          }
+        },
+        "price_book": {
+          "hdf": 1530,
+          "edge_0.4": 17.5,
+          "edge_0.8": 34,
+          "edge_mdf_1mm": 45,
+          "countertop": 3500,
+          "plinth": 1500,
+          "gola_horizontal": 3550,
+          "gola_vertical": 1835,
+          "led_strip": 0,
+          "led_profile": 0,
+          "led_power": 0,
+          "led_sensor": 0,
+          "drying_rack": 0,
+          "cutlery_tray": 0,
+          "hygienic_mat": 0,
+          "confirmat": 2.0,
+          "adjustable_feet": 50.0,
+          "wall_mount": 120.0,
+          "rods_round": 407.0,
+          "rods_rectangular": 1700.0,
+          "ventilation_grille": 1000.0,
+          "glass_hinge": 200,
+          "glass_shelf": 448.5981308411215
+        },
+        "options": {}
+      },
+      "historical": {
+        "lines": [
+          {
+            "category": "ldsp",
+            "name": "ТОМЛЕСДРЕВ",
+            "section": "ЛДСП",
+            "quantity": 4.0,
+            "unit": "лист",
+            "unit_price": 3700.0,
+            "amount": 14800.0,
+            "compare_quantity": 4.0,
+            "compare_unit": "лист",
+            "compare_unit_price": 3700.0
+          },
+          {
+            "category": "edge_04",
+            "name": "EGGER 0,4*19",
+            "section": "КРОМКА К ЛДСП",
+            "quantity": 80.0,
+            "unit": "м",
+            "unit_price": 17.5,
+            "amount": 1400.0,
+            "compare_quantity": 80.0,
+            "compare_unit": "м",
+            "compare_unit_price": 17.5
+          },
+          {
+            "category": "edge_08",
+            "name": "EGGER 0,8*19",
+            "section": "КРОМКА К ЛДСП",
+            "quantity": 80.0,
+            "unit": "м",
+            "unit_price": 34.0,
+            "amount": 2720.0,
+            "compare_quantity": 80.0,
+            "compare_unit": "м",
+            "compare_unit_price": 34.0
+          },
+          {
+            "category": "hdf",
+            "name": "ЛХДФ",
+            "section": "ХДФ",
+            "quantity": 2.0,
+            "unit": "лист",
+            "unit_price": 1530.0,
+            "amount": 3060.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "лист",
+            "compare_unit_price": 1530.0
+          },
+          {
+            "category": "hinge",
+            "name": "Петля FIRMAX без доводчика (вкладная, накладная)",
+            "section": "ПЕТЛИ FIRMAX",
+            "quantity": 20.0,
+            "unit": "шт",
+            "unit_price": 140.0,
+            "amount": 2800.0,
+            "compare_quantity": 20.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 140.0
+          },
+          {
+            "category": "rod",
+            "name": "Штанга прямоугольная антискользящая 3000мм",
+            "section": "КОМПЛЕКТУЮЩИЕ К ШКАФАМ",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1700.0,
+            "amount": 1700.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1700.0
+          },
+          {
+            "category": "handle",
+            "name": "Ручка накладная",
+            "section": "КОМПЛЕКТУЮЩИЕ К КУХНЯМ",
+            "quantity": 4.0,
+            "unit": "шт",
+            "unit_price": 1000.0,
+            "amount": 4000.0,
+            "compare_quantity": 4.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1000.0
+          },
+          {
+            "category": "countertop",
+            "name": "столешница и стеновая",
+            "section": "ОТ ПОДРЯДЧИКОВ",
+            "quantity": 1.0,
+            "unit": "компл",
+            "unit_price": 3500.0,
+            "amount": 3500.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "компл",
+            "compare_unit_price": 3500.0
+          }
+        ],
+        "cost_price": 33980.0,
+        "cash": 140684.0,
+        "noncash": 158972.92,
+        "kp_cash": 159000.0
+      }
+    },
+    {
+      "id": "ARCH-03",
+      "title": "Шкаф для бумаг 1000×450 H2550, 5 шт",
+      "source": "завершённый архивный заказ, обезличено",
+      "quantity": 5,
+      "room_type": "storage",
+      "zone_type": "Кабинет",
+      "material": "tomlesdrev_ldsp",
+      "special_wishes": "ручка торцевая 200 мм",
+      "options": {},
+      "modules": [
+        {
+          "type": "penal",
+          "width": 1000,
+          "height": 2550,
+          "depth": 450,
+          "doors": 2,
+          "drawers": 0,
+          "shelves": 5,
+          "opening": "hinged",
+          "quantity": 1
+        }
+      ],
+      "price_basis": {
+        "materials": {
+          "ldsp": {
+            "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+            "brand": "ТОМЛЕСДРЕВ",
+            "price": 3700,
+            "price_unit": "лист",
+            "thickness_mm": 16,
+            "sheet_width_mm": 2800,
+            "sheet_height_mm": 2070
+          },
+          "facades": {
+            "name": "ЛДСП ТОМЛЕСДРЕВ белый (фасады)",
+            "brand": "ТОМЛЕСДРЕВ",
+            "price": 3700,
+            "price_unit": "лист",
+            "thickness_mm": 16,
+            "sheet_width_mm": 2800,
+            "sheet_height_mm": 2070,
+            "grain_locked": false
+          },
+          "edge": {
+            "name": "EGGER 0,8*19",
+            "brand": "EGGER",
+            "price": 34,
+            "price_unit": "м",
+            "thickness_mm": 0.8
+          }
+        },
+        "hardware": {
+          "hinges": {
+            "name": "Петли FIRMAX",
+            "brand": "FIRMAX",
+            "price": 140,
+            "id": 99001
+          },
+          "glass_hinges": {
+            "name": "Петля для алюминиевой рамки",
+            "brand": "BOYARD",
+            "price": 200,
+            "id": 99002
+          },
+          "handles": {
+            "name": "Ручка",
+            "price": 300,
+            "id": 99003
+          },
+          "lift": {
+            "name": "Подъёмник",
+            "price": 1829,
+            "id": 99004
+          }
+        },
+        "price_book": {
+          "hdf": 1530,
+          "edge_0.4": 17.5,
+          "edge_0.8": 34,
+          "edge_mdf_1mm": 45,
+          "countertop": 3500,
+          "plinth": 1500,
+          "gola_horizontal": 3550,
+          "gola_vertical": 1835,
+          "led_strip": 0,
+          "led_profile": 0,
+          "led_power": 0,
+          "led_sensor": 0,
+          "drying_rack": 0,
+          "cutlery_tray": 0,
+          "hygienic_mat": 0,
+          "confirmat": 2.0,
+          "adjustable_feet": 50.0,
+          "wall_mount": 120.0,
+          "rods_round": 407.0,
+          "rods_rectangular": 1700.0,
+          "ventilation_grille": 1000.0,
+          "glass_hinge": 200,
+          "glass_shelf": 448.5981308411215
+        },
+        "options": {}
+      },
+      "historical": {
+        "lines": [
+          {
+            "category": "ldsp",
+            "name": "ТОМЛЕСДРЕВ",
+            "section": "ЛДСП",
+            "quantity": 6.0,
+            "unit": "лист",
+            "unit_price": 3700.0,
+            "amount": 22200.0,
+            "compare_quantity": 6.0,
+            "compare_unit": "лист",
+            "compare_unit_price": 3700.0
+          },
+          {
+            "category": "edge_04",
+            "name": "EGGER 0,4*19",
+            "section": "КРОМКА К ЛДСП",
+            "quantity": 200.0,
+            "unit": "м",
+            "unit_price": 17.5,
+            "amount": 3500.0,
+            "compare_quantity": 200.0,
+            "compare_unit": "м",
+            "compare_unit_price": 17.5
+          },
+          {
+            "category": "edge_08",
+            "name": "EGGER 0,8*19",
+            "section": "КРОМКА К ЛДСП",
+            "quantity": 350.0,
+            "unit": "м",
+            "unit_price": 34.0,
+            "amount": 11900.0,
+            "compare_quantity": 350.0,
+            "compare_unit": "м",
+            "compare_unit_price": 34.0
+          },
+          {
+            "category": "hdf",
+            "name": "ЛХДФ",
+            "section": "ХДФ",
+            "quantity": 5.0,
+            "unit": "лист",
+            "unit_price": 1530.0,
+            "amount": 7650.0,
+            "compare_quantity": 5.0,
+            "compare_unit": "лист",
+            "compare_unit_price": 1530.0
+          },
+          {
+            "category": "hinge",
+            "name": "Петля FIRMAX без доводчика (вкладная, накладная)",
+            "section": "ПЕТЛИ FIRMAX",
+            "quantity": 50.0,
+            "unit": "шт",
+            "unit_price": 140.0,
+            "amount": 7000.0,
+            "compare_quantity": 50.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 140.0
+          },
+          {
+            "category": "handle",
+            "name": "Ручка накладная",
+            "section": "КОМПЛЕКТУЮЩИЕ К КУХНЯМ",
+            "quantity": 20.0,
+            "unit": "шт",
+            "unit_price": 300.0,
+            "amount": 6000.0,
+            "compare_quantity": 20.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 300.0
+          },
+          {
+            "category": "countertop",
+            "name": "столешница и стеновая",
+            "section": "ОТ ПОДРЯДЧИКОВ",
+            "quantity": 1.0,
+            "unit": "компл",
+            "unit_price": 3500.0,
+            "amount": 3500.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "компл",
+            "compare_unit_price": 3500.0
+          }
+        ],
+        "cost_price": 61750.0,
+        "cash": 238857.0,
+        "noncash": 269908.41,
+        "kp_cash": 270000.0
+      }
+    },
+    {
+      "id": "ARCH-04",
+      "title": "Стеллаж-витрина 1000×450 H2550, 2 шт",
+      "source": "завершённый архивный заказ, обезличено",
+      "quantity": 2,
+      "room_type": "storage",
+      "zone_type": "Кабинет",
+      "material": "tomlesdrev_ldsp",
+      "special_wishes": "стеклянная витрина, LED-подсветка, ручка торцевая 200 мм",
+      "options": {
+        "led": true,
+        "gola_vertical_only": true
+      },
+      "modules": [
+        {
+          "type": "lower_base",
+          "width": 1000,
+          "height": 820,
+          "depth": 450,
+          "doors": 2,
+          "drawers": 0,
+          "shelves": 1,
+          "opening": "hinged",
+          "quantity": 1
+        },
+        {
+          "type": "upper_glass",
+          "width": 1000,
+          "height": 1700,
+          "depth": 450,
+          "doors": 2,
+          "drawers": 0,
+          "shelves": 3,
+          "opening": "gola",
+          "quantity": 1
+        }
+      ],
+      "price_basis": {
+        "materials": {
+          "ldsp": {
+            "name": "ЛДСП ТОМЛЕСДРЕВ белый",
+            "brand": "ТОМЛЕСДРЕВ",
+            "price": 3700,
+            "price_unit": "лист",
+            "thickness_mm": 16,
+            "sheet_width_mm": 2800,
+            "sheet_height_mm": 2070
+          },
+          "facades": {
+            "name": "ЛДСП ТОМЛЕСДРЕВ белый (фасады)",
+            "brand": "ТОМЛЕСДРЕВ",
+            "price": 3700,
+            "price_unit": "лист",
+            "thickness_mm": 16,
+            "sheet_width_mm": 2800,
+            "sheet_height_mm": 2070,
+            "grain_locked": false
+          },
+          "edge": {
+            "name": "EGGER 0,8*19",
+            "brand": "EGGER",
+            "price": 34,
+            "price_unit": "м",
+            "thickness_mm": 0.8
+          }
+        },
+        "hardware": {
+          "hinges": {
+            "name": "Петли FIRMAX",
+            "brand": "FIRMAX",
+            "price": 140,
+            "id": 99001
+          },
+          "glass_hinges": {
+            "name": "Петля для алюминиевой рамки",
+            "brand": "BOYARD",
+            "price": 200,
+            "id": 99002
+          },
+          "handles": {
+            "name": "Ручка",
+            "price": 300,
+            "id": 99003
+          },
+          "lift": {
+            "name": "Подъёмник",
+            "price": 1829,
+            "id": 99004
+          }
+        },
+        "price_book": {
+          "hdf": 1530,
+          "edge_0.4": 17.5,
+          "edge_0.8": 34,
+          "edge_mdf_1mm": 45,
+          "countertop": 2000,
+          "plinth": 1500,
+          "gola_horizontal": 3550,
+          "gola_vertical": 1835,
+          "led_strip": 200.0,
+          "led_profile": 1651,
+          "led_power": 1171,
+          "led_sensor": 500,
+          "drying_rack": 0,
+          "cutlery_tray": 0,
+          "hygienic_mat": 0,
+          "confirmat": 2.0,
+          "adjustable_feet": 50.0,
+          "wall_mount": 120.0,
+          "rods_round": 407.0,
+          "rods_rectangular": 1700.0,
+          "ventilation_grille": 1000.0,
+          "glass_hinge": 200,
+          "glass_shelf": 448.5981308411215
+        },
+        "options": {
+          "led": true,
+          "gola_vertical_only": true
+        }
+      },
+      "historical": {
+        "lines": [
+          {
+            "category": "ldsp",
+            "name": "ТОМЛЕСДРЕВ",
+            "section": "ЛДСП",
+            "quantity": 2.0,
+            "unit": "лист",
+            "unit_price": 3700.0,
+            "amount": 7400.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "лист",
+            "compare_unit_price": 3700.0
+          },
+          {
+            "category": "edge_04",
+            "name": "EGGER 0,4*19",
+            "section": "КРОМКА К ЛДСП",
+            "quantity": 80.0,
+            "unit": "м",
+            "unit_price": 17.5,
+            "amount": 1400.0,
+            "compare_quantity": 80.0,
+            "compare_unit": "м",
+            "compare_unit_price": 17.5
+          },
+          {
+            "category": "edge_08",
+            "name": "EGGER 0,8*19",
+            "section": "КРОМКА К ЛДСП",
+            "quantity": 100.0,
+            "unit": "м",
+            "unit_price": 34.0,
+            "amount": 3400.0,
+            "compare_quantity": 100.0,
+            "compare_unit": "м",
+            "compare_unit_price": 34.0
+          },
+          {
+            "category": "hdf",
+            "name": "ЛХДФ",
+            "section": "ХДФ",
+            "quantity": 2.0,
+            "unit": "лист",
+            "unit_price": 1530.0,
+            "amount": 3060.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "лист",
+            "compare_unit_price": 1530.0
+          },
+          {
+            "category": "hinge_glass",
+            "name": "АЛЮМИНИЕВЫЙ ФАСАД 2 петли",
+            "section": "АЛЮМИНИЕВЫЙ ФАСАД",
+            "quantity": 4.0,
+            "unit": "шт",
+            "unit_price": 1600.0,
+            "amount": 6400.0,
+            "compare_quantity": 4.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1600.0
+          },
+          {
+            "category": "hinge_glass",
+            "name": "Петля BAYARD для узкой алюм. Рамки (только с доводчиком)",
+            "section": "ПЕТЛИ ДЛЯ ВИТРИН",
+            "quantity": 12.0,
+            "unit": "шт",
+            "unit_price": 200.0,
+            "amount": 2400.0,
+            "compare_quantity": 12.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 200.0
+          },
+          {
+            "category": "glass",
+            "name": "Стекло прозрачное Графит (2500*1605)",
+            "section": "СТЕКЛО",
+            "quantity": 2.0,
+            "unit": "лист",
+            "unit_price": 1800.0,
+            "amount": 3600.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "лист",
+            "compare_unit_price": 1800.0
+          },
+          {
+            "category": "hinge",
+            "name": "Петля FIRMAX без доводчика (вкладная, накладная)",
+            "section": "ПЕТЛИ FIRMAX",
+            "quantity": 8.0,
+            "unit": "шт",
+            "unit_price": 140.0,
+            "amount": 1120.0,
+            "compare_quantity": 8.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 140.0
+          },
+          {
+            "category": "glass_profile",
+            "name": "2",
+            "section": "ПРОФИЛЬ ДЛЯ ВИТРИН",
+            "quantity": 5.0,
+            "unit": "шт",
+            "unit_price": 1400.0,
+            "amount": 7000.0,
+            "compare_quantity": 5.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1400.0
+          },
+          {
+            "category": "led_profile",
+            "name": "Профиль для подсветки (Хлыст 3 м)",
+            "section": "ПОДСВЕТКА",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 1651.0,
+            "amount": 3302.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1651.0
+          },
+          {
+            "category": "led_strip",
+            "name": "Подсветка LED (Бухта 5м)",
+            "section": "ПОДСВЕТКА",
+            "quantity": 5.0,
+            "unit": "бухта 5м",
+            "unit_price": 1000.0,
+            "amount": 5000.0,
+            "compare_quantity": 25.0,
+            "compare_unit": "м",
+            "compare_unit_price": 200.0
+          },
+          {
+            "category": "led_power",
+            "name": "Блок питания",
+            "section": "ПОДСВЕТКА",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1171.0,
+            "amount": 1171.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1171.0
+          },
+          {
+            "category": "led_sensor",
+            "name": "Датчик",
+            "section": "ПОДСВЕТКА",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 500.0,
+            "amount": 500.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 500.0
+          },
+          {
+            "category": "handle",
+            "name": "Ручка накладная",
+            "section": "КОМПЛЕКТУЮЩИЕ К КУХНЯМ",
+            "quantity": 4.0,
+            "unit": "шт",
+            "unit_price": 300.0,
+            "amount": 1200.0,
+            "compare_quantity": 4.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 300.0
+          },
+          {
+            "category": "countertop",
+            "name": "столешница и стеновая",
+            "section": "ОТ ПОДРЯДЧИКОВ",
+            "quantity": 1.0,
+            "unit": "компл",
+            "unit_price": 2000.0,
+            "amount": 2000.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "компл",
+            "compare_unit_price": 2000.0
+          }
+        ],
+        "cost_price": 48953.0,
+        "cash": 193619.0,
+        "noncash": 218789.47,
+        "kp_cash": 218000.0
+      }
+    },
+    {
+      "id": "ARCH-05",
+      "title": "Кухня REAL-KITCHEN-02 (архив P118)",
+      "source": "завершённый архивный заказ, внешняя конфигурация из REFERENCE_KITCHEN_...json",
+      "quantity": 1,
+      "room_type": "kitchen",
+      "zone_type": "Кухня",
+      "material": "tomlesdrev_evogloss",
+      "special_wishes": "GOLA горизонтальный, LED, сушка, лоток, витрина",
+      "reference_configuration": "docs/sales_rules/REFERENCE_KITCHEN_REAL_KITCHEN_02_2026-12-16.json",
+      "options": {
+        "accessories": true,
+        "led": true,
+        "gola": true,
+        "gola_horizontal_only": true,
+        "edge_round_m": true,
+        "led_round_coil": true,
+        "sales_purchase": {
+          "replace_kinds": [
+            "glass"
+          ],
+          "extra_lines": [
+            {
+              "kind": "facade",
+              "name": "Алюминиевый фасад витрины (комплект)",
+              "quantity": 1,
+              "unit": "компл",
+              "unit_price": 20000.0,
+              "sku": "ARCH-ALUM-SHOWCASE",
+              "price_source": "archive",
+              "field": "aluminum_facade_kit",
+              "note": "архивная строка конкретной витрины"
+            }
+          ]
+        }
+      },
+      "price_basis": {
+        "materials": {
+          "ldsp": {
+            "name": "ЛДСП (средневзвешенно: ТОМЛЕСДРЕВ + EXTRAVERT)",
+            "brand": "ТОМЛЕСДРЕВ",
+            "price": 4160.0,
+            "price_unit": "лист",
+            "thickness_mm": 16,
+            "sheet_width_mm": 2800,
+            "sheet_height_mm": 2070
+          },
+          "facades": {
+            "name": "Фасады EVOGLOSS 18мм",
+            "brand": "EVOGLOSS",
+            "price": 7000,
+            "price_unit": "лист",
+            "thickness_mm": 18,
+            "sheet_width_mm": 2800,
+            "sheet_height_mm": 1220,
+            "grain_locked": false
+          },
+          "edge": {
+            "name": "EGGER 0,8*19",
+            "brand": "EGGER",
+            "price": 34,
+            "price_unit": "м",
+            "thickness_mm": 0.8
+          }
+        },
+        "hardware": {
+          "hinges": {
+            "name": "Петля EVO",
+            "brand": "FIRMAX",
+            "price": 165,
+            "id": 99011
+          },
+          "glass_hinges": {
+            "name": "Петля Блюм для узкой алюм. рамки",
+            "brand": "BOYARD",
+            "price": 589,
+            "id": 99012
+          },
+          "drawers": {
+            "name": "Ящик",
+            "price": 2625,
+            "id": 99013
+          },
+          "lift": {
+            "name": "Подъёмник",
+            "price": 1829,
+            "id": 99014
+          },
+          "handles": {
+            "name": "Ручка",
+            "price": 550,
+            "id": 99015
+          }
+        },
+        "price_book": {
+          "hdf": 1500,
+          "edge_0.4": 17.5,
+          "edge_0.8": 34,
+          "edge_mdf_1mm": 45,
+          "countertop": 699.3006993006993,
+          "gola_horizontal": 3550,
+          "gola_vertical": 1835,
+          "led_strip": 364.0,
+          "led_profile": 1651,
+          "led_power": 1171,
+          "led_sensor": 1555,
+          "plinth": 1500,
+          "cutlery_tray": 1500,
+          "drying_rack": 2500,
+          "hygienic_mat": 1700,
+          "confirmat": 2.0,
+          "adjustable_feet": 50.0,
+          "wall_mount": 120.0,
+          "rods_round": 407.0,
+          "rods_rectangular": 2599.0,
+          "ventilation_grille": 1000.0,
+          "glass_hinge": 589
+        },
+        "options": {
+          "accessories": true,
+          "led": true,
+          "gola": true,
+          "gola_horizontal_only": true,
+          "edge_round_m": true,
+          "led_round_coil": true,
+          "sales_purchase": {
+            "replace_kinds": [
+              "glass"
+            ],
+            "extra_lines": [
+              {
+                "kind": "facade",
+                "name": "Алюминиевый фасад витрины (комплект)",
+                "quantity": 1,
+                "unit": "компл",
+                "unit_price": 20000.0,
+                "sku": "ARCH-ALUM-SHOWCASE",
+                "price_source": "archive",
+                "field": "aluminum_facade_kit",
+                "note": "архивная строка конкретной витрины"
+              }
+            ]
+          }
+        }
+      },
+      "historical": {
+        "lines": [
+          {
+            "category": "ldsp",
+            "name": "EXTRAVERT",
+            "section": "ЛДСП",
+            "quantity": 1.0,
+            "unit": "лист",
+            "unit_price": 6400.0,
+            "amount": 6400.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "лист",
+            "compare_unit_price": 6400.0
+          },
+          {
+            "category": "ldsp",
+            "name": "ТОМЛЕСДРЕВ",
+            "section": "ЛДСП",
+            "quantity": 4.0,
+            "unit": "лист",
+            "unit_price": 3600.0,
+            "amount": 14400.0,
+            "compare_quantity": 4.0,
+            "compare_unit": "лист",
+            "compare_unit_price": 3600.0
+          },
+          {
+            "category": "edge_08",
+            "name": "EGGER 0,8*19",
+            "section": "КРОМКА К ЛДСП",
+            "quantity": 100.0,
+            "unit": "м",
+            "unit_price": 34.0,
+            "amount": 3400.0,
+            "compare_quantity": 100.0,
+            "compare_unit": "м",
+            "compare_unit_price": 34.0
+          },
+          {
+            "category": "edge_08",
+            "name": "EXTRAVERT 0,8*19",
+            "section": "КРОМКА К ЛДСП",
+            "quantity": 100.0,
+            "unit": "м",
+            "unit_price": 32.0,
+            "amount": 3200.0,
+            "compare_quantity": 100.0,
+            "compare_unit": "м",
+            "compare_unit_price": 32.0
+          },
+          {
+            "category": "hdf",
+            "name": "ХДФ",
+            "section": "ХДФ",
+            "quantity": 2.0,
+            "unit": "лист",
+            "unit_price": 1500.0,
+            "amount": 3000.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "лист",
+            "compare_unit_price": 1500.0
+          },
+          {
+            "category": "facade",
+            "name": "EVOGLOSS 18мм  декоры различаются ценой",
+            "section": "ПЛИТНЫЙ",
+            "quantity": 3.0,
+            "unit": "лист",
+            "unit_price": 7000.0,
+            "amount": 21000.0,
+            "compare_quantity": 3.0,
+            "compare_unit": "лист",
+            "compare_unit_price": 7000.0
+          },
+          {
+            "category": "edge_facade_1mm",
+            "name": "EVO 1*22",
+            "section": "КРОМКА К МДФ",
+            "quantity": 100.0,
+            "unit": "м",
+            "unit_price": 45.0,
+            "amount": 4500.0,
+            "compare_quantity": 100.0,
+            "compare_unit": "м",
+            "compare_unit_price": 45.0
+          },
+          {
+            "category": "aluminum_kit",
+            "name": "АЛЮМИНИЕВЫЙ ФАСАД",
+            "section": "АЛЮМИНИЕВЫЙ ФАСАД",
+            "quantity": 1.0,
+            "unit": "компл",
+            "unit_price": 20000.0,
+            "amount": 20000.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "компл",
+            "compare_unit_price": 20000.0
+          },
+          {
+            "category": "hinge",
+            "name": "Петля EVO Ф/П 180°, 45° (с пружиной, без пружины)",
+            "section": "ПЕТЛИ BOYARD",
+            "quantity": 27.0,
+            "unit": "шт",
+            "unit_price": 165.0,
+            "amount": 4455.0,
+            "compare_quantity": 27.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 165.0
+          },
+          {
+            "category": "hinge_glass",
+            "name": "Петля Блюм для узкой алюм. Рамки (только без пружины) черная",
+            "section": "ПЕТЛИ BLUM",
+            "quantity": 6.0,
+            "unit": "шт",
+            "unit_price": 589.0,
+            "amount": 3534.0,
+            "compare_quantity": 6.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 589.0
+          },
+          {
+            "category": "drawer",
+            "name": "Ящик внутренний Innotech Atira (c доводчиком)",
+            "section": "ЯЩИКИ HETTICH",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 3500.0,
+            "amount": 3500.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 3500.0
+          },
+          {
+            "category": "drawer",
+            "name": "Ящик стандартный для низких фасадов Innotech Atira (c доводчиком)",
+            "section": "ЯЩИКИ HETTICH",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 2400.0,
+            "amount": 4800.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 2400.0
+          },
+          {
+            "category": "drawer",
+            "name": "Ящик с 1м релингом для средних фасадов Innotech Atira (c доводчиком)",
+            "section": "ЯЩИКИ HETTICH",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 2200.0,
+            "amount": 2200.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 2200.0
+          },
+          {
+            "category": "gola",
+            "name": "GOLA профиль горизонтальный 3 м (C,L)",
+            "section": "ДЛИННОМЕРЫ",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 3550.0,
+            "amount": 7100.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 3550.0
+          },
+          {
+            "category": "plinth",
+            "name": "Цоколь ПВХ Rehau  4м",
+            "section": "ДЛИННОМЕРЫ",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1500.0,
+            "amount": 1500.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1500.0
+          },
+          {
+            "category": "led_profile",
+            "name": "Профиль для подсветки (Хлыст 3 м)",
+            "section": "ПОДСВЕТКА",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 1651.0,
+            "amount": 3302.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1651.0
+          },
+          {
+            "category": "led_strip",
+            "name": "Подсветка LED (Бухта 5м)",
+            "section": "ПОДСВЕТКА",
+            "quantity": 1.0,
+            "unit": "бухта 5м",
+            "unit_price": 1820.0,
+            "amount": 1820.0,
+            "compare_quantity": 5.0,
+            "compare_unit": "м",
+            "compare_unit_price": 364.0
+          },
+          {
+            "category": "led_power",
+            "name": "Блок питания",
+            "section": "ПОДСВЕТКА",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 1171.0,
+            "amount": 2342.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1171.0
+          },
+          {
+            "category": "led_sensor",
+            "name": "Датчик",
+            "section": "ПОДСВЕТКА",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 1555.0,
+            "amount": 3110.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1555.0
+          },
+          {
+            "category": "ventilation",
+            "name": "решетка вентиляции",
+            "section": "комплектующие к шкафам",
+            "quantity": 2.0,
+            "unit": "шт",
+            "unit_price": 1000.0,
+            "amount": 2000.0,
+            "compare_quantity": 2.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1000.0
+          },
+          {
+            "category": "cutlery_tray",
+            "name": "Лоток для столовых приборов пластиковый подрезной \n(ящик шириной до 900мм)",
+            "section": "КУХОННЫЙ СТАНДАРТ",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1500.0,
+            "amount": 1500.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1500.0
+          },
+          {
+            "category": "drying_rack",
+            "name": "Сушка в верхнюю базу Боярд, с рамкой (База шириной до 900мм)",
+            "section": "КУХОННЫЙ СТАНДАРТ",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 2500.0,
+            "amount": 2500.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 2500.0
+          },
+          {
+            "category": "hygienic_mat",
+            "name": "Гигиенический поддон (шириной до 900мм)",
+            "section": "КУХОННЫЙ СТАНДАРТ",
+            "quantity": 1.0,
+            "unit": "шт",
+            "unit_price": 1700.0,
+            "amount": 1700.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "шт",
+            "compare_unit_price": 1700.0
+          },
+          {
+            "category": "countertop",
+            "name": "Столешница ЛДСП",
+            "section": "ОТ ПОДРЯДЧИКОВ",
+            "quantity": 1.0,
+            "unit": "компл",
+            "unit_price": 2500.0,
+            "amount": 2500.0,
+            "compare_quantity": 1.0,
+            "compare_unit": "компл",
+            "compare_unit_price": 2500.0
+          }
+        ],
+        "cost_price": 123763.0,
+        "cash": 421495.0,
+        "noncash": 476289.35,
+        "kp_cash": 421495.0
+      }
+    }
+  ]
+}

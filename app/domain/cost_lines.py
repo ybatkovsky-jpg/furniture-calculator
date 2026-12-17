@@ -286,6 +286,7 @@ def build_cost_lines(
     glass_items: list | None = None,
     facade_sheet_count: int | None = None,
     facade_sheet_issues: list[str] | None = None,
+    facade_included_in_ldsp: bool = False,
 ) -> CostLineResult:
     """Собрать полный набор строк себестоимости из количеств."""
     result = CostLineResult()
@@ -459,7 +460,11 @@ def build_cost_lines(
     facade_name = (
         f"Фасады {facades.get('name', '') if isinstance(facades, dict) else ''}"
     ).strip()
-    if facade_sheet_count is not None:
+    if facade_included_in_ldsp:
+        # Фасады из того же листового ЛДСП уже в строке «ЛДСП» и в общем
+        # раскрое. Отдельная строка закупки не создаётся — иначе двойной учёт.
+        pass
+    elif facade_sheet_count is not None:
         add(
             "facade", facade_name, facade_sheet_count, "лист",
             facade_price, "selected", field=_facade_field(facades),

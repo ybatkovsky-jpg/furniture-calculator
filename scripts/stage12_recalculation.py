@@ -280,6 +280,8 @@ def main() -> int:
                     "unit": line.unit,
                     "unit_price": line.unit_price,
                     "amount": line.amount,
+                    "price_source": line.price_source,
+                    "reason": line.reason,
                 }
                 for line in lines
             ],

@@ -556,8 +556,11 @@ def build_cost_lines(
     )
 
     if quantities.drawer_systems:
+        systems = list(quantities.drawer_systems)
         selected_drawer_count = sum(
             _to_float(system.get("quantity")) for system in quantities.drawer_systems
+            if _to_float(system.get("price")) > 0
+            and str(system.get("status") or "") != "unresolved"
         )
         if selected_drawer_count != quantities.drawers_count:
             message = (
@@ -566,17 +569,65 @@ def build_cost_lines(
             )
             result.missing.append(message)
             result.warnings.append(message)
-        for system in quantities.drawer_systems:
-            add(
-                "drawer",
-                str(system.get("name") or "Ящик"),
-                float(system.get("quantity") or 0),
-                "шт",
-                _to_float(system.get("price")) or None,
-                "selected",
-                field="drawers_sales_per_front",
-                selection=system,
+        listed_drawer_count = sum(
+            _to_float(system.get("quantity")) for system in systems
+        )
+        residual_drawer_count = quantities.drawers_count - listed_drawer_count
+        if residual_drawer_count > 0:
+            # Часть ящиков не получила даже статуса unresolved (например,
+            # выбор применён не ко всем фронтам). Остаток остаётся в
+            # спецификации без цены, а не подменяется общей ценой.
+            systems.append({
+                "status": "unresolved",
+                "price": 0.0,
+                "quantity": residual_drawer_count,
+                "reasons": ["нет совместимой системы ящика в каталоге"],
+            })
+        for system in systems:
+            quantity = float(system.get("quantity") or 0)
+            if quantity <= 0:
+                continue
+            price = _to_float(system.get("price"))
+            unresolved = (
+                price <= 0
+                or str(system.get("status") or "") == "unresolved"
             )
+            if not unresolved:
+                add(
+                    "drawer",
+                    str(system.get("name") or "Ящик"),
+                    quantity,
+                    "шт",
+                    price,
+                    "selected",
+                    field="drawers_sales_per_front",
+                    selection=system,
+                )
+                continue
+            raw_reasons = system.get("reasons")
+            if isinstance(raw_reasons, str):
+                reasons = [raw_reasons]
+            else:
+                reasons = [
+                    str(reason) for reason in (raw_reasons or [])
+                    if str(reason).strip()
+                ]
+            reason_text = "; ".join(reasons) or "нет совместимой системы ящика"
+            name = str(system.get("name") or "Ящик (система не подобрана)")
+            reason = f"unresolved: {reason_text}"
+            result.lines.append(
+                CostLine(
+                    "drawer", name, _round(quantity, 3), "шт", 0.0, 0.0,
+                    "missing", reason,
+                    field="drawers_sales_per_front",
+                    sku=str(system.get("sku") or ""),
+                    reason=reason,
+                )
+            )
+            result.missing.append(
+                f"{name} ({quantity:g} шт): {reason_text}"
+            )
+            result.warnings.append(f"unresolved: {reason_text}: {name}")
     else:
         add(
             "drawer",

@@ -1,6 +1,6 @@
 {
   "schema_version": "stage12-recalculation-1.0",
-  "generated_at": "2026-12-17 14:32:26",
+  "generated_at": "2026-12-17 14:51:03",
   "note": "Десять архивных заказов (5 этапа 10 + 5 holdout этапа 11). Цены — текущий прайс, коэффициенты политики не менялись. Ценовой/количественный эффекты посчитаны по сопоставимым категориям и единицам; несопоставимые позиции и различия состава отнесены к эффекту комплектации.",
   "orders": [
     {
@@ -309,7 +309,9 @@
           "quantity": 7.0,
           "unit": "лист",
           "unit_price": 3600.0,
-          "amount": 25200.0
+          "amount": 25200.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hdf",
@@ -317,7 +319,9 @@
           "quantity": 2.0,
           "unit": "лист",
           "unit_price": 1380.0,
-          "amount": 2760.0
+          "amount": 2760.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -325,7 +329,9 @@
           "quantity": 151.0,
           "unit": "м",
           "unit_price": 17.5,
-          "amount": 2642.5
+          "amount": 2642.5,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -333,7 +339,9 @@
           "quantity": 104.0,
           "unit": "м",
           "unit_price": 34.0,
-          "amount": 3536.0
+          "amount": 3536.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hinge",
@@ -341,7 +349,9 @@
           "quantity": 40.0,
           "unit": "шт",
           "unit_price": 357.0,
-          "amount": 14280.0
+          "amount": 14280.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "gola",
@@ -349,7 +359,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 1835.0,
-          "amount": 3670.0
+          "amount": 3670.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -357,7 +369,9 @@
           "quantity": 5.0,
           "unit": "м",
           "unit_price": 364.0,
-          "amount": 1820.0
+          "amount": 1820.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -365,7 +379,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1318.0,
-          "amount": 1318.0
+          "amount": 1318.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -373,7 +389,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1171.0,
-          "amount": 1171.0
+          "amount": 1171.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -381,7 +399,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1555.0,
-          "amount": 1555.0
+          "amount": 1555.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "countertop",
@@ -389,7 +409,9 @@
           "quantity": 3.52,
           "unit": "м",
           "unit_price": 2834.63,
-          "amount": 9977.9
+          "amount": 9977.9,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -397,7 +419,9 @@
           "quantity": 221.0,
           "unit": "шт",
           "unit_price": 2.0,
-          "amount": 442.0
+          "amount": 442.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -405,7 +429,9 @@
           "quantity": 20.0,
           "unit": "шт",
           "unit_price": 50.0,
-          "amount": 1000.0
+          "amount": 1000.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -413,7 +439,9 @@
           "quantity": 10.0,
           "unit": "шт",
           "unit_price": 120.0,
-          "amount": 1200.0
+          "amount": 1200.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -421,7 +449,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1500.0,
-          "amount": 1500.0
+          "amount": 1500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -429,7 +459,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 250.0,
-          "amount": 500.0
+          "amount": 500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "cutlery_tray",
@@ -437,7 +469,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1200.0,
-          "amount": 1200.0
+          "amount": 1200.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "drying_rack",
@@ -445,7 +479,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 3500.0,
-          "amount": 3500.0
+          "amount": 3500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         }
       ]
     },
@@ -588,7 +624,9 @@
           "quantity": 4.0,
           "unit": "лист",
           "unit_price": 3600.0,
-          "amount": 14400.0
+          "amount": 14400.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hdf",
@@ -596,7 +634,9 @@
           "quantity": 2.0,
           "unit": "лист",
           "unit_price": 1380.0,
-          "amount": 2760.0
+          "amount": 2760.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -604,7 +644,9 @@
           "quantity": 39.0,
           "unit": "м",
           "unit_price": 17.5,
-          "amount": 682.5
+          "amount": 682.5,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -612,7 +654,9 @@
           "quantity": 49.0,
           "unit": "м",
           "unit_price": 34.0,
-          "amount": 1666.0
+          "amount": 1666.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hinge",
@@ -620,7 +664,9 @@
           "quantity": 20.0,
           "unit": "шт",
           "unit_price": 357.0,
-          "amount": 7140.0
+          "amount": 7140.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "handle",
@@ -628,7 +674,9 @@
           "quantity": 8.0,
           "unit": "шт",
           "unit_price": 550.0,
-          "amount": 4400.0
+          "amount": 4400.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "fastener",
@@ -636,7 +684,9 @@
           "quantity": 31.0,
           "unit": "шт",
           "unit_price": 2.0,
-          "amount": 62.0
+          "amount": 62.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "rod",
@@ -644,7 +694,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 407.0,
-          "amount": 407.0
+          "amount": 407.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "rod",
@@ -652,7 +704,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 2599.0,
-          "amount": 2599.0
+          "amount": 2599.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         }
       ]
     },
@@ -783,7 +837,9 @@
           "quantity": 9.0,
           "unit": "лист",
           "unit_price": 3600.0,
-          "amount": 32400.0
+          "amount": 32400.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hdf",
@@ -791,7 +847,9 @@
           "quantity": 3.0,
           "unit": "лист",
           "unit_price": 1380.0,
-          "amount": 4140.0
+          "amount": 4140.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -799,7 +857,9 @@
           "quantity": 159.0,
           "unit": "м",
           "unit_price": 17.5,
-          "amount": 2782.5
+          "amount": 2782.5,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -807,7 +867,9 @@
           "quantity": 130.0,
           "unit": "м",
           "unit_price": 34.0,
-          "amount": 4420.0
+          "amount": 4420.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hinge",
@@ -815,7 +877,9 @@
           "quantity": 50.0,
           "unit": "шт",
           "unit_price": 357.0,
-          "amount": 17850.0
+          "amount": 17850.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "handle",
@@ -823,7 +887,9 @@
           "quantity": 20.0,
           "unit": "шт",
           "unit_price": 550.0,
-          "amount": 11000.0
+          "amount": 11000.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "fastener",
@@ -831,7 +897,9 @@
           "quantity": 176.0,
           "unit": "шт",
           "unit_price": 2.0,
-          "amount": 352.0
+          "amount": 352.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         }
       ]
     },
@@ -1152,7 +1220,9 @@
           "quantity": 4.0,
           "unit": "лист",
           "unit_price": 3600.0,
-          "amount": 14400.0
+          "amount": 14400.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hdf",
@@ -1160,7 +1230,9 @@
           "quantity": 2.0,
           "unit": "лист",
           "unit_price": 1380.0,
-          "amount": 2760.0
+          "amount": 2760.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -1168,7 +1240,9 @@
           "quantity": 70.0,
           "unit": "м",
           "unit_price": 17.5,
-          "amount": 1225.0
+          "amount": 1225.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -1176,7 +1250,9 @@
           "quantity": 39.0,
           "unit": "м",
           "unit_price": 34.0,
-          "amount": 1326.0
+          "amount": 1326.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "edge",
@@ -1184,7 +1260,9 @@
           "quantity": 23.0,
           "unit": "м",
           "unit_price": 45.0,
-          "amount": 1035.0
+          "amount": 1035.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "hinge",
@@ -1192,7 +1270,9 @@
           "quantity": 8.0,
           "unit": "шт",
           "unit_price": 357.0,
-          "amount": 2856.0
+          "amount": 2856.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hinge",
@@ -1200,7 +1280,9 @@
           "quantity": 12.0,
           "unit": "шт",
           "unit_price": 170.0,
-          "amount": 2040.0
+          "amount": 2040.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "handle",
@@ -1208,7 +1290,9 @@
           "quantity": 4.0,
           "unit": "шт",
           "unit_price": 550.0,
-          "amount": 2200.0
+          "amount": 2200.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "led",
@@ -1216,7 +1300,9 @@
           "quantity": 5.0,
           "unit": "м",
           "unit_price": 364.0,
-          "amount": 1820.0
+          "amount": 1820.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -1224,7 +1310,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 1318.0,
-          "amount": 2636.0
+          "amount": 2636.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -1232,7 +1320,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 1171.0,
-          "amount": 2342.0
+          "amount": 2342.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -1240,7 +1330,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 1555.0,
-          "amount": 3110.0
+          "amount": 3110.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "aluminum_frame",
@@ -1248,7 +1340,9 @@
           "quantity": 6.0,
           "unit": "шт",
           "unit_price": 1400.0,
-          "amount": 8400.0
+          "amount": 8400.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -1256,7 +1350,9 @@
           "quantity": 80.0,
           "unit": "шт",
           "unit_price": 2.0,
-          "amount": 160.0
+          "amount": 160.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -1264,7 +1360,9 @@
           "quantity": 12.0,
           "unit": "шт",
           "unit_price": 50.0,
-          "amount": 600.0
+          "amount": 600.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -1272,7 +1370,9 @@
           "quantity": 4.0,
           "unit": "шт",
           "unit_price": 120.0,
-          "amount": 480.0
+          "amount": 480.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -1280,7 +1380,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1500.0,
-          "amount": 1500.0
+          "amount": 1500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -1288,7 +1390,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 250.0,
-          "amount": 500.0
+          "amount": 500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "glass",
@@ -1296,7 +1400,9 @@
           "quantity": 2.44,
           "unit": "м²",
           "unit_price": 2500.0,
-          "amount": 6098.4
+          "amount": 6098.4,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "glass",
@@ -1304,7 +1410,9 @@
           "quantity": 0.843,
           "unit": "м²",
           "unit_price": 2500.0,
-          "amount": 2107.28
+          "amount": 2107.28,
+          "price_source": "included",
+          "reason": ""
         },
         {
           "kind": "glass",
@@ -1312,7 +1420,9 @@
           "quantity": 0.843,
           "unit": "м²",
           "unit_price": 2500.0,
-          "amount": 2107.28
+          "amount": 2107.28,
+          "price_source": "included",
+          "reason": ""
         },
         {
           "kind": "glass",
@@ -1320,7 +1430,9 @@
           "quantity": 0.843,
           "unit": "м²",
           "unit_price": 2500.0,
-          "amount": 2107.28
+          "amount": 2107.28,
+          "price_source": "included",
+          "reason": ""
         },
         {
           "kind": "glass",
@@ -1328,7 +1440,9 @@
           "quantity": 0.843,
           "unit": "м²",
           "unit_price": 2500.0,
-          "amount": 2107.28
+          "amount": 2107.28,
+          "price_source": "included",
+          "reason": ""
         }
       ]
     },
@@ -1735,7 +1849,9 @@
           "quantity": 5.0,
           "unit": "лист",
           "unit_price": 3600.0,
-          "amount": 18000.0
+          "amount": 18000.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hdf",
@@ -1743,7 +1859,9 @@
           "quantity": 2.0,
           "unit": "лист",
           "unit_price": 1380.0,
-          "amount": 2760.0
+          "amount": 2760.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -1751,7 +1869,9 @@
           "quantity": 112.0,
           "unit": "м",
           "unit_price": 17.5,
-          "amount": 1960.0
+          "amount": 1960.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -1759,7 +1879,9 @@
           "quantity": 47.0,
           "unit": "м",
           "unit_price": 34.0,
-          "amount": 1598.0
+          "amount": 1598.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "edge",
@@ -1767,7 +1889,9 @@
           "quantity": 31.0,
           "unit": "м",
           "unit_price": 45.0,
-          "amount": 1395.0
+          "amount": 1395.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "facade",
@@ -1775,7 +1899,9 @@
           "quantity": 2.0,
           "unit": "лист",
           "unit_price": 6800.0,
-          "amount": 13600.0
+          "amount": 13600.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hinge",
@@ -1783,7 +1909,9 @@
           "quantity": 14.0,
           "unit": "шт",
           "unit_price": 357.0,
-          "amount": 4998.0
+          "amount": 4998.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hinge",
@@ -1791,7 +1919,9 @@
           "quantity": 6.0,
           "unit": "шт",
           "unit_price": 170.0,
-          "amount": 1020.0
+          "amount": 1020.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "drawer",
@@ -1799,7 +1929,9 @@
           "quantity": 4.0,
           "unit": "шт",
           "unit_price": 2250.0,
-          "amount": 9000.0
+          "amount": 9000.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "lift",
@@ -1807,7 +1939,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1829.0,
-          "amount": 1829.0
+          "amount": 1829.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "gola",
@@ -1815,7 +1949,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 3550.0,
-          "amount": 7100.0
+          "amount": 7100.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -1823,7 +1959,9 @@
           "quantity": 5.0,
           "unit": "м",
           "unit_price": 364.0,
-          "amount": 1820.0
+          "amount": 1820.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -1831,7 +1969,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 1318.0,
-          "amount": 2636.0
+          "amount": 2636.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -1839,7 +1979,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 1171.0,
-          "amount": 2342.0
+          "amount": 2342.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -1847,7 +1989,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 1555.0,
-          "amount": 3110.0
+          "amount": 3110.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "aluminum_frame",
@@ -1855,7 +1999,9 @@
           "quantity": 3.0,
           "unit": "шт",
           "unit_price": 1400.0,
-          "amount": 4200.0
+          "amount": 4200.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "countertop",
@@ -1863,7 +2009,9 @@
           "quantity": 3.575,
           "unit": "м",
           "unit_price": 2834.63,
-          "amount": 10133.8
+          "amount": 10133.8,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -1871,7 +2019,9 @@
           "quantity": 146.0,
           "unit": "шт",
           "unit_price": 2.0,
-          "amount": 292.0
+          "amount": 292.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -1879,7 +2029,9 @@
           "quantity": 18.0,
           "unit": "шт",
           "unit_price": 50.0,
-          "amount": 900.0
+          "amount": 900.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -1887,7 +2039,9 @@
           "quantity": 6.0,
           "unit": "шт",
           "unit_price": 120.0,
-          "amount": 720.0
+          "amount": 720.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -1895,7 +2049,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1500.0,
-          "amount": 1500.0
+          "amount": 1500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -1903,7 +2059,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 250.0,
-          "amount": 500.0
+          "amount": 500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -1911,7 +2069,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 1000.0,
-          "amount": 2000.0
+          "amount": 2000.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "cutlery_tray",
@@ -1919,7 +2079,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1200.0,
-          "amount": 1200.0
+          "amount": 1200.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "drying_rack",
@@ -1927,7 +2089,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 3500.0,
-          "amount": 3500.0
+          "amount": 3500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "hygienic_mat",
@@ -1935,7 +2099,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 2060.0,
-          "amount": 2060.0
+          "amount": 2060.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "facade",
@@ -1943,7 +2109,9 @@
           "quantity": 1.0,
           "unit": "компл",
           "unit_price": 20000.0,
-          "amount": 20000.0
+          "amount": 20000.0,
+          "price_source": "archive",
+          "reason": ""
         }
       ]
     },
@@ -2125,7 +2293,9 @@
           "quantity": 2.0,
           "unit": "лист",
           "unit_price": 5100.0,
-          "amount": 10200.0
+          "amount": 10200.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hdf",
@@ -2133,7 +2303,9 @@
           "quantity": 1.0,
           "unit": "лист",
           "unit_price": 1380.0,
-          "amount": 1380.0
+          "amount": 1380.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -2141,7 +2313,9 @@
           "quantity": 28.0,
           "unit": "м",
           "unit_price": 17.5,
-          "amount": 490.0
+          "amount": 490.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -2149,7 +2323,9 @@
           "quantity": 7.0,
           "unit": "м",
           "unit_price": 34.0,
-          "amount": 238.0
+          "amount": 238.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "edge",
@@ -2157,7 +2333,9 @@
           "quantity": 15.0,
           "unit": "м",
           "unit_price": 45.0,
-          "amount": 675.0
+          "amount": 675.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "facade",
@@ -2165,7 +2343,9 @@
           "quantity": 1.0,
           "unit": "лист",
           "unit_price": 6800.0,
-          "amount": 6800.0
+          "amount": 6800.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hinge",
@@ -2173,7 +2353,9 @@
           "quantity": 10.0,
           "unit": "шт",
           "unit_price": 357.0,
-          "amount": 3570.0
+          "amount": 3570.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "handle",
@@ -2181,7 +2363,9 @@
           "quantity": 4.0,
           "unit": "шт",
           "unit_price": 550.0,
-          "amount": 2200.0
+          "amount": 2200.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "fastener",
@@ -2189,7 +2373,9 @@
           "quantity": 31.0,
           "unit": "шт",
           "unit_price": 2.0,
-          "amount": 62.0
+          "amount": 62.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         }
       ]
     },
@@ -2531,7 +2717,9 @@
           "quantity": 3.0,
           "unit": "лист",
           "unit_price": 5100.0,
-          "amount": 15300.0
+          "amount": 15300.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hdf",
@@ -2539,7 +2727,9 @@
           "quantity": 1.0,
           "unit": "лист",
           "unit_price": 1380.0,
-          "amount": 1380.0
+          "amount": 1380.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -2547,7 +2737,9 @@
           "quantity": 56.0,
           "unit": "м",
           "unit_price": 17.5,
-          "amount": 980.0
+          "amount": 980.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -2555,7 +2747,9 @@
           "quantity": 29.0,
           "unit": "м",
           "unit_price": 34.0,
-          "amount": 986.0
+          "amount": 986.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "edge",
@@ -2563,7 +2757,9 @@
           "quantity": 31.0,
           "unit": "м",
           "unit_price": 45.0,
-          "amount": 1395.0
+          "amount": 1395.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "facade",
@@ -2571,7 +2767,9 @@
           "quantity": 1.0,
           "unit": "лист",
           "unit_price": 6800.0,
-          "amount": 6800.0
+          "amount": 6800.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hinge",
@@ -2579,7 +2777,9 @@
           "quantity": 16.0,
           "unit": "шт",
           "unit_price": 357.0,
-          "amount": 5712.0
+          "amount": 5712.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hinge",
@@ -2587,7 +2787,9 @@
           "quantity": 6.0,
           "unit": "шт",
           "unit_price": 170.0,
-          "amount": 1020.0
+          "amount": 1020.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "handle",
@@ -2595,7 +2797,9 @@
           "quantity": 10.0,
           "unit": "шт",
           "unit_price": 550.0,
-          "amount": 5500.0
+          "amount": 5500.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "led",
@@ -2603,7 +2807,9 @@
           "quantity": 5.0,
           "unit": "м",
           "unit_price": 364.0,
-          "amount": 1820.0
+          "amount": 1820.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -2611,7 +2817,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1318.0,
-          "amount": 1318.0
+          "amount": 1318.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -2619,7 +2827,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 1171.0,
-          "amount": 2342.0
+          "amount": 2342.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -2627,7 +2837,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 1555.0,
-          "amount": 3110.0
+          "amount": 3110.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "aluminum_frame",
@@ -2635,7 +2847,9 @@
           "quantity": 3.0,
           "unit": "шт",
           "unit_price": 1400.0,
-          "amount": 4200.0
+          "amount": 4200.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -2643,7 +2857,9 @@
           "quantity": 84.0,
           "unit": "шт",
           "unit_price": 2.0,
-          "amount": 168.0
+          "amount": 168.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -2651,7 +2867,9 @@
           "quantity": 6.0,
           "unit": "шт",
           "unit_price": 50.0,
-          "amount": 300.0
+          "amount": 300.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -2659,7 +2877,9 @@
           "quantity": 4.0,
           "unit": "шт",
           "unit_price": 120.0,
-          "amount": 480.0
+          "amount": 480.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -2667,7 +2887,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1500.0,
-          "amount": 1500.0
+          "amount": 1500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -2675,7 +2897,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 250.0,
-          "amount": 500.0
+          "amount": 500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "rod",
@@ -2683,7 +2907,9 @@
           "quantity": 6.0,
           "unit": "шт",
           "unit_price": 407.0,
-          "amount": 2442.0
+          "amount": 2442.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "glass",
@@ -2691,7 +2917,9 @@
           "quantity": 1.88,
           "unit": "м²",
           "unit_price": 2500.0,
-          "amount": 4697.6
+          "amount": 4697.6,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "glass",
@@ -2699,7 +2927,9 @@
           "quantity": 0.894,
           "unit": "м²",
           "unit_price": 2500.0,
-          "amount": 2233.53
+          "amount": 2233.53,
+          "price_source": "included",
+          "reason": ""
         },
         {
           "kind": "glass",
@@ -2707,7 +2937,9 @@
           "quantity": 0.894,
           "unit": "м²",
           "unit_price": 2500.0,
-          "amount": 2233.53
+          "amount": 2233.53,
+          "price_source": "included",
+          "reason": ""
         }
       ]
     },
@@ -3050,7 +3282,9 @@
           "quantity": 5.0,
           "unit": "лист",
           "unit_price": 5100.0,
-          "amount": 25500.0
+          "amount": 25500.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hdf",
@@ -3058,7 +3292,9 @@
           "quantity": 2.0,
           "unit": "лист",
           "unit_price": 1380.0,
-          "amount": 2760.0
+          "amount": 2760.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -3066,7 +3302,9 @@
           "quantity": 148.0,
           "unit": "м",
           "unit_price": 17.5,
-          "amount": 2590.0
+          "amount": 2590.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -3074,7 +3312,9 @@
           "quantity": 50.0,
           "unit": "м",
           "unit_price": 34.0,
-          "amount": 1700.0
+          "amount": 1700.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "edge",
@@ -3082,7 +3322,9 @@
           "quantity": 40.0,
           "unit": "м",
           "unit_price": 45.0,
-          "amount": 1800.0
+          "amount": 1800.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "facade",
@@ -3090,7 +3332,9 @@
           "quantity": 3.0,
           "unit": "лист",
           "unit_price": 6800.0,
-          "amount": 20400.0
+          "amount": 20400.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hinge",
@@ -3098,7 +3342,9 @@
           "quantity": 25.0,
           "unit": "шт",
           "unit_price": 357.0,
-          "amount": 8925.0
+          "amount": 8925.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "drawer",
@@ -3106,7 +3352,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1910.0,
-          "amount": 1910.0
+          "amount": 1910.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "drawer",
@@ -3114,7 +3362,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 2350.0,
-          "amount": 4700.0
+          "amount": 4700.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "drawer",
@@ -3122,7 +3372,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1656.0,
-          "amount": 1656.0
+          "amount": 1656.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "gola",
@@ -3130,7 +3382,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 3550.0,
-          "amount": 7100.0
+          "amount": 7100.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -3138,7 +3392,9 @@
           "quantity": 5.0,
           "unit": "м",
           "unit_price": 364.0,
-          "amount": 1820.0
+          "amount": 1820.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -3146,7 +3402,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1318.0,
-          "amount": 1318.0
+          "amount": 1318.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -3154,7 +3412,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1171.0,
-          "amount": 1171.0
+          "amount": 1171.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "led",
@@ -3162,7 +3422,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1555.0,
-          "amount": 1555.0
+          "amount": 1555.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "countertop",
@@ -3170,7 +3432,9 @@
           "quantity": 3.41,
           "unit": "м",
           "unit_price": 2834.63,
-          "amount": 9666.09
+          "amount": 9666.09,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -3178,7 +3442,9 @@
           "quantity": 234.0,
           "unit": "шт",
           "unit_price": 2.0,
-          "amount": 468.0
+          "amount": 468.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -3186,7 +3452,9 @@
           "quantity": 24.0,
           "unit": "шт",
           "unit_price": 50.0,
-          "amount": 1200.0
+          "amount": 1200.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -3194,7 +3462,9 @@
           "quantity": 12.0,
           "unit": "шт",
           "unit_price": 120.0,
-          "amount": 1440.0
+          "amount": 1440.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -3202,7 +3472,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1500.0,
-          "amount": 1500.0
+          "amount": 1500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -3210,7 +3482,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 250.0,
-          "amount": 500.0
+          "amount": 500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "cutlery_tray",
@@ -3218,7 +3492,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1200.0,
-          "amount": 1200.0
+          "amount": 1200.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "drying_rack",
@@ -3226,7 +3502,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 3500.0,
-          "amount": 3500.0
+          "amount": 3500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "hygienic_mat",
@@ -3234,7 +3512,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 2060.0,
-          "amount": 2060.0
+          "amount": 2060.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         }
       ]
     },
@@ -3243,27 +3523,27 @@
       "source": "stage11",
       "title": "Тумба в гостиной 2400×700×300",
       "historical_cost": 44492.76,
-      "current_cost": 42781.7,
-      "delta": -1711.06,
-      "error": -0.0385,
+      "current_cost": 23281.7,
+      "delta": -21211.06,
+      "error": -0.4767,
       "decomposition": {
-        "price_effect": 16477.24,
+        "price_effect": -3022.76,
         "quantity_effect": -1984.5,
         "interaction": -158.5,
         "configuration_effect": -16045.3,
-        "sum_effect": -1711.06,
+        "sum_effect": -21211.06,
         "matched": [
           {
             "category": "drawer",
             "unit": "шт",
             "engine_quantity": 4.0,
             "historical_quantity": 4.0,
-            "engine_amount": 19500.0,
+            "engine_amount": 0.0,
             "historical_amount": 3377.76,
-            "price_effect": 16122.24,
+            "price_effect": -3377.76,
             "quantity_effect": 0.0,
-            "interaction": 0.0,
-            "delta": 16122.24
+            "interaction": -0.0,
+            "delta": -3377.76
           },
           {
             "category": "edge_04",
@@ -3391,14 +3671,17 @@
       },
       "reserve": {
         "sheet_reserve_rate": 0.3,
-        "cost_without_sheet_reserve": 42781.7,
+        "cost_without_sheet_reserve": 23281.7,
         "sheet_reserve_effect": 0.0,
         "edge_reserve_effect_estimate": 301.62,
         "total_reserve_effect_estimate": 301.62,
         "note": "Нормативный запас входит в эффект количества; здесь показан справочно. Кромка: доля 1,3 в метраже строк кромки."
       },
-      "missing_prices": [],
-      "blocking_reason_count": 9,
+      "missing_prices": [
+        "Системы ящиков: подобрано 0 из 4; проверьте комплектность",
+        "Ящик (система не подобрана) (4 шт): глубина корпуса 300 мм меньше минимальной монтажной глубины каталога 450 мм; нет совместимой системы ящика в каталоге с требуемой высотой/шириной/доводчиком"
+      ],
+      "blocking_reason_count": 11,
       "component_lines": [
         {
           "kind": "fastener",
@@ -3416,7 +3699,9 @@
           "quantity": 1.0,
           "unit": "лист",
           "unit_price": 5100.0,
-          "amount": 5100.0
+          "amount": 5100.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hdf",
@@ -3424,7 +3709,9 @@
           "quantity": 1.0,
           "unit": "лист",
           "unit_price": 1380.0,
-          "amount": 1380.0
+          "amount": 1380.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -3432,7 +3719,9 @@
           "quantity": 30.0,
           "unit": "м",
           "unit_price": 17.5,
-          "amount": 525.0
+          "amount": 525.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -3440,7 +3729,9 @@
           "quantity": 23.0,
           "unit": "м",
           "unit_price": 34.0,
-          "amount": 782.0
+          "amount": 782.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "facade",
@@ -3448,15 +3739,19 @@
           "quantity": 1.649,
           "unit": "м²",
           "unit_price": 6300.0,
-          "amount": 10388.7
+          "amount": 10388.7,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "drawer",
-          "name": "Ящики",
+          "name": "Ящик (система не подобрана)",
           "quantity": 4.0,
           "unit": "шт",
-          "unit_price": 4875.0,
-          "amount": 19500.0
+          "unit_price": 0.0,
+          "amount": 0.0,
+          "price_source": "missing",
+          "reason": "unresolved: глубина корпуса 300 мм меньше минимальной монтажной глубины каталога 450 мм; нет совместимой системы ящика в каталоге с требуемой высотой/шириной/доводчиком"
         },
         {
           "kind": "handle",
@@ -3464,7 +3759,9 @@
           "quantity": 4.0,
           "unit": "шт",
           "unit_price": 550.0,
-          "amount": 2200.0
+          "amount": 2200.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "fastener",
@@ -3472,7 +3769,9 @@
           "quantity": 53.0,
           "unit": "шт",
           "unit_price": 2.0,
-          "amount": 106.0
+          "amount": 106.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -3480,7 +3779,9 @@
           "quantity": 16.0,
           "unit": "шт",
           "unit_price": 50.0,
-          "amount": 800.0
+          "amount": 800.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -3488,7 +3789,9 @@
           "quantity": 1.0,
           "unit": "шт",
           "unit_price": 1500.0,
-          "amount": 1500.0
+          "amount": 1500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "fastener",
@@ -3496,7 +3799,9 @@
           "quantity": 2.0,
           "unit": "шт",
           "unit_price": 250.0,
-          "amount": 500.0
+          "amount": 500.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         }
       ]
     },
@@ -3660,7 +3965,9 @@
           "quantity": 3.0,
           "unit": "лист",
           "unit_price": 5100.0,
-          "amount": 15300.0
+          "amount": 15300.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hdf",
@@ -3668,7 +3975,9 @@
           "quantity": 1.0,
           "unit": "лист",
           "unit_price": 1380.0,
-          "amount": 1380.0
+          "amount": 1380.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -3676,7 +3985,9 @@
           "quantity": 49.0,
           "unit": "м",
           "unit_price": 17.5,
-          "amount": 857.5
+          "amount": 857.5,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "edge",
@@ -3684,7 +3995,9 @@
           "quantity": 14.0,
           "unit": "м",
           "unit_price": 34.0,
-          "amount": 476.0
+          "amount": 476.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "edge",
@@ -3692,7 +4005,9 @@
           "quantity": 25.0,
           "unit": "м",
           "unit_price": 45.0,
-          "amount": 1125.0
+          "amount": 1125.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         },
         {
           "kind": "facade",
@@ -3700,7 +4015,9 @@
           "quantity": 2.0,
           "unit": "лист",
           "unit_price": 6800.0,
-          "amount": 13600.0
+          "amount": 13600.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "hinge",
@@ -3708,7 +4025,9 @@
           "quantity": 22.0,
           "unit": "шт",
           "unit_price": 357.0,
-          "amount": 7854.0
+          "amount": 7854.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "handle",
@@ -3716,7 +4035,9 @@
           "quantity": 12.0,
           "unit": "шт",
           "unit_price": 550.0,
-          "amount": 6600.0
+          "amount": 6600.0,
+          "price_source": "selected",
+          "reason": "источник: selected"
         },
         {
           "kind": "fastener",
@@ -3724,15 +4045,17 @@
           "quantity": 58.0,
           "unit": "шт",
           "unit_price": 2.0,
-          "amount": 116.0
+          "amount": 116.0,
+          "price_source": "price_book",
+          "reason": "источник: price_book"
         }
       ]
     }
   ],
   "summary": {
     "orders": 10,
-    "sum_delta": -1057.23,
-    "mean_abs_error": 0.0925,
+    "sum_delta": -20557.23,
+    "mean_abs_error": 0.1364,
     "balanced": 10
   }
 }

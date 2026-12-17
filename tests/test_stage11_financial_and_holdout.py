@@ -141,7 +141,19 @@ def test_holdout_recomputes_and_client_kp_hides_internal_data():
         result = estimate_manual_order(payload)
         standard = result["variants"]["standard"]
         assert standard["lines"]
-        assert standard["missing_prices"] == []
+        if order["id"] == "S11-04":
+            # Глубина 300 мм: совместимой системы ящика в каталоге нет,
+            # поэтому позиция остаётся в смете без цены и в unresolved.
+            assert standard["missing_prices"]
+            assert any(
+                line["kind"] == "drawer"
+                and line["price_source"] == "missing"
+                and line["unit_price"] == 0
+                and "глубина корпуса 300 мм" in line["reason"]
+                for line in standard["lines"]
+            )
+        else:
+            assert standard["missing_prices"] == []
         expected = (standard["cost_price"] - order["historical"]["cost_price"]) / order[
             "historical"
         ]["cost_price"]

@@ -979,6 +979,7 @@ def estimate_manual_order(payload: dict[str, Any]) -> dict[str, Any]:
             "quantity": line.quantity, "unit": line.unit,
             "unit_price": line.unit_price, "amount": line.amount,
             "sku": line.sku, "price_source": line.price_source,
+            "reason": line.reason,
         } for line in result.lines]
         unresolved_items = list(filling.get("unresolved") or [])
         for missing in result.missing_prices:

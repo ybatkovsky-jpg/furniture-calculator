@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -9,8 +10,12 @@ import pytest
 from app.domain.cost_lines import build_cost_lines
 from app.services.calc_engine import _shared_ldsp_facade_material
 from app.services.image_analyzer import RecognizedModule
-from app.services.quantity_calc import calculate_quantities
-from app.services.sales_drawer_selection import select_drawer_systems
+from app.services.quantity_calc import MaterialQuantities, calculate_quantities
+from app.services.sales_drawer_selection import (
+    apply_drawer_selections,
+    select_drawer_systems,
+)
+from app.services.sales_estimate import estimate_sales_kitchen
 from app.services.sales_manual_order import estimate_manual_order
 from app.web.server import DB_PATH
 
@@ -245,3 +250,194 @@ def test_missing_component_price_is_reported_in_unresolved():
         and "Металлокаркас" in str(item.get("item") or "")
         for item in variant["unresolved"]
     )
+
+
+def _sales_materials():
+    return {
+        "ldsp": {
+            "name": "LAMARTY", "brand": "LAMARTY", "price": 5100,
+            "price_unit": "лист", "thickness_mm": 16,
+            "sheet_width_mm": 2800, "sheet_height_mm": 2070,
+        },
+        "facades": {
+            "name": "EVOGLOSS", "brand": "EVOGLOSS", "price": 6800,
+            "price_unit": "лист", "thickness_mm": 18,
+            "sheet_width_mm": 2800, "sheet_height_mm": 1220,
+        },
+        "edge": {
+            "name": "EGGER 0,8*19", "brand": "EGGER", "price": 34,
+            "price_unit": "м", "thickness_mm": 0.8,
+        },
+    }
+
+
+def _sales_drawer_module(module_id, depth, fronts=1):
+    return {
+        "id": module_id,
+        "kind": "drawer_base",
+        "width_mm": 600,
+        "height_mm": 700,
+        "depth_mm": depth,
+        "fronts": [
+            {
+                "id": f"{module_id}_r{index}",
+                "kind": "drawer",
+                "width_mm": 594,
+                "height_mm": 694,
+                "purpose_proposal": "general_storage",
+            }
+            for index in range(1, fronts + 1)
+        ],
+        "filling_proposal": {
+            "shelves": 0,
+            "purpose": "general_storage",
+        },
+    }
+
+
+def _estimate_drawers(modules, tier, *, selection_applied):
+    filled = deepcopy(modules)
+    selections = select_drawer_systems(filled, tier=tier)
+    if selection_applied:
+        apply_drawer_selections(filled, selections)
+    result = estimate_sales_kitchen(
+        deepcopy(filled),
+        selected_materials=_sales_materials(),
+        selected_hardware={
+            "hinges": {"brand": "HETTICH", "price": 357},
+            "handles": {"price": 550},
+            "drawers": {"name": "Ящики", "price": 4875},
+        },
+        price_book={},
+        zone_type="Столовая",
+        filling={"modules": filled, "unresolved": []},
+    )
+    return result, selections
+
+
+@pytest.mark.parametrize("tier", ("standard", "premium", "vip"))
+def test_unresolved_drawers_keep_spec_rows_and_zero_cost_all_tiers(tier):
+    modules = [_sales_drawer_module("D", 300, fronts=4)]
+    result, selections = _estimate_drawers(
+        modules, tier, selection_applied=True
+    )
+    assert len(selections) == 4
+    assert all(
+        selection["status"] == "unresolved"
+        and selection["price"] == 0.0
+        for selection in selections.values()
+    )
+    drawer_lines = [line for line in result.lines if line.kind == "drawer"]
+    assert len(drawer_lines) == 1
+    line = drawer_lines[0]
+    assert line.quantity == 4
+    assert line.unit_price == 0
+    assert line.amount == 0
+    assert line.price_source == "missing"
+    assert "unresolved" in line.reason
+    assert "глубина корпуса 300 мм" in line.reason
+    assert result.missing_prices
+    assert any("подобрано 0 из 4" in item for item in result.missing_prices)
+    assert any(
+        "глубина корпуса 300 мм" in item for item in result.missing_prices
+    )
+    assert not any(line.unit_price == 4875 for line in result.lines)
+
+    baseline, _ = _estimate_drawers(
+        modules, tier, selection_applied=False
+    )
+    generic = next(
+        line for line in baseline.lines
+        if line.kind == "drawer" and line.unit_price == 4875
+    )
+    assert generic.quantity == 4
+    assert generic.amount == 4 * 4875
+    assert result.cost_breakdown.cost_price == pytest.approx(
+        baseline.cost_breakdown.cost_price - 4 * 4875,
+        abs=0.01,
+    )
+
+
+@pytest.mark.parametrize("tier", ("standard", "premium", "vip"))
+def test_partial_drawer_selection_prices_only_matched_boxes_all_tiers(tier):
+    modules = [
+        _sales_drawer_module("M", 560),
+        _sales_drawer_module("D", 300),
+    ]
+    result, selections = _estimate_drawers(
+        modules, tier, selection_applied=True
+    )
+    matched = selections["M_r1"]
+    unresolved = selections["D_r1"]
+    assert matched["status"] == "selected"
+    assert matched["price"] > 0
+    assert unresolved["status"] == "unresolved"
+    assert unresolved["price"] == 0.0
+    assert any(
+        "глубина корпуса 300 мм" in reason
+        for reason in unresolved["reasons"]
+    )
+
+    drawer_lines = [line for line in result.lines if line.kind == "drawer"]
+    selected_line = next(
+        line for line in drawer_lines if line.price_source == "selected"
+    )
+    missing_line = next(
+        line for line in drawer_lines if line.price_source == "missing"
+    )
+    assert selected_line.amount == pytest.approx(matched["price"])
+    assert missing_line.quantity == 1
+    assert missing_line.unit_price == 0
+    assert missing_line.amount == 0
+    assert "глубина корпуса 300 мм" in missing_line.reason
+    assert sum(line.quantity for line in drawer_lines) == 2
+    assert any("подобрано 1 из 2" in item for item in result.missing_prices)
+    assert not any(line.unit_price == 4875 for line in result.lines)
+
+    baseline, _ = _estimate_drawers(
+        modules, tier, selection_applied=False
+    )
+    assert result.cost_breakdown.cost_price == pytest.approx(
+        baseline.cost_breakdown.cost_price - 2 * 4875 + matched["price"],
+        abs=0.01,
+    )
+
+
+def test_partial_drawer_quantities_leave_residual_missing_row():
+    quantities = MaterialQuantities(
+        drawers_count=4,
+        drawer_systems=[{
+            "id": 1, "sku": "TEST", "name": "System",
+            "quantity": 1, "price": 1000,
+        }],
+    )
+    result = build_cost_lines(quantities, {}, {})
+    drawer_lines = [line for line in result.lines if line.kind == "drawer"]
+    assert len(drawer_lines) == 2
+    selected_line = next(
+        line for line in drawer_lines if line.price_source == "selected"
+    )
+    missing_line = next(
+        line for line in drawer_lines if line.price_source == "missing"
+    )
+    assert selected_line.amount == 1000
+    assert missing_line.quantity == 3
+    assert missing_line.unit_price == 0
+    assert missing_line.amount == 0
+    assert "unresolved" in missing_line.reason
+    assert not result.can_issue_kp
+    assert any("подобрано 1 из 4" in issue for issue in result.missing)
+
+
+def test_normal_contour_still_uses_common_drawer_price():
+    quantities = MaterialQuantities(drawers_count=2)
+    result = build_cost_lines(
+        quantities,
+        _materials(),
+        {"drawers": {"name": "Ящики", "price": 1600}},
+    )
+    drawer_lines = [line for line in result.lines if line.kind == "drawer"]
+    assert len(drawer_lines) == 1
+    assert drawer_lines[0].quantity == 2
+    assert drawer_lines[0].unit_price == 1600
+    assert drawer_lines[0].amount == 3200

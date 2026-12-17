@@ -953,22 +953,42 @@ def calculate_quantities(
                 if not isinstance(front, dict) or front.get("kind") != "drawer":
                     continue
                 system = front.get("selected_drawer_system")
-                if not isinstance(system, dict) or not system.get("price"):
+                if not isinstance(system, dict):
                     continue
+                raw_reasons = system.get("reasons")
+                if isinstance(raw_reasons, str):
+                    reasons = (raw_reasons,)
+                elif isinstance(raw_reasons, list):
+                    reasons = tuple(str(reason) for reason in raw_reasons)
+                else:
+                    reasons = ()
                 key = (
                     system.get("id"), system.get("sku"),
                     system.get("name"), system.get("price"),
+                    system.get("status"), reasons,
                 )
                 existing = next(
                     (row for row in q.drawer_systems if (
                         row.get("id"), row.get("sku"),
                         row.get("name"), row.get("price"),
+                        row.get("status"),
+                        (
+                            (str(row["reasons"]),)
+                            if isinstance(row.get("reasons"), str)
+                            else tuple(
+                                str(reason)
+                                for reason in (row.get("reasons") or [])
+                            )
+                        ),
                     ) == key),
                     None,
                 )
                 if existing is None:
                     row = dict(system)
                     row["quantity"] = float(qty)
+                    if not row.get("price") or row.get("status") == "unresolved":
+                        row["price"] = 0.0
+                        row["status"] = "unresolved"
                     q.drawer_systems.append(row)
                 else:
                     existing["quantity"] += float(qty)

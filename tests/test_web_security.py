@@ -81,3 +81,28 @@ def test_upload_rejects_oversized_pdf(monkeypatch) -> None:
         },
     )
     assert response.status_code == 413
+
+
+def test_upload_accepts_pro100_sto_larger_than_twenty_mb(
+    monkeypatch, tmp_path
+) -> None:
+    from app.web import server
+
+    monkeypatch.setattr(server, "PROJECTS_DIR", tmp_path / "projects")
+    monkeypatch.setattr(server.settings, "import_max_image_mb", 1)
+    monkeypatch.setattr(server.settings, "import_max_pro100_mb", 30)
+    payload = b"x" * (21 * 1024 * 1024)
+    response = client.post(
+        "/api/projects/import",
+        files={
+            "file": (
+                "Большой проект.sto",
+                io.BytesIO(payload),
+                "application/octet-stream",
+            )
+        },
+    )
+    assert response.status_code == 200, response.text
+    data = response.json()
+    assert data["ok"] is True
+    assert data["source_type"] == "pro100"

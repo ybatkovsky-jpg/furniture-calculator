@@ -242,6 +242,11 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("IMPORT_MAX_PDF_MB"),
         description="Максимальный размер PDF при импорте, МБ",
     )
+    import_max_pro100_mb: int = Field(
+        default=200,
+        validation_alias=AliasChoices("IMPORT_MAX_PRO100_MB"),
+        description="Максимальный размер проекта ПРО100 (.sto), МБ",
+    )
 
     # Коэффициенты расчёта
     manufacturing_rate: float = 0.80

@@ -33,9 +33,19 @@ from app.services.importing.base import (
 
 logger = logging.getLogger(__name__)
 
-MAX_PRO100_FILE_BYTES = 20 * 1024 * 1024
+MAX_PRO100_FILE_BYTES = 200 * 1024 * 1024
 EXPORT_TEXT_FILES = ("details.txt", "elements.txt", "estimate.txt", "materials.txt")
 STO_MAGIC = b"*D?\x03\xbb\x91\\\x1c"
+
+
+def _max_pro100_file_bytes() -> int:
+    """Текущий лимит из настроек (по умолчанию 200 МБ, не 20 МБ)."""
+    try:
+        from app.config import settings
+
+        return max(1, int(settings.import_max_pro100_mb)) * 1024 * 1024
+    except Exception:
+        return MAX_PRO100_FILE_BYTES
 
 
 def _optional_number(text: str) -> float | None:
@@ -206,9 +216,10 @@ class Pro100Importer(BaseProjectImporter):
         size = source.stat().st_size
         if size <= 0:
             raise ImportValidationError(f"Файл ПРО100 пустой: {source.name}")
-        if size > MAX_PRO100_FILE_BYTES:
+        max_bytes = _max_pro100_file_bytes()
+        if size > max_bytes:
             raise ImportValidationError(
-                f"Файл ПРО100 больше {MAX_PRO100_FILE_BYTES // (1024 * 1024)} МБ"
+                f"Файл ПРО100 больше {max_bytes // (1024 * 1024)} МБ"
             )
         return source.read_bytes()
 
@@ -403,7 +414,7 @@ def _export_files(directory: Path) -> list[Path]:
             path.name.lower() in EXPORT_TEXT_FILES
             or path.suffix.lower() == ".sto"
             or path.name.lower() in {"screenshot.png", "screenshot.jpg"}
-        ) and path.stat().st_size <= MAX_PRO100_FILE_BYTES:
+        ) and path.stat().st_size <= _max_pro100_file_bytes():
             files.append(path)
     return files
 

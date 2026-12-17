@@ -2216,11 +2216,12 @@ async def _save_upload(file: UploadFile) -> Path:
     upload_dir = INCOMING_DIR / uuid.uuid4().hex
     upload_dir.mkdir()
     target = upload_dir / safe_filename(name)
-    max_mb = (
-        settings.import_max_pdf_mb
-        if suffix == ".pdf"
-        else settings.import_max_image_mb
-    )
+    if suffix == ".pdf":
+        max_mb = settings.import_max_pdf_mb
+    elif suffix in {".sto", ".txt"}:
+        max_mb = settings.import_max_pro100_mb
+    else:
+        max_mb = settings.import_max_image_mb
     payload = await _read_upload_limited(file, max_mb=max_mb, label=name)
     try:
         target.write_bytes(payload)
